@@ -423,7 +423,7 @@ def build_unique(uw_path, descs):
 # and cut content drops off by itself. dist/legendary_star_pages/<N>-star.json
 # (build_legendary_star_pages_json.py) is built from the mod box records, with
 # plan_sources.is_cut_content already applied, so the checklist reads it.
-STAR_PAGE_URL = "/bnb/legendary-mods/{n}-star-legendary-mods/"
+STAR_PAGE_URL = "/bnb/legendary-mods/legendary-mods-unlocked-checklist/"  # one page for all stars since 29 Nov 2026; .format(n=n) still works
 APPLIES = {"Weapons": "Weapon", "Armour": "Armour", "Power Armour": "Power Armour"}
 
 

@@ -39,7 +39,7 @@ PAGES = {   # slug -> (PC photo folder under .Quests\<classification>, region fo
     "tnt-dome-3-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 3 Key"), "Black Mountain Ordnance Works", "TNT Dome 3 Key"),
     "tnt-dome-7-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 7 Key"), "Black Mountain Ordnance Works", "TNT Dome 7 Key"),
     "tnt-dome-8-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 8 Key"), "Black Mountain Ordnance Works", "TNT Dome 8 Key"),
-    "vault-51-keycards": (os.path.join("Unmarked Quests", "Vault 51 Keycards"), "Toxic Valley", "Vault 51 Keycards"),
+    "vault-51-keycards": (os.path.join("Unmarked Quests", "Vault 51 Keycards"), "The Forest", "Vault 51 Keycards"),
     "enola-walker-holotapes": (os.path.join("Unmarked Quests", "Enola Walker Holotapes"), "Cranberry Bog", "Enola Walker Holotapes"),
     "reubens-key": (os.path.join("Misc Quests", "Reubens Key"), "The Forest", "Reuben's Key"),
 }

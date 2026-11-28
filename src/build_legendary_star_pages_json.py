@@ -3,7 +3,7 @@ r"""
 build_legendary_star_pages_json.py - the five BnB "N★ Legendary Mods" pages
 (29 Oct 2026, Duchess).
 
-    /bnb/legendary-mods/1-star-legendary-mods/  ...  /5-star-legendary-mods/
+    /bnb/legendary-mods/legendary-mods-unlocked-checklist/ (one page, all five stars, since 29 Nov 2026)
 
 One root expand per legendary mod (A-Z), each with:
     picture            the mod box the game hands you (MISC LegendaryShard_*)
