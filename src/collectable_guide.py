@@ -285,8 +285,8 @@ def rewards_table(rewards, col_first="Hand-in"):
 def finding_sentence(total, by_region, plural, pages_label, page_count, everywhere_at=4):
     """The first line of Finding Them - the same words on every guide (Duchess,
     23 Nov 2026); only the numbers and names change, all from the spawn data:
-      There are N {plural} in Region. / : a in R1 and b in R2. /
-      (no bold in the middle of a sentence - Duchess, 28 Nov 2026)
+      There are <b>N</b> {plural} in Region. / : a in R1 and b in R2. /
+      (only the total is bold, the one bold number allowed - Duchess, 28 Nov 2026)
       all over Appalachia (4+ regions).
       Each one is a fixed spawn, so it's always in the same place."""
     E = _h.escape
@@ -301,7 +301,7 @@ def finding_sentence(total, by_region, plural, pages_label, page_count, everywhe
     else:
         where = ""
     # No "The ... Locations pages have every one." line (Duchess, 23 Nov 2026).
-    return (f"There are {int(total):,} {E(plural)}{where}. "
+    return (f"There are <strong>{int(total):,}</strong> {E(plural)}{where}. "
             f"Each one is a fixed spawn, so it's always in the same place.")
 
 
@@ -343,12 +343,17 @@ def fill_notes(text, tsv_dir):
 # ── FAQ template (Duchess, 28 Nov 2026) ─────────────────────────────────────
 # Every collectable guide asks the same questions, in this order, filled from
 # the game files. A guide.json FAQ section sets "faq": {"singular", "plural",
-# "answers": {key: html} (swap one answer), "skip": [keys], "extra": [{"q","a"}]
+# "season" (the event's name when the quest only runs during it; no season =
+# permanent), "answers": {key: html} (swap one answer), "skip": [keys], "extra": [{"q","a"}]
 # (its own questions, after these)}. The FAQ is closed on every load.
 FAQ_TEMPLATE = [
     ("all", "Do I have to find all {total} {plural}?", None),   # answer built in faq_html()
     ("quest", "Do I have to do {quest} to get the lifetime rewards?",
      "No. The lifetime challenges count every {singular} you pick up, on the quest or not."),
+    ("seasonal", "Is {quest} seasonal content?", None),              # answer built in faq_html()
+    ("handin", "Can I hand in more {plural} than the batch needs?",   # skip it when nobody takes hand-ins
+     "Yes. Hand in as many as you have at once. The game counts them all and gives you the rewards "
+     "for every batch they cover, so nothing breaks and you don&rsquo;t miss any."),
     ("trade", "Can I give spare {plural} to a friend?",
      "No. {Plural} can&rsquo;t be dropped, traded or sold."),
     ("custom", "Will I keep the lifetime rewards on a Custom World?",
@@ -382,6 +387,9 @@ def faq_html(spec, fill, nums):
     for key, q, a in FAQ_TEMPLATE:
         if key in skip:
             continue
+        if key == "seasonal":
+            a = (f"Yes. {{quest}} is only available while {spec['season']} is on." if spec.get("season")
+                 else "No. {quest} is permanent, so you can do it any time.")
         out.append(f"<h4>{sub(q)}</h4>{para(answers.get(key) or a or all_a)}")
     for x in spec.get("extra") or []:
         out.append(f"<h4>{sub(x['q'])}</h4>{para(x['a'])}")

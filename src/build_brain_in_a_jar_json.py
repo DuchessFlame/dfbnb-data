@@ -58,6 +58,16 @@ ICON_TYPE = {"IconCR_Recipe": "CAMP item", "IconCR_WeaponMod": "Weapon mod",
              "IconCR_Weapon": "Plan", "IconCR_Armor": "Apparel", "IconCR_Caps": "Caps"}
 
 
+
+def currency_name(s):
+    """"Caps (100)" / "+350 Caps" -> "100 Caps" / "350 Caps" (Duchess, 28 Nov 2026:
+    one style on every reward page, as World Pet Challenges already shows)."""
+    m = re.match(r"^\+?\s*([\d,]+)\s+(Caps|Atoms|Gold Bullion|Stamps|Treasury Notes)$", s or "")
+    if m:
+        return f"{m.group(1)} {m.group(2)}"
+    m = re.match(r"^(Caps|Atoms|Gold Bullion|Stamps|Treasury Notes)\s*\(([\d,]+)\)$", s or "")
+    return f"{m.group(2)} {m.group(1)}" if m else s
+
 def _clean(s):
     return re.sub(r"\s+", " ", (s or "").replace("¬", "")).strip()
 
@@ -125,8 +135,8 @@ def build_rewards(channel):
         if need <= 0 or need >= 9999999:
             continue
         name = _clean(r.get("MNAM"))
-        tiers.append({"id": "rw-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),
-                      "name": name, "milestone": need,
+        tiers.append({"id": "rw-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"),  # id from the game name: keeps saved ticks
+                      "name": currency_name(name), "milestone": need,
                       "type": ICON_TYPE.get(r.get("RNAM", ""), "Reward"),
                       "challenge": _clean(r.get("FULL")), "form_id": r.get("FormID", ""),
                       "edid": eid, "image": "", "note": ""})

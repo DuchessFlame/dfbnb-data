@@ -9,13 +9,14 @@ every Secrets page with places offers both. House style is render_spawn_maps.py'
 Reads  data/secrets/<slug>/map_points.tsv   n, type, label, x, y, source
          type: note (amber circle), place (white circle), key (cyan diamond),
                prize (yellow star) - shape as well as colour, for colour-blind readers.
-Writes into the page's PC photo folder (mirrors the server folder):
-  <slug>-map.jpg            full 4096 map, marks only
-  <slug>-map_numbered.jpg   full 4096 map, labelled
-  <slug>-<region>-map.jpg   close-up of the spots, labelled
+Writes straight into the page's numbered PC folders (guide-folder-layout skill, 28 Nov 2026):
+  01 Full Maps (4096)\<slug>-map.jpg            full 4096 map, marks only
+  02 Numbered Maps (4096)\<slug>-map_numbered.jpg   full 4096 map, labelled
+  03 Region Tiles\<slug>-<region>-map.jpg       close-up of the spots, labelled
 
 Usage: python src/render_secrets_maps.py <slug> [<slug> ...]
 Env:   MAPPALACHIA_DIR (default D:\Mappalachia)
+       SECRETS_OUT = the PAGE folder (may contain {folder}); default .Quests\<folder>
 """
 import argparse, csv, os, sys
 from PIL import Image, ImageDraw
@@ -30,14 +31,17 @@ import render_event_swap_maps as esw
 import map_watermark
 
 QUESTS = os.path.join(os.path.expanduser("~"), "OneDrive", "Guides and Stuff", ".Quests")
-PAGES = {   # slug -> (PC photo folder, region for the close-up, map title)
-    "pioneer-treasure-hunt": ("Pioneer Treasure Hunt", "Skyline Valley", "Pioneer Treasure Hunt"),
-    "dustys-treasure-hunt": ("Dustys Treasure Hunt", "Burning Springs", "Dusty's Treasure Hunt"),
-    "odd-looking-rock": ("Odd Looking Rock", "Burning Springs", "Odd Looking Rock"),
-    "tnt-dome-2-key": ("TNT Dome Keys", "Black Mountain Ordnance Works", "TNT Dome 2 Key"),
-    "tnt-dome-3-key": ("TNT Dome Keys", "Black Mountain Ordnance Works", "TNT Dome 3 Key"),
-    "tnt-dome-7-key": ("TNT Dome Keys", "Black Mountain Ordnance Works", "TNT Dome 7 Key"),
-    "tnt-dome-8-key": ("TNT Dome Keys", "Black Mountain Ordnance Works", "TNT Dome 8 Key"),
+PAGES = {   # slug -> (PC photo folder under .Quests\<classification>, region for the close-up, map title)
+    "pioneer-treasure-hunt": (os.path.join("Secrets & Easter Eggs", "Pioneer Treasure Hunt"), "Skyline Valley", "Pioneer Treasure Hunt"),
+    "dustys-treasure-hunt": (os.path.join("Unmarked Quests", "Dustys Treasure Hunt"), "Burning Springs", "Dusty's Treasure Hunt"),
+    "odd-looking-rock": (os.path.join("Secrets & Easter Eggs", "Odd Looking Rock"), "Burning Springs", "Odd Looking Rock"),
+    "tnt-dome-2-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 2 Key"), "Black Mountain Ordnance Works", "TNT Dome 2 Key"),
+    "tnt-dome-3-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 3 Key"), "Black Mountain Ordnance Works", "TNT Dome 3 Key"),
+    "tnt-dome-7-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 7 Key"), "Black Mountain Ordnance Works", "TNT Dome 7 Key"),
+    "tnt-dome-8-key": (os.path.join("Unmarked Quests", "TNT Dome Keys", "TNT Dome 8 Key"), "Black Mountain Ordnance Works", "TNT Dome 8 Key"),
+    "vault-51-keycards": (os.path.join("Unmarked Quests", "Vault 51 Keycards"), "Toxic Valley", "Vault 51 Keycards"),
+    "enola-walker-holotapes": (os.path.join("Unmarked Quests", "Enola Walker Holotapes"), "Cranberry Bog", "Enola Walker Holotapes"),
+    "reubens-key": (os.path.join("Misc Quests", "Reubens Key"), "The Forest", "Reuben's Key"),
 }
 # Close-up only shows these types (the domes' chains cross the whole map; the close-up is the dome).
 CLOSEUP_ONLY = {s: {"prize"} for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
@@ -51,6 +55,9 @@ LEGEND = {  # per-page legend wording
     "dustys-treasure-hunt": {"note": "Note (one of these)", "key": "Dusty's Keys", "prize": "Storage room doors"},
     "pioneer-treasure-hunt": {"note": "Start note", "place": "Riddle answers", "prize": "Prize stump"},
     "odd-looking-rock": {"prize": "Odd Looking Rock"},
+    "vault-51-keycards": {"prize": "Vault 51 entrance"},
+    "enola-walker-holotapes": {"note": "Holotape", "prize": "Glassed Cavern (Part 6 + backpack)"},
+    "reubens-key": {"key": "Reuben's Safe Key", "prize": "Shelters Claim Center (the safe)"},
     **{s: {"key": "Key and code steps", "place": "Places to go", "prize": "The dome"}
        for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")},
 }
@@ -119,19 +126,21 @@ def main():
         bg = bg.resize((rsm.S, rsm.S), Image.LANCZOS)
     for slug in a.slugs:
         folder, region, title = PAGES[slug]
-        out = os.environ.get("SECRETS_OUT") or os.path.join(QUESTS, folder, "guide-images")
+        out = os.environ.get("SECRETS_OUT") or os.path.join(QUESTS, folder)
         out = out.replace("{folder}", folder)
-        os.makedirs(out, exist_ok=True)
+        d_full, d_num, d_reg = (os.path.join(out, n) for n in ("01 Full Maps (4096)", "02 Numbered Maps (4096)", "03 Region Tiles"))
+        for d in (d_full, d_num, d_reg):
+            os.makedirs(d, exist_ok=True)
         setup_types(slug)
         rows = load(slug)
         for r in rows:
             r["px"], r["py"] = to_px(r["x"], r["y"])
             r.update(count=1, refs=[], source_type="sx-" + r["type"])
         rsm.render_exterior(bg_path, [dict(r) for r in rows], title,
-                            os.path.join(out, f"{slug}-map.jpg"), os.path.join(out, f"{slug}-map_numbered.jpg"))
+                            os.path.join(d_full, f"{slug}-map.jpg"), os.path.join(d_num, f"{slug}-map_numbered.jpg"))
         reg = region.lower().replace(" ", "-")
         only = CLOSEUP_ONLY.get(slug)
-        close_up(bg, [r for r in rows if not only or r["type"] in only], f"{title} - {region}", slug).save(os.path.join(out, f"{slug}-{reg}-map.jpg"), "JPEG", quality=88, optimize=True)
+        close_up(bg, [r for r in rows if not only or r["type"] in only], f"{title} - {region}", slug).save(os.path.join(d_reg, f"{slug}-{reg}-map.jpg"), "JPEG", quality=88, optimize=True)
         print(slug, len(rows), "spots ->", out)
 
 

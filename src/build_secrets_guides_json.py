@@ -33,7 +33,10 @@ sys.path.insert(0, str(HERE))
 import collectable_guide as cg  # noqa: E402
 
 PAGES = ["pioneer-treasure-hunt", "dustys-treasure-hunt", "odd-looking-rock",
-         "tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key"]
+         "tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key",
+         "vault-51-keycards",   # Unmarked Quests page, 28 Nov 2026 (same template)
+         "enola-walker-holotapes",   # Unmarked Quests page, 28 Nov 2026
+         "reubens-key"]   # Misc Quests page, 28 Nov 2026
 IMG = "/wp-content/uploads/guide-images/quests/secrets-and-easter-eggs/{slug}/"
 # The four TNT dome pages share one folder (Duchess made it 28 Nov 2026); names carry dome-N-.
 IMG_FOR = {s: "/wp-content/uploads/guide-images/quests/tnt-dome-keys/"
@@ -53,6 +56,7 @@ LISTS = {
     "Container_Loot_ToolBox_ChanceEmpty": "tools and junk (can be empty)",
     "Container_Loot_Locker_ChanceEmpty": "locker loot (can be empty)",
     "Container_Loot_Priority_Cooler_Chems_Raider": "chems",
+    "Container_Loot_Priority_ExplosivesBox_Raider": "an explosives box loot roll (explosives and ammo, and it can include a grenade or mine recipe)",
 }
 SKIP = {"LL_Perk_Scrounger", "LL_Perk_PharmaFarma"}   # perk-only extra rolls
 
@@ -73,9 +77,17 @@ class Files:
             self.items.setdefault(r["CONT_EDID"], []).append(r)
         for r in cg.rows(cg.newest(tsv, "CONT_Export_*.tsv")):
             self.cont[r.get("EDID")] = r.get("FULL") or ""
+        self.weap = {}   # weapons in a container (Reuben's safe: Combat Knife), 28 Nov 2026
+        for r in cg.rows(cg.newest(tsv, "WEAP_Export_*_Base.tsv")):
+            if (r.get("WEAP_FULL") or "").strip():
+                self.weap[r.get("WEAP_EDID")] = r["WEAP_FULL"].strip()
+        # Aid items: the main ALCH export (not _Effects, which has no FULL), e.g. "Stimpak: Diluted".
+        for r in cg.rows(cg.newest(tsv, "ALCH_Export_*_20[0-9][0-9].tsv")):
+            if (r.get("FULL") or "").strip():
+                self.weap.setdefault(r.get("ALCH_EDID") or r.get("EDID"), r["FULL"].strip())
 
     def name(self, edid):
-        return self.cont.get(edid) or cg.record_name(
+        return self.cont.get(edid) or self.weap.get(edid) or cg.record_name(
             self.tsv, edid, ("BOOK_Export_*.tsv", "ALCH_Export_*.tsv", "MISC_Export_*.tsv", "KEYM_Export_*.tsv",
                              "ARMO_Export_*.tsv", "SPEL_Export_*_HEADER.tsv")) or ""
 

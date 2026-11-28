@@ -32,7 +32,7 @@ import render_brain_in_a_jar_maps as brain   # draw_crop / bbox / _MARKS (same l
 import render_event_swap_maps as esw
 
 DEFAULT_OUT = os.path.join(os.path.expanduser("~"), "OneDrive", "Guides and Stuff",
-                           ".Quests", "Captain Bee's Diary", "guide-images")
+                           ".Quests", "Unmarked Quests", "Captain Bee's Diary")   # page folder; maps go into 01/02/03
 STEM = "captain-bees-diary"
 POINTS = {**{f"Storm_SteelJackNote_0{i}": i for i in range(1, 7)}, "Storm_Bees_finalNote": 7}
 
@@ -64,7 +64,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=DEFAULT_OUT)
     a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
+    d_full, d_num, d_reg = (os.path.join(a.out, n) for n in ("01 Full Maps (4096)", "02 Numbered Maps (4096)", "03 Region Tiles"))
+    for d in (d_full, d_num, d_reg):
+        os.makedirs(d, exist_ok=True)
     pts = load_points()
     conn = rsm._db()
     to_px = rsm.projector(rsm.load_spaces(conn)[rsm.APPALACHIA_SPACE])
@@ -85,12 +87,12 @@ def main():
     rsm.PAGE_TYPE_LABELS[STEM] = {"": "Diary pages + final note"}
     rows = [dict(p, count=1, refs=[p["ref"]], source_type="") for p in pts]
     rsm.render_exterior(bg_path, rows, "Captain Bee's Diary",
-                        os.path.join(a.out, f"{STEM}-map.jpg"),
-                        os.path.join(a.out, f"{STEM}-map_numbered.jpg"))
+                        os.path.join(d_full, f"{STEM}-map.jpg"),
+                        os.path.join(d_num, f"{STEM}-map_numbered.jpg"))
 
     img = brain.draw_crop(bg, pts, brain.bbox(pts, pad=320), title="Captain Bee's Diary - Skyline Valley",
                           legend="Diary pages + final note")
-    img.save(os.path.join(a.out, f"{STEM}-skyline-valley-map.jpg"), "JPEG", quality=88, optimize=True)
+    img.save(os.path.join(d_reg, f"{STEM}-skyline-valley-map.jpg"), "JPEG", quality=88, optimize=True)
     for p in pts:
         print(p["n"], p["name"], round(p["x"]), round(p["y"]))
     print("maps ->", a.out)

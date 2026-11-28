@@ -68,6 +68,16 @@ TYPE_OF = {
 }
 
 
+
+def currency_name(s):
+    """"Caps (100)" / "+350 Caps" -> "100 Caps" / "350 Caps" (Duchess, 28 Nov 2026:
+    one style on every reward page, as World Pet Challenges already shows)."""
+    m = re.match(r"^\+?\s*([\d,]+)\s+(Caps|Atoms|Gold Bullion|Stamps|Treasury Notes)$", s or "")
+    if m:
+        return f"{m.group(1)} {m.group(2)}"
+    m = re.match(r"^(Caps|Atoms|Gold Bullion|Stamps|Treasury Notes)\s*\(([\d,]+)\)$", s or "")
+    return f"{m.group(2)} {m.group(1)}" if m else s
+
 def apparel_dir(tex_name):
     """Server folder for a reward's store icon, by its texture name."""
     if tex_name.startswith("worldpets_reward_apparel_pet_"):
@@ -174,7 +184,7 @@ def main(argv=None):
             items.append({
                 "id": "%s:%d" % (key, lvl),
                 "level": lvl,
-                "name": clean(r["Name"]) or clean(r["Desc"]),
+                "name": currency_name(clean(r["Name"]) or clean(r["Desc"])),
                 "desc": clean(r["Desc"]),
                 "category": r["Category"],
                 "typeKey": tkey,
