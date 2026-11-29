@@ -127,6 +127,20 @@ def main(argv=None):
     titles = (_load(os.path.join(REPO, "dist", "titles_player.json"), {}) or {}).get("items") or []
     idx = ii.load(verbose=False)
 
+    # CAMP plans with no library hit: the plan checklist's own picture of the
+    # item, matched by name (e.g. "Plan: Drowned Coffee Table" ->
+    # guide-images/plan-checklist/workshop/drowned-coffee-table.avif). Only files
+    # on the server listing are used. Rod mods keep the blue plan picture.
+    plan_pics = {}
+    for _rel, _size in (ii._listing_cached(ii.LISTING_PATH) or []):
+        _low = _rel.lower()
+        if _low.startswith("guide-images/plan-checklist/") and _low.endswith(".avif"):
+            plan_pics.setdefault(os.path.splitext(os.path.basename(_low))[0], ii.to_url(_rel))
+
+    def plan_pic(name):
+        stem = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^(plan|recipe):\s*", "", (name or "").lower())).strip("-")
+        return plan_pics.get(stem, "")
+
     pm_by_plan, pm_by_cobj = {}, {}
     for it in pm.get("items") or []:
         f = _fid((it.get("plan_item") or {}).get("formid"))
@@ -350,7 +364,8 @@ def main(argv=None):
                    "tradeable": bool(pool.get("tradeable")) if pool.get("tradeable") is not None else bool(pmi.get("tradeable")),
                    "desc": it.get("buff") or "",
                    "image": image_for([(bfid, (pmi.get("plan_item") or {}).get("edid") or "")]
-                                      + ([(_fid((pmi.get("cnam") or {}).get("formid")), (pmi.get("cnam") or {}).get("edid") or "")] if pmi.get("cnam") else [])),
+                                      + ([(_fid((pmi.get("cnam") or {}).get("formid")), (pmi.get("cnam") or {}).get("edid") or "")] if pmi.get("cnam") else []))
+                            or ("" if kind == "Rod Mod" else plan_pic(name)),
                    "records": [{"label": "Plan (BOOK)", "formid": bfid, "edid": (pmi.get("plan_item") or {}).get("edid") or ""}]
                               + ([{"label": "Reward list (LVLI)", "formid": pool.get("lvliFormID") or pool.get("bookFormID"),
                                    "edid": pool.get("lvliEdid") or pool.get("bookEdid")}] if (pool.get("lvliFormID") or pool.get("bookFormID")) else [])}
@@ -361,7 +376,7 @@ def main(argv=None):
     # an item from both sources keeps every route; its group is its first source
     groups = [
         {"key": "challenges", "label": "Lifetime Challenges",
-         "blurb": "Unlocked by finishing a fishing challenge. Once a challenge is done the reward is yours on that character."},
+         "blurb": "Unlocked by finishing a fishing challenge. These challenges are character-specific, so complete them on each character to unlock the rewards."},
         {"key": "bigfish", "label": "Big Fish Daily Rewards",
          "blurb": "Plans from the reward pools of Daily: Big Fish in a Small Pond, handed in to Captain Raymond at Fisherman's Rest."},
     ]
