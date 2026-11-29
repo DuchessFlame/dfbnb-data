@@ -2564,7 +2564,7 @@ _Couldn't key this file to records; contents differ._
 **Changed (1)**
 - SCORE_S22_CAMPPets_SpawnFurniture_Dog_Doghouse_VaultTec_Sable  `SCORE_S22_CAMPPets_SpawnFurniture_Dog_Doghouse_VaultTec_Sable` — fields: imageUrl
 
-## `plan_master.json`  ·  +314 / -107 / ~2502
+## `plan_master.json`  ·  +314 / -107 / ~1406
 
 **Added (314)**
 - Plan: Brain In a Jar  `PLAN_008AC859`
@@ -2652,7 +2652,7 @@ _Couldn't key this file to records; contents differ._
 - Cursed Harpoon Gun  `UNIQ_CURSED_HARPOON_GUN`
 - …and 67 more
 
-**Changed (2502)**
+**Changed (1406)**
 - Mr. Handy Player Icon  `NWREWARD_003FBB46` — fields: image_source, images
 - Pocket Watch Player Icon  `NWREWARD_003FBB49` — fields: image_source, images
 - MegaSloth Player Icon  `NWREWARD_003FBB4B` — fields: image_source, images
@@ -2668,11 +2668,9 @@ _Couldn't key this file to records; contents differ._
 - Nuke Goggles Man Player Icon  `NWREWARD_0041662B` — fields: image_source, images
 - Nuke Goggles Woman Player Icon  `NWREWARD_0041662C` — fields: image_source, images
 - Power Armor Player Icon  `NWREWARD_0041662D` — fields: image_source, images
-- Plan: Assault Rifle Fierce Receiver  `PLAN_00000871` — fields: image_source, images, obtain_ledger, obtain_routes, retired_routes
-- Plan: Assault Rifle Vigorous Receiver  `PLAN_00000872` — fields: image_source, images, obtain_ledger, obtain_routes, retired_routes
-- Plan: Assault Rifle Steadfast Receiver  `PLAN_00000873` — fields: image_source, images, obtain_ledger, obtain_routes, retired_routes
-- Plan: Alien Blaster Short NV Scope  `PLAN_00000D8D` — fields: image_source, images
-- Plan: Alien Blaster Fusion Mag  `PLAN_00000D8E` — fields: image_source, images
+- Plan: Assault Rifle Fierce Receiver  `PLAN_00000871` — fields: obtain_ledger, obtain_routes, retired_routes
+- Plan: Assault Rifle Vigorous Receiver  `PLAN_00000872` — fields: obtain_ledger, obtain_routes, retired_routes
+- Plan: Assault Rifle Steadfast Receiver  `PLAN_00000873` — fields: obtain_ledger, obtain_routes, retired_routes
 - Plan: Ultra-Light Build Robot Armor Chest  `PLAN_0001BF30` — fields: obtain_ledger, obtain_routes
 - Plan: BioCommMesh Robot Armor Lining  `PLAN_0001BF31` — fields: obtain_ledger, obtain_routes
 - Plan: Shadowed Robot Armor Chest  `PLAN_0001BF32` — fields: obtain_ledger, obtain_routes
@@ -2693,7 +2691,9 @@ _Couldn't key this file to records; contents differ._
 - Plan: Ultra-Light Build Marine Armor Limbs  `PLAN_00021911` — fields: obtain_ledger, obtain_routes
 - Plan: BioCommMesh Combat Armor Lining  `PLAN_000224FB` — fields: obtain_ledger, obtain_routes, retired_routes
 - Plan: Lead Lined Combat Armor Chest  `PLAN_000224FC` — fields: obtain_ledger, obtain_routes, retired_routes
-- …and 2462 more
+- Plan: BoS Combat Armor Chest Piece  `PLAN_000224FD` — fields: obtain_ledger, obtain_routes
+- Plan: Cushioned Combat Armor Legs  `PLAN_00022E98` — fields: obtain_ledger, obtain_routes, retired_routes
+- …and 1366 more
 
 ## `plan_master_unresolved.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
@@ -2865,7 +2865,7 @@ _Couldn't key this file to records; contents differ._
 ## `titles_data.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `titles_player.json`  ·  +24 / -1 / ~57
+## `titles_player.json`  ·  +24 / -1 / ~55
 
 **Added (24)**
 - ATX_PlayerTitles_Prefix_Sudsy  `ATX_PlayerTitles_Prefix_Sudsy`
@@ -2896,7 +2896,7 @@ _Couldn't key this file to records; contents differ._
 **Removed (1)**
 - zzz_Fishing_PlayerTitles_Prefix_Gillded  `zzz_Fishing_PlayerTitles_Prefix_Gillded`
 
-**Changed (57)**
+**Changed (55)**
 - ATX_PlayerTitles_Prefix_AdVictoriam  `ATX_PlayerTitles_Prefix_AdVictoriam` — fields: releaseDate, releaseLabel, releaseYear, source
 - ATX_PlayerTitles_Prefix_Contessa  `ATX_PlayerTitles_Prefix_Contessa` — fields: releaseDate, releaseLabel, source
 - ATX_PlayerTitles_Prefix_Gleaming  `ATX_PlayerTitles_Prefix_Gleaming` — fields: source
@@ -2904,7 +2904,6 @@ _Couldn't key this file to records; contents differ._
 - ATX_PlayerTitles_Suffix_Buoy  `ATX_PlayerTitles_Suffix_Buoy` — fields: releaseDate, releaseLabel, source
 - ATX_PlayerTitles_Suffix_Technician  `ATX_PlayerTitles_Suffix_Technician` — fields: source
 - Fishing_PlayerTitles_Suffix_OfTheMonth  `Fishing_PlayerTitles_Suffix_OfTheMonth` — fields: debug, howToObtain
-- PlayerTitles_Suffix_Researcher  `PlayerTitles_Suffix_Researcher` — fields: debug
 - SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw  `SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw` — fields: imageUrl, images
 - SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Prefix_Salty  `SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Prefix_Salty` — fields: imageUrl, images
 - SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Suffix_MarshalMalow  `SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Suffix_MarshalMalow` — fields: imageUrl, images
@@ -2935,9 +2934,10 @@ _Couldn't key this file to records; contents differ._
 - SCORE_S25_PlayerTitles_Prefix_Outdoor  `SCORE_S25_PlayerTitles_Prefix_Outdoor` — fields: imageUrl, images
 - SCORE_S25_PlayerTitles_Suffix_Globetrotter  `SCORE_S25_PlayerTitles_Suffix_Globetrotter` — fields: imageUrl, images
 - SCORE_S25_PlayerTitles_Suffix_Pioneer  `SCORE_S25_PlayerTitles_Suffix_Pioneer` — fields: imageUrl, images
-- SFS09_PlayerTitles_Suffix_Manager  `SFS09_PlayerTitles_Suffix_Manager` — fields: debug
 - WorldPets_PlayerTitles_Prefix_Cat01  `WorldPets_PlayerTitles_Prefix_Cat01` — fields: conditions, debug, unlockType
-- …and 17 more
+- WorldPets_PlayerTitles_Prefix_Cat02  `WorldPets_PlayerTitles_Prefix_Cat02` — fields: conditions, debug, unlockType
+- WorldPets_PlayerTitles_Prefix_Deathclaw01  `WorldPets_PlayerTitles_Prefix_Deathclaw01` — fields: conditions, debug, unlockType
+- …and 15 more
 
 ## `titles_player_generator.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
