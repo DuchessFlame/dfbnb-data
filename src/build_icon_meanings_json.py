@@ -101,6 +101,27 @@ def pet_icon_names():
                 out[ed] = (row.get("ENAM_IconName") or "").strip()
     return out
 
+def pet_rested_figures():
+    """Pet Rested bonus from SPEL WorldPets_WellRested (newest SPEL effects export):
+    magnitude = extra Pet XP multiplier (9 -> x10), duration in seconds."""
+    import tsv_source
+    path = tsv_source.newest("SPEL_Export_*_EFFECTS.tsv", required=False)
+    if not path:
+        return None
+    with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if (row.get("SPEL_EDID") or "") == "WorldPets_WellRested" and (row.get("EffectIndex") or "0") == "0":
+                try:
+                    mag = float(row.get("EFIT_Magnitude") or "")
+                    dur = float(row.get("EFIT_Duration") or "")
+                except ValueError:
+                    return None
+                mult = mag + 1
+                return {"mult": int(mult) if mult.is_integer() else round(mult, 2),
+                        "pct": int(round(mag * 100)),
+                        "hours": int(dur / 3600) if (dur / 3600).is_integer() else round(dur / 3600, 2)}
+    return None
+
 def tsv_source_newest_kywd():
     import tsv_source
     return tsv_source.newest("KYWD_Export_*.tsv", exclude=("_Refs",), required=False)
@@ -249,6 +270,7 @@ def hud_page(refs, pet_icons=None):
     pet_icons = pet_icons or {}
     rested_own_icon = pet_icons.get("WorldPets_UI_Icon_WellRestedBuff") == "PetRested"
     plain_paw = pet_icons.get("WorldPets_UI_Icon_PetBuff") == "PetBuff"
+    rf = pet_rested_figures()
     pets = [
         row("pet-buff-cat", "Cat Pet Buffs", "pet-buff-cat", "Buff",
             "A buff from your Cat world pet.", ["Shows in the Pip-Boy Effects list while your cat's buffs are active."],
@@ -267,11 +289,12 @@ def hud_page(refs, pet_icons=None):
             ["Shows in the Pip-Boy Effects list while your radhog's buffs are active."],
             E("WorldPets_UI_Icon_RadhogBuff")),
           row("pet-rested", "Pet Rested", "pet-rested", "Buff",
-            "Your world pet is earning bonus Pet XP.",
+            (f"Your world pet earns {rf['mult']}x Pet XP (+{rf['pct']}%) for the first {rf['hours']} hours of pet time each day."
+             if rf else "Your world pet is earning bonus Pet XP."),
             ["Shows on your HUD with your other effect squares, and in the Pip-Boy Effects list, after you log in and bring out a pet each day.",
              "On the HUD it shows as a grey square with a sleeping pet on it.",
              "Your pet isn't asleep: it still follows you, fights and runs around as normal. The name means it starts each day well rested, like the Well Rested bonus from sleeping in a bed.",
-             "Lasts 4 hours of pet time. The timer pauses while no pet is out and resets with the daily challenges."],
+             (f"Lasts {rf['hours']} hours of pet time. " if rf else "") + "The timer pauses while no pet is out and resets with the daily challenges."],
             E("WorldPets_UI_Icon_WellRestedBuff"))]
           if rested_own_icon else
           [row("pet-buff-radhog", "Radhog Pet Buffs", "pet-buff-radhog", "Buff",
