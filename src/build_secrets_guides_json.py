@@ -41,11 +41,14 @@ PAGES = ["pioneer-treasure-hunt", "dustys-treasure-hunt", "odd-looking-rock",
          "mjolnir",   # Secrets & Easter Eggs page, 29 Nov 2026
          "ng-17-tower-lightning",   # Secrets & Easter Eggs page, 29 Nov 2026
          "flatwoods-hidden-cache",   # Secrets & Easter Eggs page, 29 Nov 2026
-         "watoga-population-signs"]   # Secrets & Easter Eggs page, 29 Nov 2026
+         "watoga-population-signs",   # Secrets & Easter Eggs page, 29 Nov 2026
+         "survivor-stories-holotapes"]   # Lifetime Challenges page, 29 Nov 2026
 IMG = "/wp-content/uploads/guide-images/quests/secrets-and-easter-eggs/{slug}/"
 # The four TNT dome pages share one folder (Duchess made it 28 Nov 2026); names carry dome-N-.
 IMG_FOR = {s: "/wp-content/uploads/guide-images/quests/tnt-dome-keys/"
            for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
+# Lifetime Challenges pages (sub-hub made 29 Nov 2026) get their own server folder.
+IMG_FOR["survivor-stories-holotapes"] = "/wp-content/uploads/guide-images/quests/lifetime-challenges/survivor-stories-holotapes/"
 
 # Loot lists in plain words. A list not named here stops the build, so a game-file
 # name never reaches the page.

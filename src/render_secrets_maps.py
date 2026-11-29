@@ -47,6 +47,7 @@ PAGES = {   # slug -> (PC photo folder under .Quests\<classification>, region fo
     "ng-17-tower-lightning": (os.path.join("Secrets & Easter Eggs", "NG-17 Tower"), "Skyline Valley", "Big Meadows Gas Well Tower (NG-17)"),
     "flatwoods-hidden-cache": (os.path.join("Secrets & Easter Eggs", "Flatwoods Hidden Cache"), "The Forest", "Flatwoods Hidden Cache"),
     "watoga-population-signs": (os.path.join("Secrets & Easter Eggs", "Watoga Population Signs"), "Cranberry Bog", "Watoga Population Signs"),
+    "survivor-stories-holotapes": (os.path.join("Lifetime Challenges", "Survivor Stories Holotapes"), "The Forest", "Survivor Stories Holotapes"),
 }
 # Close-up only shows these types (the domes' chains cross the whole map; the close-up is the dome).
 CLOSEUP_ONLY = {s: {"prize"} for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
@@ -68,6 +69,7 @@ LEGEND = {  # per-page legend wording
     "ng-17-tower-lightning": {"prize": "Lightning strike point", "place": "Extractor tower", "note": "\"Orders\" note (top of the tower)"},
     "flatwoods-hidden-cache": {"note": "Responder in the fridge (holotape)", "place": "Graveyard behind the church", "prize": "Hidden Cache"},
     "watoga-population-signs": {"prize": "Population signs"},
+    "survivor-stories-holotapes": {"note": "Survivor Stories holotapes"},
     **{s: {"key": "Key and code steps", "place": "Places to go", "prize": "The dome"}
        for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")},
 }
