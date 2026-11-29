@@ -150,10 +150,14 @@ def main(argv=None):
     # fishing challenges: id -> challenge dict (trackable ones only - the
     # daily/weekly score challenges hand out Score, nothing to tick)
     challenges = {}
-    def walk(items):
+    sub_of = {}     # sub-challenge FormID -> its META (Duchess, 29 Nov 2026: say META / SUB)
+    def walk(items, parent=None):
         for it in items or []:
-            challenges[_fid(it.get("form_id"))] = it
-            walk(it.get("children"))
+            fid = _fid(it.get("form_id"))
+            challenges[fid] = it
+            if parent is not None:
+                sub_of[fid] = parent
+            walk(it.get("children"), it)
     for g in chal.get("groups") or []:
         if g.get("key") in ("lifetime", "bigfish"):
             walk(g.get("items"))
@@ -169,6 +173,8 @@ def main(argv=None):
         return {"row": "Challenges",
                 "name": nm + (f" x{req}" if req > 1 else ""),
                 "rate": None, "challengeFormId": cid,
+                "meta": bool(c.get("is_meta") or c.get("children")),
+                "sub": bool(c.get("is_sub")) or cid in sub_of,
                 "guides": c.get("guides") or []}, c
 
     # Some challenge recipes make a FURN whose name is not in the COBJ export
@@ -354,7 +360,7 @@ def main(argv=None):
                                                        r["name"].lower()))
     # an item from both sources keeps every route; its group is its first source
     groups = [
-        {"key": "challenges", "label": "Fishing Challenge Rewards",
+        {"key": "challenges", "label": "Lifetime Challenges",
          "blurb": "Unlocked by finishing a fishing challenge. Once a challenge is done the reward is yours on that character."},
         {"key": "bigfish", "label": "Big Fish Daily Rewards",
          "blurb": "Plans from the reward pools of Daily: Big Fish in a Small Pond, handed in to Captain Raymond at Fisherman's Rest."},

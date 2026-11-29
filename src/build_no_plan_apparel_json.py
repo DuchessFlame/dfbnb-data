@@ -212,6 +212,75 @@ def _tradeable(kws, unlocks):
     return True
 
 
+def slug(name):
+    """File-name spelling of an item name: "Grillmaster's Hat" -> grillmaster-s-hat."""
+    return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
+
+
+def _listing_paths():
+    """Every .avif path on the server (data/server_listing.tsv), relative to
+    /wp-content/uploads. Empty when the listing is missing."""
+    path = os.path.join(REPO, "data", "server_listing.tsv")
+    out = []
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            p = line.split("\t", 1)[0].strip()
+            if p.lower().endswith(".avif"):
+                out.append(p)
+    return out
+
+
+def attach_apparel_pictures(items, data_dir):
+    """Two pictures per row (Duchess, 29 Nov 2026):
+
+      images      the row thumb - the FOLDED outfit for outfits; for a hat,
+                  mask or glasses the one picture of it.
+      box_images  the Item Image box - the FULL-BODY outfit, drawn tall and
+                  click-to-zoom. Only outfits have one.
+
+    Both are read off the server listing, nothing hand-listed:
+      * own folder  guide-images/plan-checklist/apparel-without-plans/
+                    <slug>.avif (folded / hat) and <slug>-full.avif (full body)
+      * a picture another page already hosts under the same name (the
+        Fasnacht masks, Meat Week and Treasure Hunters rewards) is reused
+        as-is when the row has nothing else - never uploaded twice.
+    plan_images.attach() has already run; this only fills what it left."""
+    paths = _listing_paths()
+    if not paths:
+        return
+    own_dir = "guide-images/plan-checklist/" + IMAGE_FOLDER + "/"
+    own = {p[len(own_dir):-5].lower() for p in paths if p.startswith(own_dir)}
+    elsewhere = collections.defaultdict(list)
+    for p in paths:
+        if p.startswith(own_dir) or not p.startswith("guide-images/"):
+            continue
+        elsewhere[p.rsplit("/", 1)[-1][:-5].lower()].append(p)
+    stats = collections.Counter()
+    for it in items:
+        sl = slug(it["name"])
+        it.pop("box_images", None)
+        if sl + "-full" in own:
+            it["box_images"] = [sl + "-full"]
+            stats["full body"] += 1
+        if not it.get("images"):
+            if sl in own:
+                it["images"] = [sl]
+                it["image_source"] = "own-folder"
+            else:
+                # Prefer an event reward folder over an Atom Shop one: the
+                # Atom Shop copy of a Fasnacht mask is a different listing.
+                hits = sorted(elsewhere.get(sl, ()), key=lambda p: ("atom-shop" in p.lower(), p))
+                if hits:
+                    it["images"] = ["/wp-content/uploads/" + hits[0]]
+                    it["image_source"] = "hosted-elsewhere"
+        stats["thumb" if it.get("images") else "no thumb"] += 1
+    print("[no-plan-apparel] pictures: " + ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=os.path.join(REPO, "tsv"))
@@ -377,6 +446,8 @@ def main(argv=None):
         for it in items:
             it.setdefault("image_dir", IMAGE_FOLDER)
             it.setdefault("images", [])
+
+    attach_apparel_pictures(items, args.data_dir)
 
     items.sort(key=lambda it: it["name"].lower())
     out = {

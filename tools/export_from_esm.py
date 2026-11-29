@@ -88,6 +88,9 @@ straight from the game files, so these no longer need xEdit:
     QUEST   QUEST_Export_<Month>_<Year>.tsv         (!!!Wordpress - ExportQUESTToCSV.pas: quests, rewards, party crashers)
     CELL    SurvivalTentInteriors_Export_<Month>_<Year>.tsv  (!!!Wordpress - ExportSurvivalTentInteriorsToTSV.pas)
     WTHR    WTHR_Export_<Month>_<Year>_WTHR / _Refs.tsv  (!!!Wordpress - ExportWTHRToTSV.pas: weathers)
+    CONTPL  CONT_Placements_<Month>_<Year>.tsv  (where each container stands, counted per
+            cell + Location; read by plan_container_places.py. Own prefix so nothing
+            that globs CONT_Export_*.tsv picks it up. Python only so far)
     TERMPL  TERM_Export_<Month>_<Year>_Placements.tsv  (ExportTERMToTSV.pas _Placements;
             the main TERM file and _Quests are tools/export_term_from_esm.py)
     REFR    REFR_Placements_<Month>_<Year>.tsv  (ExportREFRPlacementsToTSV.pas per base:
@@ -4397,6 +4400,42 @@ def exp_refr_placements(esm):
     return out
 
 
+# ------------------------------------------------------------- CONT placements --
+def exp_cont_placements(esm):
+    """CONT_Placements_<Month>_<Year>.tsv - where each container stands,
+    counted per place (not one row per ref: ~70,000 refs would be ~15 MB).
+
+    One row per (container, cell): how many REFRs of that container sit in the
+    cell, its worldspace, the cell's name and the cell's Location. Read by
+    plan_container_places.py: when two rows of one How to Obtain share a
+    container name ("Footlocker 16.6667%" and "Footlocker 1.6667%"), the rarer
+    one is named by where it stands ("Footlocker (Middle Mountain Pitstop)").
+    Test, holding and retired cells are kept here and skipped by the reader.
+    Added 29 Nov 2026 (Apparel Without Plans spot check)."""
+    import esm_refs
+    targets = {r.fid for r in esm.records["CONT"]}
+    refby, refinfo = esm_refs.referenced_by(esm, targets, referrers={"REFR"})
+    allrefs = {rf for v in refby.values() for rf in v if refinfo[rf][0] == "REFR"}
+    pl = _Places(esm, allrefs)
+    head = ("BaseFormID\tBaseEDID\tBaseName\tWorldspaceEDID\tCellEDID\tCellFormID\t"
+            "CellName\tLocationEDID\tLocationName\tCount")
+    out = [head]
+    for r in R.xedit_order(esm, "CONT"):
+        counts = {}
+        for rf in refby.get(r.fid, ()):
+            if refinfo[rf][0] != "REFR":
+                continue
+            we, _wf, ce, cf, cn, le, ln = pl.cols(rf)
+            k = (we, ce, cf, cn, le, ln)
+            counts[k] = counts.get(k, 0) + 1
+        if not counts:
+            continue
+        bf, be, bn = "%08X" % r.fid, cc(r.edid), cc(esm.lstring(r.full))
+        for (we, ce, cf, cn, le, ln), n in sorted(counts.items()):
+            out.append("\t".join([bf, be, bn, we, ce, cf, cn, le, ln, str(n)]))
+    return out
+
+
 # ------------------------------------------------------------- TERM _Placements --
 def _any_edid(esm, fid):
     if not fid:
@@ -6082,6 +6121,7 @@ EXPORTS = {
     "QUST2": (["QUST"], "QUST2_Export", exp_qust2),
     "ALLYDLG": (["QUST"], "ALLYDLG_Export", exp_allydlg),
     "TERMPL": (["TERM"], "TERM_Export", exp_term_placements),
+    "CONTPL": (["CONT"], "CONT_Placements", exp_cont_placements),
     "ALCH": (["ALCH"], "ALCH_Export", exp_alch),
     "ARMO": (["ARMO"], "ARMO_Export", exp_armo),
     "ARMO2": (["ARMO", "OMOD"], "ARMO2_Underarmour", exp_armo2),

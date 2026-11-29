@@ -100,6 +100,7 @@ import plan_subpages        # which page every plan renders on
 import plan_consumables     # Recipe page grouping: Food / Drinks / Alcohol / ...
 import add_armour_groups    # armour page grouping: set -> Mods / Skins
 import plan_quest_guides    # "how to do this quest" under quest routes
+import plan_reward_tiers    # Daily Ops ranks, GMRW-tiered event rewards
 from spawns_engine import sources as ssrc
 # reuse the farming Containers resolver + rate helpers + rng76 wrapper
 import build_farming_used_for as bfu
@@ -122,6 +123,19 @@ def newest(pat, root=None):
 def read_rows(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         yield from csv.DictReader(f, delimiter="\t")
+
+
+_TIERS_CACHE = {}
+def _reward_tiers(rates):
+    """plan_reward_tiers.Tiers for the current export root, built once."""
+    key = TSV
+    if key not in _TIERS_CACHE:
+        try:
+            _TIERS_CACHE[key] = plan_reward_tiers.Tiers(newest, read_rows, rates.res)
+        except Exception as exc:                   # noqa: BLE001 - never fatal
+            print(f"  WARNING: reward tiers unavailable: {exc}", file=sys.stderr)
+            _TIERS_CACHE[key] = None
+    return _TIERS_CACHE[key]
 
 # ── FormID -> signature index (for CNAM created-object classification) ────────
 SIG_EXPORTS = {
@@ -1640,8 +1654,8 @@ def expand_payers(routes, lvli_refs, parent_edid, quest_named, by_name):
         existing[(r.get("route") or "").lower()].add(round(r.get("rate") or 0, 6))
     for r in routes:
         lists = sorted(r.get("_lvli") or ())
-        if r.get("source_type") != "event-quest" or not lists:
-            out.append(r)
+        if r.get("source_type") != "event-quest" or not lists or r.get("_tiered"):
+            out.append(r)        # a tiered label (plan_reward_tiers) already names the payer
             continue
         label = r.get("route") or ""
         head = label.split(" - ", 1)[0].strip()
@@ -2005,6 +2019,15 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
         return by_name
     routes = collapse_routes(routes)
 
+    # Daily Ops chase lists: one row per rank with the list gates applied, and
+    # GMRW-tiered rewards (Project Paradise) named by what decides the tier.
+    # See plan_reward_tiers.
+    if not names_only:
+        _t = _reward_tiers(rates)
+        if _t is not None:
+            routes = plan_reward_tiers.split_ranks(routes, _t, app)
+            routes = plan_reward_tiers.label_gmrw_tiers(routes, _t)
+
     # Same name, different rates: say what differs (tier 2 / tier 3 ...).
     groups = collections.defaultdict(list)
     for r in routes:
@@ -2042,6 +2065,7 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
         # 1.25% — both listed every list either rate came from, and the drop
         # conditions / dead-route checks read the wrong ones.
         own = r.pop("_lvli", None)
+        r.pop("_tiered", None)
         r["lvli"] = sorted(set(own) if own else set(by_name.get(r["route"], ())))
         if r["route"] in quest_named:
             # Named after the quest that pays it out -- lets New Plans file it

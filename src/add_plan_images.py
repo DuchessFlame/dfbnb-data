@@ -123,6 +123,12 @@ def main(argv=None):
 
         stats = plan_images.attach(rows, idx, staged, folder_override=folder,
                                    overrides=overrides)
+        if folder == "apparel-without-plans":
+            # Apparel Without Plans has two pictures a row (folded thumb +
+            # full-body Item Image) and reuses pictures other pages host;
+            # the builder's own pass does both, so an upload shows here too.
+            import build_no_plan_apparel_json as npa
+            npa.attach_apparel_pictures(rows, None)
 
         print(f"[images] {path}: {len(rows)} rows")
         plan_images.report(stats, stream=sys.stdout)
