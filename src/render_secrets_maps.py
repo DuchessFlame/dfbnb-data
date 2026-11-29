@@ -48,6 +48,9 @@ PAGES = {   # slug -> (PC photo folder under .Quests\<classification>, region fo
     "flatwoods-hidden-cache": (os.path.join("Secrets & Easter Eggs", "Flatwoods Hidden Cache"), "The Forest", "Flatwoods Hidden Cache"),
     "watoga-population-signs": (os.path.join("Secrets & Easter Eggs", "Watoga Population Signs"), "Cranberry Bog", "Watoga Population Signs"),
     "survivor-stories-holotapes": (os.path.join("Lifetime Challenges", "Survivor Stories Holotapes"), "The Forest", "Survivor Stories Holotapes"),
+    # 29 Nov 2026: location-layout page (build_collectable_spawns_json.py builds its data). One
+    # close-up only (Duchess): titled Skyline Valley, it also takes in the 2 Vault 96 stashes (Savage Divide).
+    "ranger-stash-locations": (os.path.join("Unmarked Quests", "Ranger Stash Locations"), "Skyline Valley", "Ranger Stash Locations"),
 }
 # Close-up only shows these types (the domes' chains cross the whole map; the close-up is the dome).
 CLOSEUP_ONLY = {s: {"prize"} for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
@@ -70,6 +73,7 @@ LEGEND = {  # per-page legend wording
     "flatwoods-hidden-cache": {"note": "Responder in the fridge (holotape)", "place": "Graveyard behind the church", "prize": "Hidden Cache"},
     "watoga-population-signs": {"prize": "Population signs"},
     "survivor-stories-holotapes": {"note": "Survivor Stories holotapes"},
+    "ranger-stash-locations": {"prize": "Ranger Stash"},
     **{s: {"key": "Key and code steps", "place": "Places to go", "prize": "The dome"}
        for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")},
 }

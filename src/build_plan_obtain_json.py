@@ -101,6 +101,7 @@ import plan_consumables     # Recipe page grouping: Food / Drinks / Alcohol / ..
 import add_armour_groups    # armour page grouping: set -> Mods / Skins
 import plan_quest_guides    # "how to do this quest" under quest routes
 import plan_reward_tiers    # Daily Ops ranks, GMRW-tiered event rewards
+import plan_container_places  # where a same-name container with its own rate stands
 from spawns_engine import sources as ssrc
 # reuse the farming Containers resolver + rate helpers + rng76 wrapper
 import build_farming_used_for as bfu
@@ -123,6 +124,18 @@ def newest(pat, root=None):
 def read_rows(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         yield from csv.DictReader(f, delimiter="\t")
+
+
+_PLACES_CACHE = {}
+def _container_places():
+    """plan_container_places.Places for the current export root, built once."""
+    if TSV not in _PLACES_CACHE:
+        try:
+            _PLACES_CACHE[TSV] = plan_container_places.Places(newest, read_rows)
+        except Exception as exc:                   # noqa: BLE001 - never fatal
+            print(f"  WARNING: container places unavailable: {exc}", file=sys.stderr)
+            _PLACES_CACHE[TSV] = None
+    return _PLACES_CACHE[TSV]
 
 
 _TIERS_CACHE = {}
@@ -1471,7 +1484,11 @@ _CONT_REF_SIGS = None
 
 
 def _cont_flst_only(fid):
-    """True when a CONT's only references are editor form lists."""
+    """True when a CONT's only references are editor form lists - or when
+    nothing references it at all. Moon_Vera_VendorChest (Milepost Zero, "Vera
+    Blue Ridge vendor") has no faction, placement or script on live: no one
+    sells from it, so its stock printed a trader that is not in the game
+    (29 Nov 2026). On PTS the chest is placed, so the PTS build keeps it."""
     global _CONT_REF_SIGS
     if _CONT_REF_SIGS is None:
         _CONT_REF_SIGS = {}
@@ -1487,7 +1504,30 @@ def _cont_flst_only(fid):
                             _CONT_REF_SIGS[row[0].strip().upper()] = {
                                 c.strip().rsplit(":", 1)[-1] for c in row[i + 1:] if c.strip()}
     sigs = _CONT_REF_SIGS.get((fid or "").upper())
-    return bool(sigs) and sigs <= {"FLST"}
+    return sigs is not None and sigs <= {"FLST"}
+
+
+_WORKSHOP_SHOP_CHESTS = None
+
+
+def _workshop_shop_chest(fid):
+    """True for the Fallout 4 settlement-shop chests left in the ESM.
+
+    WorkshopVendorChestClothing01 & co. sit in the holding cell
+    76HoldingCellWorkshop, their merchant factions are used only by the
+    WorkshopParent quest (and some corpse templates), and no shop in
+    Appalachia opens them: there are no settlement shops in Fallout 76.
+    "Workshop Clothing vendor" was printed as a trader on Apparel Without
+    Plans (29 Nov 2026). Read from NPC2_Vendors_*_Factions (Cell_EDID)."""
+    global _WORKSHOP_SHOP_CHESTS
+    if _WORKSHOP_SHOP_CHESTS is None:
+        _WORKSHOP_SHOP_CHESTS = set()
+        f = newest("NPC2_Vendors_*_Factions.tsv")
+        if f:
+            for r in read_rows(f):
+                if (r.get("Cell_EDID") or "").strip().lower() == "76holdingcellworkshop":
+                    _WORKSHOP_SHOP_CHESTS.add((r.get("ContainerBase_FormID") or "").strip().upper())
+    return (fid or "").upper() in _WORKSHOP_SHOP_CHESTS
 
 
 _ACTI_NAMES = None
@@ -1773,12 +1813,16 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
                 # Only containers the game places or spawns (the farming pages
                 # already did this): drops QA_RunOnCondition, the test chests and
                 # other editor-only CONTs that were printed as sources.
-                placed_bases=bfu.live_cont_bases(TSV))
+                placed_bases=bfu.live_cont_bases(TSV), with_bases=True)
         except Exception:
             conts = []
     for c in conts:
         routes.append({"route": c["name"], "source_type": "container",
-                       "rate": round(c["rate"], 10), "rate_display": c["rate_display"]})
+                       "rate": round(c["rate"], 10), "rate_display": c["rate_display"],
+                       "_bases": c.get("bases") or []})
+    # Same-name containers with their own rates: name the rarer ones by where
+    # they stand, drop ones only in test / retired cells (plan_container_places).
+    routes = plan_container_places.label_rows(routes, _container_places())
 
     # 2) Non-container routes — resolve each closure list's rng76 appearance and
     #    name it by the list's own semantic (its leveled-list edid). This keeps
@@ -1932,7 +1976,8 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
             # own rows. "EN05 Uniform Spawn" was printed as a trader (Oct 2026).
             continue
         if bucket == "vendor" and holders and all(
-                rs == "CONT" and _cont_flst_only(rf) for rf, _re, rs in holders):
+                rs == "CONT" and (_cont_flst_only(rf) or _workshop_shop_chest(rf))
+                for rf, _re, rs in holders):
             # A merchant chest nothing in the game places - only an editor
             # form list holds it (WorkshopVendorChestArmor02, a Fallout 4
             # workshop shop): "LLC Workshop Armor vendor" was not a real trader.
@@ -2027,6 +2072,7 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
         if _t is not None:
             routes = plan_reward_tiers.split_ranks(routes, _t, app)
             routes = plan_reward_tiers.label_gmrw_tiers(routes, _t)
+        routes = plan_reward_tiers.merge_sub_rows(routes, c2p)
 
     # Same name, different rates: say what differs (tier 2 / tier 3 ...).
     groups = collections.defaultdict(list)
@@ -2066,6 +2112,7 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
         # conditions / dead-route checks read the wrong ones.
         own = r.pop("_lvli", None)
         r.pop("_tiered", None)
+        r.pop("_bases", None)
         r["lvli"] = sorted(set(own) if own else set(by_name.get(r["route"], ())))
         if r["route"] in quest_named:
             # Named after the quest that pays it out -- lets New Plans file it

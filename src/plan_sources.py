@@ -225,6 +225,12 @@ CONFIRMED_CUT_SOURCE_PATTERNS = (
     # the vault still"), and Steel Reign's BS02_..._V96_... content is live.
     (re.compile(r"^v96_\d|(?:^|_)vaultsystemrewards_v96", re.I),
      "Vault 96 missions", "Vault 96 missions are cut content"),
+    # The Bell Tolls (FF12_*; Duchess, 29 Nov 2026: cut content). Its reward
+    # list FF12_LL_QuestReward_Event_Basic is still held by the FF12 dirt piles,
+    # which stand only in zCUTTESTJOHNV01 / TestOutsource, and printed as
+    # "The Bell Tolls - Event Basic" on Apparel Without Plans.
+    (re.compile(r"^ff12_", re.I),
+     "The Bell Tolls", "The Bell Tolls is cut content"),
     # Milepost Zero (MILE_* - caravans, HQ vendors, Supplies, mystery crates).
     (re.compile(r"(?:^|_)mile\d*_", re.I),
      "Milepost Zero", "Milepost Zero is cut content"),

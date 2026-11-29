@@ -167,6 +167,12 @@ def _humanize(edid):
             except Exception:
                 pass
         return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", tok).strip()
+    # S.C.O.R.E. actor keywords name one enemy: SCORE_IsActor_GeneralZeta is
+    # General Zeta, the Invaders from Beyond boss. Printed as "Only from SCORE
+    # Is Actor General Zeta" on the glowing Fasnacht masks (29 Nov 2026).
+    m = re.match(r"^SCORE_IsActor_?([A-Za-z0-9]+)$", str(edid), re.I)
+    if m:
+        return _words(m.group(1))
     m = re.match(r"^LocTheme_?([A-Za-z0-9]+)$", str(edid))
     if m:
         return f"{_words(m.group(1))}-themed places"

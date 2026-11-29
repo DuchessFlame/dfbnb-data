@@ -877,6 +877,104 @@ def _manifest_entry(data):
             "total": data["total"], "regions": region_counts, "unplaced": len(data["unplaced"])}
 
 
+# ── Ranger Stash Locations (Quests > Unmarked Quests, 29 Nov 2026) ───────────
+# NOT a collectable: an Unmarked Quest page that borrows this location layout
+# (Duchess: "it's still an unmarked quest"). Placements are the committed
+# data/secrets/ranger-stash-locations/stashes.tsv (25 REFRs of CONT
+# Storm_RangerStashBox01_Loot, regions + markers already checked in Mappalachia),
+# so CI needs no Mappalachia DB. One location per stash, so every stash gets its
+# own expand ("Stash 7 - Grindstone Arch"); numbers match the numbered map.
+# Photos and maps are only written once they are on the server
+# (data/server_listing.tsv), so the page never asks for a missing picture.
+RANGER_SLUG = "ranger-stash-locations"
+RANGER_TSV = os.path.join(REPO, "data", "secrets", RANGER_SLUG, "stashes.tsv")
+RANGER_IMG = "guide-images/quests/secrets-and-easter-eggs/ranger-stash-locations/"
+RANGER_META = {
+    "name": "Ranger Stash Locations",
+    "page_title": "Ranger Stash Locations",
+    "category": "Unmarked Quests",
+    "item_word": "stashes",
+    "item_singular": "stash",
+    "track": False,          # no challenge, so no Track line (and no guide fetch)
+}
+
+
+def _server_paths():
+    path = os.path.join(REPO, "data", "server_listing.tsv")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return {ln.split("\t", 1)[0].strip() for ln in fh if ln.strip() and not ln.startswith("#")}
+    except OSError:
+        return set()
+
+
+def build_ranger_set():
+    """Ranger Stash Locations -> collectable_spawns_ranger-stash-locations.json dict + path."""
+    out_path = os.path.join(OUT_DIR, f"collectable_spawns_{RANGER_SLUG}.json")
+    existing_top = load_existing_top(out_path)
+    on_server = _server_paths()
+
+    def hosted(name):
+        rel = RANGER_IMG + name
+        return "/wp-content/uploads/" + rel if rel in on_server else ""
+
+    with open(RANGER_TSV, encoding="utf-8") as fh:
+        rows = list(csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t"))
+    rows.sort(key=lambda r: int(r["n"]))
+    by_region = defaultdict(list)
+    for r in rows:
+        by_region[r["region"]].append(r)
+    regions_out = []
+    for region in sorted(by_region, key=lambda x: re.sub(r"^the\s+", "", x.lower())):
+        locs = []
+        for r in by_region[region]:
+            n = int(r["n"])
+            locs.append({
+                "marker": f"Stash {n} \u2013 {r['marker']}",
+                "spawns": [{
+                    "label": f"Stash {n}",
+                    "map_number": n,
+                    "image_top": hosted(f"ranger-stash-{n:02d}-map.avif"),
+                    "directions": r["directions"],
+                    "image_bottom": hosted(f"ranger-stash-{n:02d}.avif"),
+                }],
+                "refs": [r["ref"]],
+                "coords": [float(r["x"]), float(r["y"]), float(r["z"])],
+            })
+        regions_out.append({"region": region, "locations": locs})
+    region_maps = [{"name": "Skyline Valley", "desc": "Every stash, numbered",
+                    "url": hosted(f"{RANGER_SLUG}-skyline-valley-map.jpg")}]
+    doc = {
+        "_meta": {
+            "generated": datetime.date.today().isoformat(),
+            "source": "data/secrets/ranger-stash-locations/stashes.tsv (SeventySix.esm REFRs + Mappalachia regions/markers)",
+        },
+        "set": RANGER_SLUG,
+        **RANGER_META,
+        "blurb": "",
+        "blurb_quote": existing_top.get("blurb_quote", ""),
+        "full_map": hosted(f"{RANGER_SLUG}-map.jpg"),
+        "numbered_map": hosted(f"{RANGER_SLUG}-map_numbered.jpg"),
+        "region_maps": [m for m in region_maps if m["url"]],
+        "challenges": {"heading": "", "items": []},
+        "total": len(rows),
+        "regions": regions_out,
+        "unplaced": [],
+    }
+    if not doc["region_maps"]:
+        doc.pop("region_maps")
+    return _prune_optional(doc), out_path
+
+
+def build_ranger_only():
+    """Build ONLY Ranger Stash Locations (no Mappalachia), then rebuild the manifest."""
+    os.makedirs(OUT_DIR, exist_ok=True)
+    data, path = build_ranger_set()
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(f"[collectable_spawns] {RANGER_SLUG}: {data['total']} stashes -> {os.path.basename(path)}")
+    _rebuild_manifest_from_docs()
+
+
 def build_graves_only():
     """Build ONLY the grave-sites set (no Mappalachia resolve) and merge its manifest
     entry in place, leaving every other set's JSON and manifest row untouched."""
@@ -959,6 +1057,13 @@ def main():
         print(f"[collectable_spawns] {GRAVE_SLUG}: {gdata['total']} grave sites across "
               f"{len(grc)} region(s) -> {os.path.basename(gpath)}")
 
+    # Ranger Stash Locations (Unmarked Quests) - TSV-sourced, no DB needed.
+    if os.path.exists(RANGER_TSV):
+        rdata, rpath = build_ranger_set()
+        json.dump(rdata, open(rpath, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        manifest_sets.append(_manifest_entry(rdata))
+        print(f"[collectable_spawns] {RANGER_SLUG}: {rdata['total']} stashes -> {os.path.basename(rpath)}")
+
     # TSV-sourced dig-site sets (Treasure Maps locations + U Mine It). Regions are
     # pre-resolved in their committed TSVs, so these build with no Mappalachia DB.
     for slug in DIG_SETS:
@@ -1037,5 +1142,7 @@ if __name__ == "__main__":
         build_graves_only()
     elif "--dig-only" in sys.argv[1:]:
         build_dig_only()
+    elif "--ranger-only" in sys.argv[1:]:
+        build_ranger_only()
     else:
         main()

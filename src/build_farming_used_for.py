@@ -2111,7 +2111,8 @@ def live_cont_bases(data_dir: str) -> Optional[set]:
 
 def container_types(closure, targets: set, appearance, cont_names: Dict[str, str],
                     lvli_refs: Dict[str, Any], parent_edid: Dict[str, Any],
-                    placed_bases: Optional[set] = None) -> List[Dict[str, Any]]:
+                    placed_bases: Optional[set] = None,
+                    with_bases: bool = False) -> List[Dict[str, Any]]:
     """The Containers type+rate list. REUSABLE across families (farming / meat /
     drinks): `appearance(list_id, targets) -> float` is the family's rng76
     appearance-probability callable. Distinct rates under one name are kept as
@@ -2123,6 +2124,9 @@ def container_types(closure, targets: set, appearance, cont_names: Dict[str, str
     the fallback."""
     from spawns_engine.classify import farming_classify as _classify  # lazy (avoid import cycle)
     by_name: Dict[str, Dict[float, float]] = {}
+    # CONT FormIDs behind each (name, rate) row, so a page can say WHERE a
+    # same-name container with its own rate sits (plan_container_places).
+    bases_of: Dict[tuple, set] = {}
     for L in closure:
         refs = lvli_refs.get(L) or lvli_refs.get(str(L).upper()) or ()
         via = parent_edid.get(L, "")
@@ -2142,19 +2146,23 @@ def container_types(closure, targets: set, appearance, cont_names: Dict[str, str
                 continue
             nm = cont_names.get((rf or "").upper())
             if nm:
-                names.append(nm)
+                names.append((nm, (rf or "").upper().zfill(8)))
         if not names:
             continue
         rate = appearance(L, targets)
         if not rate or rate <= 0:
             continue
         key = round(rate, 6)            # 4-decimal % granularity (rate_format)
-        for nm in names:
+        for nm, bf in names:
             by_name.setdefault(nm, {})[key] = rate
+            bases_of.setdefault((nm, key), set()).add(bf)
     types = []
     for nm, rate_map in by_name.items():
-        for rr in rate_map.values():
-            types.append({"name": nm, "rate": rr, "rate_display": _fmt_rate(rr)})
+        for key, rr in rate_map.items():
+            t = {"name": nm, "rate": rr, "rate_display": _fmt_rate(rr)}
+            if with_bases:          # plan pages only; farming JSON stays as it was
+                t["bases"] = sorted(bases_of.get((nm, key), ()))
+            types.append(t)
     types.sort(key=lambda t: (-t["rate"], t["name"].lower()))
     return types
 

@@ -206,3 +206,31 @@ def label_gmrw_tiers(routes, tiers):
             r["route"] = f"{base} ({w})"
             r["_tiered"] = True        # expand_payers keeps this label
     return routes
+
+
+def merge_sub_rows(routes, c2p):
+    """"Event: Fasnacht Day" 3% and "Event: Fasnacht Day - Headwear" 3% are one
+    reward: the Headwear list sits inside the Fasnacht reward list (and the
+    event's script hands it out too). Two rows read like two chances. A row
+    named "<other row> - <words>" at the same rate, whose lists all sit inside
+    that row's lists, folds into it (29 Nov 2026)."""
+    by_label = {}
+    for r in routes:
+        by_label.setdefault(r["route"], []).append(r)
+    out, gone = [], set()
+    for r in routes:
+        m = re.match(r"^(.*\S)\s+-\s+[^-]+$", r["route"])
+        lists = r.get("_lvli") or ()
+        if m and lists:
+            for p in by_label.get(m.group(1), ()):
+                if (p is not r and p.get("source_type") == r.get("source_type")
+                        and round(p.get("rate") or 0, 6) == round(r.get("rate") or 0, 6)
+                        and p.get("_lvli")
+                        and all(set(c2p.get(str(L).upper(), ())) & {str(x).upper() for x in p["_lvli"]}
+                                for L in lists)):
+                    p["_lvli"] = set(p["_lvli"]) | set(lists)
+                    gone.add(id(r))
+                    break
+        if id(r) not in gone:
+            out.append(r)
+    return out
