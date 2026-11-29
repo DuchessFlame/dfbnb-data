@@ -1,0 +1,169 @@
+{
+ "_meta": {
+  "page": "/df/calculators/hud-colour-calculator/",
+  "channel": "live",
+  "built": "2026-11-29",
+  "sources": [
+   "HUDCOL_Export_November_2026.tsv"
+  ]
+ },
+ "slider": {
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.05,
+  "presses": 20
+ },
+ "pipboyTooltip": "This setting will affect both the Pip-Boy and terminal screen colors.",
+ "groups": [
+  {
+   "id": "hud",
+   "name": "HUD",
+   "sliders": [
+    {
+     "ch": "R",
+     "label": "HUD Color R",
+     "ini": "iHUDColorR",
+     "section": "Interface",
+     "scale": 255,
+     "default": 18
+    },
+    {
+     "ch": "G",
+     "label": "HUD Color G",
+     "ini": "iHUDColorG",
+     "section": "Interface",
+     "scale": 255,
+     "default": 255
+    },
+    {
+     "ch": "B",
+     "label": "HUD Color B",
+     "ini": "iHUDColorB",
+     "section": "Interface",
+     "scale": 255,
+     "default": 21
+    }
+   ]
+  },
+  {
+   "id": "pipboy",
+   "name": "Pip-Boy",
+   "sliders": [
+    {
+     "ch": "R",
+     "label": "Pip-Boy Color R",
+     "ini": "fPipboyEffectColorR",
+     "section": "Pipboy",
+     "scale": 1,
+     "default": 0.1
+    },
+    {
+     "ch": "G",
+     "label": "Pip-Boy Color G",
+     "ini": "fPipboyEffectColorG",
+     "section": "Pipboy",
+     "scale": 1,
+     "default": 1.0
+    },
+    {
+     "ch": "B",
+     "label": "Pip-Boy Color B",
+     "ini": "fPipboyEffectColorB",
+     "section": "Pipboy",
+     "scale": 1,
+     "default": 0.5
+    }
+   ]
+  },
+  {
+   "id": "quickboy",
+   "name": "Quick-Boy",
+   "sliders": [
+    {
+     "ch": "R",
+     "label": "Quick-Boy Color R",
+     "ini": "fQuickBoyEffectColorR",
+     "section": "Pipboy",
+     "scale": 1,
+     "default": 0.97
+    },
+    {
+     "ch": "G",
+     "label": "Quick-Boy Color G",
+     "ini": "fQuickBoyEffectColorG",
+     "section": "Pipboy",
+     "scale": 1,
+     "default": 0.95
+    },
+    {
+     "ch": "B",
+     "label": "Quick-Boy Color B",
+     "ini": "fQuickBoyEffectColorB",
+     "section": "Pipboy",
+     "scale": 1,
+     "default": 0.72
+    }
+   ]
+  },
+  {
+   "id": "notetext",
+   "name": "Note View Text",
+   "sliders": [
+    {
+     "ch": "R",
+     "label": "Alternative Note View Color R",
+     "ini": "",
+     "section": "",
+     "scale": 1,
+     "default": null
+    },
+    {
+     "ch": "G",
+     "label": "Alternative Note View Color G",
+     "ini": "",
+     "section": "",
+     "scale": 1,
+     "default": null
+    },
+    {
+     "ch": "B",
+     "label": "Alternative Note View Color B",
+     "ini": "",
+     "section": "",
+     "scale": 1,
+     "default": null
+    }
+   ]
+  },
+  {
+   "id": "notebg",
+   "name": "Note View Background",
+   "sliders": [
+    {
+     "ch": "R",
+     "label": "Alternative Note View Background Color R",
+     "ini": "",
+     "section": "",
+     "scale": 1,
+     "default": null
+    },
+    {
+     "ch": "G",
+     "label": "Alternative Note View Background Color G",
+     "ini": "",
+     "section": "",
+     "scale": 1,
+     "default": null
+    },
+    {
+     "ch": "B",
+     "label": "Alternative Note View Background Color B",
+     "ini": "",
+     "section": "",
+     "scale": 1,
+     "default": null
+    }
+   ]
+  }
+ ]
+}

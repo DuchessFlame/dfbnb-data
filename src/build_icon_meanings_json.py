@@ -270,6 +270,7 @@ def hud_page(refs, pet_icons=None):
             "Your world pet is earning bonus Pet XP.",
             ["Shows on your HUD with your other effect squares, and in the Pip-Boy Effects list, after you log in and bring out a pet each day.",
              "On the HUD it shows as a grey square with a sleeping pet on it.",
+             "Your pet isn't asleep: it still follows you, fights and runs around as normal. The name means it starts each day well rested, like the Well Rested bonus from sleeping in a bed.",
              "Lasts 4 hours of pet time. The timer pauses while no pet is out and resets with the daily challenges."],
             E("WorldPets_UI_Icon_WellRestedBuff"))]
           if rested_own_icon else

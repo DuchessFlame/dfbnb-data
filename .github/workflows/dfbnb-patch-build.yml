@@ -922,6 +922,11 @@ jobs:
       - name: Build Ammo Converter JSON
         run: python src/build_ammo_converter_json.py
 
+      # --- HUD COLOUR CALCULATOR (DF Calculators; Kat 29 Nov 2026) ---
+      # Reads the newest HUDCOL_Export (tools/export_hud_colour_from_game.py, run on the PC).
+      - name: Build HUD Colour Calculator JSON
+        run: python src/build_hud_colour_json.py
+
       # --- ICON MEANINGS (HUD / CAMP / Awareness Bar pages) ---
       # Re-run every patch: the skull list comes from the NPC exports, and the Hideout
       # crosshair entry switches itself on when the Hideout "Marked" keyword is in the files.
