@@ -71,10 +71,11 @@
      "category_label": "Weapon (physical plan)",
      "obtain_routes": [
       {
-       "route": "Daily Ops - Chase",
+       "route": "Daily Ops - Elder rank (cleared in 8:00 or less)",
        "source_type": "event-quest",
-       "rate": 0.0115853659,
-       "rate_display": "1.1585%",
+       "rate": 0.0133023743,
+       "rate_display": "1.3302%",
+       "rank": "Elder",
        "lvli": [
         "005CB9FF",
         "005DBD0D",
@@ -96,6 +97,35 @@
        "kind": "enemy",
        "conditions": [
         "Stops dropping once you learn it"
+       ]
+      },
+      {
+       "route": "Daily Ops - Paladin rank (cleared in 12:00 or less)",
+       "source_type": "event-quest",
+       "rate": 0.0017371338,
+       "rate_display": "0.1737%",
+       "rank": "Paladin",
+       "lvli": [
+        "005CB9FF",
+        "005DBD0F"
+       ],
+       "kind": "event",
+       "conditions": [
+        "Level 50 and above"
+       ]
+      },
+      {
+       "route": "Daily Ops - Knight rank (cleared in 16:00 or less)",
+       "source_type": "event-quest",
+       "rate": 0.0005792683,
+       "rate_display": "0.0579%",
+       "rank": "Knight",
+       "lvli": [
+        "005CB9FF"
+       ],
+       "kind": "event",
+       "conditions": [
+        "Level 50 and above"
        ]
       }
      ],
@@ -128,7 +158,9 @@
       {
        "label": "Events & Activities",
        "routes": [
-        0
+        0,
+        2,
+        3
        ]
       }
      ],
@@ -156,14 +188,44 @@
      "category_label": "Weapon Mod / Paint",
      "obtain_routes": [
       {
-       "route": "Daily Ops - Chase",
+       "route": "Daily Ops - Elder rank (cleared in 8:00 or less)",
        "source_type": "event-quest",
-       "rate": 0.0115853659,
-       "rate_display": "1.1585%",
+       "rate": 0.0133023743,
+       "rate_display": "1.3302%",
+       "rank": "Elder",
        "lvli": [
         "005CB9FF",
         "005DBD0D",
         "005DBD0F"
+       ],
+       "kind": "event",
+       "conditions": [
+        "Level 50 and above"
+       ]
+      },
+      {
+       "route": "Daily Ops - Paladin rank (cleared in 12:00 or less)",
+       "source_type": "event-quest",
+       "rate": 0.0017371338,
+       "rate_display": "0.1737%",
+       "rank": "Paladin",
+       "lvli": [
+        "005CB9FF",
+        "005DBD0F"
+       ],
+       "kind": "event",
+       "conditions": [
+        "Level 50 and above"
+       ]
+      },
+      {
+       "route": "Daily Ops - Knight rank (cleared in 16:00 or less)",
+       "source_type": "event-quest",
+       "rate": 0.0005792683,
+       "rate_display": "0.0579%",
+       "rank": "Knight",
+       "lvli": [
+        "005CB9FF"
        ],
        "kind": "event",
        "conditions": [
@@ -194,7 +256,9 @@
       {
        "label": "Events & Activities",
        "routes": [
-        0
+        0,
+        1,
+        2
        ]
       }
      ],
@@ -349,14 +413,44 @@
      "category_label": "Weapon Mod / Paint",
      "obtain_routes": [
       {
-       "route": "Daily Ops - Chase",
+       "route": "Daily Ops - Elder rank (cleared in 8:00 or less)",
        "source_type": "event-quest",
-       "rate": 0.0043103448,
-       "rate_display": "0.431%",
+       "rate": 0.0049540172,
+       "rate_display": "0.4954%",
+       "rank": "Elder",
        "lvli": [
         "005CB9FF",
         "005DBD0D",
         "005DBD0F"
+       ],
+       "kind": "event",
+       "conditions": [
+        "Level 49 and below"
+       ]
+      },
+      {
+       "route": "Daily Ops - Paladin rank (cleared in 12:00 or less)",
+       "source_type": "event-quest",
+       "rate": 0.0006464588,
+       "rate_display": "0.0646%",
+       "rank": "Paladin",
+       "lvli": [
+        "005CB9FF",
+        "005DBD0F"
+       ],
+       "kind": "event",
+       "conditions": [
+        "Level 49 and below"
+       ]
+      },
+      {
+       "route": "Daily Ops - Knight rank (cleared in 16:00 or less)",
+       "source_type": "event-quest",
+       "rate": 0.0002155172,
+       "rate_display": "0.0216%",
+       "rank": "Knight",
+       "lvli": [
+        "005CB9FF"
        ],
        "kind": "event",
        "conditions": [
@@ -387,7 +481,9 @@
       {
        "label": "Events & Activities",
        "routes": [
-        0
+        0,
+        1,
+        2
        ]
       }
      ],
@@ -718,7 +814,7 @@
   }
  ],
  "_meta": {
-  "built": "2026-11-29T10:54:30Z",
+  "built": "2026-11-29T14:34:25Z",
   "master": "plan_master.json"
  }
 }
