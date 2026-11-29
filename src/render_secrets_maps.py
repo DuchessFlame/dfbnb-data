@@ -43,6 +43,10 @@ PAGES = {   # slug -> (PC photo folder under .Quests\<classification>, region fo
     "enola-walker-holotapes": (os.path.join("Unmarked Quests", "Enola Walker Holotapes"), "Cranberry Bog", "Enola Walker Holotapes"),
     "reubens-key": (os.path.join("Misc Quests", "Reubens Key"), "The Forest", "Reuben's Key"),
     "duchess-stash": (os.path.join("Misc Quests", "Duchess's Stash"), "The Ash Heap", "Duchess's Stash"),
+    "mjolnir": (os.path.join("Secrets & Easter Eggs", "Mjolnir"), "Skyline Valley", "Mjölnir"),
+    "ng-17-tower-lightning": (os.path.join("Secrets & Easter Eggs", "NG-17 Tower"), "Skyline Valley", "Big Meadows Gas Well Tower (NG-17)"),
+    "flatwoods-hidden-cache": (os.path.join("Secrets & Easter Eggs", "Flatwoods Hidden Cache"), "The Forest", "Flatwoods Hidden Cache"),
+    "watoga-population-signs": (os.path.join("Secrets & Easter Eggs", "Watoga Population Signs"), "Cranberry Bog", "Watoga Population Signs"),
 }
 # Close-up only shows these types (the domes' chains cross the whole map; the close-up is the dome).
 CLOSEUP_ONLY = {s: {"prize"} for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
@@ -60,6 +64,10 @@ LEGEND = {  # per-page legend wording
     "enola-walker-holotapes": {"note": "Holotape", "prize": "Glassed Cavern (Part 6 + backpack)"},
     "reubens-key": {"key": "Reuben's Safe Key", "prize": "Shelters Claim Center (the safe)"},
     "duchess-stash": {"note": "Case Notes: Duchess", "place": "Mailboxes with a chalk X", "prize": "Duchess's Stash"},
+    "mjolnir": {"prize": "Lightning spot (Mjölnir in a nuked storm)"},
+    "ng-17-tower-lightning": {"prize": "Lightning strike point", "place": "Extractor tower", "note": "\"Orders\" note (top of the tower)"},
+    "flatwoods-hidden-cache": {"note": "Responder in the fridge (holotape)", "place": "Graveyard behind the church", "prize": "Hidden Cache"},
+    "watoga-population-signs": {"prize": "Population signs"},
     **{s: {"key": "Key and code steps", "place": "Places to go", "prize": "The dome"}
        for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")},
 }

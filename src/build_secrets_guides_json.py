@@ -37,7 +37,11 @@ PAGES = ["pioneer-treasure-hunt", "dustys-treasure-hunt", "odd-looking-rock",
          "vault-51-keycards",   # Unmarked Quests page, 28 Nov 2026 (same template)
          "enola-walker-holotapes",   # Unmarked Quests page, 28 Nov 2026
          "reubens-key",   # Misc Quests page, 28 Nov 2026
-         "duchess-stash"]   # Misc Quests page, 29 Nov 2026
+         "duchess-stash",   # Misc Quests page, 29 Nov 2026
+         "mjolnir",   # Secrets & Easter Eggs page, 29 Nov 2026
+         "ng-17-tower-lightning",   # Secrets & Easter Eggs page, 29 Nov 2026
+         "flatwoods-hidden-cache",   # Secrets & Easter Eggs page, 29 Nov 2026
+         "watoga-population-signs"]   # Secrets & Easter Eggs page, 29 Nov 2026
 IMG = "/wp-content/uploads/guide-images/quests/secrets-and-easter-eggs/{slug}/"
 # The four TNT dome pages share one folder (Duchess made it 28 Nov 2026); names carry dome-N-.
 IMG_FOR = {s: "/wp-content/uploads/guide-images/quests/tnt-dome-keys/"
