@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-29T10:22:45.255536+00:00",
+  "generated": "2026-11-29T14:03:30.331972+00:00",
   "count": 51,
   "slots": [
     "ap_armor_Lining",
@@ -22457,14 +22457,44 @@
           "category_label": "Apparel (physical plan)",
           "obtain_routes": [
             {
-              "route": "Daily Ops - Chase",
+              "route": "Daily Ops - Elder rank (cleared in 8:00 or less)",
               "source_type": "event-quest",
-              "rate": 0.0163793103,
-              "rate_display": "1.6379%",
+              "rate": 0.0187946452,
+              "rate_display": "1.8795%",
+              "rank": "Elder",
               "lvli": [
                 "005CB9FF",
                 "005DBD0D",
                 "005DBD0F"
+              ],
+              "kind": "event",
+              "conditions": [
+                "Level 50 and above"
+              ]
+            },
+            {
+              "route": "Daily Ops - Paladin rank (cleared in 12:00 or less)",
+              "source_type": "event-quest",
+              "rate": 0.0024555551,
+              "rate_display": "0.2456%",
+              "rank": "Paladin",
+              "lvli": [
+                "005CB9FF",
+                "005DBD0F"
+              ],
+              "kind": "event",
+              "conditions": [
+                "Level 50 and above"
+              ]
+            },
+            {
+              "route": "Daily Ops - Knight rank (cleared in 16:00 or less)",
+              "source_type": "event-quest",
+              "rate": 0.0008189655,
+              "rate_display": "0.0819%",
+              "rank": "Knight",
+              "lvli": [
+                "005CB9FF"
               ],
               "kind": "event",
               "conditions": [
@@ -22823,7 +22853,9 @@
             {
               "label": "Events & Activities",
               "routes": [
-                0
+                0,
+                1,
+                2
               ]
             }
           ],
