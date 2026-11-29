@@ -26,6 +26,16 @@ PICTURES (Duchess's rule: transparent store icon for items)
     after the entry's WorldPets_Img_* keyword, in pets/world-pets/pet-leveling-images/.
   Every item also carries imageFallback = its wpimg picture.
 
+"ALREADY OWN THIS?" CAPS LINE (Duchess, 30 Nov 2026 - Mia #1179)
+  Pet levels are per species and account-wide, so you can't earn the same level reward
+  twice. The alt reward (+N Caps, "... already claimed") only matters when the unlock
+  can also come from somewhere else. other_sources() reads SeventySix.esm (esm_refs,
+  xEdit's Referenced By) for every record that grants the ENTM, or the title / icon /
+  recipe it unlocks, apart from its own WorldPets_LvReward_* record. alt.otherSources
+  lists them; the page shows the Caps line only when that list isn't empty, so the line
+  comes back by itself if a patch adds another source. No ESM found -> the previous
+  build's otherSources are kept (pass --esm-data <...\Data> to point at the game).
+
 LIVE vs PTS: when a channel has no PGTR export (World Pets not live yet) the JSON is
 written with species = [] and the renderer falls back to the PTS file.
 """
@@ -109,9 +119,57 @@ def wpimg_name(kw):
     return "wpimg" + n
 
 
+def esm_data_dir(pts, given=None):
+    """The game's Data folder for this channel (SeventySix.esm), or None."""
+    game = "Fallout 76 Playtest" if pts else "Fallout76"
+    for d in (given, os.environ.get("DFBNB_ESM_DATA"),
+              "D:/steamlibrary/steamapps/common/%s/Data" % game,
+              os.path.expanduser("~/mnt/%s/Data" % game)):
+        if d and os.path.isfile(os.path.join(d, "SeventySix.esm")):
+            return d
+    return None
+
+
+# Records that point at an entitlement without giving it to you.
+NOT_A_SOURCE = {"FLST"}            # e.g. Workshop_PTSEntitlementWhitelist
+UNLOCKED_BY_ENTM = {"COBJ", "PLYT", "AVTR"}   # what the entitlement unlocks
+
+
+def other_sources(data_dir, ent_reward):
+    """{ENTM FormID (hex): ["SIG EDID", ...]} - every record that also gives the unlock.
+    ent_reward: {ENTM FormID (hex): its own GMRW WorldPets_LvReward EDID}."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import esm_reader  # noqa: E402
+    import esm_refs  # noqa: E402
+    esm = esm_reader.Esm(data_dir, ["ENTM"])
+    ents = {int(k, 16): v for k, v in ent_reward.items()}
+    refs, info = esm_refs.referenced_by(esm, set(ents))
+    unlocked = {f: [r for r in refs.get(f, []) if info[r][0] in UNLOCKED_BY_ENTM] for f in ents}
+    all_unl = {r for v in unlocked.values() for r in v}
+    refs2, info2 = esm_refs.referenced_by(esm, all_unl) if all_unl else ({}, {})
+    out = {}
+    for f, own in ents.items():
+        found = []
+        for r in refs.get(f, []):
+            sig, edid = info[r][0], info[r][1]
+            if sig in NOT_A_SOURCE or sig in UNLOCKED_BY_ENTM or edid == own:
+                continue
+            found.append("%s %s" % (sig, edid))
+        mine = set(unlocked[f])
+        for u in mine:
+            for r in refs2.get(u, []):
+                sig, edid = info2[r][0], info2[r][1]
+                if r == f or r in mine or sig in NOT_A_SOURCE:
+                    continue   # its own entitlement / its own sibling recipes
+                found.append("%s %s (gives %s)" % (sig, edid, info[u][1]))
+        out["%08X" % f] = sorted(set(found))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--pts", action="store_true")
+    ap.add_argument("--esm-data", help="the game's Data folder (SeventySix.esm) for this channel")
     a = ap.parse_args(argv)
     ch = "pts" if a.pts else "live"
     out = os.path.join(ROOT, "dist", "pts" if a.pts else "", "world_pet_rewards.json")
@@ -197,7 +255,46 @@ def main(argv=None):
             })
         items.sort(key=lambda x: x["level"])
         doc["species"].append({"key": key, "name": name, "track": track, "items": items})
+    mark_other_sources(doc, out, esm_data_dir(a.pts, a.esm_data))
     return write(out, doc)
+
+
+def mark_other_sources(doc, out, data_dir):
+    """alt.otherSources on every item with an alt reward (see the header)."""
+    with_alt = [it for s in doc["species"] for it in s["items"] if it.get("alt")]
+    ent_reward = {}
+    for it in with_alt:
+        e = [r for r in it["records"] if r["label"].startswith("Entitlement")]
+        g = [r for r in it["records"] if r["label"].startswith("Reward (GMRW)")]
+        if e:
+            ent_reward[e[0]["formid"]] = g[0]["edid"] if g else ""
+    found = None
+    if data_dir and ent_reward:
+        try:
+            found = other_sources(data_dir, ent_reward)
+            print("[world_pet_rewards] other sources checked in %s" % data_dir)
+        except Exception as ex:  # noqa: BLE001
+            print("[world_pet_rewards] WARNING: ESM check failed (%s) - keeping the last build's otherSources" % ex)
+    if found is None:
+        old = {}
+        try:
+            for s in json.load(open(out, encoding="utf-8")).get("species", []):
+                for it in s.get("items", []):
+                    if it.get("alt") and "otherSources" in it["alt"]:
+                        old[it["id"]] = it["alt"]["otherSources"]
+        except (OSError, ValueError):
+            pass
+        if not data_dir:
+            print("[world_pet_rewards] WARNING: no SeventySix.esm found - keeping the last build's otherSources")
+    n = 0
+    for it in with_alt:
+        e = [r for r in it["records"] if r["label"].startswith("Entitlement")]
+        if found is not None:
+            it["alt"]["otherSources"] = found.get(e[0]["formid"], []) if e else []
+        else:
+            it["alt"]["otherSources"] = old.get(it["id"], [])
+        n += bool(it["alt"]["otherSources"])
+    print("[world_pet_rewards] %d of %d alt rewards have another source" % (n, len(with_alt)))
 
 
 def write(path, doc):
