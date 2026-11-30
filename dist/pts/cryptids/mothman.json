@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "source": "Game-file exports (KYWD/NPC/LVLI) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -8,7 +8,6 @@
    }
   ],
   "source_totals": {
-   "ambush": 1,
    "placement": 31
   },
   "unresolved": {},
@@ -19,7 +18,7 @@
  "name": "Mothman",
  "page_title": "Cryptids - Mothman",
  "url": "/df/cryptids/mothman/",
- "blurb": "The Mothman in Fallout 76 — 21 NPC variants, 32 known spawn points, 12647 possible drops.",
+ "blurb": "The Mothman in Fallout 76 — 21 NPC variants, 31 known spawn points, 12647 possible drops.",
  "npc_summary": {
   "npc_count": 21,
   "level_min": 30,
@@ -901,35 +900,21 @@
      },
      {
       "marker": "Point Pleasant",
-      "count": 2,
+      "count": 1,
       "sources": {
-       "ambush": 1,
        "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "59A615",
-       "62FD84"
+       "59A615"
       ],
       "coords": [
-       -177264.7,
-       74309.6
+       -177542.6,
+       73077.1
       ],
       "spawns": [
-       {
-        "label": "Mothman ambush",
-        "ref": "62FD84",
-        "source_type": "ambush",
-        "coords": [
-         -177264.7,
-         74309.6
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
        {
         "label": "Mothman spawn",
         "ref": "59A615",
@@ -944,11 +929,6 @@
        }
       ],
       "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
-       },
        {
         "label": "static spawn",
         "count": 1,
@@ -1528,7 +1508,7 @@
    }
   ],
   "total_markers": 30,
-  "total_placements": 32
+  "total_placements": 31
  },
  "chance_spawns": {
   "locations": [
@@ -3745,6 +3725,19 @@
     ]
    },
    {
+    "marker": "Point Pleasant",
+    "region": "Forest",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Wise Mothman"
+    ],
+    "count": 1,
+    "refs": [
+     "627819"
+    ]
+   },
+   {
     "marker": "Poseidon Power Substation PX-01",
     "region": "Forest",
     "chance_value": null,
@@ -4962,7 +4955,7 @@
     ]
    }
   ],
-  "total": 250,
+  "total": 251,
   "note": "These are NIGHT spawns — the Mothman only spawns here at night (the game's IsTimeSpanAnyNight check). At each of these strange encounter spots the game picks the Mothman or the Flatwoods Monster first, so it is about 2.5%. During the Legend of the Mothman spotlight the chance goes up, day or night."
  }
 }
