@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated": "2026-11-29T21:30:18.520753+00:00",
-  "isPts": false,
+  "generated": "2026-11-30T00:02:01.939904+00:00",
+  "isPts": true,
   "source": {
     "base": "dist/challenges/challenges.json",
-    "gmrwTsv": "GMRW_Export_November_2026.tsv",
+    "gmrwTsv": "GMRW_Export_October_2026.tsv",
     "overlay": "src/fishing_challenges_checklist_rewards.json"
   },
   "page": {
@@ -847,7 +847,7 @@
       "label": "Lifetime",
       "blurb": "",
       "trackable": true,
-      "count": 48,
+      "count": 45,
       "track_ids": [
         "Challenge_Lifetime_Fishing_Progress_01_META",
         "Challenge_Lifetime_Fishing_Progress_02_META",
@@ -878,9 +878,6 @@
         "Challenge_Lifetime_Fishing_SeasonalFish_Fall_Any",
         "Challenge_Lifetime_Fishing_SeasonalFish_Fall_LocalLegend",
         "Challenge_Lifetime_Fishing_SeasonalFish_Fall_Any_02",
-        "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any",
-        "Challenge_Lifetime_Fishing_SeasonalFish_Winter_LocalLegend",
-        "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any_02",
         "Challenge_Lifetime_Fishing_SeasonalFish_AllSeasons_META",
         "Challenge_Lifetime_Fishing_Any_LocalLegend",
         "Challenge_Lifetime_Fishing_LocalLegend_01",
@@ -1178,7 +1175,7 @@
           "reward": "Plan: Makeshift Rod; Plan: Makeshift Rod Replica",
           "reward_source": "cobj",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/MakeshiftRod.avif",
+          "image_url": "/wp-content/uploads/guide-images/fishing/rods-bobbers-float-skins/Bicycle.avif",
           "conditions_display": [
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1"
           ],
@@ -1504,7 +1501,7 @@
         {
           "form_id": "008006DD",
           "edid": "Challenge_Lifetime_Fishing_Axolotls_META",
-          "name": "Catch All Monthly Axolotls",
+          "name": "Catch All Axolotls",
           "required": 12,
           "counter": "",
           "type_label": "META",
@@ -1644,7 +1641,7 @@
           "reward": "Plan: Spicy Eelgrass Soup",
           "reward_source": "cobj",
           "reward_desc": "",
-          "image_url": "",
+          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/SpicyEelgrassSoup.avif",
           "conditions_display": [
             "Target.GetIsID(Sludge Eye [ALCH:008EFCA6]) = 1"
           ],
@@ -1677,88 +1674,6 @@
           "image_url": "",
           "conditions_display": [
             "Target.HasKeyword(Fishing_FishType_Seasonal_Fall [KYWD:008B3D60]) = 1"
-          ],
-          "is_meta": false,
-          "is_sub": false,
-          "children": [],
-          "guides": [
-            {
-              "title": "Seasonal Fish Guide",
-              "url": "/df/fishing/seasonal-fish-guide/"
-            }
-          ],
-          "trackable": true
-        },
-        {
-          "form_id": "0094305B",
-          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any",
-          "name": "Catch A Winter Seasonal Fish",
-          "required": 1,
-          "counter": "Fish Caught",
-          "type_label": "Lifetime",
-          "group_key": "lifetime",
-          "reward": "Title: Fireside",
-          "reward_source": "cobj",
-          "reward_desc": "",
-          "image_url": "",
-          "conditions_display": [
-            "Target.HasKeyword(Fishing_FishType_Seasonal_Winter [KYWD:008B3D61]) = 1"
-          ],
-          "is_meta": false,
-          "is_sub": false,
-          "children": [],
-          "guides": [
-            {
-              "title": "Seasonal Fish Guide",
-              "url": "/df/fishing/seasonal-fish-guide/"
-            }
-          ],
-          "trackable": true
-        },
-        {
-          "form_id": "0094305D",
-          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_LocalLegend",
-          "name": "Catch Winter Seasonal Local Legend: \"Fastenfisch\"",
-          "required": 1,
-          "counter": "Fish Caught",
-          "type_label": "Lifetime",
-          "group_key": "lifetime",
-          "reward": "Plan: Fish Sauce",
-          "reward_source": "cobj",
-          "reward_desc": "",
-          "image_url": "",
-          "conditions_display": [
-            "Target.GetIsID(Fastenfisch [ALCH:00921E4B]) = 1"
-          ],
-          "is_meta": false,
-          "is_sub": false,
-          "children": [],
-          "guides": [
-            {
-              "title": "Seasonal Fish Guide",
-              "url": "/df/fishing/seasonal-fish-guide/"
-            },
-            {
-              "title": "Local Legends Guide",
-              "url": "/df/fishing/local-legends-guide/"
-            }
-          ],
-          "trackable": true
-        },
-        {
-          "form_id": "0094305C",
-          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any_02",
-          "name": "Catch Winter Seasonal Fish",
-          "required": 15,
-          "counter": "Fish Caught",
-          "type_label": "Lifetime",
-          "group_key": "lifetime",
-          "reward": "Title: Icy",
-          "reward_source": "cobj",
-          "reward_desc": "",
-          "image_url": "",
-          "conditions_display": [
-            "Target.HasKeyword(Fishing_FishType_Seasonal_Winter [KYWD:008B3D61]) = 1"
           ],
           "is_meta": false,
           "is_sub": false,
@@ -1910,7 +1825,7 @@
           "reward": "20x Bait - Superb",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Superb_Bait.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_superbait.avif",
           "conditions_display": [
             "Target.GetIsID(Hocking Hill Hellion [ALCH:0085A4F6]) = 1"
           ],
@@ -1940,7 +1855,7 @@
           "reward": "10x Bait - Common",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/FO76_Misc_Bait_-_Common.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_commonbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -1976,7 +1891,7 @@
           "reward": "10x Bait - Improved",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Score_utility_improvedbait_l.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_improvedbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2009,7 +1924,7 @@
           "reward": "10x Bait - Common",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/FO76_Misc_Bait_-_Common.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_commonbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2042,7 +1957,7 @@
           "reward": "5x Bait - Improved",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Score_utility_improvedbait_l.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_improvedbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2075,7 +1990,7 @@
           "reward": "5x Bait - Superb",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Superb_Bait.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_superbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2108,7 +2023,7 @@
           "reward": "3x Bait - Improved",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Score_utility_improvedbait_l.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_improvedbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2141,7 +2056,7 @@
           "reward": "3x Bait - Improved",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Score_utility_improvedbait_l.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_improvedbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2175,7 +2090,7 @@
           "reward": "3x Bait - Improved",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Score_utility_improvedbait_l.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_improvedbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",
@@ -2209,7 +2124,7 @@
           "reward": "5x Bait - Superb",
           "reward_source": "gmrw",
           "reward_desc": "",
-          "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/Superb_Bait.webp",
+          "image_url": "/wp-content/uploads/season_images/utility/score_utility_superbait.avif",
           "conditions_display": [
             "Target.HasKeyword(ObjectTypeFish [KYWD:007ABE8A]) = 1",
             "Target.HasKeyword(Fishing_FishType_Glowing [KYWD:007BC5EB]) = 1",

@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-11-29 from the server listing of 2026-11-29T01:53:40Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-11-29 from the server listing of 2026-11-29T13:35:12Z.
 
-**3307 items have no picture on the server**: 342 are already on your computer and just need uploading, 2965 need art found (7198 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**3295 items have no picture on the server**: 342 are already on your computer and just need uploading, 2953 need art found (7186 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -694,13 +694,12 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Ruby Leather Collar (Cat) | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `008D4738.avif` |
 | Tan Leather Collar (Cat) | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `008D4737.avif` |
 
-## Plan Checklists - Fishing Rod (4)
+## Plan Checklists - Fishing Rod (3)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Makeshift Rod Replica | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `00803E3B.avif` |
 | Pint-Sized Slasher Fishing Bobber | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `008F4DF3.avif` |
-| Plan: Fishing Rod Display | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `00803E38.avif` |
 | Plan: Shishkebab Rod *(cut)* | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `007F556A.avif` |
 
 ## Plan Checklists - Legacy Nuclear Winter (7)
@@ -1670,7 +1669,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Weed Killer Auto Axe Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B53B4.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (795)
+## Plan Checklists - Workshop (C.A.M.P.) (784)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1793,7 +1792,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Card Display Case *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0069759E.avif` |
 | Plan: Cartography Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D36.avif` |
 | Plan: Chemistry Workbench | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003368A3.avif` |
-| Plan: Chum Trough | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B2519.avif` |
 | Plan: Cigarette Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00017C0D.avif` |
 | Plan: Circus Bench | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A932.avif` |
 | Plan: Circus Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A921.avif` |
@@ -1824,7 +1822,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Cuckoo Clock | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D64F1.avif` |
 | Plan: Cultist Lamp | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0078C72F.avif` |
 | Plan: Cupid Cappy Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006772F1.avif` |
-| Plan: Curved Fish Display | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B704D.avif` |
 | Plan: Daisy Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000A78FE.avif` |
 | Plan: Deathclaw Gargoyle Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007832A2.avif` |
 | Plan: Deathclaw Plushie *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0082B94B.avif` |
@@ -1848,18 +1845,9 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Dr. Bones | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007281AE.avif` |
 | Plan: Dried Wildflower Bouquet | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075F745.avif` |
 | Plan: Drivein Sign *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC3C.avif` |
-| Plan: Drowned Box Lamp | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008033EA.avif` |
-| Plan: Drowned Chesterfield Chair | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B926F.avif` |
-| Plan: Drowned Chesterfield Sofa | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B9270.avif` |
-| Plan: Drowned Coffee Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007AE101.avif` |
-| Plan: Drowned Fancy Desk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B235A.avif` |
-| Plan: Drowned Flood Light | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008033EB.avif` |
 | Plan: Drowned Lamp 2 *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00806119.avif` |
-| Plan: Drowned Presidential Desk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B7046.avif` |
-| Plan: Drowned Signal Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B704C.avif` |
 | Plan: Dumpster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0016628C.avif` |
 | Plan: Eat-o-Tronic | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0024626E.avif` |
-| Plan: Eel in a Bottle | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007CF674.avif` |
 | Plan: Electric Chair | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94E6.avif` |
 | Plan: Elegant Bureau | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D6524.avif` |
 | Plan: Elegant Chairs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94E8.avif` |
