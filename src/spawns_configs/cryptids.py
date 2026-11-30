@@ -1401,8 +1401,14 @@ def flag_enable_parents(cache):
         hit = esm.world_record(int(inst))
         rec.pop("enable_parent", None)
         rec.pop("linked_ambush", None)
+        rec.pop("initially_disabled", None)
         if not hit:
             continue
+        # Flagged "initially disabled" (0x800) with no enable parent: off until a
+        # quest or script turns it on (Vault 79 heist Wendigos, the Atlantic City
+        # expedition Jersey Devil) - never a fixed spawn (30 Nov 2026).
+        if hit[1].flags & 0x800:
+            rec["initially_disabled"] = True
         if any(s == "XESP" for s, _ in hit[1].subs):
             rec["enable_parent"] = True
             rec.pop("on_at_start", None)
@@ -1427,8 +1433,23 @@ def flag_enable_parents(cache):
           f"{m} placed creature(s) already counted at their ambush marker")
 
 
+AMBUSH_ROUTES_PATH = os.path.join(REPO, "data", "cryptid_ambush_routes.json")
+
+
+def load_ambush_routes():
+    """{ref hex: {route, quest?, why}} - where each cryptid ambush point goes on
+    the page (data/cryptid_ambush_routes.json, traced from the ESM 30 Nov 2026).
+    Ambush points are never fixed spawns: they are chances to spawn, and most
+    belong to events (Duchess, 30 Nov 2026)."""
+    try:
+        return json.load(open(AMBUSH_ROUTES_PATH, encoding="utf-8")).get("routes") or {}
+    except (OSError, ValueError):
+        return {}
+
+
 def tier_spawns(seen_slug, cache, slug, page_name, promote_unique=False,
-                promote_placements=False, dedicated=None):
+                promote_placements=False, dedicated=None, ambush_routes=None,
+                ambush_events=None):
     """Split a page's resolved placements into two tiers (spawn-guide):
 
       GUARANTEED — ambush / nest markers, and NPC-table points where the creature's
@@ -1451,6 +1472,27 @@ def tier_spawns(seen_slug, cache, slug, page_name, promote_unique=False,
         weight = rec.get("weight")
         shared = rec.get("shared", False)
         variant = rec.get("variant") or page_name
+        # Cryptid run: ambush points leave Fixed Spawn Locations. Each goes where
+        # data/cryptid_ambush_routes.json sends it - an event (ambush_events, shown
+        # under that event), a Chance to Spawn row, or nowhere (a linked placed
+        # creature is the real spawn and is counted on its own). Unlisted -> chance.
+        if ambush_routes is not None and stype == "ambush":
+            try:
+                hx = f"{int(inst):06X}"
+            except (TypeError, ValueError):
+                hx = ""
+            rt = ambush_routes.get(hx) or {"route": "chance"}
+            if rt.get("route") == "event" and rt.get("quest") and ambush_events is not None:
+                ambush_events.setdefault(rt["quest"], set()).add((region, marker))
+                continue
+            if rt.get("route") == "drop":
+                continue
+            if rt.get("route") == "fixed":     # checked by hand: a real fixed spawn
+                guaranteed[inst] = (x, y, region, marker, "placement")
+                continue
+            weighted.append({"region": region, "marker": marker, "weight": None,
+                             "variant": page_name, "source_type": stype, "inst": inst})
+            continue
         is_guaranteed = (stype in ("ambush", "nest", "queen", "corpse", "quest")) or (
             stype == "spawn" and weight is not None and weight >= 0.999 and not shared)
         # `promote_placements` — a DIRECT world placement is a guaranteed spawn.
@@ -1472,11 +1514,13 @@ def tier_spawns(seen_slug, cache, slug, page_name, promote_unique=False,
             is_guaranteed = True
         # A placed leveled creature that can only be this cryptid, and that nothing
         # else switches on, is a fixed spawn (cryptid run only).
-        if dedicated and stype == "placement" and rec.get("linked_ambush"):
+        if (dedicated and stype == "placement" and rec.get("linked_ambush")
+                and ambush_routes is None):
             continue    # the same creature as an ambush point already on the page
         # Switched on by something else: still fixed when it is ON from server start
         # and no server script or quest flips it (see _enable_state).
         if (dedicated and stype == "placement" and rec.get("base") in dedicated
+                and not rec.get("initially_disabled")
                 and (not rec.get("enable_parent")
                      or (rec.get("on_at_start") and not rec.get("enable_kind")))):
             is_guaranteed = True
@@ -1516,6 +1560,16 @@ def tier_spawns(seen_slug, cache, slug, page_name, promote_unique=False,
                      "refs": sorted(e["refs"])})
     rows.sort(key=lambda r: r["marker"].lower())
     return guaranteed, rows
+
+
+def attach_ambush_spots(events, ambush_events, slug):
+    """Ambush points sent to an event only need that event listed on the page (its
+    name, nothing more - Duchess, 30 Nov 2026). An event with ambush points but no
+    row is named in the log so the missing row is seen."""
+    have = {e.get("edid") for e in events if e.get("edid")}
+    for quest in sorted(ambush_events):
+        if quest not in have:
+            print(f"[cryptids] [warn] {slug}: ambush points for {quest} but no event row")
 
 
 def attach_breakdowns(regions_out):
@@ -1719,23 +1773,38 @@ def run(argv=None):
     if db_ok:
         flag_enable_parents(cache)
 
+    ambush_routes = load_ambush_routes()
     hub = []
     for pg in pages:
         npcs = npcs_by_page[pg["slug"]]
         cur_url = f"{URL_BASE}{pg['slug']}/"
         keep = ebuild.load_existing(os.path.join(OUT_DIR, pg["slug"] + ".json"))
         # Tier: Fixed Spawn Locations = GUARANTEED only; Chance to Spawn = weighted rest.
+        ambush_events = {}
         guaranteed, chance_spawns = tier_spawns(
             seen_by_page[pg["slug"]], cache, pg["slug"], pg["name"],
-            dedicated=dedicated.get(pg["slug"]))
+            dedicated=dedicated.get(pg["slug"]), ambush_routes=ambush_routes,
+            ambush_events=ambush_events)
         regions_out, src_totals, unresolved, total, placements = ebuild.group_regions(
             guaranteed, ALL_REGIONS, keep)
         label_spawns(regions_out, pg["name"])
         attach_breakdowns(regions_out)
+        # A placed creature that was linked to an ambush point takes over that
+        # point's photo / directions slot (build_cryptid_guide_docs reads was_ambush).
+        for reg in regions_out:
+            for loc in reg["locations"]:
+                for sp in loc.get("spawns") or []:
+                    try:
+                        rec = cache.get(f"{pg['slug']}:{int(sp['ref'], 16)}") or {}
+                    except (ValueError, TypeError, KeyError):
+                        rec = {}
+                    if rec.get("linked_ambush"):
+                        sp["was_ambush"] = f"{int(rec['linked_ambush']):06X}"
 
         drops = resolve_drops(pg, npcs, resolver)
         dl_fids = [dl["form_id"] for dl in drops["lists"]]
         events = resolve_events(pg, dl_fids, tbls, appearance_fn)
+        attach_ambush_spots(events, ambush_events, pg["slug"])
         uf = used_for(pg, cur_url)
         res = random_encounters(pg)
 

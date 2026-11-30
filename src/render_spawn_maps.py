@@ -443,6 +443,12 @@ def source_paths(slug, source):
     return fn(slug)
 
 
+# Sources whose maps leave ambush points off. Cryptid ambush spots are only a
+# chance to spawn and mostly belong to events / event bosses, so they read wrong as
+# "go here" dots (Duchess, 30 Nov 2026). Scorchbeast fissures are not affected.
+NO_AMBUSH_SOURCES = {"cryptid"}
+
+
 def doc_regions(data):
     """The region list, whichever shape the family writes it in (see SOURCES)."""
     if isinstance(data.get("regions"), list):
@@ -971,6 +977,12 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
     name, page_title, pts = load_points(slug, source)
     pts, dropped = apply_base_filter(slug, source, pts)
     pts, off_map = filter_mappable(pts)
+    if source in NO_AMBUSH_SOURCES:
+        n_amb = sum(1 for p in pts if p.get("source_type") == "ambush")
+        pts = [p for p in pts if p.get("source_type") != "ambush"]
+        if n_amb:
+            off_map = dict(off_map)
+            off_map["ambush-removed"] = n_amb
 
     ext = [p for p in pts if p["space"] == APPALACHIA_SPACE]
     to_px = projector(spaces[APPALACHIA_SPACE])
@@ -984,7 +996,10 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
     # Falls back to the plain map if the icons can't be drawn.
     try:
         import render_event_swap_maps as _ESW
-        bg = _ESW._icon_background(bg, to_px)
+        # --channel pts: the game's own PTS markers (dist/pts/locations), so new
+        # PTS locations show and cut ones don't. Default: Mappalachia's (live).
+        marks = _ESW.channel_marker_icons("pts") if _PAGE.get("channel") == "pts" else None
+        bg = _ESW._icon_background(bg, to_px, marks=marks)
     except Exception as e:
         print(f"  [WARN] map-marker icons skipped ({e})")
 
@@ -1027,7 +1042,10 @@ def main():
     ap.add_argument("--source", default="farming", choices=sorted(SOURCES))
     ap.add_argument("--out")
     ap.add_argument("--manifest", help="JSON list of {slug, source, out}")
+    ap.add_argument("--channel", default="live", choices=["live", "pts"],
+                    help="pts = the game's PTS map markers (page docs are always the live build)")
     args = ap.parse_args()
+    _PAGE["channel"] = args.channel
 
     conn = _db()
     spaces = load_spaces(conn)

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "source": "Game-file exports (KYWD/NPC/LVLI) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -8,8 +8,7 @@
    }
   ],
   "source_totals": {
-   "ambush": 5,
-   "placement": 2
+   "placement": 4
   },
   "unresolved": {},
   "hold": false
@@ -19,7 +18,7 @@
  "name": "Grafton Monster",
  "page_title": "Cryptids - Grafton Monster",
  "url": "/df/cryptids/grafton-monster/",
- "blurb": "The Grafton Monster in Fallout 76 — 14 NPC variants, 7 known spawn points, 12683 possible drops.",
+ "blurb": "The Grafton Monster in Fallout 76 — 14 NPC variants, 4 known spawn points, 12683 possible drops.",
  "npc_summary": {
   "npc_count": 14,
   "level_min": 10,
@@ -296,8 +295,8 @@
        "4FD421"
       ],
       "coords": [
-       -113705.9,
-       -44878.4
+       -113705.9140625,
+       -44878.36328125
       ],
       "spawns": [
        {
@@ -305,8 +304,8 @@
         "ref": "4FD421",
         "source_type": "placement",
         "coords": [
-         -113705.9,
-         -44878.4
+         -113705.9140625,
+         -44878.36328125
         ],
         "image_top": "",
         "directions": "",
@@ -325,37 +324,38 @@
       "marker": "Summersville Dam",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "432E7F"
+       "432E58"
       ],
       "coords": [
-       -83037.7,
-       -58862.4
+       -83037.7265625,
+       -58862.4296875
       ],
       "spawns": [
        {
-        "label": "Grafton Monster ambush",
-        "ref": "432E7F",
-        "source_type": "ambush",
+        "label": "Grafton Monster spawn",
+        "ref": "432E58",
+        "source_type": "placement",
         "coords": [
-         -83037.7,
-         -58862.4
+         -83037.7265625,
+         -58862.4296875
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "432E7F"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      }
@@ -371,122 +371,7 @@
    },
    {
     "region": "The Mire",
-    "locations": [
-     {
-      "marker": "Abandoned Waste Dump",
-      "count": 1,
-      "sources": {
-       "ambush": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "1A1780"
-      ],
-      "coords": [
-       189516.9,
-       23667.7
-      ],
-      "spawns": [
-       {
-        "label": "Grafton Monster ambush",
-        "ref": "1A1780",
-        "source_type": "ambush",
-        "coords": [
-         189516.9,
-         23667.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
-       }
-      ]
-     },
-     {
-      "marker": "Crashed Plane",
-      "count": 1,
-      "sources": {
-       "ambush": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "530B32"
-      ],
-      "coords": [
-       145705.4,
-       57723.8
-      ],
-      "spawns": [
-       {
-        "label": "Grafton Monster ambush",
-        "ref": "530B32",
-        "source_type": "ambush",
-        "coords": [
-         145705.4,
-         57723.8
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
-       }
-      ]
-     },
-     {
-      "marker": "Ella Ames' Bunker",
-      "count": 1,
-      "sources": {
-       "ambush": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "1A1787"
-      ],
-      "coords": [
-       163695.5,
-       100165.2
-      ],
-      "spawns": [
-       {
-        "label": "Grafton Monster ambush",
-        "ref": "1A1787",
-        "source_type": "ambush",
-        "coords": [
-         163695.5,
-         100165.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
-       }
-      ]
-     }
-    ]
+    "locations": []
    },
    {
     "region": "The Pitt",
@@ -508,8 +393,8 @@
        "3C3F6F"
       ],
       "coords": [
-       -65246.6,
-       178882.7
+       -65246.60546875,
+       178882.703125
       ],
       "spawns": [
        {
@@ -517,8 +402,8 @@
         "ref": "3C3F6F",
         "source_type": "placement",
         "coords": [
-         -65246.6,
-         178882.7
+         -65246.60546875,
+         178882.703125
         ],
         "image_top": "",
         "directions": "",
@@ -537,7 +422,7 @@
       "marker": "Toxic Dried Lakebed",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
@@ -546,17 +431,17 @@
        "451F46"
       ],
       "coords": [
-       -18902.4,
-       178728.6
+       -18902.412109375,
+       178728.609375
       ],
       "spawns": [
        {
-        "label": "Grafton Monster ambush",
+        "label": "Grafton Monster spawn",
         "ref": "451F46",
-        "source_type": "ambush",
+        "source_type": "placement",
         "coords": [
-         -18902.4,
-         178728.6
+         -18902.412109375,
+         178728.609375
         ],
         "image_top": "",
         "directions": "",
@@ -565,17 +450,17 @@
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      }
     ]
    }
   ],
-  "total_markers": 7,
-  "total_placements": 7
+  "total_markers": 4,
+  "total_placements": 4
  },
  "chance_spawns": {
   "locations": [

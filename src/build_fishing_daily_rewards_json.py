@@ -367,10 +367,11 @@ def _build_recipe_buff_map(root):
         glob_map = {}
 
     # ALCH effects TSV (…_Effects.tsv) -> edid -> [rendered effect strings].
-    eff_path = None
-    for p in glob.glob(os.path.join(root, "ALCH_Export_*Effects*.tsv")):
-        if PTS == ("PTS" in os.path.basename(p)):
-            eff_path = p
+    # The NEWEST effects export (glob order is arbitrary: it once picked August
+    # 2026, which predates the Fall seasonal meals).
+    eff_cands = [p for p in glob.glob(os.path.join(root, "ALCH_Export_*Effects*.tsv"))
+                 if PTS == ("PTS" in os.path.basename(p))]
+    eff_path = max(eff_cands, key=os.path.getmtime) if eff_cands else None
     eff_map = _fj.build_alch_effects(read_tsv(eff_path) if eff_path else [], glob_map)
 
     # ALCH main -> per-food: FULL name + diet (from ingredient keyword columns).

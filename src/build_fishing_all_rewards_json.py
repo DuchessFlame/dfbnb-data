@@ -362,7 +362,7 @@ def main(argv=None):
                      "guides": [{"title": "Big Fish in a Small Pond", "url": "/df/fishing/big-fish-small-pond/"}]}
             rec = {"id": "FISHAR_" + bfid, "name": name, "kind": kind, "group": "bigfish",
                    "tradeable": bool(pool.get("tradeable")) if pool.get("tradeable") is not None else bool(pmi.get("tradeable")),
-                   "desc": it.get("buff") or "",
+                   "desc": "",
                    "image": image_for([(bfid, (pmi.get("plan_item") or {}).get("edid") or "")]
                                       + ([(_fid((pmi.get("cnam") or {}).get("formid")), (pmi.get("cnam") or {}).get("edid") or "")] if pmi.get("cnam") else []))
                             or ("" if kind == "Rod Mod" else plan_pic(name)),
@@ -380,6 +380,65 @@ def main(argv=None):
         {"key": "bigfish", "label": "Big Fish Daily Rewards",
          "blurb": "Plans from the reward pools of Daily: Big Fish in a Small Pond, handed in to Captain Raymond at Fisherman's Rest."},
     ]
+    # ---- Outputs & Buffs: one line per food or rod mod, from the game files ----
+    # Foods: the cooked dish's effects (same reader as the Big Fish daily page).
+    # Rod mods: plan BOOK -> COBJ -> OMOD -> its ActorValue properties, named with
+    # the stat's in-game label (AVIF ANAM), or the mod's own DESC when it has one.
+    try:
+        import build_fishing_daily_rewards_json as _fd
+        food_buff = _fd._build_recipe_buff_map(tsv_dir)
+    except Exception as e:                     # buffs are optional
+        print(f"{TAG} food buffs skipped: {e}", file=sys.stderr)
+        food_buff = lambda _n: None
+    avif_label = {r.get("EDID", ""): (r.get("ANAM") or r.get("FULL") or "").strip()
+                  for r in _rows("AVIF_Export_*.tsv", tsv_dir)}
+    omod_desc = {r.get("OMOD_EDID", ""): (r.get("DESC") or "").strip()
+                 for r in _rows("OMOD_Export_*[!s].tsv", tsv_dir) if r.get("OMOD_EDID")}
+    omod_props = {}
+    for r in _rows("OMOD_Export_*_Properties.tsv", tsv_dir):
+        if r.get("PropertyName") == "ActorValues":
+            omod_props.setdefault(r.get("OMOD_EDID", ""), []).append(r)
+    plan_to_omod = {}
+    for r in _rows("COBJ_Export_*.tsv", tsv_dir):
+        g, c = (r.get("GNAM_EDID") or "").strip(), (r.get("CNAM_EDID") or "").strip()
+        if g and c and "_mod_" in c:
+            plan_to_omod.setdefault(g, c)
+    # A lower escape speed is a stronger line, so that stat reads the other way round.
+    INVERT = {"Fishing_ReelEscapeSpeedMultiplier"}
+
+    def mod_buff(plan_edid):
+        om = plan_to_omod.get(plan_edid or "")
+        if not om:
+            return ""
+        if omod_desc.get(om):
+            return omod_desc[om]
+        parts = []
+        for r in omod_props.get(om, []):
+            m = re.match(r"(\S+)", r.get("Value1") or "")
+            av = m.group(1) if m else ""
+            label = avif_label.get(av)
+            try:
+                v = float(r.get("Value2") or 0)
+            except ValueError:
+                continue
+            if not label or not v:
+                continue
+            if av in INVERT:
+                v = -v
+            parts.append(f"{label} {'+' if v > 0 else '-'}{abs(v) * 100:g}%")
+        return ", ".join(parts)
+
+    for r in out_items:
+        # Anything that makes an item (food, CAMP item, apparel) shows the made
+        # item's own picture; rod and weapon mods keep the blue plan picture.
+        if not r["image"] and r["kind"] not in ("Rod Mod", "Title", "CAMP Title"):
+            r["image"] = plan_pic(r["name"])
+        if r["kind"] == "Recipe" or r["name"].lower().startswith("recipe:"):
+            r["buff"] = food_buff(r["name"]) or ""
+        elif r["kind"] == "Rod Mod":
+            plan = next((q["edid"] for q in r["records"] if q["label"] == "Plan (BOOK)"), "")
+            r["buff"] = mod_buff(plan)
+
     missing = [r["name"] for r in out_items if not r["image"]]
     out = {
         "version": 1,

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "source": "dist/cryptids/ogua.json + farming pipeline (src/build_cryptid_guide_docs.py)"
  },
  "set": "cryptid",
@@ -680,85 +680,7 @@
   },
   {
    "region": "Cranberry Bog",
-   "locations": [
-    {
-     "marker": "Sacramental Glade",
-     "count": 4,
-     "sources": {
-      "ambush": 4
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "6CCB08",
-      "6CCB0A",
-      "6CCB0B",
-      "6CCB0E"
-     ],
-     "coords": [
-      190489.3,
-      -119700.3
-     ],
-     "breakdown": [
-      {
-       "label": "Ogua ambush",
-       "count": 4,
-       "source_type": "ambush"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Ogua ambush #1",
-       "ref": "6CCB08",
-       "source_type": "ambush",
-       "coords": [
-        190489.3,
-        -119700.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Ogua ambush #2",
-       "ref": "6CCB0A",
-       "source_type": "ambush",
-       "coords": [
-        190491.7,
-        -119728.8
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Ogua ambush #3",
-       "ref": "6CCB0B",
-       "source_type": "ambush",
-       "coords": [
-        190477.8,
-        -119717.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Ogua ambush #4",
-       "ref": "6CCB0E",
-       "source_type": "ambush",
-       "coords": [
-        190469.0,
-        -119685.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    }
-   ]
+   "locations": []
   },
   {
    "region": "Forest",
@@ -773,67 +695,35 @@
    "locations": [
     {
      "marker": "Old Crimora Mines",
-     "count": 3,
+     "count": 1,
      "sources": {
-      "ambush": 2,
       "placement": 1
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/cryptids/ogua/skyline-valley-old-crimora-mines-map.avif",
      "directions": "",
-     "image_bottom": "",
+     "image_bottom": "/wp-content/uploads/guide-images/cryptids/ogua/skyline-valley-old-crimora-mines-item.avif",
      "refs": [
-      "750F86",
-      "75D6B3",
-      "75D6B4"
+      "750F86"
      ],
      "coords": [
-      -47080.7,
-      -251762.9
+      -43941.34765625,
+      -253405.625
      ],
      "breakdown": [
       {
-       "label": "Ogua ambush",
-       "count": 2,
-       "source_type": "ambush"
-      },
-      {
        "label": "Ogua spawn",
        "count": 1,
-       "source_type": "ambush"
+       "source_type": "placement"
       }
      ],
      "spawns": [
-      {
-       "label": "Ogua ambush #1",
-       "ref": "75D6B3",
-       "source_type": "ambush",
-       "coords": [
-        -47080.7,
-        -251762.9
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Ogua ambush #2",
-       "ref": "75D6B4",
-       "source_type": "ambush",
-       "coords": [
-        -47060.6,
-        -251744.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
       {
        "label": "Ogua spawn",
        "ref": "750F86",
        "source_type": "placement",
        "coords": [
-        -43941.3,
-        -253405.6
+        -43941.34765625,
+        -253405.625
        ],
        "image_top": "",
        "directions": "",
@@ -858,18 +748,12 @@
  ],
  "fixed_counts": [
   {
-   "source_type": "ambush",
-   "count": 6,
-   "label": "Ambush points"
-  },
-  {
    "source_type": "placement",
    "count": 1,
    "label": "Fixed spawn"
   }
  ],
  "map_regions": [
-  "Cranberry Bog",
   "Skyline Valley"
  ],
  "full_map": "/wp-content/uploads/guide-images/cryptids/ogua/ogua.jpg",

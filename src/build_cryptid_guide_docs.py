@@ -137,7 +137,9 @@ def convert_regions(md, keep, keep_markers, creature, route):
             for sp in spawns:
                 v = _label(sp, creature)
                 seen[v] += 1
-                k = keep.get(sp.get("ref"))
+                # A placed creature that took over an ambush point (30 Nov 2026) keeps
+                # the photo / directions that were wired onto that ambush point.
+                k = keep.get(sp.get("ref")) or keep.get(sp.get("was_ambush") or "")
                 new_spawns.append(collections.OrderedDict([
                     ("label", f"{v} #{seen[v]}" if labels[v] > 1 else v),
                     ("ref", sp.get("ref")),
@@ -207,8 +209,10 @@ def interior_maps(slug, creature, map_base, prev):
     import csv
     folder = cryptid_folder(slug, creature)
     path = os.path.join(folder, "04 Interior Maps", "interior_cells.csv") if folder else ""
-    if not path or not os.path.exists(path):
-        return prev or []
+    if not folder:
+        return prev or []          # CI: no map folder, carry the last list forward
+    if not os.path.exists(path):
+        return []                  # local run, renderer drew no interior maps
     out = []
     with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):

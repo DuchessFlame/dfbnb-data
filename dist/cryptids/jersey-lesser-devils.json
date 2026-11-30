@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "source": "Game-file exports (KYWD/NPC/LVLI) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -11,7 +11,6 @@
    }
   ],
   "source_totals": {
-   "ambush": 1,
    "placement": 4
   },
   "unresolved": {},
@@ -22,7 +21,7 @@
  "name": "Jersey and Lesser Devils",
  "page_title": "Cryptids - Jersey and Lesser Devils",
  "url": "/df/cryptids/jersey-lesser-devils/",
- "blurb": "The Jersey and Lesser Devils in Fallout 76 — 8 NPC variants, 5 known spawn points, 682 possible drops.",
+ "blurb": "The Jersey and Lesser Devils in Fallout 76 — 8 NPC variants, 4 known spawn points, 682 possible drops.",
  "npc_summary": {
   "npc_count": 8,
   "level_min": 91,
@@ -194,8 +193,8 @@
        "72FC15"
       ],
       "coords": [
-       -7452.5,
-       -453.1
+       -7452.47216796875,
+       -453.051147460937
       ],
       "spawns": [
        {
@@ -203,8 +202,8 @@
         "ref": "72FC13",
         "source_type": "placement",
         "coords": [
-         -7452.5,
-         -453.1
+         -7452.47216796875,
+         -453.051147460937
         ],
         "image_top": "",
         "directions": "",
@@ -215,8 +214,8 @@
         "ref": "72FC15",
         "source_type": "placement",
         "coords": [
-         -7756.6,
-         -678.2
+         -7756.55908203125,
+         -678.229797363281
         ],
         "image_top": "",
         "directions": "",
@@ -233,9 +232,8 @@
      },
      {
       "marker": "Flooded City Center",
-      "count": 3,
+      "count": 2,
       "sources": {
-       "ambush": 1,
        "placement": 2
       },
       "image_top": "",
@@ -243,33 +241,20 @@
       "image_bottom": "",
       "refs": [
        "6D2F24",
-       "6D2F25",
-       "74EBF1"
+       "6D2F25"
       ],
       "coords": [
-       -176.0,
-       -6248.0
+       -6768.939453125,
+       6794.53369140625
       ],
       "spawns": [
-       {
-        "label": "Jersey and Lesser Devils ambush",
-        "ref": "74EBF1",
-        "source_type": "ambush",
-        "coords": [
-         -176.0,
-         -6248.0
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
        {
         "label": "Jersey and Lesser Devils spawn #1",
         "ref": "6D2F24",
         "source_type": "placement",
         "coords": [
-         -6768.9,
-         6794.5
+         -6768.939453125,
+         6794.53369140625
         ],
         "image_top": "",
         "directions": "",
@@ -280,8 +265,8 @@
         "ref": "6D2F25",
         "source_type": "placement",
         "coords": [
-         -7153.7,
-         6988.6
+         -7153.693359375,
+         6988.64697265625
         ],
         "image_top": "",
         "directions": "",
@@ -289,11 +274,6 @@
        }
       ],
       "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
-       },
        {
         "label": "static spawns",
         "count": 2,
@@ -337,11 +317,25 @@
    }
   ],
   "total_markers": 2,
-  "total_placements": 5
+  "total_placements": 4
  },
  "chance_spawns": {
-  "locations": [],
-  "total": 0,
+  "locations": [
+   {
+    "marker": "Flooded City Center",
+    "region": "Atlantic City",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Jersey and Lesser Devils"
+    ],
+    "count": 1,
+    "refs": [
+     "6F9A2A"
+    ]
+   }
+  ],
+  "total": 1,
   "note": null
  }
 }

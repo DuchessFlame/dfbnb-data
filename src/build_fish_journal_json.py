@@ -226,7 +226,11 @@ def newest(directory, prefix, pts=False):
             if "PTS" in b: continue
             m = re.search(r"_([A-Za-z]+)_(\d{4})", b)
             if not m: continue
-            key = (int(m.group(2)), months.get(m.group(1), 0), 0, 0)
+            # First three letters, so full month names (October, September,
+            # August, April) count too; they used to read as month 0, which made
+            # July 2026 look newest. On a tie the plain export beats its side files.
+            key = (int(m.group(2)), months.get(m.group(1)[:3].title(), 0),
+                   1 if b.lower().endswith(m.group(2) + ".tsv") else 0, 0)
         if key > bestkey: bestkey, best = key, p
     return best
 
@@ -331,9 +335,15 @@ def build_alch_effects(rows, glob_map):
 def render_effect(mg_name, mag, dur):
     n = mg_name or ""
     # Skip the plumbing effects that aren't player-facing buffs.
-    if any(k in n for k in ("SURV_Food_Effect", "Eating:", "Restore Health", "RestoreHealthFood",
-                            "Radiation Damage", "DamageRadiation")):
+    if any(k in n for k in ("SURV_Food_Effect", "SURV_Drink_Effect", "Eating:", "Restore Health",
+                            "RestoreHealthFood", "Radiation Damage", "DamageRadiation")):
         return None
+    # A perk-granting buff comes as a hidden "<X> perk" record (no magnitude)
+    # plus a "<X> description" record that carries the number the player sees:
+    # "AP On Kill perk" + "AP On Kill description" (5) -> "+5 AP On Kill".
+    if n.endswith(" perk") and not mag:
+        return None
+    n = re.sub(r"\s+description$", "", n)
     # SPECIAL buffs: "Fortify Intelligence Food" -> "+4 Intelligence"
     stat = next((s for s in SPECIAL if s in n), None)
     label = stat if stat else re.sub(r"\b(Food|Fortify|Restore)\b", "", n).strip()
@@ -849,7 +859,11 @@ def newest_lvli_entries(directory, pts=False):
             if "PTS" in b: continue
             m = re.search(r"_([A-Za-z]+)_(\d{4})", b)
             if not m: continue
-            key = (int(m.group(2)), months.get(m.group(1), 0), 0, 0)
+            # First three letters, so full month names (October, September,
+            # August, April) count too; they used to read as month 0, which made
+            # July 2026 look newest. On a tie the plain export beats its side files.
+            key = (int(m.group(2)), months.get(m.group(1)[:3].title(), 0),
+                   1 if b.lower().endswith(m.group(2) + ".tsv") else 0, 0)
         if key > bestkey: bestkey, best = key, p
     return best
 
