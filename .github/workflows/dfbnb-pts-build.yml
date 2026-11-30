@@ -1310,6 +1310,13 @@ jobs:
           python src/build_legendary_mods_json.py
           python src/build_cut_content_json.py
 
+      # Legendary Mod Index (BnB > Legendary Mods > Legendary Mod Index, 30 Nov 2026).
+      # Reads the star pages + uniques just built, KYWD refs, and the per-build history
+      # cache in data/legendary_mod_history/ -> dist/legendary_mod_index.json
+      # --pts-in-place: tsv/ already holds the PTS exports; dates say 'PTS'.
+      - name: Build Legendary Mod Index JSON
+        run: python src/build_legendary_mod_index_json.py --pts-in-place
+
       # --- NPC SPAWNS (Score Challenges spawn-location pages) ---
       # tools/build_npc_spawns.py outputs dist/npc_spawns.json for df-bnb-npc-spawns.js.
       # The Mappalachia DB is large and local-only, so in CI this runs in CACHE

@@ -1,6 +1,6 @@
 """AP Calculator data — AP Refresh | Max AP tabs (Kat 6 Nov 2026).
 
-/bnb/calculators/ap-refresh-calculator/  ->  dist/calculators/ap_calculator.json
+/bnb/specials-stats/ap-regen/ap-refresh-calculator/  ->  dist/calculators/ap_calculator.json
 (df-bnb-ap-calculator.js reads it; loaded by the router in df-bnb-bnb-calculators.js).
 
 AP refresh (% of your AP bar per second) = ActionPointsRate × ActionPointsRateMult ÷ 100.

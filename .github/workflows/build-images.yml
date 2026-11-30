@@ -109,12 +109,14 @@ jobs:
       - name: "[10] Ranger Stash Locations (Unmarked Quests) - photos + maps once on the server"
         run: python src/build_collectable_spawns_json.py --ranger-only
 
-      - name: "[11] Fishing Challenges + Fishing All Rewards - reward pictures once on the server"
+      - name: "[11] Fishing Challenges, All Rewards, Seasonal & Local Legends - pictures once on the server"
         run: |
           python src/build_fishing_challenges_checklist_json.py
           python src/build_fishing_challenges_checklist_json.py --pts
           python src/build_fishing_all_rewards_json.py
           python src/build_fishing_all_rewards_json.py --pts
+          python src/build_seasonal_local_legends_json.py
+          python src/build_seasonal_local_legends_json.py --pts
 
       - name: Commit and push
         run: |

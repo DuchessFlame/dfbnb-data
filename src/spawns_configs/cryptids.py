@@ -1531,6 +1531,11 @@ def tier_spawns(seen_slug, cache, slug, page_name, promote_unique=False,
         if promote_unique and stype == "placement" and rec.get("unique_placement") \
                 and variant and variant != page_name:
             is_guaranteed = True
+        # Cryptid run: a spawn point whose pool only makes this cryptid is shown as a
+        # plain fixed spawn - "Spawn point" next to "Fixed spawn" confused players
+        # (Duchess, 30 Nov 2026).
+        if is_guaranteed and ambush_routes is not None and stype == "spawn":
+            tup = (x, y, region, marker, "placement")
         if is_guaranteed:
             guaranteed[inst] = tup
         else:

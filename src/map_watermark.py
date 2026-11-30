@@ -54,6 +54,8 @@ LOGO_CANDIDATES = [
 
 FONT_CANDIDATES = [
     r"C:\Windows\Fonts\segoeuib.ttf",
+    # The Cowork device shell sees C:\Windows as ~/mnt/Windows (30 Nov 2026).
+    os.path.expanduser("~/mnt/Windows/Fonts/segoeuib.ttf"),
     r"C:\Windows\Fonts\arialbd.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",

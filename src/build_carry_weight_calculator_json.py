@@ -1,6 +1,6 @@
 """Carry Weight Calculator data (Kat 6 Nov 2026).
 
-/bnb/calculators/carry-weight-calculator/  ->  dist/calculators/carry_weight_calculator.json
+/bnb/specials-stats/carry-weight/carry-weight-calculator/  ->  dist/calculators/carry_weight_calculator.json
 (df-bnb-carry-weight-calculator.js reads it; loaded by the router in df-bnb-bnb-calculators.js).
 
 Every number comes from the game files, nothing typed in:

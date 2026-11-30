@@ -1,6 +1,6 @@
 """Movement Speed Calculator data (Kat 14 Nov 2026).
 
-/bnb/calculators/movement-speed-calculator/  ->  dist/calculators/movement_speed_calculator.json
+/bnb/specials-stats/movement-speed/movement-speed-calculator/  ->  dist/calculators/movement_speed_calculator.json
 (df-bnb-movement-speed-calculator.js reads it; loaded by the router in df-bnb-bnb-calculators.js).
 
 Your movement speed is the Move Speed actor value (SpeedMult, base 100 = normal speed).

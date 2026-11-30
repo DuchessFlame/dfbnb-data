@@ -214,10 +214,10 @@ def guides_for(edid, name, reward, conds, guide_by_slug):
     # -- specific fishing subjects --
     if "axolotl" in hay:
         picks.append((1, "axolotl-guide"))
-    if ("seasonalfish" in e or "seasonal" in n or "every season" in n):
-        picks.append((1, "seasonal-fish-guide"))
-    if "locallegend" in e or "local legend" in n:
-        picks.append((1, "local-legends-guide"))
+    # Seasonal fish and Local Legends share one guide (merged 30 Nov 2026).
+    if ("seasonalfish" in e or "seasonal" in n or "every season" in n
+            or "locallegend" in e or "local legend" in n):
+        picks.append((1, "seasonal-fish-local-legends-guide"))
     if "completedailies" in e or "big fish" in n:
         picks.append((1, "big-fish-small-pond"))
 

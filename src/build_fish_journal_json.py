@@ -38,6 +38,7 @@ IMG_BASE = "/wp-content/uploads/guide-images/fishing"
 # Confirmed server filenames (display name -> file, no extension). Extend as folders fill.
 IMAGE_OVERRIDES = {
     # Local Legends — display-name files (wavy willard is lower-case on the server)
+    "Fastenfisch": "local-legends/Fastenfisch",
     "Glass Ghost": "local-legends/Glass Ghost",
     "Hocking Hill Hellion": "local-legends/Hocking Hill Hellion",
     "Organ Grinder": "local-legends/Organ Grinder",

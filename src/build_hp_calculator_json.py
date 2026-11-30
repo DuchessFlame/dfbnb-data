@@ -1,6 +1,6 @@
 """HP Calculator data, with the Endurance tab (Kat 6 Nov 2026).
 
-/bnb/calculators/hp-calculator/  ->  dist/calculators/hp_calculator.json
+/bnb/specials-stats/hp/hp-calculator/  ->  dist/calculators/hp_calculator.json
 (df-bnb-hp-calculator.js reads it; loaded by the router in df-bnb-bnb-calculators.js).
 The old Endurance Calculator page is merged in as a tab (Kat 6 Nov).
 

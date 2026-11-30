@@ -490,7 +490,9 @@ OPW = {"<=": "at or below", "<": "below", ">=": "at or above", ">": "above", "="
 def cond_line(D, c, who):
     """one parsed condition -> a short plain sentence (None = not worth saying)"""
     fn, op, val, p1 = c["fn"], c["op"], c["val"], c.get("p1", "")
-    yes = BG.is_true(c)
+    # "> 0" is a yes (BG.is_true only counts "> n" with n above 0): GetValue Invisibility > 0
+    # is "while cloaked" (Nocturnal, 30 Nov 2026 - it read "not cloaked" before)
+    yes = BG.is_true(c) or (op == ">" and val == 0)
     ed = BG.edid_of(p1)
     You = who[0].upper() + who[1:]
     are = "are" if who == "you" else "is"
@@ -1248,7 +1250,13 @@ def fixed_on(D, omods):
 # Crafting
 # ---------------------------------------------------------------------------
 
-def components(D, fvpa):
+# The attach recipes ask for LegendaryTokens on curve COBJ_Legendary_Attach_Scrip with
+# x = 1 for every star, but the curve is keyed by the mod's star (1-3 = 50, 4 = 100,
+# 5 = 99999 to block 5 star), so attach costs are read at the star (30 Nov 2026).
+STAR_KEYED_CURVES = {"COBJ_Legendary_Attach_Scrip"}
+
+
+def components(D, fvpa, star=None):
     out = []
     for part in (fvpa or "").split("|"):
         bits = part.split(":")
@@ -1256,6 +1264,8 @@ def components(D, fvpa):
             continue
         ed, qty, curve = bits[0], fnum(bits[1], 0), (bits[2] if len(bits) > 2 else "")
         real = qty
+        if curve and star and curve in STAR_KEYED_CURVES:
+            qty = star
         if curve:
             y = D.curve_y(curve, qty)
             if y is not None:
@@ -1404,7 +1414,7 @@ def build(src, outdir, channel):
             kws = [KIND_BY_KW[k][1] for k in re.findall(r"(ma_legendarycrafting_\w+)", (D.omod.get(om) or {}).get("MNAM_TargetKWDs") or "") if k in KIND_BY_KW]
             attach.append({"workbench": WORKBENCH.get(q(a.get("BNAM_EDID")), BG.camel(q(a.get("BNAM_EDID")))),
                            "appliesTo": kws,
-                           "cost": [c for c in components(D, a.get("FVPA")) if "LegendaryShard" not in c["edid"]],
+                           "cost": [c for c in components(D, a.get("FVPA"), star=e.get("star")) if "LegendaryShard" not in c["edid"]],
                            "recipe": q(a["COBJ_EDID"]) + " [COBJ:" + q(a["COBJ_FormID"]).upper() + "]"})
 
         drops = box_drop_routes(D, e["fid"]) if e.get("fid") else []

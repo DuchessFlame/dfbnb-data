@@ -1118,6 +1118,13 @@ jobs:
           python src/build_legendary_mods_json.py
           python src/build_cut_content_json.py
 
+      # Legendary Mod Index (BnB > Legendary Mods > Legendary Mod Index, 30 Nov 2026).
+      # Reads the star pages + uniques just built, KYWD refs, and the per-build history
+      # cache in data/legendary_mod_history/ -> dist/legendary_mod_index.json
+      # (tsv/legendary_mod_index_first_seen.json dates changes found in new files).
+      - name: Build Legendary Mod Index JSON
+        run: python src/build_legendary_mod_index_json.py
+
       # --- LEGENDARY CRAFTING PLANNER (live; was only built by the PTS workflow) ---
       # Outputs dist/legendary_crafting_planner.json for df-bnb-legendary-crafting-planner.js.
       - name: Build Legendary Crafting Planner JSON
@@ -1400,6 +1407,16 @@ jobs:
           python src/build_fishing_all_rewards_json.py
           python src/build_fishing_all_rewards_json.py --pts
 
+      # --- SEASONAL FISH & LOCAL LEGENDS GUIDE (/df/fishing/seasonal-fish-guide/) ---
+      # Merged Seasonal Fish + Local Legends page (30 Nov 2026). Reads the Fish
+      # Journal (both channels), the seasonal fish guide (season dates), the
+      # fishing challenges checklist (rewards) and the Local Legend LVLI (spots),
+      # so it runs after all of them.
+      - name: Build Seasonal Fish & Local Legends JSON
+        run: |
+          python src/build_seasonal_local_legends_json.py
+          python src/build_seasonal_local_legends_json.py --pts
+
       # --- SEASONS ---
       # Reads tsv/fallout76_seasons.tsv and emits dist/seasons.json — the
       # canonical season-number -> {name, dates, etc.} lookup. Consumed by
@@ -1669,6 +1686,10 @@ jobs:
           # First-seen ledgers behind the rolling NEW pills. If these are not
           # committed, every CI run re-stamps today and the pill never expires.
           git add tsv/*_first_seen.json 2>/dev/null || true
+          # Legendary Mod Index History: one snapshot of the current legendary mods +
+          # curve tables per patch month (build_legendary_mod_index_json.py), so the
+          # next patch is compared with this one and each change keeps its own month.
+          git add data/legendary_mod_history/ 2>/dev/null || true
           # Exports the repair step re-joined. Committing them means the fix
           # lands once instead of being redone on every run, and the diff shows
           # exactly which rows the export had broken.

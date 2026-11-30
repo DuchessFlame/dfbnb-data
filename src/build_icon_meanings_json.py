@@ -2,7 +2,7 @@
 """
 build_icon_meanings_json.py - HUD Icon Meanings + CAMP Icon Meanings
 ====================================================================
-Pages:  /df/data-mining/guide-hud-icon-meanings/   (page key "hud")
+Pages:  /bnb/specials-stats/special-stat-guides/icon-meanings/   (page key "hud"; moved from /df/data-mining/ 30 Nov 2026)
         /df/camp/camp-icon-meanings/               (page key "camp")
         /bnb/specials-stats/special-stat-guides/awareness-bar-meaning/  (page key "awareness")
 Output: dist/icon_meanings.json      Renderer: assets/df-bnb-icon-meanings.js
@@ -323,7 +323,7 @@ def hud_page(refs, pet_icons=None):
             ["Shows on the teammate's name plate until they respawn."]),
     ]
     return {
-        "title": "Data Mining - HUD Icon Meanings",
+        "title": "SPECIALs & Stats - HUD Icon Meanings",
         "blurb": "What every icon on your HUD means: the effect squares by your health bar, the icons in "
                  "the Pip-Boy Effects list and the icons on your teammates. Enemy icons (skulls, resistances "
                  "and damage-over-time triangles) are on the Awareness Bar Meaning page. "

@@ -1,6 +1,6 @@
 """Melee Damage + Ranged Damage Calculator data (Kat 7 Nov 2026, ranged 8 Nov).
 
-/bnb/calculators/melee-damage-calculator/   ->  dist/calculators/melee_damage_calculator.json
+/bnb/specials-stats/melee-damage/melee-damage-calculator/   ->  dist/calculators/melee_damage_calculator.json
 /bnb/calculators/ranged-damage-calculator/  ->  --ranged: dist/calculators/ranged_damage_calculator.json
                                                 (--pts -> dist/pts/calculators/...)
 
@@ -544,7 +544,9 @@ def main():
     crit["eagleEyes"] = (jload("calculators", "vats_crit_calculator.json").get("crit") or {}).get("eagleEyes")
     out = {"version": 1, "generated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
            "channel": "pts" if PTS else "live", "kind": KIND, "laterCards": later_cards, "laterWeapons": sorted(set(later_weapons)),
-           "page": {"path": f"/bnb/calculators/{KIND}-damage-calculator/", "title": f"{KIND.title()} Damage Calculator"},
+           # melee moved to SPECIALs & Stats > Melee Damage (30 Nov 2026); ranged stays in Calculators
+           "page": {"path": ("/bnb/specials-stats/melee-damage/melee-damage-calculator/" if KIND == "melee"
+                             else f"/bnb/calculators/{KIND}-damage-calculator/"), "title": f"{KIND.title()} Damage Calculator"},
            "weapons": weapons, "reach": reach, "enemies": enemy_av, "strength": strength, "cards": cards,
            "sneakPer": sneak_per, "mutations": mutations, "legendary": leg, "items": items,
            "partyBoy": (fd.get("mechanics") or {}).get("partyGirl"), "crit": crit,

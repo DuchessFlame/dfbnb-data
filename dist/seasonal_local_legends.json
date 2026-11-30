@@ -1,0 +1,1167 @@
+{
+  "version": 1,
+  "generated": "2026-11-30T06:57:51.228045+00:00",
+  "isPts": false,
+  "seasons": [
+    {
+      "key": "spring",
+      "label": "Spring"
+    },
+    {
+      "key": "summer",
+      "label": "Summer"
+    },
+    {
+      "key": "fall",
+      "label": "Fall"
+    },
+    {
+      "key": "winter",
+      "label": "Winter"
+    }
+  ],
+  "seasonRule": {
+    "description": "Each seasonal fish is catchable for its whole season. The season rotates on the first Tuesday on or after the North American equinox/solstice, at 16:00 UTC.",
+    "rolloverDates": [
+      {
+        "date": "2024-03-19",
+        "season": "spring"
+      },
+      {
+        "date": "2024-06-25",
+        "season": "summer"
+      },
+      {
+        "date": "2024-09-24",
+        "season": "fall"
+      },
+      {
+        "date": "2024-12-24",
+        "season": "winter"
+      },
+      {
+        "date": "2025-03-25",
+        "season": "spring"
+      },
+      {
+        "date": "2025-06-24",
+        "season": "summer"
+      },
+      {
+        "date": "2025-09-23",
+        "season": "fall"
+      },
+      {
+        "date": "2025-12-23",
+        "season": "winter"
+      },
+      {
+        "date": "2026-03-24",
+        "season": "spring"
+      },
+      {
+        "date": "2026-06-23",
+        "season": "summer"
+      },
+      {
+        "date": "2026-09-22",
+        "season": "fall"
+      },
+      {
+        "date": "2026-12-22",
+        "season": "winter"
+      },
+      {
+        "date": "2027-03-23",
+        "season": "spring"
+      },
+      {
+        "date": "2027-06-22",
+        "season": "summer"
+      },
+      {
+        "date": "2027-09-28",
+        "season": "fall"
+      },
+      {
+        "date": "2027-12-28",
+        "season": "winter"
+      },
+      {
+        "date": "2028-03-21",
+        "season": "spring"
+      },
+      {
+        "date": "2028-06-20",
+        "season": "summer"
+      },
+      {
+        "date": "2028-09-26",
+        "season": "fall"
+      },
+      {
+        "date": "2028-12-26",
+        "season": "winter"
+      },
+      {
+        "date": "2029-03-20",
+        "season": "spring"
+      },
+      {
+        "date": "2029-06-26",
+        "season": "summer"
+      },
+      {
+        "date": "2029-09-25",
+        "season": "fall"
+      },
+      {
+        "date": "2029-12-25",
+        "season": "winter"
+      },
+      {
+        "date": "2030-03-26",
+        "season": "spring"
+      },
+      {
+        "date": "2030-06-25",
+        "season": "summer"
+      },
+      {
+        "date": "2030-09-24",
+        "season": "fall"
+      },
+      {
+        "date": "2030-12-24",
+        "season": "winter"
+      }
+    ]
+  },
+  "weekendEvent": "A Weekender event runs in week 1 and week 6 of every season, boosting your chance of catching seasonal fish on top of the normal catch rates.",
+  "fish": [
+    {
+      "id": "008A5821",
+      "edid": "SeasonalFish_Fish_Medium_OrangeOverseer",
+      "name": "Orange Overseer",
+      "season": "spring",
+      "isLocalLegend": false,
+      "size": "Medium",
+      "value": 5,
+      "fishBits": 3,
+      "location": "",
+      "regions": [
+        "Savage Divide",
+        "Skyline Valley",
+        "Toxic Valley"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/seasonal-fish-images/Orange Overseer.avif",
+      "pictures": [],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Spring Filet",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Orange Overseer",
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "id": "008A581F",
+      "edid": "SeasonalFish_Fish_Small_Fernskipper",
+      "name": "Fernskipper",
+      "season": "summer",
+      "isLocalLegend": false,
+      "size": "Small",
+      "value": 5,
+      "fishBits": 1,
+      "location": "",
+      "regions": [
+        "Cranberry Bog",
+        "The Mire",
+        "Skyline Valley"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/seasonal-fish-images/Fernskipper.avif",
+      "pictures": [],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Summer Filet",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Fernskipper",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Wasteland Fish Sandwich",
+          "effect": "+20 Move Speed for 60 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Cooking Oil",
+              "qty": 1
+            },
+            {
+              "item": "Razorgrain Flour",
+              "qty": 1
+            },
+            {
+              "item": "Summer Filet",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Jellied Fish",
+          "effect": "+4 Intelligence for 60 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Deathclaw Egg",
+              "qty": 2
+            },
+            {
+              "item": "Carrot",
+              "qty": 2
+            },
+            {
+              "item": "Summer Filet",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Summer Seasonal Fish",
+          "required": 15,
+          "reward": "Title: Sunny",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch A Summer Seasonal Fish",
+          "required": 1,
+          "reward": "Title: Solar",
+          "note": "Counts toward: Catch Fish From Every Season"
+        }
+      ]
+    },
+    {
+      "id": "008A45C4",
+      "edid": "SeasonalFish_Fish_LocalLegend_SummerGlassGhost",
+      "name": "Glass Ghost",
+      "season": "summer",
+      "isLocalLegend": true,
+      "size": "Medium",
+      "value": 50,
+      "fishBits": 3,
+      "location": "Glassed Cavern",
+      "regions": [
+        "Cranberry Bog"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/local-legends/Glass Ghost.avif",
+      "pictures": [
+        {
+          "kind": "map",
+          "url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/duchess-secret-fishing-spots/glass-ghost.avif",
+          "caption": "Glassed Cavern - map"
+        }
+      ],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Summer Filet",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Glass Ghost",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Wasteland Fish Sandwich",
+          "effect": "+20 Move Speed for 60 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Cooking Oil",
+              "qty": 1
+            },
+            {
+              "item": "Razorgrain Flour",
+              "qty": 1
+            },
+            {
+              "item": "Summer Filet",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Jellied Fish",
+          "effect": "+4 Intelligence for 60 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Deathclaw Egg",
+              "qty": 2
+            },
+            {
+              "item": "Carrot",
+              "qty": 2
+            },
+            {
+              "item": "Summer Filet",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Summer Seasonal Fish",
+          "required": 15,
+          "reward": "Title: Sunny",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch A Summer Seasonal Fish",
+          "required": 1,
+          "reward": "Title: Solar",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch Summer Seasonal Local Legend: \"Glass Ghost\"",
+          "required": 1,
+          "reward": "Recipe: Jellied Fish",
+          "note": "Counts toward: Catch Fish From Every Season"
+        }
+      ]
+    },
+    {
+      "id": "008A5820",
+      "edid": "SeasonalFish_Fish_Medium_Festerkoi",
+      "name": "Fester Koi",
+      "season": "fall",
+      "isLocalLegend": false,
+      "size": "Medium",
+      "value": 10,
+      "fishBits": 3,
+      "location": "",
+      "regions": [
+        "Ash Heap",
+        "Toxic Valley",
+        "Burning Springs"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/seasonal-fish-images/Fester Koi.avif",
+      "pictures": [],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Fall Sour Eelgrass",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Fester Koi",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Spicy Eelgrass Soup",
+          "effect": "+60 Health for 60 min",
+          "ingredients": [
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Spices",
+              "qty": 1
+            },
+            {
+              "item": "Swamp Tofu",
+              "qty": 1
+            },
+            {
+              "item": "Prickeye",
+              "qty": 1
+            },
+            {
+              "item": "Fall Sour Eelgrass",
+              "qty": 5
+            }
+          ]
+        },
+        {
+          "name": "River Salad",
+          "effect": "+100 Poison Resist for 60 min",
+          "ingredients": [
+            {
+              "item": "Tato",
+              "qty": 1
+            },
+            {
+              "item": "Carrot",
+              "qty": 2
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Fall Sour Eelgrass",
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch A Fall Seasonal Fish",
+          "required": 1,
+          "reward": "Title: Sunset",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch Fall Seasonal Fish",
+          "required": 15,
+          "reward": "Title: Bountiful",
+          "note": "Counts toward: Catch Fish From Every Season"
+        }
+      ]
+    },
+    {
+      "id": "008EFCB5",
+      "edid": "SeasonalFish_Fish_LocalLegend_SludgeEye",
+      "name": "Sludge Eye",
+      "season": "fall",
+      "isLocalLegend": true,
+      "size": "Small",
+      "value": 50,
+      "fishBits": 1,
+      "location": "The Sludge Works",
+      "regions": [
+        "Ash Heap"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/local-legends/Sludge Eye.avif",
+      "pictures": [
+        {
+          "kind": "map",
+          "url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/duchess-secret-fishing-spots/sludge-eye.avif",
+          "caption": "The Sludge Works - map"
+        }
+      ],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Fall Sour Eelgrass",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Sludge Eye",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Spicy Eelgrass Soup",
+          "effect": "+60 Health for 60 min",
+          "ingredients": [
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Spices",
+              "qty": 1
+            },
+            {
+              "item": "Swamp Tofu",
+              "qty": 1
+            },
+            {
+              "item": "Prickeye",
+              "qty": 1
+            },
+            {
+              "item": "Fall Sour Eelgrass",
+              "qty": 5
+            }
+          ]
+        },
+        {
+          "name": "River Salad",
+          "effect": "+100 Poison Resist for 60 min",
+          "ingredients": [
+            {
+              "item": "Tato",
+              "qty": 1
+            },
+            {
+              "item": "Carrot",
+              "qty": 2
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Fall Sour Eelgrass",
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Fall Seasonal Local Legend: \"Sludge Eye\"",
+          "required": 1,
+          "reward": "Recipe: Spicy Eelgrass Soup",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch A Fall Seasonal Fish",
+          "required": 1,
+          "reward": "Title: Sunset",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch Fall Seasonal Fish",
+          "required": 15,
+          "reward": "Title: Bountiful",
+          "note": "Counts toward: Catch Fish From Every Season"
+        }
+      ]
+    },
+    {
+      "id": "008A45C8",
+      "edid": "SeasonalFish_Fish_Medium_Bogsucker",
+      "name": "Bog Sucker",
+      "season": "winter",
+      "isLocalLegend": false,
+      "size": "Medium",
+      "value": 10,
+      "fishBits": 3,
+      "location": "",
+      "regions": [
+        "The Forest",
+        "Ash Heap",
+        "Savage Divide"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/seasonal-fish-images/Bog Sucker.avif",
+      "pictures": [],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Winter Filet",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Bog Sucker",
+              "qty": 1
+            }
+          ]
+        }
+      ],
+      "challenges": []
+    },
+    {
+      "id": "0085A4F8",
+      "edid": "Burn_Fish_LocalLegend_Deathjaw",
+      "name": "Hocking Hill Hellion",
+      "season": null,
+      "isLocalLegend": true,
+      "size": "Large",
+      "value": 50,
+      "fishBits": 5,
+      "location": "Ash Cave",
+      "regions": [
+        "Burning Springs"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/local-legends/Hocking Hill Hellion.avif",
+      "pictures": [
+        {
+          "kind": "map",
+          "url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/duchess-secret-fishing-spots/hocking-hill-hellion.avif",
+          "caption": "Ash Cave - map"
+        }
+      ],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Fish Bits",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Hocking Hill Hellion",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Fish and Tatos",
+          "effect": "+5% XP for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Cooking Oil",
+              "qty": 1
+            },
+            {
+              "item": "Tato",
+              "qty": 2
+            },
+            {
+              "item": "Razorgrain Flour",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 3
+            }
+          ]
+        },
+        {
+          "name": "Grilled Fish",
+          "effect": "+1 Max Bobber Reduction for 20 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Salt",
+              "qty": 3
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "name": "Fish Chowder",
+          "effect": "+25 Reduced Hunger for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Salt",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Cream",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Local Legend: \"Hocking Hill Hellion\"",
+          "required": 1,
+          "reward": "20× Superb Bait",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "00804F7C",
+      "edid": "Fishing_Fish_LocalLegend_OrganGrinder",
+      "name": "Organ Grinder",
+      "season": null,
+      "isLocalLegend": true,
+      "size": "Large",
+      "value": 50,
+      "fishBits": 5,
+      "location": "Organ Cave",
+      "regions": [
+        "The Forest"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/local-legends/Organ Grinder.avif",
+      "pictures": [
+        {
+          "kind": "map",
+          "url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/duchess-secret-fishing-spots/organ-grinder.avif",
+          "caption": "Organ Cave - map"
+        }
+      ],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Fish Bits",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Organ Grinder",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Fish and Tatos",
+          "effect": "+5% XP for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Cooking Oil",
+              "qty": 1
+            },
+            {
+              "item": "Tato",
+              "qty": 2
+            },
+            {
+              "item": "Razorgrain Flour",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 3
+            }
+          ]
+        },
+        {
+          "name": "Grilled Fish",
+          "effect": "+1 Max Bobber Reduction for 20 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Salt",
+              "qty": 3
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "name": "Fish Chowder",
+          "effect": "+25 Reduced Hunger for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Salt",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Cream",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Local Legend: \"Organ Grinder\"",
+          "required": 1,
+          "reward": "60× Legendary Module",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "00804F7A",
+      "edid": "Fishing_Fish_LocalLegend_MawBegotten",
+      "name": "Ryl-Tkannoth, Maw-Begotten",
+      "season": null,
+      "isLocalLegend": true,
+      "size": "Small",
+      "value": 50,
+      "fishBits": 1,
+      "location": "Big Maw",
+      "regions": [
+        "The Mire"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/local-legends/Ryl-Tkannoth, Maw-Begotten.avif",
+      "pictures": [
+        {
+          "kind": "map",
+          "url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/duchess-secret-fishing-spots/maw-begotten.avif",
+          "caption": "Big Maw - map"
+        }
+      ],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Fish Bits",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Ryl-Tkannoth, Maw-Begotten",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Fish and Tatos",
+          "effect": "+5% XP for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Cooking Oil",
+              "qty": 1
+            },
+            {
+              "item": "Tato",
+              "qty": 2
+            },
+            {
+              "item": "Razorgrain Flour",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 3
+            }
+          ]
+        },
+        {
+          "name": "Grilled Fish",
+          "effect": "+1 Max Bobber Reduction for 20 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Salt",
+              "qty": 3
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "name": "Fish Chowder",
+          "effect": "+25 Reduced Hunger for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Salt",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Cream",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Local Legend: \"Ryl-Tkannoth, Maw-Begotten\"",
+          "required": 1,
+          "reward": "40× Treasury Note",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "00804F7B",
+      "edid": "Fishing_Fish_LocalLegend_WavyWillard",
+      "name": "Wavy Willard",
+      "season": null,
+      "isLocalLegend": true,
+      "size": "Small",
+      "value": 50,
+      "fishBits": 1,
+      "location": "Wavy Willard's Water Park",
+      "regions": [
+        "Toxic Valley"
+      ],
+      "image": "/wp-content/uploads/guide-images/fishing/local-legends/wavy willard.avif",
+      "pictures": [
+        {
+          "kind": "map",
+          "url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/duchess-secret-fishing-spots/wavy-willard.avif",
+          "caption": "Wavy Willard's Water Park - map"
+        }
+      ],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Fish Bits",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Wavy Willard",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Fish and Tatos",
+          "effect": "+5% XP for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Cooking Oil",
+              "qty": 1
+            },
+            {
+              "item": "Tato",
+              "qty": 2
+            },
+            {
+              "item": "Razorgrain Flour",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 3
+            }
+          ]
+        },
+        {
+          "name": "Grilled Fish",
+          "effect": "+1 Max Bobber Reduction for 20 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Salt",
+              "qty": 3
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "name": "Fish Chowder",
+          "effect": "+25 Reduced Hunger for 30 min",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 3
+            },
+            {
+              "item": "Boiled Water",
+              "qty": 1
+            },
+            {
+              "item": "Salt",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Cream",
+              "qty": 1
+            },
+            {
+              "item": "Fish Bits",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Local Legend: \"Wavy Willard\"",
+          "required": 1,
+          "reward": "3000 Caps",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

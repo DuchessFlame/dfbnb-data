@@ -1,6 +1,6 @@
 """V.A.T.S. Crit & Luck Calculator data (Kat 4 Nov 2026).
 
-/bnb/calculators/vats-crit-luck-calculator/  ->  dist/calculators/vats_crit_calculator.json
+/bnb/specials-stats/vats-crits/vats-crit-luck-calculator/  ->  dist/calculators/vats_crit_calculator.json
 (--pts -> dist/pts/calculators/vats_crit_calculator.json; built by both patch workflows since 14 Nov 2026)
 (df-bnb-vats-crit-calculator.js reads it).
 
@@ -341,7 +341,7 @@ def main():
     crit = build_crit(src, spel, ep, omod, omod_name, gl, rows, fnum, warn)
 
     out = {"version": 1, "generated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "page": {"path": "/bnb/calculators/vats-crit-luck-calculator/", "title": "VATS Crit & Luck Calculator"},
+           "page": {"path": "/bnb/specials-stats/vats-crits/vats-crit-luck-calculator/", "title": "VATS Crit & Luck Calculator"},
            "meter": meter, "luck": luck, "crit": crit, "items": items, "partyBoy": party, "defaults": rules.get("defaults", {}),
            "sources": {k: os.path.basename(v) for k, v in src.items()}, "warnings": WARN}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

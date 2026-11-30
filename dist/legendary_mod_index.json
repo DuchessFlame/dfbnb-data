@@ -1,0 +1,11423 @@
+{
+ "version": 1,
+ "generated": "2026-11-30T07:13:58Z",
+ "channel": "live",
+ "count": 150,
+ "builds": [
+  {
+   "key": "2020-04",
+   "label": "Base Game"
+  },
+  {
+   "key": "2020-07",
+   "label": "Jun 2020"
+  },
+  {
+   "key": "2021-01",
+   "label": "Dec 2020"
+  },
+  {
+   "key": "2021-07",
+   "label": "Jul 2021"
+  },
+  {
+   "key": "2022-01",
+   "label": "Dec 2021"
+  },
+  {
+   "key": "2022-07",
+   "label": "Jun 2022"
+  },
+  {
+   "key": "2023-01",
+   "label": "Jan 2023"
+  },
+  {
+   "key": "2023-07",
+   "label": "Jun 2023"
+  },
+  {
+   "key": "2024-01",
+   "label": "Dec 2023"
+  },
+  {
+   "key": "2024-07",
+   "label": "Jun 2024"
+  },
+  {
+   "key": "2025-01",
+   "label": "Jan 2025"
+  },
+  {
+   "key": "2025-07",
+   "label": "Jul 2025"
+  },
+  {
+   "key": "2025-10",
+   "label": "Oct 2025"
+  },
+  {
+   "key": "2025-12",
+   "label": "Dec 2025"
+  },
+  {
+   "key": "2026-02",
+   "label": "Feb 2026"
+  },
+  {
+   "key": "2026-03",
+   "label": "Mar 2026"
+  },
+  {
+   "key": "2026-04",
+   "label": "Apr 2026"
+  },
+  {
+   "key": "2026-05",
+   "label": "May 2026"
+  },
+  {
+   "key": "2026-06",
+   "label": "Jun 2026"
+  },
+  {
+   "key": "2026-07",
+   "label": "Jul 2026"
+  },
+  {
+   "key": "2026-09",
+   "label": "Sep 2026"
+  },
+  {
+   "key": "2026-10",
+   "label": "Oct 2026"
+  },
+  {
+   "key": "live",
+   "label": "Oct 2026"
+  }
+ ],
+ "sources": {
+  "kywd": "KYWD_Export_October_2026_Refs.tsv",
+  "omodProps": "OMOD_Export_October_2026_Properties.tsv",
+  "curv": "CURV_Export_November_2026_CURV.tsv"
+ },
+ "mods": [
+  {
+   "id": "3-acrobat-s",
+   "name": "Acrobat's",
+   "star": 3,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Take 50% less falling damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "50F"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Marsupial Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-active",
+   "name": "Active",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+20 Max Action Points."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Agility",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "3-adamantium",
+   "name": "Adamantium",
+   "star": 3,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Your limbs take 15% less damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "15L",
+     "Limb"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Twisted Muscles Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Bulwark"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Reduced limb damage"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Adamantium"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Reduced limb damage"
+   ]
+  },
+  {
+   "id": "1-adrenal",
+   "name": "Adrenal",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+10% damage for each kill while on a kill streak, up to +100% at 10 kills."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+10 Damage and Energy Resistance for each kill while on a kill streak, up to +100 at 10 kills."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Adrenal Reaction Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-07",
+   "oldNames": []
+  },
+  {
+   "id": "4-aegis",
+   "name": "Aegis",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Fortifies Physical and Energy Resistance by +50 and Poison, Cryo and Fire Resistance by +20 for you and teammates within 50ft."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Circuitry",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-agility",
+   "name": "Agility",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Agility."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1A",
+     "AGI",
+     "+1 A"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Agility",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Last Stand"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Agility raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-agility",
+   "name": "Agility",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Agility while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1A",
+     "AGI",
+     "+1 A"
+    ],
+    "note": "Codes from when it was +1; it is now +3"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Agility",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Commander's Charge"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Agility raised from +1 to +3"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-anti-armor",
+   "name": "Anti-armor",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Your attacks ignore 50% of the target's Damage Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "AA",
+     "Anti",
+     "Armor"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Black Titanium",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Bunker Buster",
+    "Circuit Breaker",
+    "Final Word",
+    "Meadow Breeze Sprayer",
+    "Somerset Special",
+    "Super Stimpike",
+    "V63-OLGA"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-antiseptic",
+   "name": "Antiseptic",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Lowers your chance of catching a disease from the world around you (+25 Environmental Disease Resistance)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "ER",
+     "25D",
+     "Disease"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Disease Cure",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-aristocrat-s",
+   "name": "Aristocrat's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "Damage goes up with the caps you carry, up to +50% at 29,000 caps."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Reflects some of the damage you take back at the attacker. The more caps you carry, the more it reflects (up to +10 Damage Reflection)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "ARI"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Caps",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Armour reworked: now reflects damage back based on the caps you carry, instead of giving Damage Resistance"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "3-arms-keeper-s",
+   "name": "Arms Keeper's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Weapons you carry weigh 20% less (not grenades and mines)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "WWR",
+     "Weapon"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Small Guns",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Reduced weapon weight"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Arms Keeper's"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Reduced weapon weight"
+   ]
+  },
+  {
+   "id": "1-assassin-s",
+   "name": "Assassin's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to humans."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from humans for each piece worn with Assassin's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "A",
+     "ASS"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "Human"
+     ],
+     "extra": []
+    },
+    "A": {
+     "races": [
+      "Drifter",
+      "Human",
+      "Scorched"
+     ],
+     "extra": []
+    }
+   },
+   "creatureNotes": [
+    "Weapons: only targets of the Human race, so Scorched don't count.",
+    "Armour: any attacker tagged Human, which includes Scorched and the Drifter."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Liquid Courage",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Bulwark",
+    "Burning Love",
+    "Civil Unrest",
+    "Meteorite Sword",
+    "Sole Survivor",
+    "Zeta's Revenge"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +10% to +50%"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Armour: damage taken cut from 8% less to 15% less"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-auto-stim",
+   "name": "Auto Stim",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Automatically uses a Stimpak when you are hit while your Health is at 25% or less, once every 60 seconds."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "AS",
+     "AUTO"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stimpak",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Rage"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-barbarian",
+   "name": "Barbarian",
+   "star": 3,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+1 Strength for each kill while on a kill streak, up to +10 at 10 kills."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Melee",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-basher-s",
+   "name": "Basher's",
+   "star": 2,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage when you bash with the gun."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Bash",
+     "50B",
+     "Bash Dmg"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Concrete",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Old Guard"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-battle-loader-s",
+   "name": "Battle-Loader's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "15% chance for each piece worn to reload instantly when you bash an enemy with a power attack, up to 75% with all 5 pieces. It doesn't work on players."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Talons Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-belted",
+   "name": "Belted",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Ammo weighs 20% less."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "AWR",
+     "Ammo"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Lead",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Silver Lining"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Reduced ammo weight"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Belted"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Reduced ammo weight"
+   ]
+  },
+  {
+   "id": "1-berserker-s",
+   "name": "Berserker's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "The lower your Damage Resistance, the more damage you do:\n0 Damage Resistance = +50%\n20 Damage Resistance = +30%\n40 Damage Resistance = +17%\n60 Damage Resistance or more = +5%"
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "BER",
+     "BR",
+     "BS"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Psycho",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-blocker",
+   "name": "Blocker",
+   "star": 3,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Blocking stops 15% more damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "15B",
+     "Blocking",
+     "15"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Oil",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Cavalier's"
+    },
+    {
+     "b": "2023-07",
+     "when": "Jun 2023",
+     "what": "Game files changed so blocking added 15% to the damage you took instead of cutting it (the value flipped sign but the perk did not)"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Fixed: blocking cuts the damage you take by 15% again"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Renamed Blocker"
+    },
+    {
+     "b": "2026-06",
+     "when": "Jun 2026",
+     "what": "Changed from taking 15% less damage while blocking to blocking 15% more damage"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Cavalier's"
+   ]
+  },
+  {
+   "id": "1-bloodied",
+   "name": "Bloodied",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "The lower your Health, the more damage you do, up to +130% at 5% Health or less. No bonus at full Health."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "B"
+    ],
+    "note": "B also means Bolstering on armour"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Adrenal Reaction Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Cultist Piercer",
+    "Foundation's Vengeance",
+    "Nailer",
+    "Unstoppable Monster"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Top damage bonus raised from +95% to +130%"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-bolstering",
+   "name": "Bolstering",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 15% Health or below. Pieces stack (about 41% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "B",
+     "BOL"
+    ],
+    "note": "B also means Bloodied on weapons"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Med-X",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Last Bastion"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Reworked: now up to 10% less damage for each piece worn at low Health, instead of up to +35 Damage and Energy Resistance"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-bruiser-s",
+   "name": "Bruiser's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Melee weapons deal +5% damage for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bufftats",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-bully-s",
+   "name": "Bully's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+25% damage for each crippled limb your target has."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Buffout",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Valkyrie"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-burning",
+   "name": "Burning",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "5% chance to set melee attackers on fire for 3 seconds. The Fire damage per second goes up with each piece worn:\n1 piece = 19\n2 pieces = 38\n3 pieces = 56\n4 pieces = 77\n5 pieces = 96\n6 pieces (power armour) = 115\nIt doesn't work on players."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FID",
+     "BURN",
+     "FIRE"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Floater Flamer Pus Sac",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Rage"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2025-10",
+     "when": "Oct 2025",
+     "what": "Fire damage per second raised from 12 to 72 to 19 to 115"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "3-cavalier-s",
+   "name": "Cavalier's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Take 10% less damage while sprinting for each piece worn with Cavalier's, stacking (about 41% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "CAV",
+     "Sprint"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Oil",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Changed from a 75% chance per hit to take 15% less damage for each piece worn while sprinting (75% less with 5 pieces) to 5% less every time"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Reworked: 10% less damage for each piece worn while sprinting, stacking (about 41% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-chameleon",
+   "name": "Chameleon",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "You turn invisible while you are sneaking and standing still (not while downed)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "CH",
+     "CHA"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Chameleon Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Stand Fast"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-charged",
+   "name": "Charged",
+   "star": 4,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Light attacks build up charges (up to 3). Your next heavy attack uses them for extra damage:\n1 charge = +50%\n2 charges = +150%\n3 charges = +300%"
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Ammo Fusion Core",
+      "qty": 3
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-charisma",
+   "name": "Charisma",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Charisma."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1C",
+     "CHA",
+     "+1 C"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Charisma",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Charisma raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-charisma",
+   "name": "Charisma",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Charisma while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Charisma",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-choo-choo-s",
+   "name": "Choo-Choo's",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Enemies you hit with Pain Train bleed for up to 200 damage over 5 seconds."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Ammo Cannon Ball",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "1-cloaking",
+   "name": "Cloaking",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Being hit by a melee attack makes you invisible for 2 seconds, once every 30 seconds."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "CL",
+     "CLOAK"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stealth Boy",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-combo-breaker-s",
+   "name": "Combo-Breaker's",
+   "star": 4,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you deal damage, 50% chance that the attack costs no Action Points (10% chance with power tools and other automatic melee weapons)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Day Tripper",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Drill Fist"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-conductor-s",
+   "name": "Conductor's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Critical hits restore 10 Health and Action Points straight away and 100 more over 5 seconds, for you and teammates within 100ft."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stable Crimson Flux",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Flatliner"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-crippling",
+   "name": "Crippling",
+   "star": 2,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to limbs."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "LD",
+     "50L",
+     "Limb",
+     "Limb Dmg"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Black Titanium",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Crushing Blow",
+    "Disorderly Conduct",
+    "Doctor's Orders",
+    "Nuka-Launcher",
+    "The Guarantee",
+    "V63 Shock Baton",
+    "Whacker Smacker"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-cryologist-s",
+   "name": "Cryologist's",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50 Cryo Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "WARM",
+     "CRYO"
+    ],
+    "note": "Old name Warming; codes from when it was +25 Cryo Resistance"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Floater Freezer Pus Sac",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added as Warming"
+    },
+    {
+     "b": "2026-06",
+     "when": "Jun 2026",
+     "what": "Cryo Resistance raised from +25 to +50"
+    },
+    {
+     "b": "2026-09",
+     "when": "Sep 2026",
+     "what": "Renamed Cryologist's"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": [
+    "Warming"
+   ]
+  },
+  {
+   "id": "3-defender-s",
+   "name": "Defender's",
+   "star": 3,
+   "applies": [
+    "Melee weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Melee weapons"
+     ],
+     "text": "40% chance to block attacks automatically."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "5% chance to block attacks automatically."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "RD15B",
+     "15B"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Steel",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Nailer",
+    "Oathbreaker",
+    "Ogua Gauntlet",
+    "Unstoppable Monster"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Cavalier's"
+    },
+    {
+     "b": "2024-01",
+     "when": "Dec 2023",
+     "what": "Renamed Defender's"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Cavalier's"
+   ]
+  },
+  {
+   "id": "3-dissipating",
+   "name": "Dissipating",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Radiation damage heals faster (+100 Radiation Damage Recovery)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "RRD"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "RadAway",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Radiation Damage Recovery value changed from 0.25 to 100"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "3-diver-s",
+   "name": "Diver's",
+   "star": 3,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Regenerate Health while swimming (+3 Health)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Plastic",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-doctor-s",
+   "name": "Doctor's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Stimpaks, RadAway and Rad-X work 5% better for each piece worn, up to 25% better with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Doc",
+     "DOC"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stimpak: Super",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "3-durability",
+   "name": "Durability",
+   "star": 3,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "This weapon breaks 50% slower."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "This piece breaks 50% slower."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "50BR",
+     "50D",
+     "DURA"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Repair",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Bunker Buster",
+    "Holy Fire",
+    "Last Bastion",
+    "Love Tap"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-electrician-s",
+   "name": "Electrician's",
+   "star": 4,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you reload, you let out a shock wave that stuns nearby targets for 3 seconds."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Energy Weapons",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Resolve Breaker"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-electrified",
+   "name": "Electrified",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "5% chance to shock melee attackers for 3 seconds. The Energy damage per second goes up with each piece worn:\n1 piece = 18\n2 pieces = 35\n3 pieces = 53\n4 pieces = 70\n5 pieces = 88\n6 pieces (power armour) = 105\nIt doesn't work on players."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "END",
+     "ELEC",
+     "ENERGY"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Electrically Charged Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2025-10",
+     "when": "Oct 2025",
+     "what": "Energy damage per second raised from 12 to 72 to 18 to 105"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "2-elementalist",
+   "name": "Elementalist",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+25 to Energy, Fire, Cryo, Poison and Radiation Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Endurance",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Bulwark"
+   ],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "4-encircler-s",
+   "name": "Encircler's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+10% damage for each enemy fighting you nearby, up to +50%."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Overdrive",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Cauterizer"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-endurance",
+   "name": "Endurance",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Endurance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1E",
+     "END",
+     "+1 E"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Endurance",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Silver Lining"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Endurance raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-endurance",
+   "name": "Endurance",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Endurance while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1E",
+     "END",
+     "+1 E"
+    ],
+    "note": "Codes from when it was +1; it is now +3"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Endurance",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Disorderly Conduct",
+    "The Farmhand",
+    "The Quick Fix"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Endurance raised from +1 to +3"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-executioner-s",
+   "name": "Executioner's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage when your target's Health is at 40% or below."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "EXE",
+     "EX"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Leather",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Anchorage Ace",
+    "Whacker Smacker"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-explosive",
+   "name": "Explosive",
+   "star": 2,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Bullets explode when they hit, dealing an extra 20% of the weapon's damage as area damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "E",
+     "Exp"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Explosive",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Crowd Control",
+    "Foundation's Vengeance",
+    "Shattered Grounds",
+    "The Kabloom"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-exterminator-s",
+   "name": "Exterminator's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to insects and mirelurks."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from insects and mirelurks for each piece worn with Exterminator's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "EXT",
+     "ET"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "Bee Swarm",
+      "Bloatfly",
+      "Bloodbug",
+      "Cave Cricket",
+      "Firefly",
+      "Fog Crawler",
+      "Honey Beast",
+      "Mirelurk",
+      "Mirelurk Hunter",
+      "Mirelurk King",
+      "Mirelurk Queen",
+      "Mirelurk Spawn",
+      "Mothman",
+      "Radant",
+      "Radroach",
+      "Radscorpion",
+      "Stingwing",
+      "Swarm",
+      "Tick"
+     ],
+     "extra": []
+    },
+    "A": {
+     "races": [
+      "Bee Swarm",
+      "Bloatfly",
+      "Bloodbug",
+      "Cave Cricket",
+      "Firefly",
+      "Fog Crawler",
+      "Honey Beast",
+      "Mirelurk",
+      "Mirelurk Hunter",
+      "Mirelurk King",
+      "Mirelurk Queen",
+      "Mirelurk Spawn",
+      "Mothman",
+      "Radant",
+      "Radroach",
+      "Radscorpion",
+      "Stingwing",
+      "Swarm",
+      "Tick"
+     ],
+     "extra": []
+    }
+   },
+   "creatureNotes": [
+    "Insects include Radscorpions, Fog Crawlers, Cave Crickets, Ticks, Honey Beasts and the Mothman.",
+    "Hermit Crabs and Anglers are not insects or mirelurks in the game files, so they don't count."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bloodbug Proboscis",
+      "qty": 1
+     },
+     {
+      "name": "Stingwing Barb",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Kingfisher"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +30% to +50%"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-fencer-s",
+   "name": "Fencer's",
+   "star": 4,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+12.5% melee damage, plus another 12.5% for each teammate near you, up to +50% with a full team."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Melee",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "1-feral-s",
+   "name": "Feral's",
+   "star": 1,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Ghouls only: kills with this weapon fill your Feral meter faster."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Black Titanium",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-fierce",
+   "name": "Fierce",
+   "star": 2,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "While on a kill streak, +1% Limb Damage Resistance for each kill, up to +10% at 10 kills."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Strength",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "4-fracturer-s",
+   "name": "Fracturer's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you cripple a limb, it explodes and deals up to 50 explosion damage to targets nearby."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Gunpowder",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Lickety-Split"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-frozen",
+   "name": "Frozen",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "5% chance to freeze melee attackers for 4 seconds. The Cryo damage per second goes up with each piece worn:\n1 piece = 12\n2 pieces = 24\n3 pieces = 36\n4 pieces = 48\n5 pieces = 60\n6 pieces (power armour) = 72\nIt doesn't work on players."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FRD",
+     "FRZ",
+     "FROST"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Floater Freezer Pus Sac",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-furious",
+   "name": "Furious",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Each hit in a row on the same target builds Onslaught stacks: +5% damage per stack, up to 9 extra stacks (+45%)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "F"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Fury",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Commander's Charge",
+    "Elder's Mark",
+    "Face Breaker",
+    "Ticket to Revenge",
+    "Western Spirit"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-ghost-s",
+   "name": "Ghost's",
+   "star": 3,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "10% chance to turn invisible for 2 seconds when you hit a target."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Ghost",
+     "Stealth"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stealth Boy",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Doctor's Orders"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-ghoul-slayer-s",
+   "name": "Ghoul Slayer's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to ghouls."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from ghouls for each piece worn with Ghoul Slayer's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "GS",
+     "G"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "Feral Ghoul",
+      "Feral Lost",
+      "Ghoul",
+      "Lost"
+     ],
+     "extra": [
+      "Communist Captain",
+      "Communist Commander",
+      "Communist Commissar",
+      "Communist Comrade",
+      "Communist Militant",
+      "Communist Operative",
+      "Communist Sharpshooter",
+      "Communist Soldier"
+     ]
+    },
+    "A": {
+     "races": [
+      "Feral Ghoul",
+      "Feral Lost",
+      "Ghoul",
+      "Lost"
+     ],
+     "extra": [
+      "Communist Captain",
+      "Communist Commander",
+      "Communist Commissar",
+      "Communist Comrade",
+      "Communist Militant",
+      "Communist Operative",
+      "Communist Sharpshooter",
+      "Communist Soldier"
+     ]
+    }
+   },
+   "creatureNotes": [
+    "Counts feral ghouls (Glowing Ones too), the Lost, and the ghoul soldiers of the Communist faction, which carry the ghoul tag on their own records."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "RadShield",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Mind Over Matter",
+    "The Farmhand"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +30% to +50%"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-glowing",
+   "name": "Glowing",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Each kill gives you 20 Rads. Ghouls gain Glow instead."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Science",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-glutton",
+   "name": "Glutton",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Hunger and Thirst grow 10% slower for each piece worn, up to 50% slower with all 5 pieces (ghouls too)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "10HT",
+     "GLUT",
+     "G"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Perfect Bubblegum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Road Kill"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-gourmand-s",
+   "name": "Gourmand's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+5% damage for each Hunger and Thirst tier you fill, up to +40%. Humans only, it does nothing for ghouls."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "GOU",
+     "GOUR"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Vegetarian Ham",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Raised from +3% to +5% for each Hunger and Thirst tier (top bonus +24% to +40%)"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "2-hardy",
+   "name": "Hardy",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Take less damage from explosions, more for each piece worn:\n1 piece = 7% less\n2 pieces = 14% less\n3 pieces = 20% less\n4 pieces = 25% less\n5 pieces = 30% less"
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "7LED",
+     "Hard",
+     "H"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Explosive",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Stand Fast"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "4-hauler-s",
+   "name": "Hauler's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+30 carry weight."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Cloth",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-04",
+     "when": "Apr 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-hazmat",
+   "name": "HazMat",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50 Radiation Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "RR",
+     "25R",
+     "Rad"
+    ],
+    "note": "Codes from when it was +25; it is now +50"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Rad-X",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2026-06",
+     "when": "Jun 2026",
+     "what": "Radiation Resistance raised from +25 to +50"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-healthy",
+   "name": "Healthy",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+20 Max Health."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Endurance",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-heavy-hitter-s",
+   "name": "Heavy Hitter's",
+   "star": 2,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+40% power attack damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "40p",
+     "40P",
+     "Power Attack"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Concrete",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Face Breaker",
+    "Mechanic's Best Friend",
+    "Oathbreaker",
+    "Unstoppable Monster"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Power Attack Damage"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Heavy Hitter's"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Power Attack Damage"
+   ]
+  },
+  {
+   "id": "1-heavyweight",
+   "name": "Heavyweight",
+   "star": 1,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "The heavier your load, the less damage you take: up to 10% less for each piece worn, at its best at 150% of your carry weight. Pieces stack (about 41% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "W",
+     "WL"
+    ],
+    "note": "Codes from when it was called Weightless"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bird Bones Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Weightless"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Renamed Heavyweight"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Reworked: no longer makes the armour lighter. Now you take up to 10% less damage for each piece worn the more you carry"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Top value changed from 0.9 to 1"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Weightless"
+   ]
+  },
+  {
+   "id": "2-hitman-s",
+   "name": "Hitman's",
+   "star": 2,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+25% damage while aiming down the sights."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "25DWA",
+     "25a",
+     "Aim",
+     "Aim Dmg"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Fiber Optics",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Grand Finale",
+    "Longshot",
+    "Mind Over Matter",
+    "Perfect Storm",
+    "Resolute Veteran",
+    "Salt of the Earth",
+    "Sole Survivor",
+    "V63-HELGA",
+    "Western Spirit"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Damage bonus while aiming raised from +10% to +25%"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-hunter-s",
+   "name": "Hunter's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to animals."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from animals for each piece worn with Hunter's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "H"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "Attack Dog",
+      "Beaver",
+      "Brahmin",
+      "Cat",
+      "Chicken",
+      "FEV Hound",
+      "Fox",
+      "Frog",
+      "Megasloth",
+      "Mole Rat",
+      "Ogua",
+      "Opossum",
+      "Owl",
+      "Pheasant",
+      "Rabbit",
+      "RadTurkey",
+      "Radrat",
+      "Radstag",
+      "Radtoad",
+      "Scorchbeast",
+      "Squirrel",
+      "Wild Mongrel",
+      "Wolf",
+      "Yao Guai"
+     ],
+     "extra": []
+    },
+    "A": {
+     "races": [
+      "Attack Dog",
+      "Beaver",
+      "Brahmin",
+      "Cat",
+      "Chicken",
+      "FEV Hound",
+      "Fox",
+      "Frog",
+      "Megasloth",
+      "Mole Rat",
+      "Ogua",
+      "Opossum",
+      "Owl",
+      "Pheasant",
+      "Rabbit",
+      "RadTurkey",
+      "Radrat",
+      "Radstag",
+      "Radtoad",
+      "Scorchbeast",
+      "Squirrel",
+      "Wild Mongrel",
+      "Wolf",
+      "Yao Guai"
+     ],
+     "extra": []
+    }
+   },
+   "creatureNotes": [
+    "Works on anything the game tags as an animal, including Scorchbeasts, Megasloths and Ogua.",
+    "Not animals in the game files, so no bonus: Deathclaws, Radhogs, Gulpers, Anglers, Hermit Crabs, Mirelurks, insects, Snallygasters, Grafton Monsters, Sheepsquatch, Wendigos, Bigfoot, Blue Devil, the Jersey Devil and the Mothman."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Yao Guai Hide",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Acceptable Overkill",
+    "Trail Warden"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +30% to +50%"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-icemen-s",
+   "name": "Icemen's",
+   "star": 4,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+20% Cryo damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stable Fluorescent Flux",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-inertial",
+   "name": "Inertial",
+   "star": 2,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Each kill restores 15 Action Points."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "RAP",
+     "AP",
+     "Replenish"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Canned Coffee",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-instigating",
+   "name": "Instigating",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage against targets at 60% Health or more."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "I",
+     "INST"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Whiskey",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Crushing Blow",
+    "The Guarantee"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-intelligence",
+   "name": "Intelligence",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Intelligence."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1I",
+     "INT",
+     "+1 I"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Intelligence",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Intelligence raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-intelligence",
+   "name": "Intelligence",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Intelligence while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Intelligence",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "1-juggernaut-s",
+   "name": "Juggernaut's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "The more Health you have, the more damage you do, up to +100% at 1,000 Health."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "JUG"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Buffout",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "All Rise",
+    "The Peacemaker"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Reworked: the bonus now follows your Health points (up to +100% at 1,000 Health) instead of your Health percent (up to +25%)"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-junkie-s",
+   "name": "Junkie's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+10% damage for each addiction you have, up to +100% with 10 addictions."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "J"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Mentats",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "The Quick Fix"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Now counts up to 10 addictions: top bonus raised from +50% to +100%"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-last-shot",
+   "name": "Last Shot",
+   "star": 2,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "The last round in each magazine has a 25% chance to deal +100% damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "25LS",
+     "LS"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Gunpowder",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Bunker Buster",
+    "Piercing Love Bow",
+    "Zeta's Revenge"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-life-saving",
+   "name": "Life Saving",
+   "star": 1,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you are downed, you revive yourself with a Stimpak. Cooldown 5 minutes, 60 seconds shorter for each other Life Saving piece you wear."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "LS",
+     "LIFE",
+     "L"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stimpak",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Silver Lining"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Auto Revive"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Renamed Life Saving"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Auto Revive"
+   ]
+  },
+  {
+   "id": "3-lightweight",
+   "name": "Lightweight",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "This weapon weighs 90% less."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "RW",
+     "90"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Cork",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Crowd Control",
+    "Daisycutter",
+    "Nuka-Launcher",
+    "Slug Buster"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-limit-breaking",
+   "name": "Limit-Breaking",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Critical hits cost 10% less for each piece worn, up to 50% less with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stable Violet Flux",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-locked",
+   "name": "Locked",
+   "star": 4,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+40% damage to distant targets while aiming down the sights."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "",
+    "comps": []
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-04",
+     "when": "Apr 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-lucid",
+   "name": "Lucid",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+5% damage for each Feral tier you fill, up to +40%."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take less damage as you fill your Feral meter: up to 6% less for each piece worn. Pieces stack (about 27% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Medicine",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Weapons: raised from +3% to +5% for each Feral tier (top bonus +24% to +40%)"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-luck",
+   "name": "Luck",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Luck."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1L",
+     "LUC",
+     "+1 L"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Luck",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Last Bastion"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Luck raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-luck",
+   "name": "Luck",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Luck while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Luck",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-lucky-hit",
+   "name": "Lucky Hit",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Your V.A.T.S. critical meter fills 15% faster."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "15C",
+     "Crit meter",
+     "VATS Crit"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Luck",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Kingfisher",
+    "The V.A.T.S. Unknown"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Lucky"
+    },
+    {
+     "b": "2025-10",
+     "when": "Oct 2025",
+     "what": "Renamed Lucky Hit"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Lucky"
+   ]
+  },
+  {
+   "id": "1-medic-s",
+   "name": "Medic's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Your hits heal friendly players by 5% of their Health (not turrets)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "MED"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Medicine",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Medical Malpractice",
+    "Minty Breather",
+    "The V.A.T.S. Unknown"
+   ],
+   "history": [
+    {
+     "b": "2024-07",
+     "when": "Jun 2024",
+     "what": "Added"
+    }
+   ],
+   "first": "2024-07",
+   "oldNames": []
+  },
+  {
+   "id": "4-miasma-s",
+   "name": "Miasma's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Poisons enemies near you for 10 damage per second."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Plague Walker Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "1-mutant-s",
+   "name": "Mutant's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+5% damage for each mutation you have, up to +50% with 10 mutations."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take less damage as you gain mutations: up to 5% less for each piece worn. Pieces stack (about 23% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "M"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Asbestos",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Weapons: now counts up to 10 mutations, top bonus raised from +25% to +50%"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Armour reworked: now up to 5% less damage for each piece worn as you gain mutations, stacking"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-mutant-slayer-s",
+   "name": "Mutant Slayer's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to super mutants."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from super mutants for each piece worn with Mutant Slayer's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "MS"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "Behemoth",
+      "Super Mutant"
+     ],
+     "extra": []
+    },
+    "A": {
+     "races": [
+      "Behemoth",
+      "Super Mutant"
+     ],
+     "extra": []
+    }
+   },
+   "creatureNotes": [
+    "Behemoths count too."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Super Mutant Head",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "The Debilitator"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +30% to +50%"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-nimble",
+   "name": "Nimble",
+   "star": 3,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+100% movement speed while aiming."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FMSWA",
+     "Move speed"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Spring",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Perfect Storm"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-nocturnal",
+   "name": "Nocturnal",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage while cloaked."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+4 Perception and +4 Agility while cloaked."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "N"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Nuclear Material",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Night Light",
+    "Whistle in the Dark"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Weapons: -35% damage in the day and +25% / +40% / +50% at night, more the later it gets"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Armour: night-time bonus changed from +4 / +6 / +8 Damage and Energy Resistance to +40"
+    },
+    {
+     "b": "2023-07",
+     "when": "Jun 2023",
+     "what": "Weapons: night-time bonus set to +50% damage"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Reworked, no longer about night time: armour now gives +4 Perception and +4 Agility, weapons +50% damage"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-overeater-s",
+   "name": "Overeater's",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Up to +40 Max Health as you fill your Hunger and Thirst meters (ghouls too)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "OV",
+     "OE",
+     "OVER"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Perfect Bubblegum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Road Kill"
+   ],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2023-07",
+     "when": "Jun 2023",
+     "what": "Damage reduction changed to a sliding scale as you fill your Hunger and Thirst"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Now works for ghouls too"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Reworked: now up to +40 Max Health as you fill your Hunger and Thirst, instead of damage reduction"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Top value changed from 6 to 40"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "3-pack-rat-s",
+   "name": "Pack Rat's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Junk weighs 20% less."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "JWR",
+     "Junk"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Marsupial Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Reduced junk weight"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Pack Rat's"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Reduced junk weight"
+   ]
+  },
+  {
+   "id": "2-pain-killer",
+   "name": "Pain Killer",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "While on a kill streak, you regain Health over time: +0.3 Health for each kill in the streak, up to +3 at 10 kills."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Medicine",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Rage"
+   ],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "2-perception",
+   "name": "Perception",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Perception."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1P",
+     "PER",
+     "+1 P"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Perception",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Trail Warden"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Perception raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-perception",
+   "name": "Perception",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Perception while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1P",
+     "PER",
+     "+1 P"
+    ],
+    "note": "Codes from when it was +1; it is now +3"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Perception",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Acceptable Overkill",
+    "Night Light",
+    "Whistle in the Dark"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Perception raised from +1 to +3"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-pick-pocketer-s",
+   "name": "Pick Pocketer's",
+   "star": 2,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Kills have a 50% chance to give you a small amount of caps."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Caps",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Relic Reaper"
+   ],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "4-pin-pointer-s",
+   "name": "Pin-Pointer's",
+   "star": 4,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+20% damage to weak points."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Formula P",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-poisoner-s",
+   "name": "Poisoner's",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50 Poison Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "25P",
+     "POI"
+    ],
+    "note": "Codes from when it was +25; it is now +50"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Floater Gnasher Pus Sac",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2026-06",
+     "when": "Jun 2026",
+     "what": "Poison Resistance raised from +25 to +50"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-polished",
+   "name": "Polished",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Damage goes up as the weapon's durability goes above 100%, up to +60%."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Utility Repair Kit Improved",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-pounder-s",
+   "name": "Pounder's",
+   "star": 4,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Each hit in a row on the same target builds Onslaught stacks: +10% damage per stack, up to 10 extra stacks (+100%)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Fury",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-powered",
+   "name": "Powered",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+5 Action Point regeneration."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "AP",
+     "PWR"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Canned Coffee",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-propelling",
+   "name": "Propelling",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+5% movement and sprint speed for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Vault Steel Scrap",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-pyromaniac-s",
+   "name": "Pyromaniac's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to burning targets."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Asbestos",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Boiling Point",
+    "Prototype ABX03"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-pyro-technician-s",
+   "name": "Pyro-Technician's",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50 Fire Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FR",
+     "FIRE",
+     "F"
+    ],
+    "note": "Old name Fireproof; codes from when it was +25 Fire Resistance"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Floater Flamer Pus Sac",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added as Fireproof"
+    },
+    {
+     "b": "2026-06",
+     "when": "Jun 2026",
+     "what": "Fire Resistance raised from +25 to +50"
+    },
+    {
+     "b": "2026-09",
+     "when": "Sep 2026",
+     "what": "Renamed Pyro-Technician's"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": [
+    "Fireproof"
+   ]
+  },
+  {
+   "id": "1-quad",
+   "name": "Quad",
+   "star": 1,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Quadruples the magazine size (+300%)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Q"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Ammo Fusion Core",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Boomstick",
+    "Cold Shoulder",
+    "Perfect Storm"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Never Ending Auto"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Renamed Quad"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Never Ending Auto"
+   ]
+  },
+  {
+   "id": "4-radioactive-powered",
+   "name": "Radioactive-Powered",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Action Point regeneration for each piece worn, up to +10 with all 5 pieces, but you also take +2 Rads for each piece."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stable Cobalt Flux",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-raging",
+   "name": "Raging",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you are hit, gain +5% damage for 10 seconds for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Buffout",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-04",
+     "when": "Apr 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-ranger-s",
+   "name": "Ranger's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Ranged weapons deal +5% damage for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Psychobuff",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-rapid",
+   "name": "Rapid",
+   "star": 2,
+   "applies": [
+    "Ranged weapons",
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Ranged weapons"
+     ],
+     "text": "+25% attack speed."
+    },
+    {
+     "to": [
+      "Melee weapons"
+     ],
+     "text": "+40% attack speed."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FFR",
+     "FR",
+     "25",
+     "FSS",
+     "40S",
+     "Swing"
+    ],
+    "note": "FFR / FR / 25 = ranged (25% faster fire rate); FSS / 40S / Swing = melee (40% faster swing speed)"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Speed Demon Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Blue Ridge Branding Iron",
+    "Commander's Charge",
+    "Final Word",
+    "Gunther's Big Iron",
+    "Headhunter Scythe",
+    "Love Tap",
+    "Night Light",
+    "Super Stimpike",
+    "The Action Hero",
+    "The Debilitator",
+    "The Farmhand",
+    "The Quick Fix",
+    "Tone Death"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Melee Speed"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Rapid"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Melee Speed"
+   ]
+  },
+  {
+   "id": "4-reflective",
+   "name": "Reflective",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Sends 10% of the damage you take from an enemy back at them for each piece worn, up to 50% with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Science",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-reflex",
+   "name": "Reflex",
+   "star": 3,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "2% chance to evade an attack."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Agility",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Last Stand"
+   ],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "1-regenerating",
+   "name": "Regenerating",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Your Health slowly regenerates (+0.5 Heal Rate)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "R",
+     "REGEN"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Healing Factor Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2023-07",
+     "when": "Jun 2023",
+     "what": "Heal Rate raised from +0.05 to +0.5"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-rejuvenator-s",
+   "name": "Rejuvenator's",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Gain Health and Action Point regeneration as you fill your Hunger and Thirst meters."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Stimpak Diffuser",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-resilient",
+   "name": "Resilient",
+   "star": 3,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "While you reload, gain +500 to Damage, Energy, Fire, Poison, Cryo and Radiation Resistance."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "250DRWR",
+     "250",
+     "Reload DR"
+    ],
+    "note": "Codes from when it was 250 DR while reloading"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Med-X",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Final Word",
+    "Foundation's Vengeance",
+    "Grand Finale"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-riposting",
+   "name": "Riposting",
+   "star": 2,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you block a melee attack, part of the damage goes back to the attacker (+50 Blocked Damage Reflection)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "50B",
+     "Reflect",
+     "Blocking"
+    ],
+    "note": "50B also means Basher's on ranged weapons"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Glass",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Black Diamond",
+    "Nailer"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-runner-s",
+   "name": "Runner's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Sprinting costs 20% fewer Action Points for each piece worn, up to 100% fewer (free sprinting) with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Purified Water",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-rushing",
+   "name": "Rushing",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "While on a kill streak, you regain Action Points over time: +0.3 Action Points for each kill in the streak, up to +3 at 10 kills."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Agility",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "3-safecracker-s",
+   "name": "Safecracker's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+1 to your Lockpicking and Hacking level, so you can pick locks and hack terminals one level higher."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "SAFE",
+     "lock"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Lock Picking",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-satiated-infestations",
+   "name": "Satiated (Infestations)",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Kills restore Hunger and Thirst. Ghouls get Feral restored instead."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Salt",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-04",
+     "when": "Apr 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-sawbones",
+   "name": "Sawbones",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+1 Health per second for each piece worn, up to +5 Health per second with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Healing Factor Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-scanner-s",
+   "name": "Scanner's",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "V.A.T.S. attacks cost 5% fewer Action Points for each piece worn, up to 25% fewer with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "X-Cell",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-secret-agent-s",
+   "name": "Secret Agent's",
+   "star": 3,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Enemies are 25% less likely to detect you, and you make 25% less noise while sneaking."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Sneak",
+     "Detect"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Sneak",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Improved sneaking"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Secret Agent's"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Improved sneaking"
+   ]
+  },
+  {
+   "id": "3-sentinel-s",
+   "name": "Sentinel's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Take 5% less damage while standing still for each piece worn with Sentinel's, stacking (about 23% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "SENT",
+     "Stand"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Scaly Skin Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Stand Fast"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Changed from a 75% chance per hit to take 15% less damage for each piece worn while standing still (75% less with 5 pieces) to 5% less every time"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Reworked: 5% less damage for each piece worn while standing still, stacking (about 23% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-severing",
+   "name": "Severing",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to bleeding targets."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Melee",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-09",
+     "when": "Sep 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-09",
+   "oldNames": []
+  },
+  {
+   "id": "1-sniper-s",
+   "name": "Sniper's",
+   "star": 1,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+100% damage to distant targets."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Perception",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-12",
+     "when": "Dec 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-12",
+   "oldNames": []
+  },
+  {
+   "id": "4-stabilizer-s",
+   "name": "Stabilizer's",
+   "star": 4,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Improves the weapon's cone of fire, recoil and stability by 40%."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Rubber",
+      "qty": 25
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "1-stalker-s",
+   "name": "Stalker's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+100% sneak attack damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "ST",
+     "S"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Calmex",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-stalwart-s",
+   "name": "Stalwart's",
+   "star": 4,
+   "applies": [
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Power armour breaks 5% slower for each piece worn, for you and teammates within 50ft, up to 25% slower with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Leader",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "3-steadfast",
+   "name": "Steadfast",
+   "star": 3,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50 Damage Resistance while aiming down the sights."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "50DRWA",
+     "50",
+     "Aim DR"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Ballistic Fiber",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Burning Love",
+    "Mind Over Matter",
+    "Resolute Veteran",
+    "Sole Survivor"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "2-steady",
+   "name": "Steady",
+   "star": 2,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+25% melee damage while standing still."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Steady",
+     "25D",
+     "STILL"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Orange Mentats",
+      "qty": 3
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "2-strength",
+   "name": "Strength",
+   "star": 2,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Strength."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1S",
+     "STR",
+     "+1 S"
+    ],
+    "note": "Codes from when it was +1; it is now +2"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Strength",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Strength raised from +1 to +2"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-strength",
+   "name": "Strength",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Strength while you have this weapon equipped."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "1S",
+     "STR",
+     "+1 S"
+    ],
+    "note": "Codes from when it was +1; it is now +3"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Bobblehead: Strength",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Face Breaker",
+    "Mechanic's Best Friend",
+    "Molerat Bat",
+    "The Debilitator",
+    "Tone Death",
+    "Whacker Smacker"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Strength raised from +1 to +3"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-suppressor-s",
+   "name": "Suppressor's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you hit a target, it deals 25% less damage for 5 seconds."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "SUP",
+     "SS"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Grounded Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Crowd Control",
+    "Disorderly Conduct",
+    "Oathbreaker",
+    "Pyrolyzer",
+    "Resolute Veteran",
+    "Tone Death"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "3-swift",
+   "name": "Swift",
+   "star": 3,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+15% reload speed."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FR",
+     "15R",
+     "Reload"
+    ],
+    "note": "FR also means 25 Fire Resistance on armour"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Speed Demon Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Pirate Punch",
+    "Red Terror",
+    "Salt of the Earth",
+    "The Action Hero",
+    "The Guarantee",
+    "Western Spirit"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Rapid"
+    },
+    {
+     "b": "2024-01",
+     "when": "Dec 2023",
+     "what": "Renamed Swift"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Rapid"
+   ]
+  },
+  {
+   "id": "4-tanky-s",
+   "name": "Tanky's",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+200 Damage Resistance for each piece worn for 10 seconds when you stand still (20 second cooldown), up to +1,000 with all 5 pieces."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Ballistic Fiber",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "4-tarnished",
+   "name": "Tarnished",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Damage goes up as the weapon's durability goes down, up to +120%."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Fiberglass",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-04",
+     "when": "Apr 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-thrill-seeker-s",
+   "name": "Thrill-Seeker's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+3% reload speed and melee attack speed for each kill while on a kill streak, up to +30% at 10 kills."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Adrenal Reaction Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-03",
+   "oldNames": []
+  },
+  {
+   "id": "3-thru-hiker-s",
+   "name": "Thru-hiker's",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Food, drink and chems weigh 20% less."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "FDC",
+     "FWR",
+     "Food",
+     "Aid"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Purified Water",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Road Kill",
+    "Trail Warden"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Reduced food/drink/chem weight"
+    },
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Renamed Thru-hiker's"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Reduced food/drink/chem weight"
+   ]
+  },
+  {
+   "id": "3-toxic",
+   "name": "Toxic",
+   "star": 3,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "5% chance to poison melee attackers for 7 seconds. The Poison damage per second goes up with each piece worn:\n1 piece = 12\n2 pieces = 23\n3 pieces = 35\n4 pieces = 47\n5 pieces = 58\n6 pieces (power armour) = 70\nIt doesn't work on players."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "TOX",
+     "POISON"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Floater Gnasher Pus Sac",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Added"
+    },
+    {
+     "b": "2025-10",
+     "when": "Oct 2025",
+     "what": "Poison damage per second lowered slightly, from 12 to 72 to 12 to 70"
+    }
+   ],
+   "first": "2021-07",
+   "oldNames": []
+  },
+  {
+   "id": "1-troubleshooter-s",
+   "name": "Troubleshooter's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to robots."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from robots for each piece worn with Troubleshooter's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "T",
+     "TRO"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "ASAM",
+      "Assaultron",
+      "Bubble Turret",
+      "Cargobot",
+      "Enclave Turret",
+      "EyeBot",
+      "Guardian Bot",
+      "Liberator",
+      "Military Turret",
+      "Mr. Handy",
+      "Protectron",
+      "Robobrain",
+      "SentryBot",
+      "Storm Goliath",
+      "Tripod Turret",
+      "Vertibot",
+      "Zetan Drone"
+     ],
+     "extra": []
+    },
+    "A": {
+     "races": [
+      "ASAM",
+      "Assaultron",
+      "Bubble Turret",
+      "Cargobot",
+      "Enclave Turret",
+      "EyeBot",
+      "Guardian Bot",
+      "Liberator",
+      "Military Turret",
+      "Mr. Handy",
+      "Protectron",
+      "Robobrain",
+      "SentryBot",
+      "Storm Goliath",
+      "Tripod Turret",
+      "Vertibot",
+      "Zetan Drone"
+     ],
+     "extra": []
+    }
+   },
+   "creatureNotes": [
+    "Every robot counts, including turrets, Vertibots, Zetan Drones, the Guardian Bot and the Storm Goliath."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Circuitry",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Mechanic's Best Friend"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +30% to +50%"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-two-shot",
+   "name": "Two Shot",
+   "star": 1,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Shoots one extra projectile, with a +75% damage bonus and a little more spread and recoil."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "TS"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Lead",
+      "qty": 20
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Grand Finale",
+    "Nuka-Launcher",
+    "Overkill",
+    "Pirate Punch",
+    "Salt of the Earth",
+    "The Action Hero",
+    "V63-BERTHA"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "Damage bonus raised from +25% to +75%"
+    },
+    {
+     "b": "2025-10",
+     "when": "Oct 2025",
+     "what": "Less spread and recoil: spread 1.5° to 0.5°, recoil 1° to 0.25° per shot"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-unyielding",
+   "name": "Unyielding",
+   "star": 1,
+   "applies": [
+    "Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Gain up to +3 to every S.P.E.C.I.A.L. except Endurance when your Health is low:\n20% Health or less = +3\n40% Health = +2\n60% Health = +1\nAbove 60% Health = no bonus"
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "UNY",
+     "U"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "X-Cell",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2024-01",
+     "when": "Dec 2023",
+     "what": "The +1 bonus now lasts up to 60% Health (it used to stop at 50%)"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "The bonus now eases smoothly from +3 at 20% Health down to +1 at 60% Health"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-vampire-s",
+   "name": "Vampire's",
+   "star": 1,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "Restore 2% Health over 2 seconds when you hit a target."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "V",
+     "VAMP"
+    ],
+    "note": "V also means Vanguard's on armour"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Blood Pack",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Cryptid Jawbone Knife",
+    "Doctor's Orders",
+    "Love Tap",
+    "The Gutter"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  },
+  {
+   "id": "1-vanguard-s",
+   "name": "Vanguard's",
+   "star": 1,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "The more Health you have, the less damage you take: up to 6% less for each piece worn, at its best at 1,000 Health. Pieces stack (about 27% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "V",
+     "VAN"
+    ],
+    "note": "V also means Vampire's on weapons"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Blood Pack",
+      "qty": 5
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Bolstering"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Renamed Vanguard's"
+    },
+    {
+     "b": "2026-03",
+     "when": "Mar 2026",
+     "what": "Reworked: now up to 6% less damage for each piece worn at high Health, instead of up to +35 Damage and Energy Resistance"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Bolstering"
+   ]
+  },
+  {
+   "id": "2-v-a-t-s-enhanced",
+   "name": "V.A.T.S. Enhanced",
+   "star": 2,
+   "applies": [
+    "Ranged weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% chance to hit in V.A.T.S."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "50VHC",
+     "50h",
+     "Hit Chance",
+     "VATS Hit"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Berry Mentats",
+      "qty": 3
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Ranged weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Burning Love",
+    "Medical Malpractice",
+    "Pirate Punch",
+    "Whistle in the Dark"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as VATS Enhanced"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Renamed V.A.T.S. Enhanced"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "VATS Enhanced"
+   ]
+  },
+  {
+   "id": "3-v-a-t-s-optimized",
+   "name": "V.A.T.S. Optimized",
+   "star": 3,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "V.A.T.S. attacks cost 35% fewer Action Points."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "25LVC",
+     "25 AP",
+     "25"
+    ],
+    "note": "Codes from when it was 25% less AP; it is now 35%"
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Sugar",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 60
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Cosmic Knife",
+    "Luca's Switchblade",
+    "Medical Malpractice",
+    "The Fact Finder",
+    "Xerxos",
+    "Zeta's Revenge"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as VATS Enhanced"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Renamed V.A.T.S. Enhanced"
+    },
+    {
+     "b": "2024-01",
+     "when": "Dec 2023",
+     "what": "Renamed V.A.T.S. Optimized"
+    },
+    {
+     "b": "2025-07",
+     "when": "Jul 2025",
+     "what": "V.A.T.S. Action Point cost cut raised from 25% to 35%"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "V.A.T.S. Enhanced",
+    "VATS Enhanced"
+   ]
+  },
+  {
+   "id": "4-vector",
+   "name": "Vector",
+   "star": 4,
+   "applies": [
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+10% V.A.T.S. accuracy against distant targets."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Magnifying Glass",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-04",
+     "when": "Apr 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-04",
+   "oldNames": []
+  },
+  {
+   "id": "4-viper-s",
+   "name": "Viper's",
+   "star": 4,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to poisoned targets."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Acid",
+      "qty": 15
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [
+    "Ultracite Terror Sword"
+   ],
+   "history": [
+    {
+     "b": "2025-01",
+     "when": "Jan 2025",
+     "what": "Added"
+    }
+   ],
+   "first": "2025-01",
+   "oldNames": []
+  },
+  {
+   "id": "2-vital",
+   "name": "Vital",
+   "star": 2,
+   "applies": [
+    "Weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% critical damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "50V",
+     "50c",
+     "Crit",
+     "Crit Dmg"
+    ],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Eagle Eyes Serum",
+      "qty": 1
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 30
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Acceptable Overkill",
+    "Cosmic Knife",
+    "Kingfisher",
+    "The V.A.T.S. Unknown"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added as Lucky"
+    },
+    {
+     "b": "2024-01",
+     "when": "Dec 2023",
+     "what": "Renamed Vital"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": [
+    "Lucky"
+   ]
+  },
+  {
+   "id": "1-zealot-s",
+   "name": "Zealot's",
+   "star": 1,
+   "applies": [
+    "Weapons",
+    "Armour",
+    "Power Armour"
+   ],
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to scorched."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from scorched for each piece worn with Zealot's (about 56% less with all 5 pieces)."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [
+     "Z"
+    ],
+    "note": ""
+   },
+   "creatures": {
+    "W": {
+     "races": [
+      "Scorchbeast",
+      "Scorched"
+     ],
+     "extra": []
+    },
+    "A": {
+     "races": [
+      "Scorchbeast",
+      "Scorched"
+     ],
+     "extra": []
+    }
+   },
+   "creatureNotes": [
+    "Scorched creatures count too (Scorched Wolf, Scorched Mole Rat and so on), because their own records carry the Scorched tag."
+   ],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Ultracite",
+      "qty": 10
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 15
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Power Armour Station",
+     "to": [
+      "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    }
+   ],
+   "attachUnique": 500,
+   "uniques": [
+    "Last Stand"
+   ],
+   "history": [
+    {
+     "b": "2020-04",
+     "when": "Base Game",
+     "what": "Added"
+    },
+    {
+     "b": "2021-07",
+     "when": "Jul 2021",
+     "what": "Weapons: damage bonus raised from +30% to +50%"
+    },
+    {
+     "b": "2026-10",
+     "when": "Oct 2026",
+     "what": "Armour reworked: now 15% less damage for each piece worn, stacking (about 56% less with all 5 pieces)"
+    }
+   ],
+   "first": "2020-04",
+   "oldNames": []
+  }
+ ]
+}
