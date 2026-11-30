@@ -59,6 +59,8 @@ import rng76
 DIST = os.path.join(REPO, "dist")
 TSV = os.path.join(REPO, "tsv")
 MAP_ROOT = "/wp-content/uploads/guide-images/cryptids/"
+# Server folders whose name isn't the page slug (FileZilla, 30 Nov 2026).
+SERVER_FOLDERS = {"jersey-lesser-devils": "jersey-and-lesser-devils"}
 APPALACHIA_SPACE = 2480661
 GEO_CACHE = os.path.join(REPO, "data", "cryptid_spawns", "geo_cache.json")
 EXTRAS = os.path.join(REPO, "data", "cryptid_guide_extras.json")
@@ -290,7 +292,7 @@ def build_one(src_path, ctx, out_dir):
     doc["blurb"] = (f"Where {the}{creature} {verb} in Fallout 76, grouped by region, "
                     f"and everything {'they drop' if _plural(creature) else 'it drops'}.")
     doc["intro_note"] = ex.get("intro_note") or intro_line(md, creature)
-    doc["map_base"] = MAP_ROOT + slug + "/"
+    doc["map_base"] = MAP_ROOT + SERVER_FOLDERS.get(slug, slug) + "/"
     doc["map_ext"] = ".jpg"
     doc["breakdown_lead"] = "Spawns here:"
     # Every map in one closed Maps root expand above the gallery (guide-maps-expand).
