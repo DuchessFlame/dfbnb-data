@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "source": "Game-file exports (KYWD/NPC/LVLI) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -11,8 +11,7 @@
    }
   ],
   "source_totals": {
-   "ambush": 50,
-   "placement": 6
+   "placement": 19
   },
   "unresolved": {},
   "hold": false
@@ -22,7 +21,7 @@
  "name": "Wendigo",
  "page_title": "Cryptids - Wendigo",
  "url": "/df/cryptids/wendigo/",
- "blurb": "The Wendigo in Fallout 76 — 26 NPC variants, 56 known spawn points, 15194 possible drops.",
+ "blurb": "The Wendigo in Fallout 76 — 26 NPC variants, 19 known spawn points, 15194 possible drops.",
  "npc_summary": {
   "npc_count": 26,
   "level_min": 15,
@@ -717,37 +716,38 @@
       "marker": "The Chop Shop",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "7F5F13"
+       "7F5F28"
       ],
       "coords": [
-       -215624.0,
-       74004.0
+       -215367.8,
+       73992.0
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush",
-        "ref": "7F5F13",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "7F5F28",
+        "source_type": "placement",
         "coords": [
-         -215624.0,
-         74004.0
+         -215367.8,
+         73992.0
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "7F5F13"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      }
@@ -762,74 +762,21 @@
     "locations": [
      {
       "marker": "Enclave Research Facility",
-      "count": 5,
+      "count": 1,
       "sources": {
-       "ambush": 4,
        "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "5DC99D",
-       "5DD493",
-       "5DD4A3",
-       "5DD4A5",
-       "5DD4A6"
+       "5DC99D"
       ],
       "coords": [
-       -2225.1,
-       2604.3
+       -1664.6,
+       6774.4
       ],
       "spawns": [
-       {
-        "label": "Wendigo ambush #1",
-        "ref": "5DD493",
-        "source_type": "ambush",
-        "coords": [
-         -2225.1,
-         2604.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #2",
-        "ref": "5DD4A3",
-        "source_type": "ambush",
-        "coords": [
-         -2042.9,
-         2809.1
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #3",
-        "ref": "5DD4A5",
-        "source_type": "ambush",
-        "coords": [
-         -2043.6,
-         3373.1
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #4",
-        "ref": "5DD4A6",
-        "source_type": "ambush",
-        "coords": [
-         -2221.1,
-         3544.6
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
        {
         "label": "Wendigo spawn",
         "ref": "5DC99D",
@@ -845,11 +792,6 @@
       ],
       "breakdown": [
        {
-        "label": "ambush points",
-        "count": 4,
-        "source_type": "ambush"
-       },
-       {
         "label": "static spawn",
         "count": 1,
         "source_type": "placement"
@@ -860,37 +802,38 @@
       "marker": "Vault 51",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "60D00C"
+       "60D046"
       ],
       "coords": [
-       1364.9,
-       -1889.8
+       1506.4,
+       -1872.1
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush",
-        "ref": "60D00C",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "60D046",
+        "source_type": "placement",
         "coords": [
-         1364.9,
-         -1889.8
+         1506.4,
+         -1872.1
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "60D00C"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      }
@@ -900,515 +843,61 @@
     "region": "Savage Divide",
     "locations": [
      {
-      "marker": "Monongah Mine",
-      "count": 28,
-      "sources": {
-       "ambush": 28
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "58A853",
-       "58A8E8",
-       "58A8E9",
-       "58A8EA",
-       "5A2D28",
-       "5A2D29",
-       "5A2D2A",
-       "5A2D2E",
-       "5A2FA4",
-       "5A2FA5",
-       "5A2FA7",
-       "5A2FA9",
-       "5A2FAF",
-       "5A4FF8",
-       "5A5301",
-       "5A5303",
-       "5A5304",
-       "5A5305",
-       "5A5306",
-       "5A532B",
-       "5A532C",
-       "5A532D",
-       "5A61CD",
-       "5A61F3",
-       "5A621E",
-       "5A7BB7",
-       "5A7BC7",
-       "5B4EF3"
-      ],
-      "coords": [
-       -10659.9,
-       14567.8
-      ],
-      "spawns": [
-       {
-        "label": "Wendigo ambush #1",
-        "ref": "58A853",
-        "source_type": "ambush",
-        "coords": [
-         -7841.0,
-         16146.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #2",
-        "ref": "58A8E8",
-        "source_type": "ambush",
-        "coords": [
-         -9235.7,
-         14514.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #3",
-        "ref": "58A8E9",
-        "source_type": "ambush",
-        "coords": [
-         -11044.3,
-         14067.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #4",
-        "ref": "58A8EA",
-        "source_type": "ambush",
-        "coords": [
-         -9020.4,
-         15313.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #5",
-        "ref": "5A2D28",
-        "source_type": "ambush",
-        "coords": [
-         -4510.5,
-         9989.5
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #6",
-        "ref": "5A2D29",
-        "source_type": "ambush",
-        "coords": [
-         -5357.2,
-         8249.9
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #7",
-        "ref": "5A2D2A",
-        "source_type": "ambush",
-        "coords": [
-         -7793.1,
-         8268.5
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #8",
-        "ref": "5A2D2E",
-        "source_type": "ambush",
-        "coords": [
-         -8922.5,
-         11890.4
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #9",
-        "ref": "5A2FA4",
-        "source_type": "ambush",
-        "coords": [
-         -7785.0,
-         16270.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #10",
-        "ref": "5A2FA5",
-        "source_type": "ambush",
-        "coords": [
-         -9033.3,
-         15280.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #11",
-        "ref": "5A2FA7",
-        "source_type": "ambush",
-        "coords": [
-         -11361.5,
-         14447.1
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #12",
-        "ref": "5A2FA9",
-        "source_type": "ambush",
-        "coords": [
-         -11357.8,
-         14383.0
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #13",
-        "ref": "5A2FAF",
-        "source_type": "ambush",
-        "coords": [
-         -11229.8,
-         14288.4
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #14",
-        "ref": "5A4FF8",
-        "source_type": "ambush",
-        "coords": [
-         -10659.9,
-         14567.8
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #15",
-        "ref": "5A5301",
-        "source_type": "ambush",
-        "coords": [
-         -12378.0,
-         8495.0
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #16",
-        "ref": "5A5303",
-        "source_type": "ambush",
-        "coords": [
-         -11332.9,
-         11862.4
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #17",
-        "ref": "5A5304",
-        "source_type": "ambush",
-        "coords": [
-         -11365.5,
-         11950.5
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #18",
-        "ref": "5A5305",
-        "source_type": "ambush",
-        "coords": [
-         -9733.0,
-         11145.6
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #19",
-        "ref": "5A5306",
-        "source_type": "ambush",
-        "coords": [
-         -9828.4,
-         11253.4
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #20",
-        "ref": "5A532B",
-        "source_type": "ambush",
-        "coords": [
-         -10607.0,
-         8009.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #21",
-        "ref": "5A532C",
-        "source_type": "ambush",
-        "coords": [
-         -10544.0,
-         7998.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #22",
-        "ref": "5A532D",
-        "source_type": "ambush",
-        "coords": [
-         -10556.5,
-         7941.8
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #23",
-        "ref": "5A61CD",
-        "source_type": "ambush",
-        "coords": [
-         -7165.2,
-         7438.8
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #24",
-        "ref": "5A61F3",
-        "source_type": "ambush",
-        "coords": [
-         -7680.5,
-         7430.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #25",
-        "ref": "5A621E",
-        "source_type": "ambush",
-        "coords": [
-         -8559.3,
-         12029.9
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #26",
-        "ref": "5A7BB7",
-        "source_type": "ambush",
-        "coords": [
-         -9101.9,
-         10533.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #27",
-        "ref": "5A7BC7",
-        "source_type": "ambush",
-        "coords": [
-         -9096.2,
-         10851.6
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #28",
-        "ref": "5B4EF3",
-        "source_type": "ambush",
-        "coords": [
-         -4285.7,
-         9538.6
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "ambush points",
-        "count": 28,
-        "source_type": "ambush"
-       }
-      ]
-     },
-     {
       "marker": "Old Danielson Cabin",
       "count": 1,
       "sources": {
-       "ambush": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "7C62CB"
-      ],
-      "coords": [
-       163707.6,
-       216714.3
-      ],
-      "spawns": [
-       {
-        "label": "Wendigo ambush",
-        "ref": "7C62CB",
-        "source_type": "ambush",
-        "coords": [
-         163707.6,
-         216714.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
-       }
-      ]
-     },
-     {
-      "marker": "Vault 79",
-      "count": 6,
-      "sources": {
-       "ambush": 5,
        "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "585AFE",
-       "585B02",
-       "585B03",
-       "585B04",
-       "585B0E",
-       "585B19"
+       "7B774C"
       ],
       "coords": [
-       -4561.3,
-       5129.3
+       162723.2,
+       217213.3
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush #1",
-        "ref": "585AFE",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "7B774C",
+        "source_type": "placement",
         "coords": [
-         -5290.6,
-         5550.4
+         162723.2,
+         217213.3
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
-       },
+        "image_bottom": "",
+        "was_ambush": "7C62CB"
+       }
+      ],
+      "breakdown": [
        {
-        "label": "Wendigo ambush #2",
-        "ref": "585B02",
-        "source_type": "ambush",
-        "coords": [
-         -4854.1,
-         5303.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #3",
-        "ref": "585B03",
-        "source_type": "ambush",
-        "coords": [
-         -4561.3,
-         5129.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #4",
-        "ref": "585B0E",
-        "source_type": "ambush",
-        "coords": [
-         -3794.5,
-         5070.1
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Wendigo ambush #5",
-        "ref": "585B19",
-        "source_type": "ambush",
-        "coords": [
-         -3898.4,
-         5160.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
+        "label": "static spawn",
+        "count": 1,
+        "source_type": "placement"
+       }
+      ]
+     },
+     {
+      "marker": "Vault 79",
+      "count": 1,
+      "sources": {
+       "placement": 1
+      },
+      "image_top": "",
+      "directions": "",
+      "image_bottom": "",
+      "refs": [
+       "585B04"
+      ],
+      "coords": [
+       -4577.3,
+       5034.1
+      ],
+      "spawns": [
        {
         "label": "Wendigo spawn",
         "ref": "585B04",
@@ -1423,11 +912,6 @@
        }
       ],
       "breakdown": [
-       {
-        "label": "ambush points",
-        "count": 5,
-        "source_type": "ambush"
-       },
        {
         "label": "static spawn",
         "count": 1,
@@ -1576,63 +1060,66 @@
       "marker": "Abbie's Bunker",
       "count": 3,
       "sources": {
-       "ambush": 3
+       "placement": 3
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "45024D",
-       "450250",
-       "450252"
+       "45024C",
+       "450251",
+       "450253"
       ],
       "coords": [
-       193279.1,
-       127242.6
+       192809.5,
+       127073.9
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush #1",
-        "ref": "45024D",
-        "source_type": "ambush",
+        "label": "Wendigo spawn #1",
+        "ref": "45024C",
+        "source_type": "placement",
         "coords": [
-         193279.1,
-         127242.6
+         192809.5,
+         127073.9
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "45024D"
        },
        {
-        "label": "Wendigo ambush #2",
-        "ref": "450250",
-        "source_type": "ambush",
+        "label": "Wendigo spawn #2",
+        "ref": "450251",
+        "source_type": "placement",
         "coords": [
-         193181.9,
-         125493.0
+         192931.6,
+         125934.9
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "450250"
        },
        {
-        "label": "Wendigo ambush #3",
-        "ref": "450252",
-        "source_type": "ambush",
+        "label": "Wendigo spawn #3",
+        "ref": "450253",
+        "source_type": "placement",
         "coords": [
-         192109.3,
-         126466.0
+         192597.3,
+         126608.4
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "450252"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush points",
+        "label": "static spawns",
         "count": 3,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      },
@@ -1640,63 +1127,66 @@
       "marker": "Big Maw",
       "count": 3,
       "sources": {
-       "ambush": 3
+       "placement": 3
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "450297",
-       "48CC5D",
-       "48CC60"
+       "450298",
+       "48CC5B",
+       "48CC61"
       ],
       "coords": [
-       156013.0,
-       28615.6
+       156056.1,
+       28499.4
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush #1",
-        "ref": "450297",
-        "source_type": "ambush",
+        "label": "Wendigo spawn #1",
+        "ref": "450298",
+        "source_type": "placement",
         "coords": [
-         156013.0,
-         28615.6
+         156056.1,
+         28499.4
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "450297"
        },
        {
-        "label": "Wendigo ambush #2",
-        "ref": "48CC5D",
-        "source_type": "ambush",
+        "label": "Wendigo spawn #2",
+        "ref": "48CC5B",
+        "source_type": "placement",
         "coords": [
-         143662.4,
-         47525.6
+         143583.0,
+         47571.8
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "48CC5D"
        },
        {
-        "label": "Wendigo ambush #3",
-        "ref": "48CC60",
-        "source_type": "ambush",
+        "label": "Wendigo spawn #3",
+        "ref": "48CC61",
+        "source_type": "placement",
         "coords": [
-         143509.4,
-         48003.3
+         143466.2,
+         47903.5
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "48CC60"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush points",
+        "label": "static spawns",
         "count": 3,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      },
@@ -1704,37 +1194,38 @@
       "marker": "Crashed Plane",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "45027F"
+       "45027E"
       ],
       "coords": [
-       143141.3,
-       52805.1
+       142973.3,
+       52762.7
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush",
-        "ref": "45027F",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "45027E",
+        "source_type": "placement",
         "coords": [
-         143141.3,
-         52805.1
+         142973.3,
+         52762.7
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "45027F"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      },
@@ -1742,37 +1233,38 @@
       "marker": "Excelsior Model Home",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "45023D"
+       "45023C"
       ],
       "coords": [
-       175387.9,
-       115559.2
+       175382.9,
+       115435.4
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush",
-        "ref": "45023D",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "45023C",
+        "source_type": "placement",
         "coords": [
-         175387.9,
-         115559.2
+         175382.9,
+         115435.4
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "45023D"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      },
@@ -1780,37 +1272,38 @@
       "marker": "Haven Church",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "450267"
+       "450266"
       ],
       "coords": [
-       188431.7,
-       43432.5
+       188322.5,
+       43491.0
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush",
-        "ref": "450267",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "450266",
+        "source_type": "placement",
         "coords": [
-         188431.7,
-         43432.5
+         188322.5,
+         43491.0
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "450267"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      },
@@ -1818,37 +1311,38 @@
       "marker": "Southern Belle Motel",
       "count": 1,
       "sources": {
-       "ambush": 1
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "450293"
+       "450292"
       ],
       "coords": [
-       156496.0,
-       25702.5
+       156501.9,
+       25826.2
       ],
       "spawns": [
        {
-        "label": "Wendigo ambush",
-        "ref": "450293",
-        "source_type": "ambush",
+        "label": "Wendigo spawn",
+        "ref": "450292",
+        "source_type": "placement",
         "coords": [
-         156496.0,
-         25702.5
+         156501.9,
+         25826.2
         ],
         "image_top": "",
         "directions": "",
-        "image_bottom": ""
+        "image_bottom": "",
+        "was_ambush": "450293"
        }
       ],
       "breakdown": [
        {
-        "label": "ambush point",
+        "label": "static spawn",
         "count": 1,
-        "source_type": "ambush"
+        "source_type": "placement"
        }
       ]
      }
@@ -1863,12 +1357,41 @@
     "locations": []
    }
   ],
-  "total_markers": 15,
-  "total_placements": 56
+  "total_markers": 14,
+  "total_placements": 19
  },
  "chance_spawns": {
-  "locations": [],
-  "total": 0,
+  "locations": [
+   {
+    "marker": "Monongah Mine",
+    "region": "Savage Divide",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Wendigo Spawn"
+    ],
+    "count": 1,
+    "refs": [
+     "5A4FFC"
+    ]
+   },
+   {
+    "marker": "Vault 79",
+    "region": "Savage Divide",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Wendigo"
+    ],
+    "count": 3,
+    "refs": [
+     "585AFF",
+     "585B01",
+     "585B0F"
+    ]
+   }
+  ],
+  "total": 2,
   "note": null
  }
 }
