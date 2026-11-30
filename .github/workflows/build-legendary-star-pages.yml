@@ -30,6 +30,7 @@ on:
       - 'tsv/NPC*_*.tsv'
       - 'tsv/BUFFCOND_*.tsv'
       - 'src/build_legendary_star_pages_json.py'
+      - 'src/build_legendary_mod_farming_json.py'
       - '.github/workflows/build-legendary-star-pages.yml'
 
 permissions:
@@ -54,11 +55,15 @@ jobs:
       - name: Build Legendary Star Pages JSON
         run: python src/build_legendary_star_pages_json.py
 
+      # Legendary Mod Farming Tool reads the star pages just built (30 Nov 2026).
+      - name: Build Legendary Mod Farming Tool JSON
+        run: python src/build_legendary_mod_farming_json.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dist/legendary_star_pages
+          git add dist/legendary_star_pages dist/calculators/legendary_mod_farming.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

@@ -1125,6 +1125,12 @@ jobs:
       - name: Build Legendary Mod Index JSON
         run: python src/build_legendary_mod_index_json.py
 
+      # Legendary Mod Farming Tool (BnB > Legendary Mods, 30 Nov 2026). Reads the star
+      # pages + uniques built above -> dist/calculators/legendary_mod_farming.json
+      # (df-bnb-legendary-mod-farming.js). Must run after both.
+      - name: Build Legendary Mod Farming Tool JSON
+        run: python src/build_legendary_mod_farming_json.py
+
       # --- LEGENDARY CRAFTING PLANNER (live; was only built by the PTS workflow) ---
       # Outputs dist/legendary_crafting_planner.json for df-bnb-legendary-crafting-planner.js.
       - name: Build Legendary Crafting Planner JSON

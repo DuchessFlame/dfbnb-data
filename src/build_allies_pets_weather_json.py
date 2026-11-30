@@ -3610,11 +3610,15 @@ def build_pet_apparel():
             "seasonNumber": season_num,
             "tradeable":    _ap_tradeable,  # False for all current items (no plan books exist)
             "planName":     _ap_plan_name,
-            # Craftable at the Armor Workbench — only seasonal apparel carries a
-            # vendor (Scoreboard) route; otherwise this stays empty so the flat
-            # "Craft at Armor Workbench" line shows instead of nine N/A rows.
+            # The recipe is unlocked from the Scoreboard (seasonal apparel) or
+            # an Atom Shop bundle (everything else) — the same nine-route ledger
+            # as pets and pet furniture, so the page reads like its siblings
+            # (30 Nov 2026; this used to stay empty for the Atom Shop pieces,
+            # leaving a lone sentence where the route table should be).
+            # Crafting itself is shown under Crafting Requirements.
             "obtainRoutes": simple_obtain_routes(
                                 season_num=season_num,
+                                atom_shop=(season_num is None and source == "Atom Shop"),
                                 tradeable=_ap_tradeable),
             "imageUrl":     img,
             "imageCarousel": carousel,

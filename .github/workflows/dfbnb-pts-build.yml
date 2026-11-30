@@ -1317,6 +1317,12 @@ jobs:
       - name: Build Legendary Mod Index JSON
         run: python src/build_legendary_mod_index_json.py --pts-in-place
 
+      # Legendary Mod Farming Tool (BnB > Legendary Mods, 30 Nov 2026). Reads the star
+      # pages + uniques built above (dist/ is the PTS build here; the relocate step moves it) -> dist/calculators/legendary_mod_farming.json
+      # (df-bnb-legendary-mod-farming.js). Must run after both.
+      - name: Build Legendary Mod Farming Tool JSON
+        run: python src/build_legendary_mod_farming_json.py
+
       # --- NPC SPAWNS (Score Challenges spawn-location pages) ---
       # tools/build_npc_spawns.py outputs dist/npc_spawns.json for df-bnb-npc-spawns.js.
       # The Mappalachia DB is large and local-only, so in CI this runs in CACHE
