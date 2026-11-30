@@ -3435,7 +3435,8 @@ def build_pets():
         # CAMPPets_WorkshopCount / _CAMP globals (1 pet per camp and per
         # workshop); power and CAMP budget cost from the bed/house FURN.
         _pet_build_info = camp_build_block(furn_id, "CAMPPets_WorkshopCount")
-        _pet_craft      = craft_array_for(furn_id, entm_id, edid_hint=furn_edid)
+        _pet_craft      = (pet_build_list_craft(furn_id, entm_id)
+                           or craft_array_for(furn_id, entm_id, edid_hint=furn_edid))
 
         # Pet Details sub-expand: the store's "Generates 1, 2, or 3 Star
         # Legendary Items" line moves out of the description into the stats.
@@ -3466,6 +3467,7 @@ def build_pets():
             "xalgFlags":     xalg,
             "buildInfo":     _pet_build_info,
             "craftingRequirements": _pet_craft,
+            "craftingFree":  (not _pet_craft) and pet_build_list_free(furn_id, entm_id),
             "cutContent":    is_cut(furn_edid),
             "petDetails":    _pet_details,
         })
@@ -3480,6 +3482,36 @@ def build_pets():
 # Idle furniture items. Sourced from PET_FURNITURE_ENTM_IDS hardcoded list
 # (derived from KYWD ATX_Entitlement_Filter_Store_CAMP_Pet_Furniture + RadHog extras).
 # Uses ENTM-first approach (same as pet apparel) for reliable lookup.
+
+def pet_build_list_craft(*form_ids) -> list:
+    """Components for a CAMP pet house / pet furniture item, read from the
+    shared build-list recipe (FURN or ENTM -> its ATX_workshop_LL_CAMPPets_*
+    list -> the COBJ whose CNAM is that list -> FVPA). [] when the item is in
+    no list or the list's recipe has no components; callers then fall back to
+    craft_array_for(). The lookup tables are filled in the LVLI-entries pass
+    further down the file, which runs at import time before any builder."""
+    for fid in form_ids:
+        fid = (fid or "").strip().upper()
+        lid = _PET_LIST_BY_FURN.get(fid) or _PET_LIST_BY_ENTM.get(fid)
+        if lid:
+            arr = fvpa_to_array(cobj_fvpa_by_cnam.get(lid, ""))
+            if arr:
+                return arr
+    return []
+
+
+def pet_build_list_free(*form_ids) -> bool:
+    """True when the item's build list HAS a recipe COBJ but that recipe lists
+    no components — i.e. the game files say it costs nothing to build (every
+    pet house, Oct 2026 export). False when no recipe was found at all, so the
+    page never claims "free" off missing data."""
+    for fid in form_ids:
+        fid = (fid or "").strip().upper()
+        lid = _PET_LIST_BY_FURN.get(fid) or _PET_LIST_BY_ENTM.get(fid)
+        if lid and cobj_by_cnam.get(lid) and not cobj_fvpa_by_cnam.get(lid):
+            return True
+    return False
+
 
 def build_pet_furniture():
     items = []
@@ -3536,7 +3568,8 @@ def build_pet_furniture():
             # would be worse than leaving the block out. If a suffixed global
             # ever ships, pass its token to camp_build_block here.
             "buildInfo":     "",
-            "craftingRequirements": craft_array_for(entm_id, edid_hint=edid),
+            "craftingRequirements": (pet_build_list_craft(entm_id)
+                                     or craft_array_for(entm_id, edid_hint=edid)),
             "cutContent":    is_cut(edid),
         })
 
@@ -3742,6 +3775,14 @@ _FC_LIST_BY_ACTI = {}                           # ACTI -> (LVLI fid, LVLI edid)
 _FC_ENTM_BY_ACTI = {}                           # ACTI -> ENTM (HasEntitlement)
 _FC_LINK_BY_ACTI = {}                           # ACTI -> how the ENTM was found
 _FC_BOOK_BY_ENTM = {}                           # ENTM -> (BOOK fid, BOOK edid, vendor LVLI edid)
+# CAMP pets build lists (same pass, 30 Nov 2026): every pet house and piece of
+# pet furniture is a FURN entry in an ATX_workshop_LL_CAMPPets_* leveled list,
+# gated by a HasEntitlement condition. The recipe that owns the components is
+# the COBJ whose CNAM is that LIST (e.g. ATX_workshop_co_CAMPPets_Furniture_Cats
+# -> Steel 1 / Wood 3 / Cloth 5), not a per-item COBJ — the per-item ones are
+# the retired zzz* rows. See pet_build_list_craft().
+_PET_LIST_BY_FURN = {}                          # FURN -> LVLI fid
+_PET_LIST_BY_ENTM = {}                          # ENTM -> LVLI fid
 for _row in _fc_stream(FC_LVLI_ENTRIES_PATH):
     _bits = (_row.get("LVLO_Reference") or "").split(":")
     if len(_bits) < 3:
@@ -3754,6 +3795,14 @@ for _row in _fc_stream(FC_LVLI_ENTRIES_PATH):
         if _m and _fid not in _FC_ENTM_BY_ACTI:
             _FC_ENTM_BY_ACTI[_fid] = _m.group(1).upper()
             _FC_LINK_BY_ACTI[_fid] = "Build list HasEntitlement condition"
+    elif _sig == "FURN" and "camppets" in (_row.get("LVLI_EDID") or "").lower() \
+            and not is_cut(_row.get("LVLI_EDID", "")):
+        _lid = (_row.get("LVLI_FormID") or "").strip().upper()
+        _PET_LIST_BY_FURN.setdefault(_fid, _lid)
+        _conds = " ".join(_row.get(f"Cond{_i}") or "" for _i in range(1, 11))
+        _m = _FC_ENT_RE.search(_conds)
+        if _m:
+            _PET_LIST_BY_ENTM.setdefault(_m.group(1).upper(), _lid)
     elif _sig == "BOOK" and "GoldVendor" in (_row.get("LVLI_EDID") or "") \
             and not is_cut(_row.get("LVLI_EDID", "")):
         _conds = " ".join(_row.get(f"Cond{_i}") or "" for _i in range(1, 11))
