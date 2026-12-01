@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-25T06:25:01.252805+00:00",
+  "generated": "2026-12-01T20:03:38.687193+00:00",
   "source": {
-    "fishTsv": "FISH_Export_October_2026.tsv",
-    "alchTsv": "ALCH_Export_October_2026.tsv",
-    "cobjTsv": "COBJ_Export_October_2026.tsv",
-    "chalTsv": "CHAL_Export_October_2026.tsv"
+    "fishTsv": "FISH_Export_December_2026.tsv",
+    "alchTsv": "ALCH_Export_December_2026.tsv",
+    "cobjTsv": "COBJ_Export_December_2026.tsv",
+    "chalTsv": "CHAL_Export_December_2026.tsv"
   },
   "timezone": "America/New_York",
   "seasonRule": {
@@ -521,16 +521,60 @@
             "value": 10
           },
           "filet": {
-            "name": "Winter Filet",
+            "name": "Winter Fish Steak",
             "edid": "SeasonalFish_Meal_WinterFillet"
           },
           "catchType": "Joins the Uncommon Region pool in-season"
+        },
+        {
+          "name": "Fastenfisch",
+          "formId": "00921E4D",
+          "edid": "SeasonalFish_Fish_LocalLegend_Fastenfisch",
+          "season": "Winter",
+          "size": "Medium",
+          "isLocalLegend": true,
+          "regions": [],
+          "location": null,
+          "rawMeal": {
+            "name": "Fastenfisch",
+            "subtitle": "Medium Winter Fish",
+            "value": 50
+          },
+          "filet": {
+            "name": "Winter Fish Steak",
+            "edid": "SeasonalFish_Meal_WinterFillet"
+          },
+          "catchType": "Local Legend (top of the cascade at its location)"
         }
       ],
       "recipes": [],
-      "challenges": [],
+      "challenges": [
+        {
+          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any",
+          "name": "Catch A Winter Seasonal Fish",
+          "tracker": "Fish Caught",
+          "count": 1,
+          "isLocalLegend": false,
+          "reward": "Atoms"
+        },
+        {
+          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any_02",
+          "name": "Catch Winter Seasonal Fish",
+          "tracker": "Fish Caught",
+          "count": 15,
+          "isLocalLegend": false,
+          "reward": "Atoms"
+        },
+        {
+          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_LocalLegend",
+          "name": "Catch Winter Seasonal Local Legend: \"Fastenfisch\"",
+          "tracker": "Fish Caught",
+          "count": 1,
+          "isLocalLegend": true,
+          "reward": "Atoms"
+        }
+      ],
       "comingSoon": [
-        "Winter Local Legend -- not yet released",
         "Winter cooked recipes -- only the base filet exists so far"
       ]
     }
