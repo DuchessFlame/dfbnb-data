@@ -23,7 +23,16 @@ Other sources:
   GMST export                            fMoveSpeedMultMax = the most Move Speed can be (150)
   OMOD properties export                 _PARENT_mod_PowerArmor_GENERIC_SprintBoost adds SprintSpeedMult
                                          per leg; EnchPowerArmor_OverdriveServos takes its magnitude from
-                                         that (MAGA) while sprinting
+                                         that (MAGA) while sprinting. Each leg's enchantment reads the
+                                         WHOLE SprintSpeedMult, so 1 leg = +10, 2 legs = 20 + 20 = +40
+                                         (Matt, Ask the Devs #35, 1 Dec 2026: a logged bug, intended +20;
+                                         switch legs to [0, 10, 20] if it's fixed)
+  Weapon weight (Matt, Ask the Devs #36, 1 Dec 2026): only while the weapon is drawn, applied to the
+  FINAL speed after the cap:  final = min(speed, cap) x (1 - (1 - base) x EP / 100),
+  base = 1 - (1 - fMoveWeightFactorSpeedPercentageMin) x clamp(weight, fMoveWeightMin, fMoveWeightMax)
+  / (fMoveWeightMax - fMoveWeightMin). EP = perk entry point "Mod Drawn Weapon Weight Speed Effect"
+  (starts at 100); PowerArmorPerk sets it to 0, so no slowdown in power armour. The only other perk
+  with it (zzz_MutatedEvents_SteelSkinPerk) belongs to a CUT_ tonic, so it's left off.
 
 Usage:  python src/build_movement_speed_calculator_json.py [--pts]
 """
@@ -169,7 +178,9 @@ if omod_path:
         if r.get("OMOD_EDID") == "_PARENT_mod_PowerArmor_GENERIC_SprintBoost" and "SprintSpeedMult" in (r.get("Value1") or ""):
             sprint_av = float(r.get("Value2") or 0)
 if od and od[0]["MAGA_EDID"] == "SprintSpeedMult" and sprint_av:
-    overdrive = {"name": od[0]["FULL"] or "Overdrive Servos", "perLeg": tidy(sprint_av), "when": when(od[0]),
+    # each leg's enchantment reads the total SprintSpeedMult: n legs = n x (n x perLeg)  (#35, 1 Dec 2026)
+    overdrive = {"name": od[0]["FULL"] or "Overdrive Servos", "perLeg": tidy(sprint_av),
+                 "legs": [tidy(n * n * sprint_av) for n in range(3)], "when": when(od[0]),
                  "group": grp(od[0]), "src": {"type": "OMOD+ENCH", "edid": "_PARENT_mod_PowerArmor_GENERIC_SprintBoost / EnchPowerArmor_OverdriveServos"}}
 else:
     warnings.append("Overdrive Servos not found (SPEEDX / OMOD)")
@@ -199,19 +210,36 @@ if cap is None:
 # AP needed to run again: fMinAPRecoverToEnableEncumberedRunning (ESM 40; server-side).
 encumbered = None
 exe_path = os.path.join(REPO, "dist", "exe_settings.json")
+es = {}
 if os.path.exists(exe_path):
     es = json.load(open(exe_path, encoding="utf-8")).get("settings") or {}
     es = es if isinstance(es, dict) else {x["name"]: x for x in es}
+gmst_vals = {}
+if gm:
+    for r in read_tsv(gm):
+        vals = list(r.values())
+        if len(vals) >= 4:
+            gmst_vals[vals[1]] = vals[3]
 
-    def setting(name):
-        x = es.get(name)
-        if not x:
-            return None
-        v = x.get("esm_value")
-        try:
-            return tidy(float(v)) if v not in (None, "", "None") else tidy(float(x.get("exe_default")))
-        except (TypeError, ValueError):
-            return None
+
+def setting(name):
+    # GMST export (live or PTS) first, then exe_settings.json (ESM value, else the exe default)
+    try:
+        if name in gmst_vals:
+            return tidy(float(gmst_vals[name]))
+    except ValueError:
+        pass
+    x = es.get(name)
+    if not x:
+        return None
+    v = x.get("esm_value")
+    try:
+        return tidy(float(v)) if v not in (None, "", "None") else tidy(float(x.get("exe_default")))
+    except (TypeError, ValueError):
+        return None
+
+
+if es:
     p = "fEncumberedRunningActionPoints"
     vals = {k: setting(p + k) for k in ("DrainMult", "WeightMult", "WeightBase", "EndMult", "EndBase")}
     if None in vals.values():
@@ -221,6 +249,30 @@ if os.path.exists(exe_path):
                       "src": {"type": "EXE+GMST", "edid": p + "*"}}
 else:
     warnings.append("no dist/exe_settings.json - run src/exe_settings.py")
+
+# Weapon weight (Ask the Devs #36, 1 Dec 2026) - only while drawn, after the cap
+weapon_weight = None
+ww = {k: setting(k) for k in ("fMoveWeightMin", "fMoveWeightMax", "fMoveWeightFactorSpeedPercentageMin")}
+if None in ww.values():
+    warnings.append("weapon weight settings missing %s" % ww)
+else:
+    pe = newest("PERKEP_Export_*.tsv")
+    no_slow = []
+    if pe:
+        for r in read_tsv(pe):
+            vals = list(r.values())
+            line = "\t".join(str(v) for v in vals)
+            if "Mod Drawn Weapon Weight Speed Effect" in line and len(vals) > 1:
+                no_slow.append(vals[1])
+    else:
+        warnings.append("no PERKEP export - weapon weight perks not checked")
+    live = [n for n in no_slow if not n.lower().startswith(("zzz", "cut"))]
+    if set(live) - {"PowerArmorPerk"}:
+        warnings.append("weapon weight: new perk(s) change the slowdown: %s" % sorted(set(live) - {"PowerArmorPerk"}))
+    weapon_weight = {"min": ww["fMoveWeightMin"], "max": ww["fMoveWeightMax"],
+                     "slowest": ww["fMoveWeightFactorSpeedPercentageMin"],
+                     "powerArmourIgnores": "PowerArmorPerk" in live,
+                     "src": {"type": "GMST+PERK", "edid": "fMoveWeightMin/Max, fMoveWeightFactorSpeedPercentageMin, PowerArmorPerk"}}
 
 # Food
 food = []
@@ -241,6 +293,7 @@ out = {
     "powerArmour": {"overdriveServos": overdrive, "emergencyProtocols": emergency, "propelling": propelling},
     "food": food,
     "encumbered": encumbered,
+    "weaponWeight": weapon_weight,
     "warnings": warnings,
 }
 dest = os.path.join(REPO, "dist", "pts" if PTS else "", "calculators", "movement_speed_calculator.json")

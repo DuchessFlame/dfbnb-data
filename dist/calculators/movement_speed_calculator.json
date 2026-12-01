@@ -112,6 +112,11 @@
   "overdriveServos": {
    "name": "Overdrive Servos",
    "perLeg": 10,
+   "legs": [
+    0,
+    10,
+    40
+   ],
    "when": "sprint",
    "group": null,
    "src": {
@@ -168,6 +173,16 @@
   "src": {
    "type": "EXE+GMST",
    "edid": "fEncumberedRunningActionPoints*"
+  }
+ },
+ "weaponWeight": {
+  "min": 0,
+  "max": 60,
+  "slowest": 0.6,
+  "powerArmourIgnores": true,
+  "src": {
+   "type": "GMST+PERK",
+   "edid": "fMoveWeightMin/Max, fMoveWeightFactorSpeedPercentageMin, PowerArmorPerk"
   }
  },
  "warnings": []

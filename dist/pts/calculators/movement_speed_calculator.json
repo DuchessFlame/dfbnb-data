@@ -112,6 +112,11 @@
   "overdriveServos": {
    "name": "Overdrive Servos",
    "perLeg": 10,
+   "legs": [
+    0,
+    10,
+    40
+   ],
    "when": "sprint",
    "group": null,
    "src": {
@@ -156,8 +161,29 @@
    }
   }
  ],
- "encumbered": null,
- "warnings": [
-  "no dist/exe_settings.json - run src/exe_settings.py"
- ]
+ "encumbered": {
+  "drain": {
+   "DrainMult": 3,
+   "WeightMult": 0,
+   "WeightBase": 1,
+   "EndMult": 0,
+   "EndBase": 1
+  },
+  "apToRunAgain": 40,
+  "src": {
+   "type": "EXE+GMST",
+   "edid": "fEncumberedRunningActionPoints*"
+  }
+ },
+ "weaponWeight": {
+  "min": 0,
+  "max": 60,
+  "slowest": 0.6,
+  "powerArmourIgnores": true,
+  "src": {
+   "type": "GMST+PERK",
+   "edid": "fMoveWeightMin/Max, fMoveWeightFactorSpeedPercentageMin, PowerArmorPerk"
+  }
+ },
+ "warnings": []
 }
