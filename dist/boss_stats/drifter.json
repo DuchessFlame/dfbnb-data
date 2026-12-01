@@ -1,0 +1,355 @@
+{
+ "generated": "2026-12-01T19:36:58+00:00",
+ "channel": "live",
+ "isPts": false,
+ "sources": {
+  "BPTD": "tsv/BPTD_Export_December_2026.tsv",
+  "CURV_POINTS": "tsv/CURV_Export_November_2026_POINTS.tsv",
+  "ENCH": "tsv/ENCH_Export_December_2026.tsv",
+  "FLST_Entries": "tsv/FLST_Export_December_2026_Entries.tsv",
+  "GLOB": "tsv/GLOB_Export_December_2026.tsv",
+  "KYWD": "tsv/KYWD_Export_December_2026.tsv",
+  "LVLI_Entries": "tsv/LVLI_Export_December_2026_LVLI_Entries.tsv",
+  "MGEF": "tsv/MGEF_Export_December_2026.tsv",
+  "NPC": "tsv/NPC_Export_December_2026.tsv",
+  "NPCSP_Abilities": "tsv/NPCSP_Export_December_2026_Abilities.tsv",
+  "NPCSP_Messages": "tsv/NPCSP_Export_December_2026_Messages.tsv",
+  "NPCSP_Objects": "tsv/NPCSP_Export_December_2026_Objects.tsv",
+  "NPCSP_PerkEntries": "tsv/NPCSP_Export_December_2026_PerkEntries.tsv",
+  "NPCSP_Perks": "tsv/NPCSP_Export_December_2026_Perks.tsv",
+  "NPCSP_ScriptDefaults": "tsv/NPCSP_Export_December_2026_ScriptDefaults.tsv",
+  "NPCSP_ScriptProps": "tsv/NPCSP_Export_December_2026_ScriptProps.tsv",
+  "NPCSP_Spells": "tsv/NPCSP_Export_December_2026_Spells.tsv",
+  "NPCSP_Weapons": "tsv/NPCSP_Export_December_2026_Weapons.tsv",
+  "NPC_PRPS": "tsv/NPC_Export_December_2026_PRPS.tsv",
+  "NPC_Refs": "tsv/NPC_Export_December_2026_Refs.tsv",
+  "SPEL_HEADER": "tsv/SPEL_Export_December_2026_HEADER.tsv",
+  "WEAP_DNAM": "tsv/WEAP_Export_December_2026_DNAM.tsv",
+  "head_hunt_bosses": "dist/bounty-hunting/head_hunt_bosses.json"
+ },
+ "page": "drifter",
+ "labels": {
+  "mutations": "Boss Abilities",
+  "mutationCol": "Ability"
+ },
+ "intro": {
+  "title": "Hideouts - Drifter Boss Stats",
+  "blurb": "The Drifter is the roaming boss of Hideouts: he can turn up on Lethal runs and always appears on Marked runs. This page lists his health, resistances and weapons, the abilities he fights with, and his other spawn variants. All numbers update with every patch.",
+  "profiles": "The Drifter's own record. He spawns at the level range shown, with the weapons below.",
+  "mutations": "The Drifter carries his own abilities instead of a mutation. The words describing his abilities are ours.",
+  "mechanics": "How and where The Drifter appears.",
+  "health": "Health is read from the curve table assigned to The Drifter, across the levels he spawns between.",
+  "damage": "Damage per hit from his hardest-hitting weapon, at the bottom and top of his level range.",
+  "support": "The Drifter fights alone — no support creatures are attached to him.",
+  "npcs": "Other Drifter versions: the levelled ones that Hideouts actually spawn."
+ },
+ "bosses": [
+  {
+   "edid": "HIDE_EncDrifter_Template",
+   "formId": "0080225F",
+   "name": "The Drifter",
+   "race": "HIDE_Drifter",
+   "levelMin": 250,
+   "levelMax": 300,
+   "hpMin": 208457,
+   "hpMax": 452402,
+   "healthCurve": "CT_Creatures_Health_Universal_Tier40",
+   "statsFrom": "",
+   "resist": {
+    "DR": 733,
+    "ER": 733,
+    "Fire": 545,
+    "Cryo": 427,
+    "Poison": 545,
+    "Rad": 545
+   },
+   "speedMult": 100.0,
+   "epicRank": 4.0,
+   "faction": "Drifter",
+   "role": "Roaming boss",
+   "weapons": [
+    {
+     "edid": "HIDE_crDrifter10mmSMG",
+     "name": "Splinter",
+     "ammo": "10mm Round",
+     "range": 1250,
+     "type": "Gun",
+     "damageMin": 171,
+     "damageMax": 328,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier15"
+    },
+    {
+     "edid": "HIDE_crDrifterAssaultronBlade",
+     "name": "Tempest",
+     "ammo": "",
+     "range": 256,
+     "type": "OneHandSword",
+     "damageMin": 387,
+     "damageMax": 702,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier25"
+    },
+    {
+     "edid": "HIDE_crDrifterGrenade_Crackler",
+     "name": "Crackler Grenade",
+     "ammo": "",
+     "range": 2500,
+     "type": "Grenade",
+     "damageMin": null,
+     "damageMax": null,
+     "damageCurve": ""
+    },
+    {
+     "edid": "HIDE_crDrifterM79",
+     "name": "Chaos Engine",
+     "ammo": "40mm Grenade Round",
+     "range": 5000,
+     "type": "Gun",
+     "damageMin": 49,
+     "damageMax": 102,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier01"
+    }
+   ],
+   "weakSpot": "Air Tank — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 41691,
+     "hpMax": 90480,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 1.0,
+     "hpMin": 166766,
+     "hpMax": 361922,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 41691,
+     "hpMax": 90480,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 52114,
+     "hpMax": 113100,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Air Tank",
+     "pct": 5.0,
+     "mult": 1.25,
+     "hpMin": 10423,
+     "hpMax": 22620,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    }
+   ],
+   "bodyPartData": "HIDE_Drifter_BodyPartData"
+  }
+ ],
+ "mutations": {
+  "intro": "The Drifter carries his own abilities instead of a mutation. The words describing his abilities are ours.",
+  "list": [
+   {
+    "edid": "",
+    "name": "Absorbing",
+    "summary": "Switches on an absorbing effect against one damage type at a time: Ballistic, Energy, Fire or Melee. Change damage type while it is up.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Air tank weak point",
+    "summary": "The air tank on his back is a weak spot. Blowing it up staggers him and can frenzy whoever the blast hits.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Chameleon",
+    "summary": "Can turn invisible.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Fortify Speed",
+    "summary": "Moves faster than normal.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Enraged",
+    "summary": "Goes into an enraged state.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Teleport",
+    "summary": "Teleports around the arena; how often depends on which of his six combat styles is active.",
+    "detail": ""
+   }
+  ]
+ },
+ "mechanics": {
+  "intro": "How and where The Drifter appears.",
+  "rows": [
+   [
+    "Level range",
+    "250 – 300"
+   ],
+   [
+    "Where",
+    "Inside Hideouts — each Hideout has its own Drifter spawn points"
+   ],
+   [
+    "Lethal runs",
+    "0% chance to appear"
+   ],
+   [
+    "Marked runs",
+    "0% chance to appear"
+   ],
+   [
+    "Stagger",
+    "Cannot be staggered by normal hits; blowing his air tank staggers him"
+   ],
+   [
+    "Crippled limbs",
+    "His limbs cannot be crippled"
+   ],
+   [
+    "Epic rank",
+    "4"
+   ]
+  ],
+  "resist": [
+   {
+    "name": "The Drifter",
+    "DR": 733,
+    "ER": 733,
+    "Fire": 545,
+    "Cryo": 427,
+    "Poison": 545,
+    "Rad": 545
+   }
+  ]
+ },
+ "health": {
+  "intro": "Health is read from the curve table assigned to The Drifter, across the levels he spawns between.",
+  "levels": [
+   250,
+   260,
+   270,
+   280,
+   290,
+   300
+  ],
+  "rows": [
+   {
+    "label": "The Drifter",
+    "bosses": [
+     "The Drifter"
+    ],
+    "curve": "CT_Creatures_Health_Universal_Tier40",
+    "values": [
+     208457,
+     241791,
+     281451,
+     328709,
+     385085,
+     452402
+    ]
+   }
+  ]
+ },
+ "damage": {
+  "intro": "Damage per hit from his hardest-hitting weapon, at the bottom and top of his level range.",
+  "rows": [
+   {
+    "boss": "The Drifter",
+    "weapon": "Tempest",
+    "levelMin": 250,
+    "levelMax": 300,
+    "damageMin": 387,
+    "damageMax": 702
+   }
+  ]
+ },
+ "support": {
+  "intro": "The Drifter fights alone — no support creatures are attached to him.",
+  "rows": []
+ },
+ "npcs": {
+  "intro": "Other Drifter versions: the levelled ones that Hideouts actually spawn.",
+  "rows": [
+   {
+    "edid": "HIDE_LvlDrifter_Combatant",
+    "formId": "008CE231",
+    "name": "The Drifter",
+    "race": "HIDE_Drifter",
+    "levelMin": 250,
+    "levelMax": 300,
+    "hpMin": 208457,
+    "hpMax": 452402,
+    "healthCurve": "CT_Creatures_Health_Universal_Tier40",
+    "statsFrom": "",
+    "resist": {
+     "DR": 733,
+     "ER": 733,
+     "Fire": 545,
+     "Cryo": 427,
+     "Poison": 545,
+     "Rad": 545
+    },
+    "speedMult": 100.0,
+    "epicRank": 4.0,
+    "faction": "Drifter",
+    "role": "mob",
+    "loadout": "Combatant"
+   },
+   {
+    "edid": "HIDE_LvlDrifter_Watcher",
+    "formId": "008CE232",
+    "name": "The Drifter",
+    "race": "HIDE_Drifter",
+    "levelMin": 250,
+    "levelMax": 300,
+    "hpMin": 208457,
+    "hpMax": 452402,
+    "healthCurve": "CT_Creatures_Health_Universal_Tier40",
+    "statsFrom": "",
+    "resist": {
+     "DR": 733,
+     "ER": 733,
+     "Fire": 545,
+     "Cryo": 427,
+     "Poison": 545,
+     "Rad": 545
+    },
+    "speedMult": 100.0,
+    "epicRank": 4.0,
+    "faction": "Drifter",
+    "role": "mob",
+    "loadout": "Watcher"
+   }
+  ]
+ }
+}
