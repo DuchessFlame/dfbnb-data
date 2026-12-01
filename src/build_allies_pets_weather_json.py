@@ -3582,87 +3582,214 @@ def build_pet_furniture():
 # ---------------------------------------------------------------------------
 # 9 COBJ items crafted at Armor Workbench
 
-# AUTO-DISCOVERY: every pet apparel storefront record matches
-# ENTM_Apparel_CAMPPets_ in its EDID; animal comes from the EDID token.
-PET_APPAREL_ENTM_IDS = sorted({
-    _e["FormID"] for _e in entm_rows
-    if re.search(r"ENTM_Apparel_CAMPPets_", _e.get("EDID", ""), re.I)
-    and not is_cut(_e.get("EDID", ""))
-})
-
+# GENERATIVE (1 Dec 2026): membership is Bethesda's own recipe tag, not a list
+# of storefront records. Every pet clothing recipe is a COBJ crafted at the
+# Armor Workbench under the CAMP PETS CLOTHING filter (FNAM keyword
+# RecipeFilter_Armor_CAMPPets). That catches Atom Shop and Scoreboard pieces
+# AND the World Pets "Pet Progression" rewards, which have no ENTM_Apparel_
+# storefront record (their ENTMs are WorldPets_ENTM_<Species>_COSM_*), so the
+# old ENTM-EDID discovery never saw them.
+#
+#   COBJ (recipe filter)  -> ARMO (CNAM)      the item, its components (FVPA)
+#   ENTM.ReferencedBy     -> that COBJ        storefront name / tile / XALG
+#   ENTM.ReferencedBy     -> GMRW             a Pet Progression reward
+#   GMRW / COBJ GNAM slot -> world_pet_types  the pet level that unlocks it
+#
+# An ENTM_Apparel_CAMPPets_ storefront record with no recipe in the export is
+# still listed (old behaviour), so nothing that was on the page drops off.
+PET_APPAREL_RECIPE_KW = "RecipeFilter_Armor_CAMPPets"
 PET_APPAREL_ANIMAL = _CFG_PETS["pet_apparel_animal"]
+_PET_SPECIES = {"cat": "Cat", "dog": "Dog", "radhog": "Radhog", "deathclaw": "Deathclaw"}
+_PET_LEVEL_SLOT_RE = re.compile(r"PetLevelling_([A-Za-z]+)_(COS_PetEquipment\d+)", re.I)
+
+
+def _pet_reward_levels():
+    """World Pets reward track for this channel, from world_pet_types.json in
+    OUT_DIR (built from PGTR/FLST/GMRW — see build_world_pet_types_json.py).
+    Returns ({gmrw or ENTM edid lower: (species, level)},
+             {(species, slot lower): level}). Empty when the channel's game
+    files carry no World Pets tracks yet; callers then print the route
+    without a level rather than guessing one."""
+    by_edid, by_slot = {}, {}
+    try:
+        with open(OUT_DIR / "world_pet_types.json", encoding="utf-8") as fh:
+            track = (json.load(fh).get("rewardTrack") or {}).get("species") or {}
+    except (OSError, ValueError):
+        return by_edid, by_slot
+    for sp, rows in track.items():
+        for r in rows or []:
+            lvl = r.get("level")
+            if not isinstance(lvl, int):
+                continue
+            for k in (r.get("gmrw"), r.get("entitlement")):
+                if k:
+                    by_edid[str(k).lower()] = (sp, lvl)
+            if r.get("slot"):
+                by_slot[(sp, str(r["slot"]).lower())] = lvl
+    return by_edid, by_slot
+
+
+def _pet_progression_line(species, level):
+    sp = _PET_SPECIES.get(species, species.title() if species else "")
+    pet = f"your {sp} pet" if sp else "your pet"
+    if level:
+        return (f"Pet Progression reward: reach level {level} with {pet}, then claim it "
+                f"in the Pip-Boy PETS menu. The recipe unlocks at the Armor Workbench.")
+    return (f"Pet Progression reward for {pet}, claimed in the Pip-Boy PETS menu. "
+            f"The recipe unlocks at the Armor Workbench.")
 
 
 def build_pet_apparel():
-    items = []
-    for entm_id in PET_APPAREL_ENTM_IDS:
-        entm = entm_by_id.get(entm_id, {})
-        if not entm:
+    by_edid, by_slot = _pet_reward_levels()
+
+    # ENTM -> COBJ / GMRW links (ENTM.ReferencedBy). Cut ENTMs are skipped, so
+    # zzzATX_ENTM_..._DCPlating3/4 give way to the live WorldPets_ENTM_ record
+    # that points at the same recipe.
+    entm_by_cobj, gmrw_by_entm = {}, {}
+    for e in entm_rows:
+        if is_cut(e.get("EDID", "")):
             continue
+        for fid, ed, sig in _FC_REF_RE.findall(e.get("ReferencedBy") or ""):
+            if sig == "COBJ":
+                entm_by_cobj.setdefault(fid.upper(), e)
+            elif sig == "GMRW":
+                gmrw_by_entm.setdefault(e["FormID"].upper(), ed)
 
-        desc     = clean_desc(entm.get("DESC", ""))
-        display  = entm.get("FULL", "")
-        xalg     = entm.get("XALG", "")
-        source   = xalg_to_source(xalg) or "Atom Shop"
-        animal   = PET_APPAREL_ANIMAL.get(entm_id, animal_from_edid(entm.get("EDID", "")))
-        carousel = ecil_images(entm, "pet-apparel")
-        # Pet apparel imageUrl: ETDI is the reliable base icon filename.
-        # ECIL_1 has a _C1 suffix which does NOT match the uploaded texture icon.
-        # ETDI must take priority; fall back to ECIL carousel only if ETDI is missing.
-        _etdi    = entm.get("ETDI", "").strip()
-        img      = main_image(_etdi, "pet-apparel", carousel, entm.get("EDID") if entm else "")
-        edid     = entm.get("EDID", "")
+    recipes = [c for c in cobj_rows
+               if PET_APPAREL_RECIPE_KW.lower() in (c.get("FNAM_Keywords") or "").lower()
+               and not is_cut(c.get("COBJ_EDID", ""))
+               and not is_cut(c.get("CNAM_EDID", ""))]
 
-        season_m   = re.match(r"SCORE_S(\d+)_", edid, re.IGNORECASE)
+    # Fallback link by name when an ENTM's ReferencedBy misses its recipe
+    # (Ochre Plating, Oct 2026): ATX_co_Clothes_CAMPPets_X <-> ATX_ENTM_Apparel_CAMPPets_X.
+    def _appr_key(edid, marker):
+        m = re.match(r"^(.*?)" + marker + r"(.+)$", edid or "", re.I)
+        return (re.sub(r"_?(?:ENTM|co)$", "", m.group(1), flags=re.I).lower(), m.group(2).lower()) if m else None
+    entm_by_key = {}
+    for e in entm_rows:
+        if not is_cut(e.get("EDID", "")):
+            k = _appr_key(e.get("EDID", ""), "ENTM_Apparel_")
+            if k:
+                entm_by_key.setdefault(k, e)
+
+    entries = []          # (cobj row or None, entm row or None)
+    used_entm = set()
+    for c in recipes:
+        e = (entm_by_cobj.get((c.get("COBJ_FormID") or "").upper())
+             or entm_by_key.get(_appr_key(c.get("COBJ_EDID", ""), "co_Clothes_")))
+        if e:
+            used_entm.add(e["FormID"].upper())
+        entries.append((c, e))
+    for e in entm_rows:
+        if (re.search(r"ENTM_Apparel_CAMPPets_", e.get("EDID", ""), re.I)
+                and not is_cut(e.get("EDID", ""))
+                and e["FormID"].upper() not in used_entm):
+            entries.append((None, e))
+
+    items = []
+    for c, entm in entries:
+        entm      = entm or {}
+        c         = c or {}
+        entm_id   = entm.get("FormID", "")
+        entm_edid = entm.get("EDID", "")
+        cobj_edid = c.get("COBJ_EDID", "")
+        desc      = clean_desc(entm.get("DESC", ""))
+        if desc.strip().lower() in ("pet progression reward", "pet progression reward."):
+            desc = ""     # store boilerplate, says nothing the route doesn't
+        display   = (entm.get("FULL") or c.get("CNAM_FULL") or entm_edid or cobj_edid).strip()
+        xalg      = entm.get("XALG", "")
+        any_edid  = entm_edid or cobj_edid or c.get("CNAM_EDID", "")
+        animal    = PET_APPAREL_ANIMAL.get(entm_id) or animal_from_edid(any_edid)
+        carousel  = ecil_images(entm, "pet-apparel") if entm else []
+        _etdi     = entm.get("ETDI", "").strip()
+        img       = main_image(_etdi, "pet-apparel", carousel, entm_edid)
+
+        # Pet Progression reward? (ENTM -> GMRW, else the recipe's
+        # WorldPets_PetLevelling_<Species>_COS_PetEquipmentNN GNAM in exports
+        # that do not carry the WorldPets ENTMs yet.)
+        gmrw      = gmrw_by_entm.get(entm_id.upper(), "") if entm_id else ""
+        pet_level, pet_species, is_progression = None, animal, False
+        if gmrw or re.match(r"WorldPets_ENTM_", entm_edid, re.I):
+            is_progression = True
+            hit = by_edid.get(gmrw.lower()) or by_edid.get(entm_edid.lower())
+            if hit:
+                pet_species, pet_level = hit
+        _gm = _PET_LEVEL_SLOT_RE.search(c.get("GNAM_EDID", "") or "")
+        if _gm:
+            is_progression = True
+            pet_species = _gm.group(1).lower()
+            pet_level = pet_level or by_slot.get((pet_species, _gm.group(2).lower()))
+        if animal == "other" and pet_species in _PET_SPECIES:
+            animal = pet_species
+
+        season_m   = re.match(r"SCORE_S(\d+)_", entm_edid or cobj_edid, re.IGNORECASE)
         season_num = int(season_m.group(1)) if season_m else None
-        if season_num:
+        if is_progression:
+            source = "Pet Progression"
+        elif season_num:
             source = "Scoreboard"
-        # Apparel is craftable — non-tradeable if scoreboard, tradeable if ATX
-        tradeable  = (season_num is None)
+        else:
+            source = xalg_to_source(xalg) or "Atom Shop"
 
-        # Tradeable via plan: look up the ARMO CNAM for this ENTM via COBJ EDID suffix,
-        # then check if that COBJ has a GNAM plan book.
-        # All current pet apparel items have no COBJ GNAM → non-tradeable.
+        # Tradeable via plan book (none of the pet apparel has one today).
         _ap_edid_suffix = re.sub(
             r"^(?:SCORE_S\d+_)?(?:ATX_|SCORE_)?ENTM_(?:Apparel_)?",
-            "", edid, flags=re.IGNORECASE
-        ).lower()
-        _ap_gnam_fid, _ap_plan_name = plan_for_condproxy_token(_ap_edid_suffix)
+            "", entm_edid, flags=re.IGNORECASE
+        ).lower() if entm_edid else ""
+        _ap_gnam_fid, _ap_plan_name = (plan_for_condproxy_token(_ap_edid_suffix)
+                                       if _ap_edid_suffix else ("", ""))
         _ap_tradeable = tradeable_from_plan(_ap_gnam_fid)
 
+        if is_progression:
+            routes = make_obtain_routes({
+                "Challenges": ([_pet_progression_line(pet_species, pet_level)], False, "N/A")})
+        else:
+            # Recipe unlocked from the Scoreboard (seasonal) or an Atom Shop
+            # bundle (everything else) — the same nine-route ledger as pets
+            # and pet furniture. Crafting itself is under Crafting Requirements.
+            routes = simple_obtain_routes(
+                season_num=season_num,
+                atom_shop=(season_num is None and source == "Atom Shop"),
+                tradeable=_ap_tradeable)
+
+        craft = fvpa_to_array(effective_fvpa(c)) if c else []
+        if not craft:
+            craft = craft_array_for(entm_id, edid_hint=_ap_edid_suffix)
+
+        # Saved ticks are keyed on formId: storefront apparel keeps its ENTM
+        # FormID (what the page has always used); a Pet Progression piece is
+        # keyed on its recipe COBJ, which exists in every export — its ENTM
+        # only appears once a channel carries World Pets.
+        if entm_id and re.search(r"ENTM_Apparel_CAMPPets_", entm_edid, re.I):
+            form_id = entm_id
+        else:
+            form_id = c.get("COBJ_FormID", "") or entm_id
+
         items.append({
-            "formId":       entm_id,
+            "formId":       form_id,
             "entmFormId":   entm_id,
-            "edid":         edid,
+            "cobjFormId":   c.get("COBJ_FormID", ""),
+            "armoFormId":   c.get("CNAM_FormID", ""),
+            "edid":         entm_edid or cobj_edid,
             "displayName":  display,
             "description":  desc,
             "animalType":   animal,
             "obtainSource": source,
-            "howToObtain":  "Craft at Armor Workbench",
+            "howToObtain":  (_pet_progression_line(pet_species, pet_level) if is_progression
+                             else "Craft at Armor Workbench"),
             "dropRate":     "N/A",
             "seasonNumber": season_num,
-            "tradeable":    _ap_tradeable,  # False for all current items (no plan books exist)
+            "petLevel":     pet_level,
+            "tradeable":    False if is_progression else _ap_tradeable,
             "planName":     _ap_plan_name,
-            # The recipe is unlocked from the Scoreboard (seasonal apparel) or
-            # an Atom Shop bundle (everything else) — the same nine-route ledger
-            # as pets and pet furniture, so the page reads like its siblings
-            # (30 Nov 2026; this used to stay empty for the Atom Shop pieces,
-            # leaving a lone sentence where the route table should be).
-            # Crafting itself is shown under Crafting Requirements.
-            "obtainRoutes": simple_obtain_routes(
-                                season_num=season_num,
-                                atom_shop=(season_num is None and source == "Atom Shop"),
-                                tradeable=_ap_tradeable),
+            "obtainRoutes": routes,
             "imageUrl":     img,
             "imageCarousel": carousel,
             "xalgFlags":    xalg,
-            # Apparel is worn, not placed — there is no build limit, no power
-            # draw and no CAMP budget cost, so buildInfo stays empty and the
-            # Technical section shows record IDs only. It IS craftable at the
-            # Armor Workbench, so the components are pulled from its COBJ.
+            # Apparel is worn, not placed — no build limit, power or budget.
             "buildInfo":    "",
-            "craftingRequirements": craft_array_for(entm_id, edid_hint=_ap_edid_suffix),
-            "cutContent":   is_cut(edid),
+            "craftingRequirements": craft,
+            "cutContent":   False,
         })
 
     items.sort(key=lambda x: x["displayName"])
