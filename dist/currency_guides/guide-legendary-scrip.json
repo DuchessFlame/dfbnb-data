@@ -608,6 +608,13 @@
       "plan": ""
      },
      {
+      "name": "2★ Cryologist's",
+      "stars": 2,
+      "workbench": "Weapon Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
       "name": "2★ Elementalist",
       "stars": 2,
       "workbench": "Armor Workbench",
@@ -797,6 +804,13 @@
       "plan": ""
      },
      {
+      "name": "2★ Poisoner's",
+      "stars": 2,
+      "workbench": "Weapon Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
       "name": "2★ Powered",
       "stars": 2,
       "workbench": "Armor Workbench",
@@ -821,6 +835,13 @@
       "name": "2★ Pyro-Technician's",
       "stars": 2,
       "workbench": "Power Armor Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
+      "name": "2★ Pyro-Technician's",
+      "stars": 2,
+      "workbench": "Weapon Workbench",
       "cost": 50,
       "plan": ""
      },
@@ -979,6 +1000,13 @@
       "plan": ""
      },
      {
+      "name": "3★ Burning",
+      "stars": 3,
+      "workbench": "Weapon Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
       "name": "3★ Cavalier's",
       "stars": 3,
       "workbench": "Armor Workbench",
@@ -1108,6 +1136,13 @@
       "name": "3★ Frozen",
       "stars": 3,
       "workbench": "Power Armor Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
+      "name": "3★ Frozen",
+      "stars": 3,
+      "workbench": "Weapon Workbench",
       "cost": 50,
       "plan": ""
      },
@@ -1283,6 +1318,13 @@
       "name": "3★ Toxic",
       "stars": 3,
       "workbench": "Power Armor Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
+      "name": "3★ Toxic",
+      "stars": 3,
+      "workbench": "Weapon Workbench",
       "cost": 50,
       "plan": ""
      },
@@ -1532,6 +1574,13 @@
       "plan": ""
      },
      {
+      "name": "4★ Retaliator's",
+      "stars": 4,
+      "workbench": "Weapon Workbench",
+      "cost": 50,
+      "plan": ""
+     },
+     {
       "name": "4★ Runner's",
       "stars": 4,
       "workbench": "Armor Workbench",
@@ -1650,7 +1699,20 @@
  "sources": {
   "challenges": [],
   "collectrons": [],
-  "containers": [],
+  "containers": [
+   {
+    "name": "Drifter Loot Bag",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.25,
+      "rate_display": "25%"
+     }
+    ],
+    "expected": 0.25
+   }
+  ],
   "creatures": [],
   "events_activities": [
    {
@@ -2965,6 +3027,22 @@
     "via": "XPD_LL_Mission_Reward_Repeatable"
    },
    {
+    "name": "Gleaming Depths Reward Cache",
+    "type": "Loot Bag",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 25,
+      "note": "",
+      "rate": 1.0,
+      "rate_display": "100%"
+     }
+    ],
+    "expected": 25.0,
+    "condition_chance": null,
+    "via": "RD01_LL_Raids_Rewards_WeeklyLegendaryReward"
+   },
+   {
     "name": "Holiday Gift",
     "type": "Loot Bag",
     "tier": "",
@@ -3465,7 +3543,7 @@
     ],
     "expected": 70.0,
     "condition_chance": null,
-    "via": "E07A_Mothman_LL_Event_Rewards_Tier01"
+    "via": "E07A_Mothman_LL_Event_Rewards_Tier02"
    },
    {
     "name": "Uranium Fever",

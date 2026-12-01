@@ -42,7 +42,20 @@
    }
   ],
   "collectrons": [],
-  "containers": [],
+  "containers": [
+   {
+    "name": "Drifter Loot Bag",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.25,
+      "rate_display": "25%"
+     }
+    ],
+    "expected": 0.25
+   }
+  ],
   "creatures": [
    {
     "name": "Assaultron Intimidator",
@@ -93,7 +106,31 @@
     "expected": 0.5
    },
    {
+    "name": "Fanatic Conqueror",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     }
+    ],
+    "expected": 0.5
+   },
+   {
     "name": "Festive Scorched Exterminator",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     }
+    ],
+    "expected": 0.5
+   },
+   {
+    "name": "Lost Champion",
     "amounts": [
      {
       "qty": 1,
@@ -118,6 +155,18 @@
    },
    {
     "name": "Pint-Sized Phantom Trespasser",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     }
+    ],
+    "expected": 0.5
+   },
+   {
+    "name": "Rust Raider Champion",
     "amounts": [
      {
       "qty": 1,
@@ -429,7 +478,7 @@
     "via": "LL_MutatedEvents_Rewards"
    },
    {
-    "name": "Bounty Hunting: Head Hunt",
+    "name": "Burning Springs: Head Hunt",
     "type": "Public Event",
     "tier": "",
     "amounts": [
@@ -442,7 +491,7 @@
     ],
     "expected": 2.0,
     "condition_chance": null,
-    "via": "Burn_BountyHuntPublic_LL_QuestRewards"
+    "via": "BountyHunt_HeadHunt_LL_QuestRewards"
    },
    {
     "name": "Campfire Tales",
@@ -1319,6 +1368,22 @@
     "via": "LL_MutatedEvents_Rewards"
    },
    {
+    "name": "Hideout::",
+    "type": "Quest",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 1.0,
+      "rate_display": "100%"
+     }
+    ],
+    "expected": 3.0,
+    "condition_chance": null,
+    "via": "HIDE_LL_QuestRewards_Easy"
+   },
+   {
     "name": "Lucky Strike",
     "type": "Quest",
     "tier": "",
@@ -1388,7 +1453,7 @@
     ],
     "expected": 3.0,
     "condition_chance": null,
-    "via": "Burn_E02_LL_QuestRewards"
+    "via": "RA_LL_Rewards_PublicEvents"
    },
    {
     "name": "Gleaming Depths - Drill Complex",

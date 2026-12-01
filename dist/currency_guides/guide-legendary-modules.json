@@ -1005,6 +1005,13 @@
       "plan": ""
      },
      {
+      "name": "4★ Retaliator's",
+      "stars": 4,
+      "workbench": "Tinker's Workbench",
+      "cost": 120,
+      "plan": ""
+     },
+     {
       "name": "4★ Runner's",
       "stars": 4,
       "workbench": "Tinker's Workbench",
@@ -1316,6 +1323,41 @@
       "plan": ""
      },
      {
+      "name": "Secret Settler Chest Piece",
+      "stars": 0,
+      "workbench": "Armor Workbench",
+      "cost": 2,
+      "plan": "Plan: Secret Settler Chest Piece"
+     },
+     {
+      "name": "Secret Settler Left Arm",
+      "stars": 0,
+      "workbench": "Armor Workbench",
+      "cost": 2,
+      "plan": "Plan: Secret Settler Left Arm"
+     },
+     {
+      "name": "Secret Settler Left Leg",
+      "stars": 0,
+      "workbench": "Armor Workbench",
+      "cost": 2,
+      "plan": "Plan: Secret Settler Left Leg"
+     },
+     {
+      "name": "Secret Settler Right Arm",
+      "stars": 0,
+      "workbench": "Armor Workbench",
+      "cost": 2,
+      "plan": "Plan: Secret Settler Right Arm"
+     },
+     {
+      "name": "Secret Settler Right Leg",
+      "stars": 0,
+      "workbench": "Armor Workbench",
+      "cost": 2,
+      "plan": "Plan: Secret Settler Right Leg"
+     },
+     {
       "name": "Sole Survivor",
       "stars": 0,
       "workbench": "Weapon Workbench",
@@ -1328,6 +1370,13 @@
       "workbench": "Weapon Workbench",
       "cost": 30,
       "plan": "Plan: The Fixer"
+     },
+     {
+      "name": "The Gutter",
+      "stars": 0,
+      "workbench": "Weapon Workbench",
+      "cost": 30,
+      "plan": "Plan: The Gutter"
      },
      {
       "name": "Ultracite Terror Sword",
@@ -1449,7 +1498,20 @@
    }
   ],
   "collectrons": [],
-  "containers": [],
+  "containers": [
+   {
+    "name": "Drifter Loot Bag",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.25,
+      "rate_display": "25%"
+     }
+    ],
+    "expected": 0.25
+   }
+  ],
   "creatures": [
    {
     "name": "Assaultron Intimidator",
@@ -1500,7 +1562,31 @@
     "expected": 0.5
    },
    {
+    "name": "Fanatic Conqueror",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     }
+    ],
+    "expected": 0.5
+   },
+   {
     "name": "Festive Scorched Exterminator",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     }
+    ],
+    "expected": 0.5
+   },
+   {
+    "name": "Lost Champion",
     "amounts": [
      {
       "qty": 1,
@@ -1525,6 +1611,18 @@
    },
    {
     "name": "Pint-Sized Phantom Trespasser",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     }
+    ],
+    "expected": 0.5
+   },
+   {
+    "name": "Rust Raider Champion",
     "amounts": [
      {
       "qty": 1,
@@ -1738,7 +1836,7 @@
     "via": "RA_LL_Rewards_PublicEvents"
    },
    {
-    "name": "Bounty Hunting: Head Hunt",
+    "name": "Burning Springs: Head Hunt",
     "type": "Public Event",
     "tier": "",
     "amounts": [
@@ -1757,7 +1855,7 @@
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "Burn_BountyHuntPublic_LL_QuestRewards"
+    "via": "BountyHunt_HeadHunt_LL_QuestRewards"
    },
    {
     "name": "Campfire Tales",
@@ -2305,7 +2403,7 @@
     ],
     "expected": 5.0,
     "condition_chance": null,
-    "via": "SFS09_Habitat_LL_Quest_Reward_3"
+    "via": "SFS09_Habitat_LL_Quest_Reward_Alt_3"
    },
    {
     "name": "Radiation Rumble",
@@ -2672,6 +2770,50 @@
     "via": "RA_LL_Rewards_PublicEvents"
    },
    {
+    "name": "Burning Springs: Grunt Hunt",
+    "type": "Quest",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 1.0,
+      "rate_display": "100%"
+     }
+    ],
+    "expected": 1.0,
+    "condition_chance": null,
+    "via": "BountyHunt_GruntHunt_LL_QuestRewards"
+   },
+   {
+    "name": "Hideout::",
+    "type": "Quest",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.333333,
+      "rate_display": "33.3333%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.333333,
+      "rate_display": "33.3333%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.333333,
+      "rate_display": "33.3333%"
+     }
+    ],
+    "expected": 4.0,
+    "condition_chance": null,
+    "via": "HIDE_LL_QuestRewards_Medium"
+   },
+   {
     "name": "Might Makes Right",
     "type": "Quest",
     "tier": "",
@@ -2705,27 +2847,42 @@
     "tier": "",
     "amounts": [
      {
+      "qty": 5,
+      "note": "",
+      "rate": 0.333333,
+      "rate_display": "33.3333%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.333333,
+      "rate_display": "33.3333%"
+     },
+     {
       "qty": 3,
       "note": "",
-      "rate": 0.2,
-      "rate_display": "20%"
-     },
-     {
-      "qty": 2,
-      "note": "",
-      "rate": 0.32,
-      "rate_display": "32%"
-     },
-     {
-      "qty": 1,
-      "note": "",
-      "rate": 0.48,
-      "rate_display": "48%"
+      "rate": 0.333333,
+      "rate_display": "33.3333%"
      }
     ],
-    "expected": 1.72,
+    "expected": 4.0,
     "condition_chance": null,
-    "via": "Burn_E02_LL_QuestRewards"
+    "via": "RA_LL_Rewards_PublicEvents"
+   },
+   {
+    "name": "World Pets Lv Reward All CNCY Legendary Modules01",
+    "type": "Quest",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 100,
+      "rate": 1.0,
+      "rate_display": "100%"
+     }
+    ],
+    "expected": 100,
+    "condition_chance": null,
+    "via": "WorldPets_LvReward_All_CNCY_LegendaryModules01"
    },
    {
     "name": "Gleaming Depths - Drill Complex",
