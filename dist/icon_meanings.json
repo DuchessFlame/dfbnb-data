@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-01T02:46:24Z",
- "source": "KYWD_Export_October_2026_Refs.tsv",
+ "generated": "2026-12-01T21:33:09Z",
+ "source": "KYWD_Export_December_2026_Refs.tsv",
  "pages": {
   "hud": {
    "title": "SPECIALs & Stats - HUD Icon Meanings",
@@ -296,6 +296,7 @@
         "Fancy Lads Snack Cakes",
         "Fasnacht Donut",
         "Fasnacht Sausage",
+        "Fastenfisch",
         "Fernskipper",
         "Fester Koi",
         "Fever Blossom",
@@ -306,6 +307,7 @@
         "Fish and Tatos",
         "Fish Bits",
         "Fish Chowder",
+        "Fish Kabomb",
         "Flying Ant Meat",
         "Forrage Porridge",
         "Fox Jerky",
@@ -339,6 +341,7 @@
         "Glowing Resin",
         "Glowing Spinefish",
         "Glowing Stormswimmer",
+        "Gold Axolotl",
         "Gourd",
         "Gourd Blossom",
         "Gourd Soup",
@@ -568,10 +571,7 @@
         "Syrup",
         "Tarberry",
         "Tasty Mutant Hound Stew",
-        "Tasty Mutton Meat Pie",
-        "Tasty Radscorpion Egg Omelette",
-        "Tasty Squirrel Stew",
-        "Tasty Yao Guai Roast"
+        "Tasty Mutton Meat Pie"
        ]
       },
       {
@@ -657,6 +657,7 @@
         "Corpse Seed Juice",
         "Cranberry Juice",
         "Firecracker Berry Juice",
+        "Fish Sauce",
         "Gamma Green Tea",
         "Granny's Tea",
         "Infused Bloodleaf Tea",
@@ -1003,7 +1004,8 @@
        "examples": [
         "Crazy Vision",
         "Feral",
-        "Feral Strength"
+        "Feral Strength",
+        "Rebuttal"
        ]
       },
       {
@@ -1023,6 +1025,7 @@
        ],
        "examples": [
         "Chameleon",
+        "Charged Up",
         "Cloak On Hit",
         "Cloak On Melee",
         "Ghost Boy",
@@ -1445,7 +1448,7 @@
     {
      "key": "pets",
      "title": "World Pet Icons",
-     "blurb": "The four species buff icons and Pet Buffs Off only show in the Pip-Boy under Stat > Effects. Every other World Pet icon (commands, emotes, the wounded icon, the nameplate) is on the World Pets - Icons & Commands page.",
+     "blurb": "The four species buff icons and Pet Buffs Off only show in the Pip-Boy under Stat > Effects. Pet Rested shows on your HUD as well. Every other World Pet icon (commands, emotes, the wounded icon, the nameplate) is on the World Pets - Icons & Commands page.",
      "rows": [
       {
        "id": "pet-buff-cat",
@@ -1462,11 +1465,9 @@
         "Shows in the Pip-Boy Effects list while your cat's buffs are active."
        ],
        "examples": [
-        "Bait Finder",
-        "Cat Pet",
-        "Combat Prowess",
-        "Mega Bits",
-        "Pet Carrier"
+        "Pet Carrier",
+        "Pet Prowess",
+        "Pet Prowess Health"
        ]
       },
       {
@@ -1484,11 +1485,9 @@
         "Shows in the Pip-Boy Effects list while your dog's buffs are active."
        ],
        "examples": [
-        "Bounty Sniffer",
-        "Combat Prowess",
-        "Dog Pet",
         "Pet Carrier",
-        "Stimpak Fetcher"
+        "Pet Prowess",
+        "Pet Prowess Health"
        ]
       },
       {
@@ -1506,11 +1505,9 @@
         "Shows in the Pip-Boy Effects list while your deathclaw's buffs are active."
        ],
        "examples": [
-        "Combat Prowess",
-        "Dark Titan",
-        "Deathclaw Pet",
-        "Fun-Festation",
-        "Pet Carrier"
+        "Pet Carrier",
+        "Pet Prowess",
+        "Pet Prowess Health"
        ]
       },
       {
@@ -1523,17 +1520,36 @@
         }
        ],
        "pill": "Buff",
-       "meaning": "A buff from your Radhog world pet. The pet Well Rested buff uses this icon too.",
+       "meaning": "A buff from your Radhog world pet.",
        "when": [
         "Shows in the Pip-Boy Effects list while your radhog's buffs are active."
        ],
        "examples": [
-        "Combat Prowess",
-        "Goo-Getter",
-        "Nuke Harvest",
         "Pet Carrier",
-        "Pet Rested",
-        "Radhog Pet"
+        "Pet Prowess",
+        "Pet Prowess Health"
+       ]
+      },
+      {
+       "id": "pet-rested",
+       "name": "Pet Rested",
+       "images": [
+        {
+         "src": "/wp-content/uploads/guide-images/data-mining/HUD-icons/pet-rested.avif",
+         "label": ""
+        }
+       ],
+       "pill": "Buff",
+       "meaning": "Your world pet earns 10x Pet XP (+900%) for the first 4 hours of pet time each day.",
+       "when": [
+        "Shows on your HUD with your other effect squares, and in the Pip-Boy Effects list, after you log in and bring out a pet each day.",
+        "On the HUD it shows as a grey square with a sleeping pet on it.",
+        "If you logged off with your pet out, it's already beside you when you log in the next day, and that counts: the bonus starts straight away, so there's no need to put your pet away and bring it out again.",
+        "Your pet isn't asleep: it still follows you, fights and runs around as normal. The name means it starts each day well rested, like the Well Rested bonus from sleeping in a bed.",
+        "Lasts 4 hours of pet time. The timer pauses while no pet is out and resets with the daily challenges."
+       ],
+       "examples": [
+        "Pet Rested"
        ]
       },
       {
@@ -1541,7 +1557,7 @@
        "name": "Pet Buffs Off",
        "images": [
         {
-         "src": "/wp-content/uploads/guide-images/data-mining/HUD-icons/pet-prowess.avif",
+         "src": "/wp-content/uploads/guide-images/data-mining/HUD-icons/pet-buffs-off.avif",
          "label": ""
         }
        ],
@@ -2589,6 +2605,28 @@
        ],
        "pill": "Enemy",
        "meaning": "A gold crown on top of the level number or skull. The game puts it on boss enemies.",
+       "when": [],
+       "examples": []
+      },
+      {
+       "id": "enemy-target",
+       "name": "Hideout Crosshair",
+       "images": [
+        {
+         "src": "/wp-content/uploads/guide-images/specials-&-stats/awareness-bar-meaning/enemy-target-1.avif",
+         "label": "Usual look"
+        },
+        {
+         "src": "/wp-content/uploads/guide-images/specials-&-stats/awareness-bar-meaning/enemy-target-2.avif",
+         "label": "Tougher"
+        },
+        {
+         "src": "/wp-content/uploads/guide-images/specials-&-stats/awareness-bar-meaning/enemy-target-3.avif",
+         "label": "Toughest"
+        }
+       ],
+       "pill": "Enemy",
+       "meaning": "Shown instead of the skull on enemies in Hideouts on Marked difficulty. Like the skull, there are three - the fancier the crosshair, the tougher the enemy.",
        "when": [],
        "examples": []
       }

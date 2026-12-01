@@ -8,7 +8,7 @@
  "name": "Mothman",
  "page_title": "Mothman",
  "blurb": "Where Mothman spawns in Fallout 76, grouped by region, and everything it drops.",
- "intro_note": "20 variants · levels 30–65 · up to 1,700 HP",
+ "intro_note": "21 variants · levels 30–65 · up to 1,700 HP",
  "map_base": "/wp-content/uploads/guide-images/cryptids/mothman/",
  "map_ext": ".jpg",
  "breakdown_lead": "Spawns here:",
@@ -3145,7 +3145,7 @@
       ]
      },
      {
-      "name": "Plan: Single-Action Revolver Ivory Grip",
+      "name": "Plan: Single-Action Revolver Forceful Grip",
       "form_id": "0052A699",
       "note": "",
       "cells": [
@@ -6319,6 +6319,13 @@
    },
    {
     "type": "Daily",
+    "name": "Complete the Event: \"The Mothman Equinox\" with any Pet",
+    "required": 1,
+    "edid": "SCORE_Challenge_Daily_QuestComplete_WorldPet_MothmanEquinox",
+    "page": "daily"
+   },
+   {
+    "type": "Daily",
     "name": "Epic - Collect Mothman Eggs",
     "required": 5,
     "edid": "SCORE_Challenge_Daily_Collect_eggs_mothman_Epic",
@@ -6329,6 +6336,13 @@
     "name": "Epic - Kill the Mothman",
     "required": 1,
     "edid": "SCORE_Challenge_Daily_Kill_Mothmen",
+    "page": "daily"
+   },
+   {
+    "type": "Daily",
+    "name": "Kill a Cultist with any Pet during \"The Mothman Equinox\" Event",
+    "required": 8,
+    "edid": "SCORE_Challenge_Daily_Kill_Cultists_WorldPet_Mothman_Equinox",
     "page": "daily"
    },
    {
@@ -6400,6 +6414,15 @@
  "vendor_list": [],
  "events_activities": [
   {
+   "name": "Hideout: :",
+   "edid": "HIDEHideoutQuest",
+   "type": "15",
+   "location": "",
+   "form_id": "008B2ED0",
+   "spawns": true,
+   "rate_display": "Mothman can spawn"
+  },
+  {
    "name": "Daily: Queen of the Hunt",
    "edid": "SFZ03_Queen",
    "type": "Daily",
@@ -6423,6 +6446,15 @@
    "type": "Public Event",
    "location": "",
    "form_id": "006173A1"
+  },
+  {
+   "name": "Chasing A Lead",
+   "edid": "HIDE_Intro_CantonBreadcrumb",
+   "type": "Secondary",
+   "location": "",
+   "form_id": "008F362C",
+   "spawns": true,
+   "rate_display": "Mothman can spawn"
   },
   {
    "list_id": "00893F72",

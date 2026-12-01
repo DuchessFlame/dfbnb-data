@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated": "2026-12-01T03:00:56Z",
+ "generated": "2026-12-01T21:53:04Z",
  "channel": "live",
- "count": 150,
+ "count": 151,
  "builds": [
   {
    "key": "2020-04",
@@ -93,14 +93,18 @@
    "label": "Oct 2026"
   },
   {
+   "key": "2026-12",
+   "label": "Dec 2026"
+  },
+  {
    "key": "live",
-   "label": "Oct 2026"
+   "label": "Dec 2026"
   }
  ],
  "sources": {
-  "kywd": "KYWD_Export_October_2026_Refs.tsv",
-  "omodProps": "OMOD_Export_October_2026_Properties.tsv",
-  "curv": "CURV_Export_November_2026_CURV.tsv"
+  "kywd": "KYWD_Export_December_2026_Refs.tsv",
+  "omodProps": "OMOD_Export_December_2026_Properties.tsv",
+  "curv": "CURV_Export_December_2026_CURV.tsv"
  },
  "mods": [
   {
@@ -1651,6 +1655,11 @@
      "b": "2025-07",
      "when": "Jul 2025",
      "what": "Top damage bonus raised from +95% to +130%"
+    },
+    {
+     "b": "2026-12",
+     "when": "Dec 2026",
+     "what": "Values changed"
     }
    ],
    "first": "2020-04",
@@ -1666,11 +1675,14 @@
    ],
    "desc": [
     {
-     "to": [],
-     "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 15% Health or below. Pieces stack (about 41% less with all 5 pieces)."
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Grants up to 10% Damage Reduction at lower Health Percent"
     }
    ],
-   "descSource": "written",
+   "descSource": "game",
    "abbr": {
     "codes": [
      "B",
@@ -1733,6 +1745,11 @@
      "b": "2026-03",
      "when": "Mar 2026",
      "what": "Reworked: now up to 10% less damage for each piece worn at low Health, instead of up to +35 Damage and Energy Resistance"
+    },
+    {
+     "b": "2026-12",
+     "when": "Dec 2026",
+     "what": "Values changed"
     }
    ],
    "first": "2020-04",
@@ -1876,6 +1893,7 @@
    "name": "Burning",
    "star": 3,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -1926,6 +1944,18 @@
      "bench": "Power Armour Station",
      "to": [
       "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
      ],
      "cost": [
       {
@@ -2648,6 +2678,7 @@
    "name": "Cryologist's",
    "star": 2,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -2697,6 +2728,18 @@
      "bench": "Power Armour Station",
      "to": [
       "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
      ],
      "cost": [
       {
@@ -3707,6 +3750,7 @@
     "Crowd Control",
     "Foundation's Vengeance",
     "Shattered Grounds",
+    "Splinter",
     "The Kabloom"
    ],
    "history": [
@@ -4127,6 +4171,7 @@
    "name": "Frozen",
    "star": 3,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -4177,6 +4222,18 @@
      "bench": "Power Armour Station",
      "to": [
       "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
      ],
      "cost": [
       {
@@ -4837,6 +4894,7 @@
    "name": "HazMat",
    "star": 2,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -5242,6 +5300,7 @@
      "races": [
       "Attack Dog",
       "Beaver",
+      "Bloodworm",
       "Brahmin",
       "Cat",
       "Chicken",
@@ -5271,6 +5330,7 @@
      "races": [
       "Attack Dog",
       "Beaver",
+      "Bloodworm",
       "Brahmin",
       "Cat",
       "Chicken",
@@ -5382,12 +5442,12 @@
    "name": "Icemen's",
    "star": 4,
    "applies": [
-    "Melee weapons"
+    "Weapons"
    ],
    "desc": [
     {
      "to": [],
-     "text": "+20% Cryo damage."
+     "text": "+50% damage to freezing targets."
     }
    ],
    "descSource": "written",
@@ -5414,7 +5474,7 @@
     {
      "bench": "Weapons Workbench",
      "to": [
-      "Melee weapons"
+      "Weapons"
      ],
      "cost": [
       {
@@ -5756,7 +5816,8 @@
    "attachUnique": 500,
    "uniques": [
     "All Rise",
-    "The Peacemaker"
+    "The Peacemaker",
+    "V63-Z Custom"
    ],
    "history": [
     {
@@ -7567,6 +7628,7 @@
    "name": "Poisoner's",
    "star": 2,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -7616,6 +7678,18 @@
      "bench": "Power Armour Station",
      "to": [
       "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
      ],
      "cost": [
       {
@@ -7961,6 +8035,7 @@
    "name": "Pyro-Technician's",
    "star": 2,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -8011,6 +8086,18 @@
      "bench": "Power Armour Station",
      "to": [
       "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
      ],
      "cost": [
       {
@@ -8742,6 +8829,65 @@
    "oldNames": []
   },
   {
+   "id": "4-retaliator-s",
+   "name": "Retaliator's",
+   "star": 4,
+   "applies": [
+    "Melee weapons"
+   ],
+   "desc": [
+    {
+     "to": [],
+     "text": "When you are hit by a melee attack, your next attack within 5 seconds deals +50% damage."
+    }
+   ],
+   "descSource": "written",
+   "abbr": {
+    "codes": [],
+    "note": ""
+   },
+   "creatures": null,
+   "creatureNotes": [],
+   "craft": {
+    "bench": "Tinker's Workbench",
+    "comps": [
+     {
+      "name": "Scorchbeast Heart",
+      "qty": 2
+     },
+     {
+      "name": "Legendary Module",
+      "qty": 120
+     }
+    ]
+   },
+   "attach": [
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Melee weapons"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 100
+      }
+     ]
+    }
+   ],
+   "attachUnique": 1000,
+   "uniques": [],
+   "history": [
+    {
+     "b": "2026-12",
+     "when": "Dec 2026",
+     "what": "Added"
+    }
+   ],
+   "first": "2026-12",
+   "oldNames": []
+  },
+  {
    "id": "2-riposting",
    "name": "Riposting",
    "star": 2,
@@ -9027,8 +9173,8 @@
    "oldNames": []
   },
   {
-   "id": "4-satiated-infestations",
-   "name": "Satiated (Infestations)",
+   "id": "4-satiated",
+   "name": "Satiated",
    "star": 4,
    "applies": [
     "Weapons"
@@ -10385,6 +10531,7 @@
    "name": "Toxic",
    "star": 3,
    "applies": [
+    "Weapons",
     "Armour",
     "Power Armour"
    ],
@@ -10434,6 +10581,18 @@
      "bench": "Power Armour Station",
      "to": [
       "Power Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
+     "bench": "Weapons Workbench",
+     "to": [
+      "Weapons"
      ],
      "cost": [
       {
@@ -10667,6 +10826,7 @@
    ],
    "attachUnique": 500,
    "uniques": [
+    "Chaos Engine",
     "Grand Finale",
     "Nuka-Launcher",
     "Overkill",
@@ -11206,7 +11366,7 @@
    ],
    "attachUnique": 1000,
    "uniques": [
-    "Ultracite Terror Sword"
+    "Venomous Fang"
    ],
    "history": [
     {
@@ -11275,7 +11435,8 @@
     "Acceptable Overkill",
     "Cosmic Knife",
     "Kingfisher",
-    "The V.A.T.S. Unknown"
+    "The V.A.T.S. Unknown",
+    "V63-Z Custom"
    ],
    "history": [
     {

@@ -18,9 +18,9 @@
  "page_title": "Farming - Meat - Radhog",
  "url": "/bnb/farming/meat/radhog/radhog-location-guide/",
  "npc_summary": {
-  "npc_count": 6,
+  "npc_count": 7,
   "level_min": 15,
-  "level_max": 15,
+  "level_max": 50,
   "health_max": 450
  },
  "meat_items": [
@@ -64,7 +64,7 @@
   },
   {
    "type": "Lifetime",
-   "name": "Collect Flux with an Active Pet Radhog",
+   "name": "Collect Flux with a Pet Radhog",
    "required": 25,
    "edid": "WorldPets_Challenge_Lifetime_Radhog_CollectFlux01",
    "page": "world"
@@ -99,7 +99,26 @@
   }
  ],
  "farming_tips": null,
- "events_activities": [],
+ "events_activities": [
+  {
+   "name": "Hideout: :",
+   "edid": "HIDEHideoutQuest",
+   "type": "15",
+   "location": "",
+   "form_id": "008B2ED0",
+   "spawns": true,
+   "rate_display": "Radhog can spawn"
+  },
+  {
+   "name": "Chasing A Lead",
+   "edid": "HIDE_Intro_CantonBreadcrumb",
+   "type": "Secondary",
+   "location": "",
+   "form_id": "008F362C",
+   "spawns": true,
+   "rate_display": "Radhog can spawn"
+  }
+ ],
  "drops": {
   "lists": [
    {
@@ -1805,6 +1824,6 @@
   "total": 0,
   "note": null
  },
- "blurb": "The Radhog in Fallout 76 — drops Glowing Mass, Ionized Meat, Radhog Meat, 6 NPC variants, 82 known spawn points.",
+ "blurb": "The Radhog in Fallout 76 — drops Glowing Mass, Ionized Meat, Radhog Meat, 7 NPC variants, 82 known spawn points.",
  "map_base": "/wp-content/uploads/guide-images/farming-meat/radhog/"
 }

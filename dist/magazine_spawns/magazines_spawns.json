@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/BOOK) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 102,
   "source_totals": {
-   "direct": 717
+   "direct": 715
   },
   "unresolved": {},
   "world_list": {
@@ -13730,45 +13730,6 @@
      ]
     },
     {
-     "marker": "Makeout Point",
-     "count": 1,
-     "sources": {
-      "direct": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "6F7A46"
-     ],
-     "coords": [
-      59652.2,
-      -193136.0
-     ],
-     "spawns": [
-      {
-       "label": "Magazine Spawn",
-       "ref": "6F7A46",
-       "source_type": "direct",
-       "coords": [
-        59652.2,
-        -193136.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ],
-     "breakdown": [
-      {
-       "label": "magazine spawn point",
-       "count": 1,
-       "rate_key": "world_spawns",
-       "rate_display": "20%"
-      }
-     ]
-    },
-    {
      "marker": "Naked Creek",
      "count": 1,
      "sources": {
@@ -13874,15 +13835,14 @@
     },
     {
      "marker": "Shenandoah Visitor Center",
-     "count": 4,
+     "count": 3,
      "sources": {
-      "direct": 4
+      "direct": 3
      },
      "image_top": "",
      "directions": "",
      "image_bottom": "",
      "refs": [
-      "74553D",
       "74553E",
       "7688A2",
       "7688A3"
@@ -13892,18 +13852,6 @@
       2907.9
      ],
      "spawns": [
-      {
-       "label": "Magazine Spawn #1",
-       "ref": "74553D",
-       "source_type": "direct",
-       "coords": [
-        29845.1,
-        -187267.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
       {
        "label": "Magazine Spawn #2",
        "ref": "74553E",
@@ -16801,5 +16749,33 @@
     }
    ]
   }
- ]
+ ],
+ "chance_spawns": {
+  "regions": [
+   {
+    "region": "Skyline Valley",
+    "markers": [
+     {
+      "name": "Makeout Point",
+      "placements": 1,
+      "refs": [
+       "6F7A46"
+      ]
+     },
+     {
+      "name": "Shenandoah Visitor Center",
+      "placements": 1,
+      "refs": [
+       "74553D"
+      ]
+     }
+    ],
+    "placements": 2
+   }
+  ],
+  "total_markers": 2,
+  "total": 2,
+  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/magazines/"
+ },
+ "total": 715
 }

@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/MISC/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 99,
   "source_totals": {
-   "direct": 683,
+   "direct": 682,
    "vendor": 1
   },
   "unresolved": {},
@@ -14572,45 +14572,6 @@
      ]
     },
     {
-     "marker": "Three Ponds",
-     "count": 1,
-     "sources": {
-      "direct": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "79CF73"
-     ],
-     "coords": [
-      -60981.4,
-      -199631.8
-     ],
-     "spawns": [
-      {
-       "label": "Bobblehead Spawn",
-       "ref": "79CF73",
-       "source_type": "direct",
-       "coords": [
-        -60981.4,
-        -199631.8
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ],
-     "breakdown": [
-      {
-       "label": "bobblehead spawn point",
-       "count": 1,
-       "rate_key": "world_spawns",
-       "rate_display": "20%"
-      }
-     ]
-    },
-    {
      "marker": "Vault 63 Entrance",
      "count": 1,
      "sources": {
@@ -17006,5 +16967,26 @@
     }
    ]
   }
- ]
+ ],
+ "chance_spawns": {
+  "regions": [
+   {
+    "region": "Skyline Valley",
+    "markers": [
+     {
+      "name": "Three Ponds",
+      "placements": 1,
+      "refs": [
+       "79CF73"
+      ]
+     }
+    ],
+    "placements": 1
+   }
+  ],
+  "total_markers": 1,
+  "total": 1,
+  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/bobbleheads/"
+ },
+ "total": 683
 }

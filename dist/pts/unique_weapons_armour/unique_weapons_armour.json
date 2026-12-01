@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated": "2026-12-01T08:59:40Z",
-  "channel": "live",
+  "generated": "2026-12-01T21:42:33Z",
+  "channel": "pts",
   "count": 133,
   "counts": {
     "weapon": 120,
@@ -6373,7 +6373,7 @@
           "fixed": true
         }
       ],
-      "inherentEffect": "+5 Max Bullet Storm Stacks While Under 25% HP",
+      "inherentEffect": "+5 Max Bullet Storm Stacks While Under 20% HP",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -14226,6 +14226,13 @@
       },
       "starEffects": [
         {
+          "star": 1,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
           "star": 2,
           "name": "Random",
           "edid": "",
@@ -18870,13 +18877,16 @@
       "sourceType": "Quest",
       "sourceRef": "The Eye of the Storm",
       "questName": "The Eye of the Storm",
-      "craftable": true,
+      "craftable": false,
       "planName": "",
       "tradeable": true,
       "formId": "0072DF0B",
       "edid": "Stormcutter",
       "inCurrentExport": true,
       "isCut": false,
+      "discoveredBy": [
+        "official"
+      ],
       "uniqueMods": [],
       "namedOnly": true,
       "obtainRoutes": [
@@ -19546,14 +19556,13 @@
       "sourceType": "Quest",
       "sourceRef": "A Matter of Matter",
       "questName": "A Matter of Matter",
-      "craftable": false,
+      "craftable": true,
       "planName": "",
       "tradeable": true,
       "formId": "0072DF0B",
       "edid": "Stormcutter",
       "inCurrentExport": true,
       "isCut": false,
-      "confirmedByGameFiles": false,
       "uniqueMods": [
         {
           "name": "V63-Z Custom",
@@ -19647,10 +19656,7 @@
           "dropRate": null
         }
       ],
-      "recordIds": [],
-      "aka": [
-        "V63-Z"
-      ]
+      "recordIds": []
     },
     {
       "id": "gatlinglaser",

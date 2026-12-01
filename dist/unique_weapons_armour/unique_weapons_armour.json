@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-01T08:16:57Z",
+  "generated": "2026-12-01T21:40:27Z",
   "channel": "live",
-  "count": 118,
+  "count": 133,
   "counts": {
-    "weapon": 110,
-    "armour": 8,
+    "weapon": 120,
+    "armour": 13,
     "powerArmour": 0
   },
   "items": [
@@ -1801,9 +1801,9 @@
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
-      "howToObtain": "Event: Prize terminal (spend Mr. Fuzzy Tokens) — earned from Daily: Dross Toss, Daily: Lucky Mucker, Daily: Mistaken Identity, Daily: The Chow Line",
-      "sourceType": "Event",
-      "sourceRef": "Prize terminal (spend Mr. Fuzzy Tokens) — earned from Daily: Dross Toss, Daily: Lucky Mucker, Daily: Mistaken Identity, Daily: The Chow Line",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
       "questName": "",
       "craftable": false,
       "planName": "",
@@ -1872,16 +1872,10 @@
         },
         {
           "route": "Events & Activities",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Prize terminal (spend Mr. Fuzzy Tokens) — earned from Daily: Dross Toss, Daily: Lucky Mucker, Daily: Mistaken Identity, Daily: The Chow Line — 100.0000%",
-            "Cost: 50 Mr. Fuzzy Tokens"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
         },
         {
           "route": "Quests",
@@ -1902,6 +1896,7 @@
         "002BA1D9"
       ],
       "planFormId": "",
+      "unreleased": true,
       "imageSameAsBase": true
     },
     {
@@ -2075,6 +2070,161 @@
       ],
       "recordIds": [],
       "planFormId": "00793859"
+    },
+    {
+      "id": "m79-2",
+      "name": "Chaos Engine",
+      "kind": "Weapon",
+      "subType": "Explosive",
+      "base": "M79 Grenade Launcher",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "3 Physical",
+        "fireRate": 1.0,
+        "range": 4124,
+        "weight": 6.0,
+        "value": 30,
+        "ammoType": "40mm Grenade Round",
+        "capacity": 1,
+        "apCost": 16,
+        "critMult": 2.5,
+        "minLevel": 15
+      },
+      "starEffects": [
+        {
+          "star": 1,
+          "name": "Two Shot",
+          "edid": "mod_Legendary_Weapon1_Guns_TwoShot",
+          "formId": "004F6D76",
+          "fixed": true
+        }
+      ],
+      "inherentEffect": "Projectile Applies Cryo To First Slow Targets & Then Explosive To Damage Them: Fires its own special projectile; -50% spread and recoil",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Chaos Engine",
+      "tradeable": true,
+      "formId": "0008F0EF",
+      "edid": "M79",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [
+        {
+          "name": "Chaos Engine",
+          "edid": "HIDE_Mod_Custom_crChaosEngine_SpecialEffect",
+          "formId": "00835A70",
+          "kind": "unique",
+          "desc": "Projectile Applies Cryo To First Slow Targets & Then Explosive To Damage Them: Fires its own special projectile; -50% spread and recoil",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": [
+              "aim model recoil diminish spring force -50%",
+              "aim model recoil diminish sights mult -50%",
+              "aim model recoil max deg per shot -50%",
+              "aim model recoil min deg per shot -50%",
+              "aim model recoil hip mult -50%",
+              "aim model recoil arc deg -50%",
+              "aim model recoil arc rotate deg -50%",
+              "aim model base stability +50%"
+            ]
+          }
+        },
+        {
+          "name": "Long Barrel",
+          "edid": "mod_M79_Barrel_Long",
+          "formId": "0008F173",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "True Stock",
+          "edid": "mod_M79_StockFull_Hipaccuracy",
+          "formId": "0008F10A",
+          "kind": "preinstalled",
+          "desc": ""
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Drifter Loot Bag — 5.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "00802193"
     },
     {
       "id": "10mm-circuitbreaker",
@@ -2746,6 +2896,121 @@
       "imageSameAsBase": true
     },
     {
+      "id": "mod-custom-corpsestacker",
+      "name": "Corpse Stacker",
+      "kind": "Weapon",
+      "subType": "Unknown",
+      "base": "",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {},
+      "starEffects": [],
+      "inherentEffect": "[TODO] +1% Weakpoint Damage per Killstreak (Max 10) (not confirmed in the game files)",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0094E88A",
+      "edid": "mod_Custom_CorpseStacker",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Corpse Stacker",
+          "edid": "mod_Custom_CorpseStacker",
+          "formId": "0094E88A",
+          "kind": "unique",
+          "desc": "[TODO] +1% Weakpoint Damage per Killstreak (Max 10) (not confirmed in the game files)",
+          "effectCheck": {
+            "status": "unconfirmed",
+            "claimed": [
+              "1%",
+              "Max 10"
+            ],
+            "notFound": [
+              "1%",
+              "Max 10"
+            ],
+            "files": []
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "unreleased": true
+    },
+    {
       "id": "knife",
       "name": "Cosmic Knife",
       "kind": "Weapon",
@@ -3262,13 +3527,6 @@
           "formId": "0008F5A1",
           "kind": "preinstalled",
           "desc": ""
-        },
-        {
-          "name": "Short Stock",
-          "edid": "mod_M79_Stock_Short",
-          "formId": "0008F5A2",
-          "kind": "preinstalled",
-          "desc": ""
         }
       ],
       "obtainRoutes": [
@@ -3348,6 +3606,121 @@
       "planFormId": "",
       "repairOnly": true,
       "imageSameAsBase": true
+    },
+    {
+      "id": "mod-custom-crybaby",
+      "name": "Crybaby",
+      "kind": "Weapon",
+      "subType": "Unknown",
+      "base": "",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {},
+      "starEffects": [],
+      "inherentEffect": "[TODO] Crippling a Target Grants 50% Damage Reduction for 5 Seconds (not confirmed in the game files)",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0094E888",
+      "edid": "mod_Custom_Crybaby",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Crybaby",
+          "edid": "mod_Custom_Crybaby",
+          "formId": "0094E888",
+          "kind": "unique",
+          "desc": "[TODO] Crippling a Target Grants 50% Damage Reduction for 5 Seconds (not confirmed in the game files)",
+          "effectCheck": {
+            "status": "unconfirmed",
+            "claimed": [
+              "50%",
+              "5 Seconds"
+            ],
+            "notFound": [
+              "50%",
+              "5 Seconds"
+            ],
+            "files": []
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "unreleased": true
     },
     {
       "id": "knife-2",
@@ -3671,9 +4044,9 @@
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
-      "howToObtain": "Event: Opening any Mole Miner Pail",
+      "howToObtain": "Event: Opening any Crafted Mole Miner Pail - Dusty or Crafted Mole Miner Pail - Ornate or Mole Miner Pail",
       "sourceType": "Event",
-      "sourceRef": "Opening any Mole Miner Pail",
+      "sourceRef": "Opening any Crafted Mole Miner Pail - Dusty or Crafted Mole Miner Pail - Ornate or Mole Miner Pail",
       "questName": "",
       "craftable": false,
       "planName": "",
@@ -3748,9 +4121,9 @@
           "populated": true,
           "lines": [
             "Drops: Ready-made weapon",
-            "Source: Opening a Crafted Dusty Mole Miner Pail — 0.3429%",
             "Source: Opening a Crafted Mole Miner Pail — 1.0286%",
-            "Source: Opening a Crafted Ornate Mole Miner Pail — 1.3714%",
+            "Source: Opening a Crafted Mole Miner Pail - Dusty — 0.3429% – 1.0286%",
+            "Source: Opening a Crafted Mole Miner Pail - Ornate — 1.3714%",
             "Source: Opening a Dusty Mole Miner Pail — 0.1714%",
             "Source: Opening a Mole Miner Pail — 0.6857%",
             "Source: Opening an Ornate Mole Miner Pail — 1.0286%"
@@ -4057,9 +4430,9 @@
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
-      "howToObtain": "Event: Opening any Mole Miner Pail",
+      "howToObtain": "Event: Opening any Crafted Mole Miner Pail - Dusty or Crafted Mole Miner Pail - Ornate or Mole Miner Pail",
       "sourceType": "Event",
-      "sourceRef": "Opening any Mole Miner Pail",
+      "sourceRef": "Opening any Crafted Mole Miner Pail - Dusty or Crafted Mole Miner Pail - Ornate or Mole Miner Pail",
       "questName": "",
       "craftable": false,
       "planName": "",
@@ -4134,9 +4507,9 @@
           "populated": true,
           "lines": [
             "Drops: Ready-made weapon",
-            "Source: Opening a Crafted Dusty Mole Miner Pail — 0.3429%",
             "Source: Opening a Crafted Mole Miner Pail — 1.0286%",
-            "Source: Opening a Crafted Ornate Mole Miner Pail — 1.3714%",
+            "Source: Opening a Crafted Mole Miner Pail - Dusty — 0.3429% – 1.0286%",
+            "Source: Opening a Crafted Mole Miner Pail - Ornate — 1.3714%",
             "Source: Opening a Dusty Mole Miner Pail — 0.1714%",
             "Source: Opening a Mole Miner Pail — 0.6857%",
             "Source: Opening an Ornate Mole Miner Pail — 1.0286%"
@@ -4314,9 +4687,9 @@
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
-      "howToObtain": "Event: Opening any Mole Miner Pail",
+      "howToObtain": "Event: Opening any Crafted Mole Miner Pail - Dusty or Crafted Mole Miner Pail - Ornate or Mole Miner Pail",
       "sourceType": "Event",
-      "sourceRef": "Opening any Mole Miner Pail",
+      "sourceRef": "Opening any Crafted Mole Miner Pail - Dusty or Crafted Mole Miner Pail - Ornate or Mole Miner Pail",
       "questName": "",
       "craftable": false,
       "planName": "",
@@ -4391,9 +4764,9 @@
           "populated": true,
           "lines": [
             "Drops: Ready-made weapon",
-            "Source: Opening a Crafted Dusty Mole Miner Pail — 0.3429%",
             "Source: Opening a Crafted Mole Miner Pail — 1.0286%",
-            "Source: Opening a Crafted Ornate Mole Miner Pail — 1.3714%",
+            "Source: Opening a Crafted Mole Miner Pail - Dusty — 0.3429% – 1.0286%",
+            "Source: Opening a Crafted Mole Miner Pail - Ornate — 1.3714%",
             "Source: Opening a Dusty Mole Miner Pail — 0.1714%",
             "Source: Opening a Mole Miner Pail — 0.6857%",
             "Source: Opening an Ornate Mole Miner Pail — 1.0286%"
@@ -4590,6 +4963,119 @@
       "imageSameAsBase": true
     },
     {
+      "id": "mod-custom-deepbreath",
+      "name": "Deep Breath",
+      "kind": "Weapon",
+      "subType": "Unknown",
+      "base": "",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {},
+      "starEffects": [],
+      "inherentEffect": "[TODO] Charging Drain AP for up to 100% More Damage (not confirmed in the game files)",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0094E88C",
+      "edid": "mod_Custom_DeepBreath",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Deep Breath",
+          "edid": "mod_Custom_DeepBreath",
+          "formId": "0094E88C",
+          "kind": "unique",
+          "desc": "[TODO] Charging Drain AP for up to 100% More Damage (not confirmed in the game files)",
+          "effectCheck": {
+            "status": "unconfirmed",
+            "claimed": [
+              "100%"
+            ],
+            "notFound": [
+              "100%"
+            ],
+            "files": []
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "unreleased": true
+    },
+    {
       "id": "baton",
       "name": "Disorderly Conduct",
       "kind": "Weapon",
@@ -4666,7 +5152,7 @@
           }
         },
         {
-          "name": "Electrified",
+          "name": "Electrified Rod",
           "edid": "mod_melee_Baton_Shock",
           "formId": "0017BBC5",
           "kind": "preinstalled",
@@ -5437,9 +5923,9 @@
           "dropRate": "",
           "lines": [
             "Drops: Plan only",
-            "Source: Daily Ops, Elder rank (cleared in 8:00 or less) — 0.1742%",
-            "Source: Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.0227%",
-            "Source: Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0076%",
+            "Source: Daily Ops, Elder rank (cleared in 8:00 or less) — 0.1643%",
+            "Source: Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.0214%",
+            "Source: Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0071%",
             "Plan: Plan: Face Breaker"
           ],
           "conditions": [
@@ -5546,13 +6032,6 @@
             "notFound": [],
             "files": []
           }
-        },
-        {
-          "name": "Heavy Barrel",
-          "edid": "mod_50CalMachineGun_Barrel_Heavy",
-          "formId": "0003A0BB",
-          "kind": "preinstalled",
-          "desc": ""
         }
       ],
       "obtainRoutes": [
@@ -5894,7 +6373,7 @@
           "fixed": true
         }
       ],
-      "inherentEffect": "+5 Max Bullet Storm Stacks While Under 25% HP",
+      "inherentEffect": "+5 Max Bullet Storm Stacks While Under 20% HP",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -5915,12 +6394,12 @@
           "edid": "E08B_mod_Custom_FoundationsVengeance",
           "formId": "0064781F",
           "kind": "unique",
-          "desc": "+5 Max Bullet Storm Stacks While Under 25% HP",
+          "desc": "+5 Max Bullet Storm Stacks While Under 20% HP",
           "effectCheck": {
             "status": "confirmed",
             "claimed": [
               "5 Max",
-              "25%"
+              "20%"
             ],
             "notFound": [],
             "files": [
@@ -7140,7 +7619,7 @@
           "fixed": true
         }
       ],
-      "inherentEffect": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 5% health, +25% at 20% health, +1% at 80% health, 0 at 100% health",
+      "inherentEffect": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 20% health, +25% at 40% health, +1% at 80% health, 0 at 100% health",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -7161,14 +7640,14 @@
           "edid": "mod_Custom_LastBastion",
           "formId": "00471883",
           "kind": "unique",
-          "desc": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 5% health, +25% at 20% health, +1% at 80% health, 0 at 100% health",
+          "desc": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 20% health, +25% at 40% health, +1% at 80% health, 0 at 100% health",
           "effectCheck": {
             "status": "none",
             "claimed": [],
             "notFound": [],
             "files": [
-              "Armor Unique Last Bastion Description: curve 35 at 0.05, 25 at 0.2, 1 at 0.8, 0 at 1",
-              "ab Perk Fortify Gun Accuracy Effect: curve 35 at 0.05, 25 at 0.2, 1 at 0.8, 0 at 1"
+              "Armor Unique Last Bastion Description: curve 35 at 0.2, 25 at 0.4, 1 at 0.8, 0 at 1",
+              "ab Perk Fortify Gun Accuracy Effect: curve 35 at 0.2, 25 at 0.4, 1 at 0.8, 0 at 1"
             ]
           }
         },
@@ -9331,6 +9810,119 @@
       ]
     },
     {
+      "id": "mod-custom-mrlacerator",
+      "name": "Mr. Lacerator",
+      "kind": "Weapon",
+      "subType": "Unknown",
+      "base": "",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {},
+      "starEffects": [],
+      "inherentEffect": "[TODO] Gain +1% Damage Reduction per Onslaught Stack (not confirmed in the game files)",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0094CE31",
+      "edid": "mod_Custom_MrLacerator",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Mr. Lacerator",
+          "edid": "mod_Custom_MrLacerator",
+          "formId": "0094CE31",
+          "kind": "unique",
+          "desc": "[TODO] Gain +1% Damage Reduction per Onslaught Stack (not confirmed in the game files)",
+          "effectCheck": {
+            "status": "unconfirmed",
+            "claimed": [
+              "1%"
+            ],
+            "notFound": [
+              "1%"
+            ],
+            "files": []
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "unreleased": true
+    },
+    {
       "id": "cultistblade",
       "name": "Nailer",
       "kind": "Weapon",
@@ -10030,7 +10622,7 @@
           "fixed": true
         }
       ],
-      "inherentEffect": "+30% More Damage Blocked (the game files say: percent blocked +15%)",
+      "inherentEffect": "+30% More Damage Blocked",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -10051,17 +10643,15 @@
           "edid": "mod_custom_OguaGauntlet_Effect",
           "formId": "006E2245",
           "kind": "unique",
-          "desc": "+30% More Damage Blocked (the game files say: percent blocked +15%)",
+          "desc": "+30% More Damage Blocked",
           "effectCheck": {
-            "status": "mismatch",
+            "status": "confirmed",
             "claimed": [
               "30%"
             ],
-            "notFound": [
-              "30%"
-            ],
+            "notFound": [],
             "files": [
-              "percent blocked +15%"
+              "percent blocked +30%"
             ]
           }
         }
@@ -11533,6 +12123,13 @@
               "dt Fire Flame Effect Chance Always: curve 5 at 1, 6 at 5, 6 at 10, 7 at 15, 8 at 20, 9 at 25, 11 at 30, 12 at 35, 13 at 40, 15 at 45, 17 at 50"
             ]
           }
+        },
+        {
+          "name": ".308 Chamber",
+          "edid": "mod_MG42_Chamber_308",
+          "formId": "00947F7E",
+          "kind": "preinstalled",
+          "desc": ""
         }
       ],
       "obtainRoutes": [
@@ -12566,6 +13163,565 @@
       "imageSameAsBase": true
     },
     {
+      "id": "armor-secretservice-armleft",
+      "name": "Secret Settler Left Arm",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Left Arm",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 60,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Named armour only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Secret Settler Left Arm",
+      "tradeable": true,
+      "formId": "00597669",
+      "edid": "Armor_SecretService_ArmLeft",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "007FFEF2"
+    },
+    {
+      "id": "armor-secretservice-legleft",
+      "name": "Secret Settler Left Leg",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Left Leg",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 25,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Named armour only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Secret Settler Left Leg",
+      "tradeable": true,
+      "formId": "0059766B",
+      "edid": "Armor_SecretService_LegLeft",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "007FFEEF"
+    },
+    {
+      "id": "armor-secretservice-armright",
+      "name": "Secret Settler Right Arm",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Right Arm",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 60,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Named armour only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Secret Settler Right Arm",
+      "tradeable": true,
+      "formId": "0059766A",
+      "edid": "Armor_SecretService_ArmRight",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "007FFEF3"
+    },
+    {
+      "id": "armor-secretservice-legright",
+      "name": "Secret Settler Right Leg",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Right Leg",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 25,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Named armour only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Secret Settler Right Leg",
+      "tradeable": true,
+      "formId": "0059766C",
+      "edid": "Armor_SecretService_LegRight",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "007FFEF1"
+    },
+    {
+      "id": "armor-secretservice-torso-2",
+      "name": "Secret Settler Torso",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Chest Piece",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 2.19,
+        "value": 60,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Named armour only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "00568FA9",
+      "edid": "Armor_SecretService_Torso",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
       "id": "dlc04-handmadegun",
       "name": "Shattered Grounds",
       "kind": "Weapon",
@@ -13069,6 +14225,13 @@
         "minLevel": 15
       },
       "starEffects": [
+        {
+          "star": 1,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
         {
           "star": 2,
           "name": "Random",
@@ -13591,6 +14754,181 @@
       "recordIds": []
     },
     {
+      "id": "10mmsmg-4",
+      "name": "Splinter",
+      "kind": "Weapon",
+      "subType": "Rifle",
+      "base": "10mm Submachine Gun",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "59 Physical at level 50",
+        "fireRate": 0.9,
+        "range": 2565,
+        "weight": 3.0,
+        "value": 70,
+        "ammoType": "10mm Round",
+        "capacity": 30,
+        "apCost": 14,
+        "critMult": 2.25,
+        "minLevel": 10
+      },
+      "starEffects": [
+        {
+          "star": 1,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
+          "star": 2,
+          "name": "Explosive",
+          "edid": "mod_Legendary_Weapon2_Guns_ExplosiveBullets",
+          "formId": "004F5771",
+          "fixed": true
+        }
+      ],
+      "inherentEffect": "Named weapon only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Splinter",
+      "tradeable": true,
+      "formId": "0010DB0F",
+      "edid": "10mmSMG",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [
+        {
+          "name": "Splinter",
+          "edid": "HIDE_Mod_Custom_Splinter_CustomName",
+          "formId": "00802188",
+          "kind": "unique",
+          "desc": "Named weapon only — no unique effect",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": []
+          }
+        },
+        {
+          "name": "Vicious Receiver",
+          "edid": "mod_10mmSMG_Receiver_CritDMG-HipAccuracy",
+          "formId": "0002D344",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "True Long Barrel",
+          "edid": "mod_10mmSMG_Barrel_Long_HipAccuracy",
+          "formId": "002FD904",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "True Stock",
+          "edid": "mod_10mmSMG_Grip_HipAccuracy",
+          "formId": "0010D8B3",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "Perforating Magazine",
+          "edid": "mod_10mmSMG_Magazine_ArmorPen",
+          "formId": "002FD90F",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "Reflex Sight (Dot)",
+          "edid": "mod_10mmSMG_SCOPE_Reflex_Base",
+          "formId": "0072AECB",
+          "kind": "preinstalled",
+          "desc": ""
+        }
+      ],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Drifter Loot Bag — 5.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "00802194"
+    },
+    {
       "id": "armor-combat-torso",
       "name": "Stand Fast",
       "kind": "Armour",
@@ -13897,6 +15235,284 @@
       "repairOnly": true
     },
     {
+      "id": "rd01-ultraciteterrorsword-2",
+      "name": "Tarnished Claw",
+      "kind": "Weapon",
+      "subType": "Melee",
+      "base": "Sword",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "257 Physical at level 50",
+        "fireRate": 1.0,
+        "range": 10,
+        "weight": 5.0,
+        "value": 150,
+        "ammoType": null,
+        "capacity": 0,
+        "apCost": 51,
+        "critMult": 4.0,
+        "minLevel": 50
+      },
+      "starEffects": [
+        {
+          "star": 1,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
+          "star": 2,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
+          "star": 3,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        }
+      ],
+      "inherentEffect": "[TODO] Your Thrown Weapons Inflict Bleeding Damage",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "00792EAE",
+      "edid": "RD01_UltraciteTerrorSword",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [
+        {
+          "name": "Tarnished Claw",
+          "edid": "mod_Custom_TarnishedClaw",
+          "formId": "0094E889",
+          "kind": "unique",
+          "desc": "[TODO] Your Thrown Weapons Inflict Bleeding Damage",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": []
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "unreleased": true
+    },
+    {
+      "id": "dlc01-assaultronblade-2",
+      "name": "Tempest",
+      "kind": "Weapon",
+      "subType": "Melee",
+      "base": "Blade",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "130 Physical at level 50",
+        "fireRate": 1.0,
+        "range": 10,
+        "weight": 1.0,
+        "value": 70,
+        "ammoType": null,
+        "capacity": 0,
+        "apCost": 26,
+        "critMult": 3.5,
+        "minLevel": 25
+      },
+      "starEffects": [],
+      "inherentEffect": "Heavy Bleed DoT on Contact: Causes Bleed damage",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Event: Drifter Loot Bag",
+      "sourceType": "Event",
+      "sourceRef": "Drifter Loot Bag",
+      "questName": "",
+      "craftable": true,
+      "planName": "Tempest",
+      "tradeable": true,
+      "formId": "0010F3F2",
+      "edid": "DLC01_AssaultronBlade",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [
+        {
+          "name": "Tempest",
+          "edid": "HIDE_Mod_Custom_crTempest_SpecialEffect",
+          "formId": "00835A71",
+          "kind": "unique",
+          "desc": "Heavy Bleed DoT on Contact: Causes Bleed damage",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": [
+              "min range set to 64",
+              "max range set to 256",
+              "HIDE Weapon cr Tempest Add Bleed Effect 1",
+              "Tempest Apply Bleed Effect: curve 33 at 1, 38 at 12, 43 at 23, 49 at 34, 55 at 45, 63 at 56, 71 at 67, 81 at 78, 91 at 89, 104 at 100, 118 at 111, 133 at 122, 151 at 133, 172 at 144, 194 at 155, 221 at 166, 250 at 177, 284 at 188, 322 at 199, 365 at 210, 413 at 221, 469 at 232, 532 at 243, 603 at 254, 684 at 265, 775 at 276, 879 at 287, 997 at 298, 1131 at 309, 1282 at 320, 1454 at 331, 1649 at 342, 1870 at 353, 2121 at 364, 2406 at 375, 2728 at 386, 3094 at 397, 3510 at 408, 3981 at 419, 4515 at 430, 5121 at 441, 5808 at 452, 6588 at 463, 7472 at 474, 8475 at 485, 9612 at 496, 10903 at 507, 12366 at 518, 14027 at 529, 15910 at 540",
+              "Tempest Apply Bleed Effect +21 for 5 seconds"
+            ]
+          }
+        },
+        {
+          "name": "Electrified",
+          "edid": "dlc01_mod_melee_assaultronblade_Shock",
+          "formId": "0010F3F3",
+          "kind": "preinstalled",
+          "desc": ""
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Drifter Loot Bag — 5.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "planFormId": "00802192"
+    },
+    {
       "id": "50calmachinegun-2",
       "name": "The Action Hero",
       "kind": "Weapon",
@@ -13971,13 +15587,6 @@
               "Deflect Chance: 1 per Ammo Spender Stacks"
             ]
           }
-        },
-        {
-          "name": "Heavy Barrel",
-          "edid": "mod_50CalMachineGun_Barrel_Heavy",
-          "formId": "0003A0BB",
-          "kind": "preinstalled",
-          "desc": ""
         }
       ],
       "obtainRoutes": [
@@ -14061,6 +15670,115 @@
       "planFormId": "",
       "repairOnly": true,
       "imageSameAsBase": true
+    },
+    {
+      "id": "mod-custom-thebasilisk",
+      "name": "The Basilisk",
+      "kind": "Weapon",
+      "subType": "Unknown",
+      "base": "",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {},
+      "starEffects": [],
+      "inherentEffect": "[TODO] Fully Charge Shots Chain Towards a Nearby Target",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "No source found in the game files",
+      "sourceType": "Unknown",
+      "sourceRef": "",
+      "questName": "",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0094E88B",
+      "edid": "mod_Custom_TheBasilisk",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "The Basilisk",
+          "edid": "mod_Custom_TheBasilisk",
+          "formId": "0094E88B",
+          "kind": "unique",
+          "desc": "[TODO] Fully Charge Shots Chain Towards a Nearby Target",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": []
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [],
+      "unreleased": true
     },
     {
       "id": "supersledge-2",
@@ -14383,15 +16101,11 @@
           "populated": true,
           "lines": [
             "Drops: Ready-made weapon",
-            "Source: Safe (raider) — 0.7851%",
-            "Source: Safe (pre-war / random encounter / raider trapped) — 0.6218%",
+            "Source: Safe — 0.6218%",
             "Source: Cooler — 0.6218%",
-            "Source: Pre-War Safe (raider) — 0.7851%",
-            "Source: Pre-War Safe (standard / raider trapped) — 0.6218%",
-            "Source: Super Duper Mart Safe (raider) — 0.7851%",
-            "Source: Super Duper Mart Safe (pre-war / raider trapped) — 0.6218%",
-            "Source: Mayor's Safe (raider) — 0.7851%",
-            "Source: Mayor's Safe (pre-war) — 0.6218%",
+            "Source: Pre-War Safe — 0.6218%",
+            "Source: Super Duper Mart Safe — 0.6218%",
+            "Source: Mayor's Safe — 0.6218%",
             "Source: Security Office Safe — 0.6218%",
             "Source: Daniel's Safe — 0.6218%"
           ],
@@ -16776,178 +18490,6 @@
       "recordIds": []
     },
     {
-      "id": "rd01-ultraciteterrorsword",
-      "name": "Ultracite Terror Sword",
-      "kind": "Weapon",
-      "subType": "Melee",
-      "base": "Sword",
-      "image": "/wp-content/uploads/guide-images/plan-checklist/weapons/ultracite-terror-sword.avif",
-      "ddsHandle": "",
-      "stats": {
-        "damage": "257 Physical at level 50",
-        "fireRate": 1.0,
-        "range": 10,
-        "weight": 5.0,
-        "value": 150,
-        "ammoType": null,
-        "capacity": 0,
-        "apCost": 51,
-        "critMult": 4.0,
-        "minLevel": 50
-      },
-      "starEffects": [
-        {
-          "star": 1,
-          "name": "Random",
-          "edid": "",
-          "formId": "",
-          "fixed": false
-        },
-        {
-          "star": 2,
-          "name": "Random",
-          "edid": "",
-          "formId": "",
-          "fixed": false
-        },
-        {
-          "star": 3,
-          "name": "Random",
-          "edid": "",
-          "formId": "",
-          "fixed": false
-        },
-        {
-          "star": 4,
-          "name": "Viper's",
-          "edid": "mod_Legendary_Weapon4_Vipers",
-          "formId": "0079297A",
-          "fixed": true
-        }
-      ],
-      "inherentEffect": "Deals Poison damage",
-      "buffs": [],
-      "cosmeticOnly": false,
-      "cosmeticNote": "",
-      "howToObtain": "Raid: Gleaming Depths - Ultracite Terror",
-      "sourceType": "Event",
-      "sourceRef": "Raid: Gleaming Depths - Ultracite Terror",
-      "questName": "",
-      "craftable": true,
-      "planName": "Ultracite Terror Sword",
-      "tradeable": false,
-      "formId": "00792EAE",
-      "edid": "RD01_UltraciteTerrorSword",
-      "inCurrentExport": true,
-      "isCut": false,
-      "uniqueMods": [
-        {
-          "name": "Ultracite Terror Sword",
-          "edid": "RD01_Mod_Custom_UltraciteTerrorSword_CustomName",
-          "formId": "00796644",
-          "kind": "unique",
-          "desc": "Deals Poison damage",
-          "effectCheck": {
-            "status": "none",
-            "claimed": [],
-            "notFound": [],
-            "files": [
-              "RD01 Weapon Ultracite Terror Sword Poison Damage Effect: curve 14 at 1, 16 at 5, 18 at 10, 20 at 15, 23 at 20, 26 at 25, 29 at 30, 33 at 35, 37 at 40, 42 at 45, 47 at 50"
-            ]
-          }
-        }
-      ],
-      "obtainRoutes": [
-        {
-          "route": "Caps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Stamps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Scoreboard",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Gold Bullion",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Atom Shop",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Limited Time Bundle",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Events & Activities",
-          "populated": true,
-          "tradeable": false,
-          "dropRate": "",
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Raid: Gleaming Depths - Ultracite Terror — 10.0000%"
-          ],
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Events & Activities",
-          "populated": true,
-          "tradeable": false,
-          "dropRate": "",
-          "lines": [
-            "Drops: Plan only",
-            "Source: Raid: Gleaming Depths - Ultracite Terror — 5.0000%",
-            "Plan: Plan: Ultracite Terror Sword"
-          ],
-          "conditions": [
-            "Stops dropping once you learn it"
-          ],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Quests",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Challenges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        }
-      ],
-      "recordIds": [
-        "00792EAE"
-      ],
-      "planFormId": "00792EAD"
-    },
-    {
       "id": "deathclawgauntlet",
       "name": "Unstoppable Monster",
       "kind": "Weapon",
@@ -17331,26 +18873,36 @@
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
-      "howToObtain": "Quest: The Eye of the Storm",
+      "howToObtain": "Quest: The Eye of the Storm / Quest: A Matter of Matter / Vendor: Windy (Cryptid Hunter vendor) / Challenge: Lifetime challenge (name not in the game files yet)",
       "sourceType": "Quest",
       "sourceRef": "The Eye of the Storm",
       "questName": "The Eye of the Storm",
-      "craftable": true,
+      "craftable": false,
       "planName": "",
       "tradeable": true,
       "formId": "0072DF0B",
       "edid": "Stormcutter",
       "inCurrentExport": true,
       "isCut": false,
+      "discoveredBy": [
+        "official"
+      ],
       "uniqueMods": [],
       "namedOnly": true,
       "obtainRoutes": [
         {
           "route": "Caps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Windy (Cryptid Hunter vendor) — 100.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [
+            "Other in-game conditions apply that could not be put into words from the game files"
+          ],
+          "conditionsChecked": true
         },
         {
           "route": "Stamps",
@@ -17399,7 +18951,8 @@
           "populated": true,
           "lines": [
             "Drops: Ready-made weapon",
-            "Source: The Eye of the Storm — 100.0000%"
+            "Source: The Eye of the Storm — 100.0000%",
+            "Source: A Matter of Matter — 100.0000%"
           ],
           "tradeable": true,
           "dropRate": "",
@@ -17408,10 +18961,15 @@
         },
         {
           "route": "Challenges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Lifetime challenge (name not in the game files yet) — 100.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
         }
       ],
       "recordIds": [
@@ -17948,6 +19506,159 @@
       ]
     },
     {
+      "id": "stormcutter-2",
+      "name": "V63-Z Custom",
+      "kind": "Weapon",
+      "subType": "Melee",
+      "base": "V63 Zweihaender",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "244 Physical at level 50",
+        "fireRate": 1.0,
+        "range": 10,
+        "weight": 15.0,
+        "value": 100,
+        "ammoType": null,
+        "capacity": 0,
+        "apCost": 47,
+        "critMult": 3.0,
+        "minLevel": 30
+      },
+      "starEffects": [
+        {
+          "star": 1,
+          "name": "Juggernaut's",
+          "edid": "mod_Legendary_Weapon1_DamageViaHealth",
+          "formId": "00606B73",
+          "fixed": true
+        },
+        {
+          "star": 2,
+          "name": "Vital",
+          "edid": "mod_Legendary_Weapon2_DmgCrits",
+          "formId": "0052414B",
+          "fixed": true
+        },
+        {
+          "star": 3,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        }
+      ],
+      "inherentEffect": "Named weapon only — no unique effect",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: A Matter of Matter / Vendor: Windy (Cryptid Hunter vendor)",
+      "sourceType": "Quest",
+      "sourceRef": "A Matter of Matter",
+      "questName": "A Matter of Matter",
+      "craftable": true,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0072DF0B",
+      "edid": "Stormcutter",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [
+        {
+          "name": "V63-Z Custom",
+          "edid": "mod_custom_StormSlasher",
+          "formId": "008B0902",
+          "kind": "unique",
+          "desc": "Named weapon only — no unique effect",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": []
+          }
+        }
+      ],
+      "namedOnly": true,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Windy (Cryptid Hunter vendor) — 100.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [
+            "Other in-game conditions apply that could not be put into words from the game files"
+          ],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: A Matter of Matter — 100.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
       "id": "gatlinglaser",
       "name": "Valkyrie",
       "kind": "Weapon",
@@ -18146,6 +19857,182 @@
       ],
       "recordIds": [],
       "planFormId": "00793438"
+    },
+    {
+      "id": "rd01-ultraciteterrorsword",
+      "name": "Venomous Fang",
+      "kind": "Weapon",
+      "subType": "Melee",
+      "base": "Sword",
+      "image": "/wp-content/uploads/guide-images/plan-checklist/weapons/ultracite-terror-sword.avif",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "257 Physical at level 50",
+        "fireRate": 1.0,
+        "range": 10,
+        "weight": 5.0,
+        "value": 150,
+        "ammoType": null,
+        "capacity": 0,
+        "apCost": 51,
+        "critMult": 4.0,
+        "minLevel": 50
+      },
+      "starEffects": [
+        {
+          "star": 1,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
+          "star": 2,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
+          "star": 3,
+          "name": "Random",
+          "edid": "",
+          "formId": "",
+          "fixed": false
+        },
+        {
+          "star": 4,
+          "name": "Viper's",
+          "edid": "mod_Legendary_Weapon4_Vipers",
+          "formId": "0079297A",
+          "fixed": true
+        }
+      ],
+      "inherentEffect": "Deals Poison damage",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Raid: Gleaming Depths - Ultracite Terror",
+      "sourceType": "Event",
+      "sourceRef": "Raid: Gleaming Depths - Ultracite Terror",
+      "questName": "",
+      "craftable": true,
+      "planName": "Ultracite Terror Sword",
+      "tradeable": false,
+      "formId": "00792EAE",
+      "edid": "RD01_UltraciteTerrorSword",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Ultracite Terror Sword",
+          "edid": "RD01_Mod_Custom_UltraciteTerrorSword_CustomName",
+          "formId": "00796644",
+          "kind": "unique",
+          "desc": "Deals Poison damage",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": [
+              "RD01 Weapon Ultracite Terror Sword Poison Damage Effect: curve 14 at 1, 16 at 5, 18 at 10, 20 at 15, 23 at 20, 26 at 25, 29 at 30, 33 at 35, 37 at 40, 42 at 45, 47 at 50"
+            ]
+          }
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "tradeable": false,
+          "dropRate": "",
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Raid: Gleaming Depths - Ultracite Terror — 10.0000%"
+          ],
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "tradeable": false,
+          "dropRate": "",
+          "lines": [
+            "Drops: Plan only",
+            "Source: Raid: Gleaming Depths - Ultracite Terror — 5.0000%",
+            "Plan: Plan: Ultracite Terror Sword"
+          ],
+          "conditions": [
+            "Only until you learn Ultracite Terror Sword"
+          ],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": [
+        "00792EAE"
+      ],
+      "planFormId": "00792EAD",
+      "aka": [
+        "Ultracite Terror Sword"
+      ]
     },
     {
       "id": "mom-voiceofset-44",
@@ -18956,7 +20843,7 @@
             "Source: Daily Ops, Elder rank (cleared in 8:00 or less) — 1.3302%",
             "Source: Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.1737%",
             "Source: Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0579%",
-            "Legacy: an older Survival mode version also exists, from when Survival mode was in the game — no longer obtainable, player trading only"
+            "Legacy: an older version also exists — no longer obtainable, player trading only"
           ],
           "conditions": [
             "Level 50 and above"
