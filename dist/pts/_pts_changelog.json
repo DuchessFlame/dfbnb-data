@@ -109,6 +109,7 @@
     "calculators/season_tickets_s7.json",
     "calculators/season_tickets_s8.json",
     "calculators/season_tickets_s9.json",
+    "calculators/upcoming_rewards_s27.json",
     "camera_mods.json",
     "cap-to-junk.json",
     "captain_bees_diary_guide.json",
@@ -788,6 +789,9 @@
       ]
     },
     "apparel_formids.json": {
+      "structural_change": true
+    },
+    "armour.json": {
       "structural_change": true
     },
     "axolotl-rotations.json": {
@@ -7822,7 +7826,13 @@
         }
       ]
     },
+    "calculators/healing_calculator.json": {
+      "structural_change": true
+    },
     "calculators/hp_calculator.json": {
+      "structural_change": true
+    },
+    "calculators/hud_colour.json": {
       "structural_change": true
     },
     "calculators/legendary_mod_farming.json": {
@@ -7928,34 +7938,6 @@
       "removed": [],
       "changed": []
     },
-    "calculators/upcoming_rewards_s27.json": {
-      "key": "edid",
-      "added": [],
-      "removed": [],
-      "changed": [
-        {
-          "key": "SCORE_S27_ENTM_Emotes_Applause",
-          "label": "Applause",
-          "fields": [
-            "imageUrl"
-          ]
-        },
-        {
-          "key": "SCORE_S27_ENTM_Emotes_GrenadeToss",
-          "label": "Grenade Toss Emote",
-          "fields": [
-            "imageUrl"
-          ]
-        },
-        {
-          "key": "SCORE_S27_ENTM_Skin_WeaponSkin_RailwayRifle_Raider",
-          "label": "Raider Paint (Railway Rifle)",
-          "fields": [
-            "imageUrl"
-          ]
-        }
-      ]
-    },
     "calculators/upcoming_rewards_s28.json": {
       "structural_change": true
     },
@@ -8006,6 +7988,12 @@
       ],
       "removed": [],
       "changed": []
+    },
+    "chainsaws.json": {
+      "structural_change": true
+    },
+    "chainsaws/chainsaw.json": {
+      "structural_change": true
     },
     "chal_latest.json": {
       "key": "FormID",
@@ -11813,6 +11801,12 @@
     "collectable_spawns_pint-sized-phantom-graves.json": {
       "structural_change": true
     },
+    "collectable_spawns_pint-sized-slasher-masks.json": {
+      "structural_change": true
+    },
+    "collectable_spawns_ranger-stash-locations.json": {
+      "structural_change": true
+    },
     "collectable_spawns_terminals.json": {
       "structural_change": true
     },
@@ -11883,6 +11877,13 @@
           "label": "Plan: Crusader Pistol Large Magazine",
           "fields": [
             "name"
+          ]
+        },
+        {
+          "key": "SCORE_S26_Recipe_Cryolator_Magazine_StampVendor",
+          "label": "Plan: Cryolator Magazine Mods",
+          "fields": [
+            "isNew"
           ]
         }
       ]
@@ -19275,6 +19276,7 @@
           "key": "SDOW_MQ01_Bodies_FinalMessage",
           "label": "We're Coming For You",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19282,6 +19284,7 @@
           "key": "SDOW_MQ01_Bodies_Note01",
           "label": "Article clipping #1",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19289,6 +19292,7 @@
           "key": "SDOW_MQ01_Bodies_Note02",
           "label": "Article clipping #2",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19296,6 +19300,7 @@
           "key": "SDOW_MQ01_Bodies_Note03",
           "label": "Article clipping #3",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19303,6 +19308,7 @@
           "key": "SDOW_MQ01_Bodies_Note04",
           "label": "Article clipping #4",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19310,6 +19316,7 @@
           "key": "SDOW_MQ01_Bodies_Note05",
           "label": "A page torn from a children's book",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19317,6 +19324,7 @@
           "key": "SDOW_MQ02_Graves_Journal01",
           "label": "Our Mission - Part I",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19324,6 +19332,7 @@
           "key": "SDOW_MQ02_Graves_Journal02",
           "label": "Our Mission - Part II",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19331,6 +19340,7 @@
           "key": "SDOW_MQ02_Graves_Journal03",
           "label": "Our Mission - Part III",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19338,6 +19348,7 @@
           "key": "SDOW_MQ02_Graves_Journal04",
           "label": "Our Mission - Part IV",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19345,6 +19356,7 @@
           "key": "SDOW_MQ02_SlasherMap",
           "label": "Pint-Sized Phantoms' Map",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19352,6 +19364,7 @@
           "key": "SDOW_MQ04_Infestations_Note01",
           "label": "Phantoms' Orders: Stay Focused",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19359,6 +19372,7 @@
           "key": "SDOW_MQ04_Infestations_Note02",
           "label": "Phantoms' Orders: His Vessel",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19366,6 +19380,7 @@
           "key": "SDOW_MQ04_Infestations_Note03",
           "label": "Phantoms' Orders: Preserve Our Victory",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19373,6 +19388,7 @@
           "key": "SDOW_Note_Initiation01",
           "label": "Initiation Rites I: Violence",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19380,6 +19396,7 @@
           "key": "SDOW_Note_Initiation02",
           "label": "Initiation Rites II: Death",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19387,6 +19404,7 @@
           "key": "SDOW_Note_Initiation03",
           "label": "Initiation Rites III: Hate",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -19394,6 +19412,7 @@
           "key": "SDOW_Note_Initiation04",
           "label": "Initiation Rites IV: Invite Him",
           "fields": [
+            "isNew",
             "isPtsNew"
           ]
         },
@@ -22787,7 +22806,22 @@
       "key": "edid",
       "added": [],
       "removed": [],
-      "changed": []
+      "changed": [
+        {
+          "key": "ATX_Plushie_CornDolly_Misc",
+          "label": "Corn Dolly",
+          "fields": [
+            "isNew"
+          ]
+        },
+        {
+          "key": "SDOW_Plushie_SlasherDoll_Misc",
+          "label": "Pint-Sized Slasher Plushie",
+          "fields": [
+            "isNew"
+          ]
+        }
+      ]
     },
     "collectables_slasher_lore.json": {
       "structural_change": true
@@ -23029,6 +23063,9 @@
     "cryptids/angler.json": {
       "structural_change": true
     },
+    "cryptids/bigfoot.json": {
+      "structural_change": true
+    },
     "cryptids/blue-devil.json": {
       "structural_change": true
     },
@@ -23036,6 +23073,9 @@
       "structural_change": true
     },
     "cryptids/grafton-monster.json": {
+      "structural_change": true
+    },
+    "cryptids/jersey-lesser-devils.json": {
       "structural_change": true
     },
     "cryptids/megasloth.json": {
@@ -23383,6 +23423,9 @@
       "removed": [],
       "changed": []
     },
+    "farming_spawns/cajun-rice-beans_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/canned-coffee_spawns.json": {
       "structural_change": true
     },
@@ -23393,6 +23436,9 @@
       "structural_change": true
     },
     "farming_spawns/chems-adrenal-reaction-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-antibiotics_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-berry-mentats_spawns.json": {
@@ -23578,6 +23624,9 @@
       "removed": [],
       "changed": []
     },
+    "farming_spawns/frog-egg_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/funnel-cake_spawns.json": {
       "structural_change": true
     },
@@ -23585,6 +23634,9 @@
       "structural_change": true
     },
     "farming_spawns/gum-drops_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/halloween-candy_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/honey_spawns.json": {
@@ -23596,6 +23648,9 @@
     "farming_spawns/hotdog_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/imitation-seafood_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/instamash_spawns.json": {
       "key": "name",
       "added": [],
@@ -23605,13 +23660,28 @@
     "farming_spawns/mirelurk-egg_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/mothman-egg_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/mystery-candy_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/noodle-cup_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/nuka-cola-candy_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/nuka-cola-quantum-candy_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/nuka-victory-candy_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/perfect-bubblegum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/perfectly-preserved-pie_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/plant-strangler-pod_spawns.json": {
@@ -23619,6 +23689,9 @@
       "added": [],
       "removed": [],
       "changed": []
+    },
+    "farming_spawns/popcorn_spawns.json": {
+      "structural_change": true
     },
     "farming_spawns/pork-n-beans_spawns.json": {
       "structural_change": true
@@ -23635,7 +23708,13 @@
     "farming_spawns/radscorpion-egg_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/radtoad-egg_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/royal-jelly_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/rudys-canned-pozole_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/salisbury-steak_spawns.json": {
@@ -23648,6 +23727,12 @@
       "structural_change": true
     },
     "farming_spawns/sugar-bombs_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/tick-blood_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/vegetarian-ham_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/yum-yum-deviled-eggs_spawns.json": {
@@ -23666,78 +23751,8 @@
       "removed": [],
       "changed": [
         {
-          "key": "FISHAR_007A95B5",
-          "label": "Pin Bobber",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007A95B6",
-          "label": "Skyfire Float",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007A95B7",
-          "label": "Crimson Stripe Float",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007A95B8",
-          "label": "Festive Float",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007A95B9",
-          "label": "Twin Timber Float",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007A95BB",
-          "label": "Red Tide Float",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007A95BD",
-          "label": "Flamewood Float",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007F5578",
-          "label": "Quantum Bobber",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_007F5579",
-          "label": "Rocket Bobber",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
           "key": "FISHAR_00805AC2",
           "label": "Of the Month",
-          "fields": [
-            "routes"
-          ]
-        },
-        {
-          "key": "FISHAR_0084FF1D",
-          "label": "Babydoll Head Bobber",
           "fields": [
             "routes"
           ]
@@ -23767,6 +23782,12 @@
     "fishing_equipment.json": {
       "structural_change": true
     },
+    "help_menu.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
     "home-events.json": {
       "structural_change": true
     },
@@ -23783,6 +23804,9 @@
       ],
       "removed": [],
       "changed": []
+    },
+    "legendary_mod_drop_chances.json": {
+      "structural_change": true
     },
     "legendary_mod_index.json": {
       "structural_change": true
@@ -24751,6 +24775,9 @@
       ]
     },
     "legendary_star_pages/5-star.json": {
+      "structural_change": true
+    },
+    "load_screens.json": {
       "structural_change": true
     },
     "locations/all_locations.json": {
@@ -25814,10 +25841,16 @@
     "meat/brahmin.json": {
       "structural_change": true
     },
+    "meat/cat.json": {
+      "structural_change": true
+    },
     "meat/chicken.json": {
       "structural_change": true
     },
     "meat/deathclaw.json": {
+      "structural_change": true
+    },
+    "meat/fox.json": {
       "structural_change": true
     },
     "meat/frog.json": {
@@ -25830,6 +25863,9 @@
       "structural_change": true
     },
     "meat/hermit-crab.json": {
+      "structural_change": true
+    },
+    "meat/iguana.json": {
       "structural_change": true
     },
     "meat/megasloth.json": {
@@ -25850,10 +25886,28 @@
     "meat/mutant-hound.json": {
       "structural_change": true
     },
+    "meat/opossum.json": {
+      "structural_change": true
+    },
+    "meat/owlet.json": {
+      "structural_change": true
+    },
+    "meat/pheasant.json": {
+      "structural_change": true
+    },
+    "meat/rabbit.json": {
+      "structural_change": true
+    },
     "meat/radhog.json": {
       "structural_change": true
     },
+    "meat/radrat.json": {
+      "structural_change": true
+    },
     "meat/radstag.json": {
+      "structural_change": true
+    },
+    "meat/radtoad.json": {
       "structural_change": true
     },
     "meat/radturkey.json": {
@@ -25863,6 +25917,9 @@
       "structural_change": true
     },
     "meat/sheepsquatch.json": {
+      "structural_change": true
+    },
+    "meat/squirrel.json": {
       "structural_change": true
     },
     "meat/wolf.json": {
@@ -25895,7 +25952,16 @@
     "no_plan_apparel_unresolved.json": {
       "structural_change": true
     },
+    "npc_spawns.json": {
+      "structural_change": true
+    },
     "nuka_cola_spawns_cherry.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_cranberry.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_dark.json": {
       "structural_change": true
     },
     "nuka_cola_spawns_grape.json": {
@@ -25907,7 +25973,22 @@
     "nuka_cola_spawns_nukashine.json": {
       "structural_change": true
     },
+    "nuka_cola_spawns_orange.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_quantum.json": {
+      "structural_change": true
+    },
     "nuka_cola_spawns_sunset-sarsaparilla.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_twist.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_vaccinated.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_wild.json": {
       "structural_change": true
     },
     "pennants.json": {
@@ -25931,85 +26012,7 @@
         "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_StarNoseRing"
       ],
       "removed": [],
-      "changed": [
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarLeather",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarLeather",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarRedBow",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarRedBow",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Deathclaw_Outfit_DCPlating",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Deathclaw_Outfit_DCPlating",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Deathclaw_Outfit_DCPlating2",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Deathclaw_Outfit_DCPlating2",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_CollarRedBow",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_CollarRedBow",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_RespondersBandana",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_RespondersBandana",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_RustedChain",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_RustedChain",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_StarCollar",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_StarCollar",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_RadHog_Headwear_NoseRing",
-          "label": "ATX_ENTM_Apparel_CAMPPets_RadHog_Headwear_NoseRing",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_RadHog_Headwear_SooleHeartRing",
-          "label": "ATX_ENTM_Apparel_CAMPPets_RadHog_Headwear_SooleHeartRing",
-          "fields": [
-            "obtainRoutes"
-          ]
-        },
-        {
-          "key": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_Edelweiss_NoseRing",
-          "label": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_Edelweiss_NoseRing",
-          "fields": [
-            "obtainRoutes"
-          ]
-        }
-      ]
+      "changed": []
     },
     "pet-furniture.json": {
       "key": "edid",
@@ -32643,7 +32646,8 @@
           "label": "Plan: Medium Supply Crate",
           "fields": [
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -33048,7 +33052,8 @@
           "label": "Plan: Antler Chandelier",
           "fields": [
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -35689,6 +35694,14 @@
           ]
         },
         {
+          "key": "PLAN_0084FF1A",
+          "label": "Plan: Babydoll Head Bobber",
+          "fields": [
+            "image_source",
+            "images"
+          ]
+        },
+        {
           "key": "PLAN_00852810",
           "label": "Plan: Ice Breaker",
           "fields": [
@@ -35933,7 +35946,8 @@
           "label": "Plan: Pint-Sized Slasher Hat - Green",
           "fields": [
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -41502,6 +41516,7 @@
           "label": "Plan: Medium Supply Crate",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41518,6 +41533,7 @@
           "label": "Plan: Ring of Fire Pit",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41526,6 +41542,7 @@
           "label": "Plan: Wasteland Loveseat",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41534,6 +41551,7 @@
           "label": "Plan: Antler Chandelier",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41716,6 +41734,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Red",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41724,6 +41743,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Green",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41731,7 +41751,8 @@
           "key": "008E0693",
           "label": "Player Title: Pint-Sized",
           "fields": [
-            "images"
+            "images",
+            "isNew"
           ]
         },
         {
@@ -41739,6 +41760,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Blue",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41747,6 +41769,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Orange",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41755,6 +41778,7 @@
           "label": "Plan: Fancy Pump Action Shotgun Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41763,6 +41787,7 @@
           "label": "Plan: Fancy Single Action Revlover Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41771,6 +41796,7 @@
           "label": "Plan: Whistle in the Dark Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41779,6 +41805,7 @@
           "label": "Plan: Medical Malpractice Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41787,6 +41814,7 @@
           "label": "Plan: Unstoppable Monster Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41795,6 +41823,7 @@
           "label": "Plan: Mechanic's Best Friend Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41803,6 +41832,7 @@
           "label": "Plan: Sole Survivor Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41811,6 +41841,7 @@
           "label": "Plan: Face Breaker Paint",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         },
@@ -41819,6 +41850,7 @@
           "label": "Plan: Commie Whacker",
           "fields": [
             "images",
+            "isNew",
             "tradeable"
           ]
         }
@@ -46449,7 +46481,155 @@
       "key": "edid",
       "added": [],
       "removed": [],
-      "changed": []
+      "changed": [
+        {
+          "key": "AmmoResource10mm",
+          "label": "AmmoResource10mm",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource308caliber",
+          "label": "AmmoResource308caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource38caliber",
+          "label": "AmmoResource38caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource44caliber",
+          "label": "AmmoResource44caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource45caliber",
+          "label": "AmmoResource45caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource50caliber",
+          "label": "AmmoResource50caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource556",
+          "label": "AmmoResource556",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource5mm",
+          "label": "AmmoResource5mm",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourceFusionCell",
+          "label": "AmmoResourceFusionCell",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourceGammaCell",
+          "label": "AmmoResourceGammaCell",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourcePlasmaCartridge",
+          "label": "AmmoResourcePlasmaCartridge",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourceShotgunShell",
+          "label": "AmmoResourceShotgunShell",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FertilizerBrahminResource",
+          "label": "FertilizerBrahminResource",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource00",
+          "label": "FoodPackagedResource00",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource01",
+          "label": "FoodPackagedResource01",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource02",
+          "label": "FoodPackagedResource02",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource03",
+          "label": "FoodPackagedResource03",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource04",
+          "label": "FoodPackagedResource04",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodResource",
+          "label": "FoodResource",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FusionCoreResource",
+          "label": "FusionCoreResource",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "OreMountBlairResource",
+          "label": "OreMountBlairResource",
+          "fields": [
+            "releaseDate"
+          ]
+        }
+      ]
     },
     "world_pet_challenges.json": {
       "structural_change": true
