@@ -1,14 +1,14 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-11-29 from the server listing of 2026-11-29T13:35:12Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-01 from the server listing of 2026-12-01T07:29:17Z.
 
-**3295 items have no picture on the server**: 342 are already on your computer and just need uploading, 2953 need art found (7186 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2935 items have no picture on the server**: 116 are already on your computer and just need uploading, 2819 need art found (6192 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
 Titles are not listed - they show the blank name tag until their art is uploaded (see `dist/titles/title_art_missing.json`). Weapon mod plans are not listed - they use the mod box.
 
-# Upload what you already have (206 files)
+# Upload what you already have (50 files)
 
 These pictures are in your local `.Plan Checklist` staging folder but are NOT on the server, so the pages that use them have been showing a broken image. Upload them as they are (same names) into the folder shown, then re-run the listing.
 
@@ -46,165 +46,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 - `t-45-headlamp.avif`
 - `t-51b-headlamp.avif`
 - `t-60-headlamp.avif`
-
-**`wp-content/uploads/guide-images/plan-checklist/recipes/`**
-
-- `adrenal-reaction-serum.avif`
-- `aged-mirelurk-queen-steak.avif`
-- `antibiotics.avif`
-- `awesome-opossum-bacon.avif`
-- `baked-bloatfly.avif`
-- `beer.avif`
-- `blackberry-honey-crisp.avif`
-- `blackwater-brew.avif`
-- `bloatfly-loaf.avif`
-- `bloodbug-peppersteak.avif`
-- `bloodbug-steak.avif`
-- `boiled-water.avif`
-- `bourbon.avif`
-- `brahmin-burgers.avif`
-- `brain-bombs.avif`
-- `broiled-scorchbeast-brain.avif`
-- `bufftats.avif`
-- `caramel-mutfruit.avif`
-- `carnival-pie.avif`
-- `carrot-soup.avif`
-- `chally-s-feed.avif`
-- `charred-scorchbeast-liver.avif`
-- `chew-stick.avif`
-- `cooked-softshell-meat.avif`
-- `cranberry-meatball-grinder.avif`
-- `cranberry-moonshine.avif`
-- `cranberry-relish.avif`
-- `crispy-cave-cricket.avif`
-- `crispy-flying-ant-bits.avif`
-- `crispy-squirrel-bits.avif`
-- `deathclaw-egg-omelette.avif`
-- `deathclaw-steak.avif`
-- `deathclaw-wellington.avif`
-- `delbert-s-company-tea.avif`
-- `delbert-s-granny-s-sweet-tea.avif`
-- `delbert-s-mountain-hocks.avif`
-- `delbert-s-mud-cookie.avif`
-- `delbert-s-sunshine-oil.avif`
-- `delbert-s-tato-salad-surprise.avif`
-- `delbert-s-traditional-chitlins.avif`
-- `diluted-rad-x.avif`
-- `dog-meat-steak.avif`
-- `fasnacht-donut.avif`
-- `fasnacht-sausage.avif`
-- `firecap-souffle.avif`
-- `firecap-soup.avif`
-- `fish-and-tatos.avif`
-- `fish-bits.avif`
-- `fish-chowder.avif`
-- `formula-p.avif`
-- `fried-deerskins.avif`
-- `fried-fog-crawler.avif`
-- `fried-radroach-on-a-stick.avif`
-- `fried-radtoad-legs.avif`
-- `fried-scorpion-on-a-stick.avif`
-- `glowing-blood-pack.avif`
-- `glowing-meat-steak.avif`
-- `grilled-fish.avif`
-- `grilled-hermit-crab.avif`
-- `grilled-radhog-chops.avif`
-- `grilled-radroach.avif`
-- `grilled-radstag.avif`
-- `grilled-radtoad.avif`
-- `ground-molerat.avif`
-- `gulper-slurry.avif`
-- `gulper-stuffed-foot.avif`
-- `hard-lemonade.avif`
-- `iguana-on-a-stick.avif`
-- `iguana-soup.avif`
-- `infused-blood-leaf-tea.avif`
-- `infused-soot-flower-tea.avif`
-- `jellied-fish.avif`
-- `lead-champagne-bellini.avif`
-- `lead-champagne-mimosa.avif`
-- `lemonade.avif`
-- `megasloth-tenderloin.avif`
-- `melon-juice.avif`
-- `mentats.avif`
-- `mirelurk-cake-with-bloodleaf-aioli.avif`
-- `mirelurk-cake.avif`
-- `mirelurk-egg-omelette.avif`
-- `mirelurk-jerky.avif`
-- `mirelurk-queen-steak.avif`
-- `mirelurk-softshell-cake.avif`
-- `mole-rat-chunks.avif`
-- `mothman-egg-omelette.avif`
-- `mountain-honey-moonshine.avif`
-- `mutt-chops.avif`
-- `new-river-red-ale.avif`
-- `nuka-cola-dark.avif`
-- `nuka-cola-my-blood-s-in-it.avif`
-- `nuka-cola-scorched.avif`
-- `nuka-cola-vaccinated.avif`
-- `nuka-dog.avif`
-- `oak-holler-lager.avif`
-- `old-possum.avif`
-- `pepperoni-roll.avif`
-- `pickaxe-pilsner.avif`
-- `pickled-prickeye.avif`
-- `poached-angler.avif`
-- `prickeye-salad.avif`
-- `psycho.avif`
-- `pumpkin-pie.avif`
-- `purified-water.avif`
-- `radaway.avif`
-- `radhog-burnt-ends.avif`
-- `radscorpion-egg-omelette.avif`
-- `radscorpion-fillet.avif`
-- `radscorpion-kebab.avif`
-- `radscorpion-steak.avif`
-- `radshield.avif`
-- `radstag-stew.avif`
-- `radtoad-omelette.avif`
-- `razorgrain-flour.avif`
-- `roasted-scorchbeast-heart.avif`
-- `rum.avif`
-- `s-mores.avif`
-- `scorchbeast-mixed-meat-stew.avif`
-- `seared-venison-with-berries.avif`
-- `seasoned-rabbit-skewers.avif`
-- `simple-fern-flower-tea.avif`
-- `simple-gut-shroom-tea.avif`
-- `smoked-mirelurk-fillets.avif`
-- `smoked-scorchbeast-lung.avif`
-- `spicy-eelgrass-soup.avif`
-- `squirrel-on-a-stick.avif`
-- `steeped-ash-rose-tea.avif`
-- `steeped-aster-tea.avif`
-- `steeped-carrot-flower-tea.avif`
-- `steeped-fern-flower-tea.avif`
-- `steeped-fever-blossom-tea.avif`
-- `stimpak-diffuser.avif`
-- `stimpak.avif`
-- `stingwing-filet.avif`
-- `sugar.avif`
-- `super-stimpak.avif`
-- `swamp-tofu-soup.avif`
-- `swamp-tofu.avif`
-- `sweet-blackberry-tea.avif`
-- `sweet-roll.avif`
-- `sweet-tato-stew.avif`
-- `sweetwater-special-blend.avif`
-- `syrup.avif`
-- `tasty-mutton-meat-pie.avif`
-- `tasty-radscorpion-egg-omelette.avif`
-- `tasty-squirrel-stew.avif`
-- `tasty-stingwing-stew.avif`
-- `tasty-yao-guai-roast.avif`
-- `tick-blood-tequila-margarita.avif`
-- `vodka.avif`
-- `wasteland-fish-sandwich.avif`
-- `water-filter.avif`
-- `whiskey.avif`
-- `wine.avif`
-- `wolf-ribs.avif`
-- `yao-guai-pastry.avif`
 
 **`wp-content/uploads/guide-images/plan-checklist/underarmour/`**
 
@@ -1154,98 +995,10 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: X-01 Ultracite Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE47.avif` |
 | Plan: X-01 VATS Matrix Overlay | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374B.avif` |
 
-## Plan Checklists - Recipes (340)
+## Plan Checklists - Recipes (69)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Awesome Opossum Bacon *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `awesome-opossum-bacon.avif` |
-| Baked Bloatfly *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `baked-bloatfly.avif` |
-| Beer *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `beer.avif` |
-| Blackberry Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294521.avif` |
-| Blight Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944EB.avif` |
-| Bloodbug Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-steak.avif` |
-| Boiled Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `boiled-water.avif` |
-| Bourbon *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bourbon.avif` |
-| Brain Fungus Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944F1.avif` |
-| Broiled Scorchbeast Brain *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `broiled-scorchbeast-brain.avif` |
-| Canned Aged Mirelurk Queen Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA58.avif` |
-| Canned Awesome Opossum Bacon | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA5C.avif` |
-| Canned Blight Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008D385B.avif` |
-| Canned Brain Bombs | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008D3855.avif` |
-| Canned Broiled Scorchbeast Brain | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008D385A.avif` |
-| Canned Corn Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA65.avif` |
-| Canned Deathclaw Wellington | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008D385F.avif` |
-| Canned Fish Chowder | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00804717.avif` |
-| Canned Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA5E.avif` |
-| Canned Glowing Fungus Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA63.avif` |
-| Canned Gourd Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA64.avif` |
-| Canned Grilled Fish | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00804719.avif` |
-| Canned Gut Shroom Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA5F.avif` |
-| Canned Megasloth Mushroom Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA67.avif` |
-| Canned Mirelurk Queen Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA59.avif` |
-| Canned Poached Angler | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA5B.avif` |
-| Canned Radscorpion Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA62.avif` |
-| Canned Ribeye Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA57.avif` |
-| Canned Smoked Mirelurk Fillets | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008D3862.avif` |
-| Canned Stingwing Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA60.avif` |
-| Canned Swamp Tofu Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA5A.avif` |
-| Canned Sweet Tato Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA66.avif` |
-| Canned Tasty Squirrel Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA5D.avif` |
-| Canned Tato Salad | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008D3859.avif` |
-| Canned Vegetable Medley Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007FDA61.avif` |
-| Carrot Flower Nectar | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D7883.avif` |
-| Carrot Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carrot-soup.avif` |
-| Cat Meat Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0029452D.avif` |
-| Cave Fungus Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0029450E.avif` |
-| Charred Scorchbeast Liver *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `charred-scorchbeast-liver.avif` |
-| Chew Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `chew-stick.avif` |
-| Chicken Noodle Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `001119DB.avif` |
-| Cooked Softshell Meat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cooked-softshell-meat.avif` |
-| Corn Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294510.avif` |
-| Corpse Seed Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294522.avif` |
-| Cranberry Cobbler | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2D.avif` |
-| Cranberry Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294523.avif` |
-| Crispy Cave Cricket *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `crispy-cave-cricket.avif` |
-| Crispy Flying Ant Bits *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `crispy-flying-ant-bits.avif` |
-| Crispy Squirrel Bits *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `crispy-squirrel-bits.avif` |
-| Deathclaw Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-egg-omelette.avif` |
-| Deathclaw Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-steak.avif` |
-| Fall Sour Eelgrass | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008B76CF.avif` |
-| Firecap Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-soup.avif` |
-| Firecracker Berry Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294524.avif` |
-| Fox Jerky | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `004E7228.avif` |
-| Fried Fog Crawler *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-fog-crawler.avif` |
-| Glowing Blood Pack *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `glowing-blood-pack.avif` |
-| Glowing Fungus Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294517.avif` |
-| Glowing Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `glowing-meat-steak.avif` |
-| Gourd Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294518.avif` |
-| Grilled Hermit Crab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-hermit-crab.avif` |
-| Grilled Radhog Chops *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radhog-chops.avif` |
-| Grilled Radroach *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radroach.avif` |
-| Grilled Radstag *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radstag.avif` |
-| Grilled Radtoad *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radtoad.avif` |
-| Gulper Slurry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-slurry.avif` |
-| Gut Shroom Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00424B70.avif` |
-| Iguana On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-on-a-stick.avif` |
-| Jellied Fish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `jellied-fish.avif` |
-| Light Mutant Hound Chops | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007331D1.avif` |
-| Light Mutton Chops | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007331D0.avif` |
-| Light Yao Guai Ribs | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007331D2.avif` |
-| Megasloth Mushroom Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294519.avif` |
-| Melon Juice *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `melon-juice.avif` |
-| Mirelurk Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-egg-omelette.avif` |
-| Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-queen-steak.avif` |
-| Mole Rat Chunks *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mole-rat-chunks.avif` |
-| Mothman Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mothman-egg-omelette.avif` |
-| Mutant Hound Chops | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0021188E.avif` |
-| Mutfruit Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294526.avif` |
-| Mutt Chops *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mutt-chops.avif` |
-| Mutton Chops | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0046ECB2.avif` |
-| Nuka-Cola My Blood's In It *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-cola-my-blood-s-in-it.avif` |
-| Nuka-Cola Scorched *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-cola-scorched.avif` |
-| Nuka-Cola Vaccinated *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-cola-vaccinated.avif` |
-| Owlet Nuggets | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `004E722C.avif` |
-| Pickled Prickeye *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pickled-prickeye.avif` |
 | Plan: Alien Power Armor Right Arm v2 *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0069624D.avif` |
 | Plan: Alien Power Armor Right Leg v2 *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00696250.avif` |
 | Plan: Bow Firework Arrows *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0059BF5C.avif` |
@@ -1287,167 +1040,24 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Union Right Arm | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0064B93B.avif` |
 | Plan: Union Right Leg | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0064B92E.avif` |
 | Plan: Vault Power Armour *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00743FCA.avif` |
-| Plan: Water Filter *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `water-filter.avif` |
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
-| Poached Angler *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `poached-angler.avif` |
-| Prickeye Salad *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `prickeye-salad.avif` |
-| Pumpkin Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `001C71AA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
-| Radrat Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `001142D7.avif` |
-| Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-egg-omelette.avif` |
-| Radscorpion Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-steak.avif` |
-| RadShield *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radshield.avif` |
-| Radtoad Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radtoad-omelette.avif` |
-| Razorgrain Flour *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `razorgrain-flour.avif` |
-| Razorgrain Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0029451B.avif` |
-| Recipe: Adrenal Reaction Serum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `adrenal-reaction-serum.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Antibiotics *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `antibiotics.avif` |
 | Recipe: Appalachampagne *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0045C4A3.avif` |
-| Recipe: Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
-| Recipe: Bird Bones Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5BC.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Blackwater Brew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackwater-brew.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
-| Recipe: Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Recipe: Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Recipe: Carnivore Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5BF.avif` |
-| Recipe: Chally's Feed *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `chally-s-feed.avif` |
-| Recipe: Chameleon Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5C6.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Moonshine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-moonshine.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Delbert's Appalachili | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003DB3E7.avif` |
-| Recipe: Delbert's Bunless Cramburger | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003E9FA6.avif` |
-| Recipe: Delbert's Company Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-company-tea.avif` |
 | Recipe: Delbert's Corn Pone | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003CD0E7.avif` |
 | Recipe: Delbert's Delicious Deerskins | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003E9FA7.avif` |
-| Recipe: Delbert's Granny's Sweet Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-granny-s-sweet-tea.avif` |
-| Recipe: Delbert's Mountain Hocks *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-mountain-hocks.avif` |
-| Recipe: Delbert's Mud Cookie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-mud-cookie.avif` |
-| Recipe: Delbert's Pothole Potpie | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003EAA34.avif` |
-| Recipe: Delbert's Sunshine Oil *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-sunshine-oil.avif` |
-| Recipe: Delbert's Sweet Labrador Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003A2020.avif` |
-| Recipe: Delbert's Tato Salad Surprise *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-tato-salad-surprise.avif` |
-| Recipe: Delbert's Traditional Chitlins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `delbert-s-traditional-chitlins.avif` |
-| Recipe: Diluted Rad-X *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Recipe: Diluted RadAway | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0012D3EF.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Eagle Eyes Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5C9.avif` |
-| Recipe: Egg Head Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5CB.avif` |
-| Recipe: Electrically Charged Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5CD.avif` |
-| Recipe: Empath Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5D2.avif` |
-| Recipe: Fasnacht Donut *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-donut.avif` |
-| Recipe: Fasnacht Sausage *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-sausage.avif` |
 | Recipe: Fiery Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0068596A.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
 | Recipe: Firecracker Whiskey Manhattan *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003F446B.avif` |
 | Recipe: Firecracker Whiskey Old Fashioned *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003F446C.avif` |
-| Recipe: Fish and Tatos *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fish-and-tatos.avif` |
-| Recipe: Fish Bits *(cut)* *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fish-bits.avif` |
-| Recipe: Fish Chowder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fish-chowder.avif` |
-| Recipe: Formula P *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `formula-p.avif` |
 | Recipe: Formula Q *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00417A43.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Recipe: Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
 | Recipe: Glowing Fish and Tatos *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007D34A9.avif` |
 | Recipe: Glowing Fish Bits *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007D32BB.avif` |
 | Recipe: Glowing Fish Chowder *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007D34A8.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
 | Recipe: Glowing Grilled Fish *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `007D34A7.avif` |
-| Recipe: Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
-| Recipe: Grilled Fish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-fish.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Grounded Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5D0.avif` |
-| Recipe: Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Recipe: Hard Lemonade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `hard-lemonade.avif` |
-| Recipe: Healing Factor Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5D6.avif` |
-| Recipe: Herbivore Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5C4.avif` |
-| Recipe: Herd Mentality Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5E3.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
 | Recipe: Insect Repellent | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0045E3F6.avif` |
 | Recipe: Jet *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002B8BC5.avif` |
-| Recipe: Lead Champagne Bellini *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `lead-champagne-bellini.avif` |
-| Recipe: Lead Champagne Mimosa *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `lead-champagne-mimosa.avif` |
-| Recipe: Lemonade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `lemonade.avif` |
-| Recipe: Marsupial Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5E7.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Mountain Honey Moonshine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mountain-honey-moonshine.avif` |
-| Recipe: Mystery Meat Pie | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0040FC27.avif` |
-| Recipe: New River Red Ale *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `new-river-red-ale.avif` |
-| Recipe: Nuka-Cola Dark *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-cola-dark.avif` |
-| Recipe: Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
-| Recipe: Oak Holler Lager *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `oak-holler-lager.avif` |
-| Recipe: Old Possum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `old-possum.avif` |
-| Recipe: Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Recipe: Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Recipe: Pepperoni Roll *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pepperoni-roll.avif` |
-| Recipe: Pickaxe Pilsner *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pickaxe-pilsner.avif` |
-| Recipe: Plague Walker Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5EA.avif` |
-| Recipe: Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Recipe: Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Radhog Burnt Ends *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radhog-burnt-ends.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
 | Recipe: Refreshing Beverage *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002B8BCC.avif` |
-| Recipe: S'mores *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `s-mores.avif` |
-| Recipe: Scaly Skin Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5F0.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Speed Demon Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5F3.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
 | Recipe: Steeped Black Bloodleaf Tea *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944D3.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Recipe: Stimpak Diffuser *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak-diffuser.avif` |
 | Recipe: Stimpak Extra *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0063EE46.avif` |
 | Recipe: Sunny's Settler Stew *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00543E1F.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Roll *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-roll.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Talons Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5F6.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Mutton Meat Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-mutton-meat-pie.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
-| Recipe: Tick Blood Tequila Margarita *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tick-blood-tequila-margarita.avif` |
-| Recipe: Tick Blood Tequila Sunrise | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003EC2C8.avif` |
 | Recipe: Tier I Poison Cloud Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00683DEE.avif` |
 | Recipe: Tier I Steel Skin Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0068BCAD.avif` |
 | Recipe: Tier II Poison Cloud Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00695839.avif` |
@@ -1455,49 +1065,9 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Recipe: Tier III Poison Cloud Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00695838.avif` |
 | Recipe: Tier III Steel Skin Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00695836.avif` |
 | Recipe: Toxic Gin *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003FBB9C.avif` |
-| Recipe: Twisted Muscles Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5F9.avif` |
-| Recipe: Unstable Isotope Serum | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0050A5FC.avif` |
 | Recipe: White Russian | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003F5C4D.avif` |
-| Recipe: Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
-| Ribeye Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0004695A.avif` |
 | River Salad | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008EFCA7.avif` |
-| Roast Megasloth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `001C71A8.avif` |
-| Roasted Ant | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `001142F9.avif` |
-| Roasted Mirelurk Meat | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00046941.avif` |
-| Roasted Scorchbeast Heart *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `roasted-scorchbeast-heart.avif` |
-| Royal Jelly Taffy | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D749A.avif` |
-| Rum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `rum.avif` |
-| Scorchbeast Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0019C225.avif` |
-| Seasoned Rabbit Skewers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seasoned-rabbit-skewers.avif` |
-| Silt Bean Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0029451F.avif` |
-| Simple Ash Rose Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D7885.avif` |
-| Simple Bloodleaf Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D74AD.avif` |
-| Simple Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `simple-fern-flower-tea.avif` |
-| Simple Gut Shroom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `simple-gut-shroom-tea.avif` |
-| Simple Soot Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D7878.avif` |
-| Smoked Scorchbeast Lung *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-scorchbeast-lung.avif` |
-| Soot Flower Herb Paste | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D787E.avif` |
-| Spicy Eelgrass Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `spicy-eelgrass-soup.avif` |
-| Spring Filet | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008B76D0.avif` |
-| Starlight Berry Cobbler | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D787A.avif` |
-| Stimpak: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003078C2.avif` |
-| Stingwing Filet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stingwing-filet.avif` |
-| Sugar *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sugar.avif` |
-| Summer Filet | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008B33D3.avif` |
-| Swamp Tofu *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu.avif` |
-| Sweetwater Special Blend *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweetwater-special-blend.avif` |
-| Syrup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `syrup.avif` |
-| Tarberry Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00294529.avif` |
 | Tarberry Nougat Heart | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0045C494.avif` |
-| Tato Juice | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0029452C.avif` |
-| Vegetable Medley Soup | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0004A3B9.avif` |
-| Vodka *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `vodka.avif` |
-| Wasteland Fish Sandwich *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `wasteland-fish-sandwich.avif` |
-| Whiskey *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `whiskey.avif` |
-| Wine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `wine.avif` |
-| Winter Filet | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008B76CE.avif` |
-| Wolf Ribs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `wolf-ribs.avif` |
-| Yao Guai Ribs | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00046955.avif` |
 
 ## Plan Checklists - Snow Globes (18)
 
@@ -2458,7 +2028,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Wooden Stool | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E6CF2.avif` |
 | Plan: World's Biggest Slot Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006D3A50.avif` |
 
-## Seasonal Events - Fasnacht Day Parade (37)
+## Seasonal Events - Fasnacht Day Parade (35)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2497,8 +2067,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Mounted Mega Sloth | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0043585B.avif` |
 | Plan: Old Man Winter Effigy | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00405EE1.avif` |
 | Plan: Scorchbeast Queen Beer Stein | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072E373.avif` |
-| Recipe: Fasnacht Donut *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-donut.avif` |
-| Recipe: Fasnacht Sausage *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-sausage.avif` |
 
 ## Seasonal Events - Halloween Scorched (46)
 
@@ -2695,7 +2263,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Taxidermy Virginia Creeper Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A1.avif` |
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
 
-## Mutated Events - Mutated Events (99)
+## Mutated Events - Mutated Events (98)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2792,7 +2360,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Undershirt & Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `undershirt-jeans.avif` |
 | Plan: Vault 76 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-76-jumpsuit.avif` |
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
-| Recipe: Formula P *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `formula-p.avif` |
 | Skiing Navy And Orange Outfit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `skiing-navy-and-orange-outfit.avif` |
 | Skiing Red And Green Outfit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `skiing-red-and-green-outfit.avif` |
 | Straight Jacket | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00145111.avif` |
@@ -2874,7 +2441,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 
 Activities, Public Events and Treasure Maps carry the picture in their data (Unique Rewards items) but their pages do not draw reward thumbnails, so these are lower priority. Many are generic loot (armour pieces, base weapons).
 
-## Activities - A Colossal Problem (14)
+## Activities - A Colossal Problem (13)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2891,7 +2458,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Fluorescent Flux | `wp-content/uploads/guide-images/activities/a-colossal-problem/` | `002B917B.avif` |
 | Stable Violet Flux | `wp-content/uploads/guide-images/activities/a-colossal-problem/` | `002B917D.avif` |
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/activities/a-colossal-problem/` | `002B9181.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 
 ## Activities - A Real Blast (46)
 
@@ -3145,7 +2711,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Copper Ore | `wp-content/uploads/guide-images/activities/breach-and-clear/` | `00019E51.avif` |
 | Silver Ore | `wp-content/uploads/guide-images/activities/breach-and-clear/` | `00065328.avif` |
 
-## Activities - Campfire Tales (32)
+## Activities - Campfire Tales (28)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3175,10 +2741,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Possum Badge | `wp-content/uploads/guide-images/activities/campfire-tales/` | `00421760.avif` |
 | Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: S'mores *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `s-mores.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 | Tadpole Badge | `wp-content/uploads/guide-images/activities/campfire-tales/` | `0042175F.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/campfire-tales/` | `005A5443.avif` |
 
@@ -3269,7 +2831,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: T-60 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3F.avif` |
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Distinguished Guests (59)
+## Activities - Distinguished Guests (7)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3279,58 +2841,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Arrow | `wp-content/uploads/guide-images/activities/distinguished-guests/` | `005A5DD2.avif` |
 | Fusion Cell | `wp-content/uploads/guide-images/activities/distinguished-guests/` | `000C1897.avif` |
 | Plasma Cartridge | `wp-content/uploads/guide-images/activities/distinguished-guests/` | `0001DBB7.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Roll *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-roll.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/distinguished-guests/` | `0001F673.avif` |
 
 ## Activities - Dropped Connection (3)
@@ -3341,7 +2851,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 | Plasma Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `plasma-gun.avif` |
 
-## Activities - Encryptid (138)
+## Activities - Encryptid (135)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3476,11 +2986,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
 | Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
 | Sheepsquatch Mascot Head | `wp-content/uploads/guide-images/activities/encryptid/` | `00469D1A.avif` |
 | Sheepsquatch Mascot Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00469D1B.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/activities/encryptid/` | `0041ADEC.avif` |
 | White Wolf Fedora | `wp-content/uploads/guide-images/activities/encryptid/` | `0040FAC1.avif` |
 
@@ -3493,7 +3000,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/eviction-notice/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/eviction-notice/` | `005A5443.avif` |
 
-## Activities - Fasnacht Day Parade (67)
+## Activities - Fasnacht Day Parade (65)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3562,8 +3069,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Mounted Mega Sloth | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0043585B.avif` |
 | Plan: Old Man Winter Effigy | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00405EE1.avif` |
 | Plan: Scorchbeast Queen Beer Stein | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072E373.avif` |
-| Recipe: Fasnacht Donut *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-donut.avif` |
-| Recipe: Fasnacht Sausage *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-sausage.avif` |
 
 ## Activities - Feed The People (2)
 
@@ -3586,17 +3091,16 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Aluminum Scrap | `wp-content/uploads/guide-images/activities/fly-swatter/` | `0006907A.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Free Range (5)
+## Activities - Free Range (4)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Legendary Scrip | `wp-content/uploads/guide-images/activities/free-range/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/activities/free-range/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/free-range/` | `00698820.avif` |
-| Recipe: Tasty Mutton Meat Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-mutton-meat-pie.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/free-range/` | `005A5443.avif` |
 
-## Activities - Gearing Up (28)
+## Activities - Gearing Up (25)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3623,35 +3127,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Trash Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC2A.avif` |
 | Plasma Cartridge | `wp-content/uploads/guide-images/activities/gearing-up/` | `0001DBB7.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/gearing-up/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/gearing-up/` | `0001F673.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/gearing-up/` | `005A5443.avif` |
-
-## Activities - Grahms Meat Cook (19)
-
-| Item | Upload to | File name |
-|---|---|---|
-| Baked Bloatfly *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `baked-bloatfly.avif` |
-| Beer *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `beer.avif` |
-| Blackwater Brew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackwater-brew.avif` |
-| Bloodbug Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-steak.avif` |
-| Cooked Softshell Meat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cooked-softshell-meat.avif` |
-| Deathclaw Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-steak.avif` |
-| Grilled Radroach *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radroach.avif` |
-| Grilled Radstag *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radstag.avif` |
-| Mole Rat Chunks *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mole-rat-chunks.avif` |
-| Mutt Chops *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mutt-chops.avif` |
-| New River Red Ale *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `new-river-red-ale.avif` |
-| Oak Holler Lager *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `oak-holler-lager.avif` |
-| Old Possum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `old-possum.avif` |
-| Pickaxe Pilsner *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pickaxe-pilsner.avif` |
-| Radscorpion Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-steak.avif` |
-| Ribeye Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0004695A.avif` |
-| Roasted Mirelurk Meat | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00046941.avif` |
-| Stingwing Filet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stingwing-filet.avif` |
-| Yao Guai Ribs | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00046955.avif` |
 
 ## Activities - Guided Meditation (5)
 
@@ -3680,7 +3157,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Scorchbeast Hide | `wp-content/uploads/guide-images/activities/its-a-trap/` | `0035E6CF.avif` |
 | Scorchbeast Wing Fragment | `wp-content/uploads/guide-images/activities/its-a-trap/` | `0035E6D0.avif` |
 
-## Activities - Jail Break (221)
+## Activities - Jail Break (195)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3688,11 +3165,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | .44 Round | `wp-content/uploads/guide-images/activities/jail-break/` | `0009221C.avif` |
 | 10mm Round | `wp-content/uploads/guide-images/activities/jail-break/` | `0001F276.avif` |
 | Arrow | `wp-content/uploads/guide-images/activities/jail-break/` | `005A5DD2.avif` |
-| Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
 | Black Cowboy Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC9.avif` |
 | Black Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113D87.avif` |
 | Buffout | `wp-content/uploads/guide-images/activities/jail-break/` | `00033778.avif` |
-| Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
 | Calmex | `wp-content/uploads/guide-images/activities/jail-break/` | `00058AA7.avif` |
 | Combat Asbestos Torso Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245AD2.avif` |
 | Combat BioCommMesh Torso Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00194459.avif` |
@@ -3714,9 +3189,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Cop Cap | `wp-content/uploads/guide-images/activities/jail-break/` | `003E8C73.avif` |
 | Daddy-O | `wp-content/uploads/guide-images/activities/jail-break/` | `00156D0B.avif` |
 | Day Tripper | `wp-content/uploads/guide-images/activities/jail-break/` | `00150729.avif` |
-| Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
 | Fusion Cell | `wp-content/uploads/guide-images/activities/jail-break/` | `000C1897.avif` |
-| Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
 | Improved Bait | `wp-content/uploads/guide-images/activities/jail-break/` | `007FDC33.avif` |
 | Laser Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
 | Leather Aerodynamic Limb Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245BD0.avif` |
@@ -3754,7 +3227,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Leather Weighted Limb Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245BA9.avif` |
 | Legendary Module | `wp-content/uploads/guide-images/activities/jail-break/` | `005652F9.avif` |
 | Med-X | `wp-content/uploads/guide-images/activities/jail-break/` | `00033779.avif` |
-| Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
 | Metal Armor Aerodynamic Limb Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245BD1.avif` |
 | Metal Armor Alloyed Arm Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00183FF6.avif` |
 | Metal Armor Alloyed Leg Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00183FFC.avif` |
@@ -3787,8 +3259,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Metal Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Metal Right Arm | `wp-content/uploads/guide-images/activities/jail-break/` | `000536C1.avif` |
 | Metal Right Leg | `wp-content/uploads/guide-images/activities/jail-break/` | `000536C3.avif` |
-| Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
 | Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
 | Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
 | Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
@@ -3827,14 +3297,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
 | Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
-| Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
 | Psychotats | `wp-content/uploads/guide-images/activities/jail-break/` | `00058AAA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/jail-break/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| RadAway: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0012D3EF.avif` |
 | Raider Aerodynamic Limb Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245BD2.avif` |
 | Raider Asbestos Torso Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245AD5.avif` |
 | Raider BioCommMesh Torso Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `001958C8.avif` |
@@ -3860,24 +3324,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Raider Tempered Leg Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `001946E2.avif` |
 | Raider Tempered Torso Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `001946E6.avif` |
 | Raider Weighted Limb Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `00245BAB.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/activities/jail-break/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/activities/jail-break/` | `003E8C76.avif` |
 | Responder Police Uniform | `wp-content/uploads/guide-images/activities/jail-break/` | `003E8C71.avif` |
 | Responders Paramedic Jumpsuit | `wp-content/uploads/guide-images/activities/jail-break/` | `003E576A.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/jail-break/` | `0001F673.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003078C2.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Trail Warden Metal Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Trapper Aerodynamic Limb Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `001108F4.avif` |
 | Trapper Asbestos Torso Mod | `wp-content/uploads/guide-images/activities/jail-break/` | `001108FB.avif` |
@@ -3927,34 +3378,21 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/line-in-the-sand/` | `005A5443.avif` |
 
-## Activities - Lode Baring (26)
+## Activities - Lode Baring (13)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
 | Buffout | `wp-content/uploads/guide-images/activities/lode-baring/` | `00033778.avif` |
-| Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
 | Calmex | `wp-content/uploads/guide-images/activities/lode-baring/` | `00058AA7.avif` |
 | Daddy-O | `wp-content/uploads/guide-images/activities/lode-baring/` | `00156D0B.avif` |
 | Day Tripper | `wp-content/uploads/guide-images/activities/lode-baring/` | `00150729.avif` |
-| Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
 | Legendary Module | `wp-content/uploads/guide-images/activities/lode-baring/` | `005652F9.avif` |
 | Legendary Scrip | `wp-content/uploads/guide-images/activities/lode-baring/` | `003F7410.avif` |
 | Med-X | `wp-content/uploads/guide-images/activities/lode-baring/` | `00033779.avif` |
-| Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/activities/lode-baring/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/lode-baring/` | `00698820.avif` |
-| Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
 | Psychotats | `wp-content/uploads/guide-images/activities/lode-baring/` | `00058AAA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/lode-baring/` | `00024057.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/lode-baring/` | `005A5443.avif` |
 | X-Cell | `wp-content/uploads/guide-images/activities/lode-baring/` | `001506F4.avif` |
 
@@ -3977,7 +3415,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Raider Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BE.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/moonshine-jamboree/` | `005A5443.avif` |
 
-## Activities - Most Wanted (77)
+## Activities - Most Wanted (64)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3991,15 +3429,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | 5.56 Round | `wp-content/uploads/guide-images/activities/most-wanted/` | `0001F278.avif` |
 | 5mm Round | `wp-content/uploads/guide-images/activities/most-wanted/` | `0001F66C.avif` |
 | Arrow | `wp-content/uploads/guide-images/activities/most-wanted/` | `005A5DD2.avif` |
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
 | Fusion Cell | `wp-content/uploads/guide-images/activities/most-wanted/` | `000C1897.avif` |
 | Fusion Core | `wp-content/uploads/guide-images/activities/most-wanted/` | `00075FE4.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
 | Legendary Items Armor Rank1 | `wp-content/uploads/guide-images/activities/most-wanted/` | `00417C4B.avif` |
 | Legendary Items Armor Rank2 | `wp-content/uploads/guide-images/activities/most-wanted/` | `00417C40.avif` |
 | Legendary Items Armor Rank3 | `wp-content/uploads/guide-images/activities/most-wanted/` | `00417C41.avif` |
@@ -4014,11 +3445,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Items Weapons Ranged Rank3 | `wp-content/uploads/guide-images/activities/most-wanted/` | `00417C44.avif` |
 | Mini Nuke | `wp-content/uploads/guide-images/activities/most-wanted/` | `000E6B2E.avif` |
 | Missile | `wp-content/uploads/guide-images/activities/most-wanted/` | `000CABA3.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/activities/most-wanted/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/activities/most-wanted/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/activities/most-wanted/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -4051,13 +3480,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wild West Show Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEC9.avif` |
 | Plasma Cartridge | `wp-content/uploads/guide-images/activities/most-wanted/` | `0001DBB7.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/most-wanted/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/most-wanted/` | `0001F673.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/most-wanted/` | `005A5443.avif` |
 | Western Spirit Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
 ## Activities - Mothman Equinox (49)
 
@@ -4113,7 +3538,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/mothman-equinox/` | `005A5443.avif` |
 
-## Activities - Neurological Warfare (74)
+## Activities - Neurological Warfare (71)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4177,7 +3602,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wildlife Wolf Trail Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077081D.avif` |
 | Plasma Cartridge | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `0001DBB7.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
 | Red Terror Light Machine Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `mg42-light-machine-gun.avif` |
 | Shattered Grounds Handmade Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `handmade-gun.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `0001F673.avif` |
@@ -4186,31 +3610,23 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Fluorescent Flux | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `002B917B.avif` |
 | Stable Violet Flux | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `002B917D.avif` |
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `002B9181.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Ticket to Revenge Railway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `railway-rifle.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `005A5443.avif` |
 | V63-OLGA Laser Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
 
-## Activities - One Violent Night (13)
+## Activities - One Violent Night (7)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Beer *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `beer.avif` |
 | Beer Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `003621BC.avif` |
-| Blackwater Brew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackwater-brew.avif` |
 | Legendary Scrip | `wp-content/uploads/guide-images/activities/one-violent-night/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/activities/one-violent-night/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/one-violent-night/` | `00698820.avif` |
-| New River Red Ale *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `new-river-red-ale.avif` |
-| Oak Holler Lager *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `oak-holler-lager.avif` |
-| Old Possum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `old-possum.avif` |
-| Pickaxe Pilsner *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pickaxe-pilsner.avif` |
 | Rodgers' Reserve Beer | `wp-content/uploads/guide-images/activities/one-violent-night/` | `0050B5AA.avif` |
 | Stand Fast Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/one-violent-night/` | `005A5443.avif` |
 
-## Activities - Powering Up Power Station (244)
+## Activities - Powering Up Power Station (163)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4224,12 +3640,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Asylum Worker Hat White | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0016B493.avif` |
 | Asylum Worker Hat White Dirty | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0016B49F.avif` |
 | Asylum Worker Hat Yellow | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0016B490.avif` |
-| Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
 | Black Cowboy Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC9.avif` |
 | Black Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113D87.avif` |
 | BOS Jumpsuit | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `003E5754.avif` |
 | Buffout | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00033778.avif` |
-| Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
 | Calmex | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00058AA7.avif` |
 | Combat Armor Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Combat Armor Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
@@ -4242,9 +3656,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Day Tripper | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00150729.avif` |
 | Drill | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00081DD5.avif` |
 | Forest Camo Jumpsuit | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `003E5758.avif` |
-| Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
 | Fusion Cell | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `000C1897.avif` |
-| Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
 | Handmade Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `handmade-gun.avif` |
 | Laser Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
 | Lawbringer .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
@@ -4256,7 +3668,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Leather Right Leg | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `0007B9C5.avif` |
 | Mechanic Jumpsuit | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `001C26B9.avif` |
 | Med-X | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00033779.avif` |
-| Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
 | Metal Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Metal Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Metal Right Arm | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `000536C1.avif` |
@@ -4266,8 +3677,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Miner Uniform | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00011B60.avif` |
 | Night Light Tesla Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
 | Nuclear Waste | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00069086.avif` |
-| Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
 | Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
 | Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
 | Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
@@ -4364,79 +3773,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Pompadour Wig | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00165602.avif` |
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00012CB4.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
-| Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
 | Psychotats | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00058AAA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| RadAway: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0012D3EF.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Antibiotics *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `antibiotics.avif` |
-| Recipe: Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
-| Recipe: Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Recipe: Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Recipe: Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Recipe: Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 | Red Terror Light Machine Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `mg42-light-machine-gun.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `003E8C76.avif` |
@@ -4444,9 +3782,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Responders Paramedic Jumpsuit | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `003E576A.avif` |
 | Slug Buster Plasma Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `plasma-gun.avif` |
 | Stand Fast Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003078C2.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Tattered Field Jacket | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `000732B1.avif` |
 | Trail Warden Metal Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Traveling Leather Coat | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `000732B9.avif` |
@@ -4465,7 +3800,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Project Paradise (120)
+## Activities - Project Paradise (117)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4583,14 +3918,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
 | Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
 | Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
-| Recipe: Formula P *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `formula-p.avif` |
-| Recipe: Stimpak Diffuser *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak-diffuser.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Strangler Bloom | `wp-content/uploads/guide-images/activities/project-paradise/` | `00081FDB.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/project-paradise/` | `005A5443.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/activities/project-paradise/` | `0041ADEC.avif` |
 
-## Activities - Radiation Rumble (226)
+## Activities - Radiation Rumble (159)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4735,73 +4067,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `00012CB4.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `00024057.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| RadShield *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radshield.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Antibiotics *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `antibiotics.avif` |
-| Recipe: Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
-| Recipe: Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Recipe: Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Recipe: Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Recipe: Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 | Red Terror Light Machine Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `mg42-light-machine-gun.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `003E8C76.avif` |
@@ -4821,13 +4086,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | White Powder Jumpsuit | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `003E5766.avif` |
 | Whitespring Jumpsuit | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `003E5768.avif` |
 
-## Activities - Riding Shotgun (5)
+## Activities - Riding Shotgun (4)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Blue Ridge Caravan Gas Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00594A46.avif` |
 | Blue Ridge Caravan Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00590B6D.avif` |
-| Pepperoni Roll *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pepperoni-roll.avif` |
 | Plan: Blue Ridge Caravan Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0059A038.avif` |
 | Plan: Blue Ridge Caravan Flag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0057253C.avif` |
 
@@ -4972,24 +4236,15 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ultracite Scrap | `wp-content/uploads/guide-images/activities/scorched-earth/` | `00017DEA.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/activities/scorched-earth/` | `0041ADEC.avif` |
 
-## Activities - Seismic Activity (49)
+## Activities - Seismic Activity (37)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
 | Last Stand Brotherhood Recon Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD339.avif` |
 | Mole Rat Jerky | `wp-content/uploads/guide-images/activities/seismic-activity/` | `00674BBA.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/activities/seismic-activity/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/activities/seismic-activity/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/activities/seismic-activity/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -5015,8 +4270,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Titan Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067F3F8.avif` |
 | Plan: Ultracite Titan Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBD.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/seismic-activity/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/activities/seismic-activity/` | `002B9179.avif` |
 | Stable Crimson Flux | `wp-content/uploads/guide-images/activities/seismic-activity/` | `002B917F.avif` |
 | Stable Fluorescent Flux | `wp-content/uploads/guide-images/activities/seismic-activity/` | `002B917B.avif` |
@@ -5024,9 +4277,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/activities/seismic-activity/` | `002B9181.avif` |
 | Ultracite Scrap | `wp-content/uploads/guide-images/activities/seismic-activity/` | `00017DEA.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/activities/seismic-activity/` | `0041ADEC.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
-## Activities - Sinkhole Solutions (29)
+## Activities - Sinkhole Solutions (26)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5054,28 +4306,16 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Tycoon Lake Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008553F5.avif` |
 | Plasma Cartridge | `wp-content/uploads/guide-images/activities/sinkhole-solutions/` | `0001DBB7.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/sinkhole-solutions/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/sinkhole-solutions/` | `0001F673.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/sinkhole-solutions/` | `005A5443.avif` |
 
-## Activities - Spin The Wheel (41)
+## Activities - Spin The Wheel (30)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/activities/spin-the-wheel/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/activities/spin-the-wheel/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/activities/spin-the-wheel/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -5103,8 +4343,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Spin the Wheel Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A923.avif` |
 | Plan: Spin The Wheel Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A930.avif` |
 | Plan: Spin the Wheel Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0067F167.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
 ## Activities - Surface To Air (7)
 
@@ -5118,7 +4356,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
 
-## Activities - Swarm Of Suitors (73)
+## Activities - Swarm Of Suitors (63)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5177,16 +4415,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
 | Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `003E8C76.avif` |
 | Responder Police Uniform | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `003E8C71.avif` |
@@ -5195,12 +4423,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Treasury Note | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `005A5443.avif` |
 | Western Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E0.avif` |
 | Western Outfit & Chaps | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E1.avif` |
-
-## Activities - Tea Time (1)
-
-| Item | Upload to | File name |
-|---|---|---|
-| Sweetwater Special Blend *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweetwater-special-blend.avif` |
 
 ## Activities - Test Your Metal (48)
 
@@ -5262,22 +4484,13 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Nuclear Waste | `wp-content/uploads/guide-images/activities/the-path-to-enlightenment/` | `00069086.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Tunnel Of Love (40)
+## Activities - Tunnel Of Love (20)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/activities/tunnel-of-love/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/activities/tunnel-of-love/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/activities/tunnel-of-love/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -5295,17 +4508,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuka-Cola Crate Stalls | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212C.avif` |
 | Plan: Tunnel of Love Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00682118.avif` |
 | Plan: Tunnel of Love Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0067F169.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Recipe: Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Recipe: Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Recipe: Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Recipe: Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Recipe: Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Recipe: Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Recipe: Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
-| Recipe: Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Recipe: Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
 ## Activities - Uranium Fever (4)
 
@@ -5316,7 +4518,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/uranium-fever/` | `005A5443.avif` |
 
-## Public Events - A Colossal Problem (14)
+## Public Events - A Colossal Problem (13)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5333,7 +4535,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Fluorescent Flux | `wp-content/uploads/guide-images/public-events/a-colossal-problem/` | `002B917B.avif` |
 | Stable Violet Flux | `wp-content/uploads/guide-images/public-events/a-colossal-problem/` | `002B917D.avif` |
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/public-events/a-colossal-problem/` | `002B9181.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 
 ## Public Events - A Real Blast (46)
 
@@ -5589,7 +4790,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Copper Ore | `wp-content/uploads/guide-images/public-events/breach-and-clear/` | `00019E51.avif` |
 | Silver Ore | `wp-content/uploads/guide-images/public-events/breach-and-clear/` | `00065328.avif` |
 
-## Public Events - Campfire Tales (34)
+## Public Events - Campfire Tales (30)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5621,10 +4822,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Possum Badge | `wp-content/uploads/guide-images/public-events/campfire-tales/` | `00421760.avif` |
 | Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: S'mores *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `s-mores.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 | Tadpole Badge | `wp-content/uploads/guide-images/public-events/campfire-tales/` | `0042175F.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/campfire-tales/` | `005A5443.avif` |
 
@@ -5739,7 +4936,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Distinguished Guests (59)
+## Public Events - Distinguished Guests (7)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5750,58 +4947,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ammo Shotgun Shell | `wp-content/uploads/guide-images/public-events/distinguished-guests/` | `0001F673.avif` |
 | Ammo45Caliber | `wp-content/uploads/guide-images/public-events/distinguished-guests/` | `0001F66A.avif` |
 | Ammo556 | `wp-content/uploads/guide-images/public-events/distinguished-guests/` | `0001F278.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Roll *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-roll.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 
 ## Public Events - Dogwood Die Off (2)
 
@@ -5818,7 +4963,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Last Bastion Urban Scout Armor Chest Piece | `wp-content/uploads/guide-images/public-events/dropped-connection/` | `002E46A0.avif` |
 | Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 
-## Public Events - Encryptid (138)
+## Public Events - Encryptid (135)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5953,11 +5098,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
 | Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
 | Sheepsquatch Mascot Head | `wp-content/uploads/guide-images/public-events/encryptid/` | `00469D1A.avif` |
 | Sheepsquatch Mascot Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00469D1B.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/public-events/encryptid/` | `0041ADEC.avif` |
 | White Wolf Fedora | `wp-content/uploads/guide-images/public-events/encryptid/` | `0040FAC1.avif` |
 
@@ -5972,7 +5114,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/eviction-notice/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/eviction-notice/` | `005A5443.avif` |
 
-## Public Events - Fasnacht Day Parade (67)
+## Public Events - Fasnacht Day Parade (65)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6041,8 +5183,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Mounted Mega Sloth | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0043585B.avif` |
 | Plan: Old Man Winter Effigy | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00405EE1.avif` |
 | Plan: Scorchbeast Queen Beer Stein | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072E373.avif` |
-| Recipe: Fasnacht Donut *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-donut.avif` |
-| Recipe: Fasnacht Sausage *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fasnacht-sausage.avif` |
 
 ## Public Events - Feed The People (2)
 
@@ -6065,7 +5205,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Aluminum Scrap | `wp-content/uploads/guide-images/public-events/fly-swatter/` | `0006907A.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Free Range (7)
+## Public Events - Free Range (6)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6074,10 +5214,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Scrip | `wp-content/uploads/guide-images/public-events/free-range/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/public-events/free-range/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/free-range/` | `00698820.avif` |
-| Recipe: Tasty Mutton Meat Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-mutton-meat-pie.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/free-range/` | `005A5443.avif` |
 
-## Public Events - Gearing Up (28)
+## Public Events - Gearing Up (25)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6105,34 +5244,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Mounted Armored Deathclaw Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085541D.avif` |
 | Plan: Trash Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC2A.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/gearing-up/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/gearing-up/` | `005A5443.avif` |
-
-## Public Events - Grahms Meat Cook (19)
-
-| Item | Upload to | File name |
-|---|---|---|
-| Baked Bloatfly *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `baked-bloatfly.avif` |
-| Beer *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `beer.avif` |
-| Blackwater Brew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackwater-brew.avif` |
-| Bloodbug Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-steak.avif` |
-| Cooked Softshell Meat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cooked-softshell-meat.avif` |
-| Deathclaw Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-steak.avif` |
-| Grilled Radroach *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radroach.avif` |
-| Grilled Radstag *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `grilled-radstag.avif` |
-| Mole Rat Chunks *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mole-rat-chunks.avif` |
-| Mutt Chops *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mutt-chops.avif` |
-| New River Red Ale *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `new-river-red-ale.avif` |
-| Oak Holler Lager *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `oak-holler-lager.avif` |
-| Old Possum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `old-possum.avif` |
-| Pickaxe Pilsner *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pickaxe-pilsner.avif` |
-| Radscorpion Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-steak.avif` |
-| Ribeye Steak | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0004695A.avif` |
-| Roasted Mirelurk Meat | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00046941.avif` |
-| Stingwing Filet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stingwing-filet.avif` |
-| Yao Guai Ribs | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00046955.avif` |
 
 ## Public Events - Guided Meditation (7)
 
@@ -6165,7 +5277,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Scorchbeast Hide | `wp-content/uploads/guide-images/public-events/its-a-trap/` | `0035E6CF.avif` |
 | Scorchbeast Wing Fragment | `wp-content/uploads/guide-images/public-events/its-a-trap/` | `0035E6D0.avif` |
 
-## Public Events - Jail Break (222)
+## Public Events - Jail Break (196)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6175,11 +5287,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ammo10mm | `wp-content/uploads/guide-images/public-events/jail-break/` | `0001F276.avif` |
 | Ammo308Caliber | `wp-content/uploads/guide-images/public-events/jail-break/` | `0001F66B.avif` |
 | Ammo44 | `wp-content/uploads/guide-images/public-events/jail-break/` | `0009221C.avif` |
-| Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
 | Black Cowboy Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC9.avif` |
 | Black Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113D87.avif` |
 | Buffout | `wp-content/uploads/guide-images/public-events/jail-break/` | `00033778.avif` |
-| Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
 | Calmex | `wp-content/uploads/guide-images/public-events/jail-break/` | `00058AA7.avif` |
 | Combat Asbestos Torso Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245AD2.avif` |
 | Combat BioCommMesh Torso Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00194459.avif` |
@@ -6201,8 +5311,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Cop Cap | `wp-content/uploads/guide-images/public-events/jail-break/` | `003E8C73.avif` |
 | Daddy-O | `wp-content/uploads/guide-images/public-events/jail-break/` | `00156D0B.avif` |
 | Day Tripper | `wp-content/uploads/guide-images/public-events/jail-break/` | `00150729.avif` |
-| Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
 | Improved Bait | `wp-content/uploads/guide-images/public-events/jail-break/` | `007FDC33.avif` |
 | Laser *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
 | Leather Aerodynamic Limb Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245BD0.avif` |
@@ -6240,7 +5348,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Leather Weighted Limb Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245BA9.avif` |
 | Legendary Module | `wp-content/uploads/guide-images/public-events/jail-break/` | `005652F9.avif` |
 | Med-X | `wp-content/uploads/guide-images/public-events/jail-break/` | `00033779.avif` |
-| Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
 | Metal Armor Aerodynamic Limb Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245BD1.avif` |
 | Metal Armor Alloyed Arm Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00183FF6.avif` |
 | Metal Armor Alloyed Leg Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00183FFC.avif` |
@@ -6273,8 +5380,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Metal Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Metal Right Arm | `wp-content/uploads/guide-images/public-events/jail-break/` | `000536C1.avif` |
 | Metal Right Leg | `wp-content/uploads/guide-images/public-events/jail-break/` | `000536C3.avif` |
-| Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
 | P62 The Drifter Keycard | `wp-content/uploads/guide-images/public-events/jail-break/` | `00824D0E.avif` |
 | Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
 | Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
@@ -6314,14 +5419,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
 | Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
-| Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
 | Psychotats | `wp-content/uploads/guide-images/public-events/jail-break/` | `00058AAA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/jail-break/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| RadAway: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0012D3EF.avif` |
 | Raider Aerodynamic Limb Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245BD2.avif` |
 | Raider Asbestos Torso Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245AD5.avif` |
 | Raider BioCommMesh Torso Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `001958C8.avif` |
@@ -6347,23 +5446,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Raider Tempered Leg Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `001946E2.avif` |
 | Raider Tempered Torso Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `001946E6.avif` |
 | Raider Weighted Limb Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `00245BAB.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/public-events/jail-break/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/public-events/jail-break/` | `003E8C76.avif` |
 | Responder Police Uniform | `wp-content/uploads/guide-images/public-events/jail-break/` | `003E8C71.avif` |
 | Responders Paramedic Jumpsuit | `wp-content/uploads/guide-images/public-events/jail-break/` | `003E576A.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Diluted | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003078C2.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Trail Warden Metal Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Trapper Aerodynamic Limb Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `001108F4.avif` |
 | Trapper Asbestos Torso Mod | `wp-content/uploads/guide-images/public-events/jail-break/` | `001108FB.avif` |
@@ -6415,36 +5501,23 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/line-in-the-sand/` | `005A5443.avif` |
 
-## Public Events - Lode Baring (28)
+## Public Events - Lode Baring (15)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
 | Buffout | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00033778.avif` |
-| Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
 | Calmex | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00058AA7.avif` |
 | Daddy-O | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00156D0B.avif` |
 | Day Tripper | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00150729.avif` |
 | Double Mutated Package | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00697589.avif` |
 | Double Mutated Party Pack | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00698821.avif` |
-| Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
 | Legendary Module | `wp-content/uploads/guide-images/public-events/lode-baring/` | `005652F9.avif` |
 | Legendary Scrip | `wp-content/uploads/guide-images/public-events/lode-baring/` | `003F7410.avif` |
 | Med-X | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00033779.avif` |
-| Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00698820.avif` |
-| Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
 | Psychotats | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00058AAA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/lode-baring/` | `00024057.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/lode-baring/` | `005A5443.avif` |
 | X-Cell | `wp-content/uploads/guide-images/public-events/lode-baring/` | `001506F4.avif` |
 
@@ -6469,7 +5542,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Raider Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BE.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/moonshine-jamboree/` | `005A5443.avif` |
 
-## Public Events - Most Wanted (77)
+## Public Events - Most Wanted (64)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6489,13 +5562,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ammo45Caliber | `wp-content/uploads/guide-images/public-events/most-wanted/` | `0001F66A.avif` |
 | Ammo556 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `0001F278.avif` |
 | Ammo5mm | `wp-content/uploads/guide-images/public-events/most-wanted/` | `0001F66C.avif` |
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
 | Legendary Items Armor Rank1 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00417C4B.avif` |
 | Legendary Items Armor Rank2 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00417C40.avif` |
 | Legendary Items Armor Rank3 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00417C41.avif` |
@@ -6508,11 +5574,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Items Weapons Ranged Rank1 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00417C42.avif` |
 | Legendary Items Weapons Ranged Rank2 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00417C43.avif` |
 | Legendary Items Weapons Ranged Rank3 | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00417C44.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/public-events/most-wanted/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -6544,12 +5608,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wild West Show Entrance Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00683128.avif` |
 | Plan: Wild West Show Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEC9.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/most-wanted/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
 | Sole Survivor Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/most-wanted/` | `005A5443.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
 ## Public Events - Mothman Equinox (49)
 
@@ -6605,7 +5665,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/mothman-equinox/` | `005A5443.avif` |
 
-## Public Events - Neurological Warfare (74)
+## Public Events - Neurological Warfare (71)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6669,7 +5729,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wildlife Turkey Trail Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077081C.avif` |
 | Plan: Wildlife Wolf Trail Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077081D.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
 | Red Terror Light Machine Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `mg42-light-machine-gun.avif` |
 | Shattered Grounds Handmade Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `handmade-gun.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `002B9179.avif` |
@@ -6677,34 +5736,26 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Fluorescent Flux | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `002B917B.avif` |
 | Stable Violet Flux | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `002B917D.avif` |
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `002B9181.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Ticket to Revenge Railway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `railway-rifle.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `005A5443.avif` |
 | V63-BERTHA Tesla *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
 | V63-OLGA Laser *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
 
-## Public Events - One Violent Night (15)
+## Public Events - One Violent Night (9)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Beer *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `beer.avif` |
 | Beer Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `003621BC.avif` |
-| Blackwater Brew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackwater-brew.avif` |
 | Double Mutated Package | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `00697589.avif` |
 | Double Mutated Party Pack | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `00698821.avif` |
 | Legendary Scrip | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `00698820.avif` |
-| New River Red Ale *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `new-river-red-ale.avif` |
-| Oak Holler Lager *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `oak-holler-lager.avif` |
-| Old Possum *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `old-possum.avif` |
-| Pickaxe Pilsner *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pickaxe-pilsner.avif` |
 | Rodgers' Reserve Beer | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `0050B5AA.avif` |
 | Stand Fast Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `005A5443.avif` |
 
-## Public Events - Powering Up Power Station (102)
+## Public Events - Powering Up Power Station (76)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6715,9 +5766,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ammo Plasma Cartridge | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `0001DBB7.avif` |
 | Ammo Shotgun Shell | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `0001F673.avif` |
 | Ammo45Caliber | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `0001F66A.avif` |
-| Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
 | Buffout | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00033778.avif` |
-| Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
 | Calmex | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00058AA7.avif` |
 | Combat Armor Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Combat Armor Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
@@ -6726,10 +5775,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Daddy-O | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00156D0B.avif` |
 | Day Tripper | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00150729.avif` |
 | Drill | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00081DD5.avif` |
-| Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
 | Med-X | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00033779.avif` |
-| Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
 | Metal Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Metal Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Metal Right Arm | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `000536C1.avif` |
@@ -6737,8 +5783,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Miner Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00012B1E.avif` |
 | Miner Hat Clean | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00052B11.avif` |
 | Miner Uniform | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00011B60.avif` |
-| Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
 | Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
 | Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
 | Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
@@ -6785,29 +5829,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
 | Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00012CB4.avif` |
-| Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
 | Psychotats | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00058AAA.avif` |
-| Purified Water *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `purified-water.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00024057.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Antibiotics *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `antibiotics.avif` |
-| Recipe: Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
-| Recipe: RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 | Sole Survivor Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 | Stand Fast Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Trail Warden Metal Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | X-Cell | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `001506F4.avif` |
 
@@ -6817,7 +5842,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Project Paradise (122)
+## Public Events - Project Paradise (119)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6937,14 +5962,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
 | Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
 | Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
-| Recipe: Formula P *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `formula-p.avif` |
-| Recipe: Stimpak Diffuser *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak-diffuser.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Strangler Bloom | `wp-content/uploads/guide-images/public-events/project-paradise/` | `00081FDB.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/project-paradise/` | `005A5443.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/public-events/project-paradise/` | `0041ADEC.avif` |
 
-## Public Events - Radiation Rumble (228)
+## Public Events - Radiation Rumble (161)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -7089,73 +6111,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00012CB4.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00024057.avif` |
-| RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| RadShield *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radshield.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Antibiotics *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `antibiotics.avif` |
-| Recipe: Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
-| Recipe: Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Recipe: Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Recipe: Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Recipe: Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 | Red Terror Light Machine Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `mg42-light-machine-gun.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `003E8C76.avif` |
@@ -7177,13 +6132,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | White Powder Jumpsuit | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `003E5766.avif` |
 | Whitespring Jumpsuit | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `003E5768.avif` |
 
-## Public Events - Riding Shotgun (5)
+## Public Events - Riding Shotgun (4)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Blue Ridge Caravan Gas Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00594A46.avif` |
 | Blue Ridge Caravan Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00590B6D.avif` |
-| Pepperoni Roll *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pepperoni-roll.avif` |
 | Plan: Blue Ridge Caravan Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0059A038.avif` |
 | Plan: Blue Ridge Caravan Flag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0057253C.avif` |
 
@@ -7331,24 +6285,15 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ultracite Scrap | `wp-content/uploads/guide-images/public-events/scorched-earth/` | `00017DEA.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/public-events/scorched-earth/` | `0041ADEC.avif` |
 
-## Public Events - Seismic Activity (49)
+## Public Events - Seismic Activity (37)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
 | Last Stand Brotherhood Recon Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD339.avif` |
 | Mole Rat Jerky | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `00674BBA.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -7374,8 +6319,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Titan Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067F3F8.avif` |
 | Plan: Ultracite Titan Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBD.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `002B9179.avif` |
 | Stable Crimson Flux | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `002B917F.avif` |
 | Stable Fluorescent Flux | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `002B917B.avif` |
@@ -7383,9 +6326,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `002B9181.avif` |
 | Ultracite Scrap | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `00017DEA.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `0041ADEC.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
-## Public Events - Sinkhole Solutions (29)
+## Public Events - Sinkhole Solutions (26)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -7414,27 +6356,15 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Radscorpion Agitator | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00853BC0.avif` |
 | Plan: Tycoon Lake Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008553F5.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/sinkhole-solutions/` | `00024057.avif` |
-| Rad-X: Diluted *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `diluted-rad-x.avif` |
-| Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Stimpak: Super *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/sinkhole-solutions/` | `005A5443.avif` |
 
-## Public Events - Spin The Wheel (41)
+## Public Events - Spin The Wheel (30)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/public-events/spin-the-wheel/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/public-events/spin-the-wheel/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/public-events/spin-the-wheel/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -7462,8 +6392,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Spin the Wheel Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A923.avif` |
 | Plan: Spin The Wheel Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A930.avif` |
 | Plan: Spin the Wheel Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0067F167.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
 ## Public Events - Surface To Air (7)
 
@@ -7477,7 +6405,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
 
-## Public Events - Swarm Of Suitors (75)
+## Public Events - Swarm Of Suitors (65)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -7538,16 +6466,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
 | Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `003E8C76.avif` |
 | Responder Police Uniform | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `003E8C71.avif` |
@@ -7556,12 +6474,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Treasury Note | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `005A5443.avif` |
 | Western Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E0.avif` |
 | Western Outfit & Chaps | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E1.avif` |
-
-## Public Events - Tea Time (1)
-
-| Item | Upload to | File name |
-|---|---|---|
-| Sweetwater Special Blend *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweetwater-special-blend.avif` |
 
 ## Public Events - Test Your Metal (50)
 
@@ -7625,22 +6537,13 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Nuclear Waste | `wp-content/uploads/guide-images/public-events/the-path-to-enlightenment/` | `00069086.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Tunnel Of Love (40)
+## Public Events - Tunnel Of Love (20)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Nuka-Bottle Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Nuka-Cherry | `wp-content/uploads/guide-images/public-events/tunnel-of-love/` | `00048360.avif` |
 | Nuka-Cola | `wp-content/uploads/guide-images/public-events/tunnel-of-love/` | `0004835D.avif` |
 | Nuka-Cola Twist | `wp-content/uploads/guide-images/public-events/tunnel-of-love/` | `00660864.avif` |
-| Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
 | Plan: Bottle and Cappy Balloon Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E8.avif` |
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
@@ -7658,17 +6561,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuka-Cola Crate Stalls | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212C.avif` |
 | Plan: Tunnel of Love Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00682118.avif` |
 | Plan: Tunnel of Love Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0067F169.avif` |
-| Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Recipe: Brahmin Burgers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brahmin-burgers.avif` |
-| Recipe: Caramel Mutfruit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `caramel-mutfruit.avif` |
-| Recipe: Carnival Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `carnival-pie.avif` |
-| Recipe: Fried Radroach On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radroach-on-a-stick.avif` |
-| Recipe: Fried Scorpion On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-scorpion-on-a-stick.avif` |
-| Recipe: Gulper Stuffed Foot *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `gulper-stuffed-foot.avif` |
-| Recipe: Nuka-Dog *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `nuka-dog.avif` |
-| Recipe: Radscorpion Kebab *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-kebab.avif` |
-| Recipe: Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
-| Yao Guai Pastry *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `yao-guai-pastry.avif` |
 
 ## Public Events - Uranium Fever (6)
 
@@ -7681,7 +6573,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `005A5443.avif` |
 
-## Treasure Maps - Treasure Maps (396)
+## Treasure Maps - Treasure Maps (331)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -7990,71 +6882,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Raider Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E40F.avif` |
 | Raider Right Arm | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0018E413.avif` |
 | Raider Right Leg | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0018E40D.avif` |
-| Recipe: Aged Mirelurk Queen Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `aged-mirelurk-queen-steak.avif` |
-| Recipe: Antibiotics *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `antibiotics.avif` |
-| Recipe: Berry Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518BB.avif` |
-| Recipe: Blackberry Honey Crisp *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `blackberry-honey-crisp.avif` |
-| Recipe: Bloatfly Loaf *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloatfly-loaf.avif` |
-| Recipe: Bloodbug Peppersteak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bloodbug-peppersteak.avif` |
-| Recipe: Brain Bombs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `brain-bombs.avif` |
-| Recipe: Bufftats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `bufftats.avif` |
-| Recipe: Cranberry Jam | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003D5F2F.avif` |
-| Recipe: Cranberry Meatball Grinder *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-meatball-grinder.avif` |
-| Recipe: Cranberry Relish *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `cranberry-relish.avif` |
-| Recipe: Deathclaw Wellington *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `deathclaw-wellington.avif` |
-| Recipe: Dog Meat Steak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `dog-meat-steak.avif` |
-| Recipe: Firecap Souffle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `firecap-souffle.avif` |
-| Recipe: Fried Deerskins *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-deerskins.avif` |
-| Recipe: Fried Radtoad Legs *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `fried-radtoad-legs.avif` |
-| Recipe: Fury | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000628CA.avif` |
-| Recipe: Glowing Fungus Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E6.avif` |
-| Recipe: Grape Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0010129A.avif` |
-| Recipe: Ground Molerat *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `ground-molerat.avif` |
-| Recipe: Iguana Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `iguana-soup.avif` |
-| Recipe: Infused Blood Leaf Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-blood-leaf-tea.avif` |
-| Recipe: Infused Soot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `infused-soot-flower-tea.avif` |
-| Recipe: Megasloth Tenderloin *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `megasloth-tenderloin.avif` |
-| Recipe: Mentats *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mentats.avif` |
-| Recipe: Mirelurk Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake.avif` |
-| Recipe: Mirelurk Cake With Bloodleaf Aioli *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-cake-with-bloodleaf-aioli.avif` |
-| Recipe: Mirelurk Jerky *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-jerky.avif` |
-| Recipe: Mirelurk Softshell Cake *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `mirelurk-softshell-cake.avif` |
-| Recipe: Orange Mentats | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `000518C5.avif` |
-| Recipe: Overdrive | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAD.avif` |
-| Recipe: Psycho *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `psycho.avif` |
-| Recipe: Psychobuff | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00058AAC.avif` |
-| Recipe: Pumpkin Pie *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `pumpkin-pie.avif` |
-| Recipe: RadAway *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radaway.avif` |
-| Recipe: Radscorpion Fillet *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radscorpion-fillet.avif` |
-| Recipe: Radstag Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `radstag-stew.avif` |
-| Recipe: Scorchbeast Mixed Meat Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `scorchbeast-mixed-meat-stew.avif` |
-| Recipe: Seared Venison With Berries *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `seared-venison-with-berries.avif` |
-| Recipe: Silt Bean Puree | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60E9.avif` |
-| Recipe: Smoked Mirelurk Fillets *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `smoked-mirelurk-fillets.avif` |
-| Recipe: Squirrel On A Stick *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `squirrel-on-a-stick.avif` |
-| Recipe: Steeped Ash Rose Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-ash-rose-tea.avif` |
-| Recipe: Steeped Aster Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-aster-tea.avif` |
-| Recipe: Steeped Carrot Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-carrot-flower-tea.avif` |
-| Recipe: Steeped Fern Flower Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fern-flower-tea.avif` |
-| Recipe: Steeped Fever Blossom Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `steeped-fever-blossom-tea.avif` |
-| Recipe: Steeped Gourd Blossom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DB.avif` |
-| Recipe: Steeped Melon Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DD.avif` |
-| Recipe: Steeped Melon Blossom Chai | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944DE.avif` |
-| Recipe: Steeped Strangler Bloom Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E0.avif` |
-| Recipe: Steeped Strangler Pod Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E3.avif` |
-| Recipe: Steeped Tato Flower Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E4.avif` |
-| Recipe: Steeped Thistle Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `002944E7.avif` |
-| Recipe: Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `stimpak.avif` |
-| Recipe: Super Stimpak *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `super-stimpak.avif` |
-| Recipe: Swamp Tofu Soup *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `swamp-tofu-soup.avif` |
-| Recipe: Sweet Blackberry Tea *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-blackberry-tea.avif` |
-| Recipe: Sweet Mutfruit Tea | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60EE.avif` |
-| Recipe: Sweet Tato Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `sweet-tato-stew.avif` |
-| Recipe: Tasty Mutant Hound Stew | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003C60DF.avif` |
-| Recipe: Tasty Radscorpion Egg Omelette *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-radscorpion-egg-omelette.avif` |
-| Recipe: Tasty Squirrel Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-squirrel-stew.avif` |
-| Recipe: Tasty Stingwing Stew *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-stingwing-stew.avif` |
-| Recipe: Tasty Yao Guai Roast *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `tasty-yao-guai-roast.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `003E8C76.avif` |
 | Responder Police Uniform | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `003E8C71.avif` |
