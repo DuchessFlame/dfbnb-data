@@ -3,48 +3,48 @@
  "generated": "2026-12-01",
  "channel": "live",
  "exports": {
-  "WEAP": "WEAP_Export_October_2026_Base.tsv",
-  "ARMO": "ARMO_Export_October_2026_ARMOUR.tsv",
-  "OMOD": "OMOD_Export_October_2026.tsv",
-  "BOOK": "BOOK_Export_October_2026.tsv",
-  "GMRW": "GMRW_Export_October_2026.tsv",
-  "COBJ": "COBJ_Export_October_2026.tsv",
-  "CNDF": "CNDF_Export_October_2026.tsv",
-  "LVLI_List": "LVLI_Export_October_2026_LVLI_List.tsv",
-  "LVLI_Entries": "LVLI_Export_October_2026_LVLI_Entries.tsv",
-  "LVLI_Refs": "LVLI_Export_October_2026_LVLI_Refs.tsv",
-  "PLYT": "PLYT_Export_October_2026.tsv",
-  "CMPT": "CMPT_Export_October_2026.tsv"
+  "WEAP": "WEAP_Export_December_2026_Base.tsv",
+  "ARMO": "ARMO_Export_December_2026_ARMOUR.tsv",
+  "OMOD": "OMOD_Export_December_2026.tsv",
+  "BOOK": "BOOK_Export_December_2026.tsv",
+  "GMRW": "GMRW_Export_December_2026.tsv",
+  "COBJ": "COBJ_Export_December_2026.tsv",
+  "CNDF": "CNDF_Export_December_2026.tsv",
+  "LVLI_List": "LVLI_Export_December_2026_LVLI_List.tsv",
+  "LVLI_Entries": "LVLI_Export_December_2026_LVLI_Entries.tsv",
+  "LVLI_Refs": "LVLI_Export_December_2026_LVLI_Refs.tsv",
+  "PLYT": "PLYT_Export_December_2026.tsv",
+  "CMPT": "CMPT_Export_December_2026.tsv"
  },
  "stats": {
-  "lists_total": 10980,
+  "lists_total": 11322,
   "dead_entries_shadowed_switch": 6,
-  "dead_entries_never_rolls": 66,
+  "dead_entries_never_rolls": 30,
   "dead_entries_shadowed": 6,
-  "lists_live": 8565,
-  "plans_scanned": 2963,
-  "plans_cut": 308,
+  "lists_live": 8916,
+  "plans_scanned": 3139,
+  "plans_cut": 327,
   "plans_via_unreferenced_gmrw": 27,
-  "scrap_scanned": 863,
-  "titles_scanned": 493,
-  "titles_entitlement_or_default": 254,
-  "titles_skipped_cut_or_atom": 151,
+  "scrap_scanned": 982,
+  "titles_scanned": 524,
+  "titles_entitlement_or_default": 284,
+  "titles_skipped_cut_or_atom": 161,
   "titles_checked": 52,
-  "moved_to_cut_content": 14,
-  "kat_unreleased": 85,
+  "moved_to_cut_content": 4,
+  "kat_unreleased": 72,
   "kat_legacy_left_off": 8
  },
  "counts": {
-  "total": 3,
-  "broken_item": 3,
-  "conf_check": 2,
-  "conf_strong": 1,
+  "total": 142,
+  "unobtainable": 141,
+  "broken_item": 1,
+  "conf_check": 142,
   "confirmed": 0,
   "titles": 0,
-  "plans": 3,
-  "not_checked": 0,
+  "plans": 142,
+  "not_checked": 60,
   "kat_bugged": 0,
-  "unreleased": 85
+  "unreleased": 72
  },
  "sections": [
   {
@@ -61,6 +61,6007 @@
   }
  ],
  "items": [
+  {
+   "id": "0095A748",
+   "name": "\"Ignited\" Security Baton Rod Mod",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0095A748",
+     "edid": "SCORE_S27_Recipe_Baton_Rod_Bundle_Ignited_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74D",
+      "edid": "SCORE_S27_co_Weapon_Baton_Rod_Bundle_Ignited_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948263",
+   "name": "Plan: 50 Cal Machine Gun Aligned Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948263",
+     "edid": "recipe_mod_50CalMachineGun_Grip_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948271",
+      "edid": "co_mod_50CalMachineGun_Grip_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482A3",
+      "edid": "mod_50CalMachineGun_Grip_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948268",
+   "name": "Plan: 50 Cal Machine Gun Aligned Long Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948268",
+     "edid": "recipe_mod_50CalMachineGun_Barrel_Long_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094827C",
+      "edid": "co_mod_50CalMachineGun_Barrel_Long_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482AE",
+      "edid": "mod_50CalMachineGun_Barrel_Long_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948269",
+   "name": "Plan: 50 Cal Machine Gun Aligned Short Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948269",
+     "edid": "recipe_mod_50CalMachineGun_Barrel_Short_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094827F",
+      "edid": "co_mod_50CalMachineGun_Barrel_Short_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482B1",
+      "edid": "mod_50CalMachineGun_Barrel_Short_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948264",
+   "name": "Plan: 50 Cal Machine Gun Forceful Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948264",
+     "edid": "recipe_mod_50CalMachineGun_Grip_Recoil-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948272",
+      "edid": "co_mod_50CalMachineGun_Grip_Recoil-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482A4",
+      "edid": "mod_50CalMachineGun_Grip_Recoil-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094826C",
+   "name": "Plan: 50 Cal Machine Gun Piercing Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094826C",
+     "edid": "recipe_mod_50CalMachineGun_Magazine_Reload-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948285",
+      "edid": "co_mod_50CalMachineGun_Magazine_Reload-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482B6",
+      "edid": "mod_50CalMachineGun_Magazine_Reload-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948262",
+   "name": "Plan: 50 Cal Machine Gun Precise Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948262",
+     "edid": "recipe_mod_50CalMachineGun_Grip_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094826F",
+      "edid": "co_mod_50CalMachineGun_Grip_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482A1",
+      "edid": "mod_50CalMachineGun_Grip_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948267",
+   "name": "Plan: 50 Cal Machine Gun Refined Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948267",
+     "edid": "recipe_mod_50CalMachineGun_Receiver_Damage-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948278",
+      "edid": "co_mod_50CalMachineGun_Receiver_Damage-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482AA",
+      "edid": "mod_50CalMachineGun_Receiver_Damage-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948266",
+   "name": "Plan: 50 Cal Machine Gun Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948266",
+     "edid": "recipe_mod_50CalMachineGun_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948277",
+      "edid": "co_mod_50CalMachineGun_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482A9",
+      "edid": "mod_50CalMachineGun_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094826A",
+   "name": "Plan: 50 Cal Machine Gun Stinging Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094826A",
+     "edid": "recipe_mod_50CalMachineGun_Magazine_Ammo-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948282",
+      "edid": "co_mod_50CalMachineGun_Magazine_Ammo-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482B3",
+      "edid": "mod_50CalMachineGun_Magazine_Ammo-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094826B",
+   "name": "Plan: 50 Cal Machine Gun Swift Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094826B",
+     "edid": "recipe_mod_50CalMachineGun_Magazine_Ammo-Reload",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948283",
+      "edid": "co_mod_50CalMachineGun_Magazine_Ammo-Reload",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482B4",
+      "edid": "mod_50CalMachineGun_Magazine_Ammo-Reload",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948265",
+   "name": "Plan: 50 Cal Machine Gun Vicious Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00948287",
+       "edid": "LLS_Mods_Weapons_Ranged_50CalMachineGun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948265",
+     "edid": "recipe_mod_50CalMachineGun_Receiver_CritDMG-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948275",
+      "edid": "co_mod_50CalMachineGun_Receiver_CritDMG-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "009482A7",
+      "edid": "mod_50CalMachineGun_Receiver_CritDMG-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094A782",
+   "name": "Plan: Assaultron Blade Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094A782",
+     "edid": "Recipe_Weapon_Melee_AssaultronBlade_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094A783",
+   "name": "Plan: Assaultron Blade Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094A783",
+     "edid": "Recipe_Weapon_Melee_AssaultronBlade_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094A784",
+   "name": "Plan: Assaultron Blade Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094A784",
+     "edid": "Recipe_Weapon_Melee_AssaultronBlade_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF40",
+   "name": "Plan: Chinese Officer Sword Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF40",
+     "edid": "Recipe_Weapon_Melee_ChineseOfficerSword_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF48",
+   "name": "Plan: Chinese Officer Sword Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF48",
+     "edid": "Recipe_Weapon_Melee_ChineseOfficerSword_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF37",
+   "name": "Plan: Chinese Officer Sword Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF37",
+     "edid": "Recipe_Weapon_Melee_ChineseOfficerSword_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF3E",
+   "name": "Plan: Combat Knife Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF3E",
+     "edid": "Recipe_Weapon_Melee_CombatKnife_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF43",
+   "name": "Plan: Combat Knife Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF43",
+     "edid": "Recipe_Weapon_Melee_CombatKnife_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF36",
+   "name": "Plan: Combat Knife Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF36",
+     "edid": "Recipe_Weapon_Melee_CombatKnife_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE36",
+   "name": "Plan: Crusader Pistol Aligned Long Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE36",
+     "edid": "recipe_mod_BoSPistol_Barrel_Long_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE4D",
+      "edid": "co_mod_BoSPistol_Barrel_Long_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE8B",
+      "edid": "mod_BoSPistol_Barrel_Long_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE3C",
+   "name": "Plan: Crusader Pistol Aligned Short Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE3C",
+     "edid": "recipe_mod_BoSPistol_Barrel_Short_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE4A",
+      "edid": "co_mod_BoSPistol_Barrel_Short_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE8C",
+      "edid": "mod_BoSPistol_Barrel_Short_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE38",
+   "name": "Plan: Crusader Pistol Comfort Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE38",
+     "edid": "recipe_mod_BoSPistol_Grip_HipAccuracy-Recoil",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE58",
+      "edid": "co_mod_BoSPistol_Grip_HipAccuracy-Recoil",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE8A",
+      "edid": "mod_BoSPistol_Grip_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE37",
+   "name": "Plan: Crusader Pistol Forceful Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE37",
+     "edid": "recipe_mod_BoSPistol_Grip_Recoil-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE56",
+      "edid": "co_mod_BoSPistol_Grip_Recoil-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE7A",
+      "edid": "mod_BoSPistol_Grip_Recoil-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE3D",
+   "name": "Plan: Crusader Pistol Piercing Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE3D",
+     "edid": "recipe_mod_BoSPistol_Magazine_Reload-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE4E",
+      "edid": "co_mod_BoSPistol_Magazine_Reload-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE74",
+      "edid": "mod_BoSPistol_Magazine_Reload-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE3E",
+   "name": "Plan: Crusader Pistol Precise Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE3E",
+     "edid": "recipe_mod_BoSPistol_Grip_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE43",
+      "edid": "co_mod_BoSPistol_Grip_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE7C",
+      "edid": "mod_BoSPistol_Grip_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE3B",
+   "name": "Plan: Crusader Pistol Refined Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE3B",
+     "edid": "recipe_mod_BoSPistol_Receiver_Damage-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE4F",
+      "edid": "co_mod_BoSPistol_Receiver_Damage-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE87",
+      "edid": "mod_BoSPistol_Receiver_Damage-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE39",
+   "name": "Plan: Crusader Pistol Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE39",
+     "edid": "recipe_mod_BoSPistol_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE55",
+      "edid": "co_mod_BoSPistol_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE80",
+      "edid": "mod_BoSPistol_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE3F",
+   "name": "Plan: Crusader Pistol Stinging Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE3F",
+     "edid": "recipe_mod_BoSPistol_Magazine_Ammo-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE48",
+      "edid": "co_mod_BoSPistol_Magazine_Ammo-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE79",
+      "edid": "mod_BoSPistol_Magazine_Ammo-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE3A",
+   "name": "Plan: Crusader Pistol Swift Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE3A",
+     "edid": "recipe_mod_BoSPistol_Magazine_Ammo-Reload",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE47",
+      "edid": "co_mod_BoSPistol_Magazine_Ammo-Reload",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE7B",
+      "edid": "mod_BoSPistol_Magazine_Ammo-Reload",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CE40",
+   "name": "Plan: Crusader Pistol Vicious Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16C",
+       "edid": "LLS_Mods_Weapons_Ranged_BoSPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CE40",
+     "edid": "recipe_mod_BoSPistol_Receiver_CritDMG-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094CE44",
+      "edid": "co_mod_BoSPistol_Receiver_CritDMG-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094CE82",
+      "edid": "mod_BoSPistol_Receiver_CritDMG-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF5C",
+   "name": "Plan: Cultist Blade Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF5C",
+     "edid": "Recipe_Weapon_Melee_CultistBlade_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF2B",
+   "name": "Plan: Cultist Blade Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF2B",
+     "edid": "Recipe_Weapon_Melee_CultistBlade_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF4C",
+   "name": "Plan: Cultist Blade Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF4C",
+     "edid": "Recipe_Weapon_Melee_CultistBlade_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF3B",
+   "name": "Plan: Cultist Dagger Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF3B",
+     "edid": "Recipe_Weapon_Melee_CultistDagger_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF56",
+   "name": "Plan: Cultist Dagger Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF56",
+     "edid": "Recipe_Weapon_Melee_CultistDagger_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF59",
+   "name": "Plan: Cultist Dagger Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF59",
+     "edid": "Recipe_Weapon_Melee_CultistDagger_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF52",
+   "name": "Plan: Death Tambo Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF52",
+     "edid": "Recipe_Weapon_Melee_DeathTambo_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF4B",
+   "name": "Plan: Death Tambo Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF4B",
+     "edid": "Recipe_Weapon_Melee_DeathTambo_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF54",
+   "name": "Plan: Death Tambo Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF54",
+     "edid": "Recipe_Weapon_Melee_DeathTambo_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00951606",
+   "name": "Plan: Gauss Pistol Aligned Energy Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00951606",
+     "edid": "recipe_co_mod_GaussPistol_Barrel_Energy_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095160E",
+      "edid": "co_mod_GaussPistol_Barrel_Energy_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00951628",
+      "edid": "mod_GaussPistol_Barrel_Energy_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F7E6",
+   "name": "Plan: Gauss Pistol Aligned Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F7E6",
+     "edid": "recipe_mod_GaussPistol_Grip_HipAccuracy-Recoil",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F7EB",
+      "edid": "co_mod_GaussPistol_Grip_HipAccuracy-Recoil",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F802",
+      "edid": "mod_GaussPistol_Grip_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00951601",
+   "name": "Plan: Gauss Pistol Aligned Suppressed Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00951601",
+     "edid": "recipe_mod_GaussPistol_Barrel_Suppressed_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00951610",
+      "edid": "co_mod_GaussPistol_Barrel_Suppressed_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00951629",
+      "edid": "mod_GaussPistol_Barrel_Suppressed_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00951605",
+   "name": "Plan: Gauss Pistol Fierce Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00951605",
+     "edid": "recipe_mod_GaussPistol_Receiver_FastTrigger-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00951609",
+      "edid": "co_mod_GaussPistol_Receiver_FastTrigger-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0095162B",
+      "edid": "mod_GaussPistol_Receiver_FastTrigger-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F7E7",
+   "name": "Plan: Gauss Pistol Forceful Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F7E7",
+     "edid": "recipe_mod_GaussPistol_Grip_Recoil-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F7F1",
+      "edid": "co_mod_GaussPistol_Grip_Recoil-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F803",
+      "edid": "mod_GaussPistol_Grip_Recoil-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F7E3",
+   "name": "Plan: Gauss Pistol Piercing Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F7E3",
+     "edid": "recipe_mod_GaussPistol_Magazine_Reload-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F7EF",
+      "edid": "co_mod_GaussPistol_Magazine_Reload-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F801",
+      "edid": "mod_GaussPistol_Magazine_Reload-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F7E5",
+   "name": "Plan: Gauss Pistol Precise Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F7E5",
+     "edid": "recipe_mod_GaussPistol_Grip_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F7E9",
+      "edid": "co_mod_GaussPistol_Grip_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F807",
+      "edid": "mod_GaussPistol_Grip_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00951602",
+   "name": "Plan: Gauss Pistol Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00951602",
+     "edid": "recipe_co_mod_GaussPistol_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00951613",
+      "edid": "co_mod_GaussPistol_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00951626",
+      "edid": "mod_GaussPistol_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00951603",
+   "name": "Plan: Gauss Pistol Steadfast Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00951603",
+     "edid": "recipe_mod_GaussPistol_Receiver_FastTrigger-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095160C",
+      "edid": "co_mod_GaussPistol_Receiver_FastTrigger-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0095162E",
+      "edid": "mod_GaussPistol_Receiver_FastTrigger-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F7E2",
+   "name": "Plan: Gauss Pistol Stinging Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F7E2",
+     "edid": "recipe_mod_GaussPistol_Magazine_Ammo-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F7F0",
+      "edid": "co_mod_GaussPistol_Magazine_Ammo-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F808",
+      "edid": "mod_GaussPistol_Magazine_Ammo-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F7E4",
+   "name": "Plan: Gauss Pistol Swift Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F7E4",
+     "edid": "recipe_mod_GaussPistol_Magazine_Ammo-Reload",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F7EC",
+      "edid": "co_mod_GaussPistol_Magazine_Ammo-Reload",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F7FE",
+      "edid": "mod_GaussPistol_Magazine_Ammo-Reload",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00951604",
+   "name": "Plan: Gauss Pistol Vigorous Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095F4F0",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussPistol",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00951604",
+     "edid": "recipe_mod_GaussPistol_Receiver_FastTrigger-Damage",
+     "type": "BOOK"
+    },
+    "recipes": [],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF5",
+   "name": "Plan: Gauss Shotgun Aligned Long Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF5",
+     "edid": "recipe_mod_GaussShotgun_Barrel_Long_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00949003",
+      "edid": "co_mod_GaussShotgun_Barrel_Long_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00949029",
+      "edid": "mod_GaussShotgun_Barrel_Long_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF7",
+   "name": "Plan: Gauss Shotgun Aligned Shielded Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF7",
+     "edid": "recipe_mod_GaussShotgun_Barrel_Shielded_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00949009",
+      "edid": "co_mod_GaussShotgun_Barrel_Shielded_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094902F",
+      "edid": "mod_GaussShotgun_Barrel_Shielded_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF6",
+   "name": "Plan: Gauss Shotgun Aligned Short Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF6",
+     "edid": "recipe_mod_GaussShotgun_Barrel_Short_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00949006",
+      "edid": "co_mod_GaussShotgun_Barrel_Short_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094902C",
+      "edid": "mod_GaussShotgun_Barrel_Short_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF9",
+   "name": "Plan: Gauss Shotgun Fierce Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF9",
+     "edid": "recipe_mod_GaussShotgun_Receiver_FastTrigger-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00573758",
+      "edid": "co_mod_GaussShotgun_Receiver_FastTrigger-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00573742",
+      "edid": "mod_GaussShotgun_Receiver_FastTrigger-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF4",
+   "name": "Plan: Gauss Shotgun Piercing Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF4",
+     "edid": "recipe_mod_GaussShotgun_Magazine_Reload-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00949000",
+      "edid": "co_mod_GaussShotgun_Magazine_Reload-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00949026",
+      "edid": "mod_GaussShotgun_Magazine_Reload-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FFC",
+   "name": "Plan: Gauss Shotgun Scorched Killer's Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FFC",
+     "edid": "recipe_mod_GaussShotgun_Receiver_ScorchedKiller",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0057375D",
+      "edid": "co_mod_GaussShotgun_Receiver_ScorchedKiller",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00573747",
+      "edid": "mod_GaussShotgun_Receiver_ScorchedKiller",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF8",
+   "name": "Plan: Gauss Shotgun Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF8",
+     "edid": "recipe_mod_GaussShotgun_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00573755",
+      "edid": "co_mod_GaussShotgun_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0057373F",
+      "edid": "mod_GaussShotgun_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FFB",
+   "name": "Plan: Gauss Shotgun Steadfast Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FFB",
+     "edid": "recipe_mod_GaussShotgun_Receiver_FastTrigger-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0057375A",
+      "edid": "co_mod_GaussShotgun_Receiver_FastTrigger-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00573744",
+      "edid": "mod_GaussShotgun_Receiver_FastTrigger-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF2",
+   "name": "Plan: Gauss Shotgun Stinging Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF2",
+     "edid": "recipe_mod_GaussShotgun_Magazine_Ammo-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948FFE",
+      "edid": "co_mod_GaussShotgun_Magazine_Ammo-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00949024",
+      "edid": "mod_GaussShotgun_Magazine_Ammo-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FF3",
+   "name": "Plan: Gauss Shotgun Swift Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FF3",
+     "edid": "recipe_mod_GaussShotgun_Magazine_Ammo-Reload",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00948FFF",
+      "edid": "co_mod_GaussShotgun_Magazine_Ammo-Reload",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00949025",
+      "edid": "mod_GaussShotgun_Magazine_Ammo-Reload",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00948FFA",
+   "name": "Plan: Gauss Shotgun Vigorous Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094900A",
+       "edid": "LLS_Mods_Weapons_Ranged_GaussShotgun",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00948FFA",
+     "edid": "recipe_mod_GaussShotgun_Receiver_FastTrigger-Damage",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00573759",
+      "edid": "co_mod_GaussShotgun_Receiver_FastTrigger-Damage",
+      "type": "COBJ"
+     },
+     {
+      "form_id": "0095160A",
+      "edid": "co_mod_GaussPistol_Receiver_FastTrigger-Damage",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00573743",
+      "edid": "mod_GaussShotgun_Receiver_FastTrigger-Damage",
+      "type": "OMOD"
+     },
+     {
+      "form_id": "0095162C",
+      "edid": "mod_GaussPistol_Receiver_FastTrigger-Damage",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF3C",
+   "name": "Plan: Hog Splitter Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF3C",
+     "edid": "Recipe_Weapon_Melee_HogSplitter_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF4F",
+   "name": "Plan: Hog Splitter Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF4F",
+     "edid": "Recipe_Weapon_Melee_HogSplitter_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF5D",
+   "name": "Plan: Hog Splitter Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF5D",
+     "edid": "Recipe_Weapon_Melee_HogSplitter_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F36",
+   "name": "Plan: LMG Aligned Long Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F36",
+     "edid": "recipe_mod_MG42_Barrel_Long_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F50",
+      "edid": "co_mod_MG42_Barrel_Long_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F8F",
+      "edid": "mod_MG42_Barrel_Long_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F37",
+   "name": "Plan: LMG Aligned Standard Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F37",
+     "edid": "recipe_mod_MG42_Barrel_Standard_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F53",
+      "edid": "co_mod_MG42_Barrel_Standard_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F92",
+      "edid": "mod_MG42_Barrel_Standard_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F3A",
+   "name": "Plan: LMG Aligned Stock",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F3A",
+     "edid": "recipe_mod_MG42_Grip_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F58",
+      "edid": "co_mod_MG42_Grip_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F97",
+      "edid": "mod_MG42_Grip_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F38",
+   "name": "Plan: LMG Aligned Stub Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F38",
+     "edid": "recipe_mod_MG42_Barrel_VeryShort_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F56",
+      "edid": "co_mod_MG42_Barrel_VeryShort_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F95",
+      "edid": "mod_MG42_Barrel_VeryShort_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "008D5AAE",
+   "name": "Plan: LMG Compensator",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "008D5AAE",
+     "edid": "recipe_mod_MG42_Muzzle_Compensator",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "008D5ABB",
+      "edid": "co_mod_MG42_Muzzle_Compensator",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "008D5AD2",
+      "edid": "mod_MG42_Muzzle_Compensator",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F3B",
+   "name": "Plan: LMG Forceful Stock",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F3B",
+     "edid": "recipe_mod_MG42_Grip_Recoil-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F59",
+      "edid": "co_mod_MG42_Grip_Recoil-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F98",
+      "edid": "mod_MG42_Grip_Recoil-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F3E",
+   "name": "Plan: LMG Piercing Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F3E",
+     "edid": "recipe_mod_MG42_Magazine_Reload-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F5C",
+      "edid": "co_mod_MG42_Magazine_Reload-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F9B",
+      "edid": "mod_MG42_Magazine_Reload-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F39",
+   "name": "Plan: LMG Precise Stock",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F39",
+     "edid": "recipe_mod_MG42_Grip_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F57",
+      "edid": "co_mod_MG42_Grip_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F96",
+      "edid": "mod_MG42_Grip_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F31",
+   "name": "Plan: LMG Refined Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F31",
+     "edid": "recipe_mod_MG42_Receiver_Damage-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F48",
+      "edid": "co_mod_MG42_Receiver_Damage-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F87",
+      "edid": "mod_MG42_Receiver_Damage-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F2E",
+   "name": "Plan: LMG Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F2E",
+     "edid": "recipe_mod_MG42_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F45",
+      "edid": "co_mod_MG42_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F84",
+      "edid": "mod_MG42_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F3C",
+   "name": "Plan: LMG Stinging Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F3C",
+     "edid": "recipe_mod_MG42_Magazine_Ammo-ArmorPen",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F5A",
+      "edid": "co_mod_MG42_Magazine_Ammo-ArmorPen",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F99",
+      "edid": "mod_MG42_Magazine_Ammo-ArmorPen",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F3D",
+   "name": "Plan: LMG Swift Magazine",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F3D",
+     "edid": "recipe_mod_MG42_Magazine_Ammo-Reload",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F5B",
+      "edid": "co_mod_MG42_Magazine_Ammo-Reload",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F9A",
+      "edid": "mod_MG42_Magazine_Ammo-Reload",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00947F29",
+   "name": "Plan: LMG Vicious Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00947F5D",
+       "edid": "LLS_Mods_Weapons_Ranged_MG42",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00947F29",
+     "edid": "recipe_mod_MG42_Receiver_CritDMG-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00947F3F",
+      "edid": "co_mod_MG42_Receiver_CritDMG-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00947F7C",
+      "edid": "mod_MG42_Receiver_CritDMG-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F155",
+   "name": "Plan: M79 Aligned Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F155",
+     "edid": "recipe_mod_M79_FullStock_HipAccuracy-Recoil",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F167",
+      "edid": "co_mod_M79_StockFull_HipAccuracy-Recoil",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F182",
+      "edid": "mod_M79_StockFull_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F153",
+   "name": "Plan: M79 Aligned Long Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F153",
+     "edid": "recipe_mod_M79_LongBarrel_HipAccuracy-Recoil",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F15D",
+      "edid": "co_mod_M79_Barrel_Long_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F18B",
+      "edid": "mod_M79_Barrel_Long_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F156",
+   "name": "Plan: M79 Aligned Short Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F156",
+     "edid": "recipe_mod_M79_Barrel_HipAccuracy-Recoil",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F16B",
+      "edid": "co_mod_M79_Barrel_Short_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F187",
+      "edid": "mod_M79_Barrel_Short_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F152",
+   "name": "Plan: M79 Forceful Stock",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F152",
+     "edid": "recipe_mod_M79_FullStock_Recoil-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F161",
+      "edid": "co_mod_M79_StockFull_Recoil-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F189",
+      "edid": "mod_M79_StockFull_Recoil-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F154",
+   "name": "Plan: M79 Precise Stock",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F154",
+     "edid": "recipe_mod_M79_FullStock_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F168",
+      "edid": "co_mod_M79_StockFull_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F18C",
+      "edid": "mod_M79_StockFull_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F157",
+   "name": "Plan: M79 Refined Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F157",
+     "edid": "recipe_mod_M79_Receiver_Damage-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F166",
+      "edid": "co_mod_M79_Receiver_Damage-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F185",
+      "edid": "mod_M79_Receiver_Damage-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F158",
+   "name": "Plan: M79 Reliable Stock",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F158",
+     "edid": "recipe_mod_M79_Stock_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F16A",
+      "edid": "co_mod_M79_Stock_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F184",
+      "edid": "mod_M79_Stock_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F159",
+   "name": "Plan: M79 Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F159",
+     "edid": "recipe_mod_M79_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F163",
+      "edid": "co_mod_M79_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F183",
+      "edid": "mod_M79_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094F15A",
+   "name": "Plan: M79 Vicious Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0094F16D",
+       "edid": "LLS_Mods_Weapons_Ranged_M79",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094F15A",
+     "edid": "recipe_mod_M79_Receiver_CritDMG-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094F162",
+      "edid": "co_mod_M79_Receiver_CritDMG-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094F17F",
+      "edid": "mod_M79_Receiver_CritDMG-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF5A",
+   "name": "Plan: Machete Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF5A",
+     "edid": "Recipe_Weapon_Melee_Machete_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF42",
+   "name": "Plan: Machete Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF42",
+     "edid": "Recipe_Weapon_Melee_Machete_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF2D",
+   "name": "Plan: Machete Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF2D",
+     "edid": "Recipe_Weapon_Melee_Machete_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF2C",
+   "name": "Plan: Pickaxe Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF2C",
+     "edid": "Recipe_Weapon_Melee_PickAxe_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF4A",
+   "name": "Plan: Pickaxe Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF4A",
+     "edid": "Recipe_Weapon_Melee_PickAxe_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF58",
+   "name": "Plan: Pickaxe Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF58",
+     "edid": "Recipe_Weapon_Melee_PickAxe_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF38",
+   "name": "Plan: Pipe Wrench Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF38",
+     "edid": "Recipe_Weapon_Melee_PipeWrench_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF50",
+   "name": "Plan: Pipe Wrench Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF50",
+     "edid": "Recipe_Weapon_Melee_PipeWrench_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF2A",
+   "name": "Plan: Pipe Wrench Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF2A",
+     "edid": "Recipe_Weapon_Melee_PipeWrench_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF34",
+   "name": "Plan: Plasma Cutter Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF34",
+     "edid": "Recipe_Weapon_Melee_PlasmaSword_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF33",
+   "name": "Plan: Plasma Cutter Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF33",
+     "edid": "Recipe_Weapon_Melee_PlasmaSword_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF30",
+   "name": "Plan: Plasma Cutter Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF30",
+     "edid": "Recipe_Weapon_Melee_PlasmaSword_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF4D",
+   "name": "Plan: Revolutionary Sword Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF4D",
+     "edid": "Recipe_Weapon_Melee_RevolutionarySword_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF3A",
+   "name": "Plan: Revolutionary Sword Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF3A",
+     "edid": "Recipe_Weapon_Melee_RevolutionarySword_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF53",
+   "name": "Plan: Revolutionary Sword Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF53",
+     "edid": "Recipe_Weapon_Melee_RevolutionarySword_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "009559D1",
+   "name": "Plan: Security Baton Grip Mod Bundle #1",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009559D1",
+     "edid": "SCORE_S27_Recipe_Baton_Grip_Bundle1_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A749",
+      "edid": "SCORE_S27_co_Weapon_Baton_Grip_Bundle1_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "009559D2",
+   "name": "Plan: Security Baton Grip Mod Bundle #2",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009559D2",
+     "edid": "SCORE_S27_Recipe_Baton_Grip_Bundle2_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74A",
+      "edid": "SCORE_S27_co_Weapon_Baton_Grip_Bundle2_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "009559D3",
+   "name": "Plan: Security Baton Grip Mod Bundle #3",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009559D3",
+     "edid": "SCORE_S27_Recipe_Baton_Grip_Bundle3_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74B",
+      "edid": "SCORE_S27_co_Weapon_Baton_Grip_Bundle3_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0095A747",
+   "name": "Plan: Security Baton Rod Mod Bundle #1",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0095A747",
+     "edid": "SCORE_S27_Recipe_Baton_Rod_Bundle1_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74C",
+      "edid": "SCORE_S27_co_Weapon_Baton_Rod_Bundle1_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF5F",
+   "name": "Plan: Shishkebab Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF5F",
+     "edid": "Recipe_Weapon_Melee_shishkebab_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF44",
+   "name": "Plan: Shishkebab Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF44",
+     "edid": "Recipe_Weapon_Melee_shishkebab_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF35",
+   "name": "Plan: Shishkebab Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF35",
+     "edid": "Recipe_Weapon_Melee_shishkebab_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF46",
+   "name": "Plan: Shovel Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF46",
+     "edid": "Recipe_Weapon_Melee_Shovel_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF5E",
+   "name": "Plan: Shovel Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF5E",
+     "edid": "Recipe_Weapon_Melee_Shovel_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF55",
+   "name": "Plan: Shovel Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF55",
+     "edid": "Recipe_Weapon_Melee_Shovel_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094673D",
+   "name": "Plan: Single Action Revolver Fierce Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094673D",
+     "edid": "recipe_mod_SingleActionRevolver_Receiver_FastTrigger-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00946749",
+      "edid": "co_mod_SingleActionRevolver_Receiver_FastTrigger-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00946776",
+      "edid": "mod_SingleActionRevolver_Receiver_FastTrigger-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094673C",
+   "name": "Plan: Single Action Revolver Refined Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094673C",
+     "edid": "recipe_mod_SingleActionRevolver_Receiver_Damage-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00946747",
+      "edid": "co_mod_SingleActionRevolver_Receiver_Damage-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00946774",
+      "edid": "mod_SingleActionRevolver_Receiver_Damage-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094673B",
+   "name": "Plan: Single Action Revolver Severe Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094673B",
+     "edid": "recipe_mod_SingleActionRevolver_Receiver_Damage-CritDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00946746",
+      "edid": "co_mod_SingleActionRevolver_Receiver_Damage-CritDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00946773",
+      "edid": "mod_SingleActionRevolver_Receiver_Damage-CritDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094673F",
+   "name": "Plan: Single Action Revolver Steadfast Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094673F",
+     "edid": "recipe_mod_SingleActionRevolver_Receiver_FastTrigger-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094674B",
+      "edid": "co_mod_SingleActionRevolver_Receiver_FastTrigger-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00946778",
+      "edid": "mod_SingleActionRevolver_Receiver_FastTrigger-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094673A",
+   "name": "Plan: Single Action Revolver Vicious Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094673A",
+     "edid": "recipe_mod_SingleActionRevolver_Receiver_CritDMG-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00946744",
+      "edid": "co_mod_SingleActionRevolver_Receiver_CritDMG-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00946771",
+      "edid": "mod_SingleActionRevolver_Receiver_CritDMG-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094673E",
+   "name": "Plan: Single Action Revolver Vigorous Receiver",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094673E",
+     "edid": "recipe_mod_SingleActionRevolver_Receiver_FastTrigger-Damage",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094674A",
+      "edid": "co_mod_SingleActionRevolver_Receiver_FastTrigger-Damage",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00946777",
+      "edid": "mod_SingleActionRevolver_Receiver_FastTrigger-Damage",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00946741",
+   "name": "Plan: Single-Action Revolver Aligned Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00946741",
+     "edid": "recipe_mod_SingleActionRevolver_Grip_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00946750",
+      "edid": "co_SingleActionRevolver_Grip_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094676E",
+      "edid": "mod_SingleActionRevolver_Grip_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00946742",
+   "name": "Plan: Single-Action Revolver Aligned Long Barrel",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00946742",
+     "edid": "recipe_mod_SingleActionRevolver_Barrel_Long_Recoil-HipAccuracy",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00946754",
+      "edid": "co_mod_SingleActionRevolver_Barrel_Long_Recoil-HipAccuracy",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094676A",
+      "edid": "mod_SingleActionRevolver_Barrel_Long_Recoil-HipAccuracy",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "00946740",
+   "name": "Plan: Single-Action Revolver Precise Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "008A830F",
+       "edid": "LLC_PTS_Locker_Default",
+       "type": "LVLI"
+      },
+      {
+       "form_id": "00946755",
+       "edid": "LLS_Mods_Weapons_Ranged_SingleActionRevolver",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS Locker Default reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_Locker_Default) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS Locker Default."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00946740",
+     "edid": "recipe_mod_SingleActionRevolver_Grip_HipAccuracy-SecondaryDMG",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0094674E",
+      "edid": "co_mod_SingleActionRevolver_Grip_HipAccuracy-SecondaryDMG",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0094676C",
+      "edid": "mod_SingleActionRevolver_Grip_HipAccuracy-SecondaryDMG",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF57",
+   "name": "Plan: Ski Sword Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF57",
+     "edid": "Recipe_Weapon_Melee_SkiSword_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF51",
+   "name": "Plan: Ski Sword Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF51",
+     "edid": "Recipe_Weapon_Melee_SkiSword_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF47",
+   "name": "Plan: Ski Sword Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF47",
+     "edid": "Recipe_Weapon_Melee_SkiSword_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF39",
+   "name": "Plan: Sledgehammer Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF39",
+     "edid": "Recipe_Weapon_Melee_SledgeHammer_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF2F",
+   "name": "Plan: Sledgehammer Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF2F",
+     "edid": "Recipe_Weapon_Melee_SledgeHammer_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF41",
+   "name": "Plan: Sledgehammer Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF41",
+     "edid": "Recipe_Weapon_Melee_SledgeHammer_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF32",
+   "name": "Plan: Spear Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF32",
+     "edid": "Recipe_Weapon_Melee_Spear_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF45",
+   "name": "Plan: Spear Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF45",
+     "edid": "Recipe_Weapon_Melee_Spear_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF4E",
+   "name": "Plan: Spear Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF4E",
+     "edid": "Recipe_Weapon_Melee_Spear_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF5B",
+   "name": "Plan: Super Sledge Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF5B",
+     "edid": "Recipe_Weapon_Melee_SuperSledge_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF31",
+   "name": "Plan: Super Sledge Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF31",
+     "edid": "Recipe_Weapon_Melee_SuperSledge_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF3F",
+   "name": "Plan: Super Sledge Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF3F",
+     "edid": "Recipe_Weapon_Melee_SuperSledge_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094A78B",
+   "name": "Plan: Ultracite Terror Sword Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094A78B",
+     "edid": "Recipe_Weapon_Melee_TerrorSword_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094A78C",
+   "name": "Plan: Ultracite Terror Sword Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094A78C",
+     "edid": "Recipe_Weapon_Melee_TerrorSword_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094A78D",
+   "name": "Plan: Ultracite Terror Sword Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094A78D",
+     "edid": "Recipe_Weapon_Melee_TerrorSword_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF49",
+   "name": "Plan: War Glaive Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF49",
+     "edid": "Recipe_Weapon_Melee_WarGlaive_Grip_Agile",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF2E",
+   "name": "Plan: War Glaive Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF2E",
+     "edid": "Recipe_Weapon_Melee_WarGlaive_Grip_Firm",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
+  {
+   "id": "0094CF3D",
+   "name": "Plan: War Glaive Stablized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "status": "not_checked",
+   "bugs": [
+    {
+     "kind": "no_source",
+     "strong": false,
+     "title": "No source found in the game files",
+     "records": [],
+     "summary": "No source found in the current game files yet.",
+     "detail": "Nothing in the current game files gives this plan out: no leveled list, vendor, quest, container or challenge that the exports can see."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0094CF3D",
+     "edid": "Recipe_Weapon_Melee_WarGlaive_Grip_Stable",
+     "type": "BOOK"
+    }
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-01",
+   "is_new": true
+  },
   {
    "id": "003E9FA7",
    "name": "Recipe: Delbert's Delicious Deerskins",
@@ -90,124 +6091,6 @@
    "confirmed": false,
    "first_seen": "2026-09-23",
    "is_new": false
-  },
-  {
-   "id": "004E8541",
-   "name": "Plan: Stone Fountain",
-   "kind": "plan",
-   "severity": "broken_item",
-   "bugs": [
-    {
-     "kind": "no_recipe",
-     "title": "Teaches nothing",
-     "summary": "Reading this plan doesn't unlock anything — no craftable recipe is linked to it.",
-     "detail": "No recipe in the game files is linked to this plan, so reading it doesn't unlock anything."
-    }
-   ],
-   "still_from": [
-    "Daily: A Better Tomorrow",
-    "SPOTLIGHT Workshop",
-    "Whitespring Art Gallery vendor",
-    "Workshop",
-    "Workshop Common"
-   ],
-   "technical": {
-    "plan": {
-     "form_id": "004E8541",
-     "edid": "Recipe_Workshop_FloorDecor_Statues_Fountain01",
-     "type": "BOOK"
-    },
-    "recipes": [],
-    "creates": []
-   },
-   "confidence": "check",
-   "confirmed": false,
-   "first_seen": "2026-09-23",
-   "is_new": false
-  },
-  {
-   "id": "005D0F04",
-   "name": "Plan: The Gutter",
-   "kind": "plan",
-   "severity": "broken_item",
-   "bugs": [
-    {
-     "kind": "wrong_item",
-     "strong": true,
-     "title": "Teaches the wrong item",
-     "records": [
-      {
-       "form_id": "005D9D18",
-       "edid": "co_Weapon_Melee_DLC01_AssaultronBlade_TheGutter",
-       "type": "COBJ"
-      },
-      {
-       "form_id": "0047B7F2",
-       "edid": "_DELETE_Note",
-       "type": "BOOK"
-      },
-      {
-       "form_id": "005E6F9E",
-       "edid": "DLC01_AssaultronBlade_TheGutter",
-       "type": "WEAP"
-      },
-      {
-       "form_id": "005DAE95",
-       "edid": "co_mod_AssaultronBlade_Weapon_Paint_TheGutter",
-       "type": "COBJ"
-      }
-     ],
-     "should_teach": "The Gutter",
-     "teaches": "The Gutter Paint",
-     "old_recipe": "co_Weapon_Melee_DLC01_AssaultronBlade_TheGutter",
-     "stale_checks": [
-      "DailyOps_AllChaseRareRecipesKnown_Condition",
-      "MPE_AllChaseUltraRareRecipesKnown_Condition"
-     ],
-     "summary": "Reading this plan should let you craft The Gutter, but it unlocks The Gutter Paint instead.",
-     "detail": "This plan should teach you to craft The Gutter, but it teaches The Gutter Paint instead. The Gutter's own crafting recipe (co_Weapon_Melee_DLC01_AssaultronBlade_TheGutter) was left behind: it no longer makes anything and it is unlocked by a deleted record (_DELETE_Note), so there is no way to learn to craft The Gutter. These game checks still look for that old recipe, so they can never pass: DailyOps_AllChaseRareRecipesKnown_Condition, MPE_AllChaseUltraRareRecipesKnown_Condition."
-    }
-   ],
-   "still_from": [
-    "Daily Ops - High Chase Rare",
-    "Minerva (Gold Bullion vendor)",
-    "Mutated Public Events - Ultra Rare Plans"
-   ],
-   "technical": {
-    "plan": {
-     "form_id": "005D0F04",
-     "edid": "Recipe_Weapon_Melee_AssaultronBlade_TheGutter",
-     "type": "BOOK"
-    },
-    "recipes": [
-     {
-      "form_id": "005DAE95",
-      "edid": "co_mod_AssaultronBlade_Weapon_Paint_TheGutter",
-      "type": "COBJ"
-     }
-    ],
-    "creates": [
-     {
-      "form_id": "005D982A",
-      "edid": "mod_AssaultronBlade_Weapon_Paint_TheGutter",
-      "type": "OMOD"
-     }
-    ]
-   },
-   "confidence": "strong",
-   "confirmed": false,
-   "first_seen": "2026-10-25",
-   "is_new": false,
-   "report": {
-    "title": "Plan: The Gutter teaches The Gutter Paint instead of the crafting recipe for The Gutter",
-    "description": "This plan should teach you to craft The Gutter, but it teaches The Gutter Paint instead. The Gutter's own crafting recipe (co_Weapon_Melee_DLC01_AssaultronBlade_TheGutter) was left behind: it no longer makes anything and it is unlocked by a deleted record (_DELETE_Note), so there is no way to learn to craft The Gutter. These game checks still look for that old recipe, so they can never pass: DailyOps_AllChaseRareRecipesKnown_Condition, MPE_AllChaseUltraRareRecipesKnown_Condition.",
-    "steps": "1. Get Plan: The Gutter (Daily Ops - High Chase Rare / Minerva (Gold Bullion vendor) / Mutated Public Events - Ultra Rare Plans)\n2. Learn the plan\n3. Go to a Weapons Workbench and look for The Gutter",
-    "expected": "Learning Plan: The Gutter unlocks crafting The Gutter.",
-    "actual": "It unlocks The Gutter Paint. The Gutter can't be crafted, and there is no other way to learn it.",
-    "dept": "System Design",
-    "cause": "The plan's recipe was switched to The Gutter Paint. The Gutter's own recipe (co_Weapon_Melee_DLC01_AssaultronBlade_TheGutter) now makes nothing and is unlocked by a deleted record. Pointing the plan back at the recipe for The Gutter should fix it. These condition forms still check the old recipe, so they can never pass for anyone: DailyOps_AllChaseRareRecipesKnown_Condition, MPE_AllChaseUltraRareRecipesKnown_Condition.\n\nRecords: Recipe_Weapon_Melee_AssaultronBlade_TheGutter [BOOK:005D0F04], co_Weapon_Melee_DLC01_AssaultronBlade_TheGutter [COBJ:005D9D18], _DELETE_Note [BOOK:0047B7F2], DLC01_AssaultronBlade_TheGutter [WEAP:005E6F9E], co_mod_AssaultronBlade_Weapon_Paint_TheGutter [COBJ:005DAE95]",
-    "filename": "bethesda-bug-report-the-gutter-wrong-item.txt"
-   }
   }
  ],
  "unreleased": [
@@ -342,30 +6225,10 @@
    "cut_in_files": false
   },
   {
-   "id": "00802193",
-   "name": "Plan: Chaos Engine",
-   "edid": "P62_Recipe_Weapon_Ranged_ChaosEngine",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
    "id": "0073BF8C",
    "name": "Plan: Corrupted Handmade Skin",
    "edid": "Recipe_mod_Handmade_Material_Paint_Corrupted",
    "note": "rereleased as Plan: Shattered Grounds Handmade Paint from Regs",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "007FFFDA",
-   "name": "Plan: Crackler Grenade",
-   "edid": "P62_Recipe_Tinkers_Grenade_Crackler",
-   "note": "",
    "decided": "2026-11-03",
    "by": "Duchess",
    "in_files": true,
@@ -782,66 +6645,6 @@
    "cut_in_files": false
   },
   {
-   "id": "007FFEF4",
-   "name": "Plan: Secret Settler Chest Piece",
-   "edid": "P62_Recipe_Armor_SecretServiceDrifter_Torso",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "007FFEF0",
-   "name": "Plan: Secret Settler Helmet",
-   "edid": "P62_Recipe_Armor_SecretServiceDrifter_Helmet",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "007FFEF2",
-   "name": "Plan: Secret Settler Left Arm",
-   "edid": "P62_Recipe_Armor_SecretServiceDrifter_ArmLeft",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "007FFEEF",
-   "name": "Plan: Secret Settler Left Leg",
-   "edid": "P62_Recipe_Armor_SecretServiceDrifter_LegLeft",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "007FFEF3",
-   "name": "Plan: Secret Settler Right Arm",
-   "edid": "P62_Recipe_Armor_SecretServiceDrifter_ArmRight",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "007FFEF1",
-   "name": "Plan: Secret Settler Right Leg",
-   "edid": "P62_Recipe_Armor_SecretServiceDrifter_LegRight",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
    "id": "006369C5",
    "name": "Plan: Shi Leather Armor Paint",
    "edid": "Recipe_mod_armor_Leather_Material_Paint_Shi_NW",
@@ -857,16 +6660,6 @@
    "edid": "Recipe_Weapon_Thrown_SmokeGrenade",
    "note": "",
    "decided": "2026-10-31",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "00802194",
-   "name": "Plan: Splinter",
-   "edid": "P62_Recipe_Weapon_Ranged_Splinter",
-   "note": "",
-   "decided": "2026-11-03",
    "by": "Duchess",
    "in_files": true,
    "cut_in_files": false
@@ -962,16 +6755,6 @@
    "cut_in_files": false
   },
   {
-   "id": "00802192",
-   "name": "Plan: Tempest",
-   "edid": "P62_Recipe_Weapon_Melee_Tempest",
-   "note": "",
-   "decided": "2026-11-03",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
    "id": "007284E7",
    "name": "Plan: Tesla Rifle Lobber Barrel",
    "edid": "recipe_DLC01_mod_LightningGun_Barrel_Lobber",
@@ -997,36 +6780,6 @@
    "edid": "Storm_Recipe_Workshop_FloorDecor_Vault63Door",
    "note": "the item was later sold in the Skyline Valley Lost Treasures bundle (June 2024)",
    "decided": "2026-11-02",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "006366FF",
-   "name": "Plan: Vault-Tec University Diploma",
-   "edid": "Recipe_Workshop_WallDecor_Decoration_VTU_Diploma_NW",
-   "note": "",
-   "decided": "2026-11-06",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "00636706",
-   "name": "Plan: Vault-Tec University Pennant",
-   "edid": "Recipe_Workshop_WallDecor_Decoration_VTU_Pennant_NW",
-   "note": "",
-   "decided": "2026-11-06",
-   "by": "Duchess",
-   "in_files": true,
-   "cut_in_files": false
-  },
-  {
-   "id": "0063670C",
-   "name": "Plan: Vault-Tec University Poster",
-   "edid": "Recipe_Workshop_WallDecor_Decoration_VTU_Poster_NW",
-   "note": "",
-   "decided": "2026-11-06",
    "by": "Duchess",
    "in_files": true,
    "cut_in_files": false
@@ -1083,14 +6836,21 @@
     "Plan: Shi Leather Armor Paint",
     "Plan: Survivor's Bow Skin",
     "Plan: Survivor's Cattle Prod Skin",
-    "Plan: Survivors Denim Underarmor",
-    "Plan: Vault-Tec University Diploma",
-    "Plan: Vault-Tec University Pennant",
-    "Plan: Vault-Tec University Poster"
+    "Plan: Survivors Denim Underarmor"
    ]
   }
  ],
  "fixed": [
+  {
+   "id": "004E8541",
+   "name": "Plan: Stone Fountain",
+   "fixed_on": "2026-12-01"
+  },
+  {
+   "id": "005D0F04",
+   "name": "Plan: The Gutter",
+   "fixed_on": "2026-12-01"
+  },
   {
    "id": "0068B8F0",
    "name": "Recipe: Brahmin Burgers",
@@ -1245,198 +7005,10 @@
    "id": "0079670E",
    "name": "Plan: Windy's Snow Globe",
    "fixed_on": "2026-10-21"
-  },
-  {
-   "id": "0040DF45",
-   "name": "Plan: Deer Skull",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435856",
-   "name": "Plan: Mounted Antlers",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "0043585F",
-   "name": "Plan: Mounted Beaver",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FF1",
-   "name": "Plan: Mounted Brahmin Heads",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FE9",
-   "name": "Plan: Mounted Cat Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FFB",
-   "name": "Plan: Mounted Deathclaw Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435857",
-   "name": "Plan: Mounted Deer Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FD4",
-   "name": "Plan: Mounted Dog Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FF3",
-   "name": "Plan: Mounted Feral Ghoul Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435859",
-   "name": "Plan: Mounted Fox",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435860",
-   "name": "Plan: Mounted Frog",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FF7",
-   "name": "Plan: Mounted Glowing One Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "0040DF43",
-   "name": "Plan: Mounted Gorilla Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "0043585A",
-   "name": "Plan: Mounted Honey Beast",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FFD",
-   "name": "Plan: Mounted Mirelurk Claw",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FF9",
-   "name": "Plan: Mounted Mirelurk Hunter Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FDB",
-   "name": "Plan: Mounted Mirelurk King Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FEB",
-   "name": "Plan: Mounted Molerat Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FDF",
-   "name": "Plan: Mounted Mongrel Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "0043585C",
-   "name": "Plan: Mounted Mothman",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FF5",
-   "name": "Plan: Mounted Mutant Hound Head",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "0043585D",
-   "name": "Plan: Mounted Opossum",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "004E9FE3",
-   "name": "Plan: Mounted Radscorpion",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435862",
-   "name": "Plan: Mounted Radtoad",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435863",
-   "name": "Plan: Mounted Scorchbeast",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435865",
-   "name": "Plan: Mounted Snallygaster",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00435861",
-   "name": "Plan: Mounted Squirrel",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "00921E5B",
-   "name": "Plan: Resolve Breaker Paint",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "005AFDEE",
-   "name": "Plan: Sitting Gorilla",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "005AD986",
-   "name": "Plan: Standing Gorilla",
-   "fixed_on": "2026-10-06"
-  },
-  {
-   "id": "0043585B",
-   "name": "Plan: Mounted Mega Sloth",
-   "fixed_on": "2026-10-06"
   }
  ],
  "held_back": [],
  "hidden_not_a_bug": 0,
  "checklist_dead_routes": [],
- "switched_off_starts": [
-  {
-   "quest": "Defeat The Drifter",
-   "quest_edid": "P62_TheDrifter_Quest",
-   "start_item": "Drifter Activation Card",
-   "start_item_edid": "P62_TheDrifter_Keycard",
-   "ways_out_switched_off": 10,
-   "switches": [
-    {
-     "glob": "P62_LCP_TheDrifter_KeycardChance_EventsGeneric",
-     "value": 0.0
-    },
-    {
-     "glob": "P62_LCP_TheDrifter_KeycardChance_EventsPublic",
-     "value": 0.0
-    },
-    {
-     "glob": "P62_LCP_TheDrifter_KeycardChance_Expeditions",
-     "value": 0.0
-    },
-    {
-     "glob": "P62_LCP_TheDrifter_KeycardChance_RAIDS",
-     "value": 0.0
-    },
-    {
-     "glob": "QuestLegendaryDropChance",
-     "value": 15.0
-    }
-   ],
-   "reward_records": 2,
-   "confirmed_cut": true,
-   "plan_routes": 92
-  }
- ]
+ "switched_off_starts": []
 }
