@@ -41130,6 +41130,9 @@
                 "note": "Awkward, like running into someone you don't want to talk to."
               },
               {
+                "text": "Don't mind me. Just dissociating."
+              },
+              {
                 "text": "Have you heard the good word? That word is: \"Safety\". Let's talk about it."
               },
               {
@@ -41202,9 +41205,6 @@
                 "text": "Looks like someone is ready for the vault!",
                 "condition": "WornHasKeyword: VaultSuitKeyword",
                 "note": "Context: Player is wearing a vault suit."
-              },
-              {
-                "text": "Don't mind me. Just dissociating."
               },
               {
                 "text": "If you need help with anything... don't.",
@@ -41776,7 +41776,13 @@
       "buildInfo": "Power Required: 0\nFlamingo Units: 2",
       "craftingRequirements": [],
       "cutContent": false,
-      "buildMenu": [],
+      "buildMenu": [
+        {
+          "main": "Dwellers",
+          "sub": "Allies",
+          "order": 14000
+        }
+      ],
       "pages": [
         "allies"
       ]
