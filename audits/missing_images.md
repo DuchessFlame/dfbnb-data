@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-02 from the server listing of 2026-12-02T01:41:59Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-02 from the server listing of 2026-12-02T11:15:07Z.
 
-**2953 items have no picture on the server**: 116 are already on your computer and just need uploading, 2837 need art found (6296 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2947 items have no picture on the server**: 116 are already on your computer and just need uploading, 2831 need art found (6290 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -1156,7 +1156,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Vault Suit Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BD.avif` |
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
 
-## Plan Checklists - Weapons (92)
+## Plan Checklists - Weapons (86)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1222,7 +1222,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: War Shrike | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007D3AF4.avif` |
 | Pumpkin Smasher Paint (Assault Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006E1DF3.avif` |
 | Quantum Paint (Cryolator) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008F4CBD.avif` |
-| Raider Paint (Railway Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0091EEA1.avif` |
 | Reaper Paint (Gatling Laser) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00787F82.avif` |
 | Reaper Paint (Gatling Laser) (Ultracite Gatling Laser) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00841336.avif` |
 | Red Rocket Paint (The Dragon) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00664EB3.avif` |
@@ -1243,11 +1242,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | US Flag Paint (Railway Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0078DBC1.avif` |
 | V63-BERTHA *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
 | V63-OLGA *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
-| Vault-Tec Paint (Bow) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0092738A.avif` |
-| Vault-Tec Paint (Compound Bow) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00968AAF.avif` |
-| Vault-Tec Paint (Cremator) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00927387.avif` |
-| Vault-Tec Paint (Gatling Plasma) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00927383.avif` |
-| Vault-Tec Paint (Tesla Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0092737F.avif` |
 | Veinsplitter Paint (Pickaxe) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008F478D.avif` |
 | Vox Syringer | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0050CA2C.avif` |
 | Weed Killer Auto Axe Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B53B4.avif` |
