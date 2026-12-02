@@ -1,719 +1,1153 @@
 {
   "_notes": {
-    "purpose": "PTS Season Scoreboard data for TheDuchessFlame.com. Auto-generated from PTS ENTM exports by build_pts_season_scoreboard.py. Used by df-bnb-seasons.js (Scoreboards module).",
-    "pts_notice": "This is PTS datamined data. No page assignments (layout 'pending', page '') until Bethesda releases the board. Ticket costs are set to 0 (unknown). Items may be added, removed, or rearranged before the season goes live. When the season is curated in season_rewards.tsv, build_season_rewards.py output supersedes this file.",
-    "generated_by": "build_pts_season_scoreboard.py -- do not hand-edit."
+    "purpose": "Season Ticket Calculator data for TheDuchessFlame.com. Used by df-bnb-df-calculator.js (mountSeasonTickets) and df-bnb-seasons.js (Scoreboards module).",
+    "how_to_update_each_season": [
+      "1. Add new item rows to tsv/season_rewards.tsv with the correct seasonNumber.",
+      "2. If this is a brand-new season, add a row to tsv/fallout76_seasons.tsv with UnlockRequiredCount, UnlockRankRequired, and UnlockLineText filled in.",
+      "3. Run: python src/build_season_rewards.py",
+      "4. The script outputs per-season JSON and updates all_seasons.json automatically.",
+      "5. IDs must follow the pattern: S{seasonNum}_P{pageNum}_{snake_case_name} for regular pages, S{seasonNum}_B{bonusPageNum}_{snake_case_name} for bonus pages.",
+      "6. Pages are '1' through '10' for regular pages, 'B1' for Bonus Page 1, 'B2' for Bonus Page 2.",
+      "7. The tally table in the JS counts items from all regular pages and B1 only. B2 is intentionally EXCLUDED from the tally.",
+      "8. Even though B2 items are excluded from the tally display, still add tallyCategory to B2 items for data completeness."
+    ],
+    "item_schema": {
+      "id": "STRING - Unique ID. Pattern: S{N}_P{page}_{snake_name} or S{N}_B{bonus}_{snake_name}",
+      "page": "STRING - Page number: '1'-'10' for regular, 'B1'/'B2' for bonus. Blank on board-game seasons, which use rank instead.",
+      "rank": "NUMBER (optional) - Board rank 1-100. Present only on the old board-game seasons (S1-S8), where the scoreboard had no pages. When a season has ranks the JSON carries layout:'rank' and df-bnb-seasons.js renders one flat ordered list instead of page groups.",
+      "name": "STRING - Display name.",
+      "cost": "NUMBER - Ticket cost (0 if free).",
+      "isFirst": "BOOLEAN (optional) - True if Fallout First exclusive.",
+      "tallyCategory": "STRING (optional) - Category key for the utility tally table.",
+      "kind": "STRING (optional) - playerIcon, campTitlePrefix, campTitleSuffix, playerTitlePrefix, playerTitleSuffix, playerTitlePrefixSuffix.",
+      "value": "STRING (optional) - The title/icon label value when kind is set.",
+      "storefrontEntitlement": "STRING (optional) - Internal Bethesda entitlement code.",
+      "reappearances": "STRING (optional, pipe-separated) - Sources where this item is now also obtainable (Atom Shop, Gold Bullion vendor, etc.). Populated by check_season_reward_reappearances.py; exported as a JSON array.",
+      "addedInRerun": "STRING (optional) - The legacy re-release this reward was ADDED in, e.g. 'Aug 2026'. Bethesda adds rewards to legacy scoreboards on re-release; setting this emits isNew:true and renders a PERMANENT gold NEW pill on the card. It never expires - unlike the ~31-day date-driven NEW pill on checklist pages - because the point is to mark forever which rewards were not on the original board.",
+      "isNew": "BOOLEAN (derived, do not put in the TSV) - Emitted automatically when addedInRerun is set. df-bnb-seasons.js keys the NEW pill off this.",
+      "imageUrl": "STRING (optional) - URL to item image.",
+      "description": "STRING (optional) - Item description."
+    },
+    "tally_category_valid_values": {
+      "atoms": "Atoms",
+      "camp_player_title": "Camp & Player Titles",
+      "caps": "Caps",
+      "carry_weight_booster": "Carry Weight Booster",
+      "fireworks": "Fireworks",
+      "gold_bullion": "Gold Bullion",
+      "improved_bait": "Improved Bait",
+      "legendary_core": "Legendary Core",
+      "legendary_module": "Legendary Module",
+      "legendary_scrip": "Legendary Scrip",
+      "liquid_courage": "Liquid Courage",
+      "lunchbox": "Lunchbox",
+      "mystery_bobblehead": "Mystery Bobblehead",
+      "mystery_magazine": "Mystery Magazine",
+      "nuclear_keycard": "Nuclear Keycard",
+      "nukashine": "Nukashine",
+      "perfect_bubblegum": "Perfect Bubblegum",
+      "perk_card_pack": "Perk Card Pack",
+      "perk_coins": "Perk Coins",
+      "player_icon": "Player Icon",
+      "re_roller": "Re-Roller",
+      "repair_kit": "Repair Kits",
+      "score_booster": "S.C.O.R.E. Boosters",
+      "scouts_banner": "Scout's Banner",
+      "scrap_kit": "Scrap Kit",
+      "stamps": "Stamps",
+      "superb_bait": "Superb Bait",
+      "supply_package": "Vault-Tec Supply Package",
+      "tadpole_badge": "Tadpole Badge"
+    },
+    "tally_behaviour": "The tally table counts how many visible items (respecting the Fallout First toggle) have each tallyCategory, excluding Bonus Page 2 items. It counts occurrences (line items), NOT quantities. Counts update live as the user toggles 'Fallout First Member'.",
+    "js_file": "df-bnb-df-calculator.js — see mountSeasonTickets() and the TALLY_DISPLAY constant.",
+    "css_file": "df-bnb-df-calculator.css — tally table uses dfcalcTallyTable and dfcalcTallyRow classes.",
+    "generated_by": "build_season_rewards.py — do not hand-edit this file."
   },
   "seasonNumber": 27,
   "seasonName": "You're S.P.E.C.I.A.L.",
-  "layout": "pending",
+  "unlockRequiredCount": 54,
+  "unlockRankRequired": 150,
+  "unlockLineText": "Reach Rank 150 AND claim 54 more Season Reward(s) to unlock this page",
   "items": [
     {
-      "id": "S27_account_scoreboost_1",
-      "page": "",
+      "id": "S27_P1_gold_desk_fan",
+      "page": "1",
+      "name": "Gold Desk Fan",
+      "cost": 20,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_GoldDeskfan",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_golddeskfan.avif",
+      "description": "Blow a refined air around your C.A.M.P. with this Gold Desk Fan.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P1_cartwheel_vault_boy_cutout",
+      "page": "1",
+      "name": "Cartwheel Vault Boy Cutout",
+      "cost": 30,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_Cutout_VaultBoy_CartwheelVaultBoy",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_cutout_vaultboy_cartwheelvaultboy.avif",
+      "description": "Take a spin with Vault Boy! This cheerful cutout is always ready to show off some Wasteland acrobatics.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P1_vault_tec_cooking_station",
+      "page": "1",
+      "name": "Vault-Tec Cooking Station",
+      "cost": 40,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_Cooking_VaultTecCook",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_cooking_vaultteccook.avif",
+      "description": "Bring your entire family out and enjoy a good old-fashioned home-cooked meal! And don't forget your Vault-Tec Cooking Station for that high-quality finish!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P1_vault_tec_bronze_medal_backpack_flair",
+      "page": "1",
+      "name": "Vault-Tec Bronze Medal Backpack Flair",
+      "cost": 15,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_Backpack_VTMedal_Bronze_Flair",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_backpack_vtmedal_bronze_flair.avif",
+      "description": "Show everybody you're #3 with the Vault-Tec Bronze Medal Backpack Flair.  - SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P1_200_atoms",
+      "page": "1",
+      "name": "200 Atoms",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_P1_5_s_c_o_r_e_boost",
+      "page": "1",
       "name": "5% S.C.O.R.E. Boost",
       "cost": 0,
+      "isFirst": true,
       "storefrontEntitlement": "SCORE_S27_ENTM_Account_ScoreBoost_1",
       "imageUrl": "/wp-content/uploads/season_images/utility/score_s24_account_scoreboost_1.avif",
       "description": "Gain 5% bonus S.C.O.R.E. when you complete challenges for the rest of Season 27!  - UNLOCKS BOOST FOR ALL CHARACTERS ON YOUR ACCOUNT. -  - BONUS IS APPLIED TO BASE CHALLENGE S.C.O.R.E. -  - DOES NOT APPLY TO PREVIOUSLY COMPLETED CHALLENGES. -",
       "tallyCategory": "score_booster"
     },
     {
-      "id": "S27_account_scoreboost_2",
-      "page": "",
+      "id": "S27_P1_vault_tec_excavator_power_armor_paint",
+      "page": "1",
+      "name": "Vault-Tec Excavator Power Armor Paint",
+      "cost": 35,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_Excavator_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_excavator_vaulttec.avif",
+      "description": "Vault-Tec efficiency for every dig. Extract more, work longer, and trust the system to keep you going.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -"
+    },
+    {
+      "id": "S27_P1_superb_bait_x_5",
+      "page": "1",
+      "name": "Superb Bait x 5",
+      "cost": 15,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_superbait.avif",
+      "tallyCategory": "superb_bait"
+    },
+    {
+      "id": "S27_P2_vault_tec_power_armor_station",
+      "page": "2",
+      "name": "Vault-Tec Power Armor Station",
+      "cost": 40,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_PowerArmor_VaultTecPACraft",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_powerarmor_vaulttecpacraft.avif",
+      "description": "Take care of your Power Armor the same way as a Vault-Tec Engineer with this Vault-Tec Power Armor Station!  Requires the Power Armor Station Plan to be learned.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P2_200_atoms",
+      "page": "2",
+      "name": "200 Atoms",
+      "cost": 30,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_P2_re_roller_x_5",
+      "page": "2",
+      "name": "Re-Roller x 5",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_reroller.avif",
+      "tallyCategory": "re_roller"
+    },
+    {
+      "id": "S27_P2_carry_weight_booster_x_5",
+      "page": "2",
+      "name": "Carry Weight Booster x 5",
+      "cost": 25,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_carryweight.avif",
+      "tallyCategory": "carry_weight_booster"
+    },
+    {
+      "id": "S27_P2_player_icon_cartwheel",
+      "page": "2",
+      "name": "Player Icon: Cartwheel",
+      "cost": 25,
+      "kind": "playerIcon",
+      "value": "Cartwheel",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Cartwheel",
+      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_cartwheelerwithmedals.avif",
+      "description": "For when you're feeling heels over head.  - UNLOCKS A PLAYER ICON. -",
+      "tallyCategory": "player_icon"
+    },
+    {
+      "id": "S27_P2_security_baton_rod_mod_set_1",
+      "page": "2",
+      "name": "Security Baton Rod Mod Set #1",
+      "cost": 0,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Rod_Mods_Bundle1",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_rod_mods_bundle1.avif",
+      "description": "Lay down the law in style with this bundle of Security Baton Rod Mods!  Includes 2 new Rod Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -"
+    },
+    {
+      "id": "S27_P2_vault_tec_paint_bow",
+      "page": "2",
+      "name": "Vault-Tec Paint (Bow)",
+      "cost": 30,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponModel_Bow_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponmodel_bow_vaulttec.avif",
+      "description": "Vault-Tec delivers precision you can trust. Silent, efficient, and carefully calibrated for optimal results.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P2_repair_kit",
+      "page": "2",
+      "name": "Repair Kit",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/atx_utility_repairkit_basic.avif",
+      "tallyCategory": "repair_kit"
+    },
+    {
+      "id": "S27_P2_mystery_magazine_package_x_3",
+      "page": "2",
+      "name": "Mystery Magazine Package x 3",
+      "cost": 25,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_magazinebookbox.avif",
+      "tallyCategory": "mystery_magazine"
+    },
+    {
+      "id": "S27_P2_vault_tec_wheel_chair",
+      "page": "2",
+      "name": "Vault-Tec Wheel Chair",
+      "cost": 35,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Furniture_Chair_Wheelchair_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_furniture_chair_wheelchair_vaulttec.avif",
+      "description": "Vault-Tec mobility you can trust. Comfortable, dependable, and designed to keep you moving forward, even when underground.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P3_vault_tec_machine_gun_turret_set",
+      "page": "3",
+      "name": "Vault-Tec Machine Gun Turret Set",
+      "cost": 40,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Defense_Turret_VaultTurret",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_defense_turret_vaultturret.avif",
+      "description": "Protect the Vault with the Vault-Tec Machine Gun Turret Set!  Includes paint for the Machine Gun and Heavy Machine Gun turrets.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P3_security_baton_grip_mod_set_1",
+      "page": "3",
+      "name": "Security Baton Grip Mod Set #1",
+      "cost": 25,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Grip_Mods_Bundle1",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_grip_mods_bundle1.avif",
+      "description": "Lay down the law with extra comfort with these Security Baton Grip Mods!  Includes 2 new Grip Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON. -"
+    },
+    {
+      "id": "S27_P3_200_atoms",
+      "page": "3",
+      "name": "200 Atoms",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_P3_player_title_prefix_competitive",
+      "page": "3",
+      "name": "Player Title Prefix: \"Competitive\"",
+      "cost": 25,
+      "kind": "playerTitlePrefix",
+      "value": "Competitive",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Prefix_Competitive",
+      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_prefix_competitive.avif",
+      "description": "Unlocks the Player Title Prefix \"Competitive\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
+      "tallyCategory": "camp_player_title"
+    },
+    {
+      "id": "S27_P3_s_c_o_r_e_booster_x_3",
+      "page": "3",
+      "name": "S.C.O.R.E. Booster x 3",
+      "cost": 30,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_scorebooster.avif",
+      "tallyCategory": "score_booster"
+    },
+    {
+      "id": "S27_P3_vault_tec_vintage_security_helmet",
+      "page": "3",
+      "name": "Vault-Tec Vintage Security Helmet",
+      "cost": 40,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Headwear_VaultTecSecurityHelmet_Vintage",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_headwear_vaulttecsecurityhelmet_vintage.avif",
+      "description": "As you can clearly see through the visor, vintage doesn't mean obsolete.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P3_caps_x_5000",
+      "page": "3",
+      "name": "Caps x 5000",
+      "cost": 20,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_caps.avif",
+      "tallyCategory": "caps"
+    },
+    {
+      "id": "S27_P3_illuminated_vault_signs_set_2",
+      "page": "3",
+      "name": "Illuminated Vault Signs Set #2",
+      "cost": 0,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Lights_IlluminatedVaultSigns_2",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_lights_illuminatedvaultsigns_2.avif",
+      "description": "Make sure visitors don't get lost in your Shelter or C.A.M.P. with these Illuminated Vault Signs.   - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P4_vault_tec_hellcat_power_armor_paint",
+      "page": "4",
+      "name": "Vault-Tec Hellcat Power Armor Paint",
+      "cost": 40,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_Hellcat_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_hellcat_vaulttec.avif",
+      "description": "Vault-Tec protection you can trust. Reinforced, reliable, and approved for even the most hazardous conditions.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -"
+    },
+    {
+      "id": "S27_P4_vault_tec_hot_dog_roller_machine",
+      "page": "4",
+      "name": "Vault-Tec Hot Dog Roller Machine",
+      "cost": 45,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Collector_VTRollerDogs",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_collector_vtrollerdogs.avif",
+      "description": "Hot Dogs! Get 'em while they're hot, dogs!  Generates Hot Dogs.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P4_10_s_c_o_r_e_boost",
+      "page": "4",
       "name": "10% S.C.O.R.E. Boost",
       "cost": 0,
+      "isFirst": true,
       "storefrontEntitlement": "SCORE_S27_ENTM_Account_ScoreBoost_2",
       "imageUrl": "/wp-content/uploads/season_images/utility/score_s24_account_scoreboost_1.avif",
       "description": "Gain another 10% bonus S.C.O.R.E. when you complete challenges for the rest of Season 27!  - UNLOCKS BOOST FOR ALL CHARACTERS ON YOUR ACCOUNT. -  - BONUS IS APPLIED TO BASE CHALLENGE S.C.O.R.E.. -  - DOES NOT APPLY TO PREVIOUSLY COMPLETED CHALLENGES. -",
       "tallyCategory": "score_booster"
     },
     {
-      "id": "S27_account_scoreboost_3",
-      "page": "",
+      "id": "S27_P4_perk_coin_x_50",
+      "page": "4",
+      "name": "Perk Coin x 50",
+      "cost": 25,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_perkcoin.avif",
+      "tallyCategory": "perk_coins"
+    },
+    {
+      "id": "S27_P4_vault_tec_tinker_s_workbench",
+      "page": "4",
+      "name": "Vault-Tec Tinker's Workbench",
+      "cost": 40,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_Tinkers_VaultTecTinker",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_tinkers_vaulttectinker.avif",
+      "description": "Satisfy that need to get creative with the Vault-Tec Tinker's Workbench!  Requires the Tinker's Workbench to be Learned.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P5_lite_ally_mr_moore",
+      "page": "5",
+      "name": "Lite Ally: Mr. Moore",
+      "cost": 50,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Ally_MrMoore",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_ally_mrmoore.avif",
+      "description": "Prepare for a better life underground with the help of Mr. Moore!  - ALLIES  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P5_c_a_m_p_title_suffix_arena",
+      "page": "5",
+      "name": "C.A.M.P. Title Suffix: \"Arena\"",
+      "cost": 20,
+      "isFirst": true,
+      "kind": "campTitleSuffix",
+      "value": "Arena",
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMPTitles_Suffix_Arena",
+      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-camp/score_s27_camptitles_suffix_arena.avif",
+      "description": "Unlocks the C.A.M.P. Title Suffix \"Arena\".  - C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP -",
+      "tallyCategory": "camp_player_title"
+    },
+    {
+      "id": "S27_P5_participation_certificate",
+      "page": "5",
+      "name": "Participation Certificate",
+      "cost": 0,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_WallDecor_ParticipationCertificate",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_walldecor_participationcertificate.avif",
+      "description": "You showed up. Vault-Tec noticed.  Recognition for effort, participation, and a commitment to the program.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P5_player_icon_vault_tec_trophy",
+      "page": "5",
+      "name": "Player Icon: Vault-Tec Trophy",
+      "cost": 15,
+      "kind": "playerIcon",
+      "value": "Vault-Tec Trophy",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Trophy",
+      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_vault-tectrophy.avif",
+      "description": "You don't need a piece of metal to know that you're S.P.E.C.I.A.L.!  - UNLOCKS A PLAYER ICON. -",
+      "tallyCategory": "player_icon"
+    },
+    {
+      "id": "S27_P5_200_atoms",
+      "page": "5",
+      "name": "200 Atoms",
+      "cost": 25,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_P5_mystery_bobblehead_x_3",
+      "page": "5",
+      "name": "Mystery Bobblehead x 3",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_mysterybobblehead.avif",
+      "tallyCategory": "mystery_bobblehead"
+    },
+    {
+      "id": "S27_P5_vault_tec_paint_tesla_rifle",
+      "page": "5",
+      "name": "Vault-Tec Paint (Tesla Rifle)",
+      "cost": 40,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_TeslaRifle_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_teslarifle_vaulttec.avif",
+      "description": "Vault tested and approved. Electrifying results.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P5_superb_bait_x_5",
+      "page": "5",
+      "name": "Superb Bait x 5",
+      "cost": 20,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_superbait.avif",
+      "tallyCategory": "superb_bait"
+    },
+    {
+      "id": "S27_P5_sugar_free_nukashine_x_3",
+      "page": "5",
+      "name": "Sugar-Free Nukashine x 3",
+      "cost": 20,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_item_nukashine_sugarfree.avif",
+      "tallyCategory": "nukashine"
+    },
+    {
+      "id": "S27_P5_vault_tec_union_power_armor_paint",
+      "page": "5",
+      "name": "Vault-Tec Union Power Armor Paint",
+      "cost": 40,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_Union_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_union_vaulttec.avif",
+      "description": "Vault-Tec innovation, built for every worker. Durable, dependable, and approved for long-term use.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -"
+    },
+    {
+      "id": "S27_P6_player_icon_vault_tec_security",
+      "page": "6",
+      "name": "Player Icon: Vault-Tec Security",
+      "cost": 15,
+      "kind": "playerIcon",
+      "value": "Vault-Tec Security",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Security",
+      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_vault-tecsecurity.avif",
+      "description": "Enjoy Vault-Tec's mandated peace... Or else.  - UNLOCKS A PLAYER ICON. -",
+      "tallyCategory": "player_icon"
+    },
+    {
+      "id": "S27_P6_player_title_suffix_athlete",
+      "page": "6",
+      "name": "Player Title Suffix: \"Athlete\"",
+      "cost": 25,
+      "kind": "playerTitleSuffix",
+      "value": "Athlete",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Suffix_Athlete",
+      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_suffix_athlete.avif",
+      "description": "Unlocks the Player Title Suffix \"Athlete\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
+      "tallyCategory": "camp_player_title"
+    },
+    {
+      "id": "S27_P6_vault_tec_alternative_security_outfit",
+      "page": "6",
+      "name": "Vault-Tec Alternative Security Outfit",
+      "cost": 60,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Outfit_VaultTecSecurity_Alt",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_outfit_vaulttecsecurity_alt.avif",
+      "description": "Vault tested and approved! Secure yourself with the Vault-Tec Alternative Security Outfit.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P6_vault_tec_alternate_security_helmet",
+      "page": "6",
+      "name": "Vault-Tec Alternate Security Helmet",
+      "cost": 30,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Headwear_VaultTecSecurityHelmet_Alt",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_headwear_vaulttecsecurityhelmet_alt.avif",
+      "description": "Help secure your Vault today when you don the Vault-Tec Alternate Security Helmet!  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P6_200_atoms",
+      "page": "6",
+      "name": "200 Atoms",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_P6_gold_bullion_x_250",
+      "page": "6",
+      "name": "Gold Bullion x 250",
+      "cost": 25,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_bullion.avif",
+      "tallyCategory": "gold_bullion"
+    },
+    {
+      "id": "S27_P6_vault_tec_baton_paint",
+      "page": "6",
+      "name": "Vault-Tec Baton Paint",
+      "cost": 0,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Paint_Baton_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_paint_baton_vaulttec.avif",
+      "description": "Enforce the Overseer's vision of peace on to your fellow Vault inhabitants to ensure prosperity, with the Vault-Tec Baton Paint."
+    },
+    {
+      "id": "S27_P7_vault_tec_t_65_power_armor_paint",
+      "page": "7",
+      "name": "Vault-Tec T-65 Power Armor Paint",
+      "cost": 45,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_T65_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_t65_vaulttec.avif",
+      "description": "Vault-Tec engineering, perfected. Built to endure, designed to impress.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -"
+    },
+    {
+      "id": "S27_P7_10_s_c_o_r_e_boost",
+      "page": "7",
       "name": "10% S.C.O.R.E. Boost",
       "cost": 0,
+      "isFirst": true,
       "storefrontEntitlement": "SCORE_S27_ENTM_Account_ScoreBoost_3",
       "imageUrl": "/wp-content/uploads/season_images/utility/score_s24_account_scoreboost_1.avif",
       "description": "Gain another 10% bonus S.C.O.R.E. when you complete challenges for the rest of Season 27!  - UNLOCKS BOOST FOR ALL CHARACTERS ON YOUR ACCOUNT. -  - BONUS IS APPLIED TO BASE CHALLENGE S.C.O.R.E.. -  - DOES NOT APPLY TO PREVIOUSLY COMPLETED CHALLENGES. -",
       "tallyCategory": "score_booster"
     },
     {
-      "id": "S27_playericon_cartwheel",
-      "page": "",
-      "name": "Player Icon: Cartwheel",
-      "cost": 0,
-      "isFirst": true,
-      "kind": "playerIcon",
-      "value": "Cartwheel",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Cartwheel",
-      "description": "For when you're feeling heels over head.  - UNLOCKS A PLAYER ICON. -",
-      "tallyCategory": "player_icon",
-      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_cartwheelerwithmedals.avif"
+      "id": "S27_P7_scout_s_banner_x_5",
+      "page": "7",
+      "name": "Scout's Banner x 5",
+      "cost": 15,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_scoutsbanner.avif",
+      "tallyCategory": "scouts_banner"
     },
     {
-      "id": "S27_playericon_cram",
-      "page": "",
-      "name": "Player Icon: Cram",
-      "cost": 0,
+      "id": "S27_P7_security_baton_grip_mod_set_2",
+      "page": "7",
+      "name": "Security Baton Grip Mod Set #2",
+      "cost": 25,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Grip_Mods_Bundle2",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_grip_mods_bundle2.avif",
+      "description": "Lay down the law with extra comfort with these Security Baton Grip Mods!  Includes 2 new Grip Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -"
+    },
+    {
+      "id": "S27_P7_blood_eagle_radhog",
+      "page": "7",
+      "name": "Blood Eagle Radhog",
+      "cost": 50,
       "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_CAMPPets_Radhog_Bloodhog",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_camppets_radhog_bloodhog.avif",
+      "description": "That's one bloody pig!  - C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P7_applause",
+      "page": "7",
+      "name": "Applause",
+      "cost": 40,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Emotes_Applause",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_emotes_love_applause.avif",
+      "description": "Cheer for your friends!  - UNLOCKS AN EMOTE OPTION. -"
+    },
+    {
+      "id": "S27_P8_overseer_s_window_wall",
+      "page": "8",
+      "name": "Overseer's Window Wall",
+      "cost": 50,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Wall_OverseerWindow",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_wall_overseerwindow.avif",
+      "description": "Oversee the Vault from your office with the Overseer's Window Wall!  Includes new Wall items.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P8_vault_tec_chemistry_workstation",
+      "page": "8",
+      "name": "Vault-Tec Chemistry Workstation",
+      "cost": 40,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Workbench_Chemistry_VaultTecChem",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_workbench_chemistry_vaulttecchem.avif",
+      "description": "To support the future generations of American Chemists, Vault-Tec is proud to present another brilliant bit of engineering - The Vault-Tec Chemistry Station!  Requires the Chemistry Workstation to be learned.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_P8_vault_tec_silver_medal_backpack_flair",
+      "page": "8",
+      "name": "Vault-Tec Silver Medal Backpack Flair",
+      "cost": 20,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_Backpack_VTMedal_Silver_Flair",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_backpack_vtmedal_silver_flair.avif",
+      "description": "Show everybody you're #2 with the Vault-Tec Silver Medal Backpack Flair.  - SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P8_player_icon_cram",
+      "page": "8",
+      "name": "Player Icon: Cram",
+      "cost": 20,
       "kind": "playerIcon",
       "value": "Cram",
       "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Cram",
+      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_cram_award.avif",
       "description": "It keeps!  - UNLOCKS A PLAYER ICON. -",
-      "tallyCategory": "player_icon",
-      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_cram_award.avif"
+      "tallyCategory": "player_icon"
     },
     {
-      "id": "S27_playericon_lawnflamingo",
-      "page": "",
-      "name": "Player Icon: Lawn Flamingo",
-      "cost": 0,
-      "isFirst": true,
-      "kind": "playerIcon",
-      "value": "Lawn Flamingo",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_LawnFlamingo",
-      "description": "Plastic birds that double as a unit of measurement.  - UNLOCKS A PLAYER ICON. -",
-      "tallyCategory": "player_icon",
-      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_lawnflamingo.avif"
-    },
-    {
-      "id": "S27_playericon_robopawcat",
-      "page": "",
-      "name": "Player Icon: RoboPaw Cat",
-      "cost": 0,
-      "isFirst": true,
-      "kind": "playerIcon",
-      "value": "RoboPaw Cat",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_RoboPawCat",
-      "description": "Cold, distant, and doesn't listen to you. Just like the real thing!  - UNLOCKS A PLAYER ICON. -",
-      "tallyCategory": "player_icon",
-      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_robopawcat.avif"
-    },
-    {
-      "id": "S27_playericon_security",
-      "page": "",
-      "name": "Player Icon: Vault-Tec Security",
-      "cost": 0,
-      "isFirst": true,
-      "kind": "playerIcon",
-      "value": "Vault-Tec Security",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Security",
-      "description": "Enjoy Vault-Tec's mandated peace... Or else.  - UNLOCKS A PLAYER ICON. -",
-      "tallyCategory": "player_icon",
-      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_vault-tecsecurity.avif"
-    },
-    {
-      "id": "S27_playericon_trophy",
-      "page": "",
-      "name": "Player Icon: Vault-Tec Trophy",
-      "cost": 0,
-      "isFirst": true,
-      "kind": "playerIcon",
-      "value": "Vault-Tec Trophy",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_Trophy",
-      "description": "You don't need a piece of metal to know that you're S.P.E.C.I.A.L.!  - UNLOCKS A PLAYER ICON. -",
-      "tallyCategory": "player_icon",
-      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_vault-tectrophy.avif"
-    },
-    {
-      "id": "S27_playertitles_prefix_competitive",
-      "page": "",
-      "name": "Player Title Prefix: \"Competitive\"",
-      "cost": 0,
-      "kind": "playerTitlePrefix",
-      "value": "Competitive",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Prefix_Competitive",
-      "description": "Unlocks the Player Title Prefix \"Competitive\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
-      "tallyCategory": "camp_player_title",
-      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_prefix_competitive.avif"
-    },
-    {
-      "id": "S27_playertitles_prefix_peak",
-      "page": "",
-      "name": "Player Title Prefix: \"Peak\"",
-      "cost": 0,
-      "kind": "playerTitlePrefix",
-      "value": "Peak",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Prefix_Peak",
-      "description": "Unlocks the Player Title Prefix \"Peak\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
-      "tallyCategory": "camp_player_title",
-      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_prefix_peak.avif"
-    },
-    {
-      "id": "S27_playertitles_suffix_athlete",
-      "page": "",
-      "name": "Player Title Suffix: \"Athlete\"",
-      "cost": 0,
-      "kind": "playerTitleSuffix",
-      "value": "Athlete",
-      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Suffix_Athlete",
-      "description": "Unlocks the Player Title Suffix \"Athlete\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
-      "tallyCategory": "camp_player_title",
-      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_suffix_athlete.avif"
-    },
-    {
-      "id": "S27_playertitles_suffix_competitor",
-      "page": "",
+      "id": "S27_P8_player_title_suffix_competitor",
+      "page": "8",
       "name": "Player Title Suffix: \"Competitor\"",
-      "cost": 0,
+      "cost": 15,
       "kind": "playerTitleSuffix",
       "value": "Competitor",
       "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Suffix_Competitor",
+      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_suffix_competitor.avif",
       "description": "Unlocks the Player Title Suffix \"Competitor\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
-      "tallyCategory": "camp_player_title",
-      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_suffix_competitor.avif"
+      "tallyCategory": "camp_player_title"
     },
     {
-      "id": "S27_camptitles_suffix_arena",
-      "page": "",
-      "name": "C.A.M.P. Title Suffix: \"Arena\"",
+      "id": "S27_P8_200_atoms",
+      "page": "8",
+      "name": "200 Atoms",
+      "cost": 25,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_P8_vault_tec_standing_flag",
+      "page": "8",
+      "name": "Vault-Tec Standing Flag",
       "cost": 0,
-      "kind": "campTitleSuffix",
-      "value": "Arena",
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMPTitles_Suffix_Arena",
-      "description": "Unlocks the C.A.M.P. Title Suffix \"Arena\".  - C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP -",
-      "tallyCategory": "camp_player_title",
-      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-camp/score_s27_camptitles_suffix_arena.avif"
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_VTStandingFlag",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_vtstandingflag.avif",
+      "description": "Reliable, efficient, and always working for you. Now that's Vault-Tec.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_camptitles_suffix_coliseum",
-      "page": "",
-      "name": "C.A.M.P. Title Suffix: \"Coliseum\"",
-      "cost": 0,
-      "kind": "campTitleSuffix",
-      "value": "Coliseum",
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMPTitles_Suffix_Coliseum",
-      "description": "Unlocks the C.A.M.P. Title Suffix \"Coliseum\".  - C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP -",
-      "tallyCategory": "camp_player_title",
-      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-camp/score_s27_camptitles_suffix_coliseum.avif"
+      "id": "S27_P8_stamps_x_10",
+      "page": "8",
+      "name": "Stamps x 10",
+      "cost": 20,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_stamps.avif",
+      "tallyCategory": "stamps"
     },
     {
-      "id": "S27_emotes_applause",
-      "page": "",
-      "name": "Applause",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Emotes_Applause",
-      "description": "Cheer for your friends!  - UNLOCKS AN EMOTE OPTION. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_emotes_applause.avif"
+      "id": "S27_P8_nuclear_keycard_x_5",
+      "page": "8",
+      "name": "Nuclear Keycard x 5",
+      "cost": 15,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_nuclearkeycard.avif",
+      "tallyCategory": "nuclear_keycard"
     },
     {
-      "id": "S27_emotes_grenadetoss",
-      "page": "",
-      "name": "Grenade Toss Emote",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Emotes_GrenadeToss",
-      "description": "Fire in the hole!  - UNLOCKS AN EMOTE OPTION. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_emotes_grenadetoss.avif"
+      "id": "S27_P8_overseer_s_aquarium_display_case",
+      "page": "8",
+      "name": "Overseer's Aquarium Display Case",
+      "cost": 45,
+      "isFirst": true,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Displaycase_OverseerAquarium",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_displaycase_overseeraquarium.avif",
+      "description": "Decorate the Overseer's office with a collection of large fish!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_apparel_headwear_ashwalker_hoodmask",
-      "page": "",
+      "id": "S27_P9_ash_walker_hood_mask",
+      "page": "9",
       "name": "Ash Walker Hood Mask",
-      "cost": 0,
+      "cost": 35,
       "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Headwear_AshWalker_HoodMask",
-      "description": "Scrap-built protection for whatever's watching back.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_headwear_ashwalker_hat.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_headwear_ashwalker_hat.avif",
+      "description": "Scrap-built protection for whatever's watching back.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
     },
     {
-      "id": "S27_apparel_outfit_ashwalker",
-      "page": "",
-      "name": "Ash Walker Outfit",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Outfit_AshWalker",
-      "description": "Worn and weathered, from the debris of the Wasteland.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_outfit_ashwalker.avif"
+      "id": "S27_P9_player_icon_robopaw_cat",
+      "page": "9",
+      "name": "Player Icon: RoboPaw Cat",
+      "cost": 15,
+      "kind": "playerIcon",
+      "value": "RoboPaw Cat",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_RoboPawCat",
+      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_robopawcat.avif",
+      "description": "Cold, distant, and doesn't listen to you. Just like the real thing!  - UNLOCKS A PLAYER ICON. -",
+      "tallyCategory": "player_icon"
     },
     {
-      "id": "S27_apparel_headwear_vaulttecsecurityhelmet_alt",
-      "page": "",
-      "name": "Vault-Tec Alternate Security Helmet",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Headwear_VaultTecSecurityHelmet_Alt",
-      "description": "Help secure your Vault today when you don the Vault-Tec Alternate Security Helmet!  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_headwear_vaulttecsecurityhelmet_alt.avif"
+      "id": "S27_P9_security_baton_grip_mod_set_3",
+      "page": "9",
+      "name": "Security Baton Grip Mod Set #3",
+      "cost": 30,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Grip_Mods_Bundle3",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_grip_mods_bundle3.avif",
+      "description": "Lay down the law with extra comfort with these Security Baton Grip Mods!  Includes 3 new Grip Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -"
     },
     {
-      "id": "S27_apparel_outfit_vaulttecsecurity_alt",
-      "page": "",
-      "name": "Vault-Tec Alternative Security Outfit",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Outfit_VaultTecSecurity_Alt",
-      "description": "Vault tested and approved! Secure yourself with the Vault-Tec Alternative Security Outfit.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_outfit_vaulttecsecurity_alt.avif"
-    },
-    {
-      "id": "S27_apparel_headwear_vaulttecsecurityhelmet_vintage",
-      "page": "",
-      "name": "Vault-Tec Vintage Security Helmet",
-      "cost": 0,
+      "id": "S27_P9_200_atoms",
+      "page": "9",
+      "name": "200 Atoms",
+      "cost": 25,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Headwear_VaultTecSecurityHelmet_Vintage",
-      "description": "As you can clearly see through the visor, vintage doesn't mean obsolete.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_headwear_vaulttecsecurityhelmet_vintage.avif"
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
     },
     {
-      "id": "S27_skin_powerarmor_model_adjudicator",
-      "page": "",
-      "name": "Overseers Adjudicator Power Armor Paint",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Model_Adjudicator",
-      "description": "Settle disputes with the Overseers Adjudicator Power Armor Paint!  This is a unique skin that completely alters the appearance of your Power Armor. It can be equipped on all main Power Armors.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_model_adjudicator.avif"
-    },
-    {
-      "id": "S27_skin_powerarmor_paint_excavator_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Excavator Power Armor Paint",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_Excavator_VaultTec",
-      "description": "Vault-Tec efficiency for every dig. Extract more, work longer, and trust the system to keep you going.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_excavator_vaulttec.avif"
-    },
-    {
-      "id": "S27_skin_powerarmor_paint_hellcat_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Hellcat Power Armor Paint",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_Hellcat_VaultTec",
-      "description": "Vault-Tec protection you can trust. Reinforced, reliable, and approved for even the most hazardous conditions.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_hellcat_vaulttec.avif"
-    },
-    {
-      "id": "S27_skin_powerarmor_paint_t65_vaulttec",
-      "page": "",
-      "name": "Vault-Tec T-65 Power Armor Paint",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_T65_VaultTec",
-      "description": "Vault-Tec engineering, perfected. Built to endure, designed to impress.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_t65_vaulttec.avif"
-    },
-    {
-      "id": "S27_skin_powerarmor_paint_union_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Union Power Armor Paint",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Paint_Union_VaultTec",
-      "description": "Vault-Tec innovation, built for every worker. Durable, dependable, and approved for long-term use.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_paint_union_vaulttec.avif"
-    },
-    {
-      "id": "S27_skin_weaponskin_railwayrifle_raider",
-      "page": "",
-      "name": "Raider Paint (Railway Rifle)",
-      "cost": 0,
+      "id": "S27_P9_trophy_case_stein_display",
+      "page": "9",
+      "name": "Trophy Case Stein Display",
+      "cost": 40,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_RailwayRifle_Raider",
-      "description": "Launch spikes from a rifle that looks as ruthless as the damage it does.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_railwayrifle_raider.avif"
+      "storefrontEntitlement": "SCORE_S27_ENTM_DisplayCase_BeerSteins_TrophyCaseSteinDisplay",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_displaycase_beersteins_trophycasesteindisplay.avif",
+      "description": "Put your victories on display. A proper case for every hard-earned stein.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_skin_weaponskin_cremator_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Paint (Cremator)",
-      "cost": 0,
+      "id": "S27_P9_s_c_o_r_e_booster_x_3",
+      "page": "9",
+      "name": "S.C.O.R.E. Booster x 3",
+      "cost": 25,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_Cremator_VaultTec",
-      "description": "Bring Vault-Tec warmth to the Wasteland. Preferably from a distance.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES.",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_cremator_vaulttec.avif"
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_scorebooster.avif",
+      "tallyCategory": "score_booster"
     },
     {
-      "id": "S27_skin_weaponskin_gatlingplasma_vaulttec",
-      "page": "",
+      "id": "S27_P9_ignited_security_baton_rod_mod",
+      "page": "9",
+      "name": "\"Ignited\" Security Baton Rod Mod",
+      "cost": 25,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Rod_Mods_Ignited",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_rod_mods_ignited.avif",
+      "description": "Be the fire that guides justice through the darkness with this \"Ignited\" Security Baton Rod Mod!  Includes 1 new Rod Mod for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -"
+    },
+    {
+      "id": "S27_P9_vault_tec_paint_gatling_plasma",
+      "page": "9",
       "name": "Vault-Tec Paint (Gatling Plasma)",
       "cost": 0,
       "isFirst": true,
       "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_GatlingPlasma_VaultTec",
-      "description": "Show the Wasteland the power of Vault-Tec ingenuity. Fully tested, mostly safe, and ready to light the future in plasma.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_gatlingplasma_vaulttec.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_gatlingplasma_vaulttec.avif",
+      "description": "Show the Wasteland the power of Vault-Tec ingenuity. Fully tested, mostly safe, and ready to light the future in plasma.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -"
     },
     {
-      "id": "S27_skin_weaponskin_teslarifle_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Paint (Tesla Rifle)",
-      "cost": 0,
+      "id": "S27_P9_scout_s_banner_x_5",
+      "page": "9",
+      "name": "Scout's Banner x 5",
+      "cost": 30,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_scoutsbanner.avif",
+      "tallyCategory": "scouts_banner"
+    },
+    {
+      "id": "S27_P9_ash_walker_outfit",
+      "page": "9",
+      "name": "Ash Walker Outfit",
+      "cost": 50,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Apparel_Outfit_AshWalker",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_apparel_outfit_ashwalker.avif",
+      "description": "Worn and weathered, from the debris of the Wasteland.  - APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+    },
+    {
+      "id": "S27_P10_vault_tec_jetpack",
+      "page": "10",
+      "name": "Vault-Tec Jetpack",
+      "cost": 45,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_ArmorSkin_Jetpack_VaultTecJP",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_armorskin_jetpack_vaulttecjp.avif",
+      "description": "Fly yourself straight into the vault with the Vault-Tec Jetpack!  (Requires the Jetpack Plan for the Secret Service armor, Civil Engineer armor, or the Brotherhood Recon armor to be learned.)  This item is a mod for your armor and can be applied to the Chest Piece of the Secret Service armor,Civil Engineer armor, or the Brotherhood Recon armor.  - SKIN IS CRAFTABLE AT ARMOR STATIONS. -"
+    },
+    {
+      "id": "S27_P10_player_title_prefix_peak",
+      "page": "10",
+      "name": "Player Title Prefix: \"Peak\"",
+      "cost": 15,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_TeslaRifle_VaultTec",
-      "description": "Vault tested and approved. Electrifying results.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_teslarifle_vaulttec.avif"
+      "kind": "playerTitlePrefix",
+      "value": "Peak",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerTitles_Prefix_Peak",
+      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-player/score_s27_playertitles_prefix_peak.avif",
+      "description": "Unlocks the Player Title Prefix \"Peak\".  - PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -",
+      "tallyCategory": "camp_player_title"
     },
     {
-      "id": "S27_weapons_baton_rod_mods_ignited",
-      "page": "",
-      "name": "\"Ignited\" Security Baton Rod Mod",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Rod_Mods_Ignited",
-      "description": "Be the fire that guides justice through the darkness with this \"Ignited\" Security Baton Rod Mod!  Includes 1 new Rod Mod for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_rod_mods_ignited.avif"
+      "id": "S27_P10_re_roller_x_5",
+      "page": "10",
+      "name": "Re-Roller x 5",
+      "cost": 25,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_reroller.avif",
+      "tallyCategory": "re_roller"
     },
     {
-      "id": "S27_weapons_baton_grip_mods_bundle1",
-      "page": "",
-      "name": "Security Baton Grip Mod Set #1",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Grip_Mods_Bundle1",
-      "description": "Lay down the law with extra comfort with these Security Baton Grip Mods!  Includes 2 new Grip Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_grip_mods_bundle1.avif"
-    },
-    {
-      "id": "S27_weapons_baton_grip_mods_bundle2",
-      "page": "",
-      "name": "Security Baton Grip Mod Set #2",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Grip_Mods_Bundle2",
-      "description": "Lay down the law with extra comfort with these Security Baton Grip Mods!  Includes 2 new Grip Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_grip_mods_bundle2.avif"
-    },
-    {
-      "id": "S27_weapons_baton_grip_mods_bundle3",
-      "page": "",
-      "name": "Security Baton Grip Mod Set #3",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Grip_Mods_Bundle3",
-      "description": "Lay down the law with extra comfort with these Security Baton Grip Mods!  Includes 3 new Grip Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_grip_mods_bundle3.avif"
-    },
-    {
-      "id": "S27_weapons_baton_rod_mods_bundle",
-      "page": "",
-      "name": "Security Baton Rod Mod Bundle",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "ZZZSCORE_S27_ENTM_Weapons_Baton_Rod_Mods_Bundle",
-      "description": "Lay down the law in style with this bundle of Security Baton Rod Mods!  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_rod_mods_bundle.avif"
-    },
-    {
-      "id": "S27_weapons_baton_rod_mods_bundle1",
-      "page": "",
-      "name": "Security Baton Rod Mod Set #1",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Baton_Rod_Mods_Bundle1",
-      "description": "Lay down the law in style with this bundle of Security Baton Rod Mods!  Includes 2 new Rod Mods for the Security Baton.  - ITEM IS CRAFTABLE AT WEAPON WORKBENCHES. REQUIRES SECURITY BATON RECIPE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_baton_rod_mods_bundle1.avif"
-    },
-    {
-      "id": "S27_weapons_paint_baton_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Baton Paint",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Weapons_Paint_Baton_VaultTec",
-      "description": "Enforce the Overseer's vision of peace on to your fellow Vault inhabitants to ensure prosperity, with the Vault-Tec Baton Paint.",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_weapons_paint_baton_vaulttec.avif"
-    },
-    {
-      "id": "S27_camp_machinery_workbench_cannery_vaultteccannery",
-      "page": "",
-      "name": "Vault-Tec Cannery",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_Cannery_VaultTecCannery",
-      "description": "Preserve those delicious meals for your duration in the vault with the Vault-Tec Cannery!  - CAMP ITEMS APPEAR WHILE IN CAMP MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_cannery_vaultteccannery.avif"
-    },
-    {
-      "id": "S27_camp_workbench_chemistry_vaulttecchem",
-      "page": "",
-      "name": "Vault-Tec Chemistry Workstation",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Workbench_Chemistry_VaultTecChem",
-      "description": "To support the future generations of American Chemists, Vault-Tec is proud to present another brilliant bit of engineering - The Vault-Tec Chemistry Station!  Requires the Chemistry Workstation to be learned.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_workbench_chemistry_vaulttecchem.avif"
-    },
-    {
-      "id": "S27_camp_machinery_workbench_cooking_vaultteccook",
-      "page": "",
-      "name": "Vault-Tec Cooking Station",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_Cooking_VaultTecCook",
-      "description": "Bring your entire family out and enjoy a good old-fashioned home-cooked meal! And don't forget your Vault-Tec Cooking Station for that high-quality finish!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_cooking_vaultteccook.avif"
-    },
-    {
-      "id": "S27_camp_machinery_workbench_powerarmor_vaulttecpacraft",
-      "page": "",
-      "name": "Vault-Tec Power Armor Station",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_PowerArmor_VaultTecPACraft",
-      "description": "Take care of your Power Armor the same way as a Vault-Tec Engineer with this Vault-Tec Power Armor Station!  Requires the Power Armor Station Plan to be learned.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_powerarmor_vaulttecpacraft.avif"
-    },
-    {
-      "id": "S27_camp_machinery_workbench_tinkers_vaulttectinker",
-      "page": "",
-      "name": "Vault-Tec Tinker's Workbench",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_Tinkers_VaultTecTinker",
-      "description": "Satisfy that need to get creative with the Vault-Tec Tinker's Workbench!  Requires the Tinker's Workbench to be Learned.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_tinkers_vaulttectinker.avif"
-    },
-    {
-      "id": "S27_camp_collector_vtrollerdogs",
-      "page": "",
-      "name": "Vault-Tec Hot Dog Roller Machine",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Collector_VTRollerDogs",
-      "description": "Hot Dogs! Get 'em while they're hot, dogs!  Generates Hot Dogs.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_collector_vtrollerdogs.avif"
-    },
-    {
-      "id": "S27_camp_utility_plasmacorerecharger_vaultplasma",
-      "page": "",
-      "name": "Vault-Tec Plasma Core Recharger",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Utility_PlasmaCoreRecharger_VaultPlasma",
-      "description": "Revive your nearly depleted plasma cores with the Vault-Tec Plasma Core Recharger!  This item cannot be built inside of a Shelter.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_utility_plasmacorerecharger_vaultplasma.avif"
-    },
-    {
-      "id": "S27_camp_bed_makeshiftbed",
-      "page": "",
+      "id": "S27_P10_makeshift_bed",
+      "page": "10",
       "name": "Makeshift Bed",
-      "cost": 0,
+      "cost": 30,
+      "isFirst": true,
       "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Bed_MakeshiftBed",
-      "description": "Luxury is in the eyes of the beholder. Sweet dreams Wastelander!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_bed_makeshiftbed.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_bed_makeshiftbed.avif",
+      "description": "Luxury is in the eyes of the beholder. Sweet dreams Wastelander!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_camp_furniture_chair_wheelchair_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Wheel Chair",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Furniture_Chair_Wheelchair_VaultTec",
-      "description": "Vault-Tec mobility you can trust. Comfortable, dependable, and designed to keep you moving forward, even when underground.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_furniture_chair_wheelchair_vaulttec.avif"
+      "id": "S27_P10_200_atoms",
+      "page": "10",
+      "name": "200 Atoms",
+      "cost": 35,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
     },
     {
-      "id": "S27_camp_floordecor_cutout_vaultboy_cartwheelvaultboy",
-      "page": "",
-      "name": "Cartwheel Vault Boy Cutout",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_Cutout_VaultBoy_CartwheelVaultBoy",
-      "description": "Take a spin with Vault Boy! This cheerful cutout is always ready to show off some Wasteland acrobatics.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_cutout_vaultboy_cartwheelvaultboy.avif"
-    },
-    {
-      "id": "S27_camp_floordecor_golddeskfan",
-      "page": "",
-      "name": "Gold Desk Fan",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_GoldDeskfan",
-      "description": "Blow a refined air around your C.A.M.P. with this Gold Desk Fan.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_golddeskfan.avif"
-    },
-    {
-      "id": "S27_camp_floordecor_vtstandingflag",
-      "page": "",
-      "name": "Vault-Tec Standing Flag",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_VTStandingFlag",
-      "description": "Reliable, efficient, and always working for you. Now that's Vault-Tec.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_vtstandingflag.avif"
-    },
-    {
-      "id": "S27_camp_floordecor_stein_trophy",
-      "page": "",
-      "name": "Vault-Tec Trophy Stein",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_Stein_Trophy",
-      "description": "A trophy you can drink from, celebrating success with every sip.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_stein_trophy.avif"
-    },
-    {
-      "id": "S27_camp_walldecor_youarespecial_endofseasonart",
-      "page": "",
-      "name": "Framed You're S.P.E.C.I.A.L Wall Art",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_WallDecor_YouAreSPECIAL_EndOfSeasonArt",
-      "description": "Never forget that you're S.P.E.C.I.A.L. with this wall art!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_walldecor_youarespecial_endofseasonart.avif"
-    },
-    {
-      "id": "S27_camp_walldecor_participationcertificate",
-      "page": "",
-      "name": "Participation Certificate",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_WallDecor_ParticipationCertificate",
-      "description": "You showed up. Vault-Tec noticed.  Recognition for effort, participation, and a commitment to the program.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_walldecor_participationcertificate.avif"
-    },
-    {
-      "id": "S27_camp_camppets_radhog_bloodhog",
-      "page": "",
-      "name": "Blood Eagle Radhog",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_CAMPPets_Radhog_Bloodhog",
-      "description": "That's one bloody pig!  - C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_camppets_radhog_bloodhog.avif"
-    },
-    {
-      "id": "S27_camp_display_bobblehead_chess",
-      "page": "",
+      "id": "S27_P10_bobblehead_chessboard_display",
+      "page": "10",
       "name": "Bobblehead Chessboard Display",
-      "cost": 0,
-      "isFirst": true,
+      "cost": 50,
       "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Display_BobbleHead_Chess",
-      "description": "Display your favorite collection of bobbleheads with this Bobblehead Chessboard Display  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_displaycase_bobblehead_chess.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_displaycase_bobblehead_chess.avif",
+      "description": "Display your favorite collection of bobbleheads with this Bobblehead Chessboard Display  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_camp_lights_illuminatedvaultsigns_2",
-      "page": "",
-      "name": "Illuminated Vault Signs Set #2",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Lights_IlluminatedVaultSigns_2",
-      "description": "Make sure visitors don't get lost in your Shelter or C.A.M.P. with these Illuminated Vault Signs.   - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_lights_illuminatedvaultsigns_2.avif"
-    },
-    {
-      "id": "S27_camp_ally_mrmoore",
-      "page": "",
-      "name": "Lite Ally: Mr. Moore",
-      "cost": 0,
+      "id": "S27_P10_mystery_bobblehead_x_3",
+      "page": "10",
+      "name": "Mystery Bobblehead x 3",
+      "cost": 15,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Ally_MrMoore",
-      "description": "Prepare for a better life underground with the help of Mr. Moore!  - ALLIES  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_ally_mrmoore.avif"
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_mysterybobblehead.avif",
+      "tallyCategory": "mystery_bobblehead"
     },
     {
-      "id": "S27_camp_displaycase_overseeraquarium",
-      "page": "",
-      "name": "Overseer's Aquarium Display Case",
-      "cost": 0,
+      "id": "S27_P10_grenade_toss_emote",
+      "page": "10",
+      "name": "Grenade Toss Emote",
+      "cost": 35,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Displaycase_OverseerAquarium",
-      "description": "Decorate the Overseer's office with a collection of large fish!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_displaycase_overseeraquarium.avif"
+      "storefrontEntitlement": "SCORE_S27_ENTM_Emotes_GrenadeToss",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_emotes_misc_grenadetoss.avif",
+      "description": "Fire in the hole!  - UNLOCKS AN EMOTE OPTION. -"
     },
     {
-      "id": "S27_camp_wall_overseerwindow",
-      "page": "",
-      "name": "Overseer's Window Wall",
-      "cost": 0,
+      "id": "S27_P11_overseers_adjudicator_power_armor_paint",
+      "page": "11",
+      "name": "Overseers Adjudicator Power Armor Paint",
+      "cost": 75,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Wall_OverseerWindow",
-      "description": "Oversee the Vault from your office with the Overseer's Window Wall!  Includes new Wall items.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_wall_overseerwindow.avif"
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_PowerArmor_Model_Adjudicator",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_powerarmor_model_adjudicator.avif",
+      "description": "Settle disputes with the Overseers Adjudicator Power Armor Paint!  This is a unique skin that completely alters the appearance of your Power Armor. It can be equipped on all main Power Armors.  - SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -"
     },
     {
-      "id": "S27_displaycase_beersteins_trophycasesteindisplay",
-      "page": "",
-      "name": "Trophy Case Stein Display",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_DisplayCase_BeerSteins_TrophyCaseSteinDisplay",
-      "description": "Put your victories on display. A proper case for every hard-earned stein.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_displaycase_beersteins_trophycasesteindisplay.avif"
+      "id": "S27_P11_vault_tec_trophy_stein",
+      "page": "11",
+      "name": "Vault-Tec Trophy Stein",
+      "cost": 25,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_FloorDecor_Stein_Trophy",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_floordecor_stein_trophy.avif",
+      "description": "A trophy you can drink from, celebrating success with every sip.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_skin_backpack_vtmedal_bronze_flair",
-      "page": "",
-      "name": "Vault-Tec Bronze Medal Backpack Flair",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_Backpack_VTMedal_Bronze_Flair",
-      "description": "Show everybody you're #3 with the Vault-Tec Bronze Medal Backpack Flair.  - SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_backpack_vtmedal_bronze_flair.avif"
-    },
-    {
-      "id": "S27_skin_backpack_vtmedal_gold_flair",
-      "page": "",
+      "id": "S27_P11_vault_tec_gold_medal_backpack_flair",
+      "page": "11",
       "name": "Vault-Tec Gold Medal Backpack Flair",
-      "cost": 0,
+      "cost": 20,
       "isFirst": true,
       "storefrontEntitlement": "SCORE_S27_ENTM_Skin_Backpack_VTMedal_Gold_Flair",
-      "description": "Show everybody you're #1 with the Vault-Tec Gold Medal Backpack Flair.  - SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_backpack_vtmedal_gold_flair.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_backpack_vtmedal_gold_flair.avif",
+      "description": "Show everybody you're #1 with the Vault-Tec Gold Medal Backpack Flair.  - SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -"
     },
     {
-      "id": "S27_skin_armorskin_jetpack_vaulttecjp",
-      "page": "",
-      "name": "Vault-Tec Jetpack",
-      "cost": 0,
+      "id": "S27_P11_player_icon_lawn_flamingo",
+      "page": "11",
+      "name": "Player Icon: Lawn Flamingo",
+      "cost": 20,
       "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_ArmorSkin_Jetpack_VaultTecJP",
-      "description": "Fly yourself straight into the vault with the Vault-Tec Jetpack!  (Requires the Jetpack Plan for the Secret Service armor, Civil Engineer armor, or the Brotherhood Recon armor to be learned.)  This item is a mod for your armor and can be applied to the Chest Piece of the Secret Service armor,Civil Engineer armor, or the Brotherhood Recon armor.  - SKIN IS CRAFTABLE AT ARMOR STATIONS. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_armorskin_jetpack_vaulttecjp.avif"
+      "kind": "playerIcon",
+      "value": "Lawn Flamingo",
+      "storefrontEntitlement": "SCORE_S27_ENTM_PlayerIcon_LawnFlamingo",
+      "imageUrl": "/wp-content/uploads/guide-images/atom-shop/player-icons/score_s27_playericon_lawnflamingo.avif",
+      "description": "Plastic birds that double as a unit of measurement.  - UNLOCKS A PLAYER ICON. -",
+      "tallyCategory": "player_icon"
     },
     {
-      "id": "S27_camp_defense_turret_vaultturret",
-      "page": "",
-      "name": "Vault-Tec Machine Gun Turret Set",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Defense_Turret_VaultTurret",
-      "description": "Protect the Vault with the Vault-Tec Machine Gun Turret Set!  Includes paint for the Machine Gun and Heavy Machine Gun turrets.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_defense_turret_vaultturret.avif"
-    },
-    {
-      "id": "S27_skin_weaponmodel_bow_vaulttec",
-      "page": "",
-      "name": "Vault-Tec Paint (Bow)",
-      "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponModel_Bow_VaultTec",
-      "description": "Vault-Tec delivers precision you can trust. Silent, efficient, and carefully calibrated for optimal results.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponmodel_bow_vaulttec.avif"
-    },
-    {
-      "id": "S27_skin_weaponmodel_compoundbow_vaulttec",
-      "page": "",
+      "id": "S27_P11_vault_tec_paint_compound_bow",
+      "page": "11",
       "name": "Vault-Tec Paint (Compound Bow)",
-      "cost": 0,
-      "isFirst": true,
+      "cost": 35,
       "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponModel_CompoundBow_VaultTec",
-      "description": "Vault-Tec leaves a heavy impact on those who catch a stray from it's officially branded Vault-Tec Compound Bow.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponmodel_compoundbow_vaulttec.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponmodel_compoundbow_vaulttec.avif",
+      "description": "Vault-Tec leaves a heavy impact on those who catch a stray from it's officially branded Vault-Tec Compound Bow.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -"
     },
     {
-      "id": "S27_camp_camppets_cat_vt_robopaw",
-      "page": "",
-      "name": "Vault-Tec RoboPaw Steel Cat",
-      "cost": 0,
-      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_CAMPPets_Cat_VT_RoboPaw",
-      "description": "Meet your new Vault-Tec approved companion. Independent, observant, and engineered for optimal companionship.  - C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_camppets_cat_vt_robopaw.avif"
+      "id": "S27_P11_200_atoms",
+      "page": "11",
+      "name": "200 Atoms",
+      "cost": 35,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
     },
     {
-      "id": "S27_camp_camppets_dog_vt_robopaw",
-      "page": "",
+      "id": "S27_P11_vault_tec_robopaw_steel_dog",
+      "page": "11",
       "name": "Vault-Tec RoboPaw Steel Dog",
-      "cost": 0,
+      "cost": 50,
       "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_CAMPPets_Dog_VT_RoboPaw",
-      "description": "Man's best friend engineered by the best Vault-Tec has to offer. Loyal, reliable, and engineered for optimal companionship.  - C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_camppets_dog_vt_robopaw.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_camppets_dog_vt_robopaw.avif",
+      "description": "Man's best friend engineered by the best Vault-Tec has to offer. Loyal, reliable, and engineered for optimal companionship.  - C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_skin_backpack_vtmedal_silver_flair",
-      "page": "",
-      "name": "Vault-Tec Silver Medal Backpack Flair",
+      "id": "S27_P11_framed_you_re_s_p_e_c_i_a_l_wall_art",
+      "page": "11",
+      "name": "Framed You're S.P.E.C.I.A.L Wall Art",
       "cost": 0,
-      "isFirst": true,
-      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_Backpack_VTMedal_Silver_Flair",
-      "description": "Show everybody you're #2 with the Vault-Tec Silver Medal Backpack Flair.  - SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_backpack_vtmedal_silver_flair.avif"
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_WallDecor_YouAreSPECIAL_EndOfSeasonArt",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_walldecor_youarespecial_endofseasonart.avif",
+      "description": "Never forget that you're S.P.E.C.I.A.L. with this wall art!  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
     },
     {
-      "id": "S27_special_photomode_logo_marquee",
-      "page": "",
+      "id": "S27_P11_lunchbox_x_5",
+      "page": "11",
+      "name": "Lunchbox x 5",
+      "cost": 15,
+      "isFirst": true,
+      "imageUrl": "/wp-content/uploads/season_images/utility/atx_store_lunchbox001.avif",
+      "tallyCategory": "lunchbox"
+    },
+    {
+      "id": "S27_P11_vault_tec_robopaw_steel_cat",
+      "page": "11",
+      "name": "Vault-Tec RoboPaw Steel Cat",
+      "cost": 50,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_CAMPPets_Cat_VT_RoboPaw",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_camppets_cat_vt_robopaw.avif",
+      "description": "Meet your new Vault-Tec approved companion. Independent, observant, and engineered for optimal companionship.  - C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_PB1_vault_tec_paint_cremator",
+      "page": "B1",
+      "name": "Vault-Tec Paint (Cremator)",
+      "cost": 160,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_Cremator_VaultTec",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_cremator_vaulttec.avif",
+      "description": "Bring Vault-Tec warmth to the Wasteland. Preferably from a distance.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES."
+    },
+    {
+      "id": "S27_PB1_vault_tec_cannery",
+      "page": "B1",
+      "name": "Vault-Tec Cannery",
+      "cost": 175,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Machinery_Workbench_Cannery_VaultTecCannery",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_machinery_workbench_cannery_vaultteccannery.avif",
+      "description": "Preserve those delicious meals for your duration in the vault with the Vault-Tec Cannery!  - CAMP ITEMS APPEAR WHILE IN CAMP MODE. -"
+    },
+    {
+      "id": "S27_PB1_vault_tec_training_center",
+      "page": "B1",
+      "name": "Vault-Tec Training Center",
+      "cost": 400
+    },
+    {
+      "id": "S27_PB1_you_are_s_p_e_c_i_a_l_photomode_logo",
+      "page": "B1",
       "name": "You are S.P.E.C.I.A.L. Photomode Logo",
-      "cost": 0,
-      "isFirst": true,
+      "cost": 60,
       "storefrontEntitlement": "SCORE_S27_ENTM_Special_Photomode_Logo_Marquee",
-      "description": "You are S.P.E.C.I.A.L.! Capture the moment and show Appalachia what makes you special.  - UNLOCKS A PHOTOMODE FRAME. -",
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_special_photomode_logo_marquee.avif"
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_special_photomode_logo_marquee.avif",
+      "description": "You are S.P.E.C.I.A.L.! Capture the moment and show Appalachia what makes you special.  - UNLOCKS A PHOTOMODE FRAME. -"
+    },
+    {
+      "id": "S27_PB1_raider_paint_railway_rifle",
+      "page": "B1",
+      "name": "Raider Paint (Railway Rifle)",
+      "cost": 140,
+      "storefrontEntitlement": "SCORE_S27_ENTM_Skin_WeaponSkin_RailwayRifle_Raider",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_skin_weaponskin_railwayrifle_raider.avif",
+      "description": "Launch spikes from a rifle that looks as ruthless as the damage it does.  - SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -"
+    },
+    {
+      "id": "S27_PB1_c_a_m_p_title_suffix_coliseum",
+      "page": "B1",
+      "name": "C.A.M.P. Title Suffix: \"Coliseum\"",
+      "cost": 60,
+      "kind": "campTitleSuffix",
+      "value": "Coliseum",
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMPTitles_Suffix_Coliseum",
+      "imageUrl": "/wp-content/uploads/guide-images/titles/titles-camp/score_s27_camptitles_suffix_coliseum.avif",
+      "description": "Unlocks the C.A.M.P. Title Suffix \"Coliseum\".  - C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP -",
+      "tallyCategory": "camp_player_title"
+    },
+    {
+      "id": "S27_PB1_vault_tec_plasma_core_recharger",
+      "page": "B1",
+      "name": "Vault-Tec Plasma Core Recharger",
+      "cost": 180,
+      "storefrontEntitlement": "SCORE_S27_ENTM_CAMP_Utility_PlasmaCoreRecharger_VaultPlasma",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_utility_plasmacorerecharger_vaultplasma.avif",
+      "description": "Revive your nearly depleted plasma cores with the Vault-Tec Plasma Core Recharger!  This item cannot be built inside of a Shelter.  - C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+    },
+    {
+      "id": "S27_PB1_200_atoms",
+      "page": "B1",
+      "name": "200 Atoms",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_PB2_stamps_x_10",
+      "page": "B2",
+      "name": "Stamps x 10",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_stamps.avif",
+      "tallyCategory": "stamps"
+    },
+    {
+      "id": "S27_PB2_gold_bullion_x_100",
+      "page": "B2",
+      "name": "Gold Bullion x 100",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_bullion.avif",
+      "tallyCategory": "gold_bullion"
+    },
+    {
+      "id": "S27_PB2_lunchbox_x_5",
+      "page": "B2",
+      "name": "Lunchbox x 5",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/atx_store_lunchbox001.avif",
+      "tallyCategory": "lunchbox"
+    },
+    {
+      "id": "S27_PB2_superb_bait_x_5",
+      "page": "B2",
+      "name": "Superb Bait x 5",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_superbait.avif",
+      "tallyCategory": "superb_bait"
+    },
+    {
+      "id": "S27_PB2_legendary_module_x_10",
+      "page": "B2",
+      "name": "Legendary Module x 10",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_game_legendarymodule.avif",
+      "tallyCategory": "legendary_module"
+    },
+    {
+      "id": "S27_PB2_s_c_o_r_e_booster_x_3",
+      "page": "B2",
+      "name": "S.C.O.R.E. Booster x 3",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_scorebooster.avif",
+      "tallyCategory": "score_booster"
+    },
+    {
+      "id": "S27_PB2_100_atoms",
+      "page": "B2",
+      "name": "100 Atoms",
+      "cost": 250,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_atoms.avif",
+      "tallyCategory": "atoms"
+    },
+    {
+      "id": "S27_PB2_mystery_bobblehead_x_3",
+      "page": "B2",
+      "name": "Mystery Bobblehead x 3",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_utility_mysterybobblehead.avif",
+      "tallyCategory": "mystery_bobblehead"
+    },
+    {
+      "id": "S27_PB2_caps_x_5000",
+      "page": "B2",
+      "name": "Caps x 5000",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_caps.avif",
+      "tallyCategory": "caps"
+    },
+    {
+      "id": "S27_PB2_perk_coin_x_25",
+      "page": "B2",
+      "name": "Perk Coin x 25",
+      "cost": 75,
+      "imageUrl": "/wp-content/uploads/season_images/utility/score_currency_perkcoin.avif",
+      "tallyCategory": "perk_coins"
+    }
+  ],
+  "layout": "pages",
+  "pages": [
+    {
+      "page": "1",
+      "unlockRank": 0
+    },
+    {
+      "page": "2",
+      "unlockRank": 10
+    },
+    {
+      "page": "3",
+      "unlockRank": 18
+    },
+    {
+      "page": "4",
+      "unlockRank": 24
+    },
+    {
+      "page": "5",
+      "unlockRank": 34
+    },
+    {
+      "page": "6",
+      "unlockRank": 41
+    },
+    {
+      "page": "7",
+      "unlockRank": 48
+    },
+    {
+      "page": "8",
+      "unlockRank": 58
+    },
+    {
+      "page": "9",
+      "unlockRank": 69
+    },
+    {
+      "page": "10",
+      "unlockRank": 79
+    },
+    {
+      "page": "11",
+      "unlockRank": 92
+    },
+    {
+      "page": "B1",
+      "unlockRank": 100
+    },
+    {
+      "page": "B2",
+      "unlockRank": 150
     }
   ]
 }

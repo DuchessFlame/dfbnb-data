@@ -74,6 +74,14 @@ jobs:
           print(f"Seasons in master TSV: {len(tsv_seasons)} "
                 f"(S{min(tsv_seasons)}-S{max(tsv_seasons)})")
 
+          # A season with a legacy re-run (tsv/legacy_seasons.tsv) has a second,
+          # ticket-priced board on top of its old rank board: those rows carry a
+          # page on purpose (apply_legacy_rerun_board.py). 2 Dec 2026: this check
+          # failed every run once Season 4's re-run board went in, so nothing
+          # new (Season 27) was ever published.
+          allj0 = json.loads((dist / "all_seasons.json").read_text(encoding="utf-8"))
+          rerun_seasons = {l.get("number") for l in (allj0.get("legacy") or [])}
+
           problems = []
           for n in sorted(tsv_seasons):
               p = dist / f"season_tickets_s{n}.json"
@@ -117,7 +125,7 @@ jobs:
               layout = d.get("layout")
               ranked = sum(1 for i in items if isinstance(i.get("rank"), int))
               paged = sum(1 for i in items if str(i.get("page") or "").strip())
-              if layout == "rank" and paged:
+              if layout == "rank" and paged and n not in rerun_seasons:
                   problems.append(f"S{n}: layout=rank but {paged} items still carry a page")
               if layout == "pages" and ranked:
                   problems.append(f"S{n}: layout=pages but {ranked} items carry a rank")

@@ -37,7 +37,8 @@ $ErrorActionPreference = "Stop"
 # Images live in Guides and Stuff\.Season Images (moved out of json\uploads\fo76\season_images, Oct 2026).
 #   Season N rewards: .Season Images\Season N - <name>\Season N - Reward Images  (or .Season Images\Season N - Reward Images)
 #   utility:          .Season Images\Utility
-$seasonRoot = "C:\Users\Duche\OneDrive\Guides and Stuff\.Season Images"
+# 2 Dec 2026: the profile folder differs between laptops (Duche on Sally, khickson on the bot laptop).
+$seasonRoot = Join-Path $env:USERPROFILE "OneDrive\Guides and Stuff\.Season Images"
 $localBase = $seasonRoot
 $remoteBase = "/wp-content/uploads/season_images"
 

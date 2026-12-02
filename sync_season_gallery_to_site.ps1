@@ -33,7 +33,8 @@ param(
 $ErrorActionPreference = "Stop"
 
 # Gallery AVIFs live in Guides and Stuff\.Season Images\Season N - <name>\AVIF (moved Oct 2026).
-$seasonRoot = "C:\Users\Duche\OneDrive\Guides and Stuff\.Season Images"
+# 2 Dec 2026: the profile folder differs between laptops (Duche on Sally, khickson on the bot laptop).
+$seasonRoot = Join-Path $env:USERPROFILE "OneDrive\Guides and Stuff\.Season Images"
 $sf = Get-ChildItem -LiteralPath $seasonRoot -Directory | Where-Object { $_.Name -like "Season $Season - *" -and (Test-Path -LiteralPath (Join-Path $_.FullName "AVIF")) } | Select-Object -First 1
 if ($sf) { $local = Join-Path $sf.FullName "AVIF" } else { $local = Join-Path $seasonRoot "Season $Season - <not found>\AVIF" }
 $remote = "/wp-content/uploads/season_images/season-$Season/AVIF"
