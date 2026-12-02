@@ -124,7 +124,10 @@ RX_COND_ENTM = re.compile(r"HasEntitlement\(.*?\[ENTM:([0-9A-Fa-f]{8})\]")
 # at least July 2026). Those are reported in their own "cut but not zzz'd" section,
 # never as a plan bug — the plan was retired, not broken. Only plans with no
 # other way in are reported; a parked copy of a plan that drops elsewhere is skipped.
-RX_PARKED = re.compile(r"backlog|(^|_)temp(_|$)|unused|placeholder", re.I)
+# pts_?locker: LLC_PTS_Locker_* are the test-server lockers the devs fill to try
+# new items. A plan held only there is test content, not a broken route
+# (Duchess, 2 Dec 2026), so it is parked like a backlog list, never "bugged".
+RX_PARKED = re.compile(r"backlog|(^|_)temp(_|$)|unused|placeholder|pts_?locker", re.I)
 # A route whose lists top out at a list with no references at all: no vendor
 # chest, quest reward, NPC, container or placed object rolls it (see
 # route_dead_reasons for the Oct 2026 cases that settled this).
@@ -1226,8 +1229,12 @@ def apply_plan_status(s, items, status, master_path):
     # the Duchess's `bugged` calls the checks didn't catch, then every tradeable plan
     # with no source nobody has looked at yet (plan_learn_routes sets
     # status_checked: false on those)
+    # held only by a parked list (backlog, PTS test locker): not "no source",
+    # it is parked content — listed under parked_lists, never as bugged
+    parked_ids = set().union(*[set(v) for v in getattr(s, "parked", {}).values()]) \
+        if getattr(s, "parked", None) else set()
     for fid, row in sorted(rows.items()):
-        if fid in have:
+        if fid in have or fid in parked_ids:
             continue
         st = (status.get(fid) or {}).get("status")
         no_src = not row.get("obtain_routes") and not row.get("obtain_unlocks") and not row.get("cut")
@@ -1312,7 +1319,10 @@ def main(argv=None):
         ok = all(strong) if it["severity"] == "unobtainable" else any(strong)
         it["confidence"] = "strong" if ok else "check"
     parked = [{"list": s.rec(fid, s.lvli[fid]["edid"], "LVLI"),
-               "source": s.label(s.lvli[fid]["edid"]),
+               # the test-server lockers read as what they are, not as a source name
+               "source": ("PTS test locker"
+                          if re.search(r"pts_?locker", s.lvli[fid]["edid"], re.I)
+                          else s.label(s.lvli[fid]["edid"])),
                "plans": sorted((s.books[b]["full"] or s.books[b]["edid"]) for b in bs)}
               for fid, bs in sorted(s.parked.items())]
     # Cut content is not a bug (Duchess, 21 Oct 2026): a plan whose only
@@ -1360,10 +1370,12 @@ def main(argv=None):
     # fix records the BOOK export it was found on; an earlier fix is carried
     # over only while the newest export is still that same one.
     cur_export = s.files.get("BOOK") or ""
+    # parked (backlog / PTS test locker) rows didn't get fixed, they moved
+    _parked_ids = set().union(*[set(v) for v in s.parked.values()]) if getattr(s, "parked", None) else set()
     fixed = [{"id": i, "name": o["name"], "fixed_on": today, "export": cur_export}
              for i, o in prev_items.items()
              if i not in cur_ids and i not in {h["id"] for h in hidden} and i not in moved_cut
-             and i not in moved_status]
+             and i not in moved_status and i not in _parked_ids]
     prev_fixed = prev.get("fixed", [])
     # entries written before `export` existed: keep only the latest batch
     # (fixes within 7 days of the newest one), which is this update's

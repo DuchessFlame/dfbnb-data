@@ -28,8 +28,8 @@ PRECEDENCE (first match wins — claude/one-source-plan-states-plan.md)
   3. learnt automatically (a quest teaches the recipe, or known by default)
   4. spare / duplicate / unused copy (cut)
   5. a bug check found it (bugged, with severity)
-  6. no source and no call                         (not_checked)
-  7. only source is a parked / unused list, no call (decide)
+  6. only source is a parked / unused list, no call (decide) — backlog lists, PTS test lockers
+  7. no source and no call                         (not_checked)
   8. otherwise live
 
 STATES  live · bugged · not_checked · unreleased · decide · learnt · legacy · cut
@@ -143,13 +143,15 @@ def decide_row(it, call, bug, parked_names):
         if bug.get("status") == "not_checked":
             return "not_checked", "no source found yet — not checked", "build_bugged_plans_json", ""
         return "bugged", b0.get("title") or "bugged", "build_bugged_plans_json: " + (b0.get("kind") or "check"), ""
-    # 6. no source, no call
+    # 6. only on a parked / unused list (backlog lists, the PTS test lockers).
+    #    Checked BEFORE the plain no-source test: it is the more specific answer
+    #    (2 Dec 2026 — the PTS locker plans were landing in Not Checked Yet).
+    if not has_source(it) and name in parked_names:
+        return "decide", "only on a list nothing in the game uses", "build_bugged_plans_json: parked list", parked_names[name]
+    # 7. no source, no call
     if not has_source(it) and not it.get("recipe_only") and it.get("tradeable") is not False \
             and it.get("status_checked") is False:
         return "not_checked", "no source found yet — not checked", "plan_learn_routes", ""
-    # 7. only on a parked / unused list
-    if not has_source(it) and name in parked_names:
-        return "decide", "only on a list nothing in the game uses", "build_bugged_plans_json: parked list", parked_names[name]
     return "live", "", "", ""
 
 
