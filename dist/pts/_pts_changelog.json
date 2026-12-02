@@ -729,6 +729,12 @@
     "apparel_formids.json": {
       "structural_change": true
     },
+    "atom_shop.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
     "axolotl-rotations.json": {
       "structural_change": true
     },
@@ -21055,6 +21061,12 @@
       "removed": [],
       "changed": []
     },
+    "farming_spawns/bubblegum_spawns.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
     "farming_spawns/canned-coffee_spawns.json": {
       "structural_change": true
     },
@@ -21076,10 +21088,19 @@
     "farming_spawns/chems-bufftats_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/chems-calmex_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/chems-carnivore-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-chameleon-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-daddy-o_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-bird-bones-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-detoxing-salve_spawns.json": {
@@ -21095,6 +21116,9 @@
       "structural_change": true
     },
     "farming_spawns/chems-empath-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-fury_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-glowing-blood-pack_spawns.json": {
@@ -21125,6 +21149,9 @@
       "structural_change": true
     },
     "farming_spawns/chems-orange-mentats_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-overdrive_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-plague-walker-serum_spawns.json": {
@@ -21190,6 +21217,12 @@
     "farming_spawns/cotton-candy-bites_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/cram_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/dandy-boy-apples_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/deathclaw-egg_spawns.json": {
       "structural_change": true
     },
@@ -21248,6 +21281,9 @@
       "structural_change": true
     },
     "farming_spawns/sugar-bombs_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/yum-yum-deviled-eggs_spawns.json": {
       "structural_change": true
     },
     "fishing.json": {
@@ -21412,6 +21448,62 @@
     },
     "perk_cards.pts.json": {
       "structural_change": true
+    },
+    "pet-apparel.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "key": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_BraidedCatCollar",
+          "label": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_BraidedCatCollar",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_BraidedDogCollar",
+          "label": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_BraidedDogCollar",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_StarNoseRing",
+          "label": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_StarNoseRing",
+          "fields": [
+            "imageUrl"
+          ]
+        }
+      ]
+    },
+    "pet-furniture.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Cat_CatBirdBath",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Cat_CatBirdBath",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Dog_DogBath",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Dog_DogBath",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath",
+          "fields": [
+            "imageUrl"
+          ]
+        }
+      ]
     },
     "pets.json": {
       "key": "edid",
@@ -23845,8 +23937,7 @@
           "label": "Plan: Medium Supply Crate",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -24083,8 +24174,7 @@
           "label": "Plan: Ring of Fire Pit",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -24124,8 +24214,7 @@
           "label": "Plan: Wasteland Loveseat",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -24133,8 +24222,7 @@
           "label": "Plan: Antler Chandelier",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -25519,8 +25607,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Blue",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -25544,7 +25631,8 @@
           "label": "Plan: Pint-Sized Slasher Hat - Orange",
           "fields": [
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -35673,9 +35761,6 @@
       "changed": []
     },
     "world_pet_challenges.json": {
-      "structural_change": true
-    },
-    "world_pet_rewards.json": {
       "structural_change": true
     },
     "world_pet_types.json": {
