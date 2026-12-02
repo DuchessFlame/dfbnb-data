@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-01T09:08:13Z",
+ "generated": "2026-12-02T01:36:02Z",
  "channel": "pts",
  "count": 151,
  "builds": [
@@ -93,14 +93,18 @@
    "label": "Oct 2026"
   },
   {
+   "key": "2026-12",
+   "label": "Dec 2026"
+  },
+  {
    "key": "live",
    "label": "PTS"
   }
  ],
  "sources": {
-  "kywd": "KYWD_Export_November_2026_Refs.tsv",
-  "omodProps": "OMOD_Export_November_2026_Properties.tsv",
-  "curv": "CURV_Export_November_2026_CURV.tsv"
+  "kywd": "KYWD_Export_December_2026_Refs.tsv",
+  "omodProps": "OMOD_Export_December_2026_Properties.tsv",
+  "curv": "CURV_Export_December_2026_CURV.tsv"
  },
  "mods": [
   {
@@ -1651,6 +1655,11 @@
      "b": "2025-07",
      "when": "Jul 2025",
      "what": "Top damage bonus raised from +95% to +130%"
+    },
+    {
+     "b": "2026-12",
+     "when": "Dec 2026",
+     "what": "Values changed"
     }
    ],
    "first": "2020-04",
@@ -1666,11 +1675,14 @@
    ],
    "desc": [
     {
-     "to": [],
-     "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 15% Health or below. Pieces stack (about 41% less with all 5 pieces)."
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Grants up to 10% Damage Reduction at lower Health Percent"
     }
    ],
-   "descSource": "written",
+   "descSource": "game",
    "abbr": {
     "codes": [
      "B",
@@ -1733,6 +1745,11 @@
      "b": "2026-03",
      "when": "Mar 2026",
      "what": "Reworked: now up to 10% less damage for each piece worn at low Health, instead of up to +35 Damage and Energy Resistance"
+    },
+    {
+     "b": "2026-12",
+     "when": "Dec 2026",
+     "what": "Values changed"
     }
    ],
    "first": "2020-04",
@@ -8862,12 +8879,12 @@
    "uniques": [],
    "history": [
     {
-     "b": "live",
-     "when": "PTS",
+     "b": "2026-12",
+     "when": "Dec 2026",
      "what": "Added"
     }
    ],
-   "first": "live",
+   "first": "2026-12",
    "oldNames": []
   },
   {
