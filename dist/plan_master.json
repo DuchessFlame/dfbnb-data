@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-01T21:16:48.687136+00:00",
+  "generated": "2026-12-02T00:01:28.308743+00:00",
   "count": 4575,
   "source_files": {
     "WEAP": "WEAP_Export_December_2026_Base.tsv",
@@ -1038839,7 +1038839,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1038853,7 +1038852,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1039341,7 +1039339,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1039355,7 +1039352,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1039450,7 +1039446,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1039464,7 +1039459,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1091472,7 +1091466,7 @@
       "weapon_role": "base",
       "weapon_group": "Ultracite Terror Sword",
       "weapon_group_key": "ultracite-terror-sword",
-      "weapon_group_solo": true
+      "weapon_group_solo": false
     },
     {
       "kind": "plan",
@@ -1112373,7 +1112367,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1112387,7 +1112380,6 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
-          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1177417,7 +1177409,7 @@
       "weapon_role": "base",
       "weapon_group": "V63 Zweihaender",
       "weapon_group_key": "v63-zweihaender",
-      "weapon_group_solo": true
+      "weapon_group_solo": false
     },
     {
       "kind": "plan",
@@ -1203708,9 +1203700,7 @@
       "obtain": "Not a plan — Camden Whacker is a unique version of the Commie Whacker. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
       "category_label": "Unique weapon (no plan)",
       "obtain_routes": [],
-      "obtain_unlocks": [
-        "Drops from: Prize terminal (spend Mr. Fuzzy Tokens) — earned from Daily: Dross Toss, Daily: Lucky Mucker, Daily: Mistaken Identity, Daily: The Chow Line — 100.0000%."
-      ],
+      "obtain_unlocks": [],
       "plan_item": null,
       "cobj": null,
       "cnam": {
@@ -1203729,23 +1203719,8 @@
       "changes": [],
       "plan_page": "weapon",
       "plan_page_group": null,
-      "drop_conditions": [
-        {
-          "route": "Events & Activities",
-          "conditions": [],
-          "checked": true
-        }
-      ],
-      "source_tag": "Events",
-      "obtain_ledger": [
-        {
-          "label": "Events & Activities",
-          "unlocks": [
-            0
-          ],
-          "drop": "N/A"
-        }
-      ],
+      "unreleased": true,
+      "obtain_ledger": [],
       "weapon_role": "unique",
       "weapon_group": "Commie Whacker",
       "weapon_group_key": "commie-whacker",
@@ -1203885,6 +1203860,46 @@
       "brand": "df",
       "type": "weapon",
       "unique_version": true,
+      "id": "UNIQ_CORPSE_STACKER",
+      "name": "Corpse Stacker",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — Corpse Stacker is a unique version of the base weapon. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "0094E88A",
+        "edid": "mod_Custom_CorpseStacker",
+        "sig": "WEAP"
+      },
+      "unique_base": "base weapon",
+      "unique_effect": "[TODO] +1% Weakpoint Damage per Killstreak (Max 10) (not confirmed in the game files)",
+      "desc": "[TODO] +1% Weakpoint Damage per Killstreak (Max 10) (not confirmed in the game files)",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "unreleased": true,
+      "obtain_ledger": [],
+      "weapon_role": "unique",
+      "weapon_group": "Corpse Stacker",
+      "weapon_group_key": "corpse-stacker",
+      "weapon_group_solo": true
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
       "id": "UNIQ_COSMIC_KNIFE_SUPER_HEATED",
       "name": "Cosmic Knife Super-Heated",
       "has_image_box": true,
@@ -1204008,6 +1204023,46 @@
       "weapon_group": "M79 Grenade Launcher",
       "weapon_group_key": "m79-grenade-launcher",
       "weapon_group_solo": false
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
+      "id": "UNIQ_CRYBABY",
+      "name": "Crybaby",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — Crybaby is a unique version of the base weapon. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "0094E888",
+        "edid": "mod_Custom_Crybaby",
+        "sig": "WEAP"
+      },
+      "unique_base": "base weapon",
+      "unique_effect": "[TODO] Crippling a Target Grants 50% Damage Reduction for 5 Seconds (not confirmed in the game files)",
+      "desc": "[TODO] Crippling a Target Grants 50% Damage Reduction for 5 Seconds (not confirmed in the game files)",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "unreleased": true,
+      "obtain_ledger": [],
+      "weapon_role": "unique",
+      "weapon_group": "Crybaby",
+      "weapon_group_key": "crybaby",
+      "weapon_group_solo": true
     },
     {
       "kind": "plan",
@@ -1204144,7 +1204199,7 @@
       "category_label": "Unique weapon (no plan)",
       "obtain_routes": [],
       "obtain_unlocks": [
-        "Drops from: Opening a Crafted Dusty Mole Miner Pail — 0.3429%, Opening a Crafted Mole Miner Pail — 1.0286%, Opening a Crafted Ornate Mole Miner Pail — 1.3714%, Opening a Dusty Mole Miner Pail — 0.1714%, Opening a Mole Miner Pail — 0.6857%, Opening an Ornate Mole Miner Pail — 1.0286%."
+        "Drops from: Opening a Crafted Mole Miner Pail — 1.0286%, Opening a Crafted Mole Miner Pail - Dusty — 0.3429% – 1.0286%, Opening a Crafted Mole Miner Pail - Ornate — 1.3714%, Opening a Dusty Mole Miner Pail — 0.1714%, Opening a Mole Miner Pail — 0.6857%, Opening an Ornate Mole Miner Pail — 1.0286%."
       ],
       "plan_item": null,
       "cobj": null,
@@ -1204321,7 +1204376,7 @@
       "category_label": "Unique weapon (no plan)",
       "obtain_routes": [],
       "obtain_unlocks": [
-        "Drops from: Opening a Crafted Dusty Mole Miner Pail — 0.3429%, Opening a Crafted Mole Miner Pail — 1.0286%, Opening a Crafted Ornate Mole Miner Pail — 1.3714%, Opening a Dusty Mole Miner Pail — 0.1714%, Opening a Mole Miner Pail — 0.6857%, Opening an Ornate Mole Miner Pail — 1.0286%."
+        "Drops from: Opening a Crafted Mole Miner Pail — 1.0286%, Opening a Crafted Mole Miner Pail - Dusty — 0.3429% – 1.0286%, Opening a Crafted Mole Miner Pail - Ornate — 1.3714%, Opening a Dusty Mole Miner Pail — 0.1714%, Opening a Mole Miner Pail — 0.6857%, Opening an Ornate Mole Miner Pail — 1.0286%."
       ],
       "plan_item": null,
       "cobj": null,
@@ -1204439,7 +1204494,7 @@
       "category_label": "Unique weapon (no plan)",
       "obtain_routes": [],
       "obtain_unlocks": [
-        "Drops from: Opening a Crafted Dusty Mole Miner Pail — 0.3429%, Opening a Crafted Mole Miner Pail — 1.0286%, Opening a Crafted Ornate Mole Miner Pail — 1.3714%, Opening a Dusty Mole Miner Pail — 0.1714%, Opening a Mole Miner Pail — 0.6857%, Opening an Ornate Mole Miner Pail — 1.0286%."
+        "Drops from: Opening a Crafted Mole Miner Pail — 1.0286%, Opening a Crafted Mole Miner Pail - Dusty — 0.3429% – 1.0286%, Opening a Crafted Mole Miner Pail - Ornate — 1.3714%, Opening a Dusty Mole Miner Pail — 0.1714%, Opening a Mole Miner Pail — 0.6857%, Opening an Ornate Mole Miner Pail — 1.0286%."
       ],
       "plan_item": null,
       "cobj": null,
@@ -1204550,6 +1204605,46 @@
       "weapon_group": "Fat Man",
       "weapon_group_key": "fat-man",
       "weapon_group_solo": false
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
+      "id": "UNIQ_DEEP_BREATH",
+      "name": "Deep Breath",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — Deep Breath is a unique version of the base weapon. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "0094E88C",
+        "edid": "mod_Custom_DeepBreath",
+        "sig": "WEAP"
+      },
+      "unique_base": "base weapon",
+      "unique_effect": "[TODO] Charging Drain AP for up to 100% More Damage (not confirmed in the game files)",
+      "desc": "[TODO] Charging Drain AP for up to 100% More Damage (not confirmed in the game files)",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "unreleased": true,
+      "obtain_ledger": [],
+      "weapon_role": "unique",
+      "weapon_group": "Deep Breath",
+      "weapon_group_key": "deep-breath",
+      "weapon_group_solo": true
     },
     {
       "kind": "plan",
@@ -1204829,8 +1204924,8 @@
         "sig": "WEAP"
       },
       "unique_base": "Minigun",
-      "unique_effect": "+5 Max Bullet Storm Stacks While Under 25% HP",
-      "desc": "+5 Max Bullet Storm Stacks While Under 25% HP",
+      "unique_effect": "+5 Max Bullet Storm Stacks While Under 20% HP",
+      "desc": "+5 Max Bullet Storm Stacks While Under 20% HP",
       "tradeable": true,
       "stops_dropping": null,
       "effects": null,
@@ -1205670,6 +1205765,46 @@
       "brand": "df",
       "type": "weapon",
       "unique_version": true,
+      "id": "UNIQ_MR_LACERATOR",
+      "name": "Mr. Lacerator",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — Mr. Lacerator is a unique version of the base weapon. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "0094CE31",
+        "edid": "mod_Custom_MrLacerator",
+        "sig": "WEAP"
+      },
+      "unique_base": "base weapon",
+      "unique_effect": "[TODO] Gain +1% Damage Reduction per Onslaught Stack (not confirmed in the game files)",
+      "desc": "[TODO] Gain +1% Damage Reduction per Onslaught Stack (not confirmed in the game files)",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "unreleased": true,
+      "obtain_ledger": [],
+      "weapon_role": "unique",
+      "weapon_group": "Mr. Lacerator",
+      "weapon_group_key": "mr-lacerator",
+      "weapon_group_solo": true
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
       "id": "UNIQ_NAILER",
       "name": "Nailer",
       "has_image_box": true,
@@ -1205878,8 +1206013,8 @@
         "sig": "WEAP"
       },
       "unique_base": "Bear Arm",
-      "unique_effect": "+30% More Damage Blocked (the game files say: percent blocked +15%)",
-      "desc": "+30% More Damage Blocked (the game files say: percent blocked +15%)",
+      "unique_effect": "+30% More Damage Blocked",
+      "desc": "+30% More Damage Blocked",
       "tradeable": true,
       "stops_dropping": null,
       "effects": null,
@@ -1207015,6 +1207150,46 @@
       "brand": "df",
       "type": "weapon",
       "unique_version": true,
+      "id": "UNIQ_TARNISHED_CLAW",
+      "name": "Tarnished Claw",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — Tarnished Claw is a unique version of the Sword. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "00792EAE",
+        "edid": "RD01_UltraciteTerrorSword",
+        "sig": "WEAP"
+      },
+      "unique_base": "Sword",
+      "unique_effect": "[TODO] Your Thrown Weapons Inflict Bleeding Damage",
+      "desc": "[TODO] Your Thrown Weapons Inflict Bleeding Damage",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "unreleased": true,
+      "obtain_ledger": [],
+      "weapon_role": "unique",
+      "weapon_group": "Ultracite Terror Sword",
+      "weapon_group_key": "ultracite-terror-sword",
+      "weapon_group_solo": false
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
       "id": "UNIQ_THE_ACTION_HERO",
       "name": "The Action Hero",
       "has_image_box": true,
@@ -1207068,6 +1207243,46 @@
       "weapon_group": ".50 Cal Machine Gun",
       "weapon_group_key": "50-cal-machine-gun",
       "weapon_group_solo": false
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
+      "id": "UNIQ_THE_BASILISK",
+      "name": "The Basilisk",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — The Basilisk is a unique version of the base weapon. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "0094E88B",
+        "edid": "mod_Custom_TheBasilisk",
+        "sig": "WEAP"
+      },
+      "unique_base": "base weapon",
+      "unique_effect": "[TODO] Fully Charge Shots Chain Towards a Nearby Target",
+      "desc": "[TODO] Fully Charge Shots Chain Towards a Nearby Target",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "unreleased": true,
+      "obtain_ledger": [],
+      "weapon_role": "unique",
+      "weapon_group": "The Basilisk",
+      "weapon_group_key": "the-basilisk",
+      "weapon_group_solo": true
     },
     {
       "kind": "plan",
@@ -1207148,7 +1207363,7 @@
         "Sold for caps: Travelling merchant (random encounter, weapon goods) — 1.2698%, Neutral vendors (Hocking Hills Station, Watoga Station, Whitespring) — 2.5000%, Grahm (Travelling Workshops vendor) — 2.5000%, Whitespring (Free States vendor) — 18.3348%, Vendor Bot Wallace (Harpers Ferry, Free States vendor) — 18.3348%.",
         "Drops from: Infestations — 1.7241%, Bounty hunt target (ranged-weapon pool) — 1.7241%, Bounty hunt target (any-weapon pool) — 0.8621%, Bounty hunt target (special any-item pool) — 0.4310%, Meat Bag — 0.8511%, Trunk (pre-war) — 1.7021%, Trunk (pre-war at a point of interest / raider at a point of interest) — 0.0198%, Steamer Trunk (pre-war) — 1.7021%, Steamer Trunk (pre-war at a point of interest / raider at a point of interest) — 0.0198%, Activity: Battle Bots — 1.7021%, Treasure Maps — 1.7021%, U.S.S.A. Supply Crate — 0.2639%, Resource Drop Crate — 0.8511%, Government Aid Drop — 0.1979%, Tool Case — 0.5106%, Donations Box — 0.0198%, Responders Crate — 0.0198%, Duffle Bag — 0.0693%, Boss enemies (large loot) — 0.1246%, Boss enemies (medium loot) — 0.1886%, Boss enemies (small loot) — 0.0107%, Enclave Activity: Dropped Connection — 0.8511%, Vault Trunk — 0.0693%, Enemy drop: Albino Deathclaw, Alpha Deathclaw, Armored Deathclaw, Chameleon Deathclaw and 18 more — 0.1332%, Enemy drop: Glowing Mothman, Mothman, Mothman Hatchling, Scorched Mothman and 2 more — 0.1332%, Enemy drop: Dr. Blackburn — 0.1332%, Enemy drop: Scorchbeast Queen — 0.1332%, Enemy drop: Alpha Fog Crawler, Enraged Fog Crawler, Fog Crawler, Glowing Fog Crawler and 3 more — 0.1332%, Enemy drop: Albino Hermit Crab, Alpha Hermit Crab, Giant Hermit Crab, Glowing Hermit Crab and 3 more — 0.1332%, Enemy drop: Alpha Grafton Monster, Enraged Grafton Monster, Grafton Monster, Parasitic Grafton Monster and 3 more — 0.1332%, Enemy drop: Alpha Sheepsquatch, Necrotic Sheepsquatch, Noxious Sheepsquatch, Prime Sheepsquatch and 2 more — 0.1332%, Enemy drop: Beezlebub, Giant Bee of Yore, Deadly Honey Beast, Frenzied Honey Beast, Giant Honey Beast and 7 more — 0.1332%, Enemy drop: Ancient Behemoth, Behemoth, Epic Behemoth, Glowing Behemoth and 1 more — 0.1332%, Enemy drop: Uninvited Deathclaw Matriarch — 0.1332%, Enemy drop: Baby Mega Sloth, Glowing Mega Sloth, Hulking Mega Sloth, Lumbering Mega Sloth and 2 more — 0.1332%, Enemy drop: Glowing Radhog Alpha, Radhog Alpha — 0.1332%, Enemy drop: Ultracite Titan — 0.1332%, Enemy drop: Uninvited Scorchbeast — 0.1332%, Enemy drop: Thunder Crab — 0.1332%, Enemy drop: Camp Counselor Nia, Glowing Stormigo, Glowing Wendigo, Nightstalker and 5 more — 0.1332%. A legendary drop first picks a pool (ranged weapons, any weapon, any item...); each rate is the chance of this item once that pool is picked.",
         "Drops from: Legendary enemy drop (ranged-weapon pool) — 1.7241%, Legendary enemy drop (any-weapon pool) — 0.8621%, Legendary enemy drop (special any-item pool) — 0.4310%, Legendary enemy drop (creature any-item pool) — 0.3709%. A legendary drop first picks a pool (ranged weapons, any weapon, any item...); each rate is the chance of this item once that pool is picked.",
-        "Drops from: Safe (raider) — 0.7851%, Safe (pre-war / random encounter / raider trapped) — 0.6218%, Cooler — 0.6218%, Pre-War Safe (raider) — 0.7851%, Pre-War Safe (standard / raider trapped) — 0.6218%, Super Duper Mart Safe (raider) — 0.7851%, Super Duper Mart Safe (pre-war / raider trapped) — 0.6218%, Mayor's Safe (raider) — 0.7851%, Mayor's Safe (pre-war) — 0.6218%, Security Office Safe — 0.6218%, Daniel's Safe — 0.6218%.",
+        "Drops from: Safe — 0.6218%, Cooler — 0.6218%, Pre-War Safe — 0.6218%, Super Duper Mart Safe — 0.6218%, Mayor's Safe — 0.6218%, Security Office Safe — 0.6218%, Daniel's Safe — 0.6218%.",
         "Quest reward: Lost and Found — 1.7021%, One of Us — 0.8511%.",
         "Quest reward: Mayor for a Day — 0.6218%."
       ],
@@ -1208203,6 +1208418,146 @@
       "weapon_role": "unique",
       "weapon_group": "Laser Gun",
       "weapon_group_key": "laser-gun",
+      "weapon_group_solo": false
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
+      "id": "UNIQ_V63_Z_CUSTOM",
+      "name": "V63-Z Custom",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [],
+      "image_source": "",
+      "obtain": "Not a plan — V63-Z Custom is a unique version of the V63 Zweihaender. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [
+        "Sold for caps: Windy (Cryptid Hunter vendor) — 100.0000%.",
+        "Quest reward: A Matter of Matter — 100.0000%."
+      ],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "0072DF0B",
+        "edid": "Stormcutter",
+        "sig": "WEAP"
+      },
+      "unique_base": "V63 Zweihaender",
+      "unique_effect": "Named weapon only — no unique effect",
+      "desc": "Named weapon only — no unique effect",
+      "tradeable": true,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "drop_conditions": [
+        {
+          "route": "Caps",
+          "conditions": [
+            "Other in-game conditions apply that could not be put into words from the game files"
+          ],
+          "checked": true
+        },
+        {
+          "route": "Quests",
+          "conditions": [],
+          "checked": true
+        }
+      ],
+      "source_tag": "Vendor",
+      "obtain_ledger": [
+        {
+          "label": "Caps",
+          "unlocks": [
+            0
+          ],
+          "drop": "N/A"
+        },
+        {
+          "label": "Quests",
+          "unlocks": [
+            1
+          ],
+          "drop": "N/A"
+        }
+      ],
+      "weapon_role": "unique",
+      "weapon_group": "V63 Zweihaender",
+      "weapon_group_key": "v63-zweihaender",
+      "weapon_group_solo": false
+    },
+    {
+      "kind": "plan",
+      "brand": "df",
+      "type": "weapon",
+      "unique_version": true,
+      "id": "UNIQ_VENOMOUS_FANG",
+      "name": "Venomous Fang",
+      "has_image_box": true,
+      "image_dir": "weapons",
+      "images": [
+        "/wp-content/uploads/guide-images/plan-checklist/weapons/ultracite-terror-sword.avif"
+      ],
+      "image_source": "server",
+      "obtain": "Not a plan — Venomous Fang is a unique version of the Sword. You get it ready-made, so it is listed here for reference and does not count towards your progress.",
+      "category_label": "Unique weapon (no plan)",
+      "obtain_routes": [],
+      "obtain_unlocks": [
+        "Drops from: Raid: Gleaming Depths - Ultracite Terror — 10.0000%.",
+        "Drops from: Raid: Gleaming Depths - Ultracite Terror — 5.0000%."
+      ],
+      "plan_item": null,
+      "cobj": null,
+      "cnam": {
+        "formid": "00792EAE",
+        "edid": "RD01_UltraciteTerrorSword",
+        "sig": "WEAP"
+      },
+      "unique_base": "Sword",
+      "unique_effect": "Deals Poison damage",
+      "desc": "Deals Poison damage",
+      "tradeable": false,
+      "stops_dropping": null,
+      "effects": null,
+      "cut": false,
+      "cut_reason": null,
+      "changes": [],
+      "plan_page": "weapon",
+      "plan_page_group": null,
+      "drop_conditions": [
+        {
+          "route": "Events & Activities",
+          "conditions": [],
+          "checked": true
+        },
+        {
+          "route": "Events & Activities",
+          "conditions": [
+            "Only until you learn Ultracite Terror Sword"
+          ],
+          "checked": true
+        }
+      ],
+      "source_tag": "Events",
+      "obtain_ledger": [
+        {
+          "label": "Events & Activities",
+          "unlocks": [
+            0,
+            1
+          ],
+          "drop": "N/A"
+        }
+      ],
+      "weapon_role": "unique",
+      "weapon_group": "Ultracite Terror Sword",
+      "weapon_group_key": "ultracite-terror-sword",
       "weapon_group_solo": false
     },
     {
