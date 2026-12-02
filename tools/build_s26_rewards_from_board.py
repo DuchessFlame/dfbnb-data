@@ -41,8 +41,8 @@ import os
 import re
 import sys
 
-SEASON = 26
-PTS_JSON = "dist/pts/calculators/season_tickets_s26.json"
+SEASON = 26  # default; --season N for any other season (added 2 Dec 2026 for Season 27)
+PTS_JSON = "dist/pts/calculators/season_tickets_s{season}.json"
 UTIL = "/wp-content/uploads/season_images/utility/"
 
 # Currency / consumable rewards. These never appear in the PTS entitlement
@@ -68,6 +68,10 @@ CONSUMABLES = [
     (r"^carry weight booster x",      "carry_weight_booster", "score_utility_carryweight.avif"),
     (r"^s c o r e booster x",         "score_booster",        "score_utility_scorebooster.avif"),
     (r"s c o r e boost$",             "score_booster",        "score_s24_account_scoreboost_1.avif"),
+    # added for Season 27 (same icons/buckets the S24/S25 rows use)
+    (r"^superb bait x",               "superb_bait",          "score_utility_superbait.avif"),
+    (r"^sugar free nukashine",        "nukashine",            "score_item_nukashine_sugarfree.avif"),
+    (r"^scout s banner x",            "scouts_banner",        "score_utility_scoutsbanner.webp"),
 ]
 
 # Board caption -> PTS name, for the handful the loose join cannot bridge.
@@ -90,6 +94,16 @@ ALIASES = {
         'Tales from the West Virginia Hills Vol.1 Poster',
     'tales from the west virginia hills vol 4':
         'Tales from the West Virginia Hills Vol.4 Poster',
+    # Season 27 (2 Dec 2026): board drops the "Vault-Tec" / title-type / "Display Case" words
+    'bronze medal backpack flair':        'Vault-Tec Bronze Medal Backpack Flair',
+    'silver medal backpack flair':        'Vault-Tec Silver Medal Backpack Flair',
+    'gold medal backpack flair':          'Vault-Tec Gold Medal Backpack Flair',
+    'arena':                              'C.A.M.P. Title Suffix: "Arena"',
+    'coliseum':                           'C.A.M.P. Title Suffix: "Coliseum"',
+    'trophy':                             'Player Icon: Vault-Tec Trophy',
+    'security':                           'Player Icon: Vault-Tec Security',
+    'overseer s aquarium':                "Overseer's Aquarium Display Case",
+    's p e c i a l photomode logo':       'You are S.P.E.C.I.A.L. Photomode Logo',
 }
 
 
@@ -178,15 +192,20 @@ def image_from_entitlement(ent, stems):
 
 
 def main():
+    global SEASON
     ap = argparse.ArgumentParser()
     ap.add_argument("--transcript", required=True)
-    ap.add_argument("--pts", default=PTS_JSON)
+    ap.add_argument("--season", type=int, default=SEASON)
+    ap.add_argument("--pts", default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", default=None)
     ap.add_argument("--reward-images", default=None,
                     help="folder of converted score_s26_*.avif reward icons, "
                          "used to fill imageUrl from the storefront entitlement")
     a = ap.parse_args()
+    SEASON = a.season
+    if not a.pts:
+        a.pts = PTS_JSON.format(season=SEASON)
 
     board = load_transcript(a.transcript)
     pts = json.load(open(a.pts, encoding="utf-8"))["items"]
@@ -236,7 +255,7 @@ def main():
             name, kind, value, desc, ent, image, tallyc = \
                 card["name"], "", "", "", "", "", ""
 
-        base = "S26_P%s_%s" % (card["page"], slug(name))
+        base = "S%d_P%s_%s" % (SEASON, card["page"], slug(name))
         rid, i = base, 2
         while rid in used_ids:
             rid = "%s_%d" % (base, i)
@@ -257,7 +276,7 @@ def main():
     leftover = [it["name"] for it in pts if id(it) not in seen_pts]
 
     report = []
-    report.append("Season 26 board -> season_rewards rows")
+    report.append("Season %d board -> season_rewards rows" % SEASON)
     report.append("  board cards          : %d" % len(board))
     report.append("  joined to PTS export : %d" % matched)
     report.append("  currency/consumable  : %d" % consumables)
