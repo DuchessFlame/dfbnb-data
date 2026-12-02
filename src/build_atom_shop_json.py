@@ -135,6 +135,31 @@ def _merge_found_ltb():
 # imageUrl fields use filenames only; LTB_IMAGE_BASE_URL is prepended by the JS.
 LTB_BUNDLES = [
     {
+        # Brewmaster found this on Steam (data/ltb_found.json), but its name matcher
+        # turned "Plott Hound" into the Enclave Plotting Table and left the other
+        # items unlinked. Curated here from the Dec 2026 ENTM export so this entry
+        # wins over ltb_found.json. No imageUrl: the page builds the cover mosaic
+        # from the item pictures, like the Deathclaw Pet Bundle.
+        "id":        "pet-trainer-bundle",
+        "name":      "Pet Trainer Bundle",
+        "released":  "2026-12-01",
+        "update":    "World Pets",
+        "platforms": ["Steam", "PlayStation", "Xbox"],
+        "imageUrl":  "",
+        "items": [
+            {"name": "Plott Hound",               "desc": "A loyal hunting hound for anyone venturing into the Wasteland. Generates 1, 2, or 3 Star Legendary Items.",                    "formId": "0090ABC3", "edid": "ATX_ENTM_CAMP_CAMPPets_Dog_PlottHound",                    "imageUrl": "ATX_CAMP_CAMPPets_Dog_PlottHound.avif"},
+            {"name": "Siamese Cat",               "desc": "A great furry friend to go on adventures with or just sleep at your C.A.M.P. Generates 1, 2, or 3 Star Legendary Items.",  "formId": "0090ABC2", "edid": "ATX_ENTM_CAMP_CAMPPets_Cat_Siamese",                       "imageUrl": "ATX_CAMP_CAMPPets_Cat_Siamese.avif"},
+            {"name": "Hampshire Radhog",          "desc": "Everyone could use a great Radhog buddy. Generates 1, 2, or 3 Star Legendary Items.",                                       "formId": "0090ABC4", "edid": "ATX_ENTM_CAMP_CAMPPets_Radhog_Hampshire",                  "imageUrl": "ATX_CAMP_CAMPPets_Radhog_Hampshire.avif"},
+            {"name": "Dog Bath",                  "desc": "Even a Wasteland dog needs to clean up from time to time.",                                                                 "formId": "00909918", "edid": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Dog_DogBath",         "imageUrl": "ATX_CAMP_CAMPPets_IdleFurniture_Dog_DogBath.avif"},
+            {"name": "Cat Bird Bath",             "desc": "Sometimes cats need a good place to cool off, get clean, and maybe chase some birds.",                                      "formId": "00909917", "edid": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Cat_CatBirdBath",     "imageUrl": "ATX_CAMP_CAMPPets_IdleFurniture_Cat_CatBirdBath.avif"},
+            {"name": "Mud Bath",                  "desc": "Give your Radhog a nice place to relax and cool off.",                                                                      "formId": "00909916", "edid": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath",      "imageUrl": "ATX_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath.avif"},
+            {"name": "Braided Dog Collar",        "desc": "Give your dog a beautiful new collar.",                                                                                     "formId": "0090992C", "edid": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_BraidedDogCollar", "imageUrl": "ATX_Apparel_CAMPPets_Dog_Neckwear_BraidedDogCollar.avif"},
+            {"name": "Braided Cat Collar",        "desc": "Give your cat a rugged new collar.",                                                                                        "formId": "0090992D", "edid": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_BraidedCatCollar", "imageUrl": "ATX_Apparel_CAMPPets_Cat_Neckwear_BraidedCatCollar.avif"},
+            {"name": "Star Nose Ring (Radhog)",   "desc": "Give your Radhog a star to show how proud you are of it.",                                                                  "formId": "0090992B", "edid": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_StarNoseRing",  "imageUrl": "ATX_Apparel_CAMPPets_Radhog_Headwear_StarNoseRing.avif"},
+            {"name": 'Player Title: "Handler"',  "desc": "Player Title Suffix.",                                                                                                      "formId": "00907FEF", "edid": "ATX_ENTM_PlayerTitles_Suffix_Handler",                     "imageUrl": "ATX_PlayerTitles_Suffix_Handler.avif"},
+        ],
+    },
+    {
         "id":        "deathclaw-pet-bundle",
         "name":      "Deathclaw Pet Bundle",
         "released":  "2026-06-02",
