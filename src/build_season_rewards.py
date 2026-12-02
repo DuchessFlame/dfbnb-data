@@ -15,7 +15,7 @@ USAGE:  python src/build_season_rewards.py
 import csv
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 # The one routing rule, shared with the renderers. See src/asset_paths.py.
@@ -259,6 +259,28 @@ def load_season_metadata(path: Path) -> dict:
     return meta
 
 
+# A season Bethesda hasn't given an end date yet gets an ESTIMATED end of
+# start + 91 days (13 weeks). 91 is the average AND most common length of the
+# recent seasons (S21-S26 average exactly 91), and 13 weeks keeps the end on
+# the same weekday as the start - seasons change on update Tuesdays. Flagged
+# endDateEstimated so the pages say it is an estimate. As soon as the real
+# EndDate is typed into fallout76_seasons.tsv it wins. (2 Dec 2026)
+ESTIMATED_SEASON_DAYS = 91
+
+
+def estimate_open_season_ends(meta: dict) -> None:
+    for num, sm in meta.items():
+        sm["endDateEstimated"] = False
+        if sm.get("startDate") and not sm.get("endDate"):
+            start = datetime.strptime(sm["startDate"], "%Y-%m-%d")
+            sm["endDate"] = (start + timedelta(days=ESTIMATED_SEASON_DAYS)).strftime("%Y-%m-%d")
+            if not sm.get("days"):
+                sm["days"] = ESTIMATED_SEASON_DAYS
+            sm["endDateEstimated"] = True
+            print(f"{TAG} S{num} has no end date - estimated {sm['endDate']} "
+                  f"(start + {ESTIMATED_SEASON_DAYS} days)")
+
+
 def load_page_ranks(path: Path) -> dict[int, dict[str, int]]:
     """season_page_ranks.tsv -> {season: {page: unlockRank}}. Missing file = {}."""
     if not path.exists():
@@ -479,6 +501,8 @@ def build_all_seasons(meta: dict, legacy: list[dict]) -> dict:
             entry["endDate"] = sm["endDate"]
         if sm.get("days"):
             entry["days"] = sm["days"]
+        if sm.get("endDateEstimated"):
+            entry["endDateEstimated"] = True
         seasons.append(entry)
 
     return {
@@ -524,6 +548,7 @@ def main() -> None:
     print(f"{TAG} Loaded {len(rewards)} reward rows from {REWARDS_TSV.name}")
 
     meta = load_season_metadata(SEASONS_TSV)
+    estimate_open_season_ends(meta)
     for sn, ranks in load_page_ranks(PAGE_RANKS_TSV).items():
         meta.setdefault(sn, {})["pageRanks"] = ranks
     print(f"{TAG} Loaded metadata for {len(meta)} seasons from {SEASONS_TSV.name}")

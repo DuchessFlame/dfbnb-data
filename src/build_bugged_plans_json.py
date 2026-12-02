@@ -1355,14 +1355,29 @@ def main(argv=None):
         if rep:
             x["report"] = rep
     cur_ids = {x["id"] for x in items}
-    fixed = [{"id": i, "name": o["name"], "fixed_on": today} for i, o in prev_items.items()
+    # "Fixed Since Last Update" means THIS game update only (Duchess, 2 Dec
+    # 2026: October's fixes were still listed after the December patch). Each
+    # fix records the BOOK export it was found on; an earlier fix is carried
+    # over only while the newest export is still that same one.
+    cur_export = s.files.get("BOOK") or ""
+    fixed = [{"id": i, "name": o["name"], "fixed_on": today, "export": cur_export}
+             for i, o in prev_items.items()
              if i not in cur_ids and i not in {h["id"] for h in hidden} and i not in moved_cut
              and i not in moved_status]
-    # keep earlier fixes for a few runs so readers see what changed
-    for f in prev.get("fixed", []):
-        if f["id"] not in cur_ids and f["id"] not in {x["id"] for x in fixed} and \
-                len({g["fixed_on"] for g in fixed} | {f["fixed_on"]}) <= 3:
-            fixed.append(f)
+    prev_fixed = prev.get("fixed", [])
+    # entries written before `export` existed: keep only the latest batch
+    # (fixes within 7 days of the newest one), which is this update's
+    _dates = [f.get("fixed_on") or "" for f in prev_fixed if f.get("fixed_on")]
+    _cut = ""
+    if _dates:
+        _cut = (datetime.date.fromisoformat(max(_dates)) - datetime.timedelta(days=7)).isoformat()
+    for f in prev_fixed:
+        if f["id"] in cur_ids or f["id"] in {x["id"] for x in fixed}:
+            continue
+        same_update = (f.get("export") == cur_export) if f.get("export") \
+            else (f.get("fixed_on") or "") >= _cut
+        if same_update:
+            fixed.append(dict(f, export=f.get("export") or cur_export))
     items.sort(key=lambda x: (SEV_ORDER.get(x["severity"], 9),
                               re.sub(r"^(plan|recipe)\s*:\s*", "", x["name"], flags=re.I).lower()))
     counts = collections.Counter(x["severity"] for x in items)

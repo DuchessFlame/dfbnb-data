@@ -38,15 +38,18 @@
 # -------------------------------------------
 # 7 pre-existing plans were added to the new SDOW / "The Slasher" mini-season
 # loot in the 15 Sep 2026 patch but were swallowed by both causes above. End
-# date = 1/12/2026 = the S26 "Beware the Blood Moon" SEASON end. The Slasher
+# date = 30/11/2026 = the last day of S26 "Beware the Blood Moon" (S27 starts
+# 1/12/2026, and the CI build runs in UTC, so an EndDate of 1/12 kept them on
+# the S27 page — Duchess, 2 Dec 2026). EndDate is INCLUSIVE: use the day
+# BEFORE the next season starts. The Slasher
 # SEASONAL EVENT's own window is a PLACEHOLDER in src/home/events.tsv (Bethesda
 # has not stated it), so per the season-end fallback rule the season end is used.
 # If Bethesda confirms a shorter Slasher window, shorten EndDate to match.
 PlanId	Kind	Route	Bucket	StartDate	EndDate	Channel	Note
-PLAN_00620A54	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	1/12/2026	live	Medium Supply Crate — SDOW/Slasher Daily Ops loot (S26)
-PLAN_006369BF	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	1/12/2026	live	Ring of Fire Pit — SDOW/Slasher Daily Ops loot (S26)
-PLAN_006369C6	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	1/12/2026	live	Wasteland Loveseat — SDOW/Slasher Daily Ops loot (S26)
-PLAN_006369C7	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	1/12/2026	live	Antler Chandelier — SDOW/Slasher Daily Ops loot (S26)
-PLAN_006369B6	route-added	Slasher Masked Spooky Scorched	Events & Activities	15/9/2026	1/12/2026	live	Ghillie Suit Hood — Slasher-masked Spooky Scorched corpse loot, not treat bags (S26)
-PLAN_006369C0	route-added	Slasher Masked Spooky Scorched	Events & Activities	15/9/2026	1/12/2026	live	Ghillie Suit — Slasher-masked Spooky Scorched corpse loot, not treat bags (S26)
-PLAN_006369B9	route-added	Slasher Masked Spooky Scorched	Events & Activities	15/9/2026	1/12/2026	live	Nuclear Winter Letterman Jacket — Slasher-masked Spooky Scorched corpse loot, not treat bags (S26)
+PLAN_00620A54	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	30/11/2026	live	Medium Supply Crate — SDOW/Slasher Daily Ops loot (S26)
+PLAN_006369BF	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	30/11/2026	live	Ring of Fire Pit — SDOW/Slasher Daily Ops loot (S26)
+PLAN_006369C6	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	30/11/2026	live	Wasteland Loveseat — SDOW/Slasher Daily Ops loot (S26)
+PLAN_006369C7	route-added	The Slasher - Daily Ops	Events & Activities	15/9/2026	30/11/2026	live	Antler Chandelier — SDOW/Slasher Daily Ops loot (S26)
+PLAN_006369B6	route-added	Slasher Masked Spooky Scorched	Events & Activities	15/9/2026	30/11/2026	live	Ghillie Suit Hood — Slasher-masked Spooky Scorched corpse loot, not treat bags (S26)
+PLAN_006369C0	route-added	Slasher Masked Spooky Scorched	Events & Activities	15/9/2026	30/11/2026	live	Ghillie Suit — Slasher-masked Spooky Scorched corpse loot, not treat bags (S26)
+PLAN_006369B9	route-added	Slasher Masked Spooky Scorched	Events & Activities	15/9/2026	30/11/2026	live	Nuclear Winter Letterman Jacket — Slasher-masked Spooky Scorched corpse loot, not treat bags (S26)

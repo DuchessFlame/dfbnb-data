@@ -238,6 +238,9 @@ def scoreboard_how(season_num):
 
 # Standard Atom Shop howToObtain string used across all builders.
 ATX_HOW = "Can be purchased with certain bundles from the Atom Shop."
+# Fallout 1st items (XALG flag "Fallout 1st"): the Atom Shop gives them to
+# members for nothing ("UNLOCK FOR FREE!", Duchess's screenshots 2 Dec 2026).
+ATX_F1_HOW = "Free for Fallout 1st members from the Atom Shop."
 
 # ---------------------------------------------------------------------------
 # OBTAIN ROUTES (camp-item-expands spec — fixed 9-route How to Obtain list)
@@ -307,7 +310,7 @@ def gold_block_for(entm_form_id="", display_name=""):
 
 
 def simple_obtain_routes(season_num=None, gold_block="", atom_shop=False,
-                         tradeable=None, quest_lines=None):
+                         tradeable=None, quest_lines=None, fallout1st=False):
     """Build the 9-route obtain array for the simpler camp item types
     (pets / pet furniture / pet apparel / cryos / fridges / allies) from the
     same signals their howToObtain string is built from.
@@ -326,7 +329,7 @@ def simple_obtain_routes(season_num=None, gold_block="", atom_shop=False,
             [ln for ln in str(gold_block).split("\n") if str(ln).strip()],
             tradeable, "N/A")
     if atom_shop:
-        populated["Atom Shop"] = ([ATX_HOW], tradeable, "N/A")
+        populated["Atom Shop"] = ([ATX_F1_HOW if fallout1st else ATX_HOW], tradeable, "N/A")
     if quest_lines:
         # Quest unlocks bind to the character, so the route is never tradeable.
         populated["Quests"] = (list(quest_lines), False, "N/A")
@@ -547,6 +550,23 @@ def main_image(etdi, folder, carousel=None, edid=""):
             # path it will be uploaded to instead of a second copy's path.
             return asset_url(url) if folder == "allies" else url
     return ""
+
+
+def is_fallout1st(furn=None, entm=None):
+    """True when the game files mark an item as Fallout 1st anywhere.
+    Bethesda doesn't mark these the same way every time (Dec 2026 ENTM
+    export: 138 carry the XALG flag, 94 an ATX_F#_ EDID, 70 say "Fallout 1st
+    Members" in DESC, 37 the Store_Fallout1st keyword), so any one is enough."""
+    furn, entm = furn or {}, entm or {}
+    if "fallout 1st" in str(furn.get("XALG_Flags", "")).lower():
+        return True
+    if "fallout 1st" in str(entm.get("XALG_Flags", "") or entm.get("XALG", "")).lower():
+        return True
+    if "Store_Fallout1st" in str(entm.get("KEYWORDS", "")):
+        return True
+    if re.match(r"(?:ATX_)?F\d*_", str(entm.get("EDID", ""))):
+        return True
+    return "fallout 1st member" in str(entm.get("DESC", "")).lower()
 
 
 def xalg_to_source(xalg):
@@ -3429,7 +3449,9 @@ def build_pets():
             source = "Scoreboard"
             how    = scoreboard_how(season_num)
         else:
-            how    = ATX_HOW
+            if is_fallout1st(furn, entm):
+                source = "Fallout 1st"
+            how    = ATX_F1_HOW if source == "Fallout 1st" else ATX_HOW
 
         # Build Information + Crafting Requirements. Limits come from the
         # CAMPPets_WorkshopCount / _CAMP globals (1 pet per camp and per
@@ -3460,7 +3482,8 @@ def build_pets():
             "obtainRoutes":  simple_obtain_routes(
                                  season_num=season_num,
                                  atom_shop=(season_num is None),
-                                 tradeable=False),
+                                 tradeable=False,
+                                 fallout1st=(source == "Fallout 1st")),
             "imageUrl":      pet_img,
             "homeImageUrl":  home_img,
             "imageCarousel": carousel,

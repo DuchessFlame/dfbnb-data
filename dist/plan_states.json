@@ -1,9 +1,9 @@
 {
  "_generated_by": "src/build_plan_states.py",
  "_readme": "One row per plan (BOOK FormID; recipe-only rows by their own id). `state` is the one answer every page should give: live / bugged / not_checked / unreleased / decide / learnt / legacy / cut. `why` is plain words, `by` says who decided. `page` is the Current Bugged Plans layout, already grouped and sorted A-Z without the Plan:/Recipe: prefix.",
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "channel": "live",
- "update": "2026-12-01",
+ "update": "2026-12-02",
  "exports": {
   "WEAP": "WEAP_Export_December_2026_Base.tsv",
   "ARMO": "ARMO_Export_December_2026_ARMOUR.tsv",
@@ -33,12 +33,13 @@
  },
  "page_counts": {
   "bugged": 141,
-  "fixed": 33,
+  "fixed": 2,
   "unreleased": 0,
   "legacy": 8,
   "unconfirmed": 307,
   "no_source": 0,
-  "now_entm": 13
+  "now_entm": 0,
+  "learnt": 14
  },
  "page": {
   "bugged": {
@@ -192,39 +193,8 @@
    ]
   },
   "fixed": [
-   "00796709",
-   "0068B8F0",
-   "0068B8F1",
-   "0068B8F2",
-   "0065DD0A",
-   "00767AC7",
-   "00745090",
-   "008BA7E8",
-   "008BA7E3",
-   "008BA7E4",
-   "008BA7E5",
-   "008BA7E6",
-   "008BA7E7",
-   "008BA7E9",
-   "008BA7EA",
-   "0068B8EE",
-   "0068B8EF",
-   "00773A31",
-   "007734F1",
-   "007734F2",
-   "0068B8ED",
-   "0076DE20",
-   "008F20F0",
-   "0068B8EB",
-   "007734F3",
-   "007525E8",
-   "0068B8F3",
    "004E8541",
-   "005D0F04",
-   "00682118",
-   "0067F169",
-   "0079670E",
-   "0068B8EC"
+   "005D0F04"
   ],
   "unreleased": [],
   "legacy": [
@@ -547,7 +517,8 @@
    "0046A3B0"
   ],
   "no_source": [],
-  "now_entm": [
+  "now_entm": [],
+  "learnt": [
    "0046A36F",
    "0040F66A",
    "00501887",
@@ -560,6 +531,7 @@
    "00428C49",
    "004265FB",
    "0046A36C",
+   "RECIPE_007863B0",
    "0050195E"
   ]
  },
@@ -571,130 +543,6 @@
   "005D0F04": {
    "name": "Plan: The Gutter",
    "fixed_on": "2026-12-01"
-  },
-  "0068B8F0": {
-   "name": "Recipe: Brahmin Burgers",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8F1": {
-   "name": "Recipe: Caramel Mutfruit",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8F2": {
-   "name": "Recipe: Carnival Pie",
-   "fixed_on": "2026-10-22"
-  },
-  "0065DD0A": {
-   "name": "Plan: Cupid Cappy Sign",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8EE": {
-   "name": "Recipe: Fried Radroach On A Stick",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8EF": {
-   "name": "Recipe: Fried Scorpion On A Stick",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8ED": {
-   "name": "Recipe: Gulper Stuffed Foot",
-   "fixed_on": "2026-10-22"
-  },
-  "008F20F0": {
-   "name": "Plan: Love Tap Paint",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8EB": {
-   "name": "Recipe: Nuka-Dog",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8F3": {
-   "name": "Recipe: Radscorpion Kebab",
-   "fixed_on": "2026-10-22"
-  },
-  "00682118": {
-   "name": "Plan: Tunnel of Love Poster",
-   "fixed_on": "2026-10-22"
-  },
-  "0067F169": {
-   "name": "Plan: Tunnel of Love Snow Globe",
-   "fixed_on": "2026-10-22"
-  },
-  "0068B8EC": {
-   "name": "Recipe: Yao Guai Pastry",
-   "fixed_on": "2026-10-22"
-  },
-  "00796709": {
-   "name": "Plan: Axel's Snow Globe",
-   "fixed_on": "2026-10-21"
-  },
-  "00767AC7": {
-   "name": "Plan: Deathclaw Head Backpack",
-   "fixed_on": "2026-10-21"
-  },
-  "00745090": {
-   "name": "Plan: Deathclaw Skin Outfit",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E8": {
-   "name": "Plan: Dom Pedro",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E3": {
-   "name": "Plan: Dom Pedro Explosive Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E4": {
-   "name": "Plan: Dom Pedro Grip Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E5": {
-   "name": "Plan: Dom Pedro Magazine Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E6": {
-   "name": "Plan: Dom Pedro Receiver Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E7": {
-   "name": "Plan: Dom Pedro Sight Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7E9": {
-   "name": "Plan: Dom Pedro Stock 1 Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "008BA7EA": {
-   "name": "Plan: Dom Pedro Stock 2 Mods",
-   "fixed_on": "2026-10-21"
-  },
-  "00773A31": {
-   "name": "Plan: Gulper Plushie",
-   "fixed_on": "2026-10-21"
-  },
-  "007734F1": {
-   "name": "Plan: Gulper Skin Hood",
-   "fixed_on": "2026-10-21"
-  },
-  "007734F2": {
-   "name": "Plan: Gulper Skin Outfit",
-   "fixed_on": "2026-10-21"
-  },
-  "0076DE20": {
-   "name": "Plan: Hunter's Hanbok Outfit",
-   "fixed_on": "2026-10-21"
-  },
-  "007734F3": {
-   "name": "Plan: Ogua Shell Throne",
-   "fixed_on": "2026-10-21"
-  },
-  "007525E8": {
-   "name": "Plan: Pheasant Foot Backpack Flair",
-   "fixed_on": "2026-10-21"
-  },
-  "0079670E": {
-   "name": "Plan: Windy's Snow Globe",
-   "fixed_on": "2026-10-21"
   }
  },
  "plans": {
@@ -41926,7 +41774,7 @@
    "tradeable": false
   },
   "RECIPE_0094918B": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Assaultron Blade)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -41935,7 +41783,7 @@
    "tradeable": false
   },
   "RECIPE_0094918C": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Assaultron Blade)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -41944,7 +41792,7 @@
    "tradeable": false
   },
   "RECIPE_0094918D": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Ultracite Terror Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -41953,7 +41801,7 @@
    "tradeable": false
   },
   "RECIPE_0094918E": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Ultracite Terror Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42070,7 +41918,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF68": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Spear)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42079,7 +41927,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF67": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Plasma Cutter)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42088,7 +41936,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF63": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Death Tambo)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42097,7 +41945,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF61": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Pickaxe)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42106,7 +41954,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF65": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Spear)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42115,7 +41963,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF6E": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Shishkebab)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42124,7 +41972,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF6F": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Shovel)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42133,7 +41981,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF70": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Shishkebab)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42142,7 +41990,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFAC": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Super Sledge)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42151,7 +41999,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF71": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (War Glaive)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42160,7 +42008,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFA8": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Combat Knife)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42169,7 +42017,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF76": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Hog Splitter)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42178,7 +42026,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF77": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Pipe Wrench)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42187,7 +42035,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF7C": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Cultist Dagger)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42196,7 +42044,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF9C": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Ski Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42205,7 +42053,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF82": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Super Sledge)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42214,7 +42062,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF83": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Sledgehammer)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42223,7 +42071,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF84": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Cultist Blade)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42232,7 +42080,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF94": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Revolutionary War Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42241,7 +42089,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF85": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Sledgehammer)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42250,7 +42098,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF8A": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Revolutionary War Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42259,7 +42107,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF8C": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Cultist Dagger)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42268,7 +42116,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF8D": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Shovel)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42277,7 +42125,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF8F": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Machete)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42286,7 +42134,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF92": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Machete)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42295,7 +42143,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF93": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Plasma Cutter)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42304,7 +42152,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF9B": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Ski Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42313,7 +42161,7 @@
    "tradeable": false
   },
   "RECIPE_0094CF9E": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Pipe Wrench)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42322,7 +42170,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFA0": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (War Glaive)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42331,7 +42179,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFA3": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Chinese Officer Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42340,7 +42188,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFA5": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Chinese Officer Sword)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42349,7 +42197,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFA7": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Pickaxe)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42358,7 +42206,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFAA": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Hog Splitter)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42367,7 +42215,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFAE": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Cultist Blade)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42376,7 +42224,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFB0": {
-   "name": "Lightweight Grip",
+   "name": "Lightweight Grip (Death Tambo)",
    "kind": "recipe",
    "edid": "",
    "state": "live",
@@ -42385,7 +42233,7 @@
    "tradeable": false
   },
   "RECIPE_0094CFB6": {
-   "name": "Heavy-Handed Grip",
+   "name": "Heavy-Handed Grip (Combat Knife)",
    "kind": "recipe",
    "edid": "",
    "state": "live",

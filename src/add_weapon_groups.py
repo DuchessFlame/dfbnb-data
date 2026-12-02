@@ -172,7 +172,10 @@ GENERIC_KW = re.compile(
     r"^ma_(CanHave|Gun_Appearance|Melee_Appearance|legendarycrafting|Misc_|UnModdable"
     r"|1hMelee|BallisticGun$|CombatGun$|Handmade_Nonshotgun$|PipeGun$|Flamer_CanHave"
     r"|ChainsawCanHave|CompoundBow_SightMods$|Knife_Blades$|SingleActionRevolver_44$"
-    r"|GaussRifle_Presidential$|JunkJet$|LaserMusket$)", re.I)
+    r"|GaussRifle_Presidential$|JunkJet$|LaserMusket$"
+    # ma_MeleeGrip sits on 22 melee weapons (the grip slot), so it named every
+    # Heavy-Handed Grip "Baton" (Duchess, 2 Dec 2026). Not a weapon keyword.
+    r"|MeleeGrip$)", re.I)
 
 # Where the game files and the in-game name disagree, or where the WEAP FULL is
 # an abbreviation a player would not recognise. Each of these was read off the
@@ -262,6 +265,7 @@ ALIASES = {
     "LaserMusket": "Laser Musket",          # CUT_recipe_mod_LaserMusket_Scope_*
     "BoSPistol": "Crusader Pistol",         # PTS Crusader Pistol mods (no plan for the gun there)
     "UltraciteTerrorSword": "Ultracite Terror Sword",
+    "TerrorSword": "Ultracite Terror Sword",   # co_mod_Melee_Grip_TerrorSword_* (grips, 2 Dec 2026)
     # Two different revolvers (Duchess, 12 Oct 2026). The plan for the
     # DLC04_Revolver is printed "Plan: Revolver", so the plan name alone made a
     # root called just "Revolver". The weapon is the Western Revolver (WEAP

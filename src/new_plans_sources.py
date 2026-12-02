@@ -48,6 +48,10 @@ SOURCE_ORDER = [
     ("vendors",     "Vendors (Caps)"),
     ("enemies",     "Enemies"),
     ("scrap",       "Scrap to Learn"),
+    # Recipes with no plan to find: learnt the first time you pick up the
+    # ingredient/item, or known from the start (Duchess, 2 Dec 2026). They
+    # used to sit in "No Source Found Yet", which read as "we don't know".
+    ("learned",     "Learnt on Pick-Up or by Default"),
     ("atom",        "Atom Shop"),
     ("loot",        "World Loot"),
     ("other",       "No Source Found Yet"),
@@ -203,7 +207,16 @@ def main_source(item, seasonal_rx, event_rx=None):
         key = (1.0, -(100 + j))           # a guaranteed unlock ranks as 100%
         if best is None or key > best[0]:
             best = (key, unlock_bucket(u))
+    if best is None and _auto_learned(item):
+        return "learned"
     return best[1] if best else "other"
+
+
+def _auto_learned(item):
+    """True for a recipe the game teaches on its own: on picking up an item
+    (pickup_learned) or from the start (known_by_default). Read off the row's
+    own flags, which plan_learn_routes / plan_recipe_rows set from COBJ.GNAM."""
+    return bool(item.get("pickup_learned") or item.get("known_by_default"))
 
 
 def _book_holders(data_dir, fids):
@@ -248,6 +261,8 @@ def all_sources(item, seasonal_rx, event_rx=None):
         scored.append(((rate, -i), route_bucket(r, seasonal_rx, event_rx)))
     for j, u in enumerate(unlocks):
         scored.append(((1.0, -(100 + j)), unlock_bucket(u)))
+    if not scored and _auto_learned(item):
+        return ["learned"]
     out = []
     for _, b in sorted(scored, key=lambda x: x[0], reverse=True):
         if b not in out:
@@ -258,6 +273,12 @@ def all_sources(item, seasonal_rx, event_rx=None):
 def group_rows(rows, dist_dir, title_key, type_labels, data_dir=None):
     """rows -> ordered [{key,label,count,items}]. Sets `source_group` and
     `type_label` on each row (type from its old type group key)."""
+    # Plan names / blue plan picture for mods, skin art (new_plans_rows.py)
+    try:
+        import new_plans_rows
+        print(f"[new-plans] row tidy: {new_plans_rows.tidy(rows)}")
+    except Exception as exc:                            # noqa: BLE001 - never fatal
+        print(f"[new-plans] WARNING row tidy skipped: {exc}")
     rx = _seasonal_rx(dist_dir)
     erx = _public_event_rx(data_dir)
     bare = {((r.get("plan_item") or {}).get("formid") or "").upper() for r in rows

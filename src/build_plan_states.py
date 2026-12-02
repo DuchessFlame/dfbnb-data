@@ -270,6 +270,9 @@ def main(argv=None):
         "unconfirmed": [],
         "no_source": [],
         "now_entm": [],
+        # 2 Dec 2026 (Duchess): own root "Learnt on Pick-Up or by Default"
+        # (same heading as the New Plans page), split out of Now Unlocked Another Way
+        "learnt": [],
     }
     for fid, r in sorted(plans.items(), key=lambda kv: sort_key(kv[1]["name"])):
         if r["state"] == "not_checked":
@@ -277,8 +280,8 @@ def main(argv=None):
         elif r["state"] == "bugged":
             sev = (r.get("bug") or {}).get("severity") or "unobtainable"
             page["bugged"][SEV_GROUP.get(sev, "unobtainable")].append(fid)
-        elif r["state"] == "learnt" and r["kind"] == "plan":
-            page["now_entm"].append(fid)    # 18 Nov 2026: learnt another way = Now Unlocked Another Way, not Unreleased
+        elif r["state"] == "learnt":
+            page["learnt"].append(fid)      # 2 Dec 2026: was Now Unlocked Another Way (18 Nov)
         elif r["state"] in ("unreleased", "decide"):
             page["unreleased"].append(fid)
         elif r["state"] in ("unconfirmed", "no_source", "now_entm"):
@@ -337,7 +340,8 @@ def main(argv=None):
         "page_counts": {"bugged": sum(len(v) for v in page["bugged"].values()),
                         "fixed": len(page["fixed"]), "unreleased": len(page["unreleased"]),
                         "legacy": len(page["legacy"]), "unconfirmed": len(page["unconfirmed"]),
-                        "no_source": len(page["no_source"]), "now_entm": len(page["now_entm"])},
+                        "no_source": len(page["no_source"]), "now_entm": len(page["now_entm"]),
+                        "learnt": len(page["learnt"])},
         "page": page,
         "fixed": {f["id"].upper(): {"name": f["name"], "fixed_on": f.get("fixed_on") or ""} for f in fixed},
         "plans": plans,

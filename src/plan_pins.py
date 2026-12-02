@@ -167,8 +167,39 @@ def _channel_of(tsv_dir):
     return "pts" if "pts" in parts else "live"
 
 
+SEASONS_TSV = os.path.join(ROOT, "tsv", "fallout76_seasons.tsv")
+_SEASON_STARTS = None
+
+
+def season_starts(path=SEASONS_TSV):
+    """Sorted start dates of every Scoreboard season (tsv/fallout76_seasons.tsv)."""
+    global _SEASON_STARTS
+    if _SEASON_STARTS is None:
+        out = []
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                for i, line in enumerate(f):
+                    cells = line.rstrip("\n").split("\t")
+                    if i == 0 or len(cells) < 5:
+                        continue
+                    d = _parse_dmy(cells[4])
+                    if d:
+                        out.append(d)
+        except OSError:
+            pass
+        _SEASON_STARTS = sorted(out)
+    return _SEASON_STARTS
+
+
 def is_active(pin, day):
-    return pin["start"] <= day <= pin["end"]
+    """Live between StartDate and EndDate, AND only inside the season the pin
+    started in (Duchess, 2 Dec 2026). A pin can never spill into the next
+    season, whatever its EndDate says or whatever time zone the build runs in:
+    the day the next season starts (tsv/fallout76_seasons.tsv) it is inert."""
+    if not (pin["start"] <= day <= pin["end"]):
+        return False
+    nxt = next((d for d in season_starts() if d > pin["start"]), None)
+    return nxt is None or day < nxt
 
 
 def _change_for(pin):
