@@ -1435,6 +1435,15 @@ jobs:
           python src/build_seasonal_local_legends_json.py
           python src/build_seasonal_local_legends_json.py --pts
 
+      # --- AXOLOTL GUIDE (/df/fishing/axolotl-guide/) ---
+      # Checklist-style page (3 Dec 2026). Reads the Fish Journal (both channels),
+      # fishing.json (odds + Gold Axolotl roll) and the fishing challenges
+      # checklist, so it runs after all of them.
+      - name: Build Axolotl Guide JSON
+        run: |
+          python src/build_axolotl_page_json.py
+          python src/build_axolotl_page_json.py --pts
+
       # --- SEASONS ---
       # Reads tsv/fallout76_seasons.tsv and emits dist/seasons.json — the
       # canonical season-number -> {name, dates, etc.} lookup. Consumed by

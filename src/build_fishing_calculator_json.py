@@ -701,6 +701,13 @@ def main():
                 "isSeasonal": parsed.get("isSeasonal", False),
             }
 
+            if edid == "Fishing_Fish_Small_Axolotl_Gold":
+                # Not tied to one month: Fishing_LLS_FishCollection_GoldAxolotls has
+                # 12 entries copying the monthly axolotl region + MonthlyIndex
+                # conditions, so it is caught wherever this month's axolotl is.
+                entry["region"] = "Monthly axolotl regions"
+                entry["isGoldAxolotl"] = True
+
             if parsed["axolotlMonth"]:
                 entry["month"] = parsed["axolotlMonth"]
                 mn = parsed["axolotlMonth"]
@@ -719,7 +726,7 @@ def main():
                     entry["legendLocation"] = sf.get("location")
                     entry["isSeasonal"] = True
 
-            if entry["region"] and entry["region"] not in ("Unknown", "All Regions"):
+            if entry["region"] and entry["region"] not in ("Unknown", "All Regions", "Monthly axolotl regions"):
                 all_regions.add(entry["region"])
                 if entry["region"] == "Burning Springs":
                     has_burning_springs = True
@@ -737,6 +744,7 @@ def main():
         junk_rare_chance = 33.33
         waterlogged_gift_odds = 15.0
         weekend_seasonal_fish_odds = 30.0
+        gold_axolotl_chance = None
 
         for row in glob_rows[1:]:
             if len(row) < 3:
@@ -753,6 +761,11 @@ def main():
                 waterlogged_gift_odds = value
             elif edid == "LTT_WeekendSeasonalFish_Odds":
                 weekend_seasonal_fish_odds = value
+            elif edid == "Fishing_Odds_GoldAxolotl_CatchRate":
+                # Gold Axolotl: first entry of Fishing_LLS_FishCollection_Axolotls,
+                # GetRandomPercent <= this GLOB (and MonthlyIndex > 0). Rolled inside
+                # the Axolotl step, before the monthly colour.
+                gold_axolotl_chance = value
             elif edid.startswith("Fishing_Odds_"):
                 parts = edid.split("_")
                 if len(parts) >= 5:
@@ -840,6 +853,14 @@ def main():
                 spawn_rates[weather_short][bait] = rates
                 spawn_rates_no_legend[weather_short][bait] = rates_nl
 
+        gold_axolotl = {
+            "name": "Gold Axolotl",
+            "edid": "Fishing_Fish_Small_Axolotl_Gold",
+            "chance": round(gold_axolotl_chance, 2) if gold_axolotl_chance is not None else None,
+            "note": "Rolled inside the Axolotl step before the monthly axolotl. "
+                    "Same regions as this month's axolotl, Improved or Superb bait, any weather.",
+        }
+
         # Build axolotl rotation
         axolotl_rotation = []
         for month_num in sorted(AXOLOTL_MONTHS.keys()):
@@ -900,6 +921,7 @@ def main():
             "regions": sorted(list(all_regions)),
             "junkRareChance": round(junk_rare_chance, 2),
             "axolotlRotation": axolotl_rotation,
+            "goldAxolotl": gold_axolotl,
             "seasonalFish": seasonal_fish_list,
             "waterloggedGifts": waterlogged_gifts,
             "weekendSeasonalFish": weekend_seasonal,
