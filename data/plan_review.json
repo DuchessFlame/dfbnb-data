@@ -5782,7 +5782,19 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "no_source",
+    "sure": "fairly sure",
+    "dropped": false,
+    "evidence": "Clean EDID, in the files since Jul 2024 with no source in any build (only a BOOK_Locations row with nothing in it); its recipe is a CondProxy 'learned from plan' and there is no ENTM / Atom Shop unlock for a turkey plushie.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "tsv/COBJ2_Export_October_2026",
+     "tsv/ENTM_Export_October_2026",
+     "https://www.google.com/search?q=Fallout+76+Turkey+Plushie+plan"
+    ]
+   }
   },
   "00749CD2": {
    "name": "Plan: Vault 63 Door Display",
@@ -5790,7 +5802,18 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "now_entm",
+    "sure": "fairly sure",
+    "dropped": false,
+    "evidence": "Plan EDID is clean but it never had a source (Jul 2024 on); the Vault 63 Door Display recipe is now unlocked by the Atom Shop entitlement ATX_ENTM_CAMP_Decoration_Vault63 (ENTM 00787127). Never dropped as a plan.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "tsv/COBJ2_Export_October_2026 (ATX_workshop_co_Decorations_Vault63DoorDisplay)",
+     "tsv/ENTM_Export_October_2026"
+    ]
+   }
   },
   "006366FF": {
    "name": "Plan: Vault-Tec University Diploma",
@@ -5798,7 +5821,19 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "unreleased",
+    "sure": "unsure",
+    "dropped": false,
+    "evidence": "Untradeable Nuclear Winter plan (the VTU Diploma itself is the Babylon NW entitlement). Since Jul 2022 it only sits in Minerva's GoldVendor_Backlog_02 list, which nothing in the files holds (0 refs today); if Minerva's script rotates that list in it would be live instead. Untradeable, so never legacy.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "results/cache/2022-07..live-2026-10.json",
+     "tsv/COBJ2_Export_October_2026 (Babylon_co_CAMP_Decoration_VTU*)",
+     "tsv/LVLI_Export_December_2026_LVLI_Refs.tsv"
+    ]
+   }
   },
   "00636706": {
    "name": "Plan: Vault-Tec University Pennant",
@@ -5806,7 +5841,19 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "unreleased",
+    "sure": "unsure",
+    "dropped": false,
+    "evidence": "Untradeable Nuclear Winter plan (the VTU Pennant itself is the Babylon NW entitlement). Since Jul 2022 it only sits in Minerva's GoldVendor_Backlog_02 list, which nothing in the files holds (0 refs today); if Minerva's script rotates that list in it would be live instead. Untradeable, so never legacy.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "results/cache/2022-07..live-2026-10.json",
+     "tsv/COBJ2_Export_October_2026 (Babylon_co_CAMP_Decoration_VTU*)",
+     "tsv/LVLI_Export_December_2026_LVLI_Refs.tsv"
+    ]
+   }
   },
   "0063670C": {
    "name": "Plan: Vault-Tec University Poster",
@@ -5814,7 +5861,19 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "unreleased",
+    "sure": "unsure",
+    "dropped": false,
+    "evidence": "Untradeable Nuclear Winter plan (the VTU Poster itself is the Babylon NW entitlement). Since Jul 2022 it only sits in Minerva's GoldVendor_Backlog_02 list, which nothing in the files holds (0 refs today); if Minerva's script rotates that list in it would be live instead. Untradeable, so never legacy.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "results/cache/2022-07..live-2026-10.json",
+     "tsv/COBJ2_Export_October_2026 (Babylon_co_CAMP_Decoration_VTU*)",
+     "tsv/LVLI_Export_December_2026_LVLI_Refs.tsv"
+    ]
+   }
   },
   "003F446B": {
    "name": "Recipe: Firecracker Whiskey Manhattan",
@@ -5822,7 +5881,17 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "learnt",
+    "sure": "fairly sure",
+    "dropped": false,
+    "evidence": "No source in any build Apr 2020 - Oct 2026 and the plan links to no recipe; the recipe Firecracker Whiskey Manhattan (co_Brewing_...) is 'Learned when picked up or by script' (needs Update01_Brewing_Enabled), so the game teaches it without the plan.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "tsv/COBJ2_Export_October_2026"
+    ]
+   }
   },
   "003F446C": {
    "name": "Recipe: Firecracker Whiskey Old Fashioned",
@@ -5830,7 +5899,17 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "learnt",
+    "sure": "fairly sure",
+    "dropped": false,
+    "evidence": "No source in any build Apr 2020 - Oct 2026 and the plan links to no recipe; the recipe Firecracker Whiskey Old Fashioned (co_Brewing_...) is 'Learned when picked up or by script' (needs Update01_Brewing_Enabled), so the game teaches it without the plan.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "tsv/COBJ2_Export_October_2026"
+    ]
+   }
   },
   "007D32BB": {
    "name": "Recipe: Glowing Fish Bits",
@@ -5838,7 +5917,17 @@
    "group": "unreleased",
    "added": "2026-11-17",
    "why": "in the game files with no source; being re-checked against older game builds",
-   "review": null
+   "review": {
+    "checked": "2026-12-03",
+    "suggest": "no_source",
+    "sure": "fairly sure",
+    "dropped": false,
+    "evidence": "Clean EDID, no source in any build since fishing arrived (Jul 2025) and no recipe linked; the Glowing Fish Bits recipes are all zzz_ now and glowing fish give normal Fish Bits (learnt on pick-up), so the plan has nothing to teach.",
+    "sources": [
+     "Legacy ESM Archive/results/legacy-review.csv",
+     "tsv/COBJ2_Export_October_2026 (zzz_Fishing_Fish_CO_Meal_GlowingFishbits*)"
+    ]
+   }
   }
  }
 }
