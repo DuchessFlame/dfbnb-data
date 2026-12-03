@@ -41,6 +41,63 @@ REGION_NAMES = {"Forest": "The Forest", "Mire": "The Mire"}
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
 
+REGION_KW = {"LocRegionMTR": "Ash Heap", "LocRegionBurningSprings": "Burning Springs",
+             "LocRegionCranberryBog": "Cranberry Bog", "LocRegionForestFloodlands": "The Forest",
+             "LocRegionSwampForest": "The Mire", "LocRegionMountain": "Savage Divide",
+             "LocRegionStorm": "Skyline Valley", "LocRegionToxicValley": "Toxic Valley"}
+GROUP_LABEL = {"lifetime": "Lifetime", "daily": "Daily", "weekly": "Weekly"}
+
+
+def axolotl_challenges(chk, fish_regions, month_label, is_gold):
+    """Every challenge an axolotl catch counts toward, read from
+    fishing_challenges_checklist.json (CHAL conditions):
+      - axolotl ones (Fishing_FishType_Axolotl keyword), Fish Quest III's
+        "Catch Any Axolotl" step, and the monthly one (META Catch All Monthly Axolotls)
+      - any-fish ones (ObjectTypeFish keyword), kept only when their region /
+        weather condition can be met where this axolotl lives
+    Cooking / selling / item-ID challenges are left out."""
+    out = []
+    meta_monthly = None
+    quest3 = None
+    for g in (chk or {}).get("groups", []):
+        gk = g.get("key")
+        if gk not in GROUP_LABEL:
+            continue
+        for it in g.get("items", []):
+            name = it.get("name") or ""
+            if it.get("edid") == "Challenge_Lifetime_Fishing_Axolotls_META":
+                meta_monthly = it
+                continue
+            if it.get("edid") == "Challenge_Lifetime_Fishing_Progress_03_META":
+                quest3 = it
+                continue
+            conds = " ".join(it.get("conditions_display") or [])
+            if "GetIsID" in conds or "IsInList" in conds:
+                continue
+            if "Fishing_FishType_Axolotl" not in conds and "ObjectTypeFish" not in conds:
+                continue
+            regs = [v for k, v in REGION_KW.items() if k + " " in conds]
+            if regs:
+                if is_gold or not set(regs) & set(fish_regions):
+                    continue
+            if "s_wt_Sandstorm" in conds and (is_gold or "Burning Springs" not in fish_regions):
+                continue
+            out.append({"group": GROUP_LABEL[gk], "name": name, "required": it.get("required"),
+                        "reward": it.get("reward") or ""})
+    # Lifetime, axolotl-specific first.
+    first = []
+    if quest3:
+        first.append({"group": "Lifetime", "name": "Catch Any Axolotl", "required": 1, "reward": "",
+                      "note": "Step of " + quest3["name"] + (" (" + quest3["reward"] + ")" if quest3.get("reward") else "")})
+    if month_label and meta_monthly:
+        first.append({"group": "Lifetime", "name": month_label, "required": None, "reward": "",
+                      "note": "Counts toward: " + meta_monthly["name"] + " (" + str(meta_monthly.get("required") or 12) + ")" +
+                              (" - " + meta_monthly["reward"] if meta_monthly.get("reward") else "")})
+    axo = [c for c in out if c["group"] == "Lifetime" and "Axolotl" in c["name"]]
+    rest = [c for c in out if c not in axo]
+    order = {"Lifetime": 0, "Daily": 1, "Weekly": 2}
+    return sorted(axo + first + rest, key=lambda c: order.get(c["group"], 9))
+
 
 def load(name, pts_first=True):
     for d in ([DIST, LIVE] if pts_first else [LIVE]):
@@ -54,6 +111,7 @@ def load(name, pts_first=True):
 def main():
     journal = load("fish_journal.json")
     fishing = load("fishing_pts.json" if PTS else "fishing.json", pts_first=False) or load("fishing.json", False)
+    chk = load("fishing_challenges_checklist.json")
     guide = load("axolotl_guide_pts.json" if PTS else "axolotl_guide.json", pts_first=False) or {}
     if not journal or not fishing:
         sys.exit("[axolotl-page] fish_journal.json / fishing.json missing - run their builders first")
@@ -97,8 +155,9 @@ def main():
             "weather": f.get("weather") or [],
             "bait": f.get("bait") or [],
             "recipes": f.get("recipes") or [],
-            "challenges": [{"name": c.get("name"), "reward": (c.get("reward") if c.get("reward") not in ("—", "-") else ""),
-                            "note": c.get("note")} for c in lifetime],
+            "challenges": axolotl_challenges(
+                chk, [REGION_NAMES.get(r, r) for r in (f.get("regions") or [])],
+                (lifetime[0].get("name") if lifetime else None), is_gold),
             "description": f.get("description") if is_gold else None,
         })
     if not has_gold:
