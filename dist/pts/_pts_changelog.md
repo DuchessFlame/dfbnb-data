@@ -1156,6 +1156,9 @@ _Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/bubblegum_spawns.json`  ·  +0 / -0 / ~0
 
+## `farming_spawns/cajun-rice-beans_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
 ## `farming_spawns/chems-berry-mentats_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
@@ -1180,9 +1183,6 @@ _Couldn't key this file to records; contents differ._
 ## `farming_spawns/chems-stimpak_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/cotton-candy-bites_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
 ## `farming_spawns/cram_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
@@ -1191,15 +1191,13 @@ _Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/fancy-lads-snack-cakes_spawns.json`  ·  +0 / -0 / ~0
 
-## `farming_spawns/funnel-cake_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
 ## `farming_spawns/honeycomb_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/instamash_spawns.json`  ·  +0 / -0 / ~0
+## `farming_spawns/imitation-seafood_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
 
-## `farming_spawns/noodle-cup_spawns.json`  ·  changed (structural)
+## `farming_spawns/pemmican_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/plant-strangler-pod_spawns.json`  ·  +0 / -0 / ~0
@@ -1214,9 +1212,6 @@ _Couldn't key this file to records; contents differ._
 _Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/salisbury-steak_spawns.json`  ·  +0 / -0 / ~0
-
-## `farming_spawns/salt-pepper-spices-sugar_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/sugar-bombs_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
