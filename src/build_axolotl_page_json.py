@@ -159,6 +159,13 @@ def main():
                 chk, [REGION_NAMES.get(r, r) for r in (f.get("regions") or [])],
                 (lifetime[0].get("name") if lifetime else None), is_gold),
             "description": f.get("description") if is_gold else None,
+            # KWDA on the FISH record (checked 3 Dec 2026: only these three; no region keywords).
+            "keywords": [k.get("name") if isinstance(k, dict) else k for k in (f.get("keywords") or [])],
+            # Regions are checked on the player's location by the catch list
+            # (Fishing_LLS_FishCollection_Axolotls: GetInCurrentLocRegion-style conditions).
+            "regionKeywords": [] if is_gold else [
+                {"keyword": k, "region": v} for k, v in REGION_KW.items()
+                if v in [REGION_NAMES.get(r, r) for r in (f.get("regions") or [])]],
         })
     if not has_gold:
         fish = [f for f in fish if not f["isGold"]]
