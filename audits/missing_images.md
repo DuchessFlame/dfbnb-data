@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-03 from the server listing of 2026-12-02T15:13:33Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-03 from the server listing of 2026-12-03T06:46:02Z.
 
-**2947 items have no picture on the server**: 116 are already on your computer and just need uploading, 2831 need art found (6290 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2946 items have no picture on the server**: 116 are already on your computer and just need uploading, 2830 need art found (6289 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -1247,7 +1247,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Weed Killer Auto Axe Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B53B4.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (785)
+## Plan Checklists - Workshop (C.A.M.P.) (784)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1702,7 +1702,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Mounted Wolf Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003F5CA0.avif` |
 | Plan: Mounted Yao Guai Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E9FE7.avif` |
 | Plan: Mr. Farmhand Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008B3DBB.avif` |
-| Plan: Mr. Moore | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00934704.avif` |
 | Plan: Musket Stack Monument | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005DD68C.avif` |
 | Plan: Mutated Goldfish | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DF0C.avif` |
 | Plan: Nature Trail Sign Dinosaur Footprints *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00770816.avif` |
