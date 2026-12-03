@@ -106,6 +106,9 @@ jobs:
           OUT_DIR: dist/pts
         run: python src/build_brain_in_a_jar_json.py
 
+      - name: "[9b] Brain in a Jar location pages (live) - Maps expand"
+        run: python src/build_brain_in_a_jar_json.py
+
       - name: "[10] Ranger Stash Locations (Unmarked Quests) - photos + maps once on the server"
         run: python src/build_collectable_spawns_json.py --ranger-only
 

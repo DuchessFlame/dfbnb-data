@@ -93,9 +93,42 @@ def load_numbering():
 
 
 def load_placements(channel):
+    """Every placed Brain in a Jar for the channel.
+
+    3 Dec 2026: read from the patch-day REFR export first (REFR_Placements_*.tsv,
+    written by tools/export_from_esm.py on every live and PTS patch, base
+    008ABB18 is in REFR_BASES), so the pages follow each patch on their own and
+    move to live the moment the live export carries the brains. Region and
+    nearest map marker come from the committed Mappalachia snapshot, as in
+    src/esm_scan_placements.py. The hand-run data/brain_in_a_jar/placements_<channel>.tsv
+    is only the fallback when no export holds the brains."""
+    refr = tsv_source.newest("REFR_Placements_*.tsv", channel=channel, required=False)
+    if refr:
+        with open(refr, encoding="utf-8", errors="replace") as fh:
+            rows = [r for r in csv.DictReader(fh, delimiter="\t") if r.get("BaseFormID") == BRAIN_FORMID]
+        if rows:
+            import crossref_mappalachia_markers as xref
+            rings, markers = xref.load_mappalachia()[:2]
+            out = []
+            for r in rows:
+                x, y = float(r["X"]), float(r["Y"])
+                if r.get("WorldspaceFormID") == "0025DA15":          # Appalachia
+                    reg = xref.region_for_xy(rings, x, y, nearest=True) or ""
+                    m = xref.nearest_marker(markers, x, y)
+                    mk = (m[0] if isinstance(m, (list, tuple)) else m) or ""
+                else:
+                    reg = mk = ""
+                out.append({"RefFormID": r["RefFormID"], "BaseFormID": r["BaseFormID"],
+                            "WorldspaceFormID": r.get("WorldspaceFormID", ""),
+                            "CellFormID": r.get("CellFormID", ""),
+                            "X": f"{x:.3f}", "Y": f"{y:.3f}", "Z": f"{float(r['Z']):.3f}",
+                            "region": reg, "marker": mk})
+            print(f"  placements: {len(out)} brains from {os.path.basename(refr)}")
+            return sorted(out, key=lambda r: r["RefFormID"])
     path = os.path.join(DATA, f"placements_{channel}.tsv")
     if not os.path.exists(path):
         return None
+    print(f"  placements: {os.path.relpath(path, REPO)} (no REFR export holds the brains)")
     with open(path, encoding="utf-8") as fh:
         return [r for r in csv.DictReader(fh, delimiter="\t") if r["BaseFormID"] == BRAIN_FORMID]
 
@@ -470,7 +503,17 @@ def load_existing(out_path, channel):
                              text=True, encoding="utf-8", check=True).stdout
         return _index(json.loads(raw))
     except Exception:
-        return {}
+        pass
+    # 3 Dec 2026: the first LIVE build after the content leaves the PTS has no
+    # live file yet - carry the hand-authored fields over from the PTS build
+    # (same REF FormIDs), or a fast-travel point / photo set on PTS is lost.
+    if channel != "pts":
+        try:
+            with open(os.path.join(REPO, "dist", "pts", OUT_NAME), encoding="utf-8") as fh:
+                return _index(json.load(fh))
+        except (OSError, ValueError):
+            pass
+    return {}
 
 
 def main():

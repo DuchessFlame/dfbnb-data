@@ -1375,9 +1375,8 @@ jobs:
         run: python src/build_collectable_spawns_json.py
 
       # --- BRAIN IN A JAR (Collectables - A Matter of Matter, Skyline Valley) ---
-      # Placements come from the committed data/brain_in_a_jar/placements_pts.tsv
-      # (src/esm_scan_placements.py, run locally against the PTS SeventySix.esm
-      # with the Mappalachia DB). Rewards / holotapes / quest name come from the
+      # Placements come from the newest tsv/pts/REFR_Placements_PTS_*.tsv (patch-day
+      # export, 3 Dec 2026); data/brain_in_a_jar/placements_pts.tsv is the fallback. Rewards / holotapes / quest name come from the
       # CHAL, GMRW, GLOB, NOTE and QUST2 exports. Hand-filled directions and photos
       # are carried over from the last committed dist/pts copy (git show HEAD).
       # Writes dist/brain_in_a_jar.json + _guide.json; the relocate step moves

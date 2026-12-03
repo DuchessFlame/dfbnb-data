@@ -1180,6 +1180,18 @@ jobs:
       - name: Build Collectable Spawns JSON
         run: python src/build_collectable_spawns_json.py
 
+      # --- BRAIN IN A JAR (live, 3 Dec 2026) ---
+      # Same builder as the PTS build. Placements come from this patch's
+      # tsv/REFR_Placements_<Month>_<Year>.tsv (base 008ABB18 is in REFR_BASES),
+      # so the pages go live by themselves once the live export carries the
+      # brains. Hand-filled directions / photos carry over from the last live
+      # copy, or from dist/pts/ on the first live build. Skips quietly (no
+      # brains in any live export) instead of failing.
+      - name: Build Brain in a Jar JSON (live)
+        run: |
+          python src/build_brain_in_a_jar_json.py
+          if [ -f dist/brain_in_a_jar.json ]; then python -c "import json;d=json.load(open('dist/brain_in_a_jar.json'));g=json.load(open('dist/brain_in_a_jar_guide.json'));assert d['total_real']>=100 and d['rewards']['milestones'] and g['sections'],d['total_real'];print('brain_in_a_jar ok',d['total_real'],len(d['pages']),'pages')"; fi
+
       # --- NUKA COLA SPAWNS ({Type} Locations pages) ---
       # src/build_nuka_cola_spawns_json.py outputs dist/nuka_cola_spawns_<slug>.json (+ manifest)
       # for df-bnb-nuka-cola-spawns.js. It computes each flavour's FULL source closure — vending
