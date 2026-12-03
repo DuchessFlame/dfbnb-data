@@ -82,6 +82,7 @@ IMAGE_OVERRIDES = {
     "Spotted Axolotl": "axolotl-images/axolotl_spotted",
     "Charcoal Axolotl": "axolotl-images/axolotl_charcoal", "Banded Axolotl": "axolotl-images/axolotl_banded",
     "Pink Axolotl": "axolotl-images/axolotl_pink",
+    "Gold Axolotl": "axolotl-images/Golden Axolotl",
     # Junk & Waterlogged Gifts — both live in one server folder: /junk-and-gifts/
     "Baseball Glove": "junk-and-gifts/Baseball Glove", "Broken Camera": "junk-and-gifts/Broken Camera",
     "Dirty Pillow": "junk-and-gifts/Dirty Pillow", "Doll Head": "junk-and-gifts/Doll Head",
@@ -108,6 +109,16 @@ TEMPLATE_OVERRIDES = {
         "description": "Can only be caught at <b>The Sludge Works</b> in the Ash Heap, and only "
                        "while <b>Fall</b> is in season. Once the season turns, the Sludge Eye "
                        "vanishes until next fall.",
+    },
+    # Gold Axolotl (Dec 2026): Fishing_LLS_FishCollection_GoldAxolotls (0091391D) is the
+    # FIRST entry of Fishing_LLS_FishCollection_Axolotls, gated by MonthlyIndex > 0 AND
+    # GetRandomPercent <= Fishing_Odds_GoldAxolotl_CatchRate (0091391C, 2). Its 12 entries
+    # copy the monthly axolotls' region + month conditions, so it is caught wherever the
+    # current month's axolotl is.
+    "Gold Axolotl": {
+        "description": "A rare golden colour morph that can turn up in place of <b>any month's axolotl</b>. "
+                       "Fish where the current monthly axolotl lives, with Improved or Superb bait: "
+                       "each axolotl catch has a <b>2%</b> chance to be the Gold Axolotl instead.",
     },
     # ── Full-time Local Legends (location-locked, year-round) ─────────────
     # Derived from GetInCurrentLocation conditions on each entry of the
@@ -157,6 +168,8 @@ FISHBITS_BY_SIZE = {"Small": 1, "Medium": 3, "Large": 5}
 # cannot yet be read from the game files — it is pinned here. If a future COBJ
 # export adds the create count, source it from that recipe instead.
 AXOLOTL_FISHBITS = 25
+# Fishing_Odds_GoldAxolotl_CatchRate [GLOB:0091391C] (GetRandomPercent <= value).
+GOLD_AXOLOTL_CHANCE = 2
 
 # Region keyword -> friendly name (same mapping as build_axolotl_guide_json.py).
 LOC_KEYWORD_MAP = {
@@ -965,6 +978,11 @@ def build(tsv_path, ctx, axolotl_map=None):
                 info = axolotl_map.get((r.get("FormID") or "").upper()) or {}
                 if info.get("month"): o["month"] = info["month"]
                 if info.get("regions"): o["regions"] = info["regions"]
+                if nm == "Gold Axolotl":
+                    # Follows the monthly rotation (see TEMPLATE_OVERRIDES note).
+                    o["month"] = "Every month"
+                    o["followsMonthlyAxolotl"] = True
+                    o["catchChancePercent"] = GOLD_AXOLOTL_CHANCE
                 # Fixed 25 Fish Bits on fillet (not in the export; see AXOLOTL_FISHBITS).
                 o["fishBits"] = AXOLOTL_FISHBITS
             if c == "junk":

@@ -356,6 +356,28 @@ function seasonalEntryInfo(row) {
 /* ------------------------------------------------------------------ */
 
 // In-game SeasonIndex -> US meteorological season key
+
+// Fallback image lookup: the server listing (data/server_listing.tsv) is the
+// list of files actually uploaded. A fish with no carried-over image URL gets
+// guide-images/fishing/<folder>/<Display Name>.avif when that file exists.
+// (Sludge Eye's picture was uploaded but never had a URL, so it showed blank.)
+function serverImageLookup(repoRoot) {
+  const out = new Map(); // "folder/name_lower" -> url
+  try {
+    const txt = fs.readFileSync(path.join(repoRoot, "data", "server_listing.tsv"), "utf8");
+    for (const line of txt.split(/\r?\n/)) {
+      const rel = line.split("\t")[0] || "";
+      const m = rel.match(/^guide-images\/fishing\/(local-legends|seasonal-fish-images)\/(.+)\.avif$/i);
+      if (!m) continue;
+      out.set(`${m[1].toLowerCase()}/${m[2].toLowerCase()}`,
+        "https://www.buffsnbrew.com/wp-content/uploads/" + rel.split("/").map(encodeURIComponent).join("/"));
+    }
+  } catch (e) {
+    console.warn("server_listing.tsv not readable - image fallback skipped.");
+  }
+  return out;
+}
+
 const SEASON_INDEX_TO_KEY = { 1: "spring", 2: "summer", 3: "fall", 4: "winter" };
 
 const SEASON_META = {
@@ -488,6 +510,11 @@ function main() {
     console.warn("Could not read previous seasonal-fish.json — image carry-over skipped.");
   }
 
+  const serverImages = serverImageLookup(repoRoot);
+  const imgFor = (fish, folder) =>
+    existingImages.get(fish.fishEditorId.toLowerCase()) ||
+    serverImages.get(`${folder}/${String(fish.name || "").toLowerCase()}`) || "";
+
   // --- Step 1: index every SeasonalFish_Fish_* record from FISH TSV ---
   const seasonalFishByEdid = new Map(); // edid_lower -> { formId, edid, name, regions[], regionKeywords[], isLocalLegend, lltag }
   for (const r of fishRows) {
@@ -568,7 +595,7 @@ function main() {
       fishEditorId: fish.fishEditorId,
       regionKeywords: fish.regionKeywords,
       regions: fish.regions,
-      image: existingImages.get(fish.fishEditorId.toLowerCase()) || ""
+      image: imgFor(fish, "seasonal-fish-images")
     };
   }
 
@@ -590,7 +617,7 @@ function main() {
       fishEditorId: fish.fishEditorId,
       regionKeywords,
       regions,
-      image: existingImages.get(fish.fishEditorId.toLowerCase()) || ""
+      image: imgFor(fish, "local-legends")
     };
   }
 
