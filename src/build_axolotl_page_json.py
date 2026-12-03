@@ -95,7 +95,7 @@ def axolotl_challenges(chk, fish_regions, month_label, is_gold):
                               (" - " + meta_monthly["reward"] if meta_monthly.get("reward") else "")})
     axo = [c for c in out if c["group"] == "Lifetime" and "Axolotl" in c["name"]]
     rest = [c for c in out if c not in axo]
-    order = {"Lifetime": 0, "Daily": 1, "Weekly": 2}
+    order = {"Daily": 0, "Weekly": 1, "Lifetime": 2}
     return sorted(axo + first + rest, key=lambda c: order.get(c["group"], 9))
 
 
