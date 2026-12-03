@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T12:04:50.104833+00:00",
+  "generated": "2026-12-03T15:46:01.205351+00:00",
   "globs": {
     "NoWeather_SuperbBait_Axolotl": 13.0,
     "RainWeather_CommonBait_GenericFish": 85.0,
@@ -1180,14 +1180,15 @@
       "edid": "Fishing_Fish_Small_Axolotl_Gold",
       "name": "Gold Axolotl",
       "type": "Axolotl",
-      "region": "Unknown",
+      "region": "Monthly axolotl regions",
       "size": "Small",
       "isGlowing": false,
       "month": null,
       "monthRegions": null,
       "legendLocation": null,
       "season": null,
-      "isSeasonal": false
+      "isSeasonal": false,
+      "isGoldAxolotl": true
     },
     {
       "formId": "00921E4D",
@@ -1452,6 +1453,12 @@
       ]
     }
   ],
+  "goldAxolotl": {
+    "name": "Gold Axolotl",
+    "edid": "Fishing_Fish_Small_Axolotl_Gold",
+    "chance": 2.0,
+    "note": "Rolled inside the Axolotl step before the monthly axolotl. Same regions as this month's axolotl, Improved or Superb bait, any weather."
+  },
   "seasonalFish": [
     {
       "name": "Orange Overseer",
