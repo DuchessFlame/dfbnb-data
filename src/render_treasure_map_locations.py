@@ -48,6 +48,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import map_style   # house map style (3 Dec 2026)
 import map_watermark                                   # every saved map is watermarked
 import render_slasher_maps as rsm                      # projection, markers, legend, font
 from render_spawn_maps import region_bboxes            # the fixed <Family>SubRegion## lookup
@@ -274,7 +275,7 @@ def render(key, out_root, stamp, to_px, boxes):
     for d in (d_full, d_num, d_tile, d_up):
         os.makedirs(d, exist_ok=True)
 
-    bg = os.path.join(MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     base = Image.open(bg).convert("RGB")
     if base.size != (S, S):
         base = base.resize((S, S), Image.LANCZOS)

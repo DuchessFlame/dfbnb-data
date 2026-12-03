@@ -19,6 +19,7 @@ os.environ.setdefault("MAPPALACHIA_DIR", os.path.expanduser("~/mnt/Mappalachia")
 os.environ.setdefault("GUIDES_ROOT", os.path.expanduser("~/mnt/Guides and Stuff"))
 REPO = os.path.expanduser("~/mnt/GitHub/dfbnb-data")
 sys.path.insert(0, os.path.join(REPO, "src"))
+import map_style   # house map style (3 Dec 2026)
 import render_spawn_maps as rsm, map_watermark, cairosvg
 from PIL import Image, ImageDraw
 
@@ -33,7 +34,7 @@ CREAM, DARK, EDGE, LIME = (240, 232, 210), (20, 18, 14), (90, 84, 70), (166, 226
 con = sqlite3.connect("file:%s?mode=ro" % rsm.MAPPALACHIA_DB, uri=True)
 to_px = rsm.projector(rsm.load_spaces(con)[rsm.APPALACHIA_SPACE])
 marks = con.execute("SELECT x, y, label, icon FROM MapMarker WHERE spaceFormID=?", [rsm.APPALACHIA_SPACE]).fetchall()
-bg = Image.open(os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")).convert("RGB")
+bg = Image.open(map_style.BACKGROUND).convert("RGB")
 if bg.size != (rsm.S, rsm.S): bg = bg.resize((rsm.S, rsm.S), Image.LANCZOS)
 _icons = {}
 def icon(name, size):

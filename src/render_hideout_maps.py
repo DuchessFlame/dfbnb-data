@@ -13,6 +13,7 @@ import argparse, csv, os, re, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import map_style   # house map style (3 Dec 2026)
 import render_spawn_maps as rsm
 import map_watermark
 from render_brain_in_a_jar_maps import draw_crop
@@ -36,7 +37,7 @@ def main():
     for i, r in enumerate(pts, 1):
         px, py = to_px(float(r["X"]), float(r["Y"]))
         rows.append({"n": i, "name": r["name"], "px": px, "py": py})
-    bg = Image.open(os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")).convert("RGB")
+    bg = Image.open(map_style.BACKGROUND).convert("RGB")
     if bg.size != (rsm.S, rsm.S):
         bg = bg.resize((rsm.S, rsm.S), Image.LANCZOS)
     full = draw_crop(bg, rows, (0, 0, rsm.S, rsm.S), title="Hideout Locations", legend="Hideout", label=lambda r: r["name"])

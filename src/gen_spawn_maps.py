@@ -14,6 +14,11 @@ weighted placements; Flatwoods (no coords) gets the txt + relies on its page not
 """
 import json, os, re, glob, sys
 from PIL import Image, ImageDraw, ImageFont
+
+if __name__ == "__main__":
+    # Retired 3 Dec 2026 (Duchess): satellite background, no house legend or logo.
+    # Maps come from render_all_maps.py / render_spawn_maps.py (map_style.py house style).
+    raise SystemExit("gen_spawn_maps.py is retired - use src/render_all_maps.py (house map style).")
 Image.MAX_IMAGE_PIXELS = None
 
 REPO = "/sessions/elegant-dazzling-faraday/mnt/GitHub/dfbnb-data"

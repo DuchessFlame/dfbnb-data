@@ -36,6 +36,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import tsv_source          # one resolver for every export selection
+import map_style   # house map style (3 Dec 2026)
 import map_watermark          # standing rule: every map we save is watermarked
 
 MAPPALACHIA = os.environ.get("MAPPALACHIA_DIR", r"D:\Mappalachia")
@@ -193,27 +194,9 @@ def draw_outlined_text(d, xy, text, font, fill=(255, 255, 255), outline=(0, 0, 0
     d.text((x, y), text, font=font, fill=fill)
 
 
-def draw_legend(img, title, rows):
-    """rows = [(label, count, fill, shape)]"""
-    d = ImageDraw.Draw(img)
-    f_title = _font(96)
-    f_row = _font(72)
-
-    tw = d.textlength(title, font=f_title)
-    rw = max([d.textlength(f"{lbl}  ({cnt})", font=f_row) for lbl, cnt, _, _ in rows] or [0])
-    box_w = int(max(tw + 64, rw + 152) + 64)
-    box_h = int(96 + 26 + len(rows) * 84 + 24)
-
-    x0, y0 = LEGEND_PAD, LEGEND_PAD
-    d.rectangle([x0, y0, x0 + box_w, y0 + box_h], fill=LEGEND_BG,
-                outline=LEGEND_BORDER, width=LEGEND_BORDER_W)
-    d.text((x0 + 32, y0 + 6), title, font=f_title, fill=(255, 255, 255))
-
-    y = y0 + 96 + 26
-    for lbl, cnt, fill, shape in rows:
-        draw_marker(d, x0 + 48, y + 30, fill, shape)
-        d.text((x0 + 88, y), f"{lbl}  ({cnt})", font=f_row, fill=(230, 230, 230))
-        y += 84
+def draw_legend(img, title, rows, keys=()):
+    """rows = [(label, count, fill, shape)] - drawn by map_style.legend (house style)."""
+    map_style.legend(img, title, rows, keys)
     return img
 
 
@@ -308,7 +291,7 @@ def load_masks(rings=None, markers=None):
 
 def render_set(key, layer_pts, out_root, to_px, boxes):
     meta = SETS[key]
-    bg = os.path.join(MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     base = Image.open(bg).convert("RGB")
     if base.size != (S, S):
         base = base.resize((S, S), Image.LANCZOS)

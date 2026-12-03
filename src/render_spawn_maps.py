@@ -61,6 +61,7 @@ from collections import defaultdict, OrderedDict
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import map_style   # house map style (3 Dec 2026)
 import map_watermark          # standing rule: every map we save is watermarked
 
 Image.MAX_IMAGE_PIXELS = None
@@ -351,32 +352,13 @@ def draw_outlined_text(d, xy, text, font, fill=(255, 255, 255), outline=(0, 0, 0
     d.text((x, y), text, font=font, fill=fill)
 
 
-def draw_legend(img, title, rows):
-    """rows = [(label, count)] or [(label, count, colour)]. Black box, 3px white
-    border, swatch + text per row. The swatch uses the row's own colour so the
-    legend and the dots on the map always agree."""
-    d = ImageDraw.Draw(img)
-    f_title = _font(96)
-    f_row = _font(72)
-
+def draw_legend(img, title, rows, keys=()):
+    """THE legend box - map_style.legend (Duchess 3 Dec 2026: one size rule for every
+    map, scaled to the image width). rows = [(label, count[, colour[, shape]])].
+    Returns img; the box is in img.info-free map_style.legend's return if needed."""
     rows = [(r[0], r[1], r[2] if len(r) > 2 else DOT_FILL, r[3] if len(r) > 3 else "circle")
             for r in rows]
-    tw = d.textlength(title, font=f_title)
-    rw = max([d.textlength(f"{lbl}  ({cnt})", font=f_row) for lbl, cnt, _, _ in rows] or [0])
-    box_w = int(max(tw + 64, rw + 152) + 64)
-    box_h = int(96 + 26 + len(rows) * 84 + 24)
-
-    x0, y0 = LEGEND_PAD, LEGEND_PAD
-    x1, y1 = x0 + box_w, y0 + box_h
-    d.rectangle([x0, y0, x1, y1], fill=LEGEND_BG,
-                outline=LEGEND_BORDER, width=LEGEND_BORDER_W)
-    d.text((x0 + 32, y0 + 6), title, font=f_title, fill=(255, 255, 255))
-
-    y = y0 + 96 + 26
-    for lbl, cnt, colour, shape in rows:
-        draw_dot(d, x0 + 48, y + 30, fill=colour, shape=shape)
-        d.text((x0 + 88, y), f"{lbl}  ({cnt})", font=f_row, fill=(230, 230, 230))
-        y += 84
+    map_style.legend(img, title, rows, keys)
     return img
 
 
@@ -892,7 +874,7 @@ def render_chance(slug, source, out_root, spaces, boxes):
     os.makedirs(out_dir, exist_ok=True)
     to_px = projector(spaces[APPALACHIA_SPACE])
     rows = cluster_by_marker(ext, to_px)
-    bg = os.path.join(MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
 
     _plain, numbered = render_exterior(
         bg, rows, f"{name} — chance spawns",
@@ -990,7 +972,7 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
 
     os.makedirs(out_root, exist_ok=True)
     _PAGE["slug"] = slug
-    bg = os.path.join(MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     # The in-game map-marker icons go under the dots, like the event-swap and
     # route maps, so readers can find each spot by its icon (Duchess, Oct 2026).
     # Falls back to the plain map if the icons can't be drawn.

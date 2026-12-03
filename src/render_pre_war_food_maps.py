@@ -36,6 +36,7 @@ import argparse, csv, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import map_style   # house map style (3 Dec 2026)
 
 REPO = os.path.dirname(HERE)
 SLUG = "pre-war-food"
@@ -98,7 +99,7 @@ def render_food(name, key, root, regions, geo, spaces, boxes, R):
     ext = [p for p in pts if p["space"] == R.APPALACHIA_SPACE]
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
     rows = R.cluster_by_marker(ext, to_px)
-    bg = os.path.join(R.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     tiles = []
     if rows:
         _plain, numbered = R.render_exterior(
@@ -146,7 +147,7 @@ def render_shared_chance(out_dir, geo, spaces, boxes, R):
     os.makedirs(out_dir, exist_ok=True)
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
     rows = R.cluster_by_marker(ext, to_px)
-    bg = os.path.join(R.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     _plain, numbered = R.render_exterior(
         bg, rows, "Pre-War Food — chance spawns",
         os.path.join(out_dir, f"{SLUG}_chance.jpg"),

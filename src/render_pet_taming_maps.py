@@ -37,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 os.environ.setdefault("MAPPALACHIA_DIR", os.path.expanduser("~/mnt/Mappalachia"))
+import map_style   # house map style (3 Dec 2026)
 import map_watermark                     # standing rule: every map is watermarked
 import render_slasher_maps as rsm        # fonts, legend look
 
@@ -122,7 +123,7 @@ def draw_route(im, pts, f, width):
 
 def plain(box, out_w, isz, dot, route=None):
     """base (+ route) + icons + dots, no legend, no watermark."""
-    bg = Image.open(os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")).convert("RGB")
+    bg = Image.open(map_style.BACKGROUND).convert("RGB")
     if bg.size != (S, S):
         bg = bg.resize((S, S), Image.LANCZOS)
     if box is None:

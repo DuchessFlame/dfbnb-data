@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import map_style   # house map style (3 Dec 2026)
 import render_spawn_maps as rsm
 import map_watermark
 import render_event_swap_maps as esw   # in-game map-marker icons (Duchess, 5 Nov 2026: every map has them)
@@ -129,7 +130,7 @@ def main():
     for p in pts:
         p["px"], p["py"] = to_px(p["x"], p["y"])
 
-    plain_bg = os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    plain_bg = map_style.BACKGROUND
     # 4096 maps: icons pasted on the background (temp JPEG, render_exterior takes a path).
     # Tiles: plain background, icons pasted natively at tile size in draw_crop.
     # Duchess 8 Nov 2026: the game's own markers for the channel (PTS has new ones;

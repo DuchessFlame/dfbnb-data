@@ -38,6 +38,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, "tools"))
 from PIL import Image, ImageDraw
 import esm_reader as R
 import esm_refs
+import map_style   # house map style (3 Dec 2026)
 import render_spawn_maps as rsm
 import map_watermark
 
@@ -137,6 +138,7 @@ def draw_floor(name, objs, fl, fi, nfl, out):
     W = rsm.TILE_WIDTH; k = W / (X1 - X0); H = int((Y1 - Y0) * k)
     if H > W * 1.4:
         k = W * 1.4 / (Y1 - Y0); H = int(W * 1.4); W = int((X1 - X0) * k)
+    LEGEND_BAND = map_style.legend_size(W, "Hideout Cache - Level 9 of 9", [("Hideout Cache", 99)])[1] + 2 * map_style.margin(W)
     H += LEGEND_BAND
     img = Image.new("RGB", (W, H), (22, 24, 27))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)

@@ -28,6 +28,7 @@ if HERE not in sys.path:
 import render_spawn_maps as rsm
 import render_brain_in_a_jar_maps as brain   # bbox + map-marker icon cache
 import render_event_swap_maps as esw
+import map_style   # house map style (3 Dec 2026)
 import map_watermark
 
 QUESTS = os.path.join(os.path.expanduser("~"), "OneDrive", "Guides and Stuff", ".Quests")
@@ -131,7 +132,7 @@ def main():
     a = ap.parse_args()
     conn = rsm._db()
     to_px = rsm.projector(rsm.load_spaces(conn)[rsm.APPALACHIA_SPACE])
-    plain_bg = os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    plain_bg = map_style.BACKGROUND
     if not brain._MARKS:
         for mx, my, lbl, im in esw.channel_marker_icons("live", size=brain.TILE_ICON_PX * 2):
             px, py = to_px(mx, my)

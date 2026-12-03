@@ -37,6 +37,8 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
+import map_style   # sizes + box colours shared with the legend (3 Dec 2026)
+
 SITE = "theduchessflame.com"
 CREDIT = "Map by Duchess Flame"
 
@@ -146,14 +148,20 @@ def _badge(img, corner="bottom-left"):
     """Logo + credit line in one corner, on a dark rounded plate so it stays legible
     over both the pale map paper and the dark nuke zones."""
     W, H = img.size
-    scale = min(W, H) / 4096.0
-    pad = int(40 * scale)
+    # Duchess 3 Dec 2026: same size on every map (width-based, map_style) and the
+    # same margin as the legend box.
+    scale = map_style.badge_scale(W, H)
+    pad = map_style.margin(W)
     logo_px = int(260 * scale)
 
     f_site = _font(max(14, int(58 * scale)))
     f_credit = _font(max(11, int(34 * scale)))
 
     logo = _logo()
+    if logo is None:
+        # A text-only badge is a different size from every other map (Duchess 3 Dec 2026).
+        raise SystemExit("map_watermark: logo not readable - make the branding logo "
+                         "'Always keep on this device' in OneDrive, then re-run.")
     if logo is not None:
         logo = logo.copy()
         logo.thumbnail((logo_px, logo_px), Image.LANCZOS)
@@ -167,10 +175,10 @@ def _badge(img, corner="bottom-left"):
     bw = lw + tw + inner * 2
     bh = max(logo.height if logo is not None else 0, int(110 * scale)) + inner * 2
 
-    plate = Image.new("RGBA", (bw, bh), (18, 18, 18, 205))
+    plate = Image.new("RGBA", (bw, bh), map_style.BOX_BG + (255,))
     d = ImageDraw.Draw(plate)
-    d.rectangle([0, 0, bw - 1, bh - 1], outline=(255, 255, 255, 190),
-                width=max(1, int(3 * scale)))
+    d.rectangle([0, 0, bw - 1, bh - 1], outline=map_style.BOX_BORDER + (255,),
+                width=max(2, int(round(map_style.BORDER_U * map_style.unit(W)))))
     x = inner
     if logo is not None:
         plate.alpha_composite(logo, (x, (bh - logo.height) // 2))
@@ -179,6 +187,7 @@ def _badge(img, corner="bottom-left"):
     d.text((x, inner + int(6 * scale) + int(64 * scale)), CREDIT, font=f_credit,
            fill=(235, 200, 90, 235))
 
+    corner = "bottom-left"   # house rule: the logo box is always bottom-left
     pos = {
         "bottom-left":  (pad, H - bh - pad),
         "bottom-right": (W - bw - pad, H - bh - pad),

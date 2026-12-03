@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import map_style   # house map style (3 Dec 2026)
 import render_spawn_maps as rsm
 import render_brain_in_a_jar_maps as brain   # draw_crop / bbox / _MARKS (same look)
 import render_event_swap_maps as esw
@@ -73,7 +74,7 @@ def main():
     for p in pts:
         p["px"], p["py"] = to_px(p["x"], p["y"])
 
-    plain_bg = os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    plain_bg = map_style.BACKGROUND
     for mx, my, lbl, im in esw.channel_marker_icons("live", size=brain.TILE_ICON_PX * 2):
         px, py = to_px(mx, my)
         brain._MARKS.append((px, py, lbl, im))

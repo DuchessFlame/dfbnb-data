@@ -38,6 +38,7 @@ Env: MAPPALACHIA_DIR / MAPPALACHIA_DB, GUIDES_ROOT (watermark).
 import argparse, csv, os, pickle, sqlite3, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import map_style   # house map style (3 Dec 2026)
 import render_spawn_maps as R
 from spawns_engine.geo import Geo
 
@@ -139,6 +140,7 @@ def _arrow_at(d, a, b, colour):
 # Route maps are drawn on the in-game map (Mappalachia's Appalachia_menu.jpg) with
 # its map-marker icons on top. Not the satellite map (Duchess, 30 Sep 2026).
 ROUTE_BG = "Appalachia_menu.jpg"
+KEYS = [("Next region", "dashed", (255, 255, 255))]   # legend line key for the hop
 ROUTE_BG_DIM = 0.0
 ROUTE_ICON_PX = 46          # map-marker icon size on the 4096 canvas
 ROUTE_BADGE_OFF = (34, -34)  # stop number sits up-right of its location's icon
@@ -315,21 +317,13 @@ def render_route(legs, bg_path, to_px, out_path, title="Suggested Treasure Hunte
         x0, y0 = max(0, int(min(xs) - pad)), max(0, int(min(ys) - pad))
         x1, y1 = min(R.S, int(max(xs) + pad)), min(R.S, int(max(ys) + pad))
         mapimg = base.crop((x0, y0, x1, y1))
-        band_h = R.LEGEND_PAD * 2 + 96 + 26 + len(legend) * 84 + 24 + 120
-        img = Image.new("RGB", (mapimg.width, mapimg.height + band_h), R.LEGEND_BG)
+        band_h = map_style.legend_size(mapimg.width, title, legend, KEYS)[1] + 2 * map_style.margin(mapimg.width)
+        img = Image.new("RGB", (mapimg.width, mapimg.height + band_h), map_style.BOX_BG)
         img.paste(mapimg, (0, band_h))
     else:
         img = base
-    R.draw_legend(img, title, legend)
-    d = ImageDraw.Draw(img)
-    # Key for the dashed hop, under the legend box.
-    fk = R._font(60)
-    ky = R.LEGEND_PAD + 96 + 26 + len(legend) * 84 + 24 + 30
-    kx = R.LEGEND_PAD
-    d.rectangle([kx, ky, kx + 620, ky + 90], fill=R.LEGEND_BG, outline=R.LEGEND_BORDER, width=R.LEGEND_BORDER_W)
-    for j in range(4):
-        d.line([(kx + 28 + j * 40, ky + 45), (kx + 48 + j * 40, ky + 45)], fill=(255, 255, 255), width=8)
-    d.text((kx + 200, ky + 12), "Next region", font=fk, fill=(230, 230, 230))
+    # Legend + the dashed-hop key in ONE house box (map_style, 3 Dec 2026).
+    map_style.legend(img, title, legend, KEYS)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     R.map_watermark.apply(img).save(out_path, "JPEG", quality=86, optimize=True)
     return out_path
@@ -348,7 +342,7 @@ def main():
     boxes = R.region_bboxes(conn)
     geo = Geo(R.MAPPALACHIA_DB)
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
-    bg = os.path.join(R.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     for slug, (title, which) in SETS.items():
         if a.only and slug != a.only:
             continue
@@ -387,7 +381,7 @@ def main():
                 workshops = []
             pr = ESS.page_regions(clusters, geo, ALL_REGIONS, ESS.event_regions(), workshops)
             legs = ESS.route(pr, geo)
-            rbg = os.path.join(R.MAPPALACHIA, "img", "wrld", ROUTE_BG)
+            rbg = map_style.BACKGROUND
             p_route = os.path.join(a.out, "04 Route Map", f"{slug}-route-map.jpg")
             render_route(legs, rbg, to_px, p_route)
             print(slug, "route", sum(len(l["stops"]) for l in legs), "stops ->", p_route)

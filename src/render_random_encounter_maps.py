@@ -86,6 +86,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import map_style   # house map style (3 Dec 2026)
 import map_watermark                      # standing rule: every map is watermarked
 import render_slasher_maps as rsm         # same background, dots, legend, fonts
 from render_spawn_maps import region_bboxes   # the fixed one (matches <Family>SubRegion##)
@@ -206,17 +207,8 @@ def locate(points, rings, markers):
 
 def draw_note_box(img, text, anchor_y=None):
     """A legend-style box holding one line of text, under the legend (full maps)
-    or top-left (tiles)."""
-    d = ImageDraw.Draw(img)
-    size = 64 if img.size[0] >= 4000 else 48
-    f = rsm._font(size)
-    tw = d.textlength(text, font=f)
-    x0 = rsm.LEGEND_PAD
-    y0 = anchor_y if anchor_y is not None else rsm.LEGEND_PAD
-    box = [x0, y0, x0 + int(tw) + 64, y0 + size + 44]
-    d.rectangle(box, fill=rsm.LEGEND_BG, outline=rsm.LEGEND_BORDER,
-                width=rsm.LEGEND_BORDER_W)
-    d.text((x0 + 32, y0 + 18), text, font=f, fill=(255, 255, 255))
+    or top-left (tiles) - map_style.note_box."""
+    map_style.note_box(img, text, anchor_y)
     return img
 
 
@@ -225,7 +217,7 @@ def legend_height(n_rows):
 
 
 def _base_map():
-    bg = os.path.join(rsm.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     base = Image.open(bg).convert("RGB")
     return base.resize((S, S), Image.LANCZOS) if base.size != (S, S) else base
 
@@ -292,9 +284,9 @@ def render(stem, title, layers, out_dir, to_px, boxes, note=None, zoom=False, ti
             outs.append(c)
         plain, numbered = outs
     for img in (plain, numbered):
-        rsm.draw_legend(img, title, legend)
+        box = map_style.legend(img, title, legend)
         if note:
-            draw_note_box(img, note, rsm.LEGEND_PAD + legend_height(len(legend)) + 24)
+            draw_note_box(img, note, box[3] + map_style.gap(img))
     _save(plain, os.path.join(out_dir, f"{stem}-full-map.jpg"))
     _save(numbered, os.path.join(out_dir, f"{stem}-numbered-map.jpg"))
 

@@ -28,9 +28,9 @@ import argparse, math, mmap, os, struct, zlib
 import numpy as np
 from PIL import Image, ImageDraw
 
+import map_style   # house map style (3 Dec 2026)
 import map_watermark
-from render_spawn_maps import MAPPALACHIA, S, LEGEND_PAD, LEGEND_BG, LEGEND_BORDER, \
-    LEGEND_BORDER_W, _font, draw_dot
+from render_spawn_maps import MAPPALACHIA, S, _font, draw_dot
 
 Image.MAX_IMAGE_PIXELS = None
 LIVE = os.environ.get("FO76_LIVE_DATA", r"D:\steamlibrary\steamapps\common\Fallout76\Data")
@@ -191,29 +191,15 @@ def tint(img, mask, colour, alpha):
 
 
 def legend(img, title, rows):
-    """Same box as render_spawn_maps.draw_legend (black, 3px white border, futura
-    96/72), but a square swatch and an optional count - the zones are areas."""
-    d = ImageDraw.Draw(img)
-    f_title, f_row = _font(96), _font(72)
-    labels = [f"{lbl}  ({cnt:,})" if cnt is not None else lbl for lbl, cnt, _ in rows]
-    box_w = int(max(d.textlength(title, font=f_title) + 64,
-                    max(d.textlength(t, font=f_row) for t in labels) + 152) + 64)
-    box_h = int(96 + 26 + len(rows) * 84 + 24)
-    x0, y0 = LEGEND_PAD, LEGEND_PAD
-    d.rectangle([x0, y0, x0 + box_w, y0 + box_h], fill=LEGEND_BG,
-                outline=LEGEND_BORDER, width=LEGEND_BORDER_W)
-    d.text((x0 + 32, y0 + 6), title, font=f_title, fill=(255, 255, 255))
-    y = y0 + 96 + 26
-    for (lbl, cnt, colour), text in zip(rows, labels):
-        draw_dot(d, x0 + 48, y + 30, fill=colour, shape="square")
-        d.text((x0 + 88, y), text, font=f_row, fill=(230, 230, 230))
-        y += 84
+    """House legend (map_style), square swatch, optional count - the zones are areas."""
+    map_style.legend(img, title, [{"label": lbl, "count": cnt, "colour": colour, "shape": "square"}
+                                  for lbl, cnt, colour in rows])
 
 
 def render(channel, esm, out):
     zones = read_zones(esm)
     G = box_grid(zones)
-    bg = Image.open(os.path.join(MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")).convert("RGB")
+    bg = Image.open(map_style.BACKGROUND).convert("RGB")
     water = np.array(Image.open(os.path.join(MAPPALACHIA, "img", "wrld", "APPALACHIA_waterMask.png")))[..., 3] > 20
     img = tint(bg, water, WATER, 0.6)
     img = tint(img, G, ZONE, 0.7)

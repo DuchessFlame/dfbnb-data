@@ -42,6 +42,7 @@ for p in (HERE, os.path.join(REPO, "src"), os.path.join(REPO, "tools")):
 
 import render_slasher_maps as RSM       # masks loader, projector, Space table, fonts
 import render_spawn_maps as RSP          # region boxes (SubRegion tilings), label placement
+import map_style   # house map style (3 Dec 2026)
 import map_watermark
 
 S = RSM.S
@@ -139,35 +140,12 @@ def draw_square(d, px, py, fill, size=SPOT_D):
 
 
 def draw_legend_box(img, spots):
-    """Legend as a box ON the map, top-left - where the mask maps keep theirs
-    (Duchess, 22 Oct 2026: not a strip hanging under the map). Moves to top-right
-    only if a lettered spot would sit under it. Sized to the image (4096 map or
-    2600 tile)."""
-    k = img.width / 4096.0
-    f_title, f_row, f_sub = RSM._font(int(84 * k)), RSM._font(int(60 * k)), RSM._font(int(46 * k))
-    d = ImageDraw.Draw(img)
-    rows = [("%s  %s" % (s["n"], s["place"]), s["finds"]) for s in spots]
-    row_h, pad_in = int(126 * k), int(30 * k)
-    sw = int(44 * k)
-    tw = d.textlength(TITLE, font=f_title)
-    rw = max(max(d.textlength(a, font=f_row), d.textlength(b, font=f_sub)) for a, b in rows)
-    box_w = int(max(tw, rw + sw + 28 * k) + 2 * pad_in)
-    box_h = int(pad_in + 96 * k + 14 * k + len(rows) * row_h + pad_in / 2)
-    m = int(RSM.LEGEND_PAD * k)
-    def clear(x0):
-        return not any(x0 - SPOT_D <= s["lx"] <= x0 + box_w + SPOT_D and
-                       s["ly"] <= m + box_h + SPOT_D for s in spots)
-    x0 = m if clear(m) else img.width - m - box_w
-    y0 = m
-    d.rectangle([x0, y0, x0 + box_w, y0 + box_h], fill=RSM.LEGEND_BG,
-                outline=RSM.LEGEND_BORDER, width=max(2, int(RSM.LEGEND_BORDER_W * k)))
-    d.text((x0 + pad_in, y0 + pad_in * 0.6), TITLE, font=f_title, fill=(255, 255, 255))
-    y = y0 + pad_in + 96 * k + 14 * k
-    for a_, b_ in rows:
-        draw_square(d, x0 + pad_in + sw / 2, y + 32 * k, SPOT_FILL, size=sw)
-        d.text((x0 + pad_in + sw + 22 * k, y), a_, font=f_row, fill=(240, 240, 240))
-        d.text((x0 + pad_in + sw + 22 * k, y + 64 * k), b_, font=f_sub, fill=(190, 190, 190))
-        y += row_h
+    """House legend box (map_style) ON the map, top-left; moves to top-right only if a
+    lettered spot would sit under it (Duchess, 22 Oct 2026)."""
+    map_style.legend(img, TITLE,
+                     [{"text": "%s  %s" % (s["n"], s["place"]), "sub": s["finds"],
+                       "colour": SPOT_FILL, "shape": "square"} for s in spots],
+                     avoid=[(s["lx"], s["ly"]) for s in spots])
 
 
 def draw_spot(d, s, f_spot, k=1.0):
@@ -197,7 +175,7 @@ def render(out_root, data_dir):
         s["region"] = xref.region_for_xy(rings, s["x"], s["y"], nearest=True) or "Unknown"
         s["px"], s["py"] = to_px(s["x"], s["y"])
 
-    bg = os.path.join(RSM.MAPPALACHIA, "img", "wrld", "Appalachia_menu.jpg")
+    bg = map_style.BACKGROUND
     base = Image.open(bg).convert("RGB")
     if base.size != (S, S):
         base = base.resize((S, S), Image.LANCZOS)

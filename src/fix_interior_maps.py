@@ -15,6 +15,11 @@ Resumable: a page whose folder already has the interior list is skipped.
 import json, os, glob, math, re
 from collections import defaultdict
 from PIL import Image, ImageDraw, ImageFont
+
+if __name__ == "__main__":
+    # Retired 3 Dec 2026 (Duchess): satellite background, no house legend or logo.
+    # Maps come from render_all_maps.py / render_spawn_maps.py (map_style.py house style).
+    raise SystemExit("fix_interior_maps.py is retired - use src/render_all_maps.py (house map style).")
 Image.MAX_IMAGE_PIXELS = None
 
 REPO = "/sessions/elegant-dazzling-faraday/mnt/GitHub/dfbnb-data"
