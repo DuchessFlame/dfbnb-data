@@ -128,6 +128,28 @@ def read_tsv(path, keep_backrefs=False):
         with open(path, encoding="cp1252", errors="replace", newline="") as f:
             return _rows_without_backrefs(f, keep_backrefs)
 
+# 4 Dec 2026 (Kat, from Dario's check): the game's own descriptions carry text-replacement tags
+# that it fills in at run time, e.g. "Use the lure at <Alias=ParentLocation> to trap a
+# Scorchbeast" (It's a Trap) or "<Alias=PowerPlantShortNameLocation> has failed" (Powering Up
+# Power Station). The page showed them raw. Swap each tag for plain words.
+_ALIAS_RE = re.compile(r"<Alias=([^>]*)>")
+def clean_alias_text(text, has_locations=True):
+    if not text or "<Alias=" not in text:
+        return text
+    def words(m):
+        name = m.group(1).lower()
+        if "powerplant" in name:
+            return "the power plant"
+        if "location" in name:
+            return "one of the locations below" if has_locations else "the event location"
+        return ""                      # anything else (e.g. a difficulty word): just drop it
+    out = _ALIAS_RE.sub(words, text)
+    out = re.sub(r"\s{2,}", " ", out).replace(" ,", ",").replace(" .", ".").strip()
+    # capital letter at the start of each sentence (the tag often opened one)
+    out = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), out)
+    return out
+
+
 def pick(row, *keys, default=""):
     for k in keys:
         if k in row:
@@ -5019,7 +5041,8 @@ for key, pages in sorted(reward_pages_by_key.items()):
         event = {
             "questFormID": qid, "name": pages[0]["eventTitle"] or game_name,
             "gameName": game_name, "isPublicEvent": is_public,
-            "description": pick(q, "DESC - Description", "DESC", default=""),
+            "description": clean_alias_text(pick(q, "DESC - Description", "DESC", default=""),
+                                            bool(region_locations_for_key(key))),
             "regionLocations": region_locations_for_key(key),
             "freeRewards": [], "conditionalRewards": [], "baseRewards": {"tiers": []},
             "pools": [], "banners": [], "scenarios": [],

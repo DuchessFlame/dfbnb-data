@@ -305,12 +305,21 @@ def hud_page(refs, pet_icons=None):
         # The icon keyword (008E05E7) sits on SPEL WorldPets_DisabledBuffs "Pet Buffs"
         # (description "Pet buffs are disabled"), on live and on the PTS. It is NOT a
         # Pet Prowess icon, whatever the old keyword name said. Image file name kept.
-        row("pet-prowess", "Pet Buffs Off", "pet-buffs-off" if plain_paw else "pet-prowess", "Info",
-            "Your world pet's buffs are switched off.", ["Shows in the Pip-Boy Effects list while your pet buffs are disabled."],
+        # Red HUD look first (it's what players see and the row thumbnail is images[0]),
+        # then the cream Pip-Boy look (Kat, 4 Dec 2026).
+        row("pet-prowess", "Pet Buffs Off", "pet-buffs-off-red" if plain_paw else "pet-prowess", "Info",
+            "Your world pet's buffs are switched off.",
+            ["Shows on your HUD with your other effect squares, and in the Pip-Boy under Stat > Effects, while your pet buffs are switched off.",
+             "On the HUD it's a red square with a paw on it. The game counts it as a harmful effect, so it shows in red, not cream."],
             # 14 Nov 2026 PTS: the same keyword (008E05E7) was renamed to
             # WorldPets_UI_Icon_PetBuff (icon PetProwess1Icon -> PetBuff), so read both.
-            E("WorldPets_UI_Icon_PetProwess", "WorldPets_UI_Icon_PetBuff")),
+            # 4 Dec 2026: MGEF WorldPets_Buff_DisabledBuffsEffect [008D9BF0] has the
+            # Detrimental flag and not Hide in UI, so it shows on the HUD in red (Kat's in-game shot).
+            E("WorldPets_UI_Icon_PetProwess", "WorldPets_UI_Icon_PetBuff"),
+            [("pet-buffs-off", "In the Pip-Boy")] if plain_paw else None),
     ]
+    if plain_paw:
+        pets[-1]["images"][0]["label"] = "On your HUD"
     team = [
         row("teammate-downed", "Teammate Downed", "teammate-downed", "Info",
             "This teammate is down and needs reviving.",
@@ -335,8 +344,9 @@ def hud_page(refs, pet_icons=None):
                       "beside it is how many stacks you have. The same icons show in the Pip-Boy under Stat > Effects.",
              "rows": status},
             {"key": "pets", "title": "World Pet Icons",
-             "blurb": ("The four species buff icons and Pet Buffs Off only show in the Pip-Boy under Stat > Effects. "
-                       + ("Pet Rested shows on your HUD as well. " if rested_own_icon else "")
+             "blurb": ("The four species buff icons only show in the Pip-Boy under Stat > Effects. "
+                       + ("Pet Rested and Pet Buffs Off show on your HUD as well. " if rested_own_icon
+                          else "Pet Buffs Off shows on your HUD as well. ")
                        + "Every other World Pet icon (commands, emotes, the wounded icon, the nameplate) is on the "
                          "World Pets - Icons & Commands page."),
              "rows": pets},

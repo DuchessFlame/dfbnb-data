@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-03T16:19:57Z",
+ "generated": "2026-12-04T13:19:26Z",
  "source": "KYWD_Export_December_2026_Refs.tsv",
  "pages": {
   "hud": {
@@ -1448,7 +1448,7 @@
     {
      "key": "pets",
      "title": "World Pet Icons",
-     "blurb": "The four species buff icons and Pet Buffs Off only show in the Pip-Boy under Stat > Effects. Pet Rested shows on your HUD as well. Every other World Pet icon (commands, emotes, the wounded icon, the nameplate) is on the World Pets - Icons & Commands page.",
+     "blurb": "The four species buff icons only show in the Pip-Boy under Stat > Effects. Pet Rested and Pet Buffs Off show on your HUD as well. Every other World Pet icon (commands, emotes, the wounded icon, the nameplate) is on the World Pets - Icons & Commands page.",
      "rows": [
       {
        "id": "pet-buff-cat",
@@ -1557,14 +1557,19 @@
        "name": "Pet Buffs Off",
        "images": [
         {
+         "src": "/wp-content/uploads/guide-images/data-mining/HUD-icons/pet-buffs-off-red.avif",
+         "label": "On your HUD"
+        },
+        {
          "src": "/wp-content/uploads/guide-images/data-mining/HUD-icons/pet-buffs-off.avif",
-         "label": ""
+         "label": "In the Pip-Boy"
         }
        ],
        "pill": "Info",
        "meaning": "Your world pet's buffs are switched off.",
        "when": [
-        "Shows in the Pip-Boy Effects list while your pet buffs are disabled."
+        "Shows on your HUD with your other effect squares, and in the Pip-Boy under Stat > Effects, while your pet buffs are switched off.",
+        "On the HUD it's a red square with a paw on it. The game counts it as a harmful effect, so it shows in red, not cream."
        ],
        "examples": [
         "Pet Buffs"
