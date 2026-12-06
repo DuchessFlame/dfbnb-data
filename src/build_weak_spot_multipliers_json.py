@@ -270,19 +270,24 @@ def should_skip_part(part_name, part_type):
 #   LeftEye   -> Left Eye
 #   RightFoot -> Right Foot
 #   Left Arm  -> Left Arm   (untouched)
+#   Plate1    -> Plate 1
 #   Torso     -> Torso      (untouched)
 # ---------------------------------------------------------------------------
 
 _CAMEL_LOWER_UPPER = re.compile(r'(?<=[a-z0-9])(?=[A-Z])')
 _CAMEL_ACRONYM = re.compile(r'(?<=[A-Z])(?=[A-Z][a-z])')
+_LETTER_DIGIT = re.compile(r'(?<=[A-Za-z])(?=[0-9])')
 
 
 def prettify_part_name(name):
     """Split single-token CamelCase part names into spaced words."""
-    if not name or " " in name:
+    if not name:
         return name
+    if " " in name:
+        return _LETTER_DIGIT.sub(" ", name)  # "Left Arm2" -> "Left Arm 2"
     out = _CAMEL_LOWER_UPPER.sub(" ", name)
     out = _CAMEL_ACRONYM.sub(" ", out)
+    out = _LETTER_DIGIT.sub(" ", out)  # Plate1 -> Plate 1 (6 Dec 2026)
     return out
 
 

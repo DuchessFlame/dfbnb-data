@@ -50,6 +50,11 @@ import os
 import re
 import shutil
 import sys
+
+# Colour-label guard (6 Dec 2026): every AVIF written here is checked so it
+# never goes out labelled "linear" (browsers would show it washed out).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fix_avif_colour_labels import fix_file as _fix_avif_label  # noqa: E402
 from collections import defaultdict
 from pathlib import Path
 
@@ -264,6 +269,7 @@ def stage_convert(dest_root: Path, dry: bool) -> int:
             try:
                 with Image.open(src) as im:
                     im.convert("RGBA").save(out, format="AVIF", quality=QUALITY)
+                    _fix_avif_label(str(out))
                 # Verify before dropping the source: it must decode and keep alpha.
                 with Image.open(out) as chk:
                     chk.load()

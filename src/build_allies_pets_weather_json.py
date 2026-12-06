@@ -3581,7 +3581,9 @@ def build_pet_furniture():
                                  atom_shop=(season_num is None),
                                  tradeable=False),
             "imageUrl":      img,
-            "imageCarousel": carousel,
+            # Pet furniture keeps ONLY the main transparent tile — no gallery
+            # (_c1/_c2 scene shots). Duchess, 6 Dec 2026.
+            "imageCarousel": [],
             "xalgFlags":     xalg,
             # No build rows: these records are ENTM-led (no FURN FormID, so no
             # PowerRequired / WorkshopBudgetObjectMultiplier to read), and the

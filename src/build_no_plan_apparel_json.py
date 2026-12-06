@@ -118,14 +118,28 @@ def _q(v):
     return str(v or "").strip()
 
 
+# A repair-only recipe is not a way to craft the item: it only lets you repair
+# it at a workbench. Its COBJ is gated by recipe_Dummy_Uncraftable_Item_NOCRAFT
+# and/or named *_RepairOnly (co_Headwear_Responders_FiremanHat_RepairOnly).
+# Counting it as "has a COBJ" kept the Responder Fireman Helmet, Spacesuit
+# Helmets, Gas Masks, Sack Hoods ... off this page and out of the Item Finder
+# (Duchess, 6 Dec 2026). Same test uwa_obtain.py uses.
+NOCRAFT_GNAM = "recipe_Dummy_Uncraftable_Item_NOCRAFT"
+REPAIR_ONLY = re.compile(r"RepairOnly", re.I)
+
+
 def load_cobj_created():
-    """FormIDs of every record some COBJ creates (CNAM)."""
+    """FormIDs of every record some COBJ can actually CRAFT (CNAM).
+    Repair-only / NOCRAFT recipes are skipped (see NOCRAFT_GNAM)."""
     out = set()
     f = bpo.newest("COBJ_Export_*.tsv")
     for r in bpo.read_rows(f):
         c = _q(r.get("CNAM_FormID")).split(":")[0].upper()
-        if c:
-            out.add(c)
+        if not c:
+            continue
+        if _q(r.get("GNAM_EDID")) == NOCRAFT_GNAM or REPAIR_ONLY.search(_q(r.get("COBJ_EDID"))):
+            continue
+        out.add(c)
     return out
 
 

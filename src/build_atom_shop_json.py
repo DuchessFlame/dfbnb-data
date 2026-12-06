@@ -1354,13 +1354,22 @@ def heal_image_paths(items):
     from urllib.parse import unquote, quote
     fixed = 0
 
+    # Player icons, wallpapers and emotes always live in their OWN folders
+    # (Duchess, 6 Dec 2026) — never in request-item-images, even if an old copy
+    # is still sitting there. So for these three, the shared copy wins outright.
+    OWN = ("guide-images/atom-shop/emotes/", "guide-images/atom-shop/wallpaper/",
+           "guide-images/atom-shop/player-icons/")
+
     def heal(row):
         nonlocal fixed
         u = row.get("imageUrl") or ""
-        if not u.startswith("/wp-content/uploads/") or unquote(u) in on_server:
+        if not u.startswith("/wp-content/uploads/"):
             return
         hit = shared.get(unquote(u).rsplit("/", 1)[-1].lower())
-        if hit:
+        own = bool(hit) and any(hit.startswith("/wp-content/uploads/" + d) for d in OWN)
+        if unquote(u) in on_server and not own:
+            return
+        if hit and hit != unquote(u):
             row["imageUrl"] = quote(hit, safe="/")
             fixed += 1
     for it in items:

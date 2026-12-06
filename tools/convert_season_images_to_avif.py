@@ -44,6 +44,11 @@ import os
 import re
 import sys
 
+# Colour-label guard (6 Dec 2026): every AVIF written here is checked so it
+# never goes out labelled "linear" (browsers would show it washed out).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fix_avif_colour_labels import fix_file as _fix_avif_label  # noqa: E402
+
 try:
     import pillow_avif  # noqa: F401  (registers the AVIF plugin)
     from PIL import Image
@@ -72,6 +77,7 @@ def convert(src_path, dst_path):
     im = Image.open(src_path).convert("RGBA")
     alpha = im.getchannel("A").getextrema()
     im.save(dst_path, format="AVIF", quality=QUALITY)
+    _fix_avif_label(dst_path)
     # verify round-trip alpha survives
     chk = Image.open(dst_path).convert("RGBA").getchannel("A").getextrema()
     ok = (alpha == chk)
