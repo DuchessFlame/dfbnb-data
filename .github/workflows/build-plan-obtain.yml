@@ -71,6 +71,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      # New Plans "before" copy (Duchess, 6 Dec 2026). The changed-plans list
+      # compares today's plans with data/plan_snapshot.json. This keeps that copy
+      # matched to the newest BOOK export by itself: when a new patch export
+      # lands it rebuilds the plans from the PREVIOUS exports with today's code
+      # (about 6 minutes, once per export) and saves them. Otherwise it does
+      # nothing. Must run before the plan build below.
+      - name: New Plans before-copy (data/plan_snapshot.json)
+        env:
+          DFBNB_FAST_RATES: "1"
+        run: |
+          python src/plan_changes_baseline.py --data-dir tsv
+
       - name: Build Plan Checklists "How to Obtain" JSON
         # rng76_fast: skips loot-list branches that cannot hold the plan.
         # Proven bit-identical to the old engine on every plan (11 Oct 2026:
@@ -101,6 +113,16 @@ jobs:
           assert n > 0, "no plans built"
           PY
 
+      # Changed plans (new / lost / renamed sources, cut, tradeable ...) for
+      # New Plans. build_new_plans_json.py reads the `changes` this attaches, so
+      # it MUST run between the plan build and the New Plans build. Before
+      # 6 Dec 2026 only the manual build-new-plans.yml ran it, so the changed
+      # list was empty in every automatic build.
+      - name: Attach New Plans change notes
+        run: |
+          python src/plan_changes.py dist/plan_master.json --tsv-dir tsv
+          cp dist/plan_master.json src/plan-system/plan_master.json
+
       # New Plans (/df/plan-checklists/new-plans/) rides along with the roster it
       # is a slice of. Whenever plan_master.json is rebuilt here, the newest-vs-
       # previous BOOK diff is rebuilt from the same run, so the two can never
@@ -124,6 +146,12 @@ jobs:
                 f"[{d['baseline']['newest']} vs {d['baseline']['previous']}]")
           PY
 
+      # Loud, never fatal: a yellow warning on the run if the changed list went
+      # empty without a new BOOK export, or a hand-made pin ends within 7 days.
+      - name: New Plans warnings
+        run: |
+          python src/plan_changes_baseline.py --warn
+
       - name: Show dist outputs (debug)
         run: |
           ls -la dist/plan_master.json dist/plan_master_unresolved.json dist/new_plans.json || true
@@ -135,7 +163,7 @@ jobs:
           if git status --porcelain | grep -q .; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add dist/plan_master.json dist/plan_master_unresolved.json dist/new_plans.json src/plan-system/plan_master.json
+            git add dist/plan_master.json dist/plan_master_unresolved.json dist/new_plans.json src/plan-system/plan_master.json data/plan_snapshot.json
             git diff --cached --quiet && echo "No changes staged." && exit 0
             git commit -m "Build plan_master.json (plan checklists How-to-Obtain)"
             git fetch origin main
