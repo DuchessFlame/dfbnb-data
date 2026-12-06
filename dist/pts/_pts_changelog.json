@@ -738,6 +738,195 @@
     "armour.json": {
       "structural_change": true
     },
+    "atom_shop.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "key": "Big Red Button Icon",
+          "label": "Big Red Button Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Black Cat Bundle",
+          "label": "Black Cat Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Bottle Icon",
+          "label": "Bottle Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Classy Girl Player Icon",
+          "label": "Classy Girl Player Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Comin' to Town Bundle",
+          "label": "Comin' to Town Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Creepy Mothman Player Icon",
+          "label": "Creepy Mothman Player Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Easter Bundle",
+          "label": "Easter Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Feral Ghoul Bundle",
+          "label": "Feral Ghoul Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Flyboy Icon",
+          "label": "Flyboy Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Ghoul Icon",
+          "label": "Ghoul Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Grahm's Green Bundle",
+          "label": "Grahm's Green Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Grognak Hero Bundle",
+          "label": "Grognak Hero Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Lover Girl Icon",
+          "label": "Lover Girl Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Mole Rat Icon",
+          "label": "Mole Rat Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Mothman Cultist Icon",
+          "label": "Mothman Cultist Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Mothman Hunter Bundle",
+          "label": "Mothman Hunter Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Mothman Traveler Bundle",
+          "label": "Mothman Traveler Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Mr. Claus Player Icon",
+          "label": "Mr. Claus Player Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Mr. Fuzzy Player Icon",
+          "label": "Mr. Fuzzy Player Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Mrs. Claus Player Icon",
+          "label": "Mrs. Claus Player Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Mummy Dearest Icon",
+          "label": "Mummy Dearest Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "New Year's Icon",
+          "label": "New Year's Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Night Eyes Icon",
+          "label": "Night Eyes Icon",
+          "fields": [
+            "imageUrl"
+          ]
+        },
+        {
+          "key": "Red Menace Bundle",
+          "label": "Red Menace Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Responders Bundle",
+          "label": "Responders Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        },
+        {
+          "key": "Trailblazer Bundle",
+          "label": "Trailblazer Bundle",
+          "fields": [
+            "bundleItems"
+          ]
+        }
+      ]
+    },
     "axolotl-rotations.json": {
       "structural_change": true
     },
@@ -4155,6 +4344,7 @@
           "key": "Comin' to Town Bundle",
           "label": "Comin' to Town Bundle",
           "fields": [
+            "bundleItems",
             "imageUrl"
           ]
         },
@@ -4208,6 +4398,7 @@
           "key": "Easter Bundle",
           "label": "Easter Bundle",
           "fields": [
+            "bundleItems",
             "imageUrl"
           ]
         },
@@ -4287,6 +4478,7 @@
           "key": "Feral Ghoul Bundle",
           "label": "Feral Ghoul Bundle",
           "fields": [
+            "bundleItems",
             "imageUrl"
           ]
         },
@@ -4708,6 +4900,7 @@
           "key": "Responders Bundle",
           "label": "Responders Bundle",
           "fields": [
+            "bundleItems",
             "imageUrl"
           ]
         },
@@ -18621,6 +18814,9 @@
     "farming_spawns/nuka-victory-candy_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/pemmican_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/perfect-bubblegum_spawns.json": {
       "structural_change": true
     },
@@ -18901,6 +19097,9 @@
     "no_plan_apparel.json": {
       "structural_change": true
     },
+    "no_plan_apparel_unresolved.json": {
+      "structural_change": true
+    },
     "npc_spawns.json": {
       "structural_change": true
     },
@@ -19027,6 +19226,132 @@
             "howToObtain",
             "obtainRoutes",
             "petLevel"
+          ]
+        }
+      ]
+    },
+    "pet-furniture.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_Furniture_CatTree",
+          "label": "ATX_ENTM_CAMP_CAMPPets_Furniture_CatTree",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_Furniture_DogMound",
+          "label": "ATX_ENTM_CAMP_CAMPPets_Furniture_DogMound",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_Furniture_RaiderSkullPile",
+          "label": "ATX_ENTM_CAMP_CAMPPets_Furniture_RaiderSkullPile",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Cat_CatBirdBath",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Cat_CatBirdBath",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Deathclaw_ClawSharpener",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Deathclaw_ClawSharpener",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Deathclaw_VisceraBowl",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Deathclaw_VisceraBowl",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Dog_DogBath",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Dog_DogBath",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_JunkyardFoodBowl",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_JunkyardFoodBowl",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_KnickKnackTable",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_KnickKnackTable",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_MrFuzzyChewToy",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_MrFuzzyChewToy",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_FeedingTrough",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_FeedingTrough",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_ScratchingPost",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_ScratchingPost",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath",
+          "label": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "SCORE_S19_ENTM_CAMP_CAMPPets_IdleFurniture_CatcutsScratchingPost",
+          "label": "SCORE_S19_ENTM_CAMP_CAMPPets_IdleFurniture_CatcutsScratchingPost",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "SCORE_S19_ENTM_CAMP_CAMPPets_IdleFurniture_DogLeafPile",
+          "label": "SCORE_S19_ENTM_CAMP_CAMPPets_IdleFurniture_DogLeafPile",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "SCORE_S22_ENTM_CAMP_CAMPPets_IdleFurniture_MushroomsScratchingPost",
+          "label": "SCORE_S22_ENTM_CAMP_CAMPPets_IdleFurniture_MushroomsScratchingPost",
+          "fields": [
+            "imageCarousel"
+          ]
+        },
+        {
+          "key": "SCORE_S23_ENTM_CAMP_CAMPPets_IdleFurniture_ScratchingPost_Skeletal",
+          "label": "SCORE_S23_ENTM_CAMP_CAMPPets_IdleFurniture_ScratchingPost_Skeletal",
+          "fields": [
+            "imageCarousel"
           ]
         }
       ]
@@ -23132,8 +23457,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Blue",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -23157,8 +23481,7 @@
           "label": "Plan: Pint-Sized Slasher Hat - Orange",
           "fields": [
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
