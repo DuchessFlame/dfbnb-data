@@ -252,6 +252,12 @@ def unlock_rows(text):
 
 
 def clip(lines):
+    """Discord's 2,000-character cut. The website has no such limit, so the
+    Item Finder shows every source (Duchess, 6 Dec 2026: the Responder Fireman
+    Uniform stopped at "…and more" with ~25 sources hidden). Set
+    ITEM_FINDER_CLIP=1 to get the old Discord-length answers back."""
+    if os.environ.get("ITEM_FINDER_CLIP") != "1":
+        return list(lines)
     out = "\n".join(lines)
     if len(out) > CLIP_AT:
         out = re.sub(r"\n[^\n]*$", "", out[:CLIP_TO]) + "\n" + CLIP_NOTE

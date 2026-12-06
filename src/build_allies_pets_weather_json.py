@@ -3000,7 +3000,7 @@ def animal_from_edid(edid):
 # (e.g. SpawnFurniture_Cat_RoboPaw, SpawnFurniture_Cat_Lykoi,
 #        SpawnFurniture_Dog_MongrelDogHouse) which breaks suffix extraction.
 # ---------------------------------------------------------------------------
-SPAWN_FURN_TO_ENTM = _CFG_PETS["spawn_furn_to_entm"]
+SPAWN_FURN_TO_ENTM = dict(_CFG_PETS["spawn_furn_to_entm"])
 # ATX_-named pets that are really Scoreboard rewards (Cyberdog = Season 26).
 _PET_SEASON_OVERRIDE = {k: int(v) for k, v in (_CFG_PETS.get("season_override") or {}).items()
                         if not k.startswith("_")}
@@ -3015,8 +3015,23 @@ for _e in entm_rows:
             and not re.search(r"Furniture|Apparel|Emote", _ed, re.I)
             and not is_cut(_ed)
             and _e["FormID"] not in _known_pet_entms):
-        print(f"  [WARN] NEW pet not in SPAWN_FURN_TO_ENTM: {_e['FormID']} {_ed} "
-              f"— add the spawn FURN→ENTM pair")
+        # Auto-pair (Duchess, 6 Dec 2026: new pets must show on live/PTS
+        # without a hand edit). The store ENTM and its spawn bed/house share a
+        # name: ATX_ENTM_CAMP_CAMPPets_Dog_PlottHound ->
+        # ATX_CAMPPets_SpawnFurniture_Dog_PlottHound. Exact match first, then
+        # a single FURN that starts with that name (…_MongrelDogHouse style).
+        _want = re.sub(r"ENTM_CAMP_", "", _ed, flags=re.I)
+        _want = re.sub(r"CAMPPets_", "CAMPPets_SpawnFurniture_", _want, count=1, flags=re.I).lower()
+        _cands = [r for r in furn_rows if r.get("FURN_EDID", "").lower() == _want]
+        if not _cands:
+            _cands = [r for r in furn_rows if r.get("FURN_EDID", "").lower().startswith(_want)]
+        if len(_cands) == 1 and _cands[0].get("FURN_FormID") not in SPAWN_FURN_TO_ENTM:
+            SPAWN_FURN_TO_ENTM[_cands[0]["FURN_FormID"]] = _e["FormID"]
+            print(f"  [auto] new pet paired: {_e['FormID']} {_ed} -> "
+                  f"{_cands[0]['FURN_FormID']} {_cands[0].get('FURN_EDID','')}")
+        else:
+            print(f"  [WARN] NEW pet not in SPAWN_FURN_TO_ENTM: {_e['FormID']} {_ed} "
+                  f"— add the spawn FURN→ENTM pair ({len(_cands)} name matches)")
 
 # ---------------------------------------------------------------------------
 # Authoritative ENTM ID list for pet idle furniture.
@@ -3417,6 +3432,75 @@ def pet_details(display_name, animal, desc, furn_row, home_name, home_img):
     return desc, details
 
 
+# Which store carousel frame (_c1/_c2/_c3) shows each pet WITH its furniture.
+# Key = the frame file stem without _cN. 0 = no frame shows the furniture, so
+# the pet uses <stem>_furniture.avif (transparent render of its bed/house). Picked by eye from the frames, 6 Dec 2026.
+PET_FURNITURE_FRAMES = {
+    "atx_camp_camppets_dog_blackgermanshepherd": 2,
+    "score_s19_camp_camppets_cat_blackcat": 1,
+    "atx_camp_camppets_dog_cyber": 1,
+    "score_s25_camp_camppets_cat_cypruscat": 2,
+    "atx_camp_camppets_deathclaw_dc": 1,
+    "atx_camp_camppets_cat_farm": 2,
+    "atx_camp_camppets_dog_germanshepard": 2,
+    "score_s24_camp_camppets_cat_glowingcat": 1,
+    "score_s25_camp_camppets_dog_glowingdog": 1,
+    "score_s25_camp_camppets_radhog_glowinghog": 1,
+    "atx_camp_camppets_dog_goodboy": 2,
+    "atx_camp_camppets_cat_greytabby": 2,
+    "atx_camp_camppets_radhog_gruyere": 0,
+    "atx_camp_camppets_dog_huntingdog": 0,
+    "score_s23_camp_camppets_lykoi": 1,
+    "atx_camp_camppets_dog_mongrel": 2,
+    "atx_camp_camppets_cat_mrpebbles": 0,
+    "atx_camp_camppets_radhog_standard": 1,
+    "score_s22_camp_camppets_cat_vaulttec_ragdoll": 3,
+    "atx_camp_camppets_dog_robopawps": 2,
+    "atx_camp_camppets_cat_robopaw": 1,
+    "atx_camp_camppets_dog_robopaw": 0,
+    "atx_camp_camppets_radhog_rooter": 0,
+    "atx_camp_camppets_dog_rottweiler": 2,
+    "score_s22_camp_camppets_dog_sablegermanshepherd": 3,
+    "atx_camp_camppets_cat_sphynx": 2,
+    "score_s19_camp_camppets_dog_whitegermanshepherd": 1,
+    "atx_camp_camppets_cat_wild": 0,
+    # December 2026 pets
+    "atx_camp_camppets_dog_plotthound": 1,
+    "atx_camp_camppets_cat_siamese": 1,
+    "atx_camp_camppets_radhog_hampshire": 2,
+    "score_s27_camp_camppets_radhog_bloodhog": 1,
+    "score_s27_camp_camppets_dog_vt_robopaw": 1,
+    "score_s27_camp_camppets_cat_vt_robopaw": 2,
+}
+
+
+def pet_furniture_frame(carousel):
+    """The one carousel frame showing the pet's furniture, or "" if none.
+    A brand-new pet not in PET_FURNITURE_FRAMES yet keeps its first frame
+    (so it still shows a photo) until someone picks the right one."""
+    import os as _os
+    first = ""
+    for u in carousel or []:
+        stem = _os.path.splitext(u.rsplit("/", 1)[-1])[0].lower()
+        m = re.match(r"(.+)_c(\d)$", stem)
+        if not m:
+            continue
+        want = PET_FURNITURE_FRAMES.get(m.group(1))
+        if want is None:
+            if not first:
+                print(f"  ! new pet — pick its furniture frame in PET_FURNITURE_FRAMES: {m.group(1)} (using {stem} for now)")
+                first = u
+            continue
+        if want == 0:
+            # No store frame shows the furniture: use the transparent picture
+            # of the bed/house rendered from the game model (Duchess, 6 Dec
+            # 2026), saved next to the frames as <stem>_furniture.avif.
+            return u.rsplit("/", 1)[0] + "/" + m.group(1) + "_furniture.avif"
+        if int(m.group(2)) == want:
+            return u
+    return first
+
+
 def build_pets():
     items = []
     for furn_id, entm_id in SPAWN_FURN_TO_ENTM.items():
@@ -3437,7 +3521,11 @@ def build_pets():
         # Use ETDI for primary pet image, second carousel image for bed/home
         _etdi    = entm.get("ETDI", "").strip() if entm else ""
         pet_img  = main_image(_etdi, "pets", carousel, entm.get("EDID") if entm else "")
-        home_img = carousel[1] if len(carousel) > 1 else (carousel[0] if carousel else "")
+        # Duchess, 6 Dec 2026: a pet keeps ONLY its transparent main + ONE
+        # photo that shows its furniture (bed / house). Other frames dropped.
+        _furn_frame = pet_furniture_frame(carousel)
+        carousel = [_furn_frame] if _furn_frame else []
+        home_img = _furn_frame
 
         # Season number: check FURN EDID first, then ENTM EDID
         season_m   = re.match(r"SCORE_S(\d+)_", furn_edid or entm.get("EDID", ""), re.IGNORECASE)

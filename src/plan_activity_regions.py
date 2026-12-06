@@ -56,6 +56,20 @@ on an LCTN; a group mixing location with anything else is not judged).
                                             so "Only in ..." names the regions
                                             this activity can actually meet
 
+PLACED THINGS (Duchess, 6 Dec 2026)
+-----------------------------------
+A placed activator you open (the Abraxodyne Cache, a "fixed" route) rolls the
+same region-gated lists, but it stands still. It was never judged, so all 356
+Abraxodyne Cache rows carried other regions' notes ("Only in Cranberry Bog")
+although the three caches are only ever in Burning Springs. Fixed routes whose
+label is an ACTI's own name are now judged exactly like an activity, their
+places read from where the game places them: LCTN LCSR rows
+("Places Burn_SQ04_AbraxoCache_Activator ... [ACTI:0084526D]") walked up to
+the region. A route that can't give the plan where it stands is retired with
+"not placed in that region"; otherwise its notes are re-read from the ways in
+that pass. Fixed routes whose label isn't an ACTI name ("Plans lying in the
+world (Cranberry Bog)") are untouched.
+
 No rate is computed or changed (plan-obtain-pipeline: this pipeline owns no
 rate maths). Runs in build_plan_obtain_json.py after plan_vendor_regions.
 Standalone over a finished file:
@@ -81,6 +95,8 @@ import plan_vendor_regions as PV  # noqa: E402  (Locations, _path_rule, _passes)
 csv.field_size_limit(1 << 30)
 
 DROP_REASON = "activity is not played in that region"
+PLACED_DROP_REASON = "not placed in that region"
+_PLACED_TYPES = {"fixed"}
 REGION_TABLE = "events_region_location.tsv"
 # Route kinds that are a quest the player is standing in when it pays out.
 _QUEST_TYPES = {"event-quest"}
@@ -171,9 +187,48 @@ class ActivityPlaces:
         return chains, via
 
 
+class PlacedPlaces:
+    """Route label -> LCTN chains for a placed activator, off the LCSR export.
+
+    The label must be an ACTI's own FULL name (that is how build_plan_obtain
+    names a placed activator route, _fixed_label). Only locations inside a
+    region count, like ActivityPlaces."""
+
+    _RX = re.compile(r"\[ACTI:([0-9A-F]{8})\]", re.I)
+
+    def __init__(self, tsv_dir, loc):
+        self.loc = loc
+        self.acti_by_name = collections.defaultdict(set)
+        p = PV._newest("ACTI_Export_*_ACTI.tsv", tsv_dir)
+        if p:
+            for r in _rows(p):
+                fid, full = _u(r.get("ACTI_FormID")), (r.get("ACTI_FULL") or "").strip()
+                edid = r.get("ACTI_EDID") or ""
+                if fid and full and not plan_sources.is_dev_record(edid):
+                    self.acti_by_name[_key(full)].add(fid)
+        self.lctns = collections.defaultdict(set)        # ACTI fid -> LCTN fids
+        p = PV._newest("LCTN_Export_*_LCSR.tsv", tsv_dir)
+        if p:
+            for r in _rows(p):
+                for m in self._RX.finditer(r.get("Ref_Display") or ""):
+                    self.lctns[_u(m.group(1))].add(_u(r.get("LCTN_FormID")))
+        self._cache = {}
+
+    def places(self, label):
+        k = _key(label)
+        if k not in self._cache:
+            lctns = set()
+            for a in self.acti_by_name.get(k, ()):
+                lctns |= self.lctns.get(a, set())
+            chains = [self.loc.chain(f) for f in sorted(lctns) if self.loc.region_of(f)]
+            self._cache[k] = (chains, "placements" if chains else None)
+        return self._cache[k]
+
+
 class Judge:
     def __init__(self, tsv_dir):
         self.places = ActivityPlaces(tsv_dir)
+        self.placed = PlacedPlaces(tsv_dir, self.places.loc)
         self.idx = plan_conditions.ConditionIndex(tsv_dir, lambda pat, root: PV._newest(pat, root))
         self.unknown = collections.Counter()
         loc = self.places.loc
@@ -229,7 +284,14 @@ class Judge:
                "title": it.get("name") or ""}
         keep_routes, gone, touched = [], [], False
         for r in it.get("obtain_routes") or []:
-            if r.get("source_type") not in _QUEST_TYPES or not r.get("lvli"):
+            st = r.get("source_type")
+            placed = st in _PLACED_TYPES
+            if placed and r.get("lvli"):
+                chains, via = self.placed.places(r.get("route"))
+                if not chains:                 # not a placed activator we know
+                    keep_routes.append(r)
+                    continue
+            elif st not in _QUEST_TYPES or not r.get("lvli"):
                 keep_routes.append(r)
                 continue
             paths = [(_u(l), p) for l in r["lvli"]
@@ -238,7 +300,8 @@ class Judge:
             if not rules or any(not ru for _l, _p, ru in rules):
                 keep_routes.append(r)          # some way in has no location test
                 continue
-            chains, via = self.places.places(r.get("route"))
+            if not placed:
+                chains, via = self.places.places(r.get("route"))
             if not chains:
                 self.unknown[r.get("route")] += 1
                 keep_routes.append(r)
@@ -246,7 +309,7 @@ class Judge:
             ok = [(lid, p) for lid, p, ru in rules if any(PV._passes(ru, ch) for ch in chains)]
             regions = sorted({self.places.loc.name(self.places.loc.region_of(ch[0])) for ch in chains})
             if not ok:
-                gone.append(dict(r, retired_because=[DROP_REASON],
+                gone.append(dict(r, retired_because=[PLACED_DROP_REASON if placed else DROP_REASON],
                                  region_detail={"played_in": regions, "via": via,
                                                 "conditions": r.get("conditions") or []}))
                 changes.append({"plan": it.get("name"), "route": r.get("route"), "after": None,
