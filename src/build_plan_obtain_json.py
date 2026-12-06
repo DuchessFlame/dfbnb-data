@@ -2112,7 +2112,12 @@ def resolve_routes(target_fid, tables, rates, cont_names, npc_names=None,
         # conditions / dead-route checks read the wrong ones.
         own = r.pop("_lvli", None)
         r.pop("_tiered", None)
-        r.pop("_bases", None)
+        bases = r.pop("_bases", None)
+        if r.get("source_type") == "container" and bases:
+            # Which CONT records this row is (Duchess, 6 Dec 2026): lets New
+            # Plans check a container source against the game's own loot lists
+            # (plan_changes.GameLists) and tell a renamed container from a new one.
+            r["conts"] = sorted({str(b).upper() for b in bases})
         r["lvli"] = sorted(set(own) if own else set(by_name.get(r["route"], ())))
         if r["route"] in quest_named:
             # Named after the quest that pays it out -- lets New Plans file it

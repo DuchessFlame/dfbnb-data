@@ -145,6 +145,119 @@ def coherence(exports):
     return out
 
 
+# ── the game-files check ────────────────────────────────────────────────────
+#
+# Duchess, 6 Dec 2026. Comparing two builds of OUR page is not the same as
+# comparing two builds of the GAME. Anything our build reads differently
+# between two months shows up as a "change": rebuilt from the October exports
+# with today's code, 24 power armour mod plans "gained" every activity in
+# December although their loot lists are identical in both exports. So before a
+# source is claimed as new (or lost), the game's own loot lists are asked:
+#
+#   added    only if the plan was NOT already reachable from that source's
+#            lists in the OLD LVLI export
+#   removed  only if the plan is NOT reachable from them in the NEW export
+#
+# A source's lists are its `lvli`, or for a container row the leveled lists its
+# CONT records hold (read off the LVLI_Refs sheet: a list's referrers). When
+# the old export is no longer in tsv/ or a row has neither, the check cannot be
+# made and the change is HELD (only facts reach the page), counted
+# "game-unchecked"; the build log prints a warning for a missing export.
+
+_REF_ID = re.compile(r"^\s*([0-9A-Fa-f]{8})")
+
+
+class GameLists:
+    """One LVLI export: list -> children (Entries) and CONT -> lists (Refs)."""
+
+    def __init__(self, entries_path, refs_path=None):
+        import csv
+        csv.field_size_limit(1 << 30)
+        self.parents = {}                  # child fid -> {parent list fids}
+        self.cont_lists = {}               # CONT fid -> {list fids}
+        self._anc = {}
+        with open(entries_path, encoding="utf-8", errors="replace", newline="") as f:
+            rd = csv.reader(f, delimiter="\t")
+            head = next(rd, [])
+            try:
+                i_l, i_r = head.index("LVLI_FormID"), head.index("LVLO_Reference")
+            except ValueError:
+                i_l, i_r = 0, 3
+            for row in rd:
+                if len(row) <= max(i_l, i_r):
+                    continue
+                par = row[i_l].strip().upper()
+                m = _REF_ID.match(row[i_r])
+                if par and m:
+                    self.parents.setdefault(m.group(1).upper(), set()).add(par)
+        if refs_path and os.path.exists(refs_path):
+            with open(refs_path, encoding="utf-8", errors="replace", newline="") as f:
+                rd = csv.reader(f, delimiter="\t")
+                next(rd, None)
+                for row in rd:
+                    if len(row) < 4:
+                        continue
+                    lst = row[0].strip().upper()
+                    for cell in row[3:]:
+                        if ":CONT" in cell:
+                            m = _REF_ID.match(cell)
+                            if m:
+                                self.cont_lists.setdefault(m.group(1).upper(), set()).add(lst)
+
+    def ancestors(self, fid):
+        """Every list the record sits under, at any depth."""
+        fid = (fid or "").upper()
+        if fid not in self._anc:
+            seen, todo = set(), [fid]
+            while todo:
+                x = todo.pop()
+                for p in self.parents.get(x, ()):
+                    if p not in seen:
+                        seen.add(p)
+                        todo.append(p)
+            self._anc[fid] = seen
+        return self._anc[fid]
+
+    def starts(self, route):
+        """The lists a route rolls, or None when the row names none."""
+        lv = {str(x).upper() for x in (route.get("lvli") or []) if x}
+        for c in (route.get("conts") or []):
+            lv |= self.cont_lists.get(str(c).upper(), set())
+        return lv or None
+
+    def gives(self, route, plan_fid):
+        """True / False, or None when it cannot be told."""
+        st = self.starts(route)
+        if not st:
+            return None
+        return bool(st & (self.ancestors(plan_fid) | {plan_fid.upper()}))
+
+
+def _lvli_sheets(tsv_dir, name):
+    """(Entries, Refs) paths of the LVLI export a fingerprint names, or None."""
+    m = re.match(r"(LVLI_Export_.+?_\d{4})", name or "")
+    if not m:
+        return None
+    ent = os.path.join(tsv_dir, m.group(1) + "_LVLI_Entries.tsv")
+    ref = os.path.join(tsv_dir, m.group(1) + "_LVLI_Refs.tsv")
+    return (ent, ref) if os.path.exists(ent) else None
+
+
+def game_lists(tsv_dir, name, _cache={}):
+    sheets = _lvli_sheets(tsv_dir, name)
+    if not sheets:
+        return None
+    if sheets not in _cache:
+        _cache[sheets] = GameLists(*sheets)
+    return _cache[sheets]
+
+
+def plan_fid(item):
+    """The plan's own record id: PLAN_0063A1B2 -> 0063A1B2."""
+    m = re.search(r"([0-9A-Fa-f]{8})$", item.get("id") or "")
+    return m.group(1).upper() if m else ""
+
+
 # ── the snapshot ────────────────────────────────────────────────────────────
 
 def route_key(route):
@@ -162,18 +275,36 @@ def route_buckets(item):
     return out
 
 
+def route_lists(route):
+    """The game lists a source rolls (its LVLIs) plus its type: who it IS in the
+    game files, whatever we call it on the site. "" when it has no lists."""
+    lv = sorted({str(x).upper() for x in (route.get("lvli") or []) if x})
+    if not lv:          # a container row: who it is = the CONT records behind it
+        lv = sorted({"CONT:" + str(x).upper() for x in (route.get("conts") or []) if x})
+    return "{}|{}".format(",".join(lv), (route.get("source_type") or "").strip()) if lv else ""
+
+
 def plan_state(item):
     """The watched fields of one plan, in the shape the snapshot stores."""
     buckets = route_buckets(item)
-    routes = {}
+    routes, lists, rows_by_key = {}, {}, {}
     for i, route in enumerate(item.get("obtain_routes") or []):
-        routes[route_key(route)] = buckets.get(i, "")
+        k = route_key(route)
+        routes[k] = buckets.get(i, "")
+        lk = route_lists(route)
+        if lk:
+            lists[k] = lk
+            ids = {"lvli": sorted(route.get("lvli") or []),
+                   "conts": sorted(route.get("conts") or [])}
+            rows_by_key[k] = {kk: v for kk, v in ids.items() if v}
     return {
         "name":           item.get("name") or "",
         "tradeable":      item.get("tradeable"),
         "stops_dropping": item.get("stops_dropping"),
         "cut":            bool(item.get("cut")),
         "routes":         routes,
+        "route_lists":    lists,
+        "route_ids":      rows_by_key,
     }
 
 
@@ -287,6 +418,8 @@ def _phrase(field, old, new, bucket=""):
     if field == "route-removed":
         where = f" ({bucket})" if bucket else ""
         return f"No longer comes from {old}{where}."
+    if field == "route-renamed":
+        return f"Source renamed — “{old}” is now “{new}”."
     return ""
 
 
@@ -313,6 +446,10 @@ def diff(rows, snap, tsv_dir="tsv", stats=None):
     was_rules = (snap or {}).get("rules") or {}
     prev = (snap or {}).get("plans") or {}
     since = (snap or {}).get("taken") or ""
+    old_game = game_lists(tsv_dir, was_exports.get("LVLI"))
+    new_game = game_lists(tsv_dir, now_exports.get("LVLI"))
+    if old_game is None:
+        stats["game-check:old-export-missing"] = was_exports.get("LVLI") or "?"
 
     for item in rows:
         item["changes"] = []
@@ -349,7 +486,63 @@ def diff(rows, snap, tsv_dir="tsv", stats=None):
             if held:
                 bump(f"held:routes:{held}")
             else:
-                for key in sorted(set(new_routes) - set(old_routes)):
+                # RENAMES (Duchess, 6 Dec 2026: "re names are super important
+                # to include"). A source that rolls the very same game lists
+                # under a new name is one change — a rename — not a lost source
+                # plus a new one. Without this, "Large Handmade Holiday Gift" ->
+                # "Handmade Holiday Gift - Large" put 90 plans on the page as
+                # "No longer comes from …" AND "Now also comes from …".
+                # Needs `route_lists` in the snapshot; an older snapshot simply
+                # pairs nothing and reads as before.
+                old_lists = before.get("route_lists") or {}
+                new_lists = after.get("route_lists") or {}
+                gained = set(new_routes) - set(old_routes)
+                lost = set(old_routes) - set(new_routes)
+                by_list = {}
+                for key in sorted(lost):
+                    lk = old_lists.get(key)
+                    if lk:
+                        by_list.setdefault(lk, []).append(key)
+                renamed_new = set()
+                for key in sorted(gained):
+                    lk = new_lists.get(key)
+                    if not lk or not by_list.get(lk):
+                        continue
+                    was = by_list[lk].pop(0)
+                    lost.discard(was)
+                    renamed_new.add(key)
+                    old_label, new_label = was.split("|")[0], key.split("|")[0]
+                    changes.append({"field": "routes", "kind": "renamed",
+                                    "from": old_label, "route": new_label,
+                                    "bucket": new_routes[key],
+                                    "text": _phrase("route-renamed", old_label,
+                                                    new_label),
+                                    "since": since})
+                    bump("route-renamed")
+                gained -= renamed_new
+
+                # The game-files check (see GameLists).
+                fid = plan_fid(item)
+                rows_now = {route_key(r): r for r in (item.get("obtain_routes") or [])}
+                rows_was = before.get("route_ids") or {}
+                for key in sorted(gained):
+                    said = old_game.gives(rows_now.get(key, {}), fid) if (old_game and fid) else None
+                    if said is True:            # it was in those lists already
+                        gained.discard(key)
+                        bump("held:routes:game-same")
+                    elif said is None:          # cannot be told: say nothing
+                        gained.discard(key)
+                        bump("held:routes:game-unchecked")
+                for key in sorted(lost):
+                    said = new_game.gives(rows_was.get(key, {}), fid) if (new_game and fid) else None
+                    if said is True:            # still in those lists
+                        lost.discard(key)
+                        bump("held:routes:game-same")
+                    elif said is None:          # cannot be told: say nothing
+                        lost.discard(key)
+                        bump("held:routes:game-unchecked")
+
+                for key in sorted(gained):
                     label = key.split("|")[0]
                     changes.append({"field": "routes", "kind": "added",
                                     "route": label, "bucket": new_routes[key],
@@ -357,7 +550,7 @@ def diff(rows, snap, tsv_dir="tsv", stats=None):
                                                     new_routes[key]),
                                     "since": since})
                     bump("route-added")
-                for key in sorted(set(old_routes) - set(new_routes)):
+                for key in sorted(lost):
                     label = key.split("|")[0]
                     changes.append({"field": "routes", "kind": "removed",
                                     "route": label, "bucket": old_routes[key],
@@ -365,9 +558,8 @@ def diff(rows, snap, tsv_dir="tsv", stats=None):
                                                     old_routes[key]),
                                     "since": since})
                     bump("route-removed")
-                added = set(new_routes) - set(old_routes)
                 for route in (item.get("obtain_routes") or []):
-                    if route_key(route) in added:
+                    if route_key(route) in gained:
                         route["new"] = True
 
         item["changes"] = changes
@@ -382,8 +574,13 @@ def report(stats, stream=sys.stderr):
     print(f"  {changed} plans changed"
           f"   (unseen {stats.get('unseen', 0)})", file=stream)
     for key in sorted(k for k in stats if not k.startswith("held:")
+                      and not k.startswith("game-check:")
                       and k not in ("changed", "unseen")):
         print(f"    {key:16s} {stats[key]}", file=stream)
+    if stats.get("game-check:old-export-missing"):
+        print("  WARNING: the old LVLI export "
+              f"({stats['game-check:old-export-missing']}) is not in tsv/, so new and "
+              "lost sources could not be checked against the game files", file=stream)
     if held:
         print("  held back — the two builds are not comparable, so the change "
               "cannot be claimed:", file=stream)
@@ -394,7 +591,13 @@ def report(stats, stream=sys.stderr):
             # as "the rule export is older than BOOK" reads as a data problem
             # and sends someone hunting for an export that does not exist.
             why = ("this build changed the rule that decides it"
-                   if dep == "rule" else f"{dep} export moved, and one side "
+                   if dep == "rule" else
+                   "the game's loot lists are the same in both exports — our build "
+                   "read them differently, the game did not change"
+                   if dep == "game-same" else
+                   "could not be checked against the game files (no loot lists on "
+                   "the row, or the old LVLI export is missing)"
+                   if dep == "game-unchecked" else f"{dep} export moved, and one side "
                    f"of the comparison was older than BOOK")
             print(f"    {field:16s} {held[key]:5d}  ({why})", file=stream)
 
