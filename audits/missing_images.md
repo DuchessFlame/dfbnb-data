@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-05 from the server listing of 2026-12-04T23:08:22Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-06 from the server listing of 2026-12-06T14:43:13Z.
 
-**2946 items have no picture on the server**: 116 are already on your computer and just need uploading, 2830 need art found (6289 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2977 items have no picture on the server**: 116 are already on your computer and just need uploading, 2861 need art found (6320 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -996,11 +996,10 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: X-01 Ultracite Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE47.avif` |
 | Plan: X-01 VATS Matrix Overlay | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374B.avif` |
 
-## Plan Checklists - Recipes (72)
+## Plan Checklists - Recipes (71)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Fish Sauce | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00943AA2.avif` |
 | Plan: Alien Power Armor Right Arm v2 *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0069624D.avif` |
 | Plan: Alien Power Armor Right Leg v2 *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00696250.avif` |
 | Plan: Bow Firework Arrows *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0059BF5C.avif` |
@@ -1156,21 +1155,35 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Vault Suit Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BD.avif` |
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
 
-## Plan Checklists - Weapons (86)
+## Plan Checklists - Weapons (118)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Ad Victoriam | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00872E82.avif` |
+| Amateur Inventor's Laser Gun Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00482C8A.avif` |
 | Army Issue Paint (Shotgun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0062CBA0.avif` |
+| Army Issue Plasma Caster Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006394AB.avif` |
+| Aviator Paint (Fat Man) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00482C91.avif` |
 | Battle Scar Paint (Gatling Plasma) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006C4EC2.avif` |
 | Birthday Paint (Rolling Pin) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006F6C70.avif` |
+| Black Knight Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005A74CA.avif` |
+| Blackbird Hunting Rifle Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00571CC6.avif` |
+| Blood Eagle Skin (Bow) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005A3474.avif` |
+| Blood Eagle Skin (Bow) (Compound Bow) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005CF16C.avif` |
 | Bone Asher Flamer Skin | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006612BA.avif` |
 | BoS Shock Trooper Paint (Gauss Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008F478E.avif` |
 | Brotherhood of Steel Paint (Tesla Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00685D71.avif` |
+| Burning Torch Paint (Super Sledge) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005C977F.avif` |
+| Chrome Paint (Minigun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0047AF1C.avif` |
+| Clandestine Service Gauss Minigun Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005A33C7.avif` |
+| Clandestine Service Gauss Pistol Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005A33C6.avif` |
+| Clandestine Service Gauss Shotgun Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005A33C5.avif` |
 | Cold Steel Paint (Combat Rifle + Fixer) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008599F5.avif` |
 | Cold Steel Paint (Combat Shotgun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008599F6.avif` |
 | Commander's Charge *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `revolutionary-war-sword.avif` |
 | Communist Carbine Paint (V63 Laser Carbine) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007DC628.avif` |
+| Communist Skin (Handmade Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005867A3.avif` |
+| Copperhead Paint (Gatling Plasma) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005F6D09.avif` |
 | Corpse Stacker | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0094E88A.avif` |
 | Crybaby | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0094E888.avif` |
 | Deep Breath | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0094E88C.avif` |
@@ -1180,11 +1193,15 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Enclave Sigma Squad Paint (Tesla Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008D3192.avif` |
 | Epsilon Squad Paint (Plasma Caster) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0079A0C8.avif` |
 | Fanatic Paint (10mm SMG) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00664EB4.avif` |
+| Fireman Paint (Flamer) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0053861E.avif` |
 | First Response Paint (Combat Rifle + Fixer) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0083E793.avif` |
+| Free States (Combat Knife Skin) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00692D3F.avif` |
 | Free States Gauss Minigun Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00692CCF.avif` |
 | Free States Paint (Dom Pedro) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0086272A.avif` |
 | Freeze-Aid Paint (Cryolator) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008571F8.avif` |
+| Gold 50 Cal Machine Gun Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0055C0B3.avif` |
 | Grant's Saber | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00357FBD.avif` |
+| Halberd (War Glaive Paint) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0064EB15.avif` |
 | Halloween Paint (Chainsaw) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0066F232.avif` |
 | Halloween Paint (Cremator) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0078DB17.avif` |
 | Heart Wrencher (Pipe Wrench) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005F86D8.avif` |
@@ -1196,12 +1213,17 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Light 'Em Up Paint (Cremator) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007A7E86.avif` |
 | Light 'Em Up Paint (Gatling Plasma) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00781844.avif` |
 | Lincoln's Repeater Paint (Lever Action Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0066F22F.avif` |
+| Lucille's Lullaby | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005380C7.avif` |
+| Matte Black Paint (Handmade Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0059D34E.avif` |
 | Medical Malpractice *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
+| Metal Claws Paint (Deathclaw Gauntlet) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0066F215.avif` |
 | Mr. Lacerator | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0094CE31.avif` |
+| Night Terror Gauss Rifle Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005DCA46.avif` |
 | Nuka Victory Paint (Thirst Zapper) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B22F3.avif` |
 | Nuka-Cola Paint (Combat + Fixer) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006873B3.avif` |
 | Off The Record (Power Fist) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B80FA.avif` |
 | Patriotic M79 Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00808284.avif` |
+| Patriotic The Fixer Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00606078.avif` |
 | Plan: 10mm SMG Arctic Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00751EC6.avif` |
 | Plan: Blue Flamer *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00693D37.avif` |
 | Plan: Branding Iron Shishkebab Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00691D46.avif` |
@@ -1231,20 +1253,29 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Rose's Syringer | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `003E1331.avif` |
 | Rust Riddler Paint (.50 Cal Machine Gun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0089AD96.avif` |
 | Shattered Grounds *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `handmade-gun.avif` |
+| Single Action Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E323.avif` |
 | Slocum's Joe Neon Paint (Gatling Gun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008D3191.avif` |
 | Splintered Stovepipe Paint (Double Barrel Shotgun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006E7503.avif` |
+| Super Mutant Paint (Super Sledge) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0040482A.avif` |
 | Switchback Paint (Minigun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007DC641.avif` |
 | The Basilisk | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0094E88B.avif` |
+| The Nighthawk Skin (The Dragon) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `005A242D.avif` |
 | The Persuader Paint (Combat Rifle + Fixer) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007B28EA.avif` |
 | Ticket to Revenge *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `railway-rifle.avif` |
 | Tricentennial Paint (Tesla Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00774587.avif` |
 | Turkey Ripper | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0059D12C.avif` |
+| Untarnished Paint (Alien Blaster) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0055AEF6.avif` |
 | US Flag Paint (Railway Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0078DBC1.avif` |
 | V63-BERTHA *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
 | V63-OLGA *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `laser-gun.avif` |
+| Vault-Tec Hunting Rifle Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00475C1E.avif` |
+| Vault-Tec Laser Gun Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00482C8D.avif` |
+| Vault-Tec Paint (Combat Shotgun) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00568757.avif` |
+| Vault-Tec Paint (Fat Man) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00475C18.avif` |
 | Veinsplitter Paint (Pickaxe) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008F478D.avif` |
 | Vox Syringer | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0050CA2C.avif` |
 | Weed Killer Auto Axe Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B53B4.avif` |
+| Western Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E329.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
 ## Plan Checklists - Workshop (C.A.M.P.) (784)
