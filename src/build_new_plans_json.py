@@ -1022,6 +1022,17 @@ def main(argv=None):
                   f"{os.path.basename(newest_f)} — rebuild it, or this page "
                   f"says 'nothing new' about a patch that added "
                   f"{len(skipped)}. ***")
+
+    # Renamed Plans (/df/plan-checklists/renamed-plans/, 7 Dec 2026) rides along
+    # with the live New Plans build, so it is rebuilt by both workflows that
+    # build this page without touching either workflow. Live only; never fatal.
+    if not args.baseline_dir and os.path.abspath(args.data_dir) == os.path.abspath(TSV):
+        try:
+            import build_renamed_plans_json
+            build_renamed_plans_json.build(tsv_dir=args.data_dir,
+                                           out_path=os.path.join(outdir, "renamed_plans.json"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[renamed-plans] WARNING: not rebuilt: {e}")
     return out
 
 

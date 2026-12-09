@@ -72,7 +72,7 @@ SEV_HEAD = {
     "route_broken": "Currently bugged — one of its drop routes is broken.",
     "broken_item": "Currently bugged — the plan itself doesn't work.",
 }
-BUGGED_PAGE = "/df/data-mining/current-bugged-plans/"
+BUGGED_PAGE = "/df/plan-checklists/current-bugged-plans/"
 
 
 def stripPrefix(n):

@@ -2,7 +2,7 @@
 """
 build_bugged_plans_json.py — Current Bugged Plans
 =================================================
-Page: /df/data-mining/current-bugged-plans/   Output: dist/bugged_plans.json
+Page: /df/plan-checklists/current-bugged-plans/   Output: dist/bugged_plans.json
 
 Walks EVERY plan BOOK, EVERY scrap-to-learn recipe and EVERY leveled list that
 touches a plan, and lists the plans the game data says are broken. Nothing is
