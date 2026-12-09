@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated": "2026-12-09T02:55:37Z",
-  "channel": "pts",
+  "generated": "2026-12-09T11:39:47Z",
+  "channel": "live",
   "count": 133,
   "counts": {
     "weapon": 120,
@@ -2688,17 +2688,10 @@
         },
         {
           "route": "Atom Shop",
-          "populated": true,
-          "lines": [
-            "Drops: Unlocks crafting (Weapon Workbench)",
-            "Source: Cold Shoulder Starter Bundle",
-            "Cost: 1,000 Atoms",
-            "Note: In the Atom Shop's Add-ons store."
-          ],
-          "tradeable": false,
-          "dropRate": "N/A",
-          "conditions": [],
-          "conditionsChecked": true
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
         },
         {
           "route": "Limited Time Bundle",
@@ -7619,7 +7612,7 @@
           "fixed": true
         }
       ],
-      "inherentEffect": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 5% health, +25% at 20% health, +1% at 80% health, 0 at 100% health",
+      "inherentEffect": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 20% health, +25% at 40% health, +1% at 80% health, 0 at 100% health",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -7640,14 +7633,14 @@
           "edid": "mod_Custom_LastBastion",
           "formId": "00471883",
           "kind": "unique",
-          "desc": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 5% health, +25% at 20% health, +1% at 80% health, 0 at 100% health",
+          "desc": "Accuracy Increases up to +35% as Health Decreases; Scales: +35% at 20% health, +25% at 40% health, +1% at 80% health, 0 at 100% health",
           "effectCheck": {
             "status": "none",
             "claimed": [],
             "notFound": [],
             "files": [
-              "Armor Unique Last Bastion Description: curve 35 at 0.05, 25 at 0.2, 1 at 0.8, 0 at 1",
-              "ab Perk Fortify Gun Accuracy Effect: curve 35 at 0.05, 25 at 0.2, 1 at 0.8, 0 at 1"
+              "Armor Unique Last Bastion Description: curve 35 at 0.2, 25 at 0.4, 1 at 0.8, 0 at 1",
+              "ab Perk Fortify Gun Accuracy Effect: curve 35 at 0.2, 25 at 0.4, 1 at 0.8, 0 at 1"
             ]
           }
         },
