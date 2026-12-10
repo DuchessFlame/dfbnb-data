@@ -957,6 +957,99 @@ def match_markers(markers, recs):
         m["_all"] = seen
 
 
+# ── photo mode frames / poses (Duchess, 9 Dec 2026) ──────────────────────────
+# Read by learn_unlocks.py from COBJ2 learn methods: a frame/pose recipe the game
+# teaches by script when you DISCOVER a place (matched to the marker by name, with
+# data/locations/photo_mode_frame_aliases.tsv for names that differ) or when you
+# finish a QUEST (attached to every place that quest starts at or visits).
+# New frames are picked up on the next build with no hand-made entries.
+def _pm_norm(s):
+    s = re.sub(r"^the\s+", "", str(s or "").strip(), flags=re.I)
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def _pm_pretty(tok):
+    tok = re.sub(r"\d+$", "", tok)
+    fixed = {"BoS": "Brotherhood of Steel", "SnapMatic": "Snap-Matic"}
+    if tok in fixed:
+        return fixed[tok]
+    tok = {"MoM": "MistressOfMystery", "Nukes": "Nuke"}.get(tok, tok)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", tok).replace(" Of ", " of ")
+
+
+def load_photo_mode_unlocks():
+    import learn_unlocks
+    tsv_dir = os.path.join(REPO, "tsv", "pts") if PTS else os.path.join(REPO, "tsv")
+    hu = learn_unlocks.load(tsv_dir) if os.path.isdir(tsv_dir) else {}
+    if not hu and PTS:
+        hu = learn_unlocks.load(os.path.join(REPO, "tsv"))
+    aliases = {}
+    ap = os.path.join(REPO, "data", "locations", "photo_mode_frame_aliases.tsv")
+    if os.path.exists(ap):
+        with open(ap, encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                if (r.get("token") or "").strip():
+                    aliases[r["token"].strip().lower()] = (r.get("location_name") or "").strip()
+    out = []
+    for u in hu.values():
+        pm = [x for x in u["unlocks"] if x["type"] in ("PMFT", "IDLE")]
+        if not pm or u["trigger"] not in ("location", "quest"):
+            continue
+        m = re.search(r"Photomode_(Frame|Pose)_(?:[A-Za-z]+_)?([A-Za-z0-9]+)$", u["cobj_edid"])
+        if not m:
+            continue
+        kind = "Photo Mode Pose" if (m.group(1) == "Pose" or pm[0]["type"] == "IDLE") else "Photo Mode Frame"
+        tok = re.sub(r"\d+$", "", m.group(2))
+        out.append({
+            "trigger": u["trigger"],
+            "kind": kind,
+            "token": tok,
+            "alias": aliases.get(tok.lower(), ""),
+            "label": _pm_pretty(m.group(2)),
+            "count": len(pm),
+            "how": u["how"],
+            "quest_ids": {q["form_id"] for q in u["quests"]},
+            "cobj": u["cobj_edid"],
+        })
+    return out
+
+
+def attach_photo_mode(regions, recs_by_fid=None):
+    """Add loc["photo_mode"] to every place a frame/pose belongs to. Returns the
+    list of location frames that matched no place (printed so they can be aliased)."""
+    pm = load_photo_mode_unlocks()
+    locs = [l for ls in regions.values() for l in ls if not l.get("cut")]
+    by_name = defaultdict(list)
+    for l in locs:
+        l.setdefault("photo_mode", [])
+        by_name[_pm_norm(l["name"])].append(l)
+    unmatched = []
+    for f in pm:
+        if f["trigger"] == "quest":
+            targets = [l for l in locs if any(q.get("form_id") in f["quest_ids"] for q in l.get("quests", []))]
+            note = f["how"].replace("Complete the quest: ", "Unlocked by completing ").rstrip(".")
+            label = f["label"]
+        else:
+            targets = by_name.get(_pm_norm(f["alias"]), []) if f["alias"] else []
+            if not targets:
+                targets = by_name.get(_pm_norm(f["token"]), [])
+            if not targets:
+                t = _pm_norm(f["token"])
+                hits = [l for l in locs if t and (t in _pm_norm(l["name"])
+                        or any(t in _pm_norm(x.get("edid")) for x in l.get("lctn", [])))]
+                targets = hits if len(hits) == 1 else []
+            label = targets[0]["name"] if targets else f["label"]
+            note = "Unlocked when you discover this location"
+            if not targets:
+                unmatched.append(f["cobj"])
+        name = label + (f" ({f['count']} frames)" if f["count"] > 1 and f["kind"].endswith("Frame") else "")
+        for l in targets:
+            entry = {"type": f["kind"], "name": name, "how": note}
+            if entry not in l["photo_mode"]:
+                l["photo_mode"].append(entry)
+    return pm, unmatched
+
+
 def main():
     markers, refr_pos, game_ver = load_markers()
     ledger, seeding = load_ledger()
@@ -1113,6 +1206,15 @@ def main():
             "vendors": [] if m.get("cut") else vendors_at.get(_vkey(m["label"]), []),
         })
 
+    try:
+        _pm, _pm_unmatched = attach_photo_mode(regions)
+        print(f"   photo mode frames/poses linked: {sum(len(l.get('photo_mode', [])) for ls in regions.values() for l in ls)} "
+              f"(from {len(_pm)} unlocks)")
+        for u in _pm_unmatched:
+            print(f"   WARNING photo mode frame with no matching place (add to photo_mode_frame_aliases.tsv): {u}")
+    except Exception as exc:               # never block the locations build on it
+        print(f"   WARNING photo mode frames unavailable ({exc})")
+
     # Places this channel listed before that are gone now (and not under another
     # name): still listed, as Cut, from what the ledger remembers of them.
     here = {norm(l["name"]) for locs in regions.values() for l in locs}
@@ -1127,7 +1229,7 @@ def main():
             "type": icon_label(e.get("icon")) if e.get("icon") else "", "icon": e.get("icon", ""),
             "x": e.get("x"), "y": e.get("y"),
             "image": f"{IMAGE_ROOT}{lid}.avif",
-            "lctn": [], "match": "cut", "quests": [], "challenges": [], "fish": [], "vendors": [],
+            "lctn": [], "match": "cut", "quests": [], "challenges": [], "fish": [], "vendors": [], "photo_mode": [],
         })
     save_ledger(ledger)
 

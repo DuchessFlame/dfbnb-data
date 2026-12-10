@@ -1576,6 +1576,17 @@ jobs:
       - name: Build Wallpapers JSON
         run: python src/build_wallpapers_json.py
 
+      # --- PHOTO MODE FRAMES + POSES ---
+      # Reads the newest tsv/ENTM_Export_*.tsv (store filter keywords
+      # ATX_Entitlement_Filter_Store_Photomode_Frames / _Poses) plus the in-game
+      # unlocks found by learn_unlocks.py (discover a location, finish a quest,
+      # pick up an item) and emits dist/photomode_frames.json +
+      # dist/photomode_poses.json for /df/atom-shop/photo-mode-frames/ and
+      # /photo-mode-poses/ (df-bnb-atom-shop.js). Reuses the Wallpaper obtain
+      # rules. Also writes tsv/photomode_first_seen.json (NEW pill).
+      - name: Build Photo Mode Frames + Poses JSON
+        run: python src/build_photomode_json.py
+
       # Back-fill any blank storefrontEntitlement on scoreboard playerIcon rows.
       # It NO LONGER writes images: season_rewards.tsv is the source of truth
       # for Scoreboard icon art and build_player_icons_json.py reads it.

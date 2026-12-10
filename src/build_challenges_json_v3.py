@@ -1475,6 +1475,74 @@ pages["cut"] = buckets.get("cut", [])
 for slug, items in season_buckets.items():
     pages[f"season:{slug}"] = items
 
+# ------------------------------------------------------------------
+# HIDDEN UNLOCKS — titles / icons taught by a recipe the game gives you when
+# you EAT or PICK UP an item, not by a CHAL record (e.g. eat a Gold Axolotl ->
+# "Gillded" title). Found automatically from COBJ2 learn methods by
+# learn_unlocks.py, so new ones appear on the next build with no hand edits.
+# Fish triggers go to the Fishing page; anything else to the World page.
+# Quest-step unlocks and photo mode frames are left to the quest / location pages.
+# ------------------------------------------------------------------
+HIDDEN_UNLOCK_GROUP = "Lifetime - Hidden Unlocks"
+_HIDDEN_REWARD_PREFIX = {"PLYT": "Title", "CMPT": "C.A.M.P. Title", "AVTR": "Player Icon"}
+try:
+    import learn_unlocks
+    _chal_path = newest("tsv/CHAL_Export_*.tsv")
+    _hu_dir = os.path.dirname(_chal_path) if _chal_path else str(_REPO_ROOT / "tsv")
+    _hidden = learn_unlocks.load(_hu_dir)
+except Exception as _exc:   # never block the challenge build on it
+    print(f"[hidden-unlocks] WARNING: unavailable ({_exc})")
+    _hidden = {}
+_n_hidden = 0
+for _hu in _hidden.values():
+    if _hu["trigger"] not in ("ingest", "pickup"):
+        continue
+    _rewards = [f'{_HIDDEN_REWARD_PREFIX[u["type"]]}: {u["name"] or u["edid"]}'
+                for u in _hu["unlocks"] if u["type"] in _HIDDEN_REWARD_PREFIX]
+    if not _rewards:
+        continue
+    _verb = "Eat" if _hu["trigger"] == "ingest" else "Pick up"
+    _thing = _hu["gnam_full"] or _hu["gnam_edid"]
+    _page = "fishing" if _hu["is_fish"] else "world"
+    _row = {
+        "form_id": _hu["cobj_formid"],
+        "edid": _hu["cobj_edid"],
+        "full": f"{_verb} {learn_unlocks._article(_thing)}",
+        "snam": "",
+        "required": 1,
+        "scope": "Lifetime",
+        "classification": "Hidden Unlock",
+        "category": "Fishing" if _hu["is_fish"] else "World",
+        "reward_icon": "",
+        "required_count_global": "",
+        "required_from_glob": False,
+        "prerequisite": "",
+        "conditions": [],
+        "conditions_human": [],
+        "conditions_display": [f"Unlocks as soon as you {_verb.lower()} {learn_unlocks._article(_thing)}."],
+        "condition_items": [_hu["gnam_formid"]] if _hu["gnam_formid"] else [],
+        "condition_keywords": [],
+        "rewards": _rewards,
+        "reward_unknown": False,
+        "is_cut": False,
+        "is_meta": False,
+        "is_sub": False,
+        "is_epic": False,
+        "is_new": False,
+        "is_hidden_unlock": True,
+        "children": [],
+        "guides": [],
+        "image_url": "",
+        "jasf": "",
+        "group": HIDDEN_UNLOCK_GROUP,
+        "has_subs": False,
+    }
+    if _hu["is_fish"] and "axolotl" in _thing.lower():
+        _row["guides"] = [{"title": "Axolotl Guide", "url": "/df/fishing/axolotl-guide/"}]
+    pages.setdefault(_page, []).append(_row)
+    _n_hidden += 1
+print(f"[hidden-unlocks] added {_n_hidden} eat / pick-up unlock row(s) from COBJ2 learn methods")
+
 def _natural_key(text):
     """Split digits out so "Reach Level 4!" sorts before "Reach Level 10!".
     Plain alphabetical puts 10, 100 and 15 ahead of 4, which is how the

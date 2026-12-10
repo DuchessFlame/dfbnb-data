@@ -142,6 +142,31 @@ for g in GMRW:
             gmrw_reward_by_chal[v.split(":")[0].upper()] = label
 
 # ---------------------------------------------------------------------------
+# Atoms rewards (Kat, 9 Dec 2026: the "no reward" tiers pay Atoms in game).
+# Atoms are granted by the server, not by a GMRW, so these CHALs have a blank
+# MNAM and no reward record. Their amounts are still in the ESM as retired
+# GLOBs: zzz_WorldPets_ChallengeReward_Lifetime_<line><tier>_Atoms (20 / 40).
+# Matched by name: "AnyPet_" is dropped and "Kills" == "Kill" so
+# PetKills01 lines up with AnyPet_PetKill01.
+# ---------------------------------------------------------------------------
+def _atoms_key(tok):
+    t = re.sub(r"anypet_", "", tok.lower())
+    return re.sub(r"kills(\d+)$", r"kill\1", t)
+
+atoms_by_key = {}                 # normalised "<line><tier>" -> "20 Atoms"
+for r in GLOB_WP:
+    m = re.match(r"^(?:zzz_)?WorldPets_ChallengeReward_Lifetime_(.+)_Atoms$", r.get("EDID") or "", re.I)
+    if not m:
+        continue
+    try:
+        atoms_by_key[_atoms_key(m.group(1))] = f"{_fmt_amount(float(r.get('FLTV') or ''))} Atoms"
+    except ValueError:
+        pass
+
+ATOMS_NOTE = ("Atoms are paid by Bethesda's server, so the amount comes from the "
+              "challenge's reward value in the game files.")
+
+# ---------------------------------------------------------------------------
 # Title rewards — the tier-3 challenges pay a Player Title or a C.A.M.P. Title
 # (CHAL MNAM "Player Title: Veterinarian" / "C.A.M.P. Title: Cattery"). Look the
 # title up in the PLYT / CMPT exports (WorldPets records only) so the reward
@@ -391,6 +416,19 @@ for r in wp_rows:
     paid = gmrw_reward_by_chal.get(pick(r, "FormID").upper())
     if paid:
         reward = paid
+    atoms_note = ""
+    # CUT-CONTENT GUARD: a zzz_ record is cut content everywhere else on the site
+    # (plan_sources.is_cut_content). It is used here ONLY as an amount, and only
+    # when ALL of these hold — so no cut record is ever listed or rewarded:
+    #   * the CHAL itself is live (not zzz_ / CUT_) and is on this page,
+    #   * it has no MNAM and no GMRW (nothing live says what it pays),
+    #   * the retired GLOB names this exact challenge line + tier and ends _Atoms.
+    # Bethesda moved Atoms payouts to the server and retired the GLOBs, so the
+    # zzz_ value is the only number in the files (Kat confirmed Atoms in game).
+    if not reward and not re.match(r"^(zzz|cut)_", edid, re.I):
+        _atoms = atoms_by_key.get(_atoms_key(tail))
+        if _atoms:
+            reward, atoms_note = _atoms, ATOMS_NOTE
     required = pick(r, "TNAM")
     item = {
         "form_id":   pick(r, "FormID"),
@@ -406,9 +444,10 @@ for r in wp_rows:
         "desc":      desc,
         "reward":    reward,
         "reward_items": reward_items_for(reward),
-        # Tier II rows: their old Atoms reward records are retired (zzz_) and
-        # nothing else pays out, so the files give no reward for these tiers.
-        "reward_note": ("" if reward else
+        "reward_source": "atoms_retired_glob" if atoms_note else "",
+        # Tiers with no MNAM / GMRW pay Atoms (server-granted, amount from the
+        # zzz_ GLOB above). Only a tier with none of these says "No reward".
+        "reward_note": (atoms_note if reward else
                         "No reward for this tier."),
         "scope":     "Lifetime",
         "classification": pick(r, "CNAM").strip() or "Lifetime",

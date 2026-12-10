@@ -1704,6 +1704,13 @@ jobs:
       - name: Build Wallpapers JSON
         run: python src/build_wallpapers_json.py
 
+      # --- PHOTO MODE FRAMES + POSES ---
+      # Mirrors the same step in dfbnb-patch-build.yml (no --pts flag, same
+      # reason as Player Icons / Wallpaper: tsv/ already holds the PTS pull and
+      # dist/ is relocated to dist/pts/ afterwards).
+      - name: Build Photo Mode Frames + Poses JSON
+        run: python src/build_photomode_json.py
+
       # --- COMMUNITY: Plan Check Mule missing plans lists ---
       # Re-reads every plan on Brewmaster's lists from the plan_master this
       # run just built, so images / routes / rates are never the bot's stale

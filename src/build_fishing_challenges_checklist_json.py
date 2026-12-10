@@ -497,6 +497,9 @@ def group_key_for(it):
         return "weekly"
     if g == "Event":
         return None  # excluded
+    if g == "Lifetime - Hidden Unlocks" or it.get("is_hidden_unlock"):
+        # eat / pick-up unlocks found by learn_unlocks.py (e.g. Gold Axolotl -> Gillded)
+        return "lifetime"
     if g == "Lifetime":
         if "CompleteDailies" in edid:
             return "bigfish"
@@ -510,7 +513,8 @@ def type_label_for(gk, it):
     if it.get("is_sub"):
         return "Sub challenge"
     return {"daily": "Daily", "weekly": "Weekly",
-            "bigfish": "Big Fish", "lifetime": "Lifetime"}.get(gk, "Challenge")
+            "bigfish": "Big Fish", "lifetime": "Lifetime"}.get(gk, "Challenge") \
+        if not it.get("is_hidden_unlock") else "Hidden Unlock"
 
 
 # ------------------------------------------------------------------ build
@@ -550,6 +554,8 @@ def make_item(it, gk, overlay, cobj, gmrw, images,
     edid = it.get("edid") or ""
     reward, rsrc = resolve_reward(edid, it.get("form_id"), gk, overlay, cobj, gmrw,
                                  gmrw_ref, plyt)
+    if it.get("is_hidden_unlock") and it.get("rewards"):
+        reward, rsrc = "; ".join(it["rewards"]), "learned_recipe"
     cobj_desc = cobj_desc or {}
     gmrw_desc = gmrw_desc or {}
     if rsrc == "cobj":

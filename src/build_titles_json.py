@@ -170,6 +170,9 @@ EVENT_ROUTES_USED: List[str] = []
 EVENT_ROUTES_SUPERSEDED: List[str] = []
 
 
+HIDDEN_UNLOCKS: Dict[str, Dict[str, Any]] = {}
+
+
 def now_iso() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
 
@@ -1779,6 +1782,8 @@ def title_source(how: str, unlock_type: str, cut: bool, is_ltb: bool = False) ->
     # "Complete the Bounty Hunting: Head Hunt" - a named reward you go and do.
     if h.startswith("complete "):
         return "Event"
+    if ut == "hidden_unlock" or h.startswith("eat ") or h.startswith("pick up "):
+        return "Hidden Unlock"
     return "Other"
 
 
@@ -2757,6 +2762,17 @@ def compute_unlock_and_rates(
 
         extra["cobjFormId"] = cobj_formid
 
+        # Hidden unlock: the recipe is taught when the player eats / picks up an
+        # item or reaches a quest step (not a plan drop, not a challenge).
+        _hu = (HIDDEN_UNLOCKS or {}).get(cobj_formid.upper())
+        if _hu:
+            extra["learnMethod"] = _hu["learn_method"]
+            extra["hiddenUnlockTrigger"] = _hu["trigger"]
+            if _hu.get("gnam_full"):
+                extra["cobjGNAM_FULL"] = _hu["gnam_full"]
+            ut = "quest" if _hu["trigger"] == "quest" else "hidden_unlock"
+            return _hu["how"], "N/A", None, ut, extra
+
         # Locate the COBJ row so we can inspect GNAM_* (BOOK vs CHAL)
         cobj_row = None
         for rr in cobj_rows:
@@ -3228,6 +3244,18 @@ def main() -> int:
     except Exception as exc:          # never block the titles build on it
         print(f"[titles] WARNING: event reward routes unavailable ({exc}); using the hand tables")
         EVENT_ROUTES = None
+
+    # Hidden learned-recipe unlocks (eat / pick up / quest script), read from
+    # COBJ2 learn methods by learn_unlocks.py. e.g. eat a Gold Axolotl -> Gillded.
+    global HIDDEN_UNLOCKS
+    try:
+        import learn_unlocks
+        _root = args.tsv_root or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tsv")
+        HIDDEN_UNLOCKS = learn_unlocks.load(_root)
+        print(f"[titles] hidden learned-recipe unlocks read from the game files: {len(HIDDEN_UNLOCKS)}")
+    except Exception as exc:
+        print(f"[titles] WARNING: hidden unlocks unavailable ({exc})")
+        HIDDEN_UNLOCKS = {}
 
     args.cmpt = _autofill_paths(args.tsv_root, args.cmpt, ["**/*CMPT*.tsv"])
     args.plyt = _autofill_paths(args.tsv_root, args.plyt, ["**/*PLYT*.tsv", "**/*Player*Title*.tsv", "**/*PlayerTitles*.tsv"])
