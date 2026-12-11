@@ -129,11 +129,36 @@ INGREDIENT_NAMES = {
     "SwampPlantCookedTofu": "Cooked Tofu",
     "VegetableSlipperCactus": "Slipper Cactus",
     "Fish_Fishbits": "Fish Bits",
-    "SeasonalFish_Meal_SummerFillet": "Summer Filet",
-    "SeasonalFish_Meal_SpringFillet": "Spring Filet",
-    "SeasonalFish_Meal_WinterFillet": "Winter Filet",
-    "SeasonalFish_Meal_FallEelgrass": "Fall Sour Eelgrass",
 }
+
+# Ingredient names read from the game files (EDID -> FULL) at build time, from
+# the latest ALCH and MISC exports. These win over INGREDIENT_NAMES above, so a
+# Bethesda rename (e.g. "Winter Filet" -> "Winter Fish Steak", Dec 2026) shows
+# up by itself. INGREDIENT_NAMES is only a fallback for anything not found.
+GAME_NAMES = {}
+
+
+def load_game_names(*paths):
+    """Fill GAME_NAMES from export TSVs that have an EDID + FULL column."""
+    for p in paths:
+        if not p:
+            continue
+        try:
+            rows = read_tsv(p)
+        except Exception:
+            continue
+        if not rows:
+            continue
+        idx = header_index(rows)
+        e_col = idx.get("ALCH_EDID", idx.get("EDID", idx.get("MISC_EDID")))
+        n_col = idx.get("FULL")
+        if e_col is None or n_col is None:
+            continue
+        for row in rows[1:]:
+            e = cell(row, e_col)
+            n = cell(row, n_col)
+            if e and n and e not in GAME_NAMES:
+                GAME_NAMES[e] = n
 
 # Season rollover schedule -- first Tuesday ON OR AFTER the NA equinox/solstice,
 # at 16:00 UTC (the weekly reset). If the equinox itself lands on a Tuesday, that
@@ -225,6 +250,8 @@ def first_int(values):
 
 
 def pretty_ingredient(edid):
+    if edid in GAME_NAMES:
+        return GAME_NAMES[edid]
     if edid in INGREDIENT_NAMES:
         return INGREDIENT_NAMES[edid]
     name = re.sub(r"^(c_|Cooking_|CookingFlavor_|Vegetable|Seasonal)", "", edid)
@@ -310,9 +337,18 @@ def parse_alch(alch_rows):
         by_edid[edid] = rec
         # Cooked seasonal meals carry a SeasonalFish_Meal_<Season> keyword.
         if "MealTypeCooked" in rec["keywords"]:
-            for kw_id, season in SEASON_MEAL_KEYWORD.items():
-                if kw_id in rec["keywords"]:
-                    season_meals[season].append(rec)
+            # Season comes from the game's own keyword NAME
+            # (SeasonalFish_Meal_Winter[00943A9C] etc.), so a new season's
+            # keyword is picked up by itself. SEASON_MEAL_KEYWORD form IDs are
+            # only a fallback for exports that list keywords without names.
+            m_kw = re.search(r"SeasonalFish_Meal_(Spring|Summer|Fall|Winter)\b", rec["keywords"], re.IGNORECASE)
+            if m_kw:
+                season_meals[m_kw.group(1).lower()].append(rec)
+            else:
+                for kw_id, season in SEASON_MEAL_KEYWORD.items():
+                    if kw_id in rec["keywords"]:
+                        season_meals[season].append(rec)
+                        break
     return by_id, by_edid, season_meals
 
 
@@ -412,6 +448,7 @@ def main():
                 print("[seasonal-guide] No " + label + "_Export_*.tsv found", file=sys.stderr)
                 sys.exit(1)
 
+        load_game_names(alch_file, find_latest_tsv("MISC_Export_*.tsv"))
         fish = parse_seasonal_fish(read_tsv(fish_file))
         alch_by_id, alch_by_edid, season_meals = parse_alch(read_tsv(alch_file))
         cobj_by_output, raw_meal_edid_to_output = parse_cobj(read_tsv(cobj_file))

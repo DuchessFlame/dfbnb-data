@@ -290,10 +290,19 @@ def detect_category(edid: str, keywords: Set[str], is_canned: bool, meal_keyword
         if pat.search(edid):
             return ("__skip__", "")
 
-    # Check Fish by EDID pattern
-    for pat in FISH_EDID_PATTERNS:
-        if pat.search(edid):
-            return ("Fish", "fish")
+    # Check Fish by EDID pattern.
+    # Every fishing item's EDID contains "Fish_Meal" — the raw catches AND the
+    # cooked seasonal dishes (SeasonalFish_Meal_FallSoup = Spicy Eelgrass Soup,
+    # _WinterFishKabomb, _WinterFishSauce, _FallSalad...). The whole Fish
+    # category is on the do-not-sell list, so only RAW fish (EDID has "_Raw")
+    # belong there. Cooked fish meals fall through to the normal food rules
+    # below so new seasonal fish dishes land in Dishes & Teas by themselves.
+    # (Duchess, 11 Dec 2026)
+    is_fish_meal_dish = bool(re.search(r"Fish_Meal", edid, re.IGNORECASE)) and "_raw" not in edid.lower()
+    if not is_fish_meal_dish:
+        for pat in FISH_EDID_PATTERNS:
+            if pat.search(edid):
+                return ("Fish", "fish")
 
     # Check Magazines & Bobbleheads by EDID pattern
     for pat in MAGAZINE_BOBBLEHEAD_PATTERNS:
@@ -436,6 +445,50 @@ def load_alch_base(path: str) -> List[Dict[str, str]]:
     """Load ALCH base export TSV."""
     with open(path, "r", encoding="utf-8", errors="replace", newline="") as f:
         return list(csv.DictReader(f, delimiter="\t"))
+
+
+# Seasonal fishing dishes: the season is in the game EDID, e.g.
+# SeasonalFish_Meal_FallSoup -> "Seasonal - Fall". The sync writes this into
+# the availability column every run (no hand flags). The staff portal and the
+# public menu read the season dates from dist/seasonal-fish.json and show the
+# dish as "Not Available (Seasonal)" outside its season. Raw fish are skipped
+# (they are in the Fish category, which is never sold). (Duchess, 11 Dec 2026)
+SEASONAL_FISH_MEAL_RE = re.compile(r"^SeasonalFish_Meal_(Spring|Summer|Fall|Winter)", re.IGNORECASE)
+
+
+def seasonal_fish_availability(edid: str) -> str:
+    """'Seasonal - <Season>' for a cooked seasonal fishing item, else ''."""
+    if "_raw" in edid.lower():
+        return ""
+    m = SEASONAL_FISH_MEAL_RE.match(edid)
+    return f"Seasonal - {m.group(1).capitalize()}" if m else ""
+
+
+def load_past_game_names(data_dir: str, latest_path: str) -> Dict[str, Set[str]]:
+    """EDID (lowercase) -> every FULL name the game has used for it in the
+    OLDER ALCH base exports in data_dir (the latest export is skipped).
+
+    Used to spot game renames: if a menu row's name is one of the game's old
+    names for that EDID, Bethesda renamed the item and the menu row follows.
+    A name that was never a game name (a manual edit like "Mountain Honey
+    Moonshine") is never in this set, so manual edits are left alone.
+    (Added 11 Dec 2026 after "Winter Filet" -> "Winter Fish Steak" was missed.)
+    """
+    past: Dict[str, Set[str]] = {}
+    latest_abs = os.path.abspath(latest_path)
+    for p in glob.glob(os.path.join(data_dir, "ALCH_Export_*.tsv")):
+        if "_Effects" in os.path.basename(p) or os.path.abspath(p) == latest_abs:
+            continue
+        try:
+            rows = load_alch_base(p)
+        except OSError:
+            continue
+        for r in rows:
+            e = clean(r.get("ALCH_EDID", "")).lower()
+            n = clean(r.get("FULL", ""))
+            if e and n:
+                past.setdefault(e, set()).add(n)
+    return past
 
 
 def load_alch_effects(path: str) -> Dict[str, List[Dict[str, str]]]:
@@ -611,6 +664,8 @@ def sync(
 
     # Load everything
     alch_rows = load_alch_base(alch_base_path)
+    past_game_names = load_past_game_names(os.path.dirname(alch_base_path), alch_base_path)
+    renamed_count = 0
     effects_by_fid = load_alch_effects(alch_effects_path)
     menu_rows = load_menu_tsv(menu_path)
     cobj_index = load_cobj_recipes(cobj_json_path)
@@ -752,6 +807,46 @@ def sync(
                 if new_name != old_name:
                     existing["name"] = new_name
                     changed = True
+            # Game renames: if the menu name is one of the game's OLD names for
+            # this EDID, rename it to the current game name. Any " (Pre War)" /
+            # " (Post War)" suffix on the menu row is kept. Manual name edits
+            # are never an old game name, so they are left alone.
+            cur_name = clean(existing.get("name", ""))
+            m_sfx = re.search(r"\s*\((?:Pre|Post) War\)$", cur_name)
+            sfx = m_sfx.group(0) if m_sfx else ""
+            cur_base = cur_name[: len(cur_name) - len(sfx)] if sfx else cur_name
+            game_base = re.sub(r"\s*\((?:Pre|Post) War\)$", "", full_name)
+            old_names = {n.lower() for n in past_game_names.get(edid.lower(), set())}
+            if (cur_base and game_base and cur_base.lower() != game_base.lower()
+                    and cur_base.lower() in old_names):
+                new_name = game_base + sfx
+                clash = any(clean(r.get("name", "")).lower() == new_name.lower()
+                            for r in menu_rows if r is not existing)
+                if clash:
+                    diag.warning(
+                        "bnb_menu_sync.rename_clash",
+                        f"Game renamed '{cur_name}' to '{new_name}' but another menu row already has that name — not renamed.",
+                        detail=edid,
+                        context={"old": cur_name, "new": new_name, "edid": edid},
+                    )
+                else:
+                    existing["name"] = new_name
+                    changed = True
+                    renamed_count += 1
+                    diag.info(
+                        "bnb_menu_sync.renamed",
+                        f"Renamed '{cur_name}' to '{new_name}' (renamed in the game files).",
+                        detail=edid,
+                        context={"old": cur_name, "new": new_name, "edid": edid},
+                    )
+                    print(f"  Renamed (game): {cur_name} -> {new_name}", file=sys.stderr)
+            # Seasonal fishing dishes: keep the season flag in step with the
+            # game EDID. A row set to "Not Available" by hand stays that way.
+            season_av = seasonal_fish_availability(edid)
+            cur_av = clean(existing.get("availability", ""))
+            if season_av and cur_av.lower() != "not available" and cur_av != season_av:
+                existing["availability"] = season_av
+                changed = True
             if changed:
                 updated_count += 1
         else:
@@ -811,6 +906,9 @@ def sync(
             new_row["mutation"] = mutation
             new_row["buff"] = buff
             new_row["order category"] = order_cat
+            season_av = seasonal_fish_availability(edid)
+            if season_av:
+                new_row["availability"] = season_av
             new_items.append(new_row)
             new_count += 1
 
@@ -913,6 +1011,7 @@ def sync(
 
     print(f"\nSync complete:", file=sys.stderr)
     print(f"  Existing items updated (mutation/buff): {updated_count}", file=sys.stderr)
+    print(f"  Renamed to match the game files: {renamed_count}", file=sys.stderr)
     print(f"  New items added: {new_count}", file=sys.stderr)
     print(f"  Skipped (no category match / test / pet): {skipped_count}", file=sys.stderr)
     print(f"  Unpriced items: {len(unpriced)}", file=sys.stderr)
