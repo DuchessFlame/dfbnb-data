@@ -1,5 +1,5 @@
 {
-  "generatedAt":"2026-12-11T06:06:51+00:00",
+  "generatedAt":"2026-12-11T06:55:05+00:00",
   "type":"player_titles",
   "items":[
     {
@@ -771,8 +771,8 @@
         "Top:Subject.HasLearnedRecipe(HIDE_PlayerTitle_co_CondProxy_Suffix_Bloodhound [COBJ:00960D76]) = 1.000000"
       ],
       "condCount":1,
-      "howToObtain":"Complete the Event/Activity: (unknown)",
-      "source":"Event",
+      "howToObtain":"Complete the quest: Chasing A Lead.",
+      "source":"Quest",
       "images":[],
       "dropRate":"N/A",
       "releaseDate":"2026-11-01",
@@ -781,23 +781,14 @@
       "isNew":false,
       "tradeable":false,
       "stopsDropping":null,
-      "unlockType":"event_activity",
+      "unlockType":"quest",
       "seasonNumber":null,
       "cutContent":false,
       "debug":{
         "cobjToken":"00960D76",
         "cobjFormId":"00960D76",
-        "bookLvliGmrwViaEntries":{
-          "candidateLvliFormIdsAll":[],
-          "candidateLvliFormIdsFiltered":[]
-        },
-        "bookLvliGmrw":{},
-        "cobjLvliCandidatesAll":[],
-        "cobjLvliCandidatesFiltered":[],
-        "cobjReferencedByLvli":null,
-        "cobjGNAM_EDID":"recipe_Dummy_LearnedViaScriptRecipes",
-        "cobjGNAM_FULL":"",
-        "cobjGNAM_FormID":"003078BE"
+        "learnMethod":"Learned when picked up or by script",
+        "hiddenUnlockTrigger":"quest"
       }
     },
     {
@@ -4531,8 +4522,8 @@
         "Top:Subject.HasLearnedRecipe(PlayerTitle_co_CondProxy_Prefix_Gillded [COBJ:00914F66]) = 1.000000"
       ],
       "condCount":1,
-      "howToObtain":"Complete the Event/Activity: (unknown)",
-      "source":"Event",
+      "howToObtain":"Eat a Gold Axolotl.",
+      "source":"Hidden Unlock",
       "images":[],
       "dropRate":"N/A",
       "releaseDate":"2026-09-01",
@@ -4541,23 +4532,15 @@
       "isNew":false,
       "tradeable":false,
       "stopsDropping":null,
-      "unlockType":"event_activity",
+      "unlockType":"hidden_unlock",
       "seasonNumber":null,
       "cutContent":false,
       "debug":{
         "cobjToken":"00914F66",
         "cobjFormId":"00914F66",
-        "bookLvliGmrwViaEntries":{
-          "candidateLvliFormIdsAll":[],
-          "candidateLvliFormIdsFiltered":[]
-        },
-        "bookLvliGmrw":{},
-        "cobjLvliCandidatesAll":[],
-        "cobjLvliCandidatesFiltered":[],
-        "cobjReferencedByLvli":null,
-        "cobjGNAM_EDID":"Fishing_Fish_Meal_Small_Raw_Axolotl_Gold",
-        "cobjGNAM_FULL":"Gold Axolotl",
-        "cobjGNAM_FormID":"00913919"
+        "learnMethod":"Learned when ingested",
+        "hiddenUnlockTrigger":"ingest",
+        "cobjGNAM_FULL":"Gold Axolotl"
       }
     },
     {
@@ -7153,7 +7136,7 @@
             "0085AD25"
           ],
           "pickedLvliFormId":"0085AD25",
-          "pickedLvliParentFormId":"0053B787",
+          "pickedLvliParentFormId":"0053B786",
           "pickedParentQuest":"\"Event: Project Paradise\""
         },
         "bookLvliPickedViaEntries":"0085AD25",
@@ -9536,7 +9519,7 @@
             "0085AD25"
           ],
           "pickedLvliFormId":"0085AD25",
-          "pickedLvliParentFormId":"0053B787",
+          "pickedLvliParentFormId":"0053B786",
           "pickedParentQuest":"\"Event: Project Paradise\""
         },
         "bookLvliPickedViaEntries":"0085AD25",

@@ -4959,7 +4959,36 @@
       "key": "edid",
       "added": [],
       "removed": [],
-      "changed": []
+      "changed": [
+        {
+          "key": "SeasonalFish_Meal_FallSalad",
+          "label": "SeasonalFish_Meal_FallSalad",
+          "fields": [
+            "menu"
+          ]
+        },
+        {
+          "key": "SeasonalFish_Meal_FallSoup",
+          "label": "SeasonalFish_Meal_FallSoup",
+          "fields": [
+            "menu"
+          ]
+        },
+        {
+          "key": "SeasonalFish_Meal_SummerJelliedFish",
+          "label": "SeasonalFish_Meal_SummerJelliedFish",
+          "fields": [
+            "menu"
+          ]
+        },
+        {
+          "key": "SeasonalFish_Meal_SummerWastelandFishSandwich",
+          "label": "SeasonalFish_Meal_SummerWastelandFishSandwich",
+          "fields": [
+            "menu"
+          ]
+        }
+      ]
     },
     "calculators/healing_calculator.json": {
       "structural_change": true
@@ -18157,6 +18186,9 @@
     "currency_guides/guide-legendary-modules.json": {
       "structural_change": true
     },
+    "currency_guides/guide-legendary-scrip.json": {
+      "structural_change": true
+    },
     "currency_guides/guide-treasury-notes.json": {
       "structural_change": true
     },
@@ -19043,6 +19075,18 @@
           ]
         }
       ]
+    },
+    "photomode_frames.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "photomode_poses.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": []
     },
     "plan_master.json": {
       "key": "id",
@@ -45712,6 +45756,16 @@
           ]
         },
         {
+          "key": "Fishing_PlayerTitles_Prefix_Gillded",
+          "label": "Fishing_PlayerTitles_Prefix_Gillded",
+          "fields": [
+            "debug",
+            "howToObtain",
+            "source",
+            "unlockType"
+          ]
+        },
+        {
           "key": "Fishing_PlayerTitles_Prefix_Icy",
           "label": "Fishing_PlayerTitles_Prefix_Icy",
           "fields": [
@@ -45760,9 +45814,13 @@
           "key": "HIDE_PlayerTitles_Suffix_Bloodhound",
           "label": "HIDE_PlayerTitles_Suffix_Bloodhound",
           "fields": [
+            "debug",
+            "howToObtain",
             "isNew",
             "releaseDate",
-            "releaseLabel"
+            "releaseLabel",
+            "source",
+            "unlockType"
           ]
         },
         {
