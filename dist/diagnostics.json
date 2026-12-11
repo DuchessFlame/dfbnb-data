@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T23:49:01+00:00",
+  "generated": "2026-12-11T06:07:58+00:00",
   "sections": {
     "bnb_item_categories": {
       "generated": "2026-12-10T23:49:01+00:00",
@@ -102,7 +102,7 @@
       ]
     },
     "cobj_recipes": {
-      "generated": "2026-12-10T23:49:00+00:00",
+      "generated": "2026-12-11T06:07:57+00:00",
       "counts": {
         "error": 0,
         "warning": 0,
@@ -125,7 +125,7 @@
       ]
     },
     "menu_items": {
-      "generated": "2026-12-10T23:49:00+00:00",
+      "generated": "2026-12-11T06:07:58+00:00",
       "counts": {
         "error": 40,
         "warning": 85,
@@ -596,9 +596,37 @@
           }
         },
         {
+          "severity": "warning",
+          "code": "menu_items.missing_limit",
+          "message": "'Fish Kabomb' (Dishes & Teas) is missing limit for: new, existing",
+          "detail": "Fish Kabomb",
+          "context": {
+            "name": "Fish Kabomb",
+            "category": "Dishes & Teas",
+            "missing_fields": [
+              "limit_new",
+              "limit_existing"
+            ]
+          }
+        },
+        {
+          "severity": "warning",
+          "code": "menu_items.missing_limit",
+          "message": "'Fish Sauce' (Dishes & Teas) is missing limit for: new, existing",
+          "detail": "Fish Sauce",
+          "context": {
+            "name": "Fish Sauce",
+            "category": "Dishes & Teas",
+            "missing_fields": [
+              "limit_new",
+              "limit_existing"
+            ]
+          }
+        },
+        {
           "severity": "info",
           "code": "menu_items.row.duplicate",
-          "message": "Row 208: duplicate 'Fried Radroach On A Stick' - keeping first.",
+          "message": "Row 210: duplicate 'Fried Radroach On A Stick' - keeping first.",
           "detail": "Fried Radroach On A Stick"
         },
         {
@@ -637,6 +665,34 @@
           "detail": "Restorative Venison and Tato Stew",
           "context": {
             "name": "Restorative Venison and Tato Stew",
+            "category": "Dishes & Teas",
+            "missing_fields": [
+              "limit_new",
+              "limit_existing"
+            ]
+          }
+        },
+        {
+          "severity": "warning",
+          "code": "menu_items.missing_limit",
+          "message": "'River Salad' (Dishes & Teas) is missing limit for: new, existing",
+          "detail": "River Salad",
+          "context": {
+            "name": "River Salad",
+            "category": "Dishes & Teas",
+            "missing_fields": [
+              "limit_new",
+              "limit_existing"
+            ]
+          }
+        },
+        {
+          "severity": "warning",
+          "code": "menu_items.missing_limit",
+          "message": "'Spicy Eelgrass Soup' (Dishes & Teas) is missing limit for: new, existing",
+          "detail": "Spicy Eelgrass Soup",
+          "context": {
+            "name": "Spicy Eelgrass Soup",
             "category": "Dishes & Teas",
             "missing_fields": [
               "limit_new",
@@ -702,34 +758,6 @@
           }
         },
         {
-          "severity": "warning",
-          "code": "menu_items.missing_limit",
-          "message": "'Fish Kabomb' (Fish) is missing limit for: new, existing",
-          "detail": "Fish Kabomb",
-          "context": {
-            "name": "Fish Kabomb",
-            "category": "Fish",
-            "missing_fields": [
-              "limit_new",
-              "limit_existing"
-            ]
-          }
-        },
-        {
-          "severity": "warning",
-          "code": "menu_items.missing_limit",
-          "message": "'Fish Sauce' (Fish) is missing limit for: new, existing",
-          "detail": "Fish Sauce",
-          "context": {
-            "name": "Fish Sauce",
-            "category": "Fish",
-            "missing_fields": [
-              "limit_new",
-              "limit_existing"
-            ]
-          }
-        },
-        {
           "severity": "error",
           "code": "menu_items.missing_price",
           "message": "'Gold Axolotl' (Fish) is missing price for: xbox, ps, pc",
@@ -759,20 +787,6 @@
           }
         },
         {
-          "severity": "warning",
-          "code": "menu_items.missing_limit",
-          "message": "'River Salad' (Fish) is missing limit for: new, existing",
-          "detail": "River Salad",
-          "context": {
-            "name": "River Salad",
-            "category": "Fish",
-            "missing_fields": [
-              "limit_new",
-              "limit_existing"
-            ]
-          }
-        },
-        {
           "severity": "error",
           "code": "menu_items.missing_price",
           "message": "'Sludge Eye' (Fish) is missing price for: xbox, ps, pc",
@@ -794,20 +808,6 @@
           "detail": "Sludge Eye",
           "context": {
             "name": "Sludge Eye",
-            "category": "Fish",
-            "missing_fields": [
-              "limit_new",
-              "limit_existing"
-            ]
-          }
-        },
-        {
-          "severity": "warning",
-          "code": "menu_items.missing_limit",
-          "message": "'Spicy Eelgrass Soup' (Fish) is missing limit for: new, existing",
-          "detail": "Spicy Eelgrass Soup",
-          "context": {
-            "name": "Spicy Eelgrass Soup",
             "category": "Fish",
             "missing_fields": [
               "limit_new",
@@ -1975,8 +1975,8 @@
               "Canned": 26,
               "Chems": 45,
               "Condiments & Non-Perishable": 22,
-              "Dishes & Teas": 197,
-              "Fish": 69,
+              "Dishes & Teas": 201,
+              "Fish": 65,
               "Ingredients": 110,
               "Magazines & Bobbleheads": 138,
               "Other": 28,
