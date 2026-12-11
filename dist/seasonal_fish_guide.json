@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T20:03:38.687193+00:00",
+  "generated": "2026-12-11T06:10:53.764953+00:00",
   "source": {
     "fishTsv": "FISH_Export_December_2026.tsv",
     "alchTsv": "ALCH_Export_December_2026.tsv",
@@ -445,12 +445,12 @@
               "qty": 1
             },
             {
-              "item": "Cooked Tofu",
+              "item": "Swamp Tofu",
               "edid": "SwampPlantCookedTofu",
               "qty": 1
             },
             {
-              "item": "Slipper Cactus",
+              "item": "Prickeye",
               "edid": "VegetableSlipperCactus",
               "qty": 1
             },
@@ -547,7 +547,71 @@
           "catchType": "Local Legend (top of the cascade at its location)"
         }
       ],
-      "recipes": [],
+      "recipes": [
+        {
+          "name": "Fish Kabomb",
+          "subtitle": "Effects can be dispelled with Rad-X",
+          "value": 40,
+          "ingredients": [
+            {
+              "item": "Nuclear Waste",
+              "edid": "c_NuclearMaterial_scrap",
+              "qty": 1
+            },
+            {
+              "item": "Wood Scraps",
+              "edid": "c_Wood_scrap",
+              "qty": 2
+            },
+            {
+              "item": "Glowing Fungus",
+              "edid": "GlowingFungusVegetable",
+              "qty": 2
+            },
+            {
+              "item": "Winter Fish Steak",
+              "edid": "SeasonalFish_Meal_WinterFillet",
+              "qty": 1
+            }
+          ],
+          "station": "Cooking Station",
+          "unlock": "Winter Fish Steak"
+        },
+        {
+          "name": "Fish Sauce",
+          "subtitle": "",
+          "value": 40,
+          "ingredients": [
+            {
+              "item": "Boiled Water",
+              "edid": "WaterBoiled",
+              "qty": 1
+            },
+            {
+              "item": "Salt",
+              "edid": "CookingFlavor_Salt",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "edid": "CookingFlavor_Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Spices",
+              "edid": "CookingFlavor_Spices",
+              "qty": 1
+            },
+            {
+              "item": "Winter Fish Steak",
+              "edid": "SeasonalFish_Meal_WinterFillet",
+              "qty": 5
+            }
+          ],
+          "station": "Cooking Station",
+          "unlock": "Catch Winter Seasonal Local Legend: \"Fastenfisch\""
+        }
+      ],
       "challenges": [
         {
           "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any",
