@@ -103,6 +103,52 @@ def season_image(season, etdi):
     return route(f"/wp-content/uploads/season_images/season-{season}/{stem}.avif")
 
 
+LISTING = os.path.join(REPO, "data", "server_listing.tsv")
+_HOSTED = None
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def hosted():
+    """Every file on the server (data/server_listing.tsv), as full URLs."""
+    global _HOSTED
+    if _HOSTED is None:
+        _HOSTED = set()
+        try:
+            with open(LISTING, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.startswith("#"):
+                        continue
+                    rel = line.split("\t", 1)[0].strip().lstrip("/")
+                    if rel:
+                        _HOSTED.add("/wp-content/uploads/" + rel)
+        except OSError:
+            pass
+    return _HOSTED
+
+
+def hosted_board_art(season, name):
+    """The board art upload in the season's own folder when its file name is
+    not the texture's (S25: ..._framedappalachiaundersiege.avif for the
+    texture ..._undersiege_endofseasonart). Matched on the piece's name; only
+    one unambiguous file counts. Never a colour / scene variant."""
+    want = _norm(name)
+    pre = f"/wp-content/uploads/season_images/season-{season}/"
+    hits = []
+    for u in hosted():
+        if not (u.startswith(pre) and u.lower().endswith(".avif")):
+            continue
+        stem = os.path.splitext(os.path.basename(u))[0].lower()
+        if re.search(r"(_c\d+|_l|-full)$", stem) or "walldeco" not in stem:
+            continue
+        tail = _norm(re.sub(r"^.*walldecor?_", "", stem))
+        if len(tail) >= 8 and (tail in want or want in tail):
+            hits.append(u)
+    return hits[0] if len(hits) == 1 else ""
+
+
 def load_entm():
     path = tsv_source.newest("ENTM_Export_*.tsv", channel=CHANNEL)
     out = []
@@ -199,6 +245,11 @@ def build():
                 line += " The original board's art — the re-run added a second piece."
 
             img = route((rw.get("imageUrl") or "").strip()) or season_image(season, r.get("ETDI"))
+            # The guessed texture name is only kept when the server has it
+            # (data/server_listing.tsv); otherwise the season folder is
+            # searched by the piece's name (12 Dec 2026, S25 Under Siege).
+            if img and hosted() and img not in hosted():
+                img = hosted_board_art(season, name) or img
             items.append({
                 "kind": "plan", "brand": "df", "type": "scoreboard-art",
                 "id": f"SCOREART_{r['EDID'].strip()}",

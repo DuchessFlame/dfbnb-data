@@ -22,6 +22,12 @@ PTS) gets it. Pure lookups, no rates, seconds.
    season_images/season-27/score_s27_skin_weaponmodel_bow_vaulttec.avif.
    Main picture only.
 4. Runs of spaces in names are tidied ("Plan:  Lightning Hit Outfit").
+
+Since 12 Dec 2026 the same tidy also runs on dist/plan_master.json (and
+underarmour.json), so the Weapon / Body Armour / Power Armour / Recipe ...
+checklists follow the same rules as New Plans (Duchess: fixes given on one page
+apply to every page). plan_master rows carry no type_group, so the row's own
+role (weapon_role / armour_role "mod") and `type` stand in for it.
 """
 import os
 import re
@@ -91,8 +97,26 @@ def _same_name_hosted(r, listing=LISTING):
     return next(iter(hits)) if len(key) >= 6 and len(hits) == 1 else ""
 
 
-def _is_mod(r):
+def _group(r):
+    """New Plans' type group, or the same answer from a plan_master row."""
     t = r.get("type_group") or r.get("group")
+    if t:
+        return t
+    if r.get("weapon_role") == "mod":
+        return "weapon-mod"
+    if r.get("armour_role") == "mod":
+        return "armour-mod"
+    if r.get("weapon_role") in ("skin", "shop-skin") or r.get("armour_role") == "skin":
+        return "skin"
+    # plan_master's `type` is "recipe" for nearly every plan (CAMP, workshop
+    # ...); only the Recipe page's rows are food / drink recipes.
+    if r.get("plan_page") == "recipe" or r.get("consumable_group"):
+        return "recipe"
+    return r.get("plan_page") or ""
+
+
+def _is_mod(r):
+    t = _group(r)
     # mod bundles ("Security Baton Grip Mod Bundle #1") carry no cnam, so the
     # type group alone decides; store skins are never mods
     if r.get("shop_skin") or t == "skin":
@@ -145,7 +169,7 @@ def tidy(rows, listing=LISTING):
         if r.get("recipe_only") and not r.get("shop_skin"):
             # food / drink recipes with no plan book read like the game's
             # recipe items: "Recipe: Fish Sauce" (Duchess, 2 Dec 2026)
-            is_recipe = (r.get("type_group") or r.get("group")) == "recipe"
+            is_recipe = _group(r) == "recipe"
             if is_recipe and not r.get("plan_item") \
                     and r.get("name") and not _RX_PREFIX.match(r["name"]):
                 r.setdefault("game_name", r["name"])

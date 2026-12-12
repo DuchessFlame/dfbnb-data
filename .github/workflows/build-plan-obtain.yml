@@ -38,6 +38,21 @@ on:
       - "src/build_new_plans_json.py"
       - "src/plan_activity_regions.py"  # activity/event region check (Oct 2026)
       - "src/plan_learn_routes.py"      # quest-taught / quest item / unused plans (31 Oct 2026)
+      # Every other enricher the builder imports (12 Dec 2026): a push that
+      # changed only one of these used to leave dist on the old rows.
+      - "src/plan_*.py"
+      - "src/new_plans_rows.py"
+      - "src/new_plans_sources.py"
+      - "src/add_weapon_groups.py"
+      - "src/add_armour_groups.py"
+      - "src/prune_dead_routes.py"
+      - "src/weapon_shop_skins.py"
+      - "src/weapon_unique_versions.py"
+      - "src/uwa_obtain.py"
+      - "src/tsv_source.py"
+      - "src/rate_format.py"
+      - "src/rng76_fast.py"
+      - "src/vendor_detail.py"
       # data/plan_status.json is NOT here on purpose: the Duchess's answers come in one
       # at a time, and build-bugged-plans.yml applies them in seconds.
       # Page routing + art (Legacy Nuclear Winter page, hosted-first image

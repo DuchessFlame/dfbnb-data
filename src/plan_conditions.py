@@ -377,8 +377,10 @@ def sentence(cond, names=None, own=None):
         name = _first_ref_name(cond, names) or ""
         lock = re.sub(r"^LockLevel[_ ]?", "", (cond.get("value_ref") or {}).get("edid") or "", flags=re.I)
         lock = _humanize(lock) if lock else ""
-        return (f"Only from a {lock}-locked container" if lock
-                else "Only from a locked container")
+        if not lock:
+            return "Only from a locked container"
+        art = "an" if lock[:1].lower() in "aeiou" else "a"    # "an Expert-locked"
+        return f"Only from {art} {lock}-locked container"
 
     if fn == "GetNumTimesCompletedQuest":
         name = _first_ref_name(cond, names)

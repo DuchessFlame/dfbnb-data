@@ -102,6 +102,7 @@ import add_armour_groups    # armour page grouping: set -> Mods / Skins
 import plan_quest_guides    # "how to do this quest" under quest routes
 import plan_reward_tiers    # Daily Ops ranks, GMRW-tiered event rewards
 import plan_container_places  # where a same-name container with its own rate stands
+import plan_fixed_regions   # a regional plan lying in the world: only the spots in its region
 from spawns_engine import sources as ssrc
 # reuse the farming Containers resolver + rate helpers + rng76 wrapper
 import build_farming_used_for as bfu
@@ -2446,6 +2447,20 @@ def main(argv=None):
         print("[plan-obtain] activity regions:")
         plan_activity_regions.report(plan_activity_regions.attach(items, TSV))
 
+    # Plans lying in the world behind a region test (the disease cure spots
+    # roll LLI_Recipes_DiseaseCure_All_COND_Regions): only the spots that stand
+    # in a region the list asks for count. Places outside it come off the row,
+    # the region line is cut to the regions a kept spot is in, and a route with
+    # no spot in its region is retired (plan_fixed_regions.py). Pure join, no
+    # rate touched. Before source tags.
+    if not args.no_routes and not args.offset and not args.limit and not args.only:
+        print("[plan-obtain] fixed-spot regions:")
+        try:
+            plan_fixed_regions.report(plan_fixed_regions.attach(
+                items, TSV, plan_fixed_regions.place_namer(TSV)))
+        except Exception as exc:                  # noqa: BLE001 - never fatal
+            print(f"  WARNING: fixed-spot regions skipped: {exc}", file=sys.stderr)
+
     # Plans with no source that are not bugged: the quest teaches the recipe
     # itself, the plan is a quest item, a duplicate copy, or an unused record
     # nothing gives out (plan_learn_routes.py). Decides `tradeable` False for
@@ -2495,6 +2510,12 @@ def main(argv=None):
         import plan_sources as _ps
         print(f"  slasher routes tagged: {_ps.tag_slasher_routes(items)}")
         plan_images.report(plan_images.attach(items, idx, staged))
+        # Same touch-ups as New Plans (12 Dec 2026): mod plans are plans (blue
+        # plan picture, "Plan: " on book-less mods), recipes show the item,
+        # Scoreboard / Atom Shop art found by texture / EditorID / same name,
+        # runs of spaces in names tidied. Pure lookups, idempotent.
+        import new_plans_rows
+        print(f"  plan row tidy: {new_plans_rows.tidy(items)}")
     except Exception as exc:                      # noqa: BLE001 - never fatal
         print(f"  WARNING: image resolve skipped: {exc}", file=sys.stderr)
 

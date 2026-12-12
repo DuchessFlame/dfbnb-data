@@ -1397,8 +1397,11 @@ def script_spawn_notes(items, rates=None, tsv_dir=None):
                     continue
                 rate, ged, gval = sc
                 r["lines"][i] = f"Source: {m.group(1)} — {rate * 100:.4f}%"
-                note = (f"Note: Rolled by the {('activity' if 'Activity' in ln or r['route'].startswith('Events') else 'quest')}'s own script, not a reward list - "
-                        f"{ged} = {gval} in the game files, a {rate * 100:g}% chance each time.")
+                # Plain words, no EditorID (Duchess: no datamine shorthand in
+                # How to Obtain). The GLOB stays in the build log, not the page.
+                kind = 'activity' if 'Activity' in ln or r['route'].startswith('Events') else 'quest'
+                note = (f"Note: The {kind}'s own script rolls this, not a reward list "
+                        f"- a {rate * 100:g}% chance each time you finish it.")
                 if SCRIPT_NOTE in r["lines"]:
                     r["lines"].remove(SCRIPT_NOTE)
                 if note not in r["lines"]:
