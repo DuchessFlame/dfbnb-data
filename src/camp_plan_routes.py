@@ -226,3 +226,44 @@ def enrich(items, dist_dir=None, page=""):
     for c in changes:
         print("  [plan-routes] " + c)
     return changes
+
+
+def apply_pages(dist_dir, names):
+    """Run enrich() in place over already-built CAMP pages.
+
+    The PTS build clears dist/ and builds the CAMP pages long before this
+    run's plan_master.json and atom_shop.json exist, so the builders' own
+    enrich() call finds nothing and the verify step (which re-runs enrich over
+    the finished dist) failed on every plan source and bundle (13 Dec 2026,
+    96 gaps). Running this once just before the verify step fills them from
+    the same channel's data. Idempotent: a page with nothing to add is not
+    rewritten. Returns the number of changes."""
+    dist_dir = Path(dist_dir)
+    _IDX.pop(str(dist_dir), None)            # read this run's plan/atom files
+    total = 0
+    for name in names:
+        f = dist_dir / name
+        try:
+            data = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        items = data.get("items") if isinstance(data, dict) else None
+        if not isinstance(items, list):
+            continue
+        changes = enrich(items, dist_dir, name)
+        if changes:
+            f.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"  {name}: {len(changes)} filled")
+            total += len(changes)
+    return total
+
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+    ap = argparse.ArgumentParser(description="Fill built CAMP pages from plan_master / atom_shop (in place).")
+    ap.add_argument("--dist", default=str(_DIST))
+    a = ap.parse_args()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from verify_camp_items_json import CONTRACT   # the CAMP page list, one authority
+    print(f"[camp-plan-routes] {apply_pages(a.dist, sorted(CONTRACT))} change(s)")

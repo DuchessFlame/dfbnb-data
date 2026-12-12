@@ -1716,6 +1716,13 @@ jobs:
       # is how the magazines guide pointed all ten region links at pages the
       # index did not have, for as long as it did, with every build green.
       # Pre-existing dead links are baselined; this fails on NEW ones only.
+      # 13 Dec 2026: the CAMP pages are built before this run's plan_master.json
+      # and atom_shop.json exist, so their plan sources / Limited Time Bundles
+      # were empty and the verify step below failed (96 gaps). Fill them now
+      # from this run's data (in place, idempotent), then verify.
+      - name: Fill CAMP pages from plan checklist + bundles
+        run: python src/camp_plan_routes.py --dist dist
+
       # The whole camp-item category renders through one module + one
       # stylesheet, so the eleven JSONs have to keep the same shape.
       # This fails the build the moment one of them starts shipping
