@@ -338,6 +338,34 @@ def check_ally_scoreboard(tsv_dir: Path, dist: Path) -> list[str]:
     return problems
 
 
+def check_plan_routes(dist: Path) -> list[str]:
+    """Every source the plan checklist resolves, and every Limited Time Bundle,
+    must already be on the CAMP page. Re-runs camp_plan_routes.enrich() over a
+    copy of each built page: anything it would still add is a gap a builder let
+    through (12 Dec 2026 - 15 pet items said "Atom Shop" for a bundle, Weenie
+    Wagon / Butter Churn / Beer Keg showed N/A for sources the plan page had)."""
+    import copy, json as _json
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import camp_plan_routes
+    problems = []
+    for name in sorted(CONTRACT):
+        f = dist / name
+        try:
+            data = _json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        items = data.get("items") if isinstance(data, dict) else None
+        if not isinstance(items, list) or not any(
+                isinstance(i, dict) and i.get("obtainRoutes") for i in items):
+            continue
+        import io, contextlib
+        with contextlib.redirect_stdout(io.StringIO()):
+            gaps = camp_plan_routes.enrich(copy.deepcopy(items), dist, f.name)
+        problems.extend(f"{g} - missing on the built page (rebuild; see camp_plan_routes.py)"
+                        for g in gaps)
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dist", default="dist", help="Folder holding the built JSON")
@@ -377,6 +405,12 @@ def main() -> int:
         all_problems.extend(sb)
     else:
         print("  OK   allies.json Scoreboard routes match season_rewards.tsv")
+
+    pr = check_plan_routes(dist)
+    if pr:
+        all_problems.extend(pr)
+    else:
+        print("  OK   every plan-checklist source and Limited Time Bundle is on its CAMP page")
 
     if all_problems:
         print(f"\nCamp-items JSON contract FAILED ({len(all_problems)} problem(s)):",

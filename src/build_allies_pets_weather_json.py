@@ -243,28 +243,24 @@ ATX_HOW = "Can be purchased with certain bundles from the Atom Shop."
 ATX_F1_HOW = "Free for Fallout 1st members from the Atom Shop."
 
 # ---------------------------------------------------------------------------
-# OBTAIN ROUTES (camp-item-expands spec — fixed 9-route How to Obtain list)
+# OBTAIN ROUTES (camp-item-expands spec — fixed How to Obtain list, plan_sources.LEDGER_ROWS)
 # ---------------------------------------------------------------------------
 # Every CAMP item renders a fixed list of obtain routes, always in this order.
 # Populated routes carry detail line(s) + a per-route tradeable pill and a
 # drop-rate pill ("N/A" for buy/unlock/vendor/scoreboard sources). Unpopulated
 # routes are emitted too (dimmed "N/A" in the renderer) so the reader can see
 # we checked every source — they carry no pills.
-OBTAIN_ROUTE_ORDER = [
-    "Caps",
-    "Stamps",
-    "Scoreboard",
-    "Gold Bullion",
-    "Atom Shop",
-    "Limited Time Bundle",
-    "Events & Activities",
-    "Quests",
-    "Challenges",
-]
+# The one How to Obtain row list for every page (plan checklists, CAMP items,
+# apparel): plan_sources.LEDGER_ROWS - 13 rows since Oct 2026 (Badges,
+# Containers, Enemies and Scrap to Learn added). Imported, not copied, so the
+# CAMP pages can never fall behind again (they were still on the old 9 until
+# 12 Dec 2026).
+from plan_sources import LEDGER_ROWS as _LEDGER_ROWS
+OBTAIN_ROUTE_ORDER = list(_LEDGER_ROWS)
 
 
 def make_obtain_routes(populated):
-    """Build the fixed 9-route array.
+    """Build the fixed How to Obtain route array (OBTAIN_ROUTE_ORDER).
 
     `populated` maps route name -> (lines, tradeable, drop_rate). Routes not in
     the map are emitted as empty/N/A (no pills).
@@ -309,15 +305,30 @@ def gold_block_for(entm_form_id="", display_name=""):
     return "\n".join(lines)
 
 
+_LTB_CACHE = None
+
+
+def ltb_how_for(entm_id):
+    """The Limited Time Bundle line for an ENTM sold in a real-money bundle
+    (dist/atom_shop.json "ltb"), or "". Same source as the repair bots'
+    REPAIR_BOT_HOW_OVERRIDE; built once on first use because the helper is
+    defined further down this file."""
+    global _LTB_CACHE
+    if _LTB_CACHE is None:
+        _LTB_CACHE = _ltb_how_by_entm()
+    return _LTB_CACHE.get(str(entm_id or "").upper()[-8:], "")
+
+
 def simple_obtain_routes(season_num=None, gold_block="", atom_shop=False,
-                         tradeable=None, quest_lines=None, fallout1st=False):
-    """Build the 9-route obtain array for the simpler camp item types
+                         tradeable=None, quest_lines=None, fallout1st=False,
+                         entm_id=""):
+    """Build the How to Obtain route array for the simpler camp item types
     (pets / pet furniture / pet apparel / cryos / fridges / allies) from the
     same signals their howToObtain string is built from.
 
     Returns an EMPTY list when none of Scoreboard / Gold Bullion / Atom Shop
     apply (e.g. a craft-only or quest/event source) so the renderer falls back
-    to the flat howToObtain line instead of showing nine dimmed N/A routes.
+    to the flat howToObtain line instead of showing a column of dimmed N/A routes.
     All these sources are vendor/unlock/claim — never drops — so dropRate is
     always "N/A". Scoreboard items are bound at claim, hence tradeable=False on
     that route regardless of the item's overall tradeability."""
@@ -328,7 +339,13 @@ def simple_obtain_routes(season_num=None, gold_block="", atom_shop=False,
         populated["Gold Bullion"] = (
             [ln for ln in str(gold_block).split("\n") if str(ln).strip()],
             tradeable, "N/A")
-    if atom_shop:
+    # A storefront item that came in a real-money Limited Time Bundle (e.g. the
+    # Deathclaw Pet Bundle, 2 Jun 2026) shows that bundle instead of the
+    # generic Atom Shop line - the same rule the repair bots use.
+    _ltb = ltb_how_for(entm_id) if (atom_shop and entm_id) else ""
+    if _ltb:
+        populated["Limited Time Bundle"] = ([_ltb], tradeable, "N/A")
+    elif atom_shop:
         populated["Atom Shop"] = ([ATX_F1_HOW if fallout1st else ATX_HOW], tradeable, "N/A")
     if quest_lines:
         # Quest unlocks bind to the character, so the route is never tradeable.
@@ -370,6 +387,11 @@ def save_json(filename, data):
     if filename in _CAMP_PAGE and isinstance(data, dict):
         import camp_build_menu
         camp_build_menu.annotate(data.get("items"), _CAMP_PAGE[filename], args.tsv_dir)
+    # Plan-checklist sources + Limited Time Bundles the page would otherwise
+    # miss (camp_plan_routes.py; verify_camp_items_json.py enforces it).
+    if isinstance(data, dict) and isinstance(data.get("items"), list):
+        import camp_plan_routes
+        camp_plan_routes.enrich(data["items"], OUT_DIR, filename)
     path = OUT_DIR / filename
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
@@ -1537,7 +1559,7 @@ def build_weather_stations():
         if entm_id in WEATHER_ATOM_SHOP_ALSO:
             _how = f"{_how}\nOR\n{WEATHER_ATOM_SHOP_ALSO[entm_id]}"
 
-        # ── Structured 9-route obtain list (camp-item-expands spec) ──
+        # ── Structured How to Obtain list (camp-item-expands spec) ──
         # Mirrors the _how branches above, but as per-route data so the
         # renderer can show every source (populated or dimmed N/A) with
         # per-route tradeable/drop pills. Drop rate is "N/A" for all weather
@@ -1899,7 +1921,7 @@ def build_repair_bots():
 
         npc_id = npc_info.get("npcFormId", "")
 
-        # ── Structured 9-route obtain list (camp-item-expands spec) ──
+        # ── Structured How to Obtain list (camp-item-expands spec) ──
         # Mirrors the howToObtain choice below: scoreboard (future), the
         # Enclave real-money Limited Time Bundle override, or the Atom Shop
         # default. Drop rate is "N/A" (no drop sources) and all skins are
@@ -1978,6 +2000,34 @@ def build_repair_bots():
 # generatively from the TSVs at build time, never hardcoded.
 ALLY_COBJ_FURN = _CFG_ALLIES["ally_cobj_furn"]
 _FURN_FRAME = _CFG_ALLIES.get("furniture_frame", {}) or {}
+
+
+def _ally_slug(display):
+    return re.sub(r"[^a-z0-9]+", "-", str(display or "").lower()).strip("-")
+
+
+def ally_furniture_render(cobj_id, display, carousel):
+    """The ally's furniture for slide 2 of the image gallery ("Ally Furniture").
+
+    Every ally's piece is rendered from the game files (render_game_model.py,
+    12 Dec 2026) as ally-furniture-<slug>.avif in camp-allies/, so the slide is
+    a clean cut-out for every ally, quest allies included. An ally listed in
+    data/camp/allies.json furniture_render.use_frame (a pack-in the renderer
+    cannot assemble, e.g. Daphne) keeps its in-game carousel frame instead."""
+    cfg = _CFG_ALLIES.get("furniture_render", {}) or {}
+    if cobj_id in (cfg.get("use_frame") or {}):
+        return ally_furniture_image(cobj_id, carousel)
+    return f"{IMAGE_BASES['allies']}/{cfg.get('prefix', 'ally-furniture-')}{_ally_slug(display)}.avif"
+
+
+def ally_headshot(cobj_id, display):
+    """Our own main image for an ally listed in data/camp/allies.json
+    headshots: the companion-quest allies (no ENTM, so no store tile - Fallout
+    wiki headshot) and Cambot Nine (store tile is poster art - game-file
+    render). Wins over the store tile (Duchess, 12 Dec 2026)."""
+    if cobj_id not in ((_CFG_ALLIES.get("headshots") or {}).get("allies") or {}):
+        return ""
+    return f"{IMAGE_BASES['allies']}/ally-{_ally_slug(display)}.avif"
 
 
 def ally_furniture_image(cobj_id, carousel):
@@ -2945,9 +2995,9 @@ def build_allies():
                                     # Quest allies' recruitment quest, from
                                     # data/camp/allies.json (see quest_lines_note).
                                     quest_lines=meta.get("quest_lines") or None),
-            "imageUrl":         img,
+            "imageUrl":         ally_headshot(cobj_id, display) or img,   # our own picture wins where listed (headshots table)
             "imageCarousel":    carousel,
-            "furnitureImageUrl": ally_furniture_image(cobj_id, carousel),
+            "furnitureImageUrl": ally_furniture_render(cobj_id, display, carousel),
             "technicalNotes":   "\n".join(f"Buff Spell EDID: {t}" for t in dict.fromkeys(_buff_edids)),
             "xalgFlags":        xalg,
             "buffsAndEffects":  _buffs_effects,
@@ -3571,7 +3621,8 @@ def build_pets():
                                  season_num=season_num,
                                  atom_shop=(season_num is None),
                                  tradeable=False,
-                                 fallout1st=(source == "Fallout 1st")),
+                                 fallout1st=(source == "Fallout 1st"),
+                                 entm_id=entm_id),
             "imageUrl":      pet_img,
             "homeImageUrl":  home_img,
             "imageCarousel": carousel,
@@ -3667,7 +3718,8 @@ def build_pet_furniture():
             "obtainRoutes":  simple_obtain_routes(
                                  season_num=season_num,
                                  atom_shop=(season_num is None),
-                                 tradeable=False),
+                                 tradeable=False,
+                                 entm_id=entm_id),
             "imageUrl":      img,
             # Pet furniture keeps ONLY the main transparent tile — no gallery
             # (_c1/_c2 scene shots). Duchess, 6 Dec 2026.
@@ -3858,12 +3910,13 @@ def build_pet_apparel():
                 "Challenges": ([_pet_progression_line(pet_species, pet_level)], False, "N/A")})
         else:
             # Recipe unlocked from the Scoreboard (seasonal) or an Atom Shop
-            # bundle (everything else) — the same nine-route ledger as pets
+            # bundle (everything else) — the same route ledger as pets
             # and pet furniture. Crafting itself is under Crafting Requirements.
             routes = simple_obtain_routes(
                 season_num=season_num,
                 atom_shop=(season_num is None and source == "Atom Shop"),
-                tradeable=_ap_tradeable)
+                tradeable=_ap_tradeable,
+                entm_id=entm_id)
 
         craft = fvpa_to_array(effective_fvpa(c)) if c else []
         if not craft:

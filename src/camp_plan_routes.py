@@ -1,0 +1,228 @@
+"""camp_plan_routes.py - one post-pass that keeps every CAMP page's How to
+Obtain in step with the rest of the site (12 Dec 2026).
+
+Two things used to drift, and both were found by hand:
+
+1. Sources the plan checklist knows and the CAMP page didn't. The CAMP
+   builders derive their routes from storefront / Scoreboard / gold-vendor
+   signals only, so a plan that drops from an event (Weenie Wagon - Grahm's
+   Meat-Cook, Motorized Butter Churn - Fasnacht Day) or is a challenge reward
+   (Beer Keg) showed N/A there while the plan checklist listed it.
+   -> Every RESOLVED route in dist/plan_master.json for the item's plan is
+      copied into the matching CAMP route row when that row is still empty.
+
+2. Limited Time Bundles. Items sold in a real-money bundle said only "Atom
+   Shop" (15 pet items, Dec 2026).
+   -> Any item whose ENTM sits in dist/atom_shop.json "ltb" gets the
+      Limited Time Bundle row, and its generic Atom Shop line is cleared.
+
+Called by every CAMP builder just before it writes a page JSON, so a new item,
+plan or bundle is picked up on the next build with nothing to hand-edit.
+verify_camp_items_json.py fails the build if either gap reappears.
+
+What is deliberately NOT copied:
+- "Named in the game files as ..." sentences: EditorID inference, not a
+  resolved route (plan-obtain-pipeline rule). Mr. Moore / Crashed Cargo Bot /
+  Rip Daring's Survival Cache stay N/A until a vendor list really stocks them.
+- recipe-only / scrap-to-learn rows and OMOD-created plans. "Shredder" is both
+  a CAMP junk shredder (Atom Shop) and a Minigun muzzle mod (scrap to learn);
+  a name-only match paired them. Plans are matched on the created object's
+  FormID first, and by name only to a plan that makes a CAMP object.
+
+No rate maths here: rates are rng76's, read from plan_master as published.
+"""
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+_DIST = Path(__file__).resolve().parent.parent / "dist"
+
+try:
+    from plan_sources import LEDGER_MAX_ROWS as _MAX_ROWS
+except Exception:          # plan_sources is the authority; 8 is its value (Dec 2026)
+    _MAX_ROWS = 8
+
+# Plan rows that can never be a CAMP object.
+_CAMP_SIGS = {"FURN", "CONT", "STAT", "ACTI", "LIGH", "PKIN", "SCOL", "MSTT", "TERM", "NPC_"}
+
+
+def _norm_plan_name(s):
+    s = re.sub(r"^\s*(plan|recipe)\s*:\s*", "", str(s or ""), flags=re.I)
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def _fid(s):
+    s = str(s or "").strip().upper()
+    m = re.search(r"([0-9A-F]{8})$", s)
+    return m.group(1) if m else ""
+
+
+class _Index:
+    def __init__(self, dist_dir):
+        dist_dir = Path(dist_dir)
+        self.by_cnam = {}
+        self.by_name = {}
+        try:
+            plans = json.load(open(dist_dir / "plan_master.json", encoding="utf-8")).get("items") or []
+        except Exception:
+            plans = []
+        for p in plans:
+            if p.get("cut") or p.get("recipe_only") or p.get("scrap_learn"):
+                continue
+            cn = p.get("cnam") if isinstance(p.get("cnam"), dict) else {}
+            sig = str(cn.get("sig") or "").upper()
+            if sig == "OMOD":
+                continue
+            f = _fid(cn.get("formid"))
+            if f:
+                self.by_cnam.setdefault(f, p)
+            # A name match is only trusted for a plan that makes a CAMP object
+            # or whose created object is unknown (Beer Keg's plan has no CNAM).
+            if sig and sig not in _CAMP_SIGS:
+                continue
+            if str(p.get("type") or "").lower() in ("weapon", "armour", "apparel", "backpack-mod"):
+                continue
+            self.by_name.setdefault(_norm_plan_name(p.get("name")), p)
+        self.ltb = self._load_ltb(dist_dir)
+
+    @staticmethod
+    def _load_ltb(dist_dir):
+        out = {}
+        try:
+            bundles = json.load(open(dist_dir / "atom_shop.json", encoding="utf-8")).get("ltb") or []
+        except Exception:
+            return out
+        for b in bundles:
+            name = (b.get("name") or "").strip()
+            if not name:
+                continue
+            when = ""
+            try:
+                d = datetime.strptime(str(b.get("released") or ""), "%Y-%m-%d")
+                when = f"{d.day} {d.strftime('%B %Y')}"
+            except ValueError:
+                pass
+            upd = (b.get("update") or "").strip()
+            tail = (f" (released {when}" + (f" with the {upd} update" if upd else "") + ")") if when else ""
+            line = f"Limited Time Bundle: {name}{tail}."
+            for f in re.findall(r'"formId":\s*"([0-9A-Fa-f]{8})"', json.dumps(b)):
+                out.setdefault(f.upper(), line)
+        return out
+
+    def plan_for(self, item):
+        for k in ("furnFormId", "formId", "contFormId"):
+            p = self.by_cnam.get(_fid(item.get(k)))
+            if p:
+                return p
+        for n in (item.get("planName"), item.get("displayName"), item.get("name")):
+            p = self.by_name.get(_norm_plan_name(n)) if n else None
+            if p:
+                return p
+        return None
+
+
+_IDX = {}
+
+
+def index(dist_dir=None):
+    key = str(dist_dir or _DIST)
+    if key not in _IDX:
+        _IDX[key] = _Index(dist_dir or _DIST)
+    return _IDX[key]
+
+
+def _pct(rate):
+    try:
+        return f"{float(rate) * 100:.4f}%"
+    except (TypeError, ValueError):
+        return ""
+
+
+def plan_route_lines(plan):
+    """{ledger label: (lines, dropRate)} for every RESOLVED route of a plan."""
+    routes = plan.get("obtain_routes") or []
+    unlocks = plan.get("obtain_unlocks") or []
+    shown = re.sub(r"^\s*(plan|recipe)\s*:\s*", "", str(plan.get("name") or ""), flags=re.I).strip()
+    prefix = "Recipe" if str(plan.get("name") or "").lower().startswith("recipe") else "Plan"
+    out = {}
+    for row in plan.get("obtain_ledger") or []:
+        if not isinstance(row, dict) or row.get("applies") is False:
+            continue
+        label = row.get("label")
+        lines, rates = [], []
+        for i in row.get("routes") or []:
+            if 0 <= i < len(routes):
+                r = routes[i]
+                pct = _pct(r.get("rate"))
+                src = str(r.get("route") or "").strip()
+                if src:
+                    lines.append(f"Source: {src}" + (f" - {pct}" if pct else ""))
+                    rates.append(pct)
+        for i in row.get("unlocks") or []:
+            if 0 <= i < len(unlocks):
+                u = str(unlocks[i]).strip()
+                if not u or u.lower().startswith("named "):
+                    continue          # EditorID inference, not a route
+                lines.append(f"Note: {u}")
+        if not lines:
+            continue
+        # Same cap as the plan checklists (plan_sources.LEDGER_MAX_ROWS): past
+        # eight the row stops reading as a source list and becomes a wall.
+        if len(lines) > _MAX_ROWS:
+            extra = len(lines) - _MAX_ROWS
+            lines = lines[:_MAX_ROWS] + [f"Note: and {extra} more - see this plan on the plan checklist"]
+        if rates and len(set(rates)) == 1:
+            drop = rates[0]
+        elif rates:
+            drop = "See each source"
+        else:
+            drop = "N/A"
+        out[label] = ([f"{prefix}: {shown}"] + lines, drop)
+    return out
+
+
+def enrich(items, dist_dir=None, page=""):
+    """Fill empty route rows from the item's plan, and swap Atom Shop for the
+    Limited Time Bundle where one applies. Returns a list of change strings."""
+    idx = index(dist_dir)
+    changes = []
+    for it in items or []:
+        routes = it.get("obtainRoutes")
+        if not isinstance(routes, list) or not routes:
+            continue
+        by = {r.get("route"): r for r in routes}
+
+        # 1 - Limited Time Bundle
+        ltb = idx.ltb.get(_fid(it.get("entmFormId"))) or idx.ltb.get(_fid(it.get("formId")))
+        lr = by.get("Limited Time Bundle")
+        if ltb and lr is not None and not lr.get("populated"):
+            atx = by.get("Atom Shop") or {}
+            trade = atx.get("tradeable") if atx.get("populated") else it.get("tradeable")
+            lr.update(populated=True, lines=[ltb], tradeable=trade, dropRate="N/A")
+            if atx.get("populated"):
+                atx.update(populated=False, lines=[], tradeable=None, dropRate=None)
+            changes.append(f"{page}: {it.get('displayName')} -> Limited Time Bundle")
+
+        # 2 - resolved plan routes. Never for an item the page already calls
+        # cut / not released: a plan source there contradicts the page, and the
+        # contradiction is Duchess's call, not this step's.
+        if it.get("cutContent") or it.get("cut") or any(
+                "not released" in str(ln).lower()
+                for r in routes if r.get("populated") for ln in (r.get("lines") or [])):
+            continue
+        plan = idx.plan_for(it)
+        if not plan:
+            continue
+        trade = plan.get("tradeable")
+        for label, (lines, drop) in plan_route_lines(plan).items():
+            r = by.get(label)
+            if r is None or r.get("populated"):
+                continue
+            r.update(populated=True, lines=lines,
+                     tradeable=(False if label in ("Challenges", "Scrap to Learn") else trade),
+                     dropRate=drop)
+            changes.append(f"{page}: {it.get('displayName')} -> {label} (from {plan.get('name')})")
+    for c in changes:
+        print("  [plan-routes] " + c)
+    return changes

@@ -375,7 +375,12 @@ def collect(nif):
             name, flags, T, R, sc, _p = nif.av(i)
             if flags & 1:
                 return
-            L = np.eye(4); L[:3, :3] = R.T * sc; L[:3, 3] = T
+            # Node rotations apply as stored (R), not transposed. R.T flipped any
+            # node turned 90 degrees (Xerxo's rocket ride rendered upside down,
+            # the Wanderer's guitar floated, Joey's neon sign mirrored); shapes
+            # keep R.T, which renders correctly. Checked 12 Dec 2026 on all 20
+            # ally furniture renders: 14 identical, 6 corrected.
+            L = np.eye(4); L[:3, :3] = R * sc; L[:3, 3] = T
             for c in nif.children(i):
                 walk(c, M @ L, depth + 1)
 

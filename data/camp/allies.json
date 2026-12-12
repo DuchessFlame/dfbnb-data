@@ -288,5 +288,24 @@
     "00620A16": "Doberman / Doghouse — cut content, never shipped (confirmed by Duchess, 7 Jun 2026). Its ENTM 'Lite Ally: Dog Name Goes Here' still exists, which is why the roster check needs this list too."
   },
   "carousel_frames_note": "ally_cobj_furn rows may carry carousel_frames: the exact _cN filenames in /guide-images/camp-items/camp-allies/ when the ENTM ECIL list disagrees with the frames actually shot (source set: OneDrive Guides and Stuff/.CAMP Items/CAMP Allies, root). It replaces the ECIL list; [] = no frames yet. The MAIN tile is never listed here - it is the Scoreboard copy in season_images/season-N (asset_paths.py). Also: obtain was 'Atom Shop' for Yasmin, Solomon, Xerxo, Katherine, Dottie and 'Companion Quest' for Sam - all six are Scoreboard allies per season_rewards.tsv (S3 R25/R50, S7 R50/R25, S21 P14, S8 R25); corrected 24 Sep 2026.",
-  "quest_lines_note": "Quest names are the game's own strings. Ally: Narrow Escape [00574625] and Ally: Crash Landing [0054EB40] are the COBJ-referenced intro quests (names from COBJ_Export_March_2026, whose ReferencedBy column carried quest FULL names). Ally: Raider Punk / Ally: Scavenger / Ally: Settler Wanderer are the COMP_Quest_Intro_Lite_* FULL names in ALLYDLG_Export_September_2026_Quests. Random-encounter recruitment and Beckett's Rollins Labor Camp start are from the Fallout wiki, not the TSVs. QUST2 exports do not include COMP quests."
+  "quest_lines_note": "Quest names are the game's own strings. Ally: Narrow Escape [00574625] and Ally: Crash Landing [0054EB40] are the COBJ-referenced intro quests (names from COBJ_Export_March_2026, whose ReferencedBy column carried quest FULL names). Ally: Raider Punk / Ally: Scavenger / Ally: Settler Wanderer are the COMP_Quest_Intro_Lite_* FULL names in ALLYDLG_Export_September_2026_Quests. Random-encounter recruitment and Beckett's Rollins Labor Camp start are from the Fallout wiki, not the TSVs. QUST2 exports do not include COMP quests.",
+  "furniture_render": {
+    "_note": "Slide 2 of each ally's image gallery is its furniture rendered from the game files (src/render_game_model.py --form <furn>, 12 Dec 2026), saved as <prefix><ally-name-slug>.avif in camp-items/camp-allies/. use_frame = allies whose furniture the renderer cannot draw; they keep their furniture_frame carousel shot.",
+    "prefix": "ally-furniture-",
+    "use_frame": {
+      "0061E078": "Daphne - her Toy Box is a PKIN (tent, sleeping bag, map stand, chairs placed together); the renderer only draws single models, and the PKIN's main FURN is an editor marker.",
+      "006A4360": "Joey Bello - his c4 store shot is already a transparent cut-out of the whole stage (curtains, neon sign, mic); the render misses most of it. Already on the server (season-13)."
+    }
+  },
+  "headshots": {
+    "_note": "Allies whose main image is our own picture instead of Bethesda's store tile, saved as ally-<ally-name-slug>.avif in camp-items/camp-allies/. Companion-quest allies have no ENTM, so no store tile exists: Fallout wiki in-game headshot (Duchess, 12 Dec 2026). Cambot Nine: his only store tile (_l and the hosted one) is the square GNN poster art, which Duchess doesn't want; his own model rendered from the game files (atx_cambot.nif, yaw -120, pitch 10), transparent cut-out.",
+    "allies": {
+      "0054EB64": "Commander Daguerre",
+      "00568E4E": "Raider Punk",
+      "00569CC1": "Beckett",
+      "00585CDB": "Settler Forager",
+      "00585CC2": "Settler Wanderer",
+      "008B4502": "Cambot Nine (render replaces the GNN poster art)"
+    }
+  }
 }

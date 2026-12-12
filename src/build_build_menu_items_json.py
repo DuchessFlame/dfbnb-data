@@ -478,6 +478,9 @@ def build(ch):
     camp_build_menu.annotate(items, "build-menu", D.tsv)
     items = [i for i in items if i.get("pages")]
     items.sort(key=lambda i: i["displayName"].lower())
+    # Plan-checklist sources + Limited Time Bundles (camp_plan_routes.py).
+    import camp_plan_routes
+    camp_plan_routes.enrich(items, D.dist, "build-menu")
     out = {"generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "type": "build_menu_items", "count": len(items), "items": items}
     os.makedirs(D.dist, exist_ok=True)

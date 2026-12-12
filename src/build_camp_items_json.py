@@ -692,11 +692,13 @@ def _thousands(value):
 
 
 # --- 9-route obtain routes (camp-item-expands spec) ---
-OBTAIN_ROUTE_ORDER = [
-    "Caps", "Stamps", "Scoreboard", "Gold Bullion",
-    "Atom Shop", "Limited Time Bundle", "Events & Activities",
-    "Quests", "Challenges",
-]
+# The one How to Obtain row list for every page (plan checklists, CAMP items,
+# apparel): plan_sources.LEDGER_ROWS - 13 rows since Oct 2026 (Badges,
+# Containers, Enemies and Scrap to Learn added). Imported, not copied, so the
+# CAMP pages can never fall behind again (they were still on the old 9 until
+# 12 Dec 2026).
+from plan_sources import LEDGER_ROWS as _LEDGER_ROWS
+OBTAIN_ROUTE_ORDER = list(_LEDGER_ROWS)
 
 def build_obtain_routes(obtain, book_data):
     """Build the 9-route obtainRoutes array per the camp-item-expands skill spec.
@@ -1656,6 +1658,11 @@ def main():
     tsv_dir = args.tsv_root or "tsv"
     camp_build_menu.annotate(col_items, "collectrons", tsv_dir)
     camp_build_menu.annotate(res_items, "resource-producers", tsv_dir)
+    # Plan-checklist sources + Limited Time Bundles (camp_plan_routes.py).
+    import camp_plan_routes
+    for _pg, _its in (("collectrons", col_items), ("resource_producers", res_items),
+                      ("workshop_producers", ws_items)):
+        camp_plan_routes.enrich(_its, args.outdir, _pg)
     for fname, typ, items in [("collectrons.json", "collectrons", col_items),
                                ("resource_producers.json", "resource_producers", res_items),
                                ("workshop_producers.json", "workshop_producers", ws_items)]:

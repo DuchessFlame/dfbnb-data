@@ -521,14 +521,17 @@ def score_how(season):
 
 
 # ---------------------------------------------------------------------------
-# OBTAIN ROUTES (camp-item-expands spec — fixed 9-route How to Obtain list,
+# OBTAIN ROUTES (camp-item-expands spec — fixed How to Obtain list, plan_sources.LEDGER_ROWS,
 # plus buff-station extra routes for sources outside the standard taxonomy:
 # base-game craftables, Fallout 1st, free unlocks, aggregated beds).
 # ---------------------------------------------------------------------------
-OBTAIN_ROUTE_ORDER = [
-    "Caps", "Stamps", "Scoreboard", "Gold Bullion", "Atom Shop",
-    "Limited Time Bundle", "Events & Activities", "Quests", "Challenges",
-]
+# The one How to Obtain row list for every page (plan checklists, CAMP items,
+# apparel): plan_sources.LEDGER_ROWS - 13 rows since Oct 2026 (Badges,
+# Containers, Enemies and Scrap to Learn added). Imported, not copied, so the
+# CAMP pages can never fall behind again (they were still on the old 9 until
+# 12 Dec 2026).
+from plan_sources import LEDGER_ROWS as _LEDGER_ROWS
+OBTAIN_ROUTE_ORDER = list(_LEDGER_ROWS)
 # Extra rows appended after the 9 standard routes, only when populated.
 EXTRA_ROUTE_ORDER = ["Base Game", "Fallout 1st", "Free Unlock",
                      "Various Sources", "Other"]
@@ -688,7 +691,13 @@ def auto_how(fid, furn_edid, entm, premium, season):
     if e.startswith(("ATX_", "F1_ATX_")) or (entm and entm["EDID"].upper().startswith("ATX_")):
         return ATX_HOW
     if e.startswith("MILE_"):
-        return "Milepost Zero reward."
+        # Milepost Zero is cut content. Its plans that survived were moved to
+        # other vendors (Stargazer's Telescope: Mac, Highway Town general
+        # vendor, via Burn_LL_GeneralVendor_Milepost_Plans), and
+        # camp_plan_routes fills the real vendor from the plan checklist.
+        # Saying "Milepost Zero reward" sends readers to an event that no
+        # longer exists (Duchess, 12 Dec 2026).
+        return ""
     if not premium and e.startswith(("INSTRUMENT_", "FURNITURE_")):
         return "Base game — craftable at a C.A.M.P. or workshop after learning the plan."
     print(f"  [INFO] auto obtain text unknown for {fid} {furn_edid} — review wording")
@@ -1477,6 +1486,10 @@ for _it in items_out:
 # Build Menu path + CAMP page (Player Buffs / Instruments / Services) per item.
 import camp_build_menu  # noqa: E402
 camp_build_menu.annotate(items_out, "buff-stations", args.tsv_dir)
+
+# Plan-checklist sources + Limited Time Bundles (camp_plan_routes.py).
+import camp_plan_routes  # noqa: E402
+camp_plan_routes.enrich(items_out, OUT.parent, "buff-stations")
 
 # ---------------------------------------------------------------- write
 data = {"groups": GROUPS, "items": items_out}
