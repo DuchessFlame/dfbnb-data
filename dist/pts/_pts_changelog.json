@@ -4959,36 +4959,7 @@
       "key": "edid",
       "added": [],
       "removed": [],
-      "changed": [
-        {
-          "key": "SeasonalFish_Meal_FallSalad",
-          "label": "SeasonalFish_Meal_FallSalad",
-          "fields": [
-            "menu"
-          ]
-        },
-        {
-          "key": "SeasonalFish_Meal_FallSoup",
-          "label": "SeasonalFish_Meal_FallSoup",
-          "fields": [
-            "menu"
-          ]
-        },
-        {
-          "key": "SeasonalFish_Meal_SummerJelliedFish",
-          "label": "SeasonalFish_Meal_SummerJelliedFish",
-          "fields": [
-            "menu"
-          ]
-        },
-        {
-          "key": "SeasonalFish_Meal_SummerWastelandFishSandwich",
-          "label": "SeasonalFish_Meal_SummerWastelandFishSandwich",
-          "fields": [
-            "menu"
-          ]
-        }
-      ]
+      "changed": []
     },
     "calculators/healing_calculator.json": {
       "structural_change": true
@@ -18196,6 +18167,9 @@
       "structural_change": true
     },
     "curves/meta.json": {
+      "structural_change": true
+    },
+    "cut_content.json": {
       "structural_change": true
     },
     "cut_legendary_mods.json": {
@@ -31824,7 +31798,8 @@
             "changes",
             "image_source",
             "images",
-            "merged_plans"
+            "merged_plans",
+            "obtain_routes"
           ]
         },
         {
@@ -32430,7 +32405,8 @@
           "fields": [
             "changes",
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -32489,7 +32465,8 @@
           "fields": [
             "changes",
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -32498,7 +32475,8 @@
           "fields": [
             "changes",
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -45756,16 +45734,6 @@
           ]
         },
         {
-          "key": "Fishing_PlayerTitles_Prefix_Gillded",
-          "label": "Fishing_PlayerTitles_Prefix_Gillded",
-          "fields": [
-            "debug",
-            "howToObtain",
-            "source",
-            "unlockType"
-          ]
-        },
-        {
           "key": "Fishing_PlayerTitles_Prefix_Icy",
           "label": "Fishing_PlayerTitles_Prefix_Icy",
           "fields": [
@@ -45814,13 +45782,9 @@
           "key": "HIDE_PlayerTitles_Suffix_Bloodhound",
           "label": "HIDE_PlayerTitles_Suffix_Bloodhound",
           "fields": [
-            "debug",
-            "howToObtain",
             "isNew",
             "releaseDate",
-            "releaseLabel",
-            "source",
-            "unlockType"
+            "releaseLabel"
           ]
         },
         {
