@@ -429,27 +429,12 @@ ENTM_OVERRIDES = _CFG["entm_overrides"]
 # affected - it resolves from the EDID, which is correct as-is.
 SEASON_OVERRIDES = {k: int(v) for k, v in _CFG.get("season_overrides", {}).items()}
 
-# Custom Output text for non-SPECIAL, non-instrument, non-rested items
-BUFF_TEXT = {
-    "0089ADB0": "Accuracy Boost: +25% V.A.T.S. Accuracy for 2 hours.",
-    "00897409": "Rush of Love: +25% Chem Duration for 60 minutes.",
-    "008B1553": "Rip’s Bounty: cryptids may drop extra scraps for 60 minutes.",
-    "005D98A5": "Cures all diseases when used.",
-    "00755EB1": "+5% XP for 60 minutes — solo buff (player only).",
-}
-
-SPELL_NOTES = {
-    "0089ADB0": "0089ADB5 “Accuracy Boost”",
-    "00897409": "00897408 “Rush of Love”",
-    "008B1553": "008B1D5E “Rip’s Bounty”",
-}
-KW_NOTES = {
-    "0089ADB0": "0089ADB2 FurnituretypeAccuracy",
-    "00897409": "00897407 LoveHurts_FurnituretypeChemDuration",
-    "005D98A5": "005D98A6 FurnitureTypeDiseaseCure",
-    "008B1553": "008B1D60 WeaponsExpert_StatueTypeItem_GatheringBuff",
-    "00755EB1": "0076B52B FurnitureTypeXPBonus",
-}
+# Output text, spell and keyword notes for the few buff stations whose spell
+# the game links only inside a script on the player (no export carries it).
+# Hand rows, so they live in data/camp/buff_stations.json (12 Dec 2026).
+BUFF_TEXT = _CFG.get("buff_text", {})
+SPELL_NOTES = _CFG.get("spell_notes", {})
+KW_NOTES = _CFG.get("kw_notes", {})
 
 # ---------------------------------------------------------------- discovery
 discovered = {}  # fid -> set(groups)

@@ -177,7 +177,8 @@ try:
 except FileNotFoundError:
     PERK_PATH = None
 try:
-    MGEF_PATH = _resolve_tsv("MGEF_TSV", "MGEF_Export_*.tsv", "MGEF_Export.tsv")
+    MGEF_PATH = _resolve_tsv("MGEF_TSV", "MGEF_Export_*.tsv", "MGEF_Export.tsv",
+                              exclude_suffix="_explosions.tsv")   # the side file sorts last and hid every MGEF name/desc (12 Dec 2026)
 except FileNotFoundError:
     MGEF_PATH = None
 try:
@@ -1433,10 +1434,9 @@ def build_weather_stations():
     # "ltb" section. Keyed by ENTM FormID.
     #   007586AC — Skyline Valley station → Skyline Valley — Lost Treasures
     #              Bundle (2024-06-12, Skyline Valley update, Steam/PS/Xbox).
-    WEATHER_HOW_OVERRIDE = {
-        "007586AC": ("Limited Time Bundle: Skyline Valley — Lost Treasures Bundle "
-                     "(released 12 June 2024 with the Skyline Valley update)."),
-    }
+    # Limited Time Bundle stations come from dist/atom_shop.json "ltb" via
+    # ltb_how_for() (12 Dec 2026) - no hand table. Skyline Valley (007586AC)
+    # resolves to "Skyline Valley — Lost Treasures Bundle" that way.
 
     # ── Atom Shop catch-up bundle additions ──
     # Stations that were originally Scoreboard-only but later returned for sale
@@ -1446,10 +1446,7 @@ def build_weather_stations():
     # so the line is hardcoded here. Keyed by ENTM FormID.
     #   007990A2 — Nuke Zone (S19) → Fallout 1st Enclave Field Supplies
     #              Catch Up Bundle (1,500 Atoms, Fallout 1st members).
-    WEATHER_ATOM_SHOP_ALSO = {
-        "007990A2": ("Atom Shop: included in the Fallout 1st Enclave Field Supplies "
-                     "Catch Up Bundle (1,500 Atoms, Fallout 1st members)."),
-    }
+    WEATHER_ATOM_SHOP_ALSO = _CFG_WEATHER_STATIONS.get("atom_shop_also", {})   # data/camp/weather_stations.json
 
     # Fishing-weather classification is derived at build time by:
     #   1. Pairing the station to the weather it sets via the index-aligned
@@ -1466,9 +1463,7 @@ def build_weather_stations():
     # on weather stations, so the BOOK link stays a manual override — but the
     # How to Obtain wording (plan name / vendor / rank / price) is derived
     # from the BOOK record via plan_purchase_block().
-    WEATHER_PLAN_BOOKS = {
-        "0073ABA6": "0075FF95",  # Atlantic City Fog — gold-vendor plan (Samuel)
-    }
+    WEATHER_PLAN_BOOKS = _CFG_WEATHER_STATIONS.get("plan_books", {})   # data/camp/weather_stations.json
 
     items = []
 
@@ -1549,8 +1544,8 @@ def build_weather_stations():
             _how = f"{scoreboard_how(season_num)}\nOR\n{_plan_block}" if season_num else _plan_block
         elif season_num:
             _how = scoreboard_how(season_num)
-        elif entm_id in WEATHER_HOW_OVERRIDE:
-            _how = WEATHER_HOW_OVERRIDE[entm_id]
+        elif ltb_how_for(entm_id):
+            _how = ltb_how_for(entm_id)
         else:
             _how = ATX_HOW
 
@@ -1575,9 +1570,9 @@ def build_weather_stations():
             _populated_routes["Gold Bullion"] = (
                 _plan_block.split("\n"), _ws_tradeable, "N/A")
         if not season_num and not _plan_block:
-            if entm_id in WEATHER_HOW_OVERRIDE:
+            if ltb_how_for(entm_id):
                 _populated_routes["Limited Time Bundle"] = (
-                    [WEATHER_HOW_OVERRIDE[entm_id]], _ws_tradeable, "N/A")
+                    [ltb_how_for(entm_id)], _ws_tradeable, "N/A")
             else:
                 _populated_routes["Atom Shop"] = ([ATX_HOW], _ws_tradeable, "N/A")
         _obtain_routes = make_obtain_routes(_populated_routes)
@@ -2265,7 +2260,9 @@ def resolve_ally_buff(token):
 
     player = []
     for f in perk_fulls + spel_fulls:
-        if f not in player:
+        # A record with no FULL falls back to its EDID (W05_AbCompanion...):
+        # that is not a player-facing buff name.
+        if f and not re.match(r"^[A-Za-z0-9]+_[A-Za-z0-9_]+$", f) and f not in player:
             player.append(f)
 
     # Random-buff family (e.g. the Nuka Agent's many "Nuka-Inspiration: X"
@@ -2325,33 +2322,55 @@ def ally_romanceable(rom_token):
 # categories (Weapons, Apparel & Armour, Food & Drinks, Plans, …).
 _INV_STATE = {"loaded": False, "vendors_by_base": {}, "rng": None}
 
-# Chem/med ALCH names (so consumables split into Food & Drinks vs Chems & Meds)
-_CHEM_WORDS = ("stimpak", "radaway", "rad-x", "rad away", "psycho", "med-x",
-               "medx", "buffout", "mentats", "jet", "blood pack", "antibiotic",
-               "addictol", "disease cure", "stealth boy", "berry mentats",
-               "calmex", "daddy-o", "day tripper", "fury", "overdrive",
-               "x-cell", "formula p", "healing salve", "tetanus", "bufftats",
-               "psychobuff", "psychotats", "ultra jet", "company tea",
-               "endangerol", "rejuvenation", "vaccine", "serum", "syringe")
-
-# Category → display label + sort order
-_CAT_ORDER = ["weapons", "armour", "ammo", "chems", "food", "plans", "recipes",
-              "mods", "materials", "notes", "keys", "currency", "other"]
+# Category -> display label + sort order
+_CAT_ORDER = ["weapons", "armour", "ammo", "chems", "food", "magazines", "plans",
+              "recipes", "mods", "materials", "notes", "keys", "currency", "other"]
 _CAT_LABEL = {
     "weapons": "Weapons", "armour": "Apparel & Armour", "ammo": "Ammunition",
-    "chems": "Chems & Meds", "food": "Food & Drinks", "plans": "Plans",
-    "recipes": "Recipes", "mods": "Mods", "materials": "Materials & Junk",
-    "notes": "Notes & Holotapes", "keys": "Keys", "currency": "Currency",
-    "other": "Other",
+    "chems": "Chems & Meds", "food": "Food & Drinks", "magazines": "Magazines",
+    "plans": "Plans", "recipes": "Recipes", "mods": "Mods",
+    "materials": "Materials & Junk", "notes": "Notes & Holotapes", "keys": "Keys",
+    "currency": "Currency", "other": "Other",
 }
 
+# The game's own keywords decide the consumable and misc groups (Duchess,
+# 12 Dec 2026) - no hand word lists. Read from the newest ALCH / MISC exports:
+#   ALCH  MagazineKeyword                                  -> Magazines
+#         ObjectTypeChem / Stimpak / RadX / BloodPack,
+#         any ChemType* (Stealth Boy)                      -> Chems & Meds
+#         ObjectTypeFood / ObjectTypeDrink                 -> Food & Drinks
+#   MISC  ObjectTypeLooseMod                               -> Mods
+#         anything else                                    -> Materials & Junk
+# The word lists put 1,153 loose mods under Materials & Junk and 49 magazines
+# under Food & Drinks.
+_ITEM_KW = None
 
-def _categorise(sig, name, edid):
+
+def _item_keywords(fid):
+    global _ITEM_KW
+    if _ITEM_KW is None:
+        _ITEM_KW = {}
+        for pat, col in (("ALCH_Export_*.tsv", "Keywords_Flat"), ("MISC_Export_*.tsv", "Keywords")):
+            path = tsv_source.newest(str(TSV_DIR / pat), required=False,
+                                     exclude=["_Refs", "_PRPS", "_Effects", "_EFFECTS"])
+            if not path:
+                print(f"  [WARN] no {pat} - inventory groups for that record type fall back to Other")
+                continue
+            with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+                for row in csv.DictReader(fh, delimiter="\t"):
+                    f = str(next(iter(row.values())) or "")[-8:].upper()
+                    _ITEM_KW[f] = set(re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\[[0-9A-Fa-f]{8}\]", row.get(col) or "")) \
+                        or set(k.strip() for k in (row.get(col) or "").split("|") if k.strip())
+    return _ITEM_KW.get(str(fid or "")[-8:].upper(), set())
+
+
+def _categorise(sig, name, edid, fid=""):
     sig = (sig or "").upper()
     nm = (name or "").lower()
-    ed = (edid or "").lower()
-    if nm.startswith("plan:") or "recipe:" in nm or nm.startswith("recipe:"):
-        return "recipes" if "recipe" in nm else "plans"
+    if nm.startswith("plan:"):
+        return "plans"
+    if nm.startswith("recipe:"):
+        return "recipes"
     if sig == "WEAP":
         return "weapons"
     if sig == "ARMO":
@@ -2359,27 +2378,21 @@ def _categorise(sig, name, edid):
     if sig == "AMMO":
         return "ammo"
     if sig in ("NOTE", "BOOK"):
-        if nm.startswith("plan:"):
-            return "plans"
-        if nm.startswith("recipe:"):
-            return "recipes"
         return "notes"
     if sig == "KEYM":
         return "keys"
     if sig == "ALCH":
-        return "chems" if any(w in nm for w in _CHEM_WORDS) else "food"
+        kw = _item_keywords(fid)
+        if "MagazineKeyword" in kw:
+            return "magazines"
+        if any(k in ("ObjectTypeChem", "ObjectTypeStimpak", "ObjectTypeRadX", "ObjectTypeBloodPack")
+               or k.startswith("ChemType") for k in kw):
+            return "chems"
+        if "ObjectTypeFood" in kw or "ObjectTypeDrink" in kw:
+            return "food"
+        return "other"
     if sig == "MISC":
-        if any(k in nm for k in ("scrap", "bulk", "steel", "wood", "screw",
-                                 "oil", "gear", "spring", "adhesive", "acid",
-                                 "aluminum", "aluminium", "lead", "copper",
-                                 "circuit", "fiber", "cloth", "leather",
-                                 "concrete", "glass", "ceramic", "rubber",
-                                 "plastic", "cork", "asbestos", "crystal",
-                                 "fertilizer", "silver", "gold", "antiseptic")):
-            return "materials"
-        if "mod" in ed or "mod" in nm:
-            return "mods"
-        return "materials"
+        return "mods" if "ObjectTypeLooseMod" in _item_keywords(fid) else "materials"
     return "other"
 
 
@@ -2489,7 +2502,7 @@ def resolve_ally_inventory(vendor_base):
     # Group by category
     groups = {}
     for fid, d in best.items():
-        cat = _categorise(d["sig"], d["name"], lvli.edid_by_formid.get(fid, ""))
+        cat = _categorise(d["sig"], d["name"], lvli.edid_by_formid.get(fid, ""), fid)
         groups.setdefault(cat, []).append({
             "name": d["name"],
             "formId": fid,
@@ -2573,23 +2586,69 @@ def _dialog_condition(cell: str) -> str:
     return ", ".join(out)
 
 
+def _split_words(t: str) -> str:
+    t = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", t or "")
+    return re.sub(r"\s+", " ", t.replace("_", " ")).strip()
+
+
+_ALLYDLG_QUEST_NAMES = None
+
+
+def _ally_quest_name(quest_edid: str) -> str:
+    """The quest's in-game name from ALLYDLG_Export_*_Quests.tsv (QuestName),
+    e.g. COMP_Quest_Camp_Full_Beckett -> "Ally: An Eagle Flies Free"."""
+    global _ALLYDLG_QUEST_NAMES
+    if _ALLYDLG_QUEST_NAMES is None:
+        _ALLYDLG_QUEST_NAMES = {}
+        try:
+            qp = _resolve_tsv("ALLYDLG_QUESTS_TSV", "ALLYDLG_Export_*_Quests.tsv",
+                              "ALLYDLG_Export_Quests.tsv")
+            for r in load_tsv(qp):
+                ed, nm = (r.get("QuestEDID") or "").strip(), (r.get("QuestName") or "").strip()
+                if ed and nm and "<" not in nm and "[" not in nm:
+                    _ALLYDLG_QUEST_NAMES[ed.lower()] = nm
+        except FileNotFoundError:
+            pass
+    return _ALLYDLG_QUEST_NAMES.get((quest_edid or "").lower(), "")
+
+
 def _dialog_group_label(quest_edid: str, ally: str) -> str:
-    """A readable name for one of an ally's quests.
+    """A readable heading for one of an ally's dialogue quests (12 Dec 2026).
 
-    COMP_Quest_Camp_Lite_Beggar                    -> Camp Lite
-    COMP_Quest_Intro_Lite_Beggar                   -> Intro Lite
-    COMP_Conversation_Astronaut_Emerson_003_FirstMet -> Emerson 003 FirstMet
-
-    The ally's own name is stripped: it is already the heading these sit under,
-    and repeating it eleven times down the Astronaut's list is noise.
+    The quest's in-game name wins:  COMP_Quest_Camp_Full_Beckett -> Ally: An Eagle Flies Free
+    Otherwise from the record name:
+      COMP_Quest_Camp_(Full|Lite)_X                  -> At your C.A.M.P.
+      COMP_Quest_Intro_Lite_X                        -> First meeting
+      COMP_Conversation_X_Visitor_004_Sage           -> Visitor: Sage
+      COMP_Conversation_X_Emerson_003_FirstMet       -> With Emerson: First Met
+      COMP_Dialogue_X_Grahm                          -> With Grahm
+    A _CUT quest (never in the game) says so.
     """
-    s = re.sub(r"^(?:ATX_|SCORE_S\d+_|BS01_)+", "", quest_edid or "", flags=re.I)
-    s = re.sub(r"^COMP_", "", s, flags=re.I)
-    s = re.sub(r"^(?:Quest|Conversation|Dialogue)_", "", s, flags=re.I)
-    if ally:
-        s = re.sub(rf"_?{re.escape(ally)}_?", "_", s, flags=re.I)
-    parts = [p for p in s.split("_") if p]
-    return " ".join(parts) if parts else "Dialogue"
+    edid = quest_edid or ""
+    cut = bool(re.search(r"(?:^|_)CUT(?:_|$)", edid, re.I))
+    name = _ally_quest_name(edid)
+    if not name:
+        s = re.sub(r"^(?:ATX_|SCORE_S\d+_|BS01_)+", "", edid, flags=re.I)
+        s = re.sub(r"^COMP_", "", s, flags=re.I)
+        s = re.sub(r"(?:^|_)CUT(?=_|$)", "", s, flags=re.I)
+        if ally:
+            s = re.sub(rf"(?<=_){re.escape(ally)}(?=_|$)", "", s, flags=re.I)
+        parts = [p for p in s.split("_") if p]
+        kind, rest = (parts[0].lower(), parts[1:]) if parts else ("", [])
+        if kind == "quest" and rest and rest[0].lower() == "camp":
+            name = "At your C.A.M.P."
+        elif kind == "quest" and rest and rest[0].lower() == "intro":
+            name = "First meeting"
+        elif kind == "conversation" and rest and rest[0].lower() == "visitor":
+            words = [w for w in rest[1:] if not re.fullmatch(r"\d+|PQ", w, re.I)]
+            name = "Visitor" + (": " + _split_words(" ".join(words)) if words else "")
+        elif kind in ("conversation", "dialogue") and rest:
+            who = rest[0]
+            words = [w for w in rest[1:] if not re.fullmatch(r"\d+", w)]
+            name = f"With {who}" + (": " + _split_words(" ".join(words)) if words else "")
+        else:
+            name = _split_words(" ".join(parts)) or "Dialogue"
+    return name + (" (cut - not in the game)" if cut else "")
 
 
 def _load_ally_dialog():
@@ -2681,7 +2740,17 @@ def _load_ally_dialog():
 
         # Biggest script first. Someone opening an ally's Dialog wants the
         # conversation, not the thirty-line intro they heard once.
-        groups.sort(key=lambda g: -g["_lines"])
+        # Two quests with the same heading (Beckett's Visitor 004 and 011 Sage
+        # conversations) get "part 1 / part 2" in the game's own order.
+        _seen = {}
+        for g in groups:
+            _seen.setdefault(g["label"], []).append(g)
+        for lab, gs in _seen.items():
+            if len(gs) > 1:
+                gs.sort(key=lambda g: g["questEdid"])
+                for i, g in enumerate(gs, 1):
+                    g["label"] = f"{lab} - part {i}"
+        groups.sort(key=lambda g: ("(cut - not in the game)" in g["label"], -g["_lines"]))
         entry = {
             "topicCount": sum(len(g["topics"]) for g in groups),
             "lineCount":  sum(g["_lines"] for g in groups),
@@ -2826,6 +2895,12 @@ def discover_allies() -> dict:
         for k, v in over.items():
             if v not in ("", None):
                 derived[k] = v
+        # An explicit empty buff_token in the hand table means "this ally gives
+        # no buff" (the companion-quest allies, Del Lawson). Without this the
+        # name-derived token ("Wanderer", "Scavenger") matched the Lone Wanderer
+        # perk and a radiation-event buff (12 Dec 2026).
+        if "buff_token" in over and over["buff_token"] in ("", None):
+            derived["buff_token"] = ""
         out[cid] = derived
 
     # Hand rows for allies with no discoverable COBJ are kept verbatim.

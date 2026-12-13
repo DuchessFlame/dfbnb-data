@@ -52,22 +52,6 @@ def resource_name_for_reso(reso_row):
 CUT_PREFIXES = ("DEL", "POST", "CUT", "ZZZ", "ZZZZ")
 EXCLUDE_PATTERNS = re.compile(r"repair|repairbot", re.IGNORECASE)
 
-FOOD_KEYWORDS = (
-    "milk", "cake", "egg", "tea", "coffee", "candy", "popcorn", "beer",
-    "pemmican", "apple", "turkey", "cookie", "mirelurk", "_food", "snack",
-    "fruit", "brew", "honey", "soup", "spice", "seasoning", "stew", "muffin",
-    "pie", "roast", "salmon", "noodle", "chili", "cheese", "tato", "razorgrain",
-    "brahmin", "slocum", "oven", "kettle", "steamer", "edible",
-)
-
-JUNK_KEYWORDS = (
-    "_wood", "lumber", "_oil", "flora", "_junk", "_scrap", "acid",
-    "cement", "fertilizer", "nuclear", "_bone", "steel", "lead", "glass",
-    "cloth", "ceramic", "leather", "copper", "aluminum", "plastic",
-    "material", "dumpster", "crate", "salvage", "military", "cargo",
-    "apothecary", "butterfly", "morbid",
-)
-
 VENDOR_MAP = {
     "samuel": "Samuel", "regs": "Regs", "freeman": "Freeman",
     "radcliff": "Radcliff", "gold": "a Gold Bullion Vendor",
@@ -86,16 +70,23 @@ MODE_DISPLAY_MAP = {
     "Electronics_Junk": "Junkyard", "All": "All",
 }
 
-SEASON_DATES = {
-    1: "2020-06-30", 2: "2020-09-15", 3: "2020-12-15",
-    4: "2021-03-23", 5: "2021-06-29", 6: "2021-09-21",
-    7: "2021-12-14", 8: "2022-04-19", 9: "2022-07-05",
-    10: "2022-10-04", 11: "2023-01-03", 12: "2023-04-04",
-    13: "2023-07-18", 14: "2023-10-03", 15: "2024-01-23",
-    16: "2024-04-30", 17: "2024-07-30", 18: "2024-10-08",
-    19: "2025-01-28", 20: "2025-04-29", 21: "2025-07-29",
-    22: "2025-10-28", 23: "2026-01-27", 24: "2026-04-29",
-}
+# Season start dates come from tsv/fallout76_seasons.tsv (StartDate, dd/mm/yyyy),
+# loaded in main() - the typed-in table stopped at Season 24 (12 Dec 2026).
+SEASON_DATES = {}
+
+
+def load_season_dates(tsv_root):
+    path = _find_latest_tsv(tsv_root, "**/fallout76_seasons.tsv") if tsv_root else None
+    if not path:
+        print("[WARN] fallout76_seasons.tsv not found - no release dates from season numbers", file=sys.stderr)
+        return
+    for r in read_tsv(path):
+        try:
+            n = int(str(r.get("SeasonNumber") or "").strip())
+            d, m, y = [int(x) for x in str(r.get("StartDate") or "").strip().split("/")]
+            SEASON_DATES[n] = f"{y:04d}-{m:02d}-{d:02d}"
+        except (ValueError, TypeError):
+            continue
 
 RE_RAND_PCT = re.compile(r"GetRandomPercent.*\)\s+[0-9A-Fa-f]+\s+(\d+\.\d+)\s*$", re.IGNORECASE)
 RE_RAND_PCT_GLOB_EDID = re.compile(r"GetRandomPercent.*\)\s+[0-9A-Fa-f]+\s+(\S+)\s*$", re.IGNORECASE)
@@ -752,12 +743,16 @@ def build_obtain_routes(obtain, book_data):
     return routes
 
 # --- Subcategory ---
-def resource_subcategory(reso_edid, entm_desc):
-    blob = ((reso_edid or "") + " " + (entm_desc or "")).lower()
-    for kw in FOOD_KEYWORDS:
-        if kw in blob: return "food"
-    for kw in JUNK_KEYWORDS:
-        if kw in blob: return "junk"
+_FOOD_BUCKETS = {"Raw Ingredients", "Cooked Dishes", "Candy", "Drinks",
+                 "Dirty Water", "Boiled Water", "Purified Water"}
+_JUNK_BUCKETS = {"Scrap & Crafting Materials", "Misc Junk"}
+
+
+def resource_subcategory(bucket):
+    """Food / Junk / Other row tag, from the producer's output bucket (which
+    comes from the game's own item tags) - no word lists (12 Dec 2026)."""
+    if bucket in _FOOD_BUCKETS: return "food"
+    if bucket in _JUNK_BUCKETS: return "junk"
     return "other"
 
 # --- Output-type buckets (resource generators) ---
@@ -768,8 +763,74 @@ def resource_subcategory(reso_edid, entm_desc):
 BUCKET_ORDER = [
     "Raw Ingredients", "Cooked Dishes", "Candy", "Drinks",
     "Dirty Water", "Boiled Water", "Purified Water", "Toxic Goo",
-    "Ammo", "Chems", "Scrap & Crafting Materials", "Misc Junk",
+    "Ammo", "Weapons", "Chems", "Magazines", "Scrap & Crafting Materials", "Misc Junk",
 ]
+
+# The game's own record type + keywords decide each produced item's bucket
+# (Duchess, 12 Dec 2026). Filled in main() from the LVLI entries (record type
+# of every list entry) and the ALCH / MISC exports (keywords). The EDID rules
+# in _item_bucket_by_edid() are only used for an item neither source covers.
+_ITEM_SIG = {}   # FormID -> "ALCH" / "MISC" / "AMMO" / "WEAP" ...
+_ITEM_KW = {}    # FormID -> set of keyword EDIDs
+
+
+def load_item_tags(lvli_entry_rows, tsv_root):
+    for r in lvli_entry_rows or []:
+        ref = str(r.get("LVLO_Reference") or "")
+        parts = ref.split(":")
+        if len(parts) == 3 and re.fullmatch(r"[0-9A-Fa-f]{8}", parts[0]):
+            _ITEM_SIG.setdefault(parts[0].upper(), parts[2].strip().upper())
+    for pat, col, sig in (("**/ALCH_Export_*.tsv", "Keywords_Flat", "ALCH"),
+                          ("**/MISC_Export_*.tsv", "Keywords", "MISC")):
+        path = _find_latest_tsv(tsv_root, pat) if tsv_root else None
+        if path and re.search(r"_(Effects|Refs|PRPS)\.tsv$", path, re.I):
+            alt = re.sub(r"_(Effects|Refs|PRPS)\.tsv$", ".tsv", path, flags=re.I)
+            path = alt if os.path.isfile(alt) else path
+        if not path:
+            print(f"[WARN] no {pat} - produced items of that type fall back to EDID rules", file=sys.stderr)
+            continue
+        for row in read_tsv(path):
+            fid = str(next(iter(row.values())) or "")[-8:].upper()
+            raw = row.get(col) or ""
+            ks = set(re.findall(r"([A-Za-z_][A-Za-z0-9_]*)\[[0-9A-Fa-f]{8}\]", raw)) \
+                or set(k.strip() for k in raw.split("|") if k.strip())
+            _ITEM_KW[fid] = ks
+            _ITEM_SIG.setdefault(fid, sig)
+
+
+_CHEM_KW = {"ObjectTypeChem", "ObjectTypeStimpak", "ObjectTypeRadX", "ObjectTypeBloodPack", "ObjectTypeSalve"}
+
+
+def _item_bucket_by_tags(fid, edid):
+    f = str(fid or "")[-8:].upper()
+    sig = _ITEM_SIG.get(f, "")
+    kw = _ITEM_KW.get(f, set())
+    if not sig and not kw:
+        return None
+    if sig == "AMMO": return "Ammo"
+    if sig == "WEAP": return "Weapons"
+    if sig == "ALCH":
+        if "DrinkTypeWaterDirty" in kw: return "Dirty Water"
+        if "DrinkTypeWaterBoiled" in kw: return "Boiled Water"
+        if "DrinkTypeWaterPurified" in kw: return "Purified Water"
+        if "DrinkTypeWaterFEV" in kw: return "Toxic Goo"
+        if "MagazineKeyword" in kw: return "Magazines"
+        if kw & _CHEM_KW or any(k.startswith("ChemType") for k in kw): return "Chems"
+        if "ObjectTypeCandy" in kw: return "Candy"
+        if "ObjectTypeDrink" in kw: return "Drinks"
+        if "MealTypeCooked" in kw or "MealTypePackaged" in kw: return "Cooked Dishes"
+        if kw & {"MealTypeRaw", "ObjectTypeFood", "ObjectTypeFlowers", "ObjectTypeFish"}: return "Raw Ingredients"
+        return None
+    if sig == "MISC":
+        el = (edid or "").lower()
+        # Ores carry no keyword; their EDIDs (Chem_Smelting_Ore_*) are the game's own.
+        if kw & {"ObjectTypeComponent", "Junk_ScrapAllJunk"} or "chem_smelting_ore" in el \
+                or (el.startswith("c_") and el.endswith("_scrap")):
+            return "Scrap & Crafting Materials"
+        # A misc item with no tags at all (bait, cooking oil) says nothing
+        # about itself: fall through to the EDID rules rather than guess Junk.
+        return "Misc Junk" if any(k.startswith(("ObjectType", "Junk_")) for k in kw) else None
+    return None
 
 _CHEM_ITEMS = {
     "stimpak", "stimpakdiluted", "superstimpak", "radaway", "radx", "psycho",
@@ -783,8 +844,16 @@ _DRINK_TOKENS = ("brew_", "whiskey", "bourbon", "beer", "lager", "pilsner", "ale
     "nukacola", "nukavictory", "nukaquantum", "_tea", "companytea", "coffee",
     "sarsaparilla")
 
-def _item_bucket(edid):
-    """Classify a single produced item EDID into one output-type bucket."""
+def _item_bucket(edid, fid=""):
+    """Classify one produced item: game record type + keywords first
+    (_item_bucket_by_tags), the old EDID rules only when neither covers it."""
+    _t = _item_bucket_by_tags(fid, edid)
+    if _t: return _t
+    return _item_bucket_by_edid(edid)
+
+
+def _item_bucket_by_edid(edid):
+    """Fallback for produced items no export tags (EDID patterns)."""
     el = (edid or "").strip().lower()
     base = re.sub(r"_prewar.*$", "", el)
     base = re.sub(r"_clean$", "", base)
@@ -821,7 +890,7 @@ def classify_producer_bucket(drops, *edids):
     """Bucket a producer by majority vote over its produced items; fall back to
     producer-EDID keywords when the station resolves to no drops."""
     from collections import Counter
-    votes = Counter(_item_bucket(d.get("item") or "") for d in (drops or []))
+    votes = Counter(_item_bucket(d.get("item") or "", d.get("formId") or "") for d in (drops or []))
     if votes:
         return sorted(votes.items(), key=lambda kv: (-kv[1], BUCKET_ORDER.index(kv[0])))[0][0]
     blob = " ".join(e for e in edids if e).lower()
@@ -1441,8 +1510,8 @@ def build_station_item(reso_rows, cont_row, entm_row, cobj_row, book_row,
         "status": item_status(primary_edid, modes, has_reso=True),
     }
     if not is_collectron:
-        item["subcategory"] = resource_subcategory(primary_edid, description)
         item["bucket"] = classify_producer_bucket(flat_drops, primary_edid, entm_edid)
+        item["subcategory"] = resource_subcategory(item["bucket"])
     return item
 
 # --- Main ---
@@ -1465,6 +1534,8 @@ def main():
     book_rows = load_latest_tsv(root, args.book, "**/BOOK_Export_*.tsv")
     lvli_list_rows = load_latest_tsv(root, args.lvli_list, "**/*LVLI*List*.tsv")
     lvli_entry_rows = load_latest_tsv(root, args.lvli_entries, "**/*LVLI*Entries*.tsv")
+    load_item_tags(lvli_entry_rows, root)
+    load_season_dates(root)
     glob_rows = load_latest_tsv(root, args.glob, "**/GLOB_Export_*.tsv",
                                 columns=("FormID", "EDID", "FLTV"))
     avif_rows = load_latest_tsv(root, args.avif, "**/AVIF_Export_*.tsv")
@@ -1667,6 +1738,8 @@ def main():
                                ("resource_producers.json", "resource_producers", res_items),
                                ("workshop_producers.json", "workshop_producers", ws_items)]:
         out = {"generatedAt": now_iso(), "type": typ, "count": len(items), "items": items}
+        if typ == "resource_producers":
+            out["bucketOrder"] = BUCKET_ORDER   # the page reads its root groups from here
         with open(os.path.join(args.outdir, fname), "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=2)
         print("[OK] {}: {} items".format(fname, len(items)), file=sys.stderr)

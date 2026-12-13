@@ -457,5 +457,27 @@
     "anim_keyword_re": "^(ATX_)?Anims?Furn"
   },
   "interaction_notes": "Per-station 'interaction' field. FURN -> animation (anim_keyword = first KWDA keyword matching anim_keyword_re); ACTI -> instant; ACTI carrying a walkthrough_keywords keyword -> walkthrough. machine_animates = the ACTI object itself animates (keyword or script listed above) while the player does not.",
-  "gold_how_notes": "Healing Arch (0089AD98): hand-kept because src/gold_vendor.py joins ENTM -> plan through a *CondProxy*_GoldVendor COBJ + CNDF, and this plan is SCORE_S24_Recipe_HealingArch_StampVendor (COBJ SCORE_S24_co_HealingArch_StampVendor, no CondProxy/GoldVendor token). Samuel stocks it directly (LVLI 005A0AC3 entry 37, condition HasEntitlement(SCORE_S24_ENTM_CAMP_Utility_HealingArch)); BOOK price global Econ_GoldVendor_Tier_13 = 4000."
+  "gold_how_notes": "Healing Arch (0089AD98): hand-kept because src/gold_vendor.py joins ENTM -> plan through a *CondProxy*_GoldVendor COBJ + CNDF, and this plan is SCORE_S24_Recipe_HealingArch_StampVendor (COBJ SCORE_S24_co_HealingArch_StampVendor, no CondProxy/GoldVendor token). Samuel stocks it directly (LVLI 005A0AC3 entry 37, condition HasEntitlement(SCORE_S24_ENTM_CAMP_Utility_HealingArch)); BOOK price global Econ_GoldVendor_Tier_13 = 4000.",
+  "buff_text": {
+    "0089ADB0": "Accuracy Boost: +25% V.A.T.S. Accuracy for 2 hours.",
+    "00897409": "Rush of Love: +25% Chem Duration for 60 minutes.",
+    "008B1553": "Rip’s Bounty: cryptids may drop extra scraps for 60 minutes.",
+    "005D98A5": "Cures all diseases when used.",
+    "00755EB1": "+5% XP for 60 minutes — solo buff (player only)."
+  },
+  "spell_notes": {
+    "0089ADB0": "0089ADB5 “Accuracy Boost”",
+    "00897409": "00897408 “Rush of Love”",
+    "008B1553": "008B1D5E “Rip’s Bounty”"
+  },
+  "kw_notes": {
+    "0089ADB0": "0089ADB2 FurnituretypeAccuracy",
+    "00897409": "00897407 LoveHurts_FurnituretypeChemDuration",
+    "005D98A5": "005D98A6 FurnitureTypeDiseaseCure",
+    "008B1553": "008B1D60 WeaponsExpert_StatueTypeItem_GatheringBuff",
+    "00755EB1": "0076B52B FurnitureTypeXPBonus"
+  },
+  "buff_text_notes": {
+    "_why": "FURN FormID -> Output text. The furniture keyword (e.g. FurnituretypeAccuracy) maps to its spell (SPELL_FurnitureBuffAccuracy) only inside a Papyrus script property on the Player record, which no export carries, so these stay hand rows. Moved out of the Python 12 Dec 2026."
+  }
 }

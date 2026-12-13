@@ -143,5 +143,19 @@
     "007263C0": "Weather Station (Snow)",
     "00743E6E": "Weather Station (Thunderstorm)"
   },
-  "_note": "Hand-maintained tables for this CAMP page. Edit here rather than src/build_allies_pets_weather_json.py — these gain an entry every season while the build logic does not."
+  "_note": "Hand-maintained tables for this CAMP page. Edit here rather than src/build_allies_pets_weather_json.py — these gain an entry every season while the build logic does not.",
+  "atom_shop_also": {
+    "007990A2": "Atom Shop: included in the Fallout 1st Enclave Field Supplies Catch Up Bundle (1,500 Atoms, Fallout 1st members)."
+  },
+  "atom_shop_also_notes": {
+    "_why": "ENTM FormID -> extra Atom Shop line for a Scoreboard station later re-sold in a catch-up bundle. Verified in the live Atom Shop; the bundle is not in any ENTM/COBJ export, so it cannot be derived. Moved out of the Python 12 Dec 2026.",
+    "007990A2": "Nuke Zone (S19)"
+  },
+  "plan_books": {
+    "0073ABA6": "0075FF95"
+  },
+  "plan_books_notes": {
+    "_why": "ENTM FormID -> plan BOOK FormID. The CondProxy token lookup false-positives on weather stations, so the BOOK link stays a hand row; the How to Obtain wording is still derived from the BOOK record. Moved out of the Python 12 Dec 2026.",
+    "0073ABA6": "Atlantic City Fog - gold-vendor plan (Samuel)"
+  }
 }

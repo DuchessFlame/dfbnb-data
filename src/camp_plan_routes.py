@@ -187,6 +187,14 @@ def enrich(items, dist_dir=None, page=""):
     Limited Time Bundle where one applies. Returns a list of change strings."""
     idx = index(dist_dir)
     changes = []
+    # 0 - main picture: use the uploaded copy when the derived path was never
+    # uploaded (camp_images.py). Runs here because every CAMP builder calls
+    # enrich() just before it writes its page.
+    try:
+        import camp_images
+        camp_images.fix(items, page)
+    except ImportError:
+        pass
     for it in items or []:
         routes = it.get("obtainRoutes")
         if not isinstance(routes, list) or not routes:
