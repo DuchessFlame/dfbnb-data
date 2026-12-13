@@ -61,6 +61,40 @@ PLAN_IMAGES = {"Plan: Signs and Letters": "signs-and-letters-set.avif",
                "Plan: Greek Letters Set": "greek-letters-set.avif",
                "Plan: Small Letters Set": "small-letters-set.avif"}
 
+# Full-set gallery (13 Dec 2026): every letter / number / symbol model of a set,
+# rendered from the game files (src/render_game_model.py) and laid out on sheets
+# named <key>-<part>.avif in PAGE_DIR. Only sheets the server has are listed.
+SET_KEY = {
+    "ATX_ENTM_CAMP_Lights_Letters_Bulb": "bulb",
+    "ATX_ENTM_CAMP_WallDeco_Letters_Giant": "giant",
+    "ATX_ENTM_CAMP_WallDeco_Letters_RadioStationLetters": "radiostation",
+    "ATX_ENTM_CAMP_WallDeco_Letters_SuperDuperMart": "superdupermart",
+    "ATX_ENTM_CAMP_WallDeco_Letters_Backlit": "backlit",
+    "ATX_ENTM_CAMP_WallDeco_Letters_Billboard": "billboard",
+    "ATX_ENTM_CAMP_WallDeco_Letters_Chalk": "chalk",
+    "ATX_ENTM_CAMP_WallDeco_Letters_Diner": "diner",
+    "ATX_ENTM_CAMP_WallDeco_Letters_FarmersMarketLetterKit": "farmersmarket",
+    "ATX_ENTM_CAMP_WallDeco_Letters_WavyWillards": "wavywillards",
+    "SCORE_S13_ENTM_CAMP_WallDeco_Letters_Marquee": "marquee",
+    "SCORE_S21_ENTM_CAMP_WallDecor_LetterKit_BloodLetters": "blood",
+    "SCORE_S21_ENTM_CAMP_WallDecor_LetterKit_GooLetters": "goo",
+}
+SHEETS = [("letters", "Letters"), ("lowercase", "Lowercase"), ("numbers", "Numbers"),
+          ("symbols", "Punctuation & Symbols")]
+
+
+def full_set(edid):
+    key = SET_KEY.get(edid)
+    if not key:
+        return []
+    out = []
+    for part, caption in SHEETS:
+        url = PAGE_DIR + "%s-%s.avif" % (key, part)
+        if is_hosted(url):
+            out.append({"url": url, "caption": caption})
+    return out
+
+
 _HOSTED = None
 
 
@@ -219,6 +253,7 @@ def build():
             "cut": cut, "cut_reason": "Never released" if cut else None,
             "images": [img] if img else [],
             "image_source": "hosted" if img else "",
+            "full_set": full_set(edid),
             "desc": clean_desc(r.get("DESC")),
             "description": clean_desc(r.get("DESC")),
             "source": src,

@@ -55,6 +55,7 @@ from spawns_engine import sources as esources
 from spawns_engine import build as ebuild
 from spawns_engine import events as eevents
 from spawns_engine.classify import weapon_classify
+from spawns_engine import route_order
 from nuka_cola_spawns_config import ALL_REGIONS
 import tsv_source
 
@@ -613,6 +614,61 @@ def build_vendors(closure, targets, appearance_fn):
     return out
 
 
+# ── level-gated placed lists ─────────────────────────────────────────────────
+def level_gated_lists(closure, seeds, tables):
+    """{list FormID: level} for placed lists that ALWAYS give this weapon from
+    `level` up, read from the LVLI exports — nothing typed.
+
+    `LPI_Weapon_Melee_Chainsaw_76` holds two entries: a level-1 "Fallthrough" list of
+    short melee weapons and the Chainsaw list at level 20. The list does not have
+    "Calculate from all levels" set, so the game only picks among the HIGHEST entries
+    at or below the level: from level 20 it is always the Chainsaw, below that it is a
+    lead pipe or similar. The plain dedication test sees the fallthrough entry and
+    calls these points shared-loot "chance" spots, which hid 21 of the guide's 100%
+    spawns. A list counts here when it is pick-highest (no level filter, Use All or
+    First Match), and every entry that does NOT lead to this weapon sits at a LOWER
+    level than every entry that does."""
+    from rng76 import parse_lvlf_flags
+    from spawns_engine.sources import _leaves
+    closure = {str(c).upper() for c in closure}
+    p2c = tables.get("p2c") or {}
+    seeds = {str(x).upper() for x in seeds}
+    flags = {}
+    for r in _rows(_newest("LVLI_Export_*_LVLI_Math.tsv")):
+        fid = (r.get("LVLI_FormID") or "").upper()
+        if fid in closure and fid not in flags:
+            flags[fid] = parse_lvlf_flags(r.get("LVLF_Flags") or "")
+    ents = {}
+    for r in _rows(tables.get("entries")):
+        fid = (r.get("LVLI_FormID") or "").upper()
+        if fid not in closure:
+            continue
+        child = (r.get("LVLO_Reference") or "").split(":", 1)[0].strip().upper()
+        lvl = _num(r.get("LVLV_MinimumLevel"))
+        if child and lvl is not None:
+            ents.setdefault(fid, []).append((child, lvl))
+    cache, out = {}, {}
+    for fid, rows in ents.items():
+        f = flags.get(fid) or {}
+        if f.get("level_filter") or f.get("use_all") or f.get("first_match"):
+            continue
+        mine = [l for c, l in rows
+                if c in seeds or (c in p2c and _leaves(c, p2c, cache) <= seeds)]
+        other = [l for c, l in rows
+                 if not (c in seeds or (c in p2c and _leaves(c, p2c, cache) <= seeds))]
+        if not mine or not other:
+            continue
+        gate = min(mine)
+        if all(l < gate for l in other):
+            out[fid] = int(gate)
+    return out
+
+
+def _gate_note(name, level):
+    return (f"Spawns from level {level}. Below level {level} a different melee "
+            f"weapon spawns here instead.")
+
+
 # ── page build ───────────────────────────────────────────────────────────────
 def build_page(cfg, tables, geo, cur, cache, db_ok, generated, resolver, appearance_fn,
                dist_dir):
@@ -628,12 +684,33 @@ def build_page(cfg, tables, geo, cur, cache, db_ok, generated, resolver, appeara
     src = esources.get_sources(records, tables, weapon_classify,
                                placed_sigs=esources.PLACED_SIGS_DEFAULT,
                                place_item_bases=True)
+    # Level-gated placed lists are fixed spawns from their level up (see
+    # level_gated_lists); promote their world points before placements resolve.
+    gated = level_gated_lists(src["lvli_closure"], {weap_fid}, tables)
+    gate_by_ref = {}
+    for lv, lvl in gated.items():
+        for rf, redid, rsig in tables["lvli_refs"].get(lv, ()):
+            if rsig == "REFR" and rf in src["direct_refrs"]:
+                src["direct_refrs"][rf]["dedicated"] = True
+                gate_by_ref[int(rf, 16)] = max(lvl, gate_by_ref.get(int(rf, 16), 0))
     seen, lists_n = ebuild.resolve_placements(src, geo, cur, cache, db_ok)
+    # Marker + per-spawn order follow the written guide's walking route where
+    # data/spawn_route_order.tsv declares one (spawns_engine.route_order).
     regions_out, src_totals, unresolved, total, placements = ebuild.group_regions(
-        seen, ALL_REGIONS, keep)
+        seen, ALL_REGIONS, keep, route=route_order.load(cfg["slug"]))
     # Shared-loot-pool points held back by group_regions — names only (group_chance).
     chance_spawns = ebuild.group_chance(seen, ALL_REGIONS)
     _label_spawns(regions_out, cfg["name"])
+    for reg in regions_out:
+        for loc in reg["locations"]:
+            for sp in loc.get("spawns") or []:
+                try:
+                    lvl = gate_by_ref.get(int(str(sp.get("ref") or "0"), 16))
+                except ValueError:
+                    lvl = None
+                if lvl:
+                    sp["min_level"] = lvl
+                    sp["note"] = _gate_note(cfg["name"], lvl)
 
     targets = {weap_fid}
     closure = src["lvli_closure"]
@@ -687,6 +764,18 @@ def build_page(cfg, tables, geo, cur, cache, db_ok, generated, resolver, appeara
         "chance_spawns": chance_spawns,
         "fixed_spawn_totals": {"markers": total, "placements": placements},
     }
+
+    # Hand-stamped page keys (map links, gallery, interior maps) are written by
+    # add_spawn_map_base.py or by hand. Carry them over a rebuild instead of
+    # dropping them, which silently removed the map links.
+    try:
+        prev = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        prev = {}
+    for k in ("map_base", "map_ext", "map_regions", "full_map", "gallery",
+              "interior_maps", "intro_note"):
+        if prev.get(k) and k not in doc:
+            doc[k] = prev[k]
 
     # spawn-guide §9k: one photo/direction slot set per placement, always.
     bad = [(r["region"], l["marker"]) for r in doc["regions"] for l in r["locations"]
@@ -772,7 +861,12 @@ def run(argv=None):
         "CHAINSAW_GEO_CACHE",
         os.path.join(REPO, "data", "chainsaw_spawns", "geo_cache.json"))
 
-    tables = esources.load_tables()
+    # --pts reads the PTS exports (tsv/pts), not live. Every helper here resolves
+    # its exports through the module-level TSV, so switching it switches them all.
+    global TSV
+    if pts:
+        TSV = os.path.join(REPO, "tsv", "pts")
+    tables = esources.load_tables(TSV)
 
     if geo_only:
         if not os.path.exists(MAPPALACHIA_DB):

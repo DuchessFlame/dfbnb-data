@@ -162,6 +162,11 @@ def resolve_placements(src, geo, cur, cache, db_ok):
                                 twin_map(getattr(geo, "spaces", {})))
     for inst in dupes:
         seen.pop(inst, None)
+        # Leave the twin out of the saved coordinates too: the DB-free (CI) rebuild
+        # has no space names to spot twins with, so a cached twin came straight back
+        # (The Foundry's three Chainsaws counted twice, Dec 2026).
+        if db_ok:
+            cache.pop(str(inst), None)
     if dupes:
         print(f"  [instances] {len(dupes)} placement(s) in instanced Dungeon copies "
               f"counted once with their main cell")

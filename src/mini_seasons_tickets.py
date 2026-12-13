@@ -174,7 +174,7 @@ REWARD_BUFF = {
     # ── Summer Sock Hop (2026-07-21 → 2026-08-04) ──
     # Source: dist/buff-stations.json (FURN/SPEL effect records)
     'SCORE_MiniSeason_2026_SockHop_ENTM_CAMP_Furniture_Instrument_BlackPiano':
-        'Well Tuned — +25 Action Point regeneration for 60 minutes. Solo buff (applies to the player only).',
+        'Well Tuned — +25% AP regen for 60 minutes. Solo buff (applies to the player only).',
     'SCORE_MiniSeason_2026_SockHop_ENTM_CAMP_FloorDecor_Lonecycle':
         '+2 Endurance and +2 Charisma for 30 minutes. Solo buff (applies to the player only).',
 }

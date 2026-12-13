@@ -63,6 +63,25 @@ SEASONS = {
     "24": "RIP Darling & The Cryptids from Beyond the Cosmos",
 }
 
+# Season names come from tsv/fallout76_seasons.tsv (the site's one season list),
+# so a new season needs no edit here. The map above is only a fallback - its
+# names were wrong for S19-S23 (13 Dec 2026).
+def _load_season_names():
+    p = TSV_DIR / "fallout76_seasons.tsv"
+    out = {}
+    try:
+        with open(p, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                n = (r.get("SeasonNumber") or "").strip()
+                nm = (r.get("SeasonName") or "").strip()
+                if n.isdigit() and nm:
+                    out[n] = nm
+    except OSError:
+        pass
+    return out
+
+SEASONS = {**SEASONS, **_load_season_names()}
+
 # ─── HARDCODED OBTAIN OVERRIDES (keyed by ENTM FormID) ───────────────────────
 # Use for items whose obtain source can't be read from game data alone.
 OBTAIN_OVERRIDES = {

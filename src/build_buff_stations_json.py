@@ -357,7 +357,7 @@ DUR_NOTE = ("Duration Global: ATX_SPECIAL_BuffDurationGlobal (0065015E) = 1800s\
 WT_TECH = ["Instrument Keyword: 0050CD11 FurnitureTypeInstrument",
            "Buff Spell: 0050CD15 SURV_WellTunedSpell “Well Tuned”",
            "Buff Effect: 0050CD14 SURV_WellTunedEffect — +25 AP regen, 3600s"]
-WT_OUT = ("Well Tuned: +25 Action Point regeneration for 60 minutes.\n"
+WT_OUT = ("Well Tuned: +25% AP regen for 60 minutes.\n"
           "Solo buff — applies to the player only.")
 
 RESTED_OUT = "Rested: +5% XP for 60 minutes — solo buff (player only)."
@@ -887,7 +887,7 @@ def build_output(fid, groups):
     elif fid in BUFF_TEXT:
         info, rows = split_buff(BUFF_TEXT[fid])
     elif "welltuned" in groups:
-        info, rows = "Well Tuned: +25 Action Point regeneration", ["Duration: 60 minutes", SOLO_ROW]
+        info, rows = "Well Tuned: +25% AP regen", ["Duration: 60 minutes", SOLO_ROW]
     elif "wellrested" in groups:
         info, rows = "Rested: +5% XP", ["Duration: 60 minutes", SOLO_ROW]
     else:
