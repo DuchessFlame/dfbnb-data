@@ -2292,6 +2292,89 @@ def resolve_ally_buff(token):
     return {"buffName": name, "lines": lines}
 
 
+# --- Buff variants (one ally, different buffs at different times) ----------
+# Duchess, 13 Dec 2026: Daphne gives "Daphne's Charm" by day and "Inspector's
+# Charm" by night, but the page only showed the night one (her day spell's EDID,
+# SCORE_S5_COMP_Charm_Inspector_Spell_Day, doesn't contain her buff token).
+# The game's own list of the buffs an ally hands out is the MySpells property
+# on her quest's ATX_LiteAllyScript (QUST2 ScriptProps). When that list holds
+# two or more spells that DO different things, each becomes its own entry,
+# labelled by its EDID suffix (_Day / _Night / _Romance). Spells whose effect
+# text matches another's (Adelaide's romance copy) or that say nothing
+# (FadeToBlack, 8 s) are dropped. Nothing per ally is typed here.
+try:
+    QUST2_PROPS_PATH = _resolve_tsv("QUST2_PROPS_TSV", "QUST2_Export_*_ScriptProps.tsv",
+                                    "QUST2_Export_ScriptProps.tsv")
+except FileNotFoundError:
+    QUST2_PROPS_PATH = None
+
+_VARIANT_WHEN = (("night", "Night-time"), ("day", "Daytime"), ("romance", "When romanced"))
+_ALLY_MYSPELLS = None
+
+
+def _ally_myspells():
+    """{quest EDID: [spell EDID, ...]} from every quest's MySpells property."""
+    global _ALLY_MYSPELLS
+    if _ALLY_MYSPELLS is None:
+        _ALLY_MYSPELLS = {}
+        if QUST2_PROPS_PATH:
+            for r in load_tsv(QUST2_PROPS_PATH):
+                if (r.get("Property") or "").strip() != "MySpells":
+                    continue
+                m = re.match(r"^[0-9A-Fa-f]{8}:([^:]+):SPEL$", (r.get("Value") or "").strip())
+                if m:
+                    lst = _ALLY_MYSPELLS.setdefault((r.get("QuestEDID") or "").strip(), [])
+                    if m.group(1) not in lst:
+                        lst.append(m.group(1))
+    return _ALLY_MYSPELLS
+
+
+def _norm_tok(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def ally_buff_variants(token):
+    """[{when, name, lines}] when the ally's quest hands out more than one
+    different buff, else []. The quest is the Camp_Lite quest whose own name
+    (after "Camp_Lite_") is inside the ally's buff token."""
+    if not token:
+        return []
+    tk = _norm_tok(token)
+    spells = []
+    for q, lst in _ally_myspells().items():
+        m = re.search(r"Camp_Lite_([A-Za-z0-9]+)$", q)
+        if m and len(m.group(1)) >= 4 and _norm_tok(m.group(1)) in tk:
+            spells = lst
+            break
+    if len(spells) < 2:
+        return []
+    full = {r["edid"]: r["full"] for r in spel_rows}
+    out, seen = [], set()
+    for sp in spells:
+        lines = []
+        for r in spel_eff_rows:
+            if r["spel"] != sp:
+                continue
+            line = _MGEF_DESC_BY_EDID.get(r["mgef"].lower()) or _compose_effect_line(r["mgef"], r["mag"])
+            if line and line not in lines:
+                lines.append(line)
+        key = tuple(lines)
+        if not lines or key in seen:
+            continue
+        seen.add(key)
+        tail = sp.rsplit("_", 1)[-1].lower()
+        when = next((lab for k, lab in _VARIANT_WHEN if tail == k), "")
+        out.append({"when": when, "name": full.get(sp, ""), "lines": lines})
+    # Only buffs the game ties to a time or state (_Day / _Night ...). A list
+    # with no such suffix (Sam's Tune-Up, Leo's Nuka-Inspiration) is a random
+    # pick, which resolve_ally_buff() already shows its own way.
+    if len(out) < 2 or not all(v["when"] for v in out):
+        return []
+    order = {"Daytime": 0, "Night-time": 1}
+    out.sort(key=lambda v: order.get(v["when"], 2))
+    return out
+
+
 # --- Romance detection -----------------------------------------------------
 # A camp ally is romanceable when the game data carries a romance path naming
 # them — a record whose EDID contains the ally token together with "Romance" or
@@ -3031,6 +3114,18 @@ def build_allies():
             "hasBuff":     bool(_ally_buff),
             "romanceable": _ally_romance,
         }
+        # Different buffs at different times (Daphne by day / by night): one
+        # entry each in `buffs`. buffName/lines carry the same in one list for
+        # renderers that don't read `buffs` yet.
+        _variants = ally_buff_variants(meta.get("buff_token", ""))
+        if _variants:
+            _buffs_effects["buffs"] = _variants
+            _buffs_effects["buffName"] = ""
+            _buffs_effects["lines"] = [
+                f"{v['when']} - {v['name']}: " + " ".join(v["lines"]) if v["when"]
+                else f"{v['name']}: " + " ".join(v["lines"])
+                for v in _variants]
+            _buffs_effects["hasBuff"] = True
 
         # Inventory: items the ally sells, grouped, with rng76 drop rates
         _ally_inventory = resolve_ally_inventory(

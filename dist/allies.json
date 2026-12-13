@@ -19060,14 +19060,29 @@
       "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
-        "buffName": "Inspector's Charm",
+        "buffName": "",
         "lines": [
-          "Better chance to find more caps or canned food when Searching a container",
-          "Perception increased by 1. Better chance to find more caps and canned food.",
-          "Your luck increased by 2 and you hear directional audio near Magazines."
+          "Daytime - Daphne's Charm: Your luck increased by 2 and you hear directional audio near Magazines.",
+          "Night-time - Inspector's Charm: Perception increased by 1. Better chance to find more caps and canned food."
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "Daytime",
+            "name": "Daphne's Charm",
+            "lines": [
+              "Your luck increased by 2 and you hear directional audio near Magazines."
+            ]
+          },
+          {
+            "when": "Night-time",
+            "name": "Inspector's Charm",
+            "lines": [
+              "Perception increased by 1. Better chance to find more caps and canned food."
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 108,
