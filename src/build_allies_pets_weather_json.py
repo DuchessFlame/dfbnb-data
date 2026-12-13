@@ -2292,6 +2292,292 @@ def resolve_ally_buff(token):
     return {"buffName": name, "lines": lines}
 
 
+# --- Ally buff detail (what each buff does, figures, how long it lasts) -----
+# Duchess, 13 Dec 2026: "the buffs need more detail like duration and % and
+# figures" and Daphne's day buff was missing. The game's own list of the buffs
+# an ally hands out is the MySpells property on the ally's quest script
+# (QUST2 ScriptProps). For every spell in it this reads, straight from the
+# game files:
+#   - the effect's own tooltip (MGEF DNAM), <mag> filled in
+#   - stat figures (+N <actor value FULL>) the tooltip doesn't already give
+#   - the perk the effect applies: its ability spells (flat or level-scaled
+#     via CURV, "+10 at level 1 up to +30 at level 50") and its entry points
+#   - how long it lasts (EFIT_Duration) and "Once a day" when the quest
+#     carries a cooldown property
+# Spells tied to a time/state by EDID suffix (_Day/_Night/_Romance) become
+# their own labelled entries (Daphne by day / by night); a copy that does the
+# same thing (Adelaide's romance spell) or nothing (FadeToBlack) is dropped.
+# Several un-labelled spells (Sam's Tune-Up, Leo's Nuka-Inspiration) are one
+# pick among them. Allies whose quest has no MySpells, or only instant
+# services (Solomon), keep resolve_ally_buff() as before.
+def _opt_tsv(env, pat, fb):
+    try:
+        return _resolve_tsv(env, pat, fb)
+    except FileNotFoundError:
+        return None
+
+
+QUST2_PROPS_PATH = _opt_tsv("QUST2_PROPS_TSV", "QUST2_Export_*_ScriptProps.tsv", "QUST2_Export_ScriptProps.tsv")
+PERKEP_PATH = _opt_tsv("PERKEP_TSV", "PERKEP_Export_*.tsv", "PERKEP_Export.tsv")
+CURV_POINTS_PATH = _opt_tsv("CURV_POINTS_TSV", "CURV_Export_*_POINTS.tsv", "CURV_POINTS.tsv")
+
+_VARIANT_WHEN = (("night", "Night-time"), ("day", "Daytime"), ("romance", "When romanced"))
+_BD = None
+
+
+def _bd():
+    """Lazy indexes for the buff detail."""
+    global _BD
+    if _BD is not None:
+        return _BD
+    d = {"quests": {}, "cooldown": set(), "eff": {}, "mgef": {}, "full": {}, "av": {},
+         "perkep": {}, "curv": {}}
+    if QUST2_PROPS_PATH:
+        for r in load_tsv(QUST2_PROPS_PATH):
+            q = (r.get("QuestEDID") or "").strip()
+            prop = (r.get("Property") or "").strip()
+            if "cooldown" in prop.lower():
+                d["cooldown"].add(q)
+            if prop != "MySpells":
+                continue
+            m = re.match(r"^[0-9A-Fa-f]{8}:([^:]+):SPEL$", (r.get("Value") or "").strip())
+            if m:
+                lst = d["quests"].setdefault(q, [])
+                if m.group(1) not in lst:
+                    lst.append(m.group(1))
+    if SPEL_EFF_PATH:
+        for r in load_tsv(SPEL_EFF_PATH):
+            d["eff"].setdefault((r.get("SPEL_EDID") or "").strip(), []).append(r)
+    if MGEF_PATH:
+        for r in load_tsv(MGEF_PATH):
+            d["mgef"][(r.get("EDID") or "").strip()] = r
+    for r in spel_rows:
+        d["full"][r["edid"]] = r["full"]
+    for r in avif_rows:
+        if r["full"]:
+            d["av"][r["edid"]] = r["full"]
+    if PERKEP_PATH:
+        for r in load_tsv(PERKEP_PATH):
+            d["perkep"].setdefault((r.get("PERK_EDID") or "").strip(), []).append(r)
+    if CURV_POINTS_PATH:
+        for r in load_tsv(CURV_POINTS_PATH):
+            try:
+                d["curv"].setdefault((r.get("EDID") or "").strip(), []).append(
+                    (float(r.get("X") or 0), float(r.get("Y") or 0)))
+            except ValueError:
+                pass
+    _BD = d
+    return d
+
+
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _gfmt(v):
+    return f"{v:g}"
+
+
+def _kw_words(conds):
+    """Readable targets from an entry point's keyword conditions."""
+    out = []
+    for kw in re.findall(r"(?:HasKeyword|EPAlchemyEffectHasKeyword)\(([A-Za-z0-9_]+)", conds or ""):
+        w = re.sub(r"^(ActorType|ObjectType|WeaponType|AmmoType|ArmorType)", "", kw)
+        w = re.sub(r"^(Melee)1H$", r"one-handed \1", w)
+        w = re.sub(r"^(Melee)2H$", r"two-handed \1", w)
+        w = re.sub(r"(?<=[a-z])(?=[A-Z0-9])", " ", w)
+        w = re.sub(r"\s+", " ", w).strip().lower()
+        if kw.startswith("AmmoType"):
+            w += " ammo"
+        elif kw.startswith("ActorType"):
+            w += "s"
+        if w and w not in out:
+            out.append(w)
+    if re.search(r"GetIsID\(Caps001", conds or ""):
+        out.append("caps")
+    return out
+
+
+def _join(ws):
+    return ws[0] if len(ws) == 1 else ", ".join(ws[:-1]) + " and " + ws[-1]
+
+
+def _ep_line(ep, fn, val, conds):
+    """One plain sentence for a perk entry point, or None when unknown."""
+    t = _kw_words(conds)
+    tt = _join(t) if t else ""
+    v = val
+    if ep == "Mod Incoming Weapon Damage" and fn.startswith("Multiply"):
+        return f"Take {_gfmt(round((1 - v) * 100, 2))}% less damage" + (f" from {tt}" if tt else "")
+    if ep == "Mod Weapon DMG Bonus Mult" and fn.startswith("Add"):
+        return f"+{_gfmt(round(v * 100, 2))}% damage" + (f" against {tt}" if tt else "")
+    if ep == "Mod Item Weight" and fn.startswith("Add") and v < 0:
+        return f"{(tt or 'items').capitalize()} weigh {_gfmt(round(-v * 100, 2))}% less"
+    if ep == "Mod Fast Travel Cost" and fn.startswith("Multiply"):
+        card = re.search(r"HasPerkCardEquipped\(TravelAgentCard[^)]*\)\s+\S+\s+([01])", conds or "")
+        tail = ""
+        if card:
+            tail = " with the Travel Agent perk card" if card.group(1) == "1" else " without the Travel Agent perk card"
+        return f"Fast travel costs {_gfmt(round((1 - v) * 100, 2))}% fewer caps{tail}"
+    if ep == "Mod Item Spawn Count" and fn.startswith("Multiply"):
+        where = " in caps stashes" if "CapsStashKeyword" in (conds or "") else ""
+        what = "caps" if "caps" in t else (tt or "items")
+        return f"{_gfmt(round((v - 1) * 100, 2))}% more {what}{where}"
+    if ep == "Mod Item Repair Condition" and fn.startswith("Multiply"):
+        return f"Repair {tt or 'items'} up to {_gfmt(round(v * 100, 2))}% condition"
+    if ep == "Mod Barter Charisma":
+        who = ""
+        g = re.search(r"GetIsPlayerGhoul\(\)\s+(\S+)", conds or "")
+        if g:
+            who = "Ghouls" if g.group(1).startswith("1") else "Humans"
+        if fn.startswith("Set"):
+            return f"{who or 'You'}: Charisma counts as {_gfmt(v)} while bartering"
+        return f"{who or 'You'}: +{_gfmt(v)} Charisma while bartering"
+    if ep == "Mod Incoming Stagger" and fn.startswith("Add") and v < 0:
+        return f"Stagger reduced by {_gfmt(-v)} level when hit"
+    if ep == "Mod Workshop Build Cost" and fn.startswith("Multiply"):
+        return f"CAMP items cost {_gfmt(round((1 - v) * 100, 2))}% fewer materials to build"
+    if ep == "Mod ingredients harvested" and fn.startswith("Multiply"):
+        return f"Harvest {_gfmt(v)}x as much wood and flora"
+    return None
+
+
+def _curve_text(curve, label):
+    pts = sorted(_bd()["curv"].get(curve, []))
+    if not pts:
+        return None
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    if y0 == y1:
+        return f"+{_gfmt(y0)} {label}"
+    return f"+{_gfmt(y0)} {label} at level {_gfmt(x0)}, up to +{_gfmt(y1)} at level {_gfmt(x1)}"
+
+
+def _effect_figures(e, desc):
+    """Figure lines for one spell effect that the tooltip doesn't already say."""
+    d = _bd()
+    out = []
+    mg = d["mgef"].get((e.get("EFID_MGEF_EDID") or "").strip(), {})
+    av = (mg.get("ActorValue") or "").strip()
+    label = d["av"].get(av, "")
+    mag = _num(e.get("EFIT_Magnitude"))
+    curve = (e.get("CVTO_CURV_EDID") or "").strip()
+    if label and curve:
+        out.append(_curve_text(curve, label))
+    elif label and mag and not av.startswith(("SCORE_", "ATX_", "COMP_")):
+        unit = "%" if av in ("STAT_XPMult", "ActionPointsRate", "STAT_Sneak") else ""
+        out.append(f"+{_gfmt(mag)}{unit} {label}")
+    perk = (mg.get("PerkToApply") or "").strip()
+    for r in d["perkep"].get(perk, []):
+        if (r.get("EffectType") or "") == "Ability":
+            for ae in d["eff"].get((r.get("Ability_EDID") or "").strip(), []):
+                out.extend(_effect_figures(ae, desc))
+        elif (r.get("EffectType") or "") == "Entry Point":
+            out.append(_ep_line((r.get("EntryPoint") or "").strip(), (r.get("Function") or "").strip(),
+                                _num(r.get("Value")), r.get("Conditions") or ""))
+    keep = []
+    for ln in out:
+        if not ln or ln in keep:
+            continue
+        nums = re.findall(r"\d+(?:\.\d+)?", ln)
+        # The tooltip already gives this figure ("Perception increased by 1").
+        if desc and nums and all(re.search(rf"(?<![\d.]){re.escape(n)}(?!\d|\.\d)", desc) for n in nums):
+            continue
+        if desc and ln.startswith("Harvest ") and "harvest" in desc.lower():
+            continue
+        keep.append(ln)
+    return keep
+
+
+def _duration_text(secs):
+    if secs <= 0:
+        return ""
+    if secs % 3600 == 0:
+        h = secs // 3600
+        return f"Lasts {h} hour" + ("s" if h != 1 else "")
+    if secs % 60 == 0:
+        return f"Lasts {secs // 60} minutes"
+    return f"Lasts {secs} seconds"
+
+
+def _spell_detail(sp):
+    """(name, figure lines, duration secs) for one spell."""
+    d = _bd()
+    lines, dur = [], 0
+    for e in d["eff"].get(sp, []):
+        mg = d["mgef"].get((e.get("EFID_MGEF_EDID") or "").strip(), {})
+        desc = (mg.get("DNAM_MagicItemDescription") or "").strip()
+        mag = _num(e.get("EFIT_Magnitude"))
+        desc = re.sub(r"<mag>", _gfmt(mag), desc, flags=re.I)
+        if _BUFF_TEMPLATE_RE.search(desc):
+            desc = ""
+        if desc and desc not in lines:
+            lines.append(desc)
+        for f in _effect_figures(e, " ".join(lines)):
+            if f not in lines:
+                lines.append(f)
+        dur = max(dur, int(_num(e.get("EFIT_Duration"))))
+    return d["full"].get(sp, ""), lines, dur
+
+
+def _ally_quest(haystack):
+    """The ally's quest EDID: the longest quest name (after COMP_ /
+    Camp_Lite_) found in the ally's token, names and vendor chest."""
+    best = ("", 0)
+    for q in _bd()["quests"]:
+        m = re.search(r"Camp_Lite_([A-Za-z0-9]+)$", q) or re.search(r"COMP_([A-Za-z0-9]+)_Camp$", q)
+        if not m:
+            continue
+        k = re.sub(r"[^a-z0-9]", "", m.group(1).lower())
+        if len(k) >= 4 and k in haystack and len(k) > best[1]:
+            best = (q, len(k))
+    return best[0]
+
+
+def ally_buff_detail(*names):
+    """[{when, name, lines}] for the ally, or [] to keep the old path."""
+    hay = re.sub(r"[^a-z0-9]", "", " ".join(n or "" for n in names).lower())
+    q = _ally_quest(hay)
+    spells = _bd()["quests"].get(q, []) if q else []
+    if not spells:
+        return []
+    rows, seen = [], set()
+    for sp in spells:
+        name, lines, dur = _spell_detail(sp)
+        if not lines or tuple(lines) in seen:
+            continue
+        seen.add(tuple(lines))
+        tail = sp.rsplit("_", 1)[-1].lower()
+        when = next((lab for k, lab in _VARIANT_WHEN if tail == k), "")
+        rows.append({"when": when, "name": name, "lines": lines, "dur": dur})
+    if not rows or all(r["dur"] <= 0 for r in rows):
+        return []                                   # instant services: old path
+    daily = "Once a day" if q in _bd()["cooldown"] else ""
+    if len(rows) > 1 and not all(r["when"] for r in rows):
+        # One pick among several (Sam's Tune-Up, Leo's Nuka-Inspiration).
+        heads = [r["name"] for r in rows]
+        pre = {re.split(r":\s", h)[0] for h in heads}
+        head = pre.pop() if len(pre) == 1 else ""
+        opts = []
+        for r in rows:
+            sub = re.sub(rf"^{re.escape(head)}:\s*", "", r["name"]) if head else r["name"]
+            body = "; ".join(r["lines"])
+            opts.append(f"{sub}: {body}" if sub and sub != head else body)
+        durs = {r["dur"] for r in rows}
+        tail = [x for x in (_duration_text(max(durs)) if len(durs) == 1 else "", daily) if x]
+        return [{"when": "", "name": f"{head or 'One buff'} (one of these at random)",
+                 "lines": opts + tail}]
+    order = {"Daytime": 0, "Night-time": 1}
+    rows.sort(key=lambda r: order.get(r["when"], 2))
+    out = []
+    for r in rows:
+        tail = [x for x in (_duration_text(r["dur"]), daily) if x]
+        out.append({"when": r["when"], "name": r["name"], "lines": r["lines"] + tail})
+    return out
+
+
 # --- Romance detection -----------------------------------------------------
 # A camp ally is romanceable when the game data carries a romance path naming
 # them — a record whose EDID contains the ally token together with "Romance" or
@@ -3031,6 +3317,23 @@ def build_allies():
             "hasBuff":     bool(_ally_buff),
             "romanceable": _ally_romance,
         }
+        # Full buff detail from the ally quest's own spell list: figures,
+        # duration, once a day, day/night variants (ally_buff_detail). One
+        # entry per buff in `buffs`; buffName/lines carry the same flattened
+        # for renderers that don't read `buffs` yet.
+        _detail = ally_buff_detail(meta.get("buff_token", ""), display, _ally_furn_edid,
+                                   meta.get("vendor_base") or "")
+        if _detail:
+            _buffs_effects["buffs"] = _detail
+            if len(_detail) == 1:
+                _buffs_effects["buffName"] = _detail[0]["name"]
+                _buffs_effects["lines"] = list(_detail[0]["lines"])
+            else:
+                _buffs_effects["buffName"] = ""
+                _buffs_effects["lines"] = [
+                    (f"{v['when']} - " if v["when"] else "") + f"{v['name']}: " + "; ".join(v["lines"])
+                    for v in _detail]
+            _buffs_effects["hasBuff"] = True
 
         # Inventory: items the ally sells, grouped, with rng76 drop rates
         _ally_inventory = resolve_ally_inventory(

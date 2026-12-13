@@ -127,10 +127,23 @@
       "buffsAndEffects": {
         "buffName": "Human/Robot Interfacing",
         "lines": [
-          "Take 25% less damage from robots. Do +15% damage against robots."
+          "Take 25% less damage from robots and do +15% damage against robots.",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": true
+        "romanceable": true,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Human/Robot Interfacing",
+            "lines": [
+              "Take 25% less damage from robots and do +15% damage against robots.",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 80,
@@ -1677,7 +1690,7 @@
         "lineCount": 1320,
         "groups": [
           {
-            "label": "Camp Full",
+            "label": "Ally: An Eagle Flies Free",
             "questFormId": "00582162",
             "questEdid": "COMP_Quest_Camp_Full_Beckett",
             "topics": [
@@ -8116,7 +8129,7 @@
             ]
           },
           {
-            "label": "Visitor 004 Sage",
+            "label": "Visitor: Sage - part 1",
             "questFormId": "0058216B",
             "questEdid": "COMP_Conversation_Beckett_Visitor_004_Sage",
             "topics": [
@@ -8244,7 +8257,7 @@
             ]
           },
           {
-            "label": "Visitor 011 Sage",
+            "label": "Visitor: Sage - part 2",
             "questFormId": "00582156",
             "questEdid": "COMP_Conversation_Beckett_Visitor_011_Sage",
             "topics": [
@@ -8368,7 +8381,7 @@
             ]
           },
           {
-            "label": "Visitor PQ Pet",
+            "label": "Visitor: Pet",
             "questFormId": "00582157",
             "questEdid": "COMP_Conversation_Beckett_Visitor_PQ_Pet",
             "topics": [
@@ -8948,10 +8961,25 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "",
-        "lines": [],
-        "hasBuff": false,
-        "romanceable": false
+        "buffName": "Reporter's Instinct",
+        "lines": [
+          "Increases Perception and Luck by 1.",
+          "Lasts 2 hours",
+          "Once a day"
+        ],
+        "hasBuff": true,
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Reporter's Instinct",
+            "lines": [
+              "Increases Perception and Luck by 1.",
+              "Lasts 2 hours",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 64,
@@ -9832,7 +9860,7 @@
             ]
           },
           {
-            "label": "Food & Drinks",
+            "label": "Magazines",
             "drops": [
               {
                 "name": "Astoundingly Awesome Tales 8",
@@ -9852,16 +9880,6 @@
               {
                 "name": "Tesla Science 8",
                 "formId": "00432D10",
-                "chance": 12.5
-              }
-            ]
-          },
-          {
-            "label": "Mods",
-            "drops": [
-              {
-                "name": "Sensor Module",
-                "formId": "001ACC8E",
                 "chance": 12.5
               }
             ]
@@ -9902,6 +9920,11 @@
               {
                 "name": "Power Relay Coil",
                 "formId": "00091FDE",
+                "chance": 12.5
+              },
+              {
+                "name": "Sensor Module",
+                "formId": "001ACC8E",
                 "chance": 12.5
               }
             ]
@@ -10048,7 +10071,7 @@
         "lineCount": 1717,
         "groups": [
           {
-            "label": "Camp Full",
+            "label": "Ally: The Woman Who Fell To Earth",
             "questFormId": "0054EB3E",
             "questEdid": "COMP_Quest_Camp_Full_Astronaut",
             "topics": [
@@ -16905,7 +16928,7 @@
             ]
           },
           {
-            "label": "Emerson 003 FirstMet",
+            "label": "With Emerson: First Met",
             "questFormId": "00563F8B",
             "questEdid": "COMP_Conversation_Astronaut_Emerson_003_FirstMet",
             "topics": [
@@ -17416,7 +17439,7 @@
             ]
           },
           {
-            "label": "Emerson 014 Athena",
+            "label": "With Emerson: Athena",
             "questFormId": "0057235D",
             "questEdid": "COMP_Conversation_Astronaut_Emerson_014_Athena",
             "topics": [
@@ -17775,7 +17798,7 @@
             ]
           },
           {
-            "label": "Emerson 008 Revelations",
+            "label": "With Emerson: Revelations",
             "questFormId": "0057235A",
             "questEdid": "COMP_Conversation_Astronaut_Emerson_008_Revelations",
             "topics": [
@@ -18028,113 +18051,7 @@
             ]
           },
           {
-            "label": "Athena 020 Vendor CUT",
-            "questFormId": "00574624",
-            "questEdid": "COMP_Conversation_Astronaut_Athena_020_Vendor_CUT",
-            "topics": [
-              {
-                "prompt": "",
-                "lines": [
-                  {
-                    "text": "Entered home space. Success."
-                  },
-                  {
-                    "text": "Running: adventure routines!"
-                  },
-                  {
-                    "text": "Have a day."
-                  },
-                  {
-                    "text": "Input overload. Processing... processing. Formality selected: Hello."
-                  },
-                  {
-                    "text": "I have more than zero items for trade. Appealing, correct?"
-                  }
-                ]
-              },
-              {
-                "prompt": "",
-                "lines": [
-                  {
-                    "text": "Identifying: Human. Incrementing human count. Done."
-                  },
-                  {
-                    "text": "I have already collected this data. Adding new data to additional storage structures. Redundant. Accepted."
-                  },
-                  {
-                    "text": "Detecting inaudible lines of communication. Affirmative. Returning transmissions."
-                  },
-                  {
-                    "text": "Inside private spaces, collecting items is not permitted."
-                  },
-                  {
-                    "text": "Restarting human-facing speech routines..."
-                  },
-                  {
-                    "text": "These homespaces that you all have built are insecure, unstable, and potentially hazardous. However, they are... unique."
-                  },
-                  {
-                    "text": "This object has not been catalogued. Scanning. Storing. Interesting... but why so small?"
-                  },
-                  {
-                    "text": "I seek the turtle for Sofia, do not worry. I can identify it by the scutes."
-                  },
-                  {
-                    "text": "I spend caps on power sources. It is my vice. By vice I mean, I need it to continue. Surely that is a vice."
-                  },
-                  {
-                    "text": "Fact: Not all robots respond positively to other robots."
-                  },
-                  {
-                    "text": "I noted a small creature with enlarged ears on the way here. It did not respond to my query. I am certain that it heard me."
-                  },
-                  {
-                    "text": "Fact: Rain does not damage this model of Assaultron. All U.S.S.A. robotics should be suitable for intense space or weather phenomena."
-                  },
-                  {
-                    "text": "Tree permutations are varied, countless. Endless in number. In complexity, there is infinite. In infinite, there is thought."
-                  },
-                  {
-                    "text": "Comment... overload existing function parameters to accommodate new situation. Commit."
-                  },
-                  {
-                    "text": "Bird detected. Duplicated bird. Bird count will not be incremented."
-                  }
-                ]
-              },
-              {
-                "prompt": "",
-                "lines": [
-                  {
-                    "text": "The world is endless. But my capacity to carry goods is not."
-                  },
-                  {
-                    "text": "Home saccharine home."
-                  },
-                  {
-                    "text": "If customers, then trade. Else, leave."
-                  },
-                  {
-                    "text": "Attention, humans. I have returned with objects of arbitrary value."
-                  },
-                  {
-                    "text": "Grahm should come here sometime. I will tell him."
-                  },
-                  {
-                    "text": "Assessing unfamiliar organic behavior."
-                  },
-                  {
-                    "text": "Appropriate response generated."
-                  },
-                  {
-                    "text": "Hey! How's it going? This weather sure is happening."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "label": "Emerson 005 RegretToInform",
+            "label": "With Emerson: Regret To Inform",
             "questFormId": "0057235C",
             "questEdid": "COMP_Conversation_Astronaut_Emerson_005_RegretToInform",
             "topics": [
@@ -18341,7 +18258,7 @@
             ]
           },
           {
-            "label": "Grahm",
+            "label": "With Grahm",
             "questFormId": "00557695",
             "questEdid": "COMP_Dialogue_Astronaut_Grahm",
             "topics": [
@@ -18507,7 +18424,7 @@
             ]
           },
           {
-            "label": "Athena 017 Optional",
+            "label": "With Athena: Optional",
             "questFormId": "00574621",
             "questEdid": "COMP_Conversation_Astronaut_Athena_017_Optional",
             "topics": [
@@ -18659,83 +18576,7 @@
             ]
           },
           {
-            "label": "Emerson 020 Vendor CUT",
-            "questFormId": "00574622",
-            "questEdid": "COMP_Conversation_Astronaut_Emerson_020_Vendor_CUT",
-            "topics": [
-              {
-                "prompt": "",
-                "lines": [
-                  {
-                    "text": "Don't mind me... not here to cause any trouble."
-                  },
-                  {
-                    "text": "Hard to sleep at night sometimes, but not because of regrets. It's because of the ants."
-                  },
-                  {
-                    "text": "Best to look on the bright side. Unless that side is a nuke blast. Don't look at those."
-                  },
-                  {
-                    "text": "Not looking for a fight, friends."
-                  },
-                  {
-                    "text": "World doesn't need any more angry robots, that's for sure."
-                  }
-                ]
-              },
-              {
-                "prompt": "",
-                "lines": [
-                  {
-                    "text": "Not trying to start anything, just wanted to stop by..."
-                  },
-                  {
-                    "text": "Just wanted to see how you folks were doing, that's all."
-                  },
-                  {
-                    "text": "I was in the neighborhood, so to speak..."
-                  },
-                  {
-                    "text": "Picked up some things while I was out... since you've got dibs, well, I brought them by."
-                  },
-                  {
-                    "text": "I'm glad we've set all that stuff behind us. It's good to move on, right?"
-                  },
-                  {
-                    "text": "Could always be worse, always... probably, anyway."
-                  },
-                  {
-                    "text": "Just a friendly visit from your old pal, Emerson..."
-                  }
-                ]
-              },
-              {
-                "prompt": "",
-                "lines": [
-                  {
-                    "text": "Not trying to start anything, just wanted to stop by..."
-                  },
-                  {
-                    "text": "Just wanted to see how you folks were doing, that's all."
-                  },
-                  {
-                    "text": "I was in the neighborhood, so to speak..."
-                  },
-                  {
-                    "text": "Picked up some things while I was out... since you've got dibs, well, I brought them by."
-                  },
-                  {
-                    "text": "I'm glad we've set all that stuff behind us. It's good to move on, right?"
-                  },
-                  {
-                    "text": "Could always be worse, always... probably, anyway."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "label": "Emerson 011 Scared",
+            "label": "With Emerson: Scared",
             "questFormId": "0057235B",
             "questEdid": "COMP_Conversation_Astronaut_Emerson_011_Scared",
             "topics": [
@@ -18854,7 +18695,7 @@
             ]
           },
           {
-            "label": "Emerson 017 Optional",
+            "label": "With Emerson: Optional",
             "questFormId": "00574623",
             "questEdid": "COMP_Conversation_Astronaut_Emerson_017_Optional",
             "topics": [
@@ -18917,6 +18758,188 @@
                   {
                     "text": "You did... so much for Sofia.",
                     "note": "Grateful, but you're too proud to say \"thank you."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "With Athena: Vendor (cut - not in the game)",
+            "questFormId": "00574624",
+            "questEdid": "COMP_Conversation_Astronaut_Athena_020_Vendor_CUT",
+            "topics": [
+              {
+                "prompt": "",
+                "lines": [
+                  {
+                    "text": "Entered home space. Success."
+                  },
+                  {
+                    "text": "Running: adventure routines!"
+                  },
+                  {
+                    "text": "Have a day."
+                  },
+                  {
+                    "text": "Input overload. Processing... processing. Formality selected: Hello."
+                  },
+                  {
+                    "text": "I have more than zero items for trade. Appealing, correct?"
+                  }
+                ]
+              },
+              {
+                "prompt": "",
+                "lines": [
+                  {
+                    "text": "Identifying: Human. Incrementing human count. Done."
+                  },
+                  {
+                    "text": "I have already collected this data. Adding new data to additional storage structures. Redundant. Accepted."
+                  },
+                  {
+                    "text": "Detecting inaudible lines of communication. Affirmative. Returning transmissions."
+                  },
+                  {
+                    "text": "Inside private spaces, collecting items is not permitted."
+                  },
+                  {
+                    "text": "Restarting human-facing speech routines..."
+                  },
+                  {
+                    "text": "These homespaces that you all have built are insecure, unstable, and potentially hazardous. However, they are... unique."
+                  },
+                  {
+                    "text": "This object has not been catalogued. Scanning. Storing. Interesting... but why so small?"
+                  },
+                  {
+                    "text": "I seek the turtle for Sofia, do not worry. I can identify it by the scutes."
+                  },
+                  {
+                    "text": "I spend caps on power sources. It is my vice. By vice I mean, I need it to continue. Surely that is a vice."
+                  },
+                  {
+                    "text": "Fact: Not all robots respond positively to other robots."
+                  },
+                  {
+                    "text": "I noted a small creature with enlarged ears on the way here. It did not respond to my query. I am certain that it heard me."
+                  },
+                  {
+                    "text": "Fact: Rain does not damage this model of Assaultron. All U.S.S.A. robotics should be suitable for intense space or weather phenomena."
+                  },
+                  {
+                    "text": "Tree permutations are varied, countless. Endless in number. In complexity, there is infinite. In infinite, there is thought."
+                  },
+                  {
+                    "text": "Comment... overload existing function parameters to accommodate new situation. Commit."
+                  },
+                  {
+                    "text": "Bird detected. Duplicated bird. Bird count will not be incremented."
+                  }
+                ]
+              },
+              {
+                "prompt": "",
+                "lines": [
+                  {
+                    "text": "The world is endless. But my capacity to carry goods is not."
+                  },
+                  {
+                    "text": "Home saccharine home."
+                  },
+                  {
+                    "text": "If customers, then trade. Else, leave."
+                  },
+                  {
+                    "text": "Attention, humans. I have returned with objects of arbitrary value."
+                  },
+                  {
+                    "text": "Grahm should come here sometime. I will tell him."
+                  },
+                  {
+                    "text": "Assessing unfamiliar organic behavior."
+                  },
+                  {
+                    "text": "Appropriate response generated."
+                  },
+                  {
+                    "text": "Hey! How's it going? This weather sure is happening."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "With Emerson: Vendor (cut - not in the game)",
+            "questFormId": "00574622",
+            "questEdid": "COMP_Conversation_Astronaut_Emerson_020_Vendor_CUT",
+            "topics": [
+              {
+                "prompt": "",
+                "lines": [
+                  {
+                    "text": "Don't mind me... not here to cause any trouble."
+                  },
+                  {
+                    "text": "Hard to sleep at night sometimes, but not because of regrets. It's because of the ants."
+                  },
+                  {
+                    "text": "Best to look on the bright side. Unless that side is a nuke blast. Don't look at those."
+                  },
+                  {
+                    "text": "Not looking for a fight, friends."
+                  },
+                  {
+                    "text": "World doesn't need any more angry robots, that's for sure."
+                  }
+                ]
+              },
+              {
+                "prompt": "",
+                "lines": [
+                  {
+                    "text": "Not trying to start anything, just wanted to stop by..."
+                  },
+                  {
+                    "text": "Just wanted to see how you folks were doing, that's all."
+                  },
+                  {
+                    "text": "I was in the neighborhood, so to speak..."
+                  },
+                  {
+                    "text": "Picked up some things while I was out... since you've got dibs, well, I brought them by."
+                  },
+                  {
+                    "text": "I'm glad we've set all that stuff behind us. It's good to move on, right?"
+                  },
+                  {
+                    "text": "Could always be worse, always... probably, anyway."
+                  },
+                  {
+                    "text": "Just a friendly visit from your old pal, Emerson..."
+                  }
+                ]
+              },
+              {
+                "prompt": "",
+                "lines": [
+                  {
+                    "text": "Not trying to start anything, just wanted to stop by..."
+                  },
+                  {
+                    "text": "Just wanted to see how you folks were doing, that's all."
+                  },
+                  {
+                    "text": "I was in the neighborhood, so to speak..."
+                  },
+                  {
+                    "text": "Picked up some things while I was out... since you've got dibs, well, I brought them by."
+                  },
+                  {
+                    "text": "I'm glad we've set all that stuff behind us. It's good to move on, right?"
+                  },
+                  {
+                    "text": "Could always be worse, always... probably, anyway."
                   }
                 ]
               }
@@ -19054,7 +19077,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_inspector_daphne_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_inspector_daphne.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_inspector_daphne_c1.avif",
         "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_inspector_daphne_c2.avif"
@@ -19063,12 +19086,32 @@
       "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
-        "buffName": "Inspector's Charm",
+        "buffName": "",
         "lines": [
-          "Better chance to find more caps or canned food when Searching a container"
+          "Daytime - Daphne's Charm: Your luck increased by 2 and you hear directional audio near Magazines.; Lasts 30 minutes",
+          "Night-time - Inspector's Charm: Perception increased by 1. Better chance to find more caps and canned food.; 25% more caps in caps stashes; Lasts 30 minutes"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "Daytime",
+            "name": "Daphne's Charm",
+            "lines": [
+              "Your luck increased by 2 and you hear directional audio near Magazines.",
+              "Lasts 30 minutes"
+            ]
+          },
+          {
+            "when": "Night-time",
+            "name": "Inspector's Charm",
+            "lines": [
+              "Perception increased by 1. Better chance to find more caps and canned food.",
+              "25% more caps in caps stashes",
+              "Lasts 30 minutes"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 108,
@@ -20738,6 +20781,81 @@
                 "chance": 33.333
               },
               {
+                "name": "Blamco Brand Mac and Cheese",
+                "formId": "0002FBE4",
+                "chance": 4.762
+              },
+              {
+                "name": "Bubblegum",
+                "formId": "000330F6",
+                "chance": 4.762
+              },
+              {
+                "name": "Cotton Candy Bites",
+                "formId": "00113377",
+                "chance": 4.762
+              },
+              {
+                "name": "Cram",
+                "formId": "000330EE",
+                "chance": 4.762
+              },
+              {
+                "name": "Dandy Boy Apples",
+                "formId": "0002FBF7",
+                "chance": 4.762
+              },
+              {
+                "name": "Fancy Lads Snack Cakes",
+                "formId": "000330B4",
+                "chance": 4.762
+              },
+              {
+                "name": "Funnel Cake",
+                "formId": "00113378",
+                "chance": 4.762
+              },
+              {
+                "name": "InstaMash",
+                "formId": "000366B9",
+                "chance": 4.762
+              },
+              {
+                "name": "Noodle Cup",
+                "formId": "00017C73",
+                "chance": 4.762
+              },
+              {
+                "name": "Pork n' Beans",
+                "formId": "000330F0",
+                "chance": 4.762
+              },
+              {
+                "name": "Potato Crisps",
+                "formId": "000330F1",
+                "chance": 4.762
+              },
+              {
+                "name": "Salisbury Steak",
+                "formId": "000366BA",
+                "chance": 4.762
+              },
+              {
+                "name": "Sugar Bombs",
+                "formId": "000330F2",
+                "chance": 4.762
+              },
+              {
+                "name": "Yum Yum Deviled Eggs",
+                "formId": "000366BD",
+                "chance": 4.762
+              }
+            ]
+          },
+          {
+            "label": "Magazines",
+            "drops": [
+              {
                 "name": "Grognak the Barbarian 1",
                 "formId": "004303D0",
                 "chance": 6.667
@@ -20811,76 +20929,6 @@
                 "name": "Unstoppables 5",
                 "formId": "00432D31",
                 "chance": 6.667
-              },
-              {
-                "name": "Blamco Brand Mac and Cheese",
-                "formId": "0002FBE4",
-                "chance": 4.762
-              },
-              {
-                "name": "Bubblegum",
-                "formId": "000330F6",
-                "chance": 4.762
-              },
-              {
-                "name": "Cotton Candy Bites",
-                "formId": "00113377",
-                "chance": 4.762
-              },
-              {
-                "name": "Cram",
-                "formId": "000330EE",
-                "chance": 4.762
-              },
-              {
-                "name": "Dandy Boy Apples",
-                "formId": "0002FBF7",
-                "chance": 4.762
-              },
-              {
-                "name": "Fancy Lads Snack Cakes",
-                "formId": "000330B4",
-                "chance": 4.762
-              },
-              {
-                "name": "Funnel Cake",
-                "formId": "00113378",
-                "chance": 4.762
-              },
-              {
-                "name": "InstaMash",
-                "formId": "000366B9",
-                "chance": 4.762
-              },
-              {
-                "name": "Noodle Cup",
-                "formId": "00017C73",
-                "chance": 4.762
-              },
-              {
-                "name": "Pork n' Beans",
-                "formId": "000330F0",
-                "chance": 4.762
-              },
-              {
-                "name": "Potato Crisps",
-                "formId": "000330F1",
-                "chance": 4.762
-              },
-              {
-                "name": "Salisbury Steak",
-                "formId": "000366BA",
-                "chance": 4.762
-              },
-              {
-                "name": "Sugar Bombs",
-                "formId": "000330F2",
-                "chance": 4.762
-              },
-              {
-                "name": "Yum Yum Deviled Eggs",
-                "formId": "000366BD",
-                "chance": 4.762
               }
             ]
           },
@@ -21285,10 +21333,25 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "",
-        "lines": [],
-        "hasBuff": false,
-        "romanceable": false
+        "buffName": "Tune-Up",
+        "lines": [
+          "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+          "Lasts 30 minutes",
+          "Once a day"
+        ],
+        "hasBuff": true,
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Tune-Up",
+            "lines": [
+              "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+              "Lasts 30 minutes",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 61,
@@ -24160,6 +24223,11 @@
                 "chance": 100.0
               },
               {
+                "name": "Baseball Bat Heated Coil Mod",
+                "formId": "00113F4F",
+                "chance": 100.0
+              },
+              {
                 "name": "Baseball Bat Rocket Mod",
                 "formId": "00113F47",
                 "chance": 100.0
@@ -24167,6 +24235,16 @@
               {
                 "name": "Baseball Bat Searing Puncturing Rocket Mod",
                 "formId": "00113F4C",
+                "chance": 100.0
+              },
+              {
+                "name": "Chainsaw Flamer",
+                "formId": "003986EB",
+                "chance": 100.0
+              },
+              {
+                "name": "Chainsaw Long Bow Bar",
+                "formId": "003986E9",
                 "chance": 100.0
               },
               {
@@ -24200,8 +24278,23 @@
                 "chance": 100.0
               },
               {
+                "name": "Hatchet Electro Fusion",
+                "formId": "00342557",
+                "chance": 100.0
+              },
+              {
+                "name": "Heating Coil Power Fist Mod",
+                "formId": "00152184",
+                "chance": 100.0
+              },
+              {
                 "name": "Heavy Sharp Rocket Sledgehammer Mod",
                 "formId": "00113FF9",
+                "chance": 100.0
+              },
+              {
+                "name": "Pitchfork Flamer",
+                "formId": "000546AB",
                 "chance": 100.0
               },
               {
@@ -24230,6 +24323,11 @@
                 "chance": 100.0
               },
               {
+                "name": "Ski Sword Skate Blade",
+                "formId": "0034254C",
+                "chance": 100.0
+              },
+              {
                 "name": "Spiked Rocket Heavy Sledgehammer Mod",
                 "formId": "00113FFC",
                 "chance": 100.0
@@ -24238,6 +24336,46 @@
                 "name": "Spiked Walking Cane Mod",
                 "formId": "00185D13",
                 "chance": 100.0
+              },
+              {
+                "name": "Single Action Revolver Forceful Grip",
+                "formId": "00223782",
+                "chance": 1.818
+              },
+              {
+                "name": "Leather Girded Arm Mod",
+                "formId": "00182E8E",
+                "chance": 1.25
+              },
+              {
+                "name": "Leather Girded Leg Mod",
+                "formId": "00182E92",
+                "chance": 1.25
+              },
+              {
+                "name": "Leather Girded Torso Mod",
+                "formId": "00182E96",
+                "chance": 1.25
+              },
+              {
+                "name": "Leather Treated Arm Mod",
+                "formId": "00182E8F",
+                "chance": 1.25
+              },
+              {
+                "name": "Leather Treated Leg Mod",
+                "formId": "00182E93",
+                "chance": 1.25
+              },
+              {
+                "name": "Leather Treated Torso Mod",
+                "formId": "00182E97",
+                "chance": 1.25
+              },
+              {
+                "name": "Raider Asbestos Torso Mod",
+                "formId": "00245AD5",
+                "chance": 1.25
               },
               {
                 "name": "Raider Braced Limb Mod",
@@ -24252,6 +24390,11 @@
               {
                 "name": "Raider Cushioned Limb Mod",
                 "formId": "00195893",
+                "chance": 1.25
+              },
+              {
+                "name": "Raider Lead Lined Torso Mod",
+                "formId": "001958B1",
                 "chance": 1.25
               },
               {
@@ -24358,846 +24501,6 @@
                 "name": "Marine Weighted Limb Mod",
                 "formId": "00110987",
                 "chance": 0.975
-              },
-              {
-                "name": "Marine Braced Limb Mod",
-                "formId": "00110985",
-                "chance": 0.43
-              },
-              {
-                "name": "Marine Brawling Limb Mod",
-                "formId": "00110986",
-                "chance": 0.43
-              },
-              {
-                "name": "Marine Cushioned Limb Mod",
-                "formId": "0011098B",
-                "chance": 0.43
-              },
-              {
-                "name": "Marine Muffled Limb Mod",
-                "formId": "00110982",
-                "chance": 0.43
-              },
-              {
-                "name": "Marine Stabilized Limb Mod",
-                "formId": "00110989",
-                "chance": 0.43
-              },
-              {
-                "name": "Marine Strengthened Limb Mod",
-                "formId": "00110983",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Aerodynamic Limb Mod",
-                "formId": "0051C6C2",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Alloyed Arm Mod",
-                "formId": "00508D94",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Alloyed Leg Mod",
-                "formId": "00508D9E",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Alloyed Torso Mod",
-                "formId": "00508DA2",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor BioCommMesh Torso Mod",
-                "formId": "0051C6CF",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Custom Fitted Limb Mod",
-                "formId": "0051C6C5",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Dense Torso Mod",
-                "formId": "0051C6C8",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Pneumatic Torso Mod",
-                "formId": "0051C6CC",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Polished Arm Mod",
-                "formId": "0051C6B5",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Polished Leg Mod",
-                "formId": "00508D9F",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Polished Torso Mod",
-                "formId": "00523EEF",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Shadowed Arm Mod",
-                "formId": "0051C6B4",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Shadowed Leg Mod",
-                "formId": "0051C6B8",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Shadowed Torso Mod",
-                "formId": "0051C6D0",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Sleek Limb Mod",
-                "formId": "0051C6C6",
-                "chance": 0.43
-              },
-              {
-                "name": "Robot Armor Weighted Limb Mod",
-                "formId": "0051C6C1",
-                "chance": 0.43
-              },
-              {
-                "name": "Combat Polymer Arm Mod",
-                "formId": "00184DD0",
-                "chance": 0.269
-              },
-              {
-                "name": "Combat Polymer Leg Mod",
-                "formId": "00184DD4",
-                "chance": 0.269
-              },
-              {
-                "name": "Combat Polymer Torso Mod",
-                "formId": "00184DD8",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Amor Brawling Limb Mod",
-                "formId": "0051C6C0",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Braced Limb Mod",
-                "formId": "0051C6BF",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Cushioned Limb Mod",
-                "formId": "0051C6C4",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Enameled Arm Mod",
-                "formId": "00508D93",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Enameled Leg Mod",
-                "formId": "00508D9D",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Enameled Torso Mod",
-                "formId": "00508DA1",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Muffled Limb Mod",
-                "formId": "0051C6BC",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Stabilized Limb Mod",
-                "formId": "0051C6C3",
-                "chance": 0.269
-              },
-              {
-                "name": "Robot Armor Strengthened Limb Mod",
-                "formId": "0051C6BD",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper BioCommMesh Torso Mod",
-                "formId": "00110901",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper Buttressed Arm Mod",
-                "formId": "001108E5",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper Buttressed Leg Mod",
-                "formId": "001108E9",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper Buttressed Torso Mod",
-                "formId": "00110906",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper Pneumatic Torso Mod",
-                "formId": "001108FE",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper Sleek Limb Mod",
-                "formId": "001108F8",
-                "chance": 0.269
-              },
-              {
-                "name": "Trapper Weighted Limb Mod",
-                "formId": "001108F3",
-                "chance": 0.269
-              },
-              {
-                "name": "Baseball Bat Heated Rocket Mod",
-                "formId": "00113F49",
-                "chance": 0.177
-              },
-              {
-                "name": "Baseball Bat Puncturing Rocket Mod",
-                "formId": "00113F4B",
-                "chance": 0.177
-              },
-              {
-                "name": "Sharp Knuckles Mod",
-                "formId": "00150748",
-                "chance": 0.177
-              },
-              {
-                "name": "Baseball Bat Barbed Mod",
-                "formId": "00184A28",
-                "chance": 0.167
-              },
-              {
-                "name": "Baton Electrified Mod",
-                "formId": "00185D1C",
-                "chance": 0.167
-              },
-              {
-                "name": "Board Puncturing Mod",
-                "formId": "00027F9A",
-                "chance": 0.167
-              },
-              {
-                "name": "Boxing Glove Spiked Mod",
-                "formId": "00187A24",
-                "chance": 0.167
-              },
-              {
-                "name": "Heavy Pipe Wrench Mod",
-                "formId": "000C73FA",
-                "chance": 0.167
-              },
-              {
-                "name": "Hooked Pipe Wrench Mod",
-                "formId": "00187821",
-                "chance": 0.167
-              },
-              {
-                "name": "Meat Hook Extra Hooks Mod",
-                "formId": "00111738",
-                "chance": 0.167
-              },
-              {
-                "name": "Serrated Blade Knife Mod",
-                "formId": "00187A0C",
-                "chance": 0.167
-              },
-              {
-                "name": "Serrated Blade Machete Mod",
-                "formId": "00187851",
-                "chance": 0.167
-              },
-              {
-                "name": "Sharp Rolling Pin Mod",
-                "formId": "0014941F",
-                "chance": 0.167
-              },
-              {
-                "name": "Sharp Tire Iron Mod",
-                "formId": "0018781A",
-                "chance": 0.167
-              },
-              {
-                "name": "Spiked Knuckles Mod",
-                "formId": "001362C7",
-                "chance": 0.167
-              },
-              {
-                "name": "Spiked Pool Cue Mod",
-                "formId": "00000E4B",
-                "chance": 0.167
-              },
-              {
-                "name": "Harpoon Gun Barbed Harpoons Mod",
-                "formId": "00111586",
-                "chance": 0.158
-              },
-              {
-                "name": "Harpoon Gun Flechettes Mod",
-                "formId": "00111588",
-                "chance": 0.158
-              },
-              {
-                "name": "Baseball Bat Sharp Mod",
-                "formId": "00184A2B",
-                "chance": 0.151
-              },
-              {
-                "name": "Baseball Bat Spiked Rocket Mod",
-                "formId": "00113F4A",
-                "chance": 0.151
-              },
-              {
-                "name": "Death Tambo Barbed Mod",
-                "formId": "009136B2",
-                "chance": 0.151
-              },
-              {
-                "name": "Death Tambo Sharp Mod",
-                "formId": "009136B3",
-                "chance": 0.151
-              },
-              {
-                "name": "Puncturing Knuckles Mod",
-                "formId": "00150747",
-                "chance": 0.151
-              },
-              {
-                "name": "Stealth Blade Knife Mod",
-                "formId": "00187A0D",
-                "chance": 0.151
-              },
-              {
-                "name": "Combat Cushioned Limb Mod",
-                "formId": "00194456",
-                "chance": 0.135
-              },
-              {
-                "name": "Combat Muffled Limb Mod",
-                "formId": "00194450",
-                "chance": 0.135
-              },
-              {
-                "name": "Combat Strengthened Limb Mod",
-                "formId": "00194453",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Aerodynamic Limb Mod",
-                "formId": "00245BD1",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Alloyed Arm Mod",
-                "formId": "00183FF6",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Alloyed Leg Mod",
-                "formId": "00183FFC",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Alloyed Torso Mod",
-                "formId": "00184002",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Custom Fitted Limb Mod",
-                "formId": "00245B7B",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Dense Torso Mod",
-                "formId": "00245B08",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Enameled Arm Mod",
-                "formId": "00183FF4",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Enameled Leg Mod",
-                "formId": "00183FFA",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Enameled Torso Mod",
-                "formId": "00184000",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Muffled Limb Mod",
-                "formId": "001940B4",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Shadowed Arm Mod",
-                "formId": "00183FF5",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Shadowed Leg Mod",
-                "formId": "00183FFB",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Shadowed Torso Mod",
-                "formId": "00184001",
-                "chance": 0.135
-              },
-              {
-                "name": "Metal Armor Stabilized Limb Mod",
-                "formId": "00245BB7",
-                "chance": 0.135
-              },
-              {
-                "name": "Raider BioCommMesh Torso Mod",
-                "formId": "001958C8",
-                "chance": 0.135
-              },
-              {
-                "name": "Raider Pneumatic Torso Mod",
-                "formId": "00245AF1",
-                "chance": 0.135
-              },
-              {
-                "name": "Raider Sleek Limb Mod",
-                "formId": "00245BE2",
-                "chance": 0.135
-              },
-              {
-                "name": "Raider Weighted Limb Mod",
-                "formId": "00245BAB",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Braced Limb Mod",
-                "formId": "001108F1",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Brawling Limb Mod",
-                "formId": "001108F2",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Cushioned Limb Mod",
-                "formId": "001108F6",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Muffled Limb Mod",
-                "formId": "001108EE",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Stabilized Limb Mod",
-                "formId": "001108F5",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Strengthened Limb Mod",
-                "formId": "001108EF",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Tempered Arm Mod",
-                "formId": "001108E3",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Tempered Leg Mod",
-                "formId": "001108E7",
-                "chance": 0.135
-              },
-              {
-                "name": "Trapper Tempered Torso Mod",
-                "formId": "00110904",
-                "chance": 0.135
-              },
-              {
-                "name": "Combat BioCommMesh Torso Mod",
-                "formId": "00194459",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Custom Fitted Limb Mod",
-                "formId": "00245B79",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Dense Torso Mod",
-                "formId": "00245B05",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Pneumatic Torso Mod",
-                "formId": "00245AED",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Shadowed Arm Mod",
-                "formId": "00184DCE",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Shadowed Leg Mod",
-                "formId": "00184DD2",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Shadowed Torso Mod",
-                "formId": "00184DD6",
-                "chance": 0.134
-              },
-              {
-                "name": "Combat Sleek Limb Mod",
-                "formId": "00245BDF",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor BioCommMesh Torso Mod",
-                "formId": "001940BD",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Braced Limb Mod",
-                "formId": "001940B9",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Brawling Limb Mod",
-                "formId": "00245B91",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Cushioned Limb Mod",
-                "formId": "001940BA",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Pneumatic Torso Mod",
-                "formId": "00245AF0",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Polished Arm Mod",
-                "formId": "00183FF7",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Polished Leg Mod",
-                "formId": "00183FFD",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Polished Torso Mod",
-                "formId": "00184003",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Sleek Limb Mod",
-                "formId": "00245BE1",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Strengthened Limb Mod",
-                "formId": "001940B7",
-                "chance": 0.134
-              },
-              {
-                "name": "Metal Armor Weighted Limb Mod",
-                "formId": "00245BAA",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Aerodynamic Limb Mod",
-                "formId": "00245BD2",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Buttressed Arm Mod",
-                "formId": "001946E0",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Buttressed Leg Mod",
-                "formId": "001946E4",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Buttressed Torso Mod",
-                "formId": "001946E8",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Custom Fitted Limb Mod",
-                "formId": "00245B7C",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Dense Torso Mod",
-                "formId": "00245B09",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Hardened Arm Mod",
-                "formId": "001946DF",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Hardened Leg Mod",
-                "formId": "001946E3",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Hardened Torso Mod",
-                "formId": "001946E7",
-                "chance": 0.134
-              },
-              {
-                "name": "Raider Muffled Limb Mod",
-                "formId": "00195898",
-                "chance": 0.134
-              },
-              {
-                "name": "Trapper Aerodynamic Limb Mod",
-                "formId": "001108F4",
-                "chance": 0.134
-              },
-              {
-                "name": "Trapper Custom Fitted Limb Mod",
-                "formId": "001108F7",
-                "chance": 0.134
-              },
-              {
-                "name": "Trapper Dense Torso Mod",
-                "formId": "001108FA",
-                "chance": 0.134
-              },
-              {
-                "name": "Trapper Hardened Arm Mod",
-                "formId": "001108E4",
-                "chance": 0.134
-              },
-              {
-                "name": "Trapper Hardened Leg Mod",
-                "formId": "001108E8",
-                "chance": 0.134
-              },
-              {
-                "name": "Trapper Hardened Torso Mod",
-                "formId": "00110905",
-                "chance": 0.134
-              },
-              {
-                "name": "Baseball Bat Sharp Rocket Mod",
-                "formId": "00113F48",
-                "chance": 0.131
-              },
-              {
-                "name": "Heavy Rocket Sledgehammer Mod",
-                "formId": "00113FF8",
-                "chance": 0.131
-              },
-              {
-                "name": "Sharp Heavy Sledgehammer Mod",
-                "formId": "00113FF7",
-                "chance": 0.131
-              },
-              {
-                "name": "Baseball Bat Chain-Wrapped Mod",
-                "formId": "00184A29",
-                "chance": 0.048
-              },
-              {
-                "name": "Baseball Bat Sharp Mod",
-                "formId": "00184A2C",
-                "chance": 0.048
-              },
-              {
-                "name": "Baseball Bat Spiked Mod",
-                "formId": "00184A2A",
-                "chance": 0.048
-              },
-              {
-                "name": "Board Sharp Mod",
-                "formId": "00027F9B",
-                "chance": 0.048
-              },
-              {
-                "name": "Boxing Glove Puncturing Mod",
-                "formId": "00187A22",
-                "chance": 0.048
-              },
-              {
-                "name": "Extra Heavy Pipe Wrench Mod",
-                "formId": "000C73F9",
-                "chance": 0.048
-              },
-              {
-                "name": "Heavy Sledgehammer Mod",
-                "formId": "000483E4",
-                "chance": 0.048
-              },
-              {
-                "name": "Puncturing Pipe Wrench Mod",
-                "formId": "00187824",
-                "chance": 0.048
-              },
-              {
-                "name": "Puncturing Sledgehammer Mod",
-                "formId": "000483EA",
-                "chance": 0.048
-              },
-              {
-                "name": "Sharp Knuckles Mod",
-                "formId": "00150746",
-                "chance": 0.048
-              },
-              {
-                "name": "Sharp Pool Cue Mod",
-                "formId": "00187829",
-                "chance": 0.048
-              },
-              {
-                "name": "Spiked Rolling Pin Mod",
-                "formId": "00185D10",
-                "chance": 0.048
-              },
-              {
-                "name": "zzzmiscmod DLC04 mod Revolver Scope Short Scope Base",
-                "formId": "005282F1",
-                "chance": 0.04
-              }
-            ]
-          },
-          {
-            "label": "Materials & Junk",
-            "drops": [
-              {
-                "name": "Baseball Bat Heated Coil Mod",
-                "formId": "00113F4F",
-                "chance": 100.0
-              },
-              {
-                "name": "Bulk Ballistic Fiber",
-                "formId": "003CF08F",
-                "chance": 100.0
-              },
-              {
-                "name": "Bulk Circuits",
-                "formId": "003CF098",
-                "chance": 100.0
-              },
-              {
-                "name": "Bulk Crystal Shards",
-                "formId": "003CF09F",
-                "chance": 100.0
-              },
-              {
-                "name": "Bulk Fiber Optics",
-                "formId": "003CF0A4",
-                "chance": 100.0
-              },
-              {
-                "name": "Chainsaw Flamer",
-                "formId": "003986EB",
-                "chance": 100.0
-              },
-              {
-                "name": "Chainsaw Long Bow Bar",
-                "formId": "003986E9",
-                "chance": 100.0
-              },
-              {
-                "name": "Hatchet Electro Fusion",
-                "formId": "00342557",
-                "chance": 100.0
-              },
-              {
-                "name": "Heating Coil Power Fist Mod",
-                "formId": "00152184",
-                "chance": 100.0
-              },
-              {
-                "name": "Pitchfork Flamer",
-                "formId": "000546AB",
-                "chance": 100.0
-              },
-              {
-                "name": "Ski Sword Skate Blade",
-                "formId": "0034254C",
-                "chance": 100.0
-              },
-              {
-                "name": "Unrefined Gunpowder",
-                "formId": "000130A1",
-                "chance": 6.667
-              },
-              {
-                "name": "Single Action Revolver Forceful Grip",
-                "formId": "00223782",
-                "chance": 1.818
-              },
-              {
-                "name": "Leather Girded Arm Mod",
-                "formId": "00182E8E",
-                "chance": 1.25
-              },
-              {
-                "name": "Leather Girded Leg Mod",
-                "formId": "00182E92",
-                "chance": 1.25
-              },
-              {
-                "name": "Leather Girded Torso Mod",
-                "formId": "00182E96",
-                "chance": 1.25
-              },
-              {
-                "name": "Leather Treated Arm Mod",
-                "formId": "00182E8F",
-                "chance": 1.25
-              },
-              {
-                "name": "Leather Treated Leg Mod",
-                "formId": "00182E93",
-                "chance": 1.25
-              },
-              {
-                "name": "Leather Treated Torso Mod",
-                "formId": "00182E97",
-                "chance": 1.25
-              },
-              {
-                "name": "Raider Asbestos Torso Mod",
-                "formId": "00245AD5",
-                "chance": 1.25
-              },
-              {
-                "name": "Raider Lead Lined Torso Mod",
-                "formId": "001958B1",
-                "chance": 1.25
               },
               {
                 "name": "Syringer Glow Reflex Sight",
@@ -25310,6 +24613,21 @@
                 "chance": 0.43
               },
               {
+                "name": "Marine Braced Limb Mod",
+                "formId": "00110985",
+                "chance": 0.43
+              },
+              {
+                "name": "Marine Brawling Limb Mod",
+                "formId": "00110986",
+                "chance": 0.43
+              },
+              {
+                "name": "Marine Cushioned Limb Mod",
+                "formId": "0011098B",
+                "chance": 0.43
+              },
+              {
                 "name": "Marine Lead Lined Limb Mod",
                 "formId": "00110984",
                 "chance": 0.43
@@ -25330,6 +24648,21 @@
                 "chance": 0.43
               },
               {
+                "name": "Marine Muffled Limb Mod",
+                "formId": "00110982",
+                "chance": 0.43
+              },
+              {
+                "name": "Marine Stabilized Limb Mod",
+                "formId": "00110989",
+                "chance": 0.43
+              },
+              {
+                "name": "Marine Strengthened Limb Mod",
+                "formId": "00110983",
+                "chance": 0.43
+              },
+              {
                 "name": "Marine Torso Hardened",
                 "formId": "00508D8F",
                 "chance": 0.43
@@ -25337,6 +24670,86 @@
               {
                 "name": "Marine Torso Tempered",
                 "formId": "00508D8E",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Aerodynamic Limb Mod",
+                "formId": "0051C6C2",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Alloyed Arm Mod",
+                "formId": "00508D94",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Alloyed Leg Mod",
+                "formId": "00508D9E",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Alloyed Torso Mod",
+                "formId": "00508DA2",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor BioCommMesh Torso Mod",
+                "formId": "0051C6CF",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Custom Fitted Limb Mod",
+                "formId": "0051C6C5",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Dense Torso Mod",
+                "formId": "0051C6C8",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Pneumatic Torso Mod",
+                "formId": "0051C6CC",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Polished Arm Mod",
+                "formId": "0051C6B5",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Polished Leg Mod",
+                "formId": "00508D9F",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Polished Torso Mod",
+                "formId": "00523EEF",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Shadowed Arm Mod",
+                "formId": "0051C6B4",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Shadowed Leg Mod",
+                "formId": "0051C6B8",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Shadowed Torso Mod",
+                "formId": "0051C6D0",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Sleek Limb Mod",
+                "formId": "0051C6C6",
+                "chance": 0.43
+              },
+              {
+                "name": "Robot Armor Weighted Limb Mod",
+                "formId": "0051C6C1",
                 "chance": 0.43
               },
               {
@@ -25350,8 +24763,103 @@
                 "chance": 0.3
               },
               {
+                "name": "Combat Polymer Arm Mod",
+                "formId": "00184DD0",
+                "chance": 0.269
+              },
+              {
+                "name": "Combat Polymer Leg Mod",
+                "formId": "00184DD4",
+                "chance": 0.269
+              },
+              {
+                "name": "Combat Polymer Torso Mod",
+                "formId": "00184DD8",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Amor Brawling Limb Mod",
+                "formId": "0051C6C0",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Braced Limb Mod",
+                "formId": "0051C6BF",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Cushioned Limb Mod",
+                "formId": "0051C6C4",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Enameled Arm Mod",
+                "formId": "00508D93",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Enameled Leg Mod",
+                "formId": "00508D9D",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Enameled Torso Mod",
+                "formId": "00508DA1",
+                "chance": 0.269
+              },
+              {
                 "name": "Robot Armor Lead Lined Limb Mod",
                 "formId": "0051C6BE",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Muffled Limb Mod",
+                "formId": "0051C6BC",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Stabilized Limb Mod",
+                "formId": "0051C6C3",
+                "chance": 0.269
+              },
+              {
+                "name": "Robot Armor Strengthened Limb Mod",
+                "formId": "0051C6BD",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper BioCommMesh Torso Mod",
+                "formId": "00110901",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper Buttressed Arm Mod",
+                "formId": "001108E5",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper Buttressed Leg Mod",
+                "formId": "001108E9",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper Buttressed Torso Mod",
+                "formId": "00110906",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper Pneumatic Torso Mod",
+                "formId": "001108FE",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper Sleek Limb Mod",
+                "formId": "001108F8",
+                "chance": 0.269
+              },
+              {
+                "name": "Trapper Weighted Limb Mod",
+                "formId": "001108F3",
                 "chance": 0.269
               },
               {
@@ -25410,13 +24918,93 @@
                 "chance": 0.177
               },
               {
+                "name": "Baseball Bat Heated Rocket Mod",
+                "formId": "00113F49",
+                "chance": 0.177
+              },
+              {
+                "name": "Baseball Bat Puncturing Rocket Mod",
+                "formId": "00113F4B",
+                "chance": 0.177
+              },
+              {
+                "name": "Sharp Knuckles Mod",
+                "formId": "00150748",
+                "chance": 0.177
+              },
+              {
+                "name": "Baseball Bat Barbed Mod",
+                "formId": "00184A28",
+                "chance": 0.167
+              },
+              {
+                "name": "Baton Electrified Mod",
+                "formId": "00185D1C",
+                "chance": 0.167
+              },
+              {
+                "name": "Board Puncturing Mod",
+                "formId": "00027F9A",
+                "chance": 0.167
+              },
+              {
+                "name": "Boxing Glove Spiked Mod",
+                "formId": "00187A24",
+                "chance": 0.167
+              },
+              {
                 "name": "Golf Club Mace",
                 "formId": "00342554",
                 "chance": 0.167
               },
               {
+                "name": "Heavy Pipe Wrench Mod",
+                "formId": "000C73FA",
+                "chance": 0.167
+              },
+              {
+                "name": "Hooked Pipe Wrench Mod",
+                "formId": "00187821",
+                "chance": 0.167
+              },
+              {
+                "name": "Meat Hook Extra Hooks Mod",
+                "formId": "00111738",
+                "chance": 0.167
+              },
+              {
+                "name": "Serrated Blade Knife Mod",
+                "formId": "00187A0C",
+                "chance": 0.167
+              },
+              {
+                "name": "Serrated Blade Machete Mod",
+                "formId": "00187851",
+                "chance": 0.167
+              },
+              {
+                "name": "Sharp Rolling Pin Mod",
+                "formId": "0014941F",
+                "chance": 0.167
+              },
+              {
+                "name": "Sharp Tire Iron Mod",
+                "formId": "0018781A",
+                "chance": 0.167
+              },
+              {
+                "name": "Spiked Knuckles Mod",
+                "formId": "001362C7",
+                "chance": 0.167
+              },
+              {
                 "name": "Spiked Lead Pipe Mod",
                 "formId": "00186BCB",
+                "chance": 0.167
+              },
+              {
+                "name": "Spiked Pool Cue Mod",
+                "formId": "00000E4B",
                 "chance": 0.167
               },
               {
@@ -25490,6 +25078,16 @@
                 "chance": 0.158
               },
               {
+                "name": "Harpoon Gun Barbed Harpoons Mod",
+                "formId": "00111586",
+                "chance": 0.158
+              },
+              {
+                "name": "Harpoon Gun Flechettes Mod",
+                "formId": "00111588",
+                "chance": 0.158
+              },
+              {
                 "name": "Harpoon Gun Short Scope",
                 "formId": "0011158D",
                 "chance": 0.158
@@ -25540,6 +25138,16 @@
                 "chance": 0.158
               },
               {
+                "name": "Baseball Bat Sharp Mod",
+                "formId": "00184A2B",
+                "chance": 0.151
+              },
+              {
+                "name": "Baseball Bat Spiked Rocket Mod",
+                "formId": "00113F4A",
+                "chance": 0.151
+              },
+              {
                 "name": "Broadsider Light Barrel",
                 "formId": "001916A2",
                 "chance": 0.151
@@ -25552,6 +25160,16 @@
               {
                 "name": "Chainsaw Dual Bar",
                 "formId": "003986EA",
+                "chance": 0.151
+              },
+              {
+                "name": "Death Tambo Barbed Mod",
+                "formId": "009136B2",
+                "chance": 0.151
+              },
+              {
+                "name": "Death Tambo Sharp Mod",
+                "formId": "009136B3",
                 "chance": 0.151
               },
               {
@@ -25587,6 +25205,16 @@
               {
                 "name": "Pipe Revolver Short Night Vision Scope",
                 "formId": "001916BD",
+                "chance": 0.151
+              },
+              {
+                "name": "Puncturing Knuckles Mod",
+                "formId": "00150747",
+                "chance": 0.151
+              },
+              {
+                "name": "Stealth Blade Knife Mod",
+                "formId": "00187A0D",
                 "chance": 0.151
               },
               {
@@ -25725,6 +25353,11 @@
                 "chance": 0.135
               },
               {
+                "name": "Combat Cushioned Limb Mod",
+                "formId": "00194456",
+                "chance": 0.135
+              },
+              {
                 "name": "Combat Lead Lined Limb Mod",
                 "formId": "00194454",
                 "chance": 0.135
@@ -25732,6 +25365,16 @@
               {
                 "name": "Combat Lead Lined Torso Mod",
                 "formId": "0019445D",
+                "chance": 0.135
+              },
+              {
+                "name": "Combat Muffled Limb Mod",
+                "formId": "00194450",
+                "chance": 0.135
+              },
+              {
+                "name": "Combat Strengthened Limb Mod",
+                "formId": "00194453",
                 "chance": 0.135
               },
               {
@@ -25770,6 +25413,51 @@
                 "chance": 0.135
               },
               {
+                "name": "Metal Armor Aerodynamic Limb Mod",
+                "formId": "00245BD1",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Alloyed Arm Mod",
+                "formId": "00183FF6",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Alloyed Leg Mod",
+                "formId": "00183FFC",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Alloyed Torso Mod",
+                "formId": "00184002",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Custom Fitted Limb Mod",
+                "formId": "00245B7B",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Dense Torso Mod",
+                "formId": "00245B08",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Enameled Arm Mod",
+                "formId": "00183FF4",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Enameled Leg Mod",
+                "formId": "00183FFA",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Enameled Torso Mod",
+                "formId": "00184000",
+                "chance": 0.135
+              },
+              {
                 "name": "Metal Armor Lead Lined Limb Mod",
                 "formId": "001940B8",
                 "chance": 0.135
@@ -25777,6 +25465,51 @@
               {
                 "name": "Metal Armor Lead Lined Torso Mod",
                 "formId": "001940C1",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Muffled Limb Mod",
+                "formId": "001940B4",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Shadowed Arm Mod",
+                "formId": "00183FF5",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Shadowed Leg Mod",
+                "formId": "00183FFB",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Shadowed Torso Mod",
+                "formId": "00184001",
+                "chance": 0.135
+              },
+              {
+                "name": "Metal Armor Stabilized Limb Mod",
+                "formId": "00245BB7",
+                "chance": 0.135
+              },
+              {
+                "name": "Raider BioCommMesh Torso Mod",
+                "formId": "001958C8",
+                "chance": 0.135
+              },
+              {
+                "name": "Raider Pneumatic Torso Mod",
+                "formId": "00245AF1",
+                "chance": 0.135
+              },
+              {
+                "name": "Raider Sleek Limb Mod",
+                "formId": "00245BE2",
+                "chance": 0.135
+              },
+              {
+                "name": "Raider Weighted Limb Mod",
+                "formId": "00245BAB",
                 "chance": 0.135
               },
               {
@@ -25790,6 +25523,21 @@
                 "chance": 0.135
               },
               {
+                "name": "Trapper Braced Limb Mod",
+                "formId": "001108F1",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Brawling Limb Mod",
+                "formId": "001108F2",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Cushioned Limb Mod",
+                "formId": "001108F6",
+                "chance": 0.135
+              },
+              {
                 "name": "Trapper Lead Lined Limb Mod",
                 "formId": "001108F0",
                 "chance": 0.135
@@ -25798,6 +25546,51 @@
                 "name": "Trapper Lead Lined Torso Mod",
                 "formId": "00110902",
                 "chance": 0.135
+              },
+              {
+                "name": "Trapper Muffled Limb Mod",
+                "formId": "001108EE",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Stabilized Limb Mod",
+                "formId": "001108F5",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Strengthened Limb Mod",
+                "formId": "001108EF",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Tempered Arm Mod",
+                "formId": "001108E3",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Tempered Leg Mod",
+                "formId": "001108E7",
+                "chance": 0.135
+              },
+              {
+                "name": "Trapper Tempered Torso Mod",
+                "formId": "00110904",
+                "chance": 0.135
+              },
+              {
+                "name": "Combat BioCommMesh Torso Mod",
+                "formId": "00194459",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Custom Fitted Limb Mod",
+                "formId": "00245B79",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Dense Torso Mod",
+                "formId": "00245B05",
+                "chance": 0.134
               },
               {
                 "name": "Combat Fiberglass Arm Mod",
@@ -25812,6 +25605,31 @@
               {
                 "name": "Combat Fiberglass Torso Mod",
                 "formId": "00184DD7",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Pneumatic Torso Mod",
+                "formId": "00245AED",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Shadowed Arm Mod",
+                "formId": "00184DCE",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Shadowed Leg Mod",
+                "formId": "00184DD2",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Shadowed Torso Mod",
+                "formId": "00184DD6",
+                "chance": 0.134
+              },
+              {
+                "name": "Combat Sleek Limb Mod",
+                "formId": "00245BDF",
                 "chance": 0.134
               },
               {
@@ -25895,9 +25713,159 @@
                 "chance": 0.134
               },
               {
+                "name": "Metal Armor BioCommMesh Torso Mod",
+                "formId": "001940BD",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Braced Limb Mod",
+                "formId": "001940B9",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Brawling Limb Mod",
+                "formId": "00245B91",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Cushioned Limb Mod",
+                "formId": "001940BA",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Pneumatic Torso Mod",
+                "formId": "00245AF0",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Polished Arm Mod",
+                "formId": "00183FF7",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Polished Leg Mod",
+                "formId": "00183FFD",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Polished Torso Mod",
+                "formId": "00184003",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Sleek Limb Mod",
+                "formId": "00245BE1",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Strengthened Limb Mod",
+                "formId": "001940B7",
+                "chance": 0.134
+              },
+              {
+                "name": "Metal Armor Weighted Limb Mod",
+                "formId": "00245BAA",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Aerodynamic Limb Mod",
+                "formId": "00245BD2",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Buttressed Arm Mod",
+                "formId": "001946E0",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Buttressed Leg Mod",
+                "formId": "001946E4",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Buttressed Torso Mod",
+                "formId": "001946E8",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Custom Fitted Limb Mod",
+                "formId": "00245B7C",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Dense Torso Mod",
+                "formId": "00245B09",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Hardened Arm Mod",
+                "formId": "001946DF",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Hardened Leg Mod",
+                "formId": "001946E3",
+                "chance": 0.134
+              },
+              {
+                "name": "Raider Hardened Torso Mod",
+                "formId": "001946E7",
+                "chance": 0.134
+              },
+              {
                 "name": "Raider Lead Lined Limb Mod",
                 "formId": "001958AF",
                 "chance": 0.134
+              },
+              {
+                "name": "Raider Muffled Limb Mod",
+                "formId": "00195898",
+                "chance": 0.134
+              },
+              {
+                "name": "Trapper Aerodynamic Limb Mod",
+                "formId": "001108F4",
+                "chance": 0.134
+              },
+              {
+                "name": "Trapper Custom Fitted Limb Mod",
+                "formId": "001108F7",
+                "chance": 0.134
+              },
+              {
+                "name": "Trapper Dense Torso Mod",
+                "formId": "001108FA",
+                "chance": 0.134
+              },
+              {
+                "name": "Trapper Hardened Arm Mod",
+                "formId": "001108E4",
+                "chance": 0.134
+              },
+              {
+                "name": "Trapper Hardened Leg Mod",
+                "formId": "001108E8",
+                "chance": 0.134
+              },
+              {
+                "name": "Trapper Hardened Torso Mod",
+                "formId": "00110905",
+                "chance": 0.134
+              },
+              {
+                "name": "Baseball Bat Sharp Rocket Mod",
+                "formId": "00113F48",
+                "chance": 0.131
+              },
+              {
+                "name": "Heavy Rocket Sledgehammer Mod",
+                "formId": "00113FF8",
+                "chance": 0.131
+              },
+              {
+                "name": "Sharp Heavy Sledgehammer Mod",
+                "formId": "00113FF7",
+                "chance": 0.131
               },
               {
                 "name": "Minigun Accelerated Barrel",
@@ -27455,8 +27423,38 @@
                 "chance": 0.048
               },
               {
+                "name": "Baseball Bat Chain-Wrapped Mod",
+                "formId": "00184A29",
+                "chance": 0.048
+              },
+              {
+                "name": "Baseball Bat Sharp Mod",
+                "formId": "00184A2C",
+                "chance": 0.048
+              },
+              {
+                "name": "Baseball Bat Spiked Mod",
+                "formId": "00184A2A",
+                "chance": 0.048
+              },
+              {
+                "name": "Board Sharp Mod",
+                "formId": "00027F9B",
+                "chance": 0.048
+              },
+              {
                 "name": "Boxing Glove Lead Lining Mod",
                 "formId": "00187A23",
+                "chance": 0.048
+              },
+              {
+                "name": "Boxing Glove Puncturing Mod",
+                "formId": "00187A22",
+                "chance": 0.048
+              },
+              {
+                "name": "Extra Heavy Pipe Wrench Mod",
+                "formId": "000C73F9",
                 "chance": 0.048
               },
               {
@@ -27467,6 +27465,36 @@
               {
                 "name": "Heavy Lead Pipe Mod",
                 "formId": "00186BCD",
+                "chance": 0.048
+              },
+              {
+                "name": "Heavy Sledgehammer Mod",
+                "formId": "000483E4",
+                "chance": 0.048
+              },
+              {
+                "name": "Puncturing Pipe Wrench Mod",
+                "formId": "00187824",
+                "chance": 0.048
+              },
+              {
+                "name": "Puncturing Sledgehammer Mod",
+                "formId": "000483EA",
+                "chance": 0.048
+              },
+              {
+                "name": "Sharp Knuckles Mod",
+                "formId": "00150746",
+                "chance": 0.048
+              },
+              {
+                "name": "Sharp Pool Cue Mod",
+                "formId": "00187829",
+                "chance": 0.048
+              },
+              {
+                "name": "Spiked Rolling Pin Mod",
+                "formId": "00185D10",
                 "chance": 0.048
               },
               {
@@ -27732,6 +27760,11 @@
               {
                 "name": "zzzmiscmod DLC04 mod Revolver Barrel Short Recoil-Hip Accuracy",
                 "formId": "005282C7",
+                "chance": 0.04
+              },
+              {
+                "name": "zzzmiscmod DLC04 mod Revolver Scope Short Scope Base",
+                "formId": "005282F1",
                 "chance": 0.04
               },
               {
@@ -29985,6 +30018,36 @@
                 "chance": 0.013
               }
             ]
+          },
+          {
+            "label": "Materials & Junk",
+            "drops": [
+              {
+                "name": "Bulk Ballistic Fiber",
+                "formId": "003CF08F",
+                "chance": 100.0
+              },
+              {
+                "name": "Bulk Circuits",
+                "formId": "003CF098",
+                "chance": 100.0
+              },
+              {
+                "name": "Bulk Crystal Shards",
+                "formId": "003CF09F",
+                "chance": 100.0
+              },
+              {
+                "name": "Bulk Fiber Optics",
+                "formId": "003CF0A4",
+                "chance": 100.0
+              },
+              {
+                "name": "Unrefined Gunpowder",
+                "formId": "000130A1",
+                "chance": 6.667
+              }
+            ]
           }
         ]
       },
@@ -30128,9 +30191,26 @@
       "xalgFlags": "Premium",
       "buffsAndEffects": {
         "buffName": "Unshakable Beliefs",
-        "lines": [],
+        "lines": [
+          "Adds Energy Resistance, Increases Endurance, and Intelligence by 1.",
+          "+10 Energy Resistance at level 1, up to +30 at level 50",
+          "Lasts 1 hour",
+          "Once a day"
+        ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Unshakable Beliefs",
+            "lines": [
+              "Adds Energy Resistance, Increases Endurance, and Intelligence by 1.",
+              "+10 Energy Resistance at level 1, up to +30 at level 50",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 50,
@@ -31023,7 +31103,7 @@
             ]
           },
           {
-            "label": "Food & Drinks",
+            "label": "Magazines",
             "drops": [
               {
                 "name": "U.S. Covert Operations Manual 5",
@@ -31290,9 +31370,24 @@
       "xalgFlags": "Premium",
       "buffsAndEffects": {
         "buffName": "Grandma's Home Cooked Meal",
-        "lines": [],
+        "lines": [
+          "Hunger & thirst do not increase.",
+          "Lasts 1 hour",
+          "Once a day"
+        ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Grandma's Home Cooked Meal",
+            "lines": [
+              "Hunger & thirst do not increase.",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 72,
@@ -33030,9 +33125,28 @@
       "xalgFlags": "Premium",
       "buffsAndEffects": {
         "buffName": "Roast Proof",
-        "lines": [],
+        "lines": [
+          "Reduces staggers. Adds Fire Resistance.",
+          "+10 Fire Resistance at level 1, up to +30 at level 50",
+          "Stagger reduced by 1 level when hit",
+          "Lasts 1 hour",
+          "Once a day"
+        ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Roast Proof",
+            "lines": [
+              "Reduces staggers. Adds Fire Resistance.",
+              "+10 Fire Resistance at level 1, up to +30 at level 50",
+              "Stagger reduced by 1 level when hit",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 80,
@@ -34721,51 +34835,6 @@
                 "chance": 100.0
               },
               {
-                "name": "Live & Love 1",
-                "formId": "00432CC1",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 2",
-                "formId": "00432CC4",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 3",
-                "formId": "00432CC7",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 4",
-                "formId": "00432CCA",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 5",
-                "formId": "00432CCD",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 6",
-                "formId": "00432CD0",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 7",
-                "formId": "00432CD3",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 8",
-                "formId": "00432CD6",
-                "chance": 8.333
-              },
-              {
-                "name": "Live & Love 9",
-                "formId": "00432CD9",
-                "chance": 8.333
-              },
-              {
                 "name": "Ballistic Bock",
                 "formId": "0046983F",
                 "chance": 5.882
@@ -34844,6 +34913,56 @@
                 "name": "Wine",
                 "formId": "000366C2",
                 "chance": 5.882
+              }
+            ]
+          },
+          {
+            "label": "Magazines",
+            "drops": [
+              {
+                "name": "Live & Love 1",
+                "formId": "00432CC1",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 2",
+                "formId": "00432CC4",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 3",
+                "formId": "00432CC7",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 4",
+                "formId": "00432CCA",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 5",
+                "formId": "00432CCD",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 6",
+                "formId": "00432CD0",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 7",
+                "formId": "00432CD3",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 8",
+                "formId": "00432CD6",
+                "chance": 8.333
+              },
+              {
+                "name": "Live & Love 9",
+                "formId": "00432CD9",
+                "chance": 8.333
               }
             ]
           },
@@ -35128,7 +35247,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_katherineswan_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_katherineswan.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_katherineswan_c1.avif",
         "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_katherineswan_c2.avif",
@@ -35140,10 +35259,23 @@
       "buffsAndEffects": {
         "buffName": "Alien Astronomer",
         "lines": [
-          "+1 Perception"
+          "Perception increased by 1. Energy weapon ammo weighs 50% less.",
+          "Lasts 30 minutes",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Alien Astronomer",
+            "lines": [
+              "Perception increased by 1. Energy weapon ammo weighs 50% less.",
+              "Lasts 30 minutes",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 99,
@@ -36829,22 +36961,41 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "Nuka-Inspiration (random buff)",
+        "buffName": "Nuka-Inspiration (one of these at random)",
         "lines": [
-          "Nuka-Inspiration: Quantum",
-          "Nuka-Inspiration: Classic",
-          "Nuka-Inspiration: Nukashine",
-          "Nuka-Inspiration: Cranberry",
-          "Nuka-Inspiration: Dark",
-          "Nuka-Inspiration: Twist",
-          "Nuka-Inspiration: Grape",
-          "Nuka-Inspiration: Orange",
-          "Nuka-Inspiration: Wild",
-          "Nuka-Inspiration: Vaccinated",
-          "Nuka-Inspiration: Cherry"
+          "Quantum: +50 Health",
+          "Orange: +50 Radiation Resistance",
+          "Dark: +25% Harder to Detect While Sneaking",
+          "Cherry: +10 Damage Resistance",
+          "Grape: +30 Action Points",
+          "Cranberry: +5% XP Bonus",
+          "Nukashine: +25% Action Point Regen",
+          "Twist: +2 Luck",
+          "Vaccinated: +20 Disease Resistance",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Nuka-Inspiration (one of these at random)",
+            "lines": [
+              "Quantum: +50 Health",
+              "Orange: +50 Radiation Resistance",
+              "Dark: +25% Harder to Detect While Sneaking",
+              "Cherry: +10 Damage Resistance",
+              "Grape: +30 Action Points",
+              "Cranberry: +5% XP Bonus",
+              "Nukashine: +25% Action Point Regen",
+              "Twist: +2 Luck",
+              "Vaccinated: +20 Disease Resistance",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 103,
@@ -38320,87 +38471,12 @@
             ]
           },
           {
-            "label": "Materials & Junk",
+            "label": "Mods",
             "drops": [
-              {
-                "name": "Ashtray",
-                "formId": "0008E370",
-                "chance": 10.0
-              },
-              {
-                "name": "Bobby Pin",
-                "formId": "0000000A",
-                "chance": 10.0
-              },
-              {
-                "name": "Broken ProSnap Camera",
-                "formId": "001C7F28",
-                "chance": 10.0
-              },
-              {
-                "name": "Chalk",
-                "formId": "00140D98",
-                "chance": 10.0
-              },
-              {
-                "name": "Cigarette Carton",
-                "formId": "0005821C",
-                "chance": 10.0
-              },
-              {
-                "name": "Flip Lighter",
-                "formId": "00058224",
-                "chance": 10.0
-              },
-              {
-                "name": "Magnifying Glass",
-                "formId": "0011DA13",
-                "chance": 10.0
-              },
-              {
-                "name": "Military Grade Duct Tape",
-                "formId": "00060E78",
-                "chance": 10.0
-              },
-              {
-                "name": "Silver Pocket Watch",
-                "formId": "00060E7D",
-                "chance": 10.0
-              },
               {
                 "name": "Single Action Revolver Forceful Grip",
                 "formId": "00223782",
                 "chance": 9.091
-              },
-              {
-                "name": "New Toy Truck",
-                "formId": "0015E8F7",
-                "chance": 6.25
-              },
-              {
-                "name": "Nuka-Cola Cup and Straw",
-                "formId": "0011365E",
-                "chance": 6.25
-              },
-              {
-                "name": "Souvenir Coffee Cup",
-                "formId": "0011337A",
-                "chance": 6.25
-              },
-              {
-                "name": "Souvenir Drinking Glass",
-                "formId": "0011337B",
-                "chance": 6.25
-              },
-              {
-                "name": "Souvenir Plastic Bowl",
-                "formId": "0011337D",
-                "chance": 6.25
-              },
-              {
-                "name": "Souvenir Toy Car",
-                "formId": "00113678",
-                "chance": 6.25
               },
               {
                 "name": "Syringer Glow Reflex Sight",
@@ -39300,6 +39376,86 @@
             ]
           },
           {
+            "label": "Materials & Junk",
+            "drops": [
+              {
+                "name": "Ashtray",
+                "formId": "0008E370",
+                "chance": 10.0
+              },
+              {
+                "name": "Bobby Pin",
+                "formId": "0000000A",
+                "chance": 10.0
+              },
+              {
+                "name": "Broken ProSnap Camera",
+                "formId": "001C7F28",
+                "chance": 10.0
+              },
+              {
+                "name": "Chalk",
+                "formId": "00140D98",
+                "chance": 10.0
+              },
+              {
+                "name": "Cigarette Carton",
+                "formId": "0005821C",
+                "chance": 10.0
+              },
+              {
+                "name": "Flip Lighter",
+                "formId": "00058224",
+                "chance": 10.0
+              },
+              {
+                "name": "Magnifying Glass",
+                "formId": "0011DA13",
+                "chance": 10.0
+              },
+              {
+                "name": "Military Grade Duct Tape",
+                "formId": "00060E78",
+                "chance": 10.0
+              },
+              {
+                "name": "Silver Pocket Watch",
+                "formId": "00060E7D",
+                "chance": 10.0
+              },
+              {
+                "name": "New Toy Truck",
+                "formId": "0015E8F7",
+                "chance": 6.25
+              },
+              {
+                "name": "Nuka-Cola Cup and Straw",
+                "formId": "0011365E",
+                "chance": 6.25
+              },
+              {
+                "name": "Souvenir Coffee Cup",
+                "formId": "0011337A",
+                "chance": 6.25
+              },
+              {
+                "name": "Souvenir Drinking Glass",
+                "formId": "0011337B",
+                "chance": 6.25
+              },
+              {
+                "name": "Souvenir Plastic Bowl",
+                "formId": "0011337D",
+                "chance": 6.25
+              },
+              {
+                "name": "Souvenir Toy Car",
+                "formId": "00113678",
+                "chance": 6.25
+              }
+            ]
+          },
+          {
             "label": "Notes & Holotapes",
             "drops": [
               {
@@ -39440,7 +39596,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_supermutant_maul_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_supermutant_maul.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_supermutant_maul_c1.avif",
         "/wp-content/uploads/season_images/season-6/score_s6_camp_ally_supermutant_maul_c2.avif",
@@ -39451,15 +39607,23 @@
       "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
-        "buffName": "",
+        "buffName": "Maul's Training",
         "lines": [
-          "Martial Artist",
-          "Maul's Training",
-          "+1 Strength",
-          "+20 Rad Resistance"
+          "Melee weapons weigh 30% less, +20 Rad Resistance, +1 STR",
+          "Lasts 30 minutes"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Maul's Training",
+            "lines": [
+              "Melee weapons weigh 30% less, +20 Rad Resistance, +1 STR",
+              "Lasts 30 minutes"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 91,
@@ -40741,7 +40905,12 @@
                 "name": "Stingwing Meat",
                 "formId": "00074D0F",
                 "chance": 12.5
-              },
+              }
+            ]
+          },
+          {
+            "label": "Magazines",
+            "drops": [
               {
                 "name": "Grognak the Barbarian 1",
                 "formId": "004303D0",
@@ -41070,7 +41239,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_ally_mrmoore_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-27/score_s27_camp_ally_mrmoore.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-27/score_s27_camp_ally_mrmoore_c1.avif",
         "/wp-content/uploads/season_images/season-27/score_s27_camp_ally_mrmoore_c2.avif",
@@ -41082,11 +41251,27 @@
       "buffsAndEffects": {
         "buffName": "Better Haggling",
         "lines": [
-          "Ghouls Charisma while bartering set to 10. Humans gain +10 Charisma while Bartering.",
-          "Ghouls Charisma while bartering set to 10.  Humans gain +10 Charisma while Bartering."
+          "Increased Charisma while bartering.",
+          "Ghouls: Charisma counts as 10 while bartering",
+          "Humans: +10 Charisma while bartering",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Better Haggling",
+            "lines": [
+              "Increased Charisma while bartering.",
+              "Ghouls: Charisma counts as 10 while bartering",
+              "Humans: +10 Charisma while bartering",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 48,
@@ -42264,12 +42449,12 @@
       "imageUrl": "/wp-content/uploads/guide-images/camp-items/camp-allies/ally-raider-punk.avif",
       "imageCarousel": [],
       "furnitureImageUrl": "/wp-content/uploads/guide-images/camp-items/camp-allies/ally-furniture-raider-punk.avif",
-      "technicalNotes": "Buff Spell EDID: W05_AbCompanionLiteAllyInitialSpell_RaiderPunk",
+      "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
         "buffName": "",
         "lines": [],
-        "hasBuff": true,
+        "hasBuff": false,
         "romanceable": false
       },
       "dialog": {
@@ -42277,7 +42462,7 @@
         "lineCount": 697,
         "groups": [
           {
-            "label": "Camp Lite",
+            "label": "At your C.A.M.P.",
             "questFormId": "00568CB1",
             "questEdid": "COMP_Quest_Camp_Lite_RaiderPunk",
             "topics": [
@@ -45202,7 +45387,7 @@
             ]
           },
           {
-            "label": "Intro Lite",
+            "label": "Ally: Raider Punk",
             "questFormId": "00568CB2",
             "questEdid": "COMP_Quest_Intro_Lite_RaiderPunk",
             "topics": [
@@ -45592,7 +45777,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-8/score_s8_camp_ally_mechanic_samnguyen_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-8/score_s8_camp_ally_mechanic_samnguyen.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-8/score_s8_camp_ally_mechanic_samnguyen_c1.avif",
         "/wp-content/uploads/season_images/season-8/score_s8_camp_ally_mechanic_samnguyen_c2.avif",
@@ -45602,12 +45787,31 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "Tune-Up",
+        "buffName": "Tune-Up (one of these at random)",
         "lines": [
-          "+2 Charisma"
+          "Crafting workshop items costs 25% fewer materials.",
+          "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+          "The weight of all junk items is reduced by 50%.",
+          "+2 Charisma",
+          "Reap twice as much when harvesting wood or flora.",
+          "Lasts 30 minutes"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Tune-Up (one of these at random)",
+            "lines": [
+              "Crafting workshop items costs 25% fewer materials.",
+              "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+              "The weight of all junk items is reduced by 50%.",
+              "+2 Charisma",
+              "Reap twice as much when harvesting wood or flora.",
+              "Lasts 30 minutes"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 81,
@@ -48749,14 +48953,12 @@
       "imageUrl": "/wp-content/uploads/guide-images/camp-items/camp-allies/ally-settler-forager.avif",
       "imageCarousel": [],
       "furnitureImageUrl": "/wp-content/uploads/guide-images/camp-items/camp-allies/ally-furniture-settler-forager.avif",
-      "technicalNotes": "Buff Spell EDID: W05_AbCompanionLiteAllyInitialSpell_Scavenger",
+      "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
         "buffName": "",
-        "lines": [
-          "Scavenger Toughness"
-        ],
-        "hasBuff": true,
+        "lines": [],
+        "hasBuff": false,
         "romanceable": false
       },
       "dialog": {
@@ -48764,7 +48966,7 @@
         "lineCount": 569,
         "groups": [
           {
-            "label": "Camp Lite",
+            "label": "At your C.A.M.P.",
             "questFormId": "00582171",
             "questEdid": "COMP_Quest_Camp_Lite_Scavenger",
             "topics": [
@@ -51095,7 +51297,7 @@
             ]
           },
           {
-            "label": "Intro Lite",
+            "label": "Ally: Scavenger",
             "questFormId": "00585BD2",
             "questEdid": "COMP_Quest_Intro_Lite_Scavenger",
             "topics": [
@@ -51424,17 +51626,12 @@
       "imageUrl": "/wp-content/uploads/guide-images/camp-items/camp-allies/ally-settler-wanderer.avif",
       "imageCarousel": [],
       "furnitureImageUrl": "/wp-content/uploads/guide-images/camp-items/camp-allies/ally-furniture-settler-wanderer.avif",
-      "technicalNotes": "Buff Spell EDID: W05_AbCompanionLiteAllyInitialSpell_Wanderer",
+      "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
         "buffName": "",
-        "lines": [
-          "Lone Wanderer",
-          "Gain Resistances and AP Regen based on your CHA while not on a team.",
-          "When adventuring alone, take 15% less damage and gain 20% AP regen.",
-          "When adventuring alone, take 20% less damage and gain 30% AP regen."
-        ],
-        "hasBuff": true,
+        "lines": [],
+        "hasBuff": false,
         "romanceable": false
       },
       "dialog": {
@@ -51442,7 +51639,7 @@
         "lineCount": 532,
         "groups": [
           {
-            "label": "Camp Lite",
+            "label": "At your C.A.M.P.",
             "questFormId": "0058216E",
             "questEdid": "COMP_Quest_Camp_Lite_Wanderer",
             "topics": [
@@ -53639,7 +53836,7 @@
             ]
           },
           {
-            "label": "Intro Lite",
+            "label": "Ally: Settler Wanderer",
             "questFormId": "00582173",
             "questEdid": "COMP_Quest_Intro_Lite_Wanderer",
             "topics": [
@@ -53952,7 +54149,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_medic_solomonhardy_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_medic_solomonhardy.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_medic_solomonhardy_c1.avif",
         "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_medic_solomonhardy_c2.avif",
@@ -53966,7 +54163,8 @@
         "lines": [
           "Ally: Cure Disease",
           "Ally: Remove Rads",
-          "Ally: Restore Health"
+          "Ally: Restore Health",
+          "Cures one disease"
         ],
         "hasBuff": true,
         "romanceable": false
@@ -55313,10 +55511,23 @@
       "buffsAndEffects": {
         "buffName": "Blessing of the True Mothman",
         "lines": [
-          "+5% XP"
+          "+5% XP Bonus",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Blessing of the True Mothman",
+            "lines": [
+              "+5% XP Bonus",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 65,
@@ -56528,7 +56739,7 @@
             ]
           },
           {
-            "label": "Food & Drinks",
+            "label": "Magazines",
             "drops": [
               {
                 "name": "Tales from the West Virginia Hills 1",
@@ -56873,7 +57084,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_xerxo_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_xerxo.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_xerxo_c1.avif",
         "/wp-content/uploads/season_images/season-7/score_s7_camp_ally_xerxo_c2.avif",
@@ -56885,11 +57096,27 @@
       "buffsAndEffects": {
         "buffName": "Zebulonian Flight",
         "lines": [
-          "You pay 50% fewer Caps when Fast Traveling.",
-          "+1 Agility"
+          "+1 Agility",
+          "Fast travel costs 50% fewer caps without the Travel Agent perk card",
+          "Fast travel costs 71% fewer caps with the Travel Agent perk card",
+          "Lasts 30 minutes",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Zebulonian Flight",
+            "lines": [
+              "+1 Agility",
+              "Fast travel costs 50% fewer caps without the Travel Agent perk card",
+              "Fast travel costs 71% fewer caps with the Travel Agent perk card",
+              "Lasts 30 minutes",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 58,
@@ -58973,7 +59200,7 @@
           "dropRate": null
         }
       ],
-      "imageUrl": "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_chef_yasminchowdhury_l.avif",
+      "imageUrl": "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_chef_yasminchowdhury.avif",
       "imageCarousel": [
         "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_chef_yasminchowdhury_c1.avif",
         "/wp-content/uploads/season_images/season-3/score_s3_camp_ally_chef_yasminchowdhury_c2.avif"
