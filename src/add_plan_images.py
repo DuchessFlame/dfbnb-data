@@ -129,10 +129,12 @@ def main(argv=None):
             # the builder's own pass does both, so an upload shows here too.
             import build_no_plan_apparel_json as npa
             npa.attach_apparel_pictures(rows, None)
-        if os.path.basename(path).startswith("new_plans"):
+        if os.path.basename(path).startswith(("new_plans", "plan_master", "underarmour")):
             # New Plans' own touch-ups (blue plan / recipe paper for mods and
             # recipes, Scoreboard art by texture) — re-applied here, or the
             # Refresh Images run puts the yellow mod box back (2 Dec 2026).
+            # The checklist pages (plan_master / underarmour) get the same
+            # rules since 12 Dec 2026.
             import new_plans_rows
             print(f"[images] new plans tidy: {new_plans_rows.tidy(rows)}")
 

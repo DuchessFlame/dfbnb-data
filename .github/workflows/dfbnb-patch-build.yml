@@ -1273,6 +1273,14 @@ jobs:
       - name: Build Cult of the Lamb JSON
         run: python src/build_cult_of_the_lamb_json.py
 
+      # --- STORAGE BOXES (/df/camp/storage/aid-box, ammo-box, scrap-box) ---
+      # What each limited CAMP box accepts, read from the box filter lists
+      # (FLST) and their keywords (KYWD), so new items come in by themselves.
+      # 13 Dec 2026: this builder never ran in CI, so the pages sat on the July
+      # 2026 exports. live: writes dist/storage_boxes.json.
+      - name: Build Storage Boxes JSON
+        run: python src/build_storage_boxes_json.py
+
       # --- COBJ RECIPES (Buffs n Brew crafting data) ---
       - name: Build COBJ Recipes JSON
         run: python src/build_cobj_recipes_json.py
@@ -1716,6 +1724,13 @@ jobs:
       # is how the magazines guide pointed all ten region links at pages the
       # index did not have, for as long as it did, with every build green.
       # Pre-existing dead links are baselined; this fails on NEW ones only.
+      # 13 Dec 2026: the CAMP pages are built before this run's plan_master.json
+      # and atom_shop.json exist, so their plan sources / Limited Time Bundles
+      # were empty and the verify step below failed (96 gaps). Fill them now
+      # from this run's data (in place, idempotent), then verify.
+      - name: Fill CAMP pages from plan checklist + bundles
+        run: python src/camp_plan_routes.py --dist dist
+
       # The whole camp-item category renders through one module + one
       # stylesheet, so the eleven JSONs have to keep the same shape.
       # This fails the build the moment one of them starts shipping
