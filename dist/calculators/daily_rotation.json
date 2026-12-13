@@ -1,0 +1,401 @@
+{
+ "_meta": {
+  "page": "/df/quests/when-will-i-get-this-daily/",
+  "channel": "live",
+  "built": "2026-12-13",
+  "sources": [
+   "DAILYROT_Export_December_2026.tsv",
+   "QUST2_Export_December_2026_ScriptProps.tsv"
+  ],
+  "notInGameFiles": "reset time and one-step-a-day rotation are server-side"
+ },
+ "reset": {
+  "utcHour": 0,
+  "confirmed": true
+ },
+ "groups": [
+  {
+   "id": "forest",
+   "name": "The Forest",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "FFZ13_StrangeBrew",
+     "name": "Strange Brew",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 1,
+     "id": "FF05_Balance",
+     "name": "Ecological Balance",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 2,
+     "id": "W05_Daily_Photo",
+     "name": "Photo Opportunity",
+     "starts": false,
+     "needs": [],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "toxic-valley",
+   "name": "Toxic Valley",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "TWZ03",
+     "name": "Target Rich Environment",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 24
+    },
+    {
+     "slot": 1,
+     "id": "TWZ11",
+     "name": "Pass the Buck",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 24
+    },
+    {
+     "slot": 2,
+     "id": "TW004",
+     "name": "Big Game Hunter",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 24
+    },
+    {
+     "slot": 3,
+     "id": "TW010",
+     "name": "Thrill of the Grill",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 4,
+     "id": "TWZ13",
+     "name": "Buried with Honor",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 24
+    }
+   ]
+  },
+  {
+   "id": "ash-heap",
+   "name": "Ash Heap",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "MTR04_Chow",
+     "name": "The Chow Line",
+     "starts": true,
+     "needs": [
+      {
+       "type": "quest",
+       "id": "quest:MTR04_Employee",
+       "name": "Mistaken Identity"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 1,
+     "id": "MTR04_Dross",
+     "name": "Dross Toss",
+     "starts": true,
+     "needs": [
+      {
+       "type": "quest",
+       "id": "quest:MTR04_Employee",
+       "name": "Mistaken Identity"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 2,
+     "id": "MTR04_Lucky",
+     "name": "Lucky Mucker",
+     "starts": true,
+     "needs": [
+      {
+       "type": "quest",
+       "id": "quest:MTR04_Employee",
+       "name": "Mistaken Identity"
+      }
+     ],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "savage-divide",
+   "name": "Savage Divide",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "MTNS05_Voices",
+     "name": "Someone To Talk To",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 1,
+     "id": "LC129_TrickOrTreat",
+     "name": "Trick or Treat?",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "the-mire",
+   "name": "The Mire",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "SFZ14_Bomb",
+     "name": "Idle Explosives",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 1,
+     "id": "SFZ04_Waste",
+     "name": "Waste Not",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 2,
+     "id": "SFZ03_Queen",
+     "name": "Queen of the Hunt",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 3,
+     "id": "SFS02_Play",
+     "name": "Play Time",
+     "starts": true,
+     "needs": [
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "cranberry-bog",
+   "name": "Cranberry Bog",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "CBZ03_Deputy",
+     "name": "Cop a Squatter",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 1,
+     "id": "BoSZ04",
+     "name": "Heart of the Enemy",
+     "starts": true,
+     "needs": [],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "crater",
+   "name": "The Crater",
+   "rotates": true,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "W05_Daily_R01",
+     "name": "The Importance of Communication",
+     "starts": true,
+     "needs": [
+      {
+       "type": "rep",
+       "id": "rep:Crater:Cautious",
+       "faction": "Raiders",
+       "tier": "Cautious"
+      },
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    },
+    {
+     "slot": 1,
+     "id": "W05_Daily_R02_Retirement",
+     "name": "Retirement Plan",
+     "starts": true,
+     "needs": [
+      {
+       "type": "rep",
+       "id": "rep:Crater:Cautious",
+       "faction": "Raiders",
+       "tier": "Cautious"
+      },
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "foundation",
+   "name": "Foundation",
+   "rotates": false,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "W05_Daily_Foundation01",
+     "name": "Vital Equipment",
+     "starts": true,
+     "needs": [
+      {
+       "type": "rep",
+       "id": "rep:Foundation:Cautious",
+       "faction": "Settlers",
+       "tier": "Cautious"
+      }
+     ],
+     "pipboyHours": 720
+    }
+   ]
+  },
+  {
+   "id": "overseers-home",
+   "name": "Overseer's Home",
+   "rotates": false,
+   "slots": [
+    {
+     "slot": 0,
+     "id": "W05_Daily_Photo",
+     "name": "Photo Opportunity",
+     "starts": true,
+     "needs": [
+      {
+       "type": "item",
+       "id": "item:Camera_SnapMatic",
+       "name": "ProSnap Deluxe Camera"
+      },
+      {
+       "type": "once"
+      }
+     ],
+     "pipboyHours": 720
+    }
+   ]
+  }
+ ],
+ "unlocks": [
+  {
+   "type": "item",
+   "id": "item:Camera_SnapMatic",
+   "name": "ProSnap Deluxe Camera"
+  },
+  {
+   "type": "quest",
+   "id": "quest:MTR04_Employee",
+   "name": "Mistaken Identity"
+  },
+  {
+   "type": "rep",
+   "id": "rep:Crater:Cautious",
+   "faction": "Raiders",
+   "tier": "Cautious"
+  },
+  {
+   "type": "rep",
+   "id": "rep:Foundation:Cautious",
+   "faction": "Settlers",
+   "tier": "Cautious"
+  }
+ ],
+ "cooldown": [
+  {
+   "id": "D01C_OperationTidy",
+   "name": "Operation Tidy",
+   "pipboyHours": 24
+  },
+  {
+   "id": "D01C_StingsAndThings",
+   "name": "Stings and Things",
+   "pipboyHours": 24
+  }
+ ],
+ "biv": {
+  "tipsy": {
+   "id": "D01A_Tipsy",
+   "name": "Tipsy Taste-Test",
+   "pipboyHours": 720
+  },
+  "wasted": {
+   "id": "D01A_Wasted",
+   "name": "Wasted On",
+   "pipboyHours": 720
+  },
+  "dailyChance": 0.5,
+  "maxTipsyInARow": 2
+ }
+}

@@ -70,7 +70,11 @@ def load_existing(path):
         old = json.load(open(path, encoding="utf-8"))
     except Exception:
         return keep
-    for reg in old.get("regions", []):
+    # Farming/drinks docs keep regions at the top level; plant, meat-hub and insect
+    # docs keep them under fixed_spawns. Reading only the first shape meant plant
+    # pages lost every hand-written slot on rebuild (Thistle, Dec 2026).
+    regions = old.get("regions") or (old.get("fixed_spawns") or {}).get("regions") or []
+    for reg in regions:
         for loc in reg.get("locations", []):
             spawns = {}
             for sp in loc.get("spawns") or []:

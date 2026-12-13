@@ -52,6 +52,7 @@ if SRC not in sys.path:
 import tsv_source
 from spawns_engine.geo import Geo
 from spawns_engine import build as ebuild
+from spawns_engine import route_order
 from spawns_configs import cryptids as C
 from prune_outputs import prune_outputs
 
@@ -242,6 +243,53 @@ def _static_pass(flora_ids, slug, cur, geo, cache, seen):
 # Empty in CI, where the cache-only rebuild is used instead.
 LPI_INDEX = {}
 
+# LPI_ list FormID (int) -> set of entry FormIDs (8-hex upper), from the LVLI
+# Entries export. Filled in run(); empty when the export is missing.
+LPI_CONTENTS = {}
+
+
+def load_lpi_contents(channel="live"):
+    """Every `LPI_` leveled list's entries, read from the LVLI Entries export.
+
+    The name pairing in lpi_edid() is the game's usual contract, but not its only
+    one: Thistle is placed through `LPI_TrapFloraThistle`, so `UseLPI_FloraThistle01`
+    never finds a list called `LPI_FloraThistle…` and the page shipped with 1 spawn
+    instead of 79. A list whose entries are ALL this plant's own flora is dedicated
+    to it whatever it is called, so this second index pairs on contents."""
+    path = tsv_source.newest("LVLI_Export_*_LVLI_Entries.tsv", channel=channel,
+                             required=False)
+    out = defaultdict(set)
+    if not path:
+        return {}
+    with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+        rd = csv.reader(fh, delimiter="\t")
+        head = next(rd, [])
+        try:
+            i_fid, i_edid, i_ref = (head.index("LVLI_FormID"), head.index("LVLI_EDID"),
+                                    head.index("LVLO_Reference"))
+        except ValueError:
+            return {}
+        for row in rd:
+            if len(row) <= max(i_fid, i_edid, i_ref):
+                continue
+            if not row[i_edid].lower().startswith("lpi_"):
+                continue
+            ref = row[i_ref].split(":", 1)[0].strip().upper()
+            if ref:
+                try:
+                    out[int(row[i_fid], 16)].add(ref.zfill(8))
+                except ValueError:
+                    pass
+    return dict(out)
+
+
+def lpi_by_contents(flora):
+    """LPI_ list FormIDs (int) whose every entry is one of `flora`'s own FLORs."""
+    own = {str(fr.get("form_id") or "").upper().zfill(8) for fr in flora if fr.get("form_id")}
+    if not own:
+        return []
+    return [fid for fid, refs in LPI_CONTENTS.items() if refs and refs <= own]
+
 
 def lpi_edid(flor_edid):
     """`UseLPI_FloraBloodLeaf01` -> `lpi_florableedleaf01`-style lookup key.
@@ -287,13 +335,12 @@ def _lpi_pass(flora, slug, cur, geo, cache, seen, lpi_index):
 
     These are guaranteed points, so they record as `static` exactly like a directly
     placed flora REFR."""
-    if not lpi_index:
-        return 0
     hits = 0
-    lvli_ids = []
+    # Lists dedicated to this plant by contents, whatever their name (Thistle).
+    lvli_ids = list(lpi_by_contents(flora))
     for fr in flora:
         key = lpi_edid(fr.get("edid"))
-        if not key:
+        if not key or not lpi_index:
             continue
         fid = lpi_index.get(key)
         if fid is not None:
@@ -393,6 +440,7 @@ def build_plant(pg, flor, geo, cur, db_ok, cache_path, generated):
         for k, v in LPI_INDEX.items():
             if k == key or k.startswith(key):
                 allowed_bases.add(int(v))
+    allowed_bases.update(lpi_by_contents(flora))
 
     seen = {slug: {}}
     if db_ok:
@@ -421,8 +469,10 @@ def build_plant(pg, flor, geo, cur, db_ok, cache_path, generated):
     guaranteed, chance_spawns = plants_tier(seen[slug], cache, slug, name)
 
     keep = _keep_from_doc(os.path.join(OUT_DIR, slug + ".json"))
+    # Walking-route order from data/spawn_route_order.tsv (the written guide is the
+    # authority on the route); anything it doesn't list keeps the A-Z / ref order.
     regions_out, src_totals, unresolved, total, placements = ebuild.group_regions(
-        guaranteed, ALL_REGIONS, keep or {})
+        guaranteed, ALL_REGIONS, keep or {}, route=route_order.load(slug))
     # A dense page renders one marker-level slot, so the blank per-spawn slots below
     # it are invisible weight — Blackberries alone was 13,342 of them / 3.9 MB.
     # Authored photos and directions are always kept; only placeholders go.
@@ -454,6 +504,18 @@ def build_plant(pg, flor, geo, cur, db_ok, cache_path, generated):
         "chance_spawns": {"locations": chance_spawns, "total": len(chance_spawns),
                           "note": None},
     }
+    # Carry the hand-stamped page keys over a rebuild. They are written by
+    # add_spawn_map_base.py or by hand, and this builder used to drop them on every
+    # run, which silently removed the 4K map and region map links (Thistle, Dec 2026).
+    try:
+        import json as _json
+        prev = _json.load(open(os.path.join(OUT_DIR, slug + ".json"), encoding="utf-8"))
+    except Exception:
+        prev = {}
+    for k in ("map_base", "map_ext", "map_regions", "full_map", "gallery",
+              "treasure_maps", "intro"):
+        if prev.get(k) and k not in doc:
+            doc[k] = prev[k]
     # assertion: spawns[] == count on every guaranteed location
     bad = [(r["region"], l["marker"]) for r in regions_out
            for l in r["locations"]
@@ -512,6 +574,10 @@ def run(argv=None):
     print(f"[plants] {len(roster)} plant pages; FLOR export: "
           f"{os.path.basename(flor_path) if flor_path else 'MISSING'}"
           + (" (PTS channel)" if pts else ""))
+
+    global LPI_CONTENTS
+    LPI_CONTENTS = load_lpi_contents("pts" if pts else "live")
+    print(f"[plants] {len(LPI_CONTENTS)} LPI_ lists read from the LVLI Entries export.")
 
     db_ok = os.path.exists(MAPPALACHIA_DB)
     geo = con = cur = None

@@ -955,6 +955,11 @@ jobs:
       - name: Build HUD Colour Calculator JSON
         run: python src/build_hud_colour_json.py
 
+      # --- WHEN WILL I GET THIS DAILY? (DF Quests; Kat 13 Dec 2026) ---
+      # Reads the newest DAILYROT_Export (tools/export_daily_rotation_from_esm.py, run on the PC).
+      - name: Build Daily Quest Rotation JSON
+        run: python src/build_daily_rotation_json.py
+
       # --- ICON MEANINGS (HUD / CAMP / Awareness Bar pages) ---
       # Re-run every patch: the skull list comes from the NPC exports, and the Hideout
       # crosshair entry switches itself on when the Hideout "Marked" keyword is in the files.
@@ -1082,6 +1087,13 @@ jobs:
       # left to a separate push-triggered workflow) so it always runs on a patch.
       - name: Build Beer Steins JSON
         run: python src/build_beer_steins_json.py
+
+      # --- LETTERS & NUMBERS (Letters & Numbers Plan Checklists; Kat 13 Dec 2026) ---
+      # Outputs dist/letters_numbers.json for df-bnb-plan-checklists.js: letter-set
+      # entitlements from the ENTM export + the in-game letter plans from plan_master,
+      # so it runs after the plan_master build. No --pts here (see Beer Steins above).
+      - name: Build Letters & Numbers JSON
+        run: python src/build_letters_numbers_json.py
 
       # --- WORLD PET CHALLENGES (World Pet Challenges page) ---
       # Outputs dist/world_pet_challenges.json for df-bnb-world-pets.js.
