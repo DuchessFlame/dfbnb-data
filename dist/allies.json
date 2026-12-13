@@ -127,10 +127,23 @@
       "buffsAndEffects": {
         "buffName": "Human/Robot Interfacing",
         "lines": [
-          "Take 25% less damage from robots. Do +15% damage against robots."
+          "Take 25% less damage from robots and do +15% damage against robots.",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": true
+        "romanceable": true,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Human/Robot Interfacing",
+            "lines": [
+              "Take 25% less damage from robots and do +15% damage against robots.",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 80,
@@ -8950,10 +8963,23 @@
       "buffsAndEffects": {
         "buffName": "Reporter's Instinct",
         "lines": [
-          "Increases Perception and Luck by 1."
+          "Increases Perception and Luck by 1.",
+          "Lasts 2 hours",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Reporter's Instinct",
+            "lines": [
+              "Increases Perception and Luck by 1.",
+              "Lasts 2 hours",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 64,
@@ -19062,8 +19088,8 @@
       "buffsAndEffects": {
         "buffName": "",
         "lines": [
-          "Daytime - Daphne's Charm: Your luck increased by 2 and you hear directional audio near Magazines.",
-          "Night-time - Inspector's Charm: Perception increased by 1. Better chance to find more caps and canned food."
+          "Daytime - Daphne's Charm: Your luck increased by 2 and you hear directional audio near Magazines.; Lasts 30 minutes",
+          "Night-time - Inspector's Charm: Perception increased by 1. Better chance to find more caps and canned food.; 25% more caps in caps stashes; Lasts 30 minutes"
         ],
         "hasBuff": true,
         "romanceable": false,
@@ -19072,14 +19098,17 @@
             "when": "Daytime",
             "name": "Daphne's Charm",
             "lines": [
-              "Your luck increased by 2 and you hear directional audio near Magazines."
+              "Your luck increased by 2 and you hear directional audio near Magazines.",
+              "Lasts 30 minutes"
             ]
           },
           {
             "when": "Night-time",
             "name": "Inspector's Charm",
             "lines": [
-              "Perception increased by 1. Better chance to find more caps and canned food."
+              "Perception increased by 1. Better chance to find more caps and canned food.",
+              "25% more caps in caps stashes",
+              "Lasts 30 minutes"
             ]
           }
         ]
@@ -21304,10 +21333,25 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "",
-        "lines": [],
-        "hasBuff": false,
-        "romanceable": false
+        "buffName": "Tune-Up",
+        "lines": [
+          "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+          "Lasts 30 minutes",
+          "Once a day"
+        ],
+        "hasBuff": true,
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Tune-Up",
+            "lines": [
+              "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+              "Lasts 30 minutes",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 61,
@@ -30148,10 +30192,25 @@
       "buffsAndEffects": {
         "buffName": "Unshakable Beliefs",
         "lines": [
-          "Adds Energy Resistance, Increases Endurance, and Intelligence by 1."
+          "Adds Energy Resistance, Increases Endurance, and Intelligence by 1.",
+          "+10 Energy Resistance at level 1, up to +30 at level 50",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Unshakable Beliefs",
+            "lines": [
+              "Adds Energy Resistance, Increases Endurance, and Intelligence by 1.",
+              "+10 Energy Resistance at level 1, up to +30 at level 50",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 50,
@@ -31312,10 +31371,23 @@
       "buffsAndEffects": {
         "buffName": "Grandma's Home Cooked Meal",
         "lines": [
-          "Hunger & thirst do not increase."
+          "Hunger & thirst do not increase.",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Grandma's Home Cooked Meal",
+            "lines": [
+              "Hunger & thirst do not increase.",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 72,
@@ -33054,10 +33126,27 @@
       "buffsAndEffects": {
         "buffName": "Roast Proof",
         "lines": [
-          "Reduces staggers. Adds Fire Resistance."
+          "Reduces staggers. Adds Fire Resistance.",
+          "+10 Fire Resistance at level 1, up to +30 at level 50",
+          "Stagger reduced by 1 level when hit",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Roast Proof",
+            "lines": [
+              "Reduces staggers. Adds Fire Resistance.",
+              "+10 Fire Resistance at level 1, up to +30 at level 50",
+              "Stagger reduced by 1 level when hit",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 80,
@@ -35170,10 +35259,23 @@
       "buffsAndEffects": {
         "buffName": "Alien Astronomer",
         "lines": [
-          "Perception increased by 1. Energy weapon ammo weighs 50% less."
+          "Perception increased by 1. Energy weapon ammo weighs 50% less.",
+          "Lasts 30 minutes",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Alien Astronomer",
+            "lines": [
+              "Perception increased by 1. Energy weapon ammo weighs 50% less.",
+              "Lasts 30 minutes",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 99,
@@ -36859,22 +36961,41 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "Nuka-Inspiration (random buff)",
+        "buffName": "Nuka-Inspiration (one of these at random)",
         "lines": [
-          "Nuka-Inspiration: Quantum",
-          "Nuka-Inspiration: Classic",
-          "Nuka-Inspiration: Nukashine",
-          "Nuka-Inspiration: Cranberry",
-          "Nuka-Inspiration: Dark",
-          "Nuka-Inspiration: Twist",
-          "Nuka-Inspiration: Grape",
-          "Nuka-Inspiration: Orange",
-          "Nuka-Inspiration: Wild",
-          "Nuka-Inspiration: Vaccinated",
-          "Nuka-Inspiration: Cherry"
+          "Quantum: +50 Health",
+          "Orange: +50 Radiation Resistance",
+          "Dark: +25% Harder to Detect While Sneaking",
+          "Cherry: +10 Damage Resistance",
+          "Grape: +30 Action Points",
+          "Cranberry: +5% XP Bonus",
+          "Nukashine: +25% Action Point Regen",
+          "Twist: +2 Luck",
+          "Vaccinated: +20 Disease Resistance",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Nuka-Inspiration (one of these at random)",
+            "lines": [
+              "Quantum: +50 Health",
+              "Orange: +50 Radiation Resistance",
+              "Dark: +25% Harder to Detect While Sneaking",
+              "Cherry: +10 Damage Resistance",
+              "Grape: +30 Action Points",
+              "Cranberry: +5% XP Bonus",
+              "Nukashine: +25% Action Point Regen",
+              "Twist: +2 Luck",
+              "Vaccinated: +20 Disease Resistance",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 103,
@@ -39486,16 +39607,23 @@
       "technicalNotes": "",
       "xalgFlags": "",
       "buffsAndEffects": {
-        "buffName": "",
+        "buffName": "Maul's Training",
         "lines": [
-          "Martial Artist",
-          "Maul's Training",
           "Melee weapons weigh 30% less, +20 Rad Resistance, +1 STR",
-          "+1 Strength",
-          "+20 Rad Resistance"
+          "Lasts 30 minutes"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Maul's Training",
+            "lines": [
+              "Melee weapons weigh 30% less, +20 Rad Resistance, +1 STR",
+              "Lasts 30 minutes"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 91,
@@ -41123,12 +41251,27 @@
       "buffsAndEffects": {
         "buffName": "Better Haggling",
         "lines": [
-          "Ghouls Charisma while bartering set to 10. Humans gain +10 Charisma while Bartering.",
-          "Ghouls Charisma while bartering set to 10.  Humans gain +10 Charisma while Bartering.",
-          "Increased Charisma while bartering."
+          "Increased Charisma while bartering.",
+          "Ghouls: Charisma counts as 10 while bartering",
+          "Humans: +10 Charisma while bartering",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Better Haggling",
+            "lines": [
+              "Increased Charisma while bartering.",
+              "Ghouls: Charisma counts as 10 while bartering",
+              "Humans: +10 Charisma while bartering",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 48,
@@ -45644,16 +45787,31 @@
       "technicalNotes": "",
       "xalgFlags": "Premium",
       "buffsAndEffects": {
-        "buffName": "Tune-Up",
+        "buffName": "Tune-Up (one of these at random)",
         "lines": [
+          "Crafting workshop items costs 25% fewer materials.",
           "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
           "The weight of all junk items is reduced by 50%.",
+          "+2 Charisma",
           "Reap twice as much when harvesting wood or flora.",
-          "Crafting workshop items costs 25% fewer materials.",
-          "+2 Charisma"
+          "Lasts 30 minutes"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Tune-Up (one of these at random)",
+            "lines": [
+              "Crafting workshop items costs 25% fewer materials.",
+              "You can repair weapons, armor and Power Armor to 130% of normal maximum condition.",
+              "The weight of all junk items is reduced by 50%.",
+              "+2 Charisma",
+              "Reap twice as much when harvesting wood or flora.",
+              "Lasts 30 minutes"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 81,
@@ -55353,10 +55511,23 @@
       "buffsAndEffects": {
         "buffName": "Blessing of the True Mothman",
         "lines": [
-          "+5% XP"
+          "+5% XP Bonus",
+          "Lasts 1 hour",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Blessing of the True Mothman",
+            "lines": [
+              "+5% XP Bonus",
+              "Lasts 1 hour",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 65,
@@ -56925,11 +57096,27 @@
       "buffsAndEffects": {
         "buffName": "Zebulonian Flight",
         "lines": [
-          "You pay 50% fewer Caps when Fast Traveling.",
-          "+1 Agility"
+          "+1 Agility",
+          "Fast travel costs 50% fewer caps without the Travel Agent perk card",
+          "Fast travel costs 71% fewer caps with the Travel Agent perk card",
+          "Lasts 30 minutes",
+          "Once a day"
         ],
         "hasBuff": true,
-        "romanceable": false
+        "romanceable": false,
+        "buffs": [
+          {
+            "when": "",
+            "name": "Zebulonian Flight",
+            "lines": [
+              "+1 Agility",
+              "Fast travel costs 50% fewer caps without the Travel Agent perk card",
+              "Fast travel costs 71% fewer caps with the Travel Agent perk card",
+              "Lasts 30 minutes",
+              "Once a day"
+            ]
+          }
+        ]
       },
       "dialog": {
         "topicCount": 58,
