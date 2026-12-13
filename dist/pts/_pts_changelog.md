@@ -189,18 +189,6 @@ _Couldn't key this file to records; contents differ._
 ## `activities/by_page/uranium-fever-all-rewards.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `allies.json`  ·  +0 / -0 / ~8
-
-**Changed (8)**
--   `` — fields: imageUrl
-- ATX_CAMP_Astronomer_KatherineFurniture_CampObject  `ATX_CAMP_Astronomer_KatherineFurniture_CampObject` — fields: imageUrl
-- ATX_COMP_Furniture_Weapons_Mechanic_Sam  `ATX_COMP_Furniture_Weapons_Mechanic_Sam` — fields: imageUrl
-- ATX_COMP_Ghoul_XerxoFurniture_CampObject  `ATX_COMP_Ghoul_XerxoFurniture_CampObject` — fields: imageUrl
-- BS01_COMP_Cooking_YasminFurniture_CampObject  `BS01_COMP_Cooking_YasminFurniture_CampObject` — fields: imageUrl
-- BS01_COMP_Medic_Furniture_CampObject  `BS01_COMP_Medic_Furniture_CampObject` — fields: imageUrl
-- SCORE_S27_CAMP_MrMoore_Pod_FURN  `SCORE_S27_CAMP_MrMoore_Pod_FURN` — fields: imageUrl
-- SCORE_S5_COMP_SuperMutant_Furniture_CampObject  `SCORE_S5_COMP_SuperMutant_Furniture_CampObject` — fields: imageUrl
-
 ## `apparel_formids.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
@@ -243,14 +231,10 @@ _Couldn't key this file to records; contents differ._
 ## `brain_in_a_jar.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `buff-stations.json`  ·  +0 / -0 / ~5
+## `buff-stations.json`  ·  +0 / -0 / ~1
 
-**Changed (5)**
+**Changed (1)**
 - ATX_Fortune_Telling_Machine  `ATX_Fortune_Telling_Machine` — fields: imageUrl
-- ATX_HorseRacing_Game  `ATX_HorseRacing_Game` — fields: imageUrl
-- SCORE_S22_ChryslusCarRacingGame  `SCORE_S22_ChryslusCarRacingGame` — fields: imageUrl
-- SCORE_S24_HealingArch  `SCORE_S24_HealingArch` — fields: imageUrl
-- WestVirginia_SlotMachine  `WestVirginia_SlotMachine` — fields: imageUrl
 
 ## `buff_guides/alcohol.json`  ·  +0 / -0 / ~27
 
@@ -537,32 +521,10 @@ _Couldn't key this file to records; contents differ._
 ## `bugged_plans.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `build_menu_items.json`  ·  +0 / -0 / ~23
+## `build_menu_items.json`  ·  +0 / -0 / ~1
 
-**Changed (23)**
-- ATX_ENTM_CAMP_Machinery_Purifier_Clean  `ATX_ENTM_CAMP_Machinery_Purifier_Clean` — fields: imageUrl
-- ATX_ENTM_CAMP_Utility_Fountain_Rustic  `ATX_ENTM_CAMP_Utility_Fountain_Rustic` — fields: imageUrl
-- ATX_ENTM_CAMP_Utility_RainBarrelCollector  `ATX_ENTM_CAMP_Utility_RainBarrelCollector` — fields: imageUrl
-- ATX_ENTM_CAMP_Utility_Sink_Rustic  `ATX_ENTM_CAMP_Utility_Sink_Rustic` — fields: imageUrl
-- SCORE_S11_ENTM_CAMP_Utility_NukaColaCandyMachine  `SCORE_S11_ENTM_CAMP_Utility_NukaColaCandyMachine` — fields: imageUrl
-- SCORE_S11_ENTM_CAMP_Utility_NukaQuantumCandyMachine  `SCORE_S11_ENTM_CAMP_Utility_NukaQuantumCandyMachine` — fields: imageUrl
-- SCORE_S11_ENTM_Utility_NukaColaMysteryMachine  `SCORE_S11_ENTM_Utility_NukaColaMysteryMachine` — fields: imageUrl
-- SCORE_S13_ENTM_CAMP_Utility_HollywoodPopcornMachine  `SCORE_S13_ENTM_CAMP_Utility_HollywoodPopcornMachine` — fields: imageUrl
-- SCORE_S15_ENTM_CAMP_Collector_CompanyTeaKettle  `SCORE_S15_ENTM_CAMP_Collector_CompanyTeaKettle` — fields: imageUrl
-- SCORE_S15_ENTM_CAMP_Furniture_KitchenSet_ModularKitchenSetWhite  `SCORE_S15_ENTM_CAMP_Furniture_KitchenSet_ModularKitchenSetWhite` — fields: imageUrl
-- SCORE_S16_ENTM_CAMP_Collector_WaterBoiler  `SCORE_S16_ENTM_CAMP_Collector_WaterBoiler` — fields: imageUrl
-- SCORE_S19_ENTM_CAMP_Utility_PlasmaCoreRecharger_Enclave  `SCORE_S19_ENTM_CAMP_Utility_PlasmaCoreRecharger_Enclave` — fields: imageUrl
-- SCORE_S1_ENTM_CAMP_Collector_ChickenCoop  `SCORE_S1_ENTM_CAMP_Collector_ChickenCoop` — fields: imageUrl
+**Changed (1)**
 - SCORE_S1_ENTM_CAMP_Utility_Sink_Clean  `SCORE_S1_ENTM_CAMP_Utility_Sink_Clean` — fields: imageUrl
-- SCORE_S1_ENTM_Utility_AmmoConverter  `SCORE_S1_ENTM_Utility_AmmoConverter` — fields: imageUrl
-- SCORE_S21_ENTM_CAMP_Collector_DirtyPond  `SCORE_S21_ENTM_CAMP_Collector_DirtyPond` — fields: imageUrl
-- SCORE_S22_ENTM_CAMP_Furniture_KitchenSet_ModularKitchenSetPink  `SCORE_S22_ENTM_CAMP_Furniture_KitchenSet_ModularKitchenSetPink` — fields: imageUrl
-- SCORE_S22_ENTM_Utility_SarsaparillaMachine  `SCORE_S22_ENTM_Utility_SarsaparillaMachine` — fields: imageUrl
-- SCORE_S23_ENTM_Utility_ChemMysteryMachine  `SCORE_S23_ENTM_Utility_ChemMysteryMachine` — fields: imageUrl
-- SCORE_S23_ENTM_Utility_SarsaparillaRaiderized  `SCORE_S23_ENTM_Utility_SarsaparillaRaiderized` — fields: imageUrl
-- SCORE_S24_ENTM_AmmoConstructionmachine_Collector_RipArmCo  `SCORE_S24_ENTM_AmmoConstructionmachine_Collector_RipArmCo` — fields: imageUrl
-- SCORE_S26_ENTM_CAMP_Utility_Collector_CultistWell  `SCORE_S26_ENTM_CAMP_Utility_Collector_CultistWell` — fields: imageUrl
-- SCORE_S27_ENTM_CAMP_Utility_PlasmaCoreRecharger_VaultPlasma  `SCORE_S27_ENTM_CAMP_Utility_PlasmaCoreRecharger_VaultPlasma` — fields: imageUrl
 
 ## `bundles.json`  ·  +3 / -0 / ~128
 
@@ -874,32 +836,32 @@ _Couldn't key this file to records; contents differ._
 **Changed (28)**
 - ATX_Community2020_ATLAS_ENTM_CAMP_Utility_Collectron_BoS  `ATX_Community2020_ATLAS_ENTM_CAMP_Utility_Collectron_BoS` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_BivBev  `ATX_ENTM_CAMP_Utility_Collectron_BivBev` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Communist  `ATX_ENTM_CAMP_Utility_Collectron_Communist` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Communist  `ATX_ENTM_CAMP_Utility_Collectron_Communist` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_CopperBot  `ATX_ENTM_CAMP_Utility_Collectron_CopperBot` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Fasnacht  `ATX_ENTM_CAMP_Utility_Collectron_Fasnacht` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Fasnacht  `ATX_ENTM_CAMP_Utility_Collectron_Fasnacht` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_FloraTron  `ATX_ENTM_CAMP_Utility_Collectron_FloraTron` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_FreeStates  `ATX_ENTM_CAMP_Utility_Collectron_FreeStates` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog  `ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog  `ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_Liberated  `ATX_ENTM_CAMP_Utility_Collectron_Liberated` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_LumberjackCollectron  `ATX_ENTM_CAMP_Utility_Collectron_LumberjackCollectron` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_Peppino  `ATX_ENTM_CAMP_Utility_Collectron_Peppino` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Raider  `ATX_ENTM_CAMP_Utility_Collectron_Raider` — fields: imageUrl, releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Santa  `ATX_ENTM_CAMP_Utility_Collectron_Santa` — fields: imageUrl, releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Scavenger  `ATX_ENTM_CAMP_Utility_Collectron_Scavenger` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Raider  `ATX_ENTM_CAMP_Utility_Collectron_Raider` — fields: releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Santa  `ATX_ENTM_CAMP_Utility_Collectron_Santa` — fields: releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Scavenger  `ATX_ENTM_CAMP_Utility_Collectron_Scavenger` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_SirLoin  `ATX_ENTM_CAMP_Utility_Collectron_SirLoin` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_ToxicBob  `ATX_ENTM_CAMP_Utility_Collectron_ToxicBob` — fields: releaseDate
 - ATX_EvidenceCollectionAssistantResource_Collector  `ATX_EvidenceCollectionAssistantResource_Collector` — fields: releaseDate
-- SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum  `SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum` — fields: imageUrl
-- SCORE_S14_ENTM_CAMP_Utility_Collectron_AutoMiner  `SCORE_S14_ENTM_CAMP_Utility_Collectron_AutoMiner` — fields: imageUrl
-- SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster  `SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster` — fields: imageUrl
-- SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler  `SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler` — fields: imageUrl
-- SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot  `SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot` — fields: imageUrl
-- SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand  `SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand` — fields: releaseDate
-- SCORE_S3_ENTM_CAMP_Utility_Collectron_GoldBot  `SCORE_S3_ENTM_CAMP_Utility_Collectron_GoldBot` — fields: imageUrl
-- SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola  `SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola` — fields: imageUrl
-- SCORE_S5_ENTM_CAMP_Utility_Collectron_RedRocket  `SCORE_S5_ENTM_CAMP_Utility_Collectron_RedRocket` — fields: imageUrl
-- SCORE_S6_ENTM_CAMP_Utility_Collectron_FETCH  `SCORE_S6_ENTM_CAMP_Utility_Collectron_FETCH` — fields: imageUrl
-- zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot  `zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot` — fields: releaseDate
+- SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum  `SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S14_ENTM_CAMP_Utility_Collectron_AutoMiner  `SCORE_S14_ENTM_CAMP_Utility_Collectron_AutoMiner` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster  `SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler  `SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot  `SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand  `SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola  `SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S5_ENTM_CAMP_Utility_Collectron_RedRocket  `SCORE_S5_ENTM_CAMP_Utility_Collectron_RedRocket` — fields: releaseDate
+- SCORE_S6_ENTM_CAMP_Utility_Collectron_FETCH  `SCORE_S6_ENTM_CAMP_Utility_Collectron_FETCH` — fields: imageUrl, releaseDate
+- SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver  `SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver` — fields: releaseDate
+- zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot  `zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot` — fields: howToObtain, releaseDate
 
 ## `community/plan_check_mule_pc.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
@@ -1161,66 +1123,61 @@ _Couldn't key this file to records; contents differ._
 ## `farming_guides.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/chems-addictol_spawns.json`  ·  changed (structural)
+## `farming_spawns/blamco-brand-mac-and-cheese_spawns.json`  ·  +0 / -0 / ~0
+
+## `farming_spawns/bubblegum_spawns.json`  ·  +0 / -0 / ~0
+
+## `farming_spawns/cajun-rice-beans_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/chems-berry-mentats_spawns.json`  ·  changed (structural)
+## `farming_spawns/cotton-candy-bites_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/chems-bufftats_spawns.json`  ·  changed (structural)
+## `farming_spawns/cram_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/chems-calmex_spawns.json`  ·  changed (structural)
+## `farming_spawns/dandy-boy-apples_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/chems-daddy-o_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
+## `farming_spawns/fancy-lads-snack-cakes_spawns.json`  ·  +0 / -0 / ~0
 
-## `farming_spawns/chems-day-tripper_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-fury_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-grape-mentats_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-orange-mentats_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-overdrive_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-psychobuff_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-psychotats_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-radaway-diluted_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-stimpak-super_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-stimpak_spawns.json`  ·  changed (structural)
-_Couldn't key this file to records; contents differ._
-
-## `farming_spawns/chems-x-cell_spawns.json`  ·  changed (structural)
+## `farming_spawns/funnel-cake_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/honeycomb_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
+## `farming_spawns/imitation-seafood_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
+## `farming_spawns/instamash_spawns.json`  ·  +0 / -0 / ~0
+
+## `farming_spawns/noodle-cup_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
+## `farming_spawns/pemmican_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
 ## `farming_spawns/plant-strangler-pod_spawns.json`  ·  +0 / -0 / ~0
+
+## `farming_spawns/pork-n-beans_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
+## `farming_spawns/potato-crisps_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
 
 ## `farming_spawns/purified-water_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
+## `farming_spawns/salisbury-steak_spawns.json`  ·  +0 / -0 / ~0
+
 ## `farming_spawns/salt-pepper-spices-sugar_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `farming_spawns/sugar-bombs_spawns.json`  ·  changed (structural)
+## `farming_spawns/vegetarian-ham_spawns.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
+## `farming_spawns/yum-yum-deviled-eggs_spawns.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
 ## `fishing.json`  ·  changed (structural)
@@ -1274,6 +1231,9 @@ _Couldn't key this file to records; contents differ._
 ## `legendary_star_pages/4-star.json`  ·  +0 / -0 / ~0
 
 ## `legendary_star_pages/5-star.json`  ·  changed (structural)
+_Couldn't key this file to records; contents differ._
+
+## `letters_numbers.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
 ## `locations/all_locations.json`  ·  changed (structural)
@@ -1552,7 +1512,7 @@ _Couldn't key this file to records; contents differ._
 - ATX_ENTM_CAMP_Utility_BirthdayCake  `ATX_ENTM_CAMP_Utility_BirthdayCake` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_BrahminMilkMachine  `ATX_ENTM_CAMP_Utility_BrahminMilkMachine` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_PopcornMachine  `ATX_ENTM_CAMP_Utility_PopcornMachine` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_SlocumsJoe_CoffeeMachine01  `ATX_ENTM_CAMP_Utility_SlocumsJoe_CoffeeMachine01` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_SlocumsJoe_CoffeeMachine01  `ATX_ENTM_CAMP_Utility_SlocumsJoe_CoffeeMachine01` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_VaultTecGelatinCake  `ATX_ENTM_CAMP_Utility_VaultTecGelatinCake` — fields: releaseDate
 - ATX_MorbidWell  `ATX_MorbidWell` — fields: releaseDate
 - ATX_Resource_AmmOMatic_resource_10mm  `ATX_Resource_AmmOMatic_resource_10mm` — fields: releaseDate
@@ -1650,7 +1610,8 @@ _Couldn't key this file to records; contents differ._
 - SCORE_MiniSeason_LoveHurts_PlayerTitles_Prefix_Infatuated  `SCORE_MiniSeason_LoveHurts_PlayerTitles_Prefix_Infatuated` — fields: imageUrl, images
 - SCORE_MiniSeason_LoveHurts_PlayerTitles_Suffix_Masochist  `SCORE_MiniSeason_LoveHurts_PlayerTitles_Suffix_Masochist` — fields: imageUrl, images
 - SCORE_S10_PlayerTitles_Prefix_Pitt-iful  `SCORE_S10_PlayerTitles_Prefix_Pitt-iful` — fields: imageUrl, images
-- …and 21 more
+- SCORE_S10_PlayerTitles_Suffix_Trog  `SCORE_S10_PlayerTitles_Suffix_Trog` — fields: imageUrl, images
+- …and 19 more
 
 ## `treasure_maps.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
@@ -2137,9 +2098,10 @@ _Couldn't key this file to records; contents differ._
 ## `weapon_keywords.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `weather_stations.json`  ·  +0 / -0 / ~4
+## `weather_stations.json`  ·  +0 / -0 / ~5
 
-**Changed (4)**
+**Changed (5)**
+- ATX_ENTM_CAMP_Utility_WeatherStation_Storm_SkylineValley  `ATX_ENTM_CAMP_Utility_WeatherStation_Storm_SkylineValley` — fields: howToObtain
 - SCORE_S15_ENTM_CAMP_Utility_WeatherStation_XPDACBoardwalk  `SCORE_S15_ENTM_CAMP_Utility_WeatherStation_XPDACBoardwalk` — fields: imageCarousel, imageUrl
 - SCORE_S19_ENTM_CAMP_Utility_WeatherStation_NukeZone  `SCORE_S19_ENTM_CAMP_Utility_WeatherStation_NukeZone` — fields: imageCarousel, imageUrl
 - SCORE_S24_ENTM_CAMP_Utility_WeatherStation_Invasion  `SCORE_S24_ENTM_CAMP_Utility_WeatherStation_Invasion` — fields: imageCarousel, imageUrl
