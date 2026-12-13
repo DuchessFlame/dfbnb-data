@@ -1463,6 +1463,14 @@ jobs:
       - name: Build Cult of the Lamb JSON
         run: python src/build_cult_of_the_lamb_json.py
 
+      # --- STORAGE BOXES (/df/camp/storage/aid-box, ammo-box, scrap-box) ---
+      # What each limited CAMP box accepts, read from the box filter lists
+      # (FLST) and their keywords (KYWD), so new items come in by themselves.
+      # 13 Dec 2026: this builder never ran in CI, so the pages sat on the July
+      # 2026 exports. tsv/ is PTS-normalised here; writes dist/, the relocate step moves it to dist/pts/.
+      - name: Build Storage Boxes JSON
+        run: python src/build_storage_boxes_json.py
+
       # --- COBJ RECIPES (Buffs n Brew crafting data) ---
       - name: Build COBJ Recipes JSON
         run: python src/build_cobj_recipes_json.py
