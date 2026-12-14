@@ -182,6 +182,8 @@ def build(ch):
         if t not in used_snaps:
             continue
         tmpl[t]["bounds"] = nums(r.get("Bounds"))
+        if r.get("GNAM"):   # offset added to every snap point (walls 0,-128,0)
+            tmpl[t]["offset"] = nums(r["GNAM"])
         if r.get("Node EDID"):
             tmpl[t]["nodes"].append({"node": r["Node EDID"],
                                      "pos": [C.safe_float(r[k]) for k in ("X", "Y", "Z")],

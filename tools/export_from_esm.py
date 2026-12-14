@@ -6131,14 +6131,18 @@ def exp_snaps(esm):
     snap points (position, rotation); a point's NNAM is the point it joins to."""
     def nm(f):
         return esm.edid_of(f) or "%08X" % f
+    # GNAM = offset added to every snap point (walls 0,-128,0; roofs 0,0,-256); TNAM kept as found
     tmpl = ["Template FormID\tTemplate EDID\tNode ID\tNode EDID\tX\tY\tZ\tRotX\tRotY\tRotZ"
-            "\tBounds\tSTPT\tSNFG"]
+            "\tBounds\tSTPT\tSNFG\tGNAM\tTNAM"]
     for r in R.xedit_order(esm, "STMP"):
         bn = r.first("BNAM")
         bounds = " ".join(_fmt_float(x) for x in struct.unpack_from("<6f", bn)) if bn and len(bn) >= 24 else ""
         stpt = r.first("STPT")
         snfg = r.first("SNFG")
-        extra = [bounds, str(_u32(stpt)) if stpt else "", str(_u32(snfg)) if snfg else ""]
+        gn = r.first("GNAM")
+        tn = r.first("TNAM")
+        vec = lambda v, n: " ".join(_fmt_float(x) for x in struct.unpack_from("<%df" % n, v)) if v and len(v) >= 4 * n else ""
+        extra = [bounds, str(_u32(stpt)) if stpt else "", str(_u32(snfg)) if snfg else "", vec(gn, 3), vec(tn, 6)]
         nodes = [v for k, v in r.subs if k == "ENAM" and len(v) >= 32]
         if not nodes:
             tmpl.append("\t".join(["%08X" % r.fid, cc(r.edid), "", "", "", "", "", "", "", ""] + extra))
