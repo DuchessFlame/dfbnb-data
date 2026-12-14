@@ -1,14 +1,14 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-12 from the server listing of 2026-12-12T08:44:27Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-14 from the server listing of 2026-12-14T07:48:15Z.
 
-**2977 items have no picture on the server**: 116 are already on your computer and just need uploading, 2861 need art found (6320 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2068 items have no picture on the server**: 72 are already on your computer and just need uploading, 1996 need art found (4621 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
 Titles are not listed - they show the blank name tag until their art is uploaded (see `dist/titles/title_art_missing.json`). Weapon mod plans are not listed - they use the mod box.
 
-# Upload what you already have (50 files)
+# Upload what you already have (46 files)
 
 These pictures are in your local `.Plan Checklist` staging folder but are NOT on the server, so the pages that use them have been showing a broken image. Upload them as they are (same names) into the folder shown, then re-run the listing.
 
@@ -39,13 +39,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 - `plasma-mine.avif`
 - `pulse-grenade.avif`
 - `pulse-mine.avif`
-
-**`wp-content/uploads/guide-images/plan-checklist/power-armour/`**
-
-- `raider-headlamp.avif`
-- `t-45-headlamp.avif`
-- `t-51b-headlamp.avif`
-- `t-60-headlamp.avif`
 
 **`wp-content/uploads/guide-images/plan-checklist/underarmour/`**
 
@@ -81,12 +74,10 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 
 # Pictures to find
 
-## Plan Checklists - Apparel (92)
+## Plan Checklists - Apparel (90)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Abraxodyne Coveralls Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00856AE9_go.avif` |
-| Plan: Abraxodyne Overalls Outfit *(cut)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0085A4C0_go.avif` |
 | Plan: Apocalyptic Farmer Headwear | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `006E734A.avif` |
 | Plan: Apocalyptic Farmer Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `006E7349_go.avif` |
 | Plan: Blue Devil Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `006DE7D7_go.avif` |
@@ -178,60 +169,31 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Veracio Hat *(cut)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `007398A0.avif` |
 | Plan: Veracio Hat *(cut)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0073989E.avif` |
 
-## Plan Checklists - Backpack Mods (48)
+## Plan Checklists - Backpack Mods (19)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Plan: Alien Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006A1814.avif` |
 | Plan: Aqua Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3A9.avif` |
-| Plan: Atomicset Ltd. Handbag Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0076F47B.avif` |
-| Plan: Backpack Armor Plated Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C559.avif` |
-| Plan: Backpack High Capacity Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C550.avif` |
-| Plan: Backpack Insulated Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C560.avif` |
-| Plan: Backpack Lead Lined Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C55C.avif` |
-| Plan: Backpack Refrigerated Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042E519.avif` |
 | Plan: Black Cloth Backpack *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C549.avif` |
 | Plan: Black Leather Backpack *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C54B.avif` |
 | Plan: Blue Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3AA.avif` |
-| Plan: Blue Ridge Caravan Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0059A038.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Brown Leather Backpack *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0042C54D.avif` |
-| Plan: Canteen Backpack Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `007551CA.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
-| Plan: Chemist's Backpack Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00595237.avif` |
-| Plan: Cultist Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0062F458.avif` |
-| Plan: Deathclaw Head Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00767AC8.avif` |
-| Plan: Egg Carrier Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00805A9C.avif` |
 | Plan: Frame Backpack *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3A4.avif` |
 | Plan: Green Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3AB.avif` |
-| Plan: Grocer's Backpack Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00595236.avif` |
 | Plan: Jack o' Lantern Backpack *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00782CF6.avif` |
 | Plan: Moe The Mole Backpack Flair *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00785058.avif` |
-| Plan: Ogua Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00691D4C.avif` |
-| Plan: Peppermint Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0076F459.avif` |
 | Plan: Pheasant Backpack Flair *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0078505D.avif` |
-| Plan: Pheasant Foot Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `007525E5.avif` |
 | Plan: Pink Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3AC.avif` |
-| Plan: Pioneer Scout Possum Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00428BC2.avif` |
 | Plan: Pioneer Scout Tadpole Backpack *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A36D.avif` |
-| Plan: Princess Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `007281A7.avif` |
 | Plan: Red Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3AD.avif` |
-| Plan: Scrap Rat Backpack Mod | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006D9A9D.avif` |
-| Plan: Scuba Tank Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `007AED26.avif` |
-| Plan: Snowman Head Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0076F460.avif` |
 | Plan: Standard Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `004275E9.avif` |
-| Plan: Thrasher Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006EB2B0.avif` |
 | Plan: Tonic Backpack Flair *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00692254.avif` |
 | Plan: Turkey Backpack Flair *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00746FC2.avif` |
-| Plan: Ultracite Titan Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBD.avif` |
-| Plan: Vault Boy Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00694C1F.avif` |
-| Plan: Vault Girl Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00694C20.avif` |
 | Plan: Vault-Tec Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3AE.avif` |
-| Plan: Vault-Tec Survival Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006EC210.avif` |
 | Plan: White Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3AF.avif` |
 | Plan: Yellow Backpack Material *(cut)* | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0046A3B0.avif` |
 
-## Plan Checklists - Body Armour (294)
+## Plan Checklists - Body Armour (81)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -241,121 +203,29 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Arctic Marine Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0061E1E2.avif` |
 | Plan: Arctic Marine Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0061E1E3.avif` |
 | Plan: Arctic Marine Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0061E1E1.avif` |
-| Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: BioCommMesh Raider Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957FB.avif` |
-| Plan: BioCommMesh Robot Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6FA.avif` |
-| Plan: BioCommMesh Trapper Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110888.avif` |
 | Plan: Blue Devil Pelt Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006DE7D8.avif` |
-| Plan: Blue Ridge Guardsman Paint | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0069224A.avif` |
 | Plan: Blue Ridge Scout Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0068BCAB.avif` |
 | Plan: Blue Ridge Trucker Cap *(cut)* | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00691D58.avif` |
-| Plan: BoS Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0017AE2C.avif` |
-| Plan: BoS Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0017AE2E.avif` |
-| Plan: BoS Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0017AE2D.avif` |
 | Plan: Botsmith Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C0.avif` |
 | Plan: Botsmith Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361BF.avif` |
 | Plan: Botsmith Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C1.avif` |
 | Plan: Botsmith Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C3.avif` |
 | Plan: Botsmith Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C2.avif` |
 | Plan: Brotherhood Civvies | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00606C91.avif` |
-| Plan: Brotherhood Recon Aerodynamic Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6BE.avif` |
-| Plan: Brotherhood Recon Asbestos Lined Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C5.avif` |
-| Plan: Brotherhood Recon BioCommMesh Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6CB.avif` |
-| Plan: Brotherhood Recon Braced Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6BB.avif` |
-| Plan: Brotherhood Recon Brawling Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6BC.avif` |
-| Plan: Brotherhood Recon Buttressed Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B3.avif` |
-| Plan: Brotherhood Recon Buttressed Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B8.avif` |
-| Plan: Brotherhood Recon Buttressed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6D2.avif` |
 | Plan: Brotherhood Recon Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD339.avif` |
-| Plan: Brotherhood Recon Cushioned Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C0.avif` |
-| Plan: Brotherhood Recon Custom Fitted Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C1.avif` |
-| Plan: Brotherhood Recon Deep Pocketed Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6BA.avif` |
-| Plan: Brotherhood Recon Deep Pocketed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C7.avif` |
-| Plan: Brotherhood Recon Dense Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C4.avif` |
-| Plan: Brotherhood Recon Hardened Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B2.avif` |
-| Plan: Brotherhood Recon Hardened Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B7.avif` |
-| Plan: Brotherhood Recon Hardened Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6D1.avif` |
 | Plan: Brotherhood Recon Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD698.avif` |
-| Plan: Brotherhood Recon Jet Pack | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6D3.avif` |
-| Plan: Brotherhood Recon Lead Lined Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005EFF94.avif` |
-| Plan: Brotherhood Recon Lead Lined Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6CC.avif` |
 | Plan: Brotherhood Recon Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD335.avif` |
 | Plan: Brotherhood Recon Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD338.avif` |
-| Plan: Brotherhood Recon Lighter Build Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005E79B1.avif` |
-| Plan: Brotherhood Recon Lighter Build Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C9.avif` |
-| Plan: Brotherhood Recon Muffled Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005EFF93.avif` |
-| Plan: Brotherhood Recon Padded Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C3.avif` |
-| Plan: Brotherhood Recon Pneumatic Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C8.avif` |
-| Plan: Brotherhood Recon Pocketed Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B9.avif` |
-| Plan: Brotherhood Recon Pocketed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C6.avif` |
 | Plan: Brotherhood Recon Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD336.avif` |
 | Plan: Brotherhood Recon Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD337.avif` |
-| Plan: Brotherhood Recon Sleek Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6C2.avif` |
-| Plan: Brotherhood Recon Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5FC.avif` |
-| Plan: Brotherhood Recon Stabilized Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6BF.avif` |
-| Plan: Brotherhood Recon Strengthened Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005EFF95.avif` |
-| Plan: Brotherhood Recon Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E783.avif` |
-| Plan: Brotherhood Recon Tempered Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B1.avif` |
-| Plan: Brotherhood Recon Tempered Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B6.avif` |
-| Plan: Brotherhood Recon Tempered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6D0.avif` |
-| Plan: Brotherhood Recon Ultra-Light Build Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6CA.avif` |
-| Plan: Brotherhood Recon Ultra-Light Build Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005E79B2.avif` |
-| Plan: Brotherhood Recon Weighted Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6BD.avif` |
-| Plan: Brotherhood Recon Welded Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B0.avif` |
-| Plan: Brotherhood Recon Welded Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6B5.avif` |
-| Plan: Brotherhood Recon Welded Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD6CF.avif` |
 | Plan: Chinese Stealth Armor | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058F95F.avif` |
 | Plan: Chinese Stealth Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058FA30.avif` |
-| Plan: Civil Engineer Aerodynamic Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D65.avif` |
 | Plan: Civil Engineer Armor Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D4E.avif` |
 | Plan: Civil Engineer Armor Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F3DB2.avif` |
 | Plan: Civil Engineer Armor Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F3DB5.avif` |
 | Plan: Civil Engineer Armor Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F3DB4.avif` |
 | Plan: Civil Engineer Armor Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F3DB6.avif` |
 | Plan: Civil Engineer Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F3DB3.avif` |
-| Plan: Civil Engineer Asbestos Lined Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D6C.avif` |
-| Plan: Civil Engineer BioCommMesh Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D72.avif` |
-| Plan: Civil Engineer Braced Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D62.avif` |
-| Plan: Civil Engineer Brawling Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D63.avif` |
-| Plan: Civil Engineer Buttressed Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D54.avif` |
-| Plan: Civil Engineer Buttressed Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D5A.avif` |
-| Plan: Civil Engineer Buttressed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D78.avif` |
-| Plan: Civil Engineer Cushioned Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D67.avif` |
-| Plan: Civil Engineer Custom Fitted Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D68.avif` |
-| Plan: Civil Engineer Deep Pocketed Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D5C.avif` |
-| Plan: Civil Engineer Deep Pocketed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D6E.avif` |
-| Plan: Civil Engineer Dense Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D6B.avif` |
-| Plan: Civil Engineer Hardened Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D53.avif` |
-| Plan: Civil Engineer Hardened Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D59.avif` |
-| Plan: Civil Engineer Hardened Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D77.avif` |
-| Plan: Civil Engineer Jet Pack Armor | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D55.avif` |
-| Plan: Civil Engineer Lead Lined Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D61.avif` |
-| Plan: Civil Engineer Lead Lined Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D73.avif` |
-| Plan: Civil Engineer Lighter Build Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D5D.avif` |
-| Plan: Civil Engineer Lighter Build Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D70.avif` |
-| Plan: Civil Engineer Muffled Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D5F.avif` |
-| Plan: Civil Engineer Padded Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D6A.avif` |
-| Plan: Civil Engineer Pneumatic Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D6F.avif` |
-| Plan: Civil Engineer Pocketed Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D5B.avif` |
-| Plan: Civil Engineer Pocketed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D6D.avif` |
-| Plan: Civil Engineer Sleek Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D69.avif` |
-| Plan: Civil Engineer Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5F4.avif` |
-| Plan: Civil Engineer Stabilized Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D66.avif` |
-| Plan: Civil Engineer Strengthened Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D60.avif` |
-| Plan: Civil Engineer Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E780.avif` |
-| Plan: Civil Engineer Tempered Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D52.avif` |
-| Plan: Civil Engineer Tempered Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D58.avif` |
-| Plan: Civil Engineer Tempered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D76.avif` |
-| Plan: Civil Engineer Ultra-Light Build Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D5E.avif` |
-| Plan: Civil Engineer Ultra-Light Build Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D71.avif` |
-| Plan: Civil Engineer Weighted Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D64.avif` |
-| Plan: Civil Engineer Welded Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D51.avif` |
-| Plan: Civil Engineer Welded Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D57.avif` |
-| Plan: Civil Engineer Welded Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006F4D75.avif` |
-| Plan: Covert Scout Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5FA_go.avif` |
-| Plan: Covert Scout Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E77A_go.avif` |
 | Plan: Cowboy Chaps | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0068ADE8.avif` |
 | Plan: Cowboy Duster | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0068ADE9.avif` |
 | Plan: Cultist Adept Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A3.avif` |
@@ -367,138 +237,33 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Cultist Incarnate Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062F3CB.avif` |
 | Plan: Cultist Neophyte Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A7.avif` |
 | Plan: Cultist Neophyte Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A6.avif` |
-| Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Marine Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110969.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Cushioned Raider Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957EC.avif` |
-| Plan: Cushioned Robot Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6EF.avif` |
-| Plan: Cushioned Trapper Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011087F.avif` |
-| Plan: Deep Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B56.avif` |
-| Plan: Deep Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B57.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Marine Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110970.avif` |
-| Plan: Deep Pocketed Marine Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011095E.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
-| Plan: Deep Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B4F.avif` |
-| Plan: Deep Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B50.avif` |
-| Plan: Deep Pocketed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F6.avif` |
-| Plan: Deep Pocketed Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E4.avif` |
-| Plan: Deep Pocketed Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C6.avif` |
-| Plan: Deep Pocketed Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C3.avif` |
-| Plan: Dense Combat Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B0D.avif` |
-| Plan: Dense Leather Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B0F.avif` |
-| Plan: Dense Marine Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011096D.avif` |
-| Plan: Dense Metal Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B10.avif` |
-| Plan: Dense Raider Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B11.avif` |
-| Plan: Dense Robot Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F3.avif` |
-| Plan: Dense Trapper Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C5.avif` |
-| Plan: Enclave Epsilon Squad Combat Armor Paint | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0079A511.avif` |
-| Plan: Enclave Epsilon Squad Scout Armor Paint | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0079A512.avif` |
 | Plan: Flaming Skull Rider Helmet *(cut)* | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006EF77A.avif` |
 | Plan: Gulper Skin Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `007734F0.avif` |
 | Plan: HazMat Suit | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000CEAC4.avif` |
 | Plan: Head Mirror *(cut)* | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0072AA71.avif` |
 | Plan: Heavy Leather Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
-| Plan: Lead Lined Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194423.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Marine Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110975.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
-| Plan: Lead Lined Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019580D.avif` |
-| Plan: Lead Lined Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110889.avif` |
 | Plan: Light Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Light Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Light Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
-| Plan: Light Machine Gun Perforating Magazine *(cut)* | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `008D5AAA.avif` |
 | Plan: Light Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Light Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Light Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: Light Robot Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F375.avif` |
 | Plan: Light Robot Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F379.avif` |
 | Plan: Light Robot Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F370.avif` |
-| Plan: Lighter Build Secret Service Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DBD9A.avif` |
 | Plan: Marine Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AA.avif` |
 | Plan: Marine Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AD.avif` |
 | Plan: Marine Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AF.avif` |
 | Plan: Ogua Hunter Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006CCB14.avif` |
-| Plan: Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442E.avif` |
-| Plan: Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194414.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019592A.avif` |
-| Plan: Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957CF.avif` |
-| Plan: Pocketed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F5.avif` |
-| Plan: Pocketed Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E3.avif` |
-| Plan: Pocketed Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110884.avif` |
-| Plan: Pocketed Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110875.avif` |
 | Plan: Rad Skull Rider Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006EF779.avif` |
-| Plan: Secret Service Aerodynamic Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1557.avif` |
-| Plan: Secret Service Asbestos Lined Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589634.avif` |
-| Plan: Secret Service BioCommMesh Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058963A.avif` |
-| Plan: Secret Service Braced Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1554.avif` |
-| Plan: Secret Service Brawling Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1555.avif` |
-| Plan: Secret Service Buttressed Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1553.avif` |
-| Plan: Secret Service Buttressed Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1560.avif` |
-| Plan: Secret Service Buttressed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589640.avif` |
 | Plan: Secret Service Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00568FA9.avif` |
-| Plan: Secret Service Cushioned Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1561.avif` |
-| Plan: Secret Service Custom Fitted Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1562.avif` |
-| Plan: Secret Service Deep Pocketed Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005CBECD.avif` |
-| Plan: Secret Service Deep Pocketed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589636.avif` |
-| Plan: Secret Service Dense Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589633.avif` |
-| Plan: Secret Service Hardened Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1552.avif` |
-| Plan: Secret Service Hardened Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A155F.avif` |
-| Plan: Secret Service Hardened Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058963F.avif` |
 | Plan: Secret Service Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00587228.avif` |
-| Plan: Secret Service Jet Pack Armor | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058D8B6.avif` |
-| Plan: Secret Service Lead Lined Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058963B.avif` |
 | Plan: Secret Service Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00597669.avif` |
 | Plan: Secret Service Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0059766B.avif` |
-| Plan: Secret Service Lighter Build Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589638.avif` |
-| Plan: Secret Service Padded Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589632.avif` |
-| Plan: Secret Service Pneumatic Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589637.avif` |
-| Plan: Secret Service Pocketed Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005CBECC.avif` |
-| Plan: Secret Service Pocketed Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589635.avif` |
 | Plan: Secret Service Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0059766A.avif` |
 | Plan: Secret Service Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0059766C.avif` |
-| Plan: Secret Service Sleek Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1563.avif` |
-| Plan: Secret Service Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5F6.avif` |
-| Plan: Secret Service Stabilized Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1558.avif` |
-| Plan: Secret Service Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E785.avif` |
-| Plan: Secret Service Tempered Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1551.avif` |
-| Plan: Secret Service Tempered Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A155E.avif` |
-| Plan: Secret Service Tempered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058963E.avif` |
-| Plan: Secret Service Ultra-Light Build Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00589639.avif` |
-| Plan: Secret Service Weighted Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1556.avif` |
-| Plan: Secret Service Welded Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A1550.avif` |
-| Plan: Secret Service Welded Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005A155D.avif` |
-| Plan: Secret Service Welded Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0058963D.avif` |
-| Plan: Shadowed Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD5.avif` |
-| Plan: Shadowed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD7.avif` |
-| Plan: Shadowed Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD6.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Shadowed Robot Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6D4.avif` |
-| Plan: Shadowed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6FF.avif` |
-| Plan: Shadowed Robot Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E0.avif` |
 | Plan: Shenandoah T-Shirt and Jeans | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0076AB2F.avif` |
-| Plan: Shrouded Wood Armor Mod | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `003D617A.avif` |
 | Plan: Skull Rider Helmet *(cut)* | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006EF778.avif` |
-| Plan: Strengthened Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194419.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Marine Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110962.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
-| Plan: Strengthened Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957E5.avif` |
-| Plan: Strengthened Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E8.avif` |
-| Plan: Strengthened Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110878.avif` |
 | Plan: Sturdy Leather Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C7.avif` |
 | Plan: Sturdy Leather Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C6.avif` |
 | Plan: Sturdy Raider Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E411.avif` |
@@ -506,20 +271,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Sturdy Raider Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E415.avif` |
 | Plan: Trapper Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110897.avif` |
 | Plan: Trapper Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110899.avif` |
-| Plan: Ultra-Light Build Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B1F.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Marine Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110973.avif` |
-| Plan: Ultra-Light Build Marine Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110960.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
-| Plan: Ultra-Light Build Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2B.avif` |
-| Plan: Ultra-Light Build Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B47.avif` |
-| Plan: Ultra-Light Build Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F9.avif` |
-| Plan: Ultra-Light Build Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E6.avif` |
-| Plan: Ultra-Light Build Secret Service Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DBD99.avif` |
-| Plan: Ultra-Light Build Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110887.avif` |
-| Plan: Ultra-Light Build Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C4.avif` |
 | Plan: Vault 63 Hazmat Suit | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006C73F8.avif` |
 | Plan: Vault 63 Recon Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0072A09B.avif` |
 | Plan: Vault 63 Recon Helmet Burnt | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0076D18F.avif` |
@@ -527,16 +278,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Vault 63 Riot Control Helmet Burnt | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0076D18E.avif` |
 | Plan: Vault 63 Security Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0072A09A.avif` |
 | Plan: Vault 63 Security Helmet Burnt | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0076D190.avif` |
-| Spring Assisted | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5F2.avif` |
-| Tattered Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E77D.avif` |
-
-## Plan Checklists - Fishing Rod (3)
-
-| Item | Upload to | File name |
-|---|---|---|
-| Makeshift Rod Replica | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `00803E3B.avif` |
-| Pint-Sized Slasher Fishing Bobber | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `008F4DF3.avif` |
-| Plan: Shishkebab Rod *(cut)* | `wp-content/uploads/guide-images/plan-checklist/fishing-rod/` | `007F556A.avif` |
 
 ## Plan Checklists - Legacy Nuclear Winter (7)
 
@@ -585,113 +326,29 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 |---|---|---|
 | Plan: Arena Champ Photopose *(cut)* | `wp-content/uploads/guide-images/plan-checklist/photomode/` | `007F5441.avif` |
 
-## Plan Checklists - Power Armour (406)
+## Plan Checklists - Power Armour (82)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Father Winter Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005A6494.avif` |
-| Plan: Deep-Space Alien Power Armor Arms Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0069627C.avif` |
-| Plan: Deep-Space Alien Power Armor Helmet Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0069627A.avif` |
 | Plan: Deep-Space Alien Power Armor Jetpack Skins | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00696253.avif` |
-| Plan: Deep-Space Alien Power Armor Legs Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00696275.avif` |
-| Plan: Deep-Space Alien Power Armor Torso Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00696278.avif` |
-| Plan: Excavator Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338664.avif` |
-| Plan: Excavator Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865F.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338663.avif` |
-| Plan: Excavator Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338666.avif` |
-| Plan: Excavator Headlamp *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0042A5D2.avif` |
 | Plan: Excavator Helmet | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E180.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338667.avif` |
-| Plan: Excavator Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865E.avif` |
 | Plan: Excavator Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E182.avif` |
 | Plan: Excavator Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E185.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338661.avif` |
-| Plan: Excavator Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338662.avif` |
-| Plan: Excavator Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338669.avif` |
 | Plan: Excavator Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E188.avif` |
 | Plan: Excavator Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E187.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Excavator Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865A.avif` |
-| Plan: Excavator Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866B.avif` |
 | Plan: Excavator Torso | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E18A.avif` |
-| Plan: Excavator Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338665.avif` |
-| Plan: Hellcat Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB3B.avif` |
-| Plan: Hellcat Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB38.avif` |
 | Plan: Hellcat Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060D5B8.avif` |
-| Plan: Hellcat Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB37.avif` |
-| Plan: Hellcat Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB34.avif` |
-| Plan: Hellcat Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB33.avif` |
 | Plan: Hellcat Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060D5B5.avif` |
-| Plan: Hellcat Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB42.avif` |
-| Plan: Hellcat Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB3F.avif` |
-| Plan: Hellcat Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB32.avif` |
-| Plan: Hellcat Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB31.avif` |
-| Plan: Hellcat Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB39.avif` |
 | Plan: Hellcat Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060D5B9.avif` |
 | Plan: Hellcat Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060D5B7.avif` |
-| Plan: Hellcat Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB3C.avif` |
-| Plan: Hellcat Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB2E.avif` |
-| Plan: Hellcat Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB44.avif` |
-| Plan: Hellcat Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB36.avif` |
-| Plan: Hellcat Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB35.avif` |
-| Plan: Hellcat Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB30.avif` |
-| Plan: Hellcat Recon Sensors | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB3E.avif` |
 | Plan: Hellcat Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060D5BA.avif` |
 | Plan: Hellcat Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060D5B6.avif` |
-| Plan: Hellcat Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB45.avif` |
-| Plan: Hellcat Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB3D.avif` |
-| Plan: Hellcat Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB2F.avif` |
-| Plan: Hellcat Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB40.avif` |
-| Plan: Hellcat Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB43.avif` |
-| Plan: Hellcat Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB41.avif` |
-| Plan: Hellcat VATS Matrix Overlay | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0060DB3A.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Arms Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB265.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Helmet Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB268.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Legs Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB264.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Torso Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB269.avif` |
-| Plan: Hot Rod Flames Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001B39B1.avif` |
-| Plan: Hot Rod Hot Pink Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001B39B0.avif` |
-| Plan: Hot Rod Shark Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001B39AF.avif` |
-| Plan: Raider Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031A.avif` |
-| Plan: Raider Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0272.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0322.avif` |
-| Plan: Raider Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032E.avif` |
-| Plan: Raider Headlamp *(cut)* *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFF.avif` |
-| Plan: Raider Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032F.avif` |
-| Plan: Raider Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0253.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
-| Plan: Raider Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0246.avif` |
-| Plan: Raider Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0251.avif` |
 | Plan: Raider Power Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C57.avif` |
 | Plan: Raider Power Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C54.avif` |
 | Plan: Raider Power Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C52.avif` |
 | Plan: Raider Power Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C55.avif` |
 | Plan: Raider Power Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C53.avif` |
 | Plan: Raider Power Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C56.avif` |
-| Plan: Raider Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0323.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
-| Plan: Raider Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA8.avif` |
-| Plan: Raider Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0319.avif` |
-| Plan: Raider Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018419B.avif` |
 | Plan: Storm Power Armor Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00732E55.avif` |
 | Plan: Storm Power Armor Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00732E57.avif` |
 | Plan: Storm Power Armor Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00732E56.avif` |
@@ -704,299 +361,59 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Strangler Heart Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0053AF20.avif` |
 | Plan: Strangler Heart Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0053AF1E.avif` |
 | Plan: Strangler Heart Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0053AF21.avif` |
-| Plan: T-45 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031B.avif` |
-| Plan: T-45 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0270.avif` |
 | Plan: T-45 Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC2.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
-| Plan: T-45 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0321.avif` |
-| Plan: T-45 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032D.avif` |
-| Plan: T-45 Headlamp *(cut)* *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
 | Plan: T-45 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABF.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
-| Plan: T-45 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183579.avif` |
-| Plan: T-45 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0330.avif` |
-| Plan: T-45 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024F.avif` |
 | Plan: T-45 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABD.avif` |
 | Plan: T-45 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC0.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
 | Plan: T-45 Military Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005018EF.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
-| Plan: T-45 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0248.avif` |
-| Plan: T-45 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D8B.avif` |
-| Plan: T-45 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031F.avif` |
-| Plan: T-45 Recon Sensors *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183585.avif` |
 | Plan: T-45 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABE.avif` |
 | Plan: T-45 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC1.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
-| Plan: T-45 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018355E.avif` |
-| Plan: T-45 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA7.avif` |
-| Plan: T-45 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A514.avif` |
-| Plan: T-45 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0318.avif` |
-| Plan: T-45 VATS Matrix Overlay *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374D.avif` |
 | Plan: T-45 Winterized Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005018F0.avif` |
 | Plan: T-51 Power Armor Brotherhood Knight Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0065C0E0.avif` |
-| Plan: T-51 Power Armor Brotherhood Knight Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EF703.avif` |
 | Plan: T-51 Power Armor Brotherhood Paladin Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0065C0E1.avif` |
-| Plan: T-51 Power Armor Brotherhood Paladin Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EF704.avif` |
-| Plan: T-51 Power Armor Nuka-Cola Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AA75.avif` |
-| Plan: T-51b Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031C.avif` |
-| Plan: T-51b Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B2.avif` |
 | Plan: T-51b Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C51.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
-| Plan: T-51b Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5C3.avif` |
-| Plan: T-51b Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5DD.avif` |
-| Plan: T-51b Headlamp *(cut)* *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
 | Plan: T-51b Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4E.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
-| Plan: T-51b Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018357A.avif` |
-| Plan: T-51b Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0331.avif` |
-| Plan: T-51b Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0240.avif` |
 | Plan: T-51b Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4C.avif` |
 | Plan: T-51b Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4F.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
 | Plan: T-51b Military Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0050190F.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
-| Plan: T-51b Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B8.avif` |
-| Plan: T-51b Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024E.avif` |
-| Plan: T-51b Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031E.avif` |
-| Plan: T-51b Recon Sensors *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183586.avif` |
 | Plan: T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | Plan: T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
-| Plan: T-51b Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183561.avif` |
-| Plan: T-51b Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA6.avif` |
-| Plan: T-51b Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A515.avif` |
-| Plan: T-51b Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0334.avif` |
-| Plan: T-51b VATS Matrix Overlay *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5AE.avif` |
-| Plan: T-51b Vim! Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAEF.avif` |
-| Plan: T-51b Winterized Coating *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AA76.avif` |
 | Plan: T-60 Atom Cat Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00501930.avif` |
-| Plan: T-60 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103C.avif` |
-| Plan: T-60 BOS Elder Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AABE.avif` |
-| Plan: T-60 BOS Initiate Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AA88.avif` |
-| Plan: T-60 BOS Knight CPT Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAC1.avif` |
-| Plan: T-60 BOS Knight Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAC0.avif` |
-| Plan: T-60 BOS Knight SGT Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAC2.avif` |
-| Plan: T-60 BOS Officer Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAC3.avif` |
-| Plan: T-60 BOS Paladin Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAC4.avif` |
-| Plan: T-60 BOS Sentinel Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AA8E.avif` |
 | Plan: T-60 BOS Standard Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00501939.avif` |
-| Plan: T-60 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026F.avif` |
 | Plan: T-60 Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C42.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
-| Plan: T-60 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00180FD7.avif` |
-| Plan: T-60 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032C.avif` |
-| Plan: T-60 Headlamp *(cut)* *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
 | Plan: T-60 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4A.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
-| Plan: T-60 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00125C82.avif` |
-| Plan: T-60 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00070517.avif` |
-| Plan: T-60 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0257.avif` |
 | Plan: T-60 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3D.avif` |
 | Plan: T-60 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C49.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
 | Plan: T-60 Military Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0050193A.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
-| Plan: T-60 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024A.avif` |
-| Plan: T-60 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0244.avif` |
-| Plan: T-60 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018102E.avif` |
-| Plan: T-60 Recon Sensors *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183587.avif` |
 | Plan: T-60 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C45.avif` |
 | Plan: T-60 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3F.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
-| Plan: T-60 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183564.avif` |
-| Plan: T-60 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB5.avif` |
-| Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
-| Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
-| Plan: T-60 VATS Matrix Overlay *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374C.avif` |
 | Plan: T-60 Winterized Coating *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0050193B.avif` |
-| Plan: T-65 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585930.avif` |
-| Plan: T-65 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0058592B.avif` |
-| Plan: T-65 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0058592C.avif` |
-| Plan: T-65 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0058592F.avif` |
-| Plan: T-65 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585931.avif` |
 | Plan: T-65 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005485B4.avif` |
-| Plan: T-65 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585924.avif` |
-| Plan: T-65 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585932.avif` |
-| Plan: T-65 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585933.avif` |
-| Plan: T-65 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0058592A.avif` |
 | Plan: T-65 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005485AB.avif` |
 | Plan: T-65 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005485B8.avif` |
-| Plan: T-65 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585934.avif` |
-| Plan: T-65 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585937.avif` |
-| Plan: T-65 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585922.avif` |
-| Plan: T-65 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0058592D.avif` |
-| Plan: T-65 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0058592E.avif` |
-| Plan: T-65 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585935.avif` |
 | Plan: T-65 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005485AF.avif` |
 | Plan: T-65 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005485BB.avif` |
-| Plan: T-65 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585921.avif` |
-| Plan: T-65 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585936.avif` |
-| Plan: T-65 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585923.avif` |
-| Plan: T-65 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00585938.avif` |
 | Plan: T-65 Torso | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005485BF.avif` |
-| Plan: Ultracite Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F9.avif` |
-| Plan: Ultracite Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F4.avif` |
-| Plan: Ultracite Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F5.avif` |
-| Plan: Ultracite Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F8.avif` |
-| Plan: Ultracite Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385FB.avif` |
 | Plan: Ultracite Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E197.avif` |
-| Plan: Ultracite Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385EE.avif` |
-| Plan: Ultracite Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F0.avif` |
-| Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
-| Plan: Ultracite Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385FC.avif` |
-| Plan: Ultracite Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F3.avif` |
 | Plan: Ultracite Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E192.avif` |
 | Plan: Ultracite Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E199.avif` |
-| Plan: Ultracite Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385FD.avif` |
-| Plan: Ultracite Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385FF.avif` |
-| Plan: Ultracite Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385ED.avif` |
-| Plan: Ultracite Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F6.avif` |
-| Plan: Ultracite Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F7.avif` |
-| Plan: Ultracite Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385FE.avif` |
 | Plan: Ultracite Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E195.avif` |
 | Plan: Ultracite Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E19B.avif` |
-| Plan: Ultracite Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385EC.avif` |
-| Plan: Ultracite Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385F2.avif` |
-| Plan: Ultracite Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385EF.avif` |
-| Plan: Ultracite Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338600.avif` |
 | Plan: Ultracite Torso | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0032E19D.avif` |
-| Plan: Ultracite Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003385FA.avif` |
-| Plan: Union Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B987.avif` |
-| Plan: Union Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B99F.avif` |
-| Plan: Union Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B995.avif` |
-| Plan: Union Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B989.avif` |
-| Plan: Union Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B98C.avif` |
-| Plan: Union Headlamp Blue | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00658816.avif` |
-| Plan: Union Headlamp Bright | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0065D4CA.avif` |
-| Plan: Union Headlamp Purple | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0065D4CD.avif` |
-| Plan: Union Headlamp Red Tactical | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0065D4CB.avif` |
-| Plan: Union Headlamp Vault Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0065D4CE.avif` |
-| Plan: Union Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B99C.avif` |
-| Plan: Union Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B988.avif` |
-| Plan: Union Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0067E716.avif` |
-| Plan: Union Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B990.avif` |
-| Plan: Union Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B994.avif` |
-| Plan: Union Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B985.avif` |
-| Plan: Union Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B998.avif` |
-| Plan: Union Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B99B.avif` |
-| Plan: Union Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B98E.avif` |
-| Plan: Union Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B99D.avif` |
-| Plan: Union Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B993.avif` |
-| Plan: Union Recon Sensors | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B997.avif` |
-| Plan: Union Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B999.avif` |
-| Plan: Union Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B98F.avif` |
-| Plan: Union Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B991.avif` |
-| Plan: Union Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B996.avif` |
-| Plan: Union Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B98B.avif` |
-| Plan: Union Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B981.avif` |
-| Plan: Union VATS Matrix Overlay | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0064B98D.avif` |
 | Plan: Vault-Tec Vulcan Helmet *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00927488.avif` |
 | Plan: Vault-Tec Vulcan Left Arm *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00927486.avif` |
 | Plan: Vault-Tec Vulcan Left Leg *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00927489.avif` |
 | Plan: Vault-Tec Vulcan Right Arm *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00927487.avif` |
 | Plan: Vault-Tec Vulcan Right Leg *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0092748A.avif` |
 | Plan: Vault-Tec Vulcan Torso *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0092748B.avif` |
-| Plan: Vulcan Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D99.avif` |
-| Plan: Vulcan Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D90.avif` |
-| Plan: Vulcan Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D91.avif` |
-| Plan: Vulcan Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D98.avif` |
-| Plan: Vulcan Elastic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00793E58.avif` |
-| Plan: Vulcan Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D9A.avif` |
-| Plan: Vulcan Gimbal Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00793E54.avif` |
-| Plan: Vulcan Headlamp *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D7B.avif` |
-| Plan: Vulcan Headlamp Blue | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D7D.avif` |
-| Plan: Vulcan Headlamp Bright | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D7F.avif` |
-| Plan: Vulcan Headlamp Laser *(cut)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00793E56.avif` |
-| Plan: Vulcan Headlamp Purple | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D81.avif` |
-| Plan: Vulcan Headlamp Red Tactical | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D83.avif` |
-| Plan: Vulcan Headlamp Vault Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D86.avif` |
 | Plan: Vulcan Helmet | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D0B.avif` |
-| Plan: Vulcan Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D78.avif` |
-| Plan: Vulcan Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D8A.avif` |
-| Plan: Vulcan Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D9B.avif` |
-| Plan: Vulcan Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D9C.avif` |
-| Plan: Vulcan Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D8F.avif` |
 | Plan: Vulcan Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D09.avif` |
 | Plan: Vulcan Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D0C.avif` |
-| Plan: Vulcan Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D9D.avif` |
-| Plan: Vulcan Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788DA0.avif` |
-| Plan: Vulcan Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D76.avif` |
-| Plan: Vulcan Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D92.avif` |
-| Plan: Vulcan Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D93.avif` |
-| Plan: Vulcan Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D9E.avif` |
-| Plan: Vulcan Recon Sensors | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D8B.avif` |
-| Plan: Vulcan Reflection Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00793E59.avif` |
 | Plan: Vulcan Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D0A.avif` |
 | Plan: Vulcan Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D0D.avif` |
-| Plan: Vulcan Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D75.avif` |
-| Plan: Vulcan Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D8C.avif` |
-| Plan: Vulcan Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D9F.avif` |
-| Plan: Vulcan Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D89.avif` |
-| Plan: Vulcan Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D77.avif` |
-| Plan: Vulcan Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788DA1.avif` |
 | Plan: Vulcan Torso | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D0E.avif` |
-| Plan: Vulcan Ultracite Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00793E55.avif` |
-| Plan: Vulcan VATS Matrix Overlay | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00788D8D.avif` |
-| Plan: X-01 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0324.avif` |
-| Plan: X-01 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026E.avif` |
-| Plan: X-01 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0271.avif` |
-| Plan: X-01 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0320.avif` |
-| Plan: X-01 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032B.avif` |
-| Plan: X-01 Headlamp | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0016B6E5.avif` |
-| Plan: X-01 Headlamp Blue | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001EC0EB.avif` |
-| Plan: X-01 Headlamp Bright | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001EC0EC.avif` |
-| Plan: X-01 Headlamp Purple | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001EC0EE.avif` |
-| Plan: X-01 Headlamp Red Tactical | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001EC0EF.avif` |
-| Plan: X-01 Headlamp Vault Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001EC0F0.avif` |
-| Plan: X-01 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203747.avif` |
-| Plan: X-01 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183515.avif` |
-| Plan: X-01 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018357C.avif` |
-| Plan: X-01 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0332.avif` |
-| Plan: X-01 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0252.avif` |
-| Plan: X-01 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0327.avif` |
-| Plan: X-01 Military Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0047AAC9.avif` |
-| Plan: X-01 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183521.avif` |
-| Plan: X-01 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024C.avif` |
-| Plan: X-01 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0242.avif` |
-| Plan: X-01 Power Armor Nuka-Cola Quantum Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `003FB9E8.avif` |
-| Plan: X-01 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031D.avif` |
-| Plan: X-01 Recon Sensors | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183588.avif` |
-| Plan: X-01 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE17.avif` |
-| Plan: X-01 Scorched Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EE6BE.avif` |
-| Plan: X-01 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAD.avif` |
-| Plan: X-01 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183567.avif` |
-| Plan: X-01 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183518.avif` |
-| Plan: X-01 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018350D.avif` |
-| Plan: X-01 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183524.avif` |
-| Plan: X-01 Ultracite Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE47.avif` |
-| Plan: X-01 VATS Matrix Overlay | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374B.avif` |
 
-## Plan Checklists - Recipes (71)
+## Plan Checklists - Recipes (65)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1014,7 +431,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Guard's Restock Kit *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00543E1D.avif` |
 | Plan: Laser Musket *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `004F478B.avif` |
 | Plan: Matzoh Ball Soup *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00691694.avif` |
-| Plan: Molerat Bat Paint | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00685D59.avif` |
 | Plan: Mothman Bug Zapper | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00755EAC.avif` |
 | Plan: Mothman Equinox Souvenir Beer Stein | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062A3E9.avif` |
 | Plan: Muni Headwear *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `006E735C.avif` |
@@ -1023,11 +439,8 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Nuka-Punch *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0066C706.avif` |
 | Plan: Nuka-Sunrise *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0066C702.avif` |
 | Plan: Nuka-Void *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0066C704.avif` |
-| Plan: Pip-Boy 2000 Burnt Paint | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00759B46.avif` |
-| Plan: Pip-Boy 2000 Mk VII Paint | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `005A38EA.avif` |
 | Plan: Rad-Pheasant Coop *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00785028.avif` |
 | Plan: Scanning Module *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00510B78.avif` |
-| Plan: Security Baton Rod Mod Bundle #1 | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0095A747.avif` |
 | Plan: Taxidermy American Dagger Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A4.avif` |
 | Plan: Taxidermy Beautiful Wood Nymph Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A5.avif` |
 | Plan: Taxidermy Giant Leopard Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A6.avif` |
@@ -1069,8 +482,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Recipe: Tier III Steel Skin Infusion *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00695836.avif` |
 | Recipe: Toxic Gin *(cut)* | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003FBB9C.avif` |
 | Recipe: White Russian | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `003F5C4D.avif` |
-| River Salad | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `008EFCA7.avif` |
-| Tarberry Nougat Heart | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0045C494.avif` |
 
 ## Plan Checklists - Snow Globes (18)
 
@@ -1095,67 +506,32 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Tunnel of Love Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0067F169.avif` |
 | Plan: Windy's Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0079670E.avif` |
 
-## Plan Checklists - Underarmour (55)
+## Plan Checklists - Underarmour (20)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Plan: BOS Knight Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-knight-uniform.avif` |
 | Plan: BOS Officer Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-officer-uniform.avif` |
 | Plan: BOS Soldier Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-soldier-uniform.avif` |
-| Plan: Brotherhood Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C3.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Civil Engineer Underarmor *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `civil-engineer-underarmor.avif` |
-| Plan: Civil Engineer Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C4.avif` |
 | Plan: Enclave Secret Operative Underarmor *(cut)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `00787E5A_go.avif` |
 | Plan: Flannel Shirt and Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `flannel-shirt-and-jeans.avif` |
 | Plan: Harness *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `harness.avif` |
 | Plan: Long Johns *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `long-johns.avif` |
 | Plan: Marine Tactical Helmet | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0011114D.avif` |
-| Plan: Marine Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C0.avif` |
 | Plan: Marine Wetsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `marine-wetsuit.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
-| Plan: Protective Lining BoS Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E9A5.avif` |
-| Plan: Protective Lining Casual Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E96C.avif` |
-| Plan: Protective Lining Civil Engineer Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `006F4D7C.avif` |
-| Plan: Protective Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8B6.avif` |
-| Plan: Protective Lining Operative Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E919.avif` |
-| Plan: Protective Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E860.avif` |
-| Plan: Protective Lining Secret Service Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `005C5E2F.avif` |
 | Plan: Raider Leathers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `raider-leathers.avif` |
-| Plan: Raider Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BE.avif` |
-| Plan: Resistant Lining BoS Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E9B1.avif` |
-| Plan: Resistant Lining Casual Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E97D.avif` |
-| Plan: Resistant Lining Civil Engineer Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `006F4D7B.avif` |
-| Plan: Resistant Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8BF.avif` |
-| Plan: Resistant Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E873.avif` |
-| Plan: Resistant Lining Secret Service Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `005C5E30.avif` |
 | Plan: Road Leathers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `road-leathers.avif` |
 | Plan: Secret Service Underarmor *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `secret-service-underarmor.avif` |
-| Plan: Secret Service Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BF.avif` |
-| Plan: Shielded Lining BoS Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E9EA.avif` |
-| Plan: Shielded Lining Casual Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E962.avif` |
-| Plan: Shielded Lining Civil Engineer Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `006F4D7D.avif` |
-| Plan: Shielded Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E89A.avif` |
-| Plan: Shielded Lining Operative Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E915.avif` |
-| Plan: Shielded Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E84E.avif` |
-| Plan: Shielded Lining Secret Service Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `005C5E2D.avif` |
-| Plan: Treated Lining BoS Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E9C9.avif` |
-| Plan: Treated Lining Casual Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E984.avif` |
-| Plan: Treated Lining Civil Engineer Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `006F4D7A.avif` |
-| Plan: Treated Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8C8.avif` |
-| Plan: Treated Lining Operative Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E92D.avif` |
-| Plan: Treated Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E87F.avif` |
-| Plan: Treated Lining Secret Service Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `005C5E2C.avif` |
 | Plan: Undershirt & Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `undershirt-jeans.avif` |
 | Plan: Vault 63 Jumpsuit *(cut)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `003BE8A6.avif` |
 | Plan: Vault 76 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-76-jumpsuit.avif` |
 | Plan: Vault 94 Jumpsuit *(cut)* *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-94-jumpsuit.avif` |
 | Plan: Vault 94 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-94-jumpsuit.avif` |
 | Plan: Vault 96 Jumpsuit *(cut)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `003BE8AB.avif` |
-| Plan: Vault Suit Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BD.avif` |
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
 
-## Plan Checklists - Weapons (118)
+## Plan Checklists - Weapons (108)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1224,23 +600,13 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Off The Record (Power Fist) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008B80FA.avif` |
 | Patriotic M79 Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00808284.avif` |
 | Patriotic The Fixer Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00606078.avif` |
-| Plan: 10mm SMG Arctic Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00751EC6.avif` |
-| Plan: Blue Flamer *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00693D37.avif` |
 | Plan: Branding Iron Shishkebab Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00691D46.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
-| Plan: Chainsaw Ghostly Grinder Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007281A5.avif` |
-| Plan: Chainsaw Skeptikill Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0075761E.avif` |
 | Plan: Crowd Control *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00691D0A.avif` |
-| Plan: Cultist Glaive War Glaive Paint *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00691D56.avif` |
-| Plan: Laser Chainsaw Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0076FFBD.avif` |
 | Plan: Luca's Switchblade *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00691B66.avif` |
-| Plan: Overgrown Assault Rifle Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006F2854.avif` |
-| Plan: Overgrown Deathclaw Gauntlet Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006F4E7C.avif` |
 | Plan: Pretty Floral Bouquet *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0045C491.avif` |
 | Plan: Rat-tat-tat *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00692279.avif` |
 | Plan: Thrown Bleeding Bear Trap *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `001117B4.avif` |
 | Plan: Tillberg's Tornado *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00691D12.avif` |
-| Plan: Tillberg's Tornado *(cut)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00692562.avif` |
 | Plan: War Shrike | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007D3AF4.avif` |
 | Pumpkin Smasher Paint (Assault Rifle) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `006E1DF3.avif` |
 | Quantum Paint (Cryolator) | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `008F4CBD.avif` |
@@ -1278,30 +644,17 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Western Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E329.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (784)
+## Plan Checklists - Workshop (C.A.M.P.) (758)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Aerial Turbine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00825AAB.avif` |
-| Beer Pump | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F277B.avif` |
-| Car Grill Lights | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F2765.avif` |
-| Defensive Wall | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `002E4112.avif` |
-| Guard Post | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00329F51.avif` |
-| Head Hunt Flare | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00857C6F.avif` |
-| My Stash Box | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00799F94.avif` |
-| Perimeter Wall Frame - Stairs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C9460.avif` |
-| Plan:  Nuka-Bin *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A92A.avif` |
-| Plan: Abraxodyne Briefcase | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085556C.avif` |
 | Plan: Abraxodyne Office Wall Sign *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085782C.avif` |
 | Plan: Abraxodyne Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDCE0.avif` |
-| Plan: Abraxodyne Stash Box | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008409FB.avif` |
-| Plan: Abraxodyne Truck | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00883C4D.avif` |
 | Plan: Advanced Power Connectors | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00138BF4.avif` |
 | Plan: Advertisement Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94F6.avif` |
 | Plan: Alien Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C3.avif` |
 | Plan: Alpine Horn *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003F4769.avif` |
 | Plan: Ammo Converter | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005DCA4F.avif` |
-| Plan: Angler Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007A835B.avif` |
 | Plan: Antique Globe of Mars | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00633643.avif` |
 | Plan: Antique Lights | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7C01.avif` |
 | Plan: Antique Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D6538.avif` |
@@ -1324,7 +677,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Atlantic City Slot Machines | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006D3A57.avif` |
 | Plan: Atlantic Emblem | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075597C.avif` |
 | Plan: Authentic Bearskin Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E8535.avif` |
-| Plan: Auto-Miner Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00732A90.avif` |
 | Plan: Backyard Grill | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E854F.avif` |
 | Plan: Balloon Turbine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00825AA7.avif` |
 | Plan: Bandit Roundup | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `001142A1.avif` |
@@ -1413,7 +765,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Classic Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772BE.avif` |
 | Plan: Clean Blue Ridge Sleeping Bag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006BEC98.avif` |
 | Plan: Clean Park Bench | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E2393.avif` |
-| Plan: Cobby Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085CE48.avif` |
 | Plan: Common Chum *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FB508.avif` |
 | Plan: Communal Campfire *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00684B7E.avif` |
 | Plan: Communism Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94F8.avif` |
@@ -1422,7 +773,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Cooking Spit | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E487D.avif` |
 | Plan: Cooking Stove | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E4885.avif` |
 | Plan: Cooler | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0005D8F8.avif` |
-| Plan: Crab Boat Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007A8354.avif` |
 | Plan: Crane Treasure Hunting Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0040F663.avif` |
 | Plan: Crooked Metal Fence | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0078491D.avif` |
 | Plan: Crop - Pumpkin *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005FEB25.avif` |
@@ -1475,7 +825,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: End Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003B3088.avif` |
 | Plan: Enlightened Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077154C.avif` |
 | Plan: Espresso Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007BCF57.avif` |
-| Plan: F.E.T.C.H. Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00631F39.avif` |
 | Plan: Fanatic Barricade | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0064774A.avif` |
 | Plan: Fancy Bed | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E485D.avif` |
 | Plan: Farmable Dirt Tiles | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005A1007.avif` |
@@ -1607,7 +956,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Jeep Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F4A33.avif` |
 | Plan: Jersey Devil Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E7355.avif` |
 | Plan: Jukebox | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `001ADC6C.avif` |
-| Plan: Kelp Curtain | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B957A.avif` |
 | Plan: Kids Brahmin Clock | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D35.avif` |
 | Plan: Kids Truck Bed | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D06.avif` |
 | Plan: Kitchen Chairs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0003A6CB.avif` |
@@ -1663,7 +1011,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Milk Vending Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00017E84.avif` |
 | Plan: Mire Munchers *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FB50D.avif` |
 | Plan: Mirelurk King Tube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0061D923.avif` |
-| Plan: Mirelurk Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007A834D.avif` |
 | Plan: Mirror Ball | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7C00.avif` |
 | Plan: Mirror Ball - Blue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E23D0.avif` |
 | Plan: Mirror Ball - Green | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E23CB.avif` |
@@ -1750,14 +1097,13 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Nuka Launcher Model | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068C020.avif` |
 | Plan: Nuka Launcher Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0065E7ED.avif` |
 | Plan: Nuka Launcher Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068211A.avif` |
+| Plan: Nuka-Bin *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A92A.avif` |
 | Plan: Nuka-Cade Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068211C.avif` |
 | Plan: Nuka-Cola Ad Barrier | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212B.avif` |
 | Plan: Nuka-Cola Balloons | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067527C.avif` |
 | Plan: Nuka-Cola Clock | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D64F3.avif` |
-| Plan: Nuka-Cola Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00614394.avif` |
 | Plan: Nuka-Cola Crate Stalls | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212C.avif` |
 | Plan: Nuka-Cola Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003CAA1A.avif` |
-| Plan: Nuka-Cola Quantum Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00679A72.avif` |
 | Plan: Nuka-Stool | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A920.avif` |
 | Plan: Nuka-World Speakers | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066E514.avif` |
 | Plan: Nuka-Zapper Race | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00114308.avif` |
@@ -1846,10 +1192,8 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Radiation Emitter | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `002377BD.avif` |
 | Plan: Radioactive Barrel | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0058CC8B.avif` |
 | Plan: Radscorpion Agitator | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00853BC0.avif` |
-| Plan: Reclaimed Ship Chandelier | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007B6D8A.avif` |
 | Plan: Red Car Couch | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F2716.avif` |
 | Plan: Red Car Stash Box | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F2768.avif` |
-| Plan: Red Rocket Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006216C1.avif` |
 | Plan: Red Rocket Gas Pump Wall Light | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0063338C.avif` |
 | Plan: Red Rocket Gas Station Lamp | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0063338D.avif` |
 | Plan: Red Tailgate Bed | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F4A12.avif` |
@@ -1873,7 +1217,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Rug Set 2 | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E853B.avif` |
 | Plan: Rust Eagle Banner | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00600254.avif` |
 | Plan: Rust Kingdom Gateway *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F5B01.avif` |
-| Plan: Rusted Abraxodyne Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0083F2AD.avif` |
 | Plan: Rusted Flatwoods Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00796787.avif` |
 | Plan: Rusted Ghoul Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00796789.avif` |
 | Plan: Rusted Mothman Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079678B.avif` |
@@ -1890,7 +1233,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Science Chalkboards | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005FD092.avif` |
 | Plan: Scorchbeast Queen Beer Stein | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072E373.avif` |
 | Plan: Scorpion Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079671E.avif` |
-| Plan: Scoutmaster Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00793861.avif` |
 | Plan: Scoutmaster Collectron *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007952D5.avif` |
 | Plan: Sea Animal Pillars | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072A012.avif` |
 | Plan: Severed Lost Hand | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007680C3.avif` |
@@ -1983,7 +1325,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Tomb Stones | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEE8.avif` |
 | Plan: Tool Chest | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D6527.avif` |
 | Plan: Toolbox | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D652A.avif` |
-| Plan: Totem Pole Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076B4E1.avif` |
 | Plan: Townsfolk Cutouts | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEE2.avif` |
 | Plan: Toxic Toad Eyes *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FB50E.avif` |
 | Plan: Track Lighting | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E9FB7.avif` |
@@ -2043,7 +1384,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Whac-A-Commie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006589DA.avif` |
 | Plan: White Domestic Kitchen Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E2395.avif` |
 | Plan: Whitespring Busts | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00336751.avif` |
-| Plan: Whitespring Robo Butler Collectron | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00836468.avif` |
 | Plan: Wild West Show Advertisement Sign Post *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AECA.avif` |
 | Plan: Wild West Show Entrance Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00683128.avif` |
 | Plan: Wild West Show Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEC9.avif` |
@@ -2107,12 +1447,11 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Old Man Winter Effigy | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00405EE1.avif` |
 | Plan: Scorchbeast Queen Beer Stein | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072E373.avif` |
 
-## Seasonal Events - Halloween Scorched (46)
+## Seasonal Events - Halloween Scorched (38)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Plan: Alien Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C3.avif` |
-| Plan: Chainsaw Ghostly Grinder Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `007281A5.avif` |
 | Plan: Classic Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772BE.avif` |
 | Plan: Dr. Bones | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007281AE.avif` |
 | Plan: Executioner Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0072817F.avif` |
@@ -2124,10 +1463,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Half Empty Pumpkin Rack | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772CA.avif` |
 | Plan: Half Full Pumpkin Rack | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772CB.avif` |
 | Plan: Happy Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C5.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Arms Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB265.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Helmet Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB268.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Legs Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB264.avif` |
-| Plan: Hellfire V2 Prototype Power Armor Torso Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EB269.avif` |
 | Plan: Honeycomb Paper Ghost Lantern A | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00728188.avif` |
 | Plan: Honeycomb Paper Ghost Lantern B | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072818C.avif` |
 | Plan: Honeycomb Paper Jack-o'-Lantern A | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072818E.avif` |
@@ -2138,7 +1473,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Mobster Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C4.avif` |
 | Plan: Mothman Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079678C.avif` |
 | Plan: Practice Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C6.avif` |
-| Plan: Princess Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `007281A7.avif` |
 | Plan: Pumpkin Rack | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C9.avif` |
 | Plan: Rad Skull Rider Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006EF779.avif` |
 | Plan: Redcoat Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `007720C0.avif` |
@@ -2153,16 +1487,13 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Surprised Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C2.avif` |
 | Plan: T-60 Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00796786.avif` |
 | Plan: Vault Boy Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C0.avif` |
-| Plan: Vault Boy Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00694C1F.avif` |
 | Plan: Vault Door Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C1.avif` |
-| Plan: Vault Girl Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00694C20.avif` |
 | Plan: Vault-Tec Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772BF.avif` |
 
-## Seasonal Events - Holiday Scorched (81)
+## Seasonal Events - Holiday Scorched (78)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Plan: Atomicset Ltd. Handbag Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0076F47B.avif` |
 | Plan: Barbed Wire Fences | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0063336C.avif` |
 | Plan: Behemoth Boss Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0063338B.avif` |
 | Plan: Big Meadows Gas Well Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `0078505A.avif` |
@@ -2211,7 +1542,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Mounted Squirrel | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00435861.avif` |
 | Plan: Musket Stack Monument | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005DD68C.avif` |
 | Plan: Nuka Girl Area Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005F2B96.avif` |
-| Plan: Peppermint Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0076F459.avif` |
 | Plan: Plastiform Candle | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072E36D.avif` |
 | Plan: Plastiform Candy Cane - Blue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079B1FB.avif` |
 | Plan: Plastiform Candy Cane - Red | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079B1FC.avif` |
@@ -2236,7 +1566,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Shenandoah Vistor Center Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `00785056.avif` |
 | Plan: Sitting Gorilla | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005AFDEE.avif` |
 | Plan: Slumber Mill Motel Snow Globe | `wp-content/uploads/guide-images/plan-checklist/snowglobe/` | `00785057.avif` |
-| Plan: Snowman Head Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0076F460.avif` |
 | Plan: Standing Gorilla | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005AD986.avif` |
 | Plan: Star Light | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072DB4F.avif` |
 | Plan: Tattered Curtains | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00633366.avif` |
@@ -2261,16 +1590,14 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Spooky Scarecrow Headpiece | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0077ED4F_go.avif` |
 | Plan: Spooky Scarecrow Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076DA7D_go.avif` |
 
-## Seasonal Events - Mothman Equinox (36)
+## Seasonal Events - Mothman Equinox (34)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Plan: Bone Chill Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076E93C.avif` |
-| Plan: Chainsaw Skeptikill Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0075761E.avif` |
 | Plan: Crude Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076EF98.avif` |
 | Plan: Cultist Adept Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A3.avif` |
 | Plan: Cultist Adept Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A2.avif` |
-| Plan: Cultist Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0062F458.avif` |
 | Plan: Cultist Enlightened Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062A5FC.avif` |
 | Plan: Cultist Enlightened Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062A5FB.avif` |
 | Plan: Cultist Eventide Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00755EA6.avif` |
@@ -2302,21 +1629,16 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Taxidermy Virginia Creeper Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A1.avif` |
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
 
-## Mutated Events - Mutated Events (98)
+## Mutated Events - Mutated Events (60)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Plan: BioCommMesh Robot Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6FA.avif` |
 | Plan: BOS Knight Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-knight-uniform.avif` |
 | Plan: BOS Officer Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-officer-uniform.avif` |
 | Plan: BOS Soldier Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-soldier-uniform.avif` |
 | Plan: Costume Witch Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `002A99AF_go.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Cushioned Robot Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6EF.avif` |
-| Plan: Deep Pocketed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F6.avif` |
-| Plan: Deep Pocketed Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E4.avif` |
-| Plan: Dense Robot Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F3.avif` |
 | Plan: Flannel Shirt and Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `flannel-shirt-and-jeans.avif` |
 | Plan: Halloween Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `002DE688_go.avif` |
 | Plan: Harness *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `harness.avif` |
@@ -2343,7 +1665,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Marine Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AD.avif` |
 | Plan: Marine Tactical Helmet | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0011114D.avif` |
 | Plan: Marine Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AF.avif` |
-| Plan: Marine Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C0.avif` |
 | Plan: Marine Wetsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `marine-wetsuit.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka Quantum Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-quantum-grenade.avif` |
@@ -2351,25 +1672,10 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Nuke Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuke-mine.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
-| Plan: Pocketed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F5.avif` |
-| Plan: Pocketed Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E3.avif` |
-| Plan: Protective Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8B6.avif` |
-| Plan: Protective Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E860.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
 | Plan: Radioactive Barrel | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0058CC8B.avif` |
-| Plan: Raider Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Raider Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `raider-headlamp.avif` |
-| Plan: Shadowed Robot Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6D4.avif` |
-| Plan: Shadowed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6FF.avif` |
-| Plan: Shadowed Robot Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E0.avif` |
-| Plan: Shielded Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E89A.avif` |
-| Plan: Shielded Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E84E.avif` |
 | Plan: Skiing Outfit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `skiing-outfit.avif` |
-| Plan: Strengthened Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E8.avif` |
 | Plan: Sturdy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Sturdy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Sturdy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
@@ -2379,23 +1685,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Sturdy Robot Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F375.avif` |
 | Plan: Sturdy Robot Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F379.avif` |
 | Plan: Sturdy Robot Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F370.avif` |
-| Plan: T-45 Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-45 Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-45-headlamp.avif` |
-| Plan: T-51b Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-51b Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-51b-headlamp.avif` |
-| Plan: T-60 Headlamp Blue *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Bright *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Purple *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Red Tactical *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: T-60 Headlamp Vault Boy *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `t-60-headlamp.avif` |
-| Plan: Ultra-Light Build Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F9.avif` |
-| Plan: Ultra-Light Build Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E6.avif` |
 | Plan: Undershirt & Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `undershirt-jeans.avif` |
 | Plan: Vault 76 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-76-jumpsuit.avif` |
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
@@ -2405,13 +1694,12 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Straight Jacket Clean *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `straight-jacket-clean.avif` |
 | Winter Jacket and Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `winter-jacket-and-jeans.avif` |
 
-## Daily Ops - Daily Ops (66)
+## Daily Ops - Daily Ops (58)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Black Hazmat Suit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0061E211.avif` |
 | Brotherhood Special Ops Suit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `005D86EE.avif` |
-| Plan: Alien Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006A1814.avif` |
 | Plan: Aquarium Signs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076A6A9.avif` |
 | Plan: Arctic Marine Armor Helmet | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0061E1E0.avif` |
 | Plan: Arctic Marine Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0061E1E5.avif` |
@@ -2429,8 +1717,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Brotherhood Recon Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD338.avif` |
 | Plan: Brotherhood Recon Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD336.avif` |
 | Plan: Brotherhood Recon Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD337.avif` |
-| Plan: Brotherhood Recon Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5FC.avif` |
-| Plan: Brotherhood Recon Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E783.avif` |
 | Plan: Burrows Signs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D0F1D.avif` |
 | Plan: Caged Bulb Lights | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D0F0A.avif` |
 | Plan: Covert Scout Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `005FC9AB_go.avif` |
@@ -2442,11 +1728,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Cowboy Chaps | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0068ADE8.avif` |
 | Plan: Cowboy Duster | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0068ADE9.avif` |
 | Plan: Crowd Bench Seats | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005ECBD4.avif` |
-| Plan: Deep-Space Alien Power Armor Arms Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0069627C.avif` |
-| Plan: Deep-Space Alien Power Armor Helmet Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0069627A.avif` |
 | Plan: Deep-Space Alien Power Armor Jetpack Skins | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00696253.avif` |
-| Plan: Deep-Space Alien Power Armor Legs Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00696275.avif` |
-| Plan: Deep-Space Alien Power Armor Torso Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00696278.avif` |
 | Plan: Emmett Mountain Disposal Signs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005EDA76.avif` |
 | Plan: Enclave Medallion | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005FBF75.avif` |
 | Plan: Flatwoods Monster Tube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00696247.avif` |
@@ -2471,7 +1753,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Vault 94 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-94-jumpsuit.avif` |
 | Plan: Vault 94 Stash Box | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D0F07.avif` |
 | Plan: Wendigo Tube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005FBF83.avif` |
-| Plan: X-01 Scorched Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EE6BE.avif` |
 | Skull Lord Blood Eagle Helmet | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `006128B3.avif` |
 | Skull Lord Blood Eagle Suit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `006128B2.avif` |
 | Swamp Camo Hazmat Suit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `005ECBD2.avif` |
@@ -2482,12 +1763,11 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 
 Activities, Public Events and Treasure Maps carry the picture in their data (Unique Rewards items) but their pages do not draw reward thumbnails, so these are lower priority. Many are generic loot (armour pieces, base weapons).
 
-## Activities - A Colossal Problem (13)
+## Activities - A Colossal Problem (12)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Cursed Shovel | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `004E2E20.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Meat Pile | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0059EDBC.avif` |
 | Plan: Wendigo Colossus Heads | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005A6E67.avif` |
 | Plan: Wendigo Colossus Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005A6E6B.avif` |
@@ -2500,7 +1780,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Violet Flux | `wp-content/uploads/guide-images/activities/a-colossal-problem/` | `002B917D.avif` |
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/activities/a-colossal-problem/` | `002B9181.avif` |
 
-## Activities - A Real Blast (46)
+## Activities - A Real Blast (45)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2545,7 +1825,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Enclave Plasma Gun True Stock | `wp-content/uploads/guide-images/activities/a-real-blast/` | `003293DC.avif` |
 | Enclave Plasma Gun Vicious Capacitor | `wp-content/uploads/guide-images/activities/a-real-blast/` | `003293ED.avif` |
 | Last Bastion Urban Scout Armor Chest Piece | `wp-content/uploads/guide-images/activities/a-real-blast/` | `002E46A0.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 | Urban Scout Armor Left Arm | `wp-content/uploads/guide-images/activities/a-real-blast/` | `002E46A2.avif` |
 | Urban Scout Armor Left Leg | `wp-content/uploads/guide-images/activities/a-real-blast/` | `002E46AA.avif` |
 | Urban Scout Armor Right Arm | `wp-content/uploads/guide-images/activities/a-real-blast/` | `002E46A4.avif` |
@@ -2570,7 +1849,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Loose Screws | `wp-content/uploads/guide-images/activities/battle-bot/` | `00069081.avif` |
 
-## Activities - Beasts Of Burden (117)
+## Activities - Beasts Of Burden (116)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2640,7 +1919,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Dirty Blue Ridge Sleeping Bag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D11.avif` |
 | Plan: Fur Sleeping Bag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D10.avif` |
 | Plan: Mounted Ogua Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006CCB5C.avif` |
-| Plan: Ogua Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00691D4C.avif` |
 | Plan: Ogua Curtain Door | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D08.avif` |
 | Plan: Ogua Egg | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006ABA11.avif` |
 | Plan: Ogua Hunter Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006CCB14.avif` |
@@ -2692,7 +1970,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Unstoppables 4 | `wp-content/uploads/guide-images/activities/beasts-of-burden/` | `00432D2E.avif` |
 | Unstoppables 5 | `wp-content/uploads/guide-images/activities/beasts-of-burden/` | `00432D31.avif` |
 
-## Activities - Bots On Parade (46)
+## Activities - Bots On Parade (45)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2736,7 +2014,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Enclave Plasma Gun True Splitter | `wp-content/uploads/guide-images/activities/bots-on-parade/` | `0031D58C.avif` |
 | Enclave Plasma Gun True Stock | `wp-content/uploads/guide-images/activities/bots-on-parade/` | `003293DC.avif` |
 | Enclave Plasma Gun Vicious Capacitor | `wp-content/uploads/guide-images/activities/bots-on-parade/` | `003293ED.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 | Robot Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F370.avif` |
 | Robot Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F375.avif` |
 | Robot Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F379.avif` |
@@ -2785,7 +2062,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Tadpole Badge | `wp-content/uploads/guide-images/activities/campfire-tales/` | `0042175F.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/campfire-tales/` | `005A5443.avif` |
 
-## Activities - Census Violence (6)
+## Activities - Census Violence (5)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2794,7 +2071,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Marine Armor Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AD.avif` |
 | Marine Armor Right Arm | `wp-content/uploads/guide-images/activities/census-violence/` | `001107AB.avif` |
 | Marine Armor Right Leg | `wp-content/uploads/guide-images/activities/census-violence/` | `001107AE.avif` |
-| Plan: Shielded Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E89A.avif` |
 
 ## Activities - Dangerous Pastimes (16)
 
@@ -2824,76 +2100,36 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Corpse Flower Stamen | `wp-content/uploads/guide-images/activities/death-blossoms/` | `00366F95.avif` |
 | Corpse Seeds | `wp-content/uploads/guide-images/activities/death-blossoms/` | `00007030.avif` |
 
-## Activities - Distant Thunder (67)
+## Activities - Distant Thunder (27)
 
 | Item | Upload to | File name |
 |---|---|---|
 | .44 Round | `wp-content/uploads/guide-images/activities/distant-thunder/` | `0009221C.avif` |
 | Last Stand Brotherhood Recon Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD339.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
 | Plan: Raider Power Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C57.avif` |
 | Plan: Raider Power Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C54.avif` |
 | Plan: Raider Power Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C52.avif` |
 | Plan: Raider Power Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C55.avif` |
 | Plan: Raider Power Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C53.avif` |
 | Plan: Raider Power Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C56.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
 | Plan: T-45 Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC2.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
 | Plan: T-45 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABF.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
 | Plan: T-45 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABD.avif` |
 | Plan: T-45 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC0.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
 | Plan: T-45 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABE.avif` |
 | Plan: T-45 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC1.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
 | Plan: T-51b Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C51.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
 | Plan: T-51b Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4E.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
 | Plan: T-51b Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4C.avif` |
 | Plan: T-51b Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4F.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
 | Plan: T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | Plan: T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
 | Plan: T-60 Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C42.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
 | Plan: T-60 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4A.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
 | Plan: T-60 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3D.avif` |
 | Plan: T-60 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C49.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
 | Plan: T-60 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C45.avif` |
 | Plan: T-60 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3F.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
 ## Activities - Distinguished Guests (7)
@@ -2908,17 +2144,14 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plasma Cartridge | `wp-content/uploads/guide-images/activities/distinguished-guests/` | `0001DBB7.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/distinguished-guests/` | `0001F673.avif` |
 
-## Activities - Dropped Connection (5)
+## Activities - Dropped Connection (2)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Last Bastion Urban Scout Armor Chest Piece | `wp-content/uploads/guide-images/activities/dropped-connection/` | `002E46A0.avif` |
-| Plan: Covert Scout Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5FA_go.avif` |
-| Plan: Covert Scout Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E77A_go.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 | Plasma Gun *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `plasma-gun.avif` |
 
-## Activities - Encryptid (135)
+## Activities - Encryptid (27)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2935,120 +2168,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Molotov Cocktail | `wp-content/uploads/guide-images/activities/encryptid/` | `0010C3C6.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Excavator Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338664.avif` |
-| Plan: Excavator Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865F.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338663.avif` |
-| Plan: Excavator Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338666.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338667.avif` |
-| Plan: Excavator Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865E.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338661.avif` |
-| Plan: Excavator Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338662.avif` |
-| Plan: Excavator Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338669.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Excavator Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865A.avif` |
-| Plan: Excavator Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866B.avif` |
-| Plan: Excavator Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338665.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka Quantum Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-quantum-grenade.avif` |
 | Plan: Nuka-Cola Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-cola-grenade.avif` |
 | Plan: Nuke Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuke-mine.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Plan: Raider Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031A.avif` |
-| Plan: Raider Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0272.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0322.avif` |
-| Plan: Raider Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032E.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFF.avif` |
-| Plan: Raider Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032F.avif` |
-| Plan: Raider Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0253.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
-| Plan: Raider Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0246.avif` |
-| Plan: Raider Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0251.avif` |
-| Plan: Raider Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0323.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
-| Plan: Raider Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA8.avif` |
-| Plan: Raider Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0319.avif` |
-| Plan: Raider Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018419B.avif` |
-| Plan: T-45 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031B.avif` |
-| Plan: T-45 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0270.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
-| Plan: T-45 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0321.avif` |
-| Plan: T-45 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032D.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
-| Plan: T-45 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183579.avif` |
-| Plan: T-45 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0330.avif` |
-| Plan: T-45 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024F.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
-| Plan: T-45 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0248.avif` |
-| Plan: T-45 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D8B.avif` |
-| Plan: T-45 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031F.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
-| Plan: T-45 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018355E.avif` |
-| Plan: T-45 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA7.avif` |
-| Plan: T-45 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A514.avif` |
-| Plan: T-45 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0318.avif` |
-| Plan: T-51b Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031C.avif` |
-| Plan: T-51b Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B2.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
-| Plan: T-51b Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5C3.avif` |
-| Plan: T-51b Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5DD.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
-| Plan: T-51b Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018357A.avif` |
-| Plan: T-51b Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0331.avif` |
-| Plan: T-51b Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0240.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
-| Plan: T-51b Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B8.avif` |
-| Plan: T-51b Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024E.avif` |
-| Plan: T-51b Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031E.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
-| Plan: T-51b Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183561.avif` |
-| Plan: T-51b Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA6.avif` |
-| Plan: T-51b Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A515.avif` |
-| Plan: T-51b Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0334.avif` |
-| Plan: T-60 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103C.avif` |
-| Plan: T-60 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026F.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
-| Plan: T-60 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00180FD7.avif` |
-| Plan: T-60 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032C.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
-| Plan: T-60 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00125C82.avif` |
-| Plan: T-60 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00070517.avif` |
-| Plan: T-60 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0257.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
-| Plan: T-60 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024A.avif` |
-| Plan: T-60 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0244.avif` |
-| Plan: T-60 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018102E.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
-| Plan: T-60 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183564.avif` |
-| Plan: T-60 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB5.avif` |
-| Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
-| Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
-| Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
 | Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
 | Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
@@ -3167,7 +2292,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/free-range/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/free-range/` | `005A5443.avif` |
 
-## Activities - Gearing Up (23)
+## Activities - Gearing Up (22)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3187,7 +2312,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Missile | `wp-content/uploads/guide-images/activities/gearing-up/` | `000CABA3.avif` |
 | Plan: Deathclaw Tamer Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00844583.avif` |
 | Plan: Deathclaw Tamer Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `007F543B_go.avif` |
-| Plan: Egg Carrier Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00805A9C.avif` |
 | Plan: Jackson Junkyard Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008409FC.avif` |
 | Plan: Mounted Armored Deathclaw Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085541D.avif` |
 | Plan: Trash Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC2A.avif` |
@@ -3195,7 +2319,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Rad-X | `wp-content/uploads/guide-images/activities/gearing-up/` | `00024057.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/gearing-up/` | `0001F673.avif` |
 
-## Activities - Grafton Day (37)
+## Activities - Grafton Day (24)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3212,25 +2336,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Leather Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
 | Leather Right Arm | `wp-content/uploads/guide-images/activities/grafton-day/` | `0007B9C3.avif` |
 | Leather Right Leg | `wp-content/uploads/guide-images/activities/grafton-day/` | `0007B9C5.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
 | Plan: Heavy Leather Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C7.avif` |
 | Plan: Heavy Leather Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
 | Plan: Heavy Leather Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C6.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
 | Plan: Sturdy Leather Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C7.avif` |
 | Plan: Sturdy Leather Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
 | Plan: Sturdy Leather Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C6.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/activities/grafton-day/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/activities/grafton-day/` | `003E8C76.avif` |
 | Responders Paramedic Jumpsuit | `wp-content/uploads/guide-images/activities/grafton-day/` | `003E576A.avif` |
@@ -3264,7 +2375,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Scorchbeast Hide | `wp-content/uploads/guide-images/activities/its-a-trap/` | `0035E6CF.avif` |
 | Scorchbeast Wing Fragment | `wp-content/uploads/guide-images/activities/its-a-trap/` | `0035E6D0.avif` |
 
-## Activities - Jail Break (195)
+## Activities - Jail Break (169)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3366,43 +2477,17 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Metal Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Metal Right Arm | `wp-content/uploads/guide-images/activities/jail-break/` | `000536C1.avif` |
 | Metal Right Leg | `wp-content/uploads/guide-images/activities/jail-break/` | `000536C3.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
 | Plan: Light Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Light Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Light Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka-Cola Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-cola-grenade.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
 | Plan: Sturdy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Sturdy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Sturdy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
 | Psychotats | `wp-content/uploads/guide-images/activities/jail-break/` | `00058AAA.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/jail-break/` | `00024057.avif` |
@@ -3471,7 +2556,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Raw Wolf Meat | `wp-content/uploads/guide-images/activities/leader-of-the-pack/` | `00110A48.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Line In The Sand (9)
+## Activities - Line In The Sand (8)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3481,7 +2566,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Scrip | `wp-content/uploads/guide-images/activities/line-in-the-sand/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/activities/line-in-the-sand/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/line-in-the-sand/` | `00698820.avif` |
-| Plan: Brotherhood Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C3.avif` |
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/line-in-the-sand/` | `005A5443.avif` |
 
@@ -3509,7 +2593,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Halloween Candy | `wp-content/uploads/guide-images/activities/monster-mash/` | `0051A9FC.avif` |
 
-## Activities - Moonshine Jamboree (8)
+## Activities - Moonshine Jamboree (7)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3519,10 +2603,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/moonshine-jamboree/` | `00698820.avif` |
 | Plan: Gulper Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0064FAEB.avif` |
 | Plan: Gulper Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00658073.avif` |
-| Plan: Raider Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BE.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/moonshine-jamboree/` | `005A5443.avif` |
 
-## Activities - Most Wanted (64)
+## Activities - Most Wanted (61)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3559,12 +2642,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
 | Plan: Cappy & Bottle Cowboy Cutouts | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEE1.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
 | Plan: Deputy's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00669386.avif` |
 | Plan: Floor Safe | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AED2.avif` |
 | Plan: Getaway Wagon | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067D46E.avif` |
@@ -3591,7 +2671,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Treasury Note | `wp-content/uploads/guide-images/activities/most-wanted/` | `005A5443.avif` |
 | Western Spirit Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Activities - Mothman Equinox (49)
+## Activities - Mothman Equinox (47)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3608,11 +2688,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Package | `wp-content/uploads/guide-images/activities/mothman-equinox/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/mothman-equinox/` | `00698820.avif` |
 | Plan: Bone Chill Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076E93C.avif` |
-| Plan: Chainsaw Skeptikill Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0075761E.avif` |
 | Plan: Crude Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076EF98.avif` |
 | Plan: Cultist Adept Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A3.avif` |
 | Plan: Cultist Adept Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A2.avif` |
-| Plan: Cultist Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0062F458.avif` |
 | Plan: Cultist Enlightened Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062A5FC.avif` |
 | Plan: Cultist Enlightened Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062A5FB.avif` |
 | Plan: Cultist Eventide Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00755EA6.avif` |
@@ -3645,7 +2723,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/mothman-equinox/` | `005A5443.avif` |
 
-## Activities - Neurological Warfare (69)
+## Activities - Neurological Warfare (65)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3665,11 +2743,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mini Nuke | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `000E6B2E.avif` |
 | Missile | `wp-content/uploads/guide-images/activities/neurological-warfare/` | `000CABA3.avif` |
 | Night Light Tesla Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
-| Plan: 10mm SMG Arctic Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00751EC6.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Deathclaw Tamer Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00844583.avif` |
 | Plan: Deathclaw Tamer Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `007F543B_go.avif` |
-| Plan: Egg Carrier Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00805A9C.avif` |
 | Plan: Goliath Braincase Display | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007586A8.avif` |
 | Plan: Goliath Braincase Throne | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075592C.avif` |
 | Plan: Goliath Claw Display | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00754FBB.avif` |
@@ -3689,7 +2764,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Shenandoah Turkey Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075380F.avif` |
 | Plan: Storm Goliath Figure | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007586AE.avif` |
 | Plan: Taxidermy Thrasher | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076E832.avif` |
-| Plan: Thrasher Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006EB2B0.avif` |
 | Plan: Trash Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC2A.avif` |
 | Plan: V63 Shock Baton Blueprint | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075C209.avif` |
 | Plan: V63 Weather Machine Blueprint | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075C203.avif` |
@@ -3731,7 +2805,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Rodgers' Reserve Beer | `wp-content/uploads/guide-images/activities/one-violent-night/` | `0050B5AA.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/one-violent-night/` | `005A5443.avif` |
 
-## Activities - Powering Up Power Station (163)
+## Activities - Powering Up Power Station (110)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3783,24 +2857,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Miner Uniform | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00011B60.avif` |
 | Night Light Tesla Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
 | Nuclear Waste | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00069086.avif` |
-| Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: BioCommMesh Raider Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957FB.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Cushioned Raider Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957EC.avif` |
-| Plan: Deep Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B56.avif` |
-| Plan: Deep Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B57.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
-| Plan: Deep Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B4F.avif` |
-| Plan: Deep Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B50.avif` |
 | Plan: Fusion Generator | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005CFCBB.avif` |
 | Plan: Heavy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Heavy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
@@ -3812,10 +2870,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: Large Generator | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066964C.avif` |
-| Plan: Lead Lined Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194423.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
-| Plan: Lead Lined Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019580D.avif` |
 | Plan: Light Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Light Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Light Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -3828,33 +2882,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuke Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuke-mine.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
-| Plan: Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442E.avif` |
-| Plan: Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194414.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019592A.avif` |
-| Plan: Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957CF.avif` |
-| Plan: Protective Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8B6.avif` |
-| Plan: Protective Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E860.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Plan: Resistant Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E873.avif` |
-| Plan: Shadowed Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD5.avif` |
-| Plan: Shadowed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD7.avif` |
-| Plan: Shadowed Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD6.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Shielded Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E84E.avif` |
-| Plan: Strengthened Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194419.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
-| Plan: Strengthened Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957E5.avif` |
 | Plan: Sturdy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Sturdy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Sturdy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -3867,14 +2896,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Sturdy Raider Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E411.avif` |
 | Plan: Sturdy Raider Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E40F.avif` |
 | Plan: Sturdy Raider Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E415.avif` |
-| Plan: Treated Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E87F.avif` |
-| Plan: Ultra-Light Build Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B1F.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
-| Plan: Ultra-Light Build Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2B.avif` |
-| Plan: Ultra-Light Build Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B47.avif` |
 | Plan: Windmill | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D00FE.avif` |
 | Pompadour Wig | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00165602.avif` |
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/activities/powering-up-power-station/` | `00012CB4.avif` |
@@ -3905,7 +2926,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Project Paradise (117)
+## Activities - Project Paradise (9)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -3915,119 +2936,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Scrip | `wp-content/uploads/guide-images/activities/project-paradise/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/activities/project-paradise/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/project-paradise/` | `00698820.avif` |
-| Plan: Excavator Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338664.avif` |
-| Plan: Excavator Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865F.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338663.avif` |
-| Plan: Excavator Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338666.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338667.avif` |
-| Plan: Excavator Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865E.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338661.avif` |
-| Plan: Excavator Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338662.avif` |
-| Plan: Excavator Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338669.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Excavator Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865A.avif` |
-| Plan: Excavator Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866B.avif` |
-| Plan: Excavator Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338665.avif` |
-| Plan: Raider Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031A.avif` |
-| Plan: Raider Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0272.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0322.avif` |
-| Plan: Raider Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032E.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFF.avif` |
-| Plan: Raider Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032F.avif` |
-| Plan: Raider Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0253.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
-| Plan: Raider Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0246.avif` |
-| Plan: Raider Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0251.avif` |
-| Plan: Raider Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0323.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
-| Plan: Raider Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA8.avif` |
-| Plan: Raider Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0319.avif` |
-| Plan: Raider Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018419B.avif` |
-| Plan: T-45 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031B.avif` |
-| Plan: T-45 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0270.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
-| Plan: T-45 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0321.avif` |
-| Plan: T-45 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032D.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
-| Plan: T-45 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183579.avif` |
-| Plan: T-45 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0330.avif` |
-| Plan: T-45 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024F.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
-| Plan: T-45 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0248.avif` |
-| Plan: T-45 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D8B.avif` |
-| Plan: T-45 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031F.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
-| Plan: T-45 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018355E.avif` |
-| Plan: T-45 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA7.avif` |
-| Plan: T-45 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A514.avif` |
-| Plan: T-45 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0318.avif` |
-| Plan: T-51b Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031C.avif` |
-| Plan: T-51b Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B2.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
-| Plan: T-51b Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5C3.avif` |
-| Plan: T-51b Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5DD.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
-| Plan: T-51b Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018357A.avif` |
-| Plan: T-51b Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0331.avif` |
-| Plan: T-51b Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0240.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
-| Plan: T-51b Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B8.avif` |
-| Plan: T-51b Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024E.avif` |
-| Plan: T-51b Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031E.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
-| Plan: T-51b Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183561.avif` |
-| Plan: T-51b Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA6.avif` |
-| Plan: T-51b Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A515.avif` |
-| Plan: T-51b Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0334.avif` |
-| Plan: T-60 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103C.avif` |
-| Plan: T-60 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026F.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
-| Plan: T-60 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00180FD7.avif` |
-| Plan: T-60 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032C.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
-| Plan: T-60 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00125C82.avif` |
-| Plan: T-60 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00070517.avif` |
-| Plan: T-60 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0257.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
-| Plan: T-60 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024A.avif` |
-| Plan: T-60 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0244.avif` |
-| Plan: T-60 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018102E.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
-| Plan: T-60 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183564.avif` |
-| Plan: T-60 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB5.avif` |
-| Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
-| Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
-| Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
 | Strangler Bloom | `wp-content/uploads/guide-images/activities/project-paradise/` | `00081FDB.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/project-paradise/` | `005A5443.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/activities/project-paradise/` | `0041ADEC.avif` |
 
-## Activities - Radiation Rumble (159)
+## Activities - Radiation Rumble (106)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4078,24 +2991,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `00698820.avif` |
 | Night Light Tesla Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `tesla-rifle.avif` |
 | Nuclear Waste | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `00069086.avif` |
-| Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: BioCommMesh Raider Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957FB.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Cushioned Raider Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957EC.avif` |
-| Plan: Deep Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B56.avif` |
-| Plan: Deep Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B57.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
-| Plan: Deep Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B4F.avif` |
-| Plan: Deep Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B50.avif` |
 | Plan: Heavy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Heavy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Heavy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -4105,10 +3002,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194423.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
-| Plan: Lead Lined Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019580D.avif` |
 | Plan: Light Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Light Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Light Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -4121,34 +3014,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuke Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuke-mine.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
-| Plan: Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442E.avif` |
-| Plan: Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194414.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019592A.avif` |
-| Plan: Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957CF.avif` |
-| Plan: Protective Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8B6.avif` |
-| Plan: Protective Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E860.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
 | Plan: Radioactive Barrel | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0058CC8B.avif` |
-| Plan: Resistant Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E873.avif` |
-| Plan: Shadowed Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD5.avif` |
-| Plan: Shadowed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD7.avif` |
-| Plan: Shadowed Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD6.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Shielded Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E84E.avif` |
-| Plan: Strengthened Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194419.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
-| Plan: Strengthened Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957E5.avif` |
 | Plan: Sturdy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Sturdy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Sturdy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -4161,14 +3029,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Sturdy Raider Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E411.avif` |
 | Plan: Sturdy Raider Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E40F.avif` |
 | Plan: Sturdy Raider Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E415.avif` |
-| Plan: Treated Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E87F.avif` |
-| Plan: Ultra-Light Build Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B1F.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
-| Plan: Ultra-Light Build Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2B.avif` |
-| Plan: Ultra-Light Build Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B47.avif` |
 | Pompadour Wig | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `00165602.avif` |
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `00012CB4.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
@@ -4191,13 +3051,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | White Powder Jumpsuit | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `003E5766.avif` |
 | Whitespring Jumpsuit | `wp-content/uploads/guide-images/activities/radiation-rumble/` | `003E5768.avif` |
 
-## Activities - Riding Shotgun (4)
+## Activities - Riding Shotgun (3)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Blue Ridge Caravan Gas Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00594A46.avif` |
 | Blue Ridge Caravan Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00590B6D.avif` |
-| Plan: Blue Ridge Caravan Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0059A038.avif` |
 | Plan: Blue Ridge Caravan Flag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0057253C.avif` |
 
 ## Activities - Safe And Sound (121)
@@ -4326,11 +3185,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Unstoppables 4 | `wp-content/uploads/guide-images/activities/safe-and-sound/` | `00432D2E.avif` |
 | Unstoppables 5 | `wp-content/uploads/guide-images/activities/safe-and-sound/` | `00432D31.avif` |
 
-## Activities - Scorched Earth (10)
+## Activities - Scorched Earth (9)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Decontamination Shower | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00521F4D.avif` |
 | Plan: Mounted Scorchbeast Queen | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00435864.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/activities/scorched-earth/` | `002B9179.avif` |
@@ -4341,7 +3199,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ultracite Scrap | `wp-content/uploads/guide-images/activities/scorched-earth/` | `00017DEA.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/activities/scorched-earth/` | `0041ADEC.avif` |
 
-## Activities - Seismic Activity (37)
+## Activities - Seismic Activity (31)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4354,15 +3212,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Desktop Nuka Launcher | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067E1A7.avif` |
 | Plan: Large Ultracite Shard | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068312A.avif` |
-| Plan: Molerat Bat Paint | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00685D59.avif` |
 | Plan: Nuka Cola Bottle Kiosk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212E.avif` |
 | Plan: Nuka Launcher Model | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068C020.avif` |
 | Plan: Nuka Launcher Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0065E7ED.avif` |
@@ -4373,7 +3226,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuka-Cola Balloons | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067527C.avif` |
 | Plan: Nuka-Cola Crate Stalls | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212C.avif` |
 | Plan: Titan Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067F3F8.avif` |
-| Plan: Ultracite Titan Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBD.avif` |
 | Rad-X | `wp-content/uploads/guide-images/activities/seismic-activity/` | `00024057.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/activities/seismic-activity/` | `002B9179.avif` |
 | Stable Crimson Flux | `wp-content/uploads/guide-images/activities/seismic-activity/` | `002B917F.avif` |
@@ -4412,7 +3264,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Rad-X | `wp-content/uploads/guide-images/activities/sinkhole-solutions/` | `00024057.avif` |
 | Shotgun Shell | `wp-content/uploads/guide-images/activities/sinkhole-solutions/` | `0001F673.avif` |
 
-## Activities - Spin The Wheel (30)
+## Activities - Spin The Wheel (27)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4423,13 +3275,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
 | Plan: Bottle Plush | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A92B.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
 | Plan: Cappy Plush | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A536.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
 | Plan: Circus Bench | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A932.avif` |
 | Plan: Circus Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A921.avif` |
 | Plan: Circus Seesaw | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A925.avif` |
@@ -4459,7 +3308,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
 
-## Activities - Swarm Of Suitors (63)
+## Activities - Swarm Of Suitors (37)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4480,43 +3329,17 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mirelurk Egg | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `0023E9D4.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `00698820.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
 | Plan: Light Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Light Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Light Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka-Cola Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-cola-grenade.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
 | Plan: Sturdy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Sturdy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Sturdy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/activities/swarm-of-suitors/` | `003E8C76.avif` |
@@ -4527,7 +3350,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Western Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E0.avif` |
 | Western Outfit & Chaps | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E1.avif` |
 
-## Activities - Test Your Metal (48)
+## Activities - Test Your Metal (45)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4552,7 +3375,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Botsmith Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C1.avif` |
 | Plan: Botsmith Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C3.avif` |
 | Plan: Botsmith Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C2.avif` |
-| Plan: Brotherhood Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C3.avif` |
 | Plan: Cryogenic Bed | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00605EEE.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
@@ -4570,8 +3392,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: T-45 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC0.avif` |
 | Plan: T-45 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABE.avif` |
 | Plan: T-45 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC1.avif` |
-| Plan: T-51 Power Armor Brotherhood Knight Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EF703.avif` |
-| Plan: T-51 Power Armor Brotherhood Paladin Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EF704.avif` |
 | Plan: T-51b Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C51.avif` |
 | Plan: T-51b Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4E.avif` |
 | Plan: T-51b Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4C.avif` |
@@ -4587,7 +3407,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Nuclear Waste | `wp-content/uploads/guide-images/activities/the-path-to-enlightenment/` | `00069086.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Activities - Tunnel Of Love (20)
+## Activities - Tunnel Of Love (17)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4598,11 +3418,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
 | Plan: Cupid Cappy Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006772F1.avif` |
 | Plan: Nuka Cola Bottle Kiosk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212E.avif` |
 | Plan: Nuka-Cade Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068211C.avif` |
@@ -4621,12 +3438,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/activities/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/activities/uranium-fever/` | `005A5443.avif` |
 
-## Public Events - A Colossal Problem (13)
+## Public Events - A Colossal Problem (12)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Cursed Shovel | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `004E2E20.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Meat Pile | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0059EDBC.avif` |
 | Plan: Wendigo Colossus Heads | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005A6E67.avif` |
 | Plan: Wendigo Colossus Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005A6E6B.avif` |
@@ -4639,7 +3455,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stable Violet Flux | `wp-content/uploads/guide-images/public-events/a-colossal-problem/` | `002B917D.avif` |
 | Stable Yellowcake Flux | `wp-content/uploads/guide-images/public-events/a-colossal-problem/` | `002B9181.avif` |
 
-## Public Events - A Real Blast (46)
+## Public Events - A Real Blast (45)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4684,7 +3500,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Enclave Plasma Gun True Stock | `wp-content/uploads/guide-images/public-events/a-real-blast/` | `003293DC.avif` |
 | Enclave Plasma Gun Vicious Capacitor | `wp-content/uploads/guide-images/public-events/a-real-blast/` | `003293ED.avif` |
 | Last Bastion Urban Scout Armor Chest Piece | `wp-content/uploads/guide-images/public-events/a-real-blast/` | `002E46A0.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 | Urban Scout Armor Left Arm | `wp-content/uploads/guide-images/public-events/a-real-blast/` | `002E46A2.avif` |
 | Urban Scout Armor Left Leg | `wp-content/uploads/guide-images/public-events/a-real-blast/` | `002E46AA.avif` |
 | Urban Scout Armor Right Arm | `wp-content/uploads/guide-images/public-events/a-real-blast/` | `002E46A4.avif` |
@@ -4709,7 +3524,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Loose Screws | `wp-content/uploads/guide-images/public-events/battle-bot/` | `00069081.avif` |
 
-## Public Events - Beasts Of Burden (119)
+## Public Events - Beasts Of Burden (118)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4781,7 +3596,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Dirty Blue Ridge Sleeping Bag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D11.avif` |
 | Plan: Fur Sleeping Bag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D10.avif` |
 | Plan: Mounted Ogua Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006CCB5C.avif` |
-| Plan: Ogua Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00691D4C.avif` |
 | Plan: Ogua Curtain Door | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00691D08.avif` |
 | Plan: Ogua Egg | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006ABA11.avif` |
 | Plan: Ogua Hunter Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006CCB14.avif` |
@@ -4833,7 +3647,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Unstoppables 4 | `wp-content/uploads/guide-images/public-events/beasts-of-burden/` | `00432D2E.avif` |
 | Unstoppables 5 | `wp-content/uploads/guide-images/public-events/beasts-of-burden/` | `00432D31.avif` |
 
-## Public Events - Bots On Parade (46)
+## Public Events - Bots On Parade (45)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4877,7 +3691,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Enclave Plasma Gun True Splitter | `wp-content/uploads/guide-images/public-events/bots-on-parade/` | `0031D58C.avif` |
 | Enclave Plasma Gun True Stock | `wp-content/uploads/guide-images/public-events/bots-on-parade/` | `003293DC.avif` |
 | Enclave Plasma Gun Vicious Capacitor | `wp-content/uploads/guide-images/public-events/bots-on-parade/` | `003293ED.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 | Robot Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F370.avif` |
 | Robot Left Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F375.avif` |
 | Robot Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0010F379.avif` |
@@ -4928,7 +3741,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Tadpole Badge | `wp-content/uploads/guide-images/public-events/campfire-tales/` | `0042175F.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/campfire-tales/` | `005A5443.avif` |
 
-## Public Events - Census Violence (6)
+## Public Events - Census Violence (5)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4937,7 +3750,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Marine Armor Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001107AD.avif` |
 | Marine Armor Right Arm | `wp-content/uploads/guide-images/public-events/census-violence/` | `001107AB.avif` |
 | Marine Armor Right Leg | `wp-content/uploads/guide-images/public-events/census-violence/` | `001107AE.avif` |
-| Plan: Shielded Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E89A.avif` |
 
 ## Public Events - Dangerous Pastimes (16)
 
@@ -4967,76 +3779,36 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Corpse Flower Stamen | `wp-content/uploads/guide-images/public-events/death-blossoms/` | `00366F95.avif` |
 | Corpse Seeds | `wp-content/uploads/guide-images/public-events/death-blossoms/` | `00007030.avif` |
 
-## Public Events - Distant Thunder (67)
+## Public Events - Distant Thunder (27)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Ammo44 | `wp-content/uploads/guide-images/public-events/distant-thunder/` | `0009221C.avif` |
 | Last Stand Brotherhood Recon Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `005DD339.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
 | Plan: Raider Power Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C57.avif` |
 | Plan: Raider Power Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C54.avif` |
 | Plan: Raider Power Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C52.avif` |
 | Plan: Raider Power Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C55.avif` |
 | Plan: Raider Power Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C53.avif` |
 | Plan: Raider Power Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C56.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
 | Plan: T-45 Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC2.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
 | Plan: T-45 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABF.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
 | Plan: T-45 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABD.avif` |
 | Plan: T-45 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC0.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
 | Plan: T-45 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABE.avif` |
 | Plan: T-45 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC1.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
 | Plan: T-51b Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C51.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
 | Plan: T-51b Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4E.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
 | Plan: T-51b Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4C.avif` |
 | Plan: T-51b Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4F.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
 | Plan: T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | Plan: T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
 | Plan: T-60 Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C42.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
 | Plan: T-60 Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4A.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
 | Plan: T-60 Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3D.avif` |
 | Plan: T-60 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C49.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
 | Plan: T-60 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C45.avif` |
 | Plan: T-60 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C3F.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
 ## Public Events - Distinguished Guests (7)
@@ -5057,17 +3829,14 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Bleach Dogwood | `wp-content/uploads/guide-images/public-events/dogwood-die-off/` | `003D202D.avif` |
 
-## Public Events - Dropped Connection (5)
+## Public Events - Dropped Connection (2)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Enclave Plasma | `wp-content/uploads/guide-images/public-events/dropped-connection/` | `002FD97A.avif` |
 | Last Bastion Urban Scout Armor Chest Piece | `wp-content/uploads/guide-images/public-events/dropped-connection/` | `002E46A0.avif` |
-| Plan: Covert Scout Spring Assisted Armor Limb | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090F5FA_go.avif` |
-| Plan: Covert Scout Tattered Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0090E77A_go.avif` |
-| Plan: Operative Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C1.avif` |
 
-## Public Events - Encryptid (135)
+## Public Events - Encryptid (27)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5084,120 +3853,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Molotov Cocktail | `wp-content/uploads/guide-images/public-events/encryptid/` | `0010C3C6.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Excavator Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338664.avif` |
-| Plan: Excavator Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865F.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338663.avif` |
-| Plan: Excavator Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338666.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338667.avif` |
-| Plan: Excavator Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865E.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338661.avif` |
-| Plan: Excavator Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338662.avif` |
-| Plan: Excavator Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338669.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Excavator Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865A.avif` |
-| Plan: Excavator Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866B.avif` |
-| Plan: Excavator Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338665.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka Quantum Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-quantum-grenade.avif` |
 | Plan: Nuka-Cola Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-cola-grenade.avif` |
 | Plan: Nuke Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuke-mine.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
-| Plan: Raider Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031A.avif` |
-| Plan: Raider Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0272.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0322.avif` |
-| Plan: Raider Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032E.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFF.avif` |
-| Plan: Raider Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032F.avif` |
-| Plan: Raider Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0253.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
-| Plan: Raider Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0246.avif` |
-| Plan: Raider Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0251.avif` |
-| Plan: Raider Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0323.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
-| Plan: Raider Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA8.avif` |
-| Plan: Raider Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0319.avif` |
-| Plan: Raider Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018419B.avif` |
-| Plan: T-45 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031B.avif` |
-| Plan: T-45 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0270.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
-| Plan: T-45 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0321.avif` |
-| Plan: T-45 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032D.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
-| Plan: T-45 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183579.avif` |
-| Plan: T-45 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0330.avif` |
-| Plan: T-45 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024F.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
-| Plan: T-45 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0248.avif` |
-| Plan: T-45 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D8B.avif` |
-| Plan: T-45 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031F.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
-| Plan: T-45 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018355E.avif` |
-| Plan: T-45 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA7.avif` |
-| Plan: T-45 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A514.avif` |
-| Plan: T-45 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0318.avif` |
-| Plan: T-51b Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031C.avif` |
-| Plan: T-51b Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B2.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
-| Plan: T-51b Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5C3.avif` |
-| Plan: T-51b Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5DD.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
-| Plan: T-51b Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018357A.avif` |
-| Plan: T-51b Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0331.avif` |
-| Plan: T-51b Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0240.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
-| Plan: T-51b Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B8.avif` |
-| Plan: T-51b Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024E.avif` |
-| Plan: T-51b Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031E.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
-| Plan: T-51b Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183561.avif` |
-| Plan: T-51b Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA6.avif` |
-| Plan: T-51b Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A515.avif` |
-| Plan: T-51b Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0334.avif` |
-| Plan: T-60 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103C.avif` |
-| Plan: T-60 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026F.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
-| Plan: T-60 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00180FD7.avif` |
-| Plan: T-60 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032C.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
-| Plan: T-60 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00125C82.avif` |
-| Plan: T-60 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00070517.avif` |
-| Plan: T-60 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0257.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
-| Plan: T-60 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024A.avif` |
-| Plan: T-60 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0244.avif` |
-| Plan: T-60 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018102E.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
-| Plan: T-60 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183564.avif` |
-| Plan: T-60 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB5.avif` |
-| Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
-| Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
-| Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
 | Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
 | Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
@@ -5320,7 +3981,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/free-range/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/free-range/` | `005A5443.avif` |
 
-## Public Events - Gearing Up (23)
+## Public Events - Gearing Up (22)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5342,13 +4003,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ammo5mm | `wp-content/uploads/guide-images/public-events/gearing-up/` | `0001F66C.avif` |
 | Plan: Deathclaw Tamer Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00844583.avif` |
 | Plan: Deathclaw Tamer Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `007F543B_go.avif` |
-| Plan: Egg Carrier Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00805A9C.avif` |
 | Plan: Jackson Junkyard Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008409FC.avif` |
 | Plan: Mounted Armored Deathclaw Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085541D.avif` |
 | Plan: Trash Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC2A.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/gearing-up/` | `00024057.avif` |
 
-## Public Events - Grafton Day (37)
+## Public Events - Grafton Day (24)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5365,25 +4025,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Leather Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
 | Leather Right Arm | `wp-content/uploads/guide-images/public-events/grafton-day/` | `0007B9C3.avif` |
 | Leather Right Leg | `wp-content/uploads/guide-images/public-events/grafton-day/` | `0007B9C5.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
 | Plan: Heavy Leather Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C7.avif` |
 | Plan: Heavy Leather Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
 | Plan: Heavy Leather Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C6.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
 | Plan: Sturdy Leather Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C7.avif` |
 | Plan: Sturdy Leather Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C4.avif` |
 | Plan: Sturdy Leather Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0007B9C6.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/public-events/grafton-day/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/public-events/grafton-day/` | `003E8C76.avif` |
 | Responders Paramedic Jumpsuit | `wp-content/uploads/guide-images/public-events/grafton-day/` | `003E576A.avif` |
@@ -5421,7 +4068,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Scorchbeast Hide | `wp-content/uploads/guide-images/public-events/its-a-trap/` | `0035E6CF.avif` |
 | Scorchbeast Wing Fragment | `wp-content/uploads/guide-images/public-events/its-a-trap/` | `0035E6D0.avif` |
 
-## Public Events - Jail Break (195)
+## Public Events - Jail Break (169)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5524,43 +4171,17 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Metal Left Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Metal Right Arm | `wp-content/uploads/guide-images/public-events/jail-break/` | `000536C1.avif` |
 | Metal Right Leg | `wp-content/uploads/guide-images/public-events/jail-break/` | `000536C3.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
 | Plan: Light Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Light Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Light Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka-Cola Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-cola-grenade.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
 | Plan: Sturdy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Sturdy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Sturdy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
 | Psychotats | `wp-content/uploads/guide-images/public-events/jail-break/` | `00058AAA.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/jail-break/` | `00024057.avif` |
@@ -5628,7 +4249,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Raw Wolf Meat | `wp-content/uploads/guide-images/public-events/leader-of-the-pack/` | `00110A48.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Line In The Sand (11)
+## Public Events - Line In The Sand (10)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5640,7 +4261,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Scrip | `wp-content/uploads/guide-images/public-events/line-in-the-sand/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/public-events/line-in-the-sand/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/line-in-the-sand/` | `00698820.avif` |
-| Plan: Brotherhood Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C3.avif` |
 | The Fact Finder .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/line-in-the-sand/` | `005A5443.avif` |
 
@@ -5670,7 +4290,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Halloween Candy | `wp-content/uploads/guide-images/public-events/monster-mash/` | `0051A9FC.avif` |
 
-## Public Events - Moonshine Jamboree (10)
+## Public Events - Moonshine Jamboree (9)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5682,10 +4302,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/moonshine-jamboree/` | `00698820.avif` |
 | Plan: Gulper Head | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0064FAEB.avif` |
 | Plan: Gulper Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00658073.avif` |
-| Plan: Raider Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6BE.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/moonshine-jamboree/` | `005A5443.avif` |
 
-## Public Events - Most Wanted (64)
+## Public Events - Most Wanted (61)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5724,12 +4343,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
 | Plan: Cappy & Bottle Cowboy Cutouts | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEE1.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
 | Plan: Deputy's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00669386.avif` |
 | Plan: Floor Safe | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AED2.avif` |
 | Plan: Getaway Wagon | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067D46E.avif` |
@@ -5754,7 +4370,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Sole Survivor Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/most-wanted/` | `005A5443.avif` |
 
-## Public Events - Mothman Equinox (49)
+## Public Events - Mothman Equinox (47)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5771,11 +4387,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Package | `wp-content/uploads/guide-images/public-events/mothman-equinox/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/mothman-equinox/` | `00698820.avif` |
 | Plan: Bone Chill Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076E93C.avif` |
-| Plan: Chainsaw Skeptikill Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0075761E.avif` |
 | Plan: Crude Skull Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076EF98.avif` |
 | Plan: Cultist Adept Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A3.avif` |
 | Plan: Cultist Adept Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062C3A2.avif` |
-| Plan: Cultist Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0062F458.avif` |
 | Plan: Cultist Enlightened Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062A5FC.avif` |
 | Plan: Cultist Enlightened Robes | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0062A5FB.avif` |
 | Plan: Cultist Eventide Hood | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00755EA6.avif` |
@@ -5808,7 +4422,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Wise Mothman Throne | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062CB9A.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/mothman-equinox/` | `005A5443.avif` |
 
-## Public Events - Neurological Warfare (69)
+## Public Events - Neurological Warfare (65)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5829,11 +4443,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ammo556 | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `0001F278.avif` |
 | Ammo5mm | `wp-content/uploads/guide-images/public-events/neurological-warfare/` | `0001F66C.avif` |
 | Bulwark Secret Service Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00568FA9.avif` |
-| Plan: 10mm SMG Arctic Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00751EC6.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Deathclaw Tamer Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00844583.avif` |
 | Plan: Deathclaw Tamer Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `007F543B_go.avif` |
-| Plan: Egg Carrier Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `00805A9C.avif` |
 | Plan: Goliath Braincase Display | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007586A8.avif` |
 | Plan: Goliath Braincase Throne | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075592C.avif` |
 | Plan: Goliath Claw Display | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00754FBB.avif` |
@@ -5853,7 +4464,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Shenandoah Turkey Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075380F.avif` |
 | Plan: Storm Goliath Figure | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007586AE.avif` |
 | Plan: Taxidermy Thrasher | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076E832.avif` |
-| Plan: Thrasher Plushie Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `006EB2B0.avif` |
 | Plan: Trash Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDC2A.avif` |
 | Plan: V63 Shock Baton Blueprint | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075C209.avif` |
 | Plan: V63 Weather Machine Blueprint | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0075C203.avif` |
@@ -5896,7 +4506,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Stand Fast Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/one-violent-night/` | `005A5443.avif` |
 
-## Public Events - Powering Up Power Station (76)
+## Public Events - Powering Up Power Station (51)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5924,22 +4534,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Miner Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00012B1E.avif` |
 | Miner Hat Clean | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00052B11.avif` |
 | Miner Uniform | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00011B60.avif` |
-| Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Deep Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B56.avif` |
-| Plan: Deep Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B57.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
 | Plan: Heavy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Heavy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Heavy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194423.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
 | Plan: Light Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Light Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Light Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -5948,27 +4548,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Light Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
-| Plan: Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442E.avif` |
-| Plan: Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194414.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Shadowed Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD5.avif` |
-| Plan: Shadowed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD7.avif` |
-| Plan: Shadowed Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD6.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Strengthened Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194419.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
 | Plan: Sturdy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Sturdy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Sturdy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
 | Plan: Sturdy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Sturdy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Sturdy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Ultra-Light Build Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B1F.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00012CB4.avif` |
 | Psychotats | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00058AAA.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/powering-up-power-station/` | `00024057.avif` |
@@ -5983,7 +4568,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 |---|---|---|
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Project Paradise (119)
+## Public Events - Project Paradise (11)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5995,119 +4580,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Legendary Scrip | `wp-content/uploads/guide-images/public-events/project-paradise/` | `003F7410.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/public-events/project-paradise/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/project-paradise/` | `00698820.avif` |
-| Plan: Excavator Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338664.avif` |
-| Plan: Excavator Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865F.avif` |
-| Plan: Excavator Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338660.avif` |
-| Plan: Excavator Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338663.avif` |
-| Plan: Excavator Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338666.avif` |
-| Plan: Excavator Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338659.avif` |
-| Plan: Excavator Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865B.avif` |
-| Plan: Excavator Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338667.avif` |
-| Plan: Excavator Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865E.avif` |
-| Plan: Excavator Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338668.avif` |
-| Plan: Excavator Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866A.avif` |
-| Plan: Excavator Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338658.avif` |
-| Plan: Excavator Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338661.avif` |
-| Plan: Excavator Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338662.avif` |
-| Plan: Excavator Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338669.avif` |
-| Plan: Excavator Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338657.avif` |
-| Plan: Excavator Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865D.avif` |
-| Plan: Excavator Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033865A.avif` |
-| Plan: Excavator Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0033866B.avif` |
-| Plan: Excavator Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00338665.avif` |
-| Plan: Raider Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031A.avif` |
-| Plan: Raider Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0272.avif` |
-| Plan: Raider Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026D.avif` |
-| Plan: Raider Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0322.avif` |
-| Plan: Raider Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032E.avif` |
-| Plan: Raider Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374A.avif` |
-| Plan: Raider Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA9.avif` |
-| Plan: Raider Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFF.avif` |
-| Plan: Raider Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032F.avif` |
-| Plan: Raider Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0253.avif` |
-| Plan: Raider Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032A.avif` |
-| Plan: Raider Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374E.avif` |
-| Plan: Raider Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0325.avif` |
-| Plan: Raider Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0246.avif` |
-| Plan: Raider Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0251.avif` |
-| Plan: Raider Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0323.avif` |
-| Plan: Raider Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00184191.avif` |
-| Plan: Raider Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB0.avif` |
-| Plan: Raider Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA8.avif` |
-| Plan: Raider Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0319.avif` |
-| Plan: Raider Welded Rebar | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018419B.avif` |
-| Plan: T-45 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031B.avif` |
-| Plan: T-45 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0270.avif` |
-| Plan: T-45 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026C.avif` |
-| Plan: T-45 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0321.avif` |
-| Plan: T-45 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032D.avif` |
-| Plan: T-45 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D79.avif` |
-| Plan: T-45 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAA.avif` |
-| Plan: T-45 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183579.avif` |
-| Plan: T-45 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0330.avif` |
-| Plan: T-45 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024F.avif` |
-| Plan: T-45 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0329.avif` |
-| Plan: T-45 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0020374F.avif` |
-| Plan: T-45 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1B.avif` |
-| Plan: T-45 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0248.avif` |
-| Plan: T-45 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00182D8B.avif` |
-| Plan: T-45 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031F.avif` |
-| Plan: T-45 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE1A.avif` |
-| Plan: T-45 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAF.avif` |
-| Plan: T-45 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018355E.avif` |
-| Plan: T-45 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA7.avif` |
-| Plan: T-45 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A514.avif` |
-| Plan: T-45 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0318.avif` |
-| Plan: T-51b Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031C.avif` |
-| Plan: T-51b Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B2.avif` |
-| Plan: T-51b Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026B.avif` |
-| Plan: T-51b Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5C3.avif` |
-| Plan: T-51b Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5DD.avif` |
-| Plan: T-51b Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203749.avif` |
-| Plan: T-51b Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAB.avif` |
-| Plan: T-51b Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018357A.avif` |
-| Plan: T-51b Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0331.avif` |
-| Plan: T-51b Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0240.avif` |
-| Plan: T-51b Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0328.avif` |
-| Plan: T-51b Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203745.avif` |
-| Plan: T-51b Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5A6.avif` |
-| Plan: T-51b Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0017A5B8.avif` |
-| Plan: T-51b Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024E.avif` |
-| Plan: T-51b Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D031E.avif` |
-| Plan: T-51b Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE18.avif` |
-| Plan: T-51b Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAE.avif` |
-| Plan: T-51b Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183561.avif` |
-| Plan: T-51b Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEA6.avif` |
-| Plan: T-51b Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A515.avif` |
-| Plan: T-51b Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0334.avif` |
-| Plan: T-60 Blood Cleanser | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103C.avif` |
-| Plan: T-60 Calibrated Shocks | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D026F.avif` |
-| Plan: T-60 Cooling Vent | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181037.avif` |
-| Plan: T-60 Core Assembly | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00180FD7.avif` |
-| Plan: T-60 Emergency Protocols | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D032C.avif` |
-| Plan: T-60 Hydraulic Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203748.avif` |
-| Plan: T-60 Internal Database | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEAC.avif` |
-| Plan: T-60 Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00125C82.avif` |
-| Plan: T-60 Kinetic Dynamo | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00070517.avif` |
-| Plan: T-60 Kinetic Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0257.avif` |
-| Plan: T-60 Medic Pump | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018103F.avif` |
-| Plan: T-60 Motion-Assist Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00203746.avif` |
-| Plan: T-60 Optimized Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFE4A.avif` |
-| Plan: T-60 Optimized Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D024A.avif` |
-| Plan: T-60 Overdrive Servos | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0244.avif` |
-| Plan: T-60 Reactive Plates | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0018102E.avif` |
-| Plan: T-60 Rusty Knuckles | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CCE16.avif` |
-| Plan: T-60 Sensor Array | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00181033.avif` |
-| Plan: T-60 Stealth Boy | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00183564.avif` |
-| Plan: T-60 Targeting HUD | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001CFEB5.avif` |
-| Plan: T-60 Tesla Bracers | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0023A516.avif` |
-| Plan: T-60 Tesla Coils | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `001D0333.avif` |
-| Plan: Ultracite Jet Pack | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `0055AEFD.avif` |
 | Strangler Bloom | `wp-content/uploads/guide-images/public-events/project-paradise/` | `00081FDB.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/project-paradise/` | `005A5443.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/public-events/project-paradise/` | `0041ADEC.avif` |
 
-## Public Events - Radiation Rumble (161)
+## Public Events - Radiation Rumble (108)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6158,24 +4635,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Package | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00698820.avif` |
 | Nuclear Waste | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00069086.avif` |
-| Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: BioCommMesh Raider Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957FB.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Cushioned Raider Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957EC.avif` |
-| Plan: Deep Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B56.avif` |
-| Plan: Deep Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B57.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
-| Plan: Deep Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B4F.avif` |
-| Plan: Deep Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B50.avif` |
 | Plan: Heavy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Heavy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Heavy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -6185,10 +4646,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194423.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
-| Plan: Lead Lined Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019580D.avif` |
 | Plan: Light Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Light Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Light Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -6201,34 +4658,9 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuke Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuke-mine.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
-| Plan: Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442E.avif` |
-| Plan: Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194414.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019592A.avif` |
-| Plan: Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957CF.avif` |
-| Plan: Protective Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8B6.avif` |
-| Plan: Protective Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E860.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
 | Plan: Radioactive Barrel | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0058CC8B.avif` |
-| Plan: Resistant Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E873.avif` |
-| Plan: Shadowed Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD5.avif` |
-| Plan: Shadowed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD7.avif` |
-| Plan: Shadowed Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD6.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Shielded Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E84E.avif` |
-| Plan: Strengthened Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194419.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
-| Plan: Strengthened Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957E5.avif` |
 | Plan: Sturdy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Sturdy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Sturdy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -6241,14 +4673,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Sturdy Raider Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E411.avif` |
 | Plan: Sturdy Raider Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E40F.avif` |
 | Plan: Sturdy Raider Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E415.avif` |
-| Plan: Treated Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E87F.avif` |
-| Plan: Ultra-Light Build Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B1F.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
-| Plan: Ultra-Light Build Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2B.avif` |
-| Plan: Ultra-Light Build Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B47.avif` |
 | Pompadour Wig | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00165602.avif` |
 | Pristine Miner Uniform | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `00012CB4.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
@@ -6273,13 +4697,12 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | White Powder Jumpsuit | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `003E5766.avif` |
 | Whitespring Jumpsuit | `wp-content/uploads/guide-images/public-events/radiation-rumble/` | `003E5768.avif` |
 
-## Public Events - Riding Shotgun (4)
+## Public Events - Riding Shotgun (3)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Blue Ridge Caravan Gas Mask | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00594A46.avif` |
 | Blue Ridge Caravan Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00590B6D.avif` |
-| Plan: Blue Ridge Caravan Backpack | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0059A038.avif` |
 | Plan: Blue Ridge Caravan Flag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0057253C.avif` |
 
 ## Public Events - Safe And Sound (123)
@@ -6410,11 +4833,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Unstoppables 4 | `wp-content/uploads/guide-images/public-events/safe-and-sound/` | `00432D2E.avif` |
 | Unstoppables 5 | `wp-content/uploads/guide-images/public-events/safe-and-sound/` | `00432D31.avif` |
 
-## Public Events - Scorched Earth (10)
+## Public Events - Scorched Earth (9)
 
 | Item | Upload to | File name |
 |---|---|---|
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Decontamination Shower | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00521F4D.avif` |
 | Plan: Mounted Scorchbeast Queen | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00435864.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/public-events/scorched-earth/` | `002B9179.avif` |
@@ -6425,7 +4847,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Ultracite Scrap | `wp-content/uploads/guide-images/public-events/scorched-earth/` | `00017DEA.avif` |
 | Utility Repair Kit Improved | `wp-content/uploads/guide-images/public-events/scorched-earth/` | `0041ADEC.avif` |
 
-## Public Events - Seismic Activity (37)
+## Public Events - Seismic Activity (31)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6438,15 +4860,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
-| Plan: Casual Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C2.avif` |
 | Plan: Desktop Nuka Launcher | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067E1A7.avif` |
 | Plan: Large Ultracite Shard | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068312A.avif` |
-| Plan: Molerat Bat Paint | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `00685D59.avif` |
 | Plan: Nuka Cola Bottle Kiosk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212E.avif` |
 | Plan: Nuka Launcher Model | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068C020.avif` |
 | Plan: Nuka Launcher Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0065E7ED.avif` |
@@ -6457,7 +4874,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Nuka-Cola Balloons | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067527C.avif` |
 | Plan: Nuka-Cola Crate Stalls | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212C.avif` |
 | Plan: Titan Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067F3F8.avif` |
-| Plan: Ultracite Titan Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBD.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `00024057.avif` |
 | Stable Cobalt Flux | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `002B9179.avif` |
 | Stable Crimson Flux | `wp-content/uploads/guide-images/public-events/seismic-activity/` | `002B917F.avif` |
@@ -6496,7 +4912,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Tycoon Lake Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008553F5.avif` |
 | Rad-X | `wp-content/uploads/guide-images/public-events/sinkhole-solutions/` | `00024057.avif` |
 
-## Public Events - Spin The Wheel (30)
+## Public Events - Spin The Wheel (27)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6507,13 +4923,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
 | Plan: Bottle Plush | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A92B.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
 | Plan: Cappy Plush | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A536.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
 | Plan: Circus Bench | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A932.avif` |
 | Plan: Circus Cube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A921.avif` |
 | Plan: Circus Seesaw | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A925.avif` |
@@ -6543,7 +4956,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | T-51b Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4D.avif` |
 | T-51b Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C50.avif` |
 
-## Public Events - Swarm Of Suitors (65)
+## Public Events - Swarm Of Suitors (39)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6566,43 +4979,17 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mirelurk Egg | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `0023E9D4.avif` |
 | Mutated Package | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `00697588.avif` |
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `00698820.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
 | Plan: Heavy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Heavy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Heavy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
 | Plan: Light Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Light Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Light Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
 | Plan: MIRV Frag Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `mirv-frag-grenade.avif` |
 | Plan: Nuka-Cola Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `nuka-cola-grenade.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
 | Plan: Sturdy Metal Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0004B933.avif` |
 | Plan: Sturdy Metal Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C2.avif` |
 | Plan: Sturdy Metal Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `000536C4.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
 | Prospector's Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00113DC5.avif` |
 | Responder Fireman Helmet | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `003E8CE4.avif` |
 | Responder Fireman Uniform | `wp-content/uploads/guide-images/public-events/swarm-of-suitors/` | `003E8C76.avif` |
@@ -6613,7 +5000,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Western Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E0.avif` |
 | Western Outfit & Chaps | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `001135E1.avif` |
 
-## Public Events - Test Your Metal (50)
+## Public Events - Test Your Metal (47)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6640,7 +5027,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Botsmith Right Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C1.avif` |
 | Plan: Botsmith Right Leg | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C3.avif` |
 | Plan: Botsmith Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `006361C2.avif` |
-| Plan: Brotherhood Underarmor Style | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0089D6C3.avif` |
 | Plan: Cryogenic Bed | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00605EEE.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
@@ -6658,8 +5044,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: T-45 Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC0.avif` |
 | Plan: T-45 Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154ABE.avif` |
 | Plan: T-45 Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00154AC1.avif` |
-| Plan: T-51 Power Armor Brotherhood Knight Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EF703.avif` |
-| Plan: T-51 Power Armor Brotherhood Paladin Paint | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `005EF704.avif` |
 | Plan: T-51b Chest Piece | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C51.avif` |
 | Plan: T-51b Helm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4E.avif` |
 | Plan: T-51b Left Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C4C.avif` |
@@ -6675,7 +5059,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Nuclear Waste | `wp-content/uploads/guide-images/public-events/the-path-to-enlightenment/` | `00069086.avif` |
 | Somerset Special .44 *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `44-revolver.avif` |
 
-## Public Events - Tunnel Of Love (20)
+## Public Events - Tunnel Of Love (17)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6686,11 +5070,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Bottle and Cappy Hoop Jump Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E9.avif` |
 | Plan: Bottle and Cappy Painting Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828E6.avif` |
 | Plan: Bottle and Cappy Walking Globe Statue | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006828EA.avif` |
-| Plan: Bottle Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBC.avif` |
 | Plan: Bottle Bot | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066DBCE.avif` |
-| Plan: Cappy Backpack Flair | `wp-content/uploads/guide-images/plan-checklist/backpack/` | `0067AEBB.avif` |
 | Plan: Cappy Clapper | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066C137.avif` |
-| Plan: Cappy Smasher Super Sledge Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `00679A92.avif` |
 | Plan: Cupid Cappy Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006772F1.avif` |
 | Plan: Nuka Cola Bottle Kiosk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212E.avif` |
 | Plan: Nuka-Cade Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068211C.avif` |
@@ -6711,7 +5092,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `005A5443.avif` |
 
-## Treasure Maps - Treasure Maps (331)
+## Treasure Maps - Treasure Maps (239)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -6769,16 +5150,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Basketball Hoop 2 | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0017BBC6.avif` |
 | Plan: Bathtub | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0002CD28.avif` |
 | Plan: Bear-Proof Trashcan | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D651C.avif` |
-| Plan: BioCommMesh Combat Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441F.avif` |
-| Plan: BioCommMesh Leather Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E572.avif` |
-| Plan: BioCommMesh Metal Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194097.avif` |
-| Plan: BioCommMesh Raider Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957FB.avif` |
-| Plan: BioCommMesh Robot Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6FA.avif` |
-| Plan: BioCommMesh Trapper Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110888.avif` |
 | Plan: Bookcase | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0012D5C7.avif` |
-| Plan: BoS Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0017AE2C.avif` |
-| Plan: BoS Combat Armor Chest Piece | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0017AE2E.avif` |
-| Plan: BoS Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0017AE2D.avif` |
 | Plan: BOS Knight Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-knight-uniform.avif` |
 | Plan: BOS Officer Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-officer-uniform.avif` |
 | Plan: BOS Soldier Uniform *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `bos-soldier-uniform.avif` |
@@ -6787,35 +5159,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Cigarette Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00017C0D.avif` |
 | Plan: Cryo Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-grenade.avif` |
 | Plan: Cryo Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `cryo-mine.avif` |
-| Plan: Cushioned Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019441C.avif` |
-| Plan: Cushioned Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56F.avif` |
-| Plan: Cushioned Marine Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110969.avif` |
-| Plan: Cushioned Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194094.avif` |
-| Plan: Cushioned Raider Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957EC.avif` |
-| Plan: Cushioned Robot Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6EF.avif` |
-| Plan: Cushioned Trapper Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011087F.avif` |
 | Plan: Daisy Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000A78FE.avif` |
-| Plan: Deep Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B56.avif` |
-| Plan: Deep Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B57.avif` |
-| Plan: Deep Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B53.avif` |
-| Plan: Deep Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B54.avif` |
-| Plan: Deep Pocketed Marine Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110970.avif` |
-| Plan: Deep Pocketed Marine Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011095E.avif` |
-| Plan: Deep Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B51.avif` |
-| Plan: Deep Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B52.avif` |
-| Plan: Deep Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B4F.avif` |
-| Plan: Deep Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B50.avif` |
-| Plan: Deep Pocketed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F6.avif` |
-| Plan: Deep Pocketed Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E4.avif` |
-| Plan: Deep Pocketed Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C6.avif` |
-| Plan: Deep Pocketed Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C3.avif` |
-| Plan: Dense Combat Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B0D.avif` |
-| Plan: Dense Leather Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B0F.avif` |
-| Plan: Dense Marine Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011096D.avif` |
-| Plan: Dense Metal Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B10.avif` |
-| Plan: Dense Raider Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B11.avif` |
-| Plan: Dense Robot Armor Lining | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F3.avif` |
-| Plan: Dense Trapper Armor Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C5.avif` |
 | Plan: Domestic Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BD6.avif` |
 | Plan: Double Display Shelf | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000EE3C9.avif` |
 | Plan: Dumpster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0016628C.avif` |
@@ -6845,12 +5189,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Large Metal Fountain | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E8541.avif` |
 | Plan: Large Toolbox | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D6518.avif` |
 | Plan: Lawn Flamingoes | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E852F.avif` |
-| Plan: Lead Lined Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194423.avif` |
-| Plan: Lead Lined Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E576.avif` |
-| Plan: Lead Lined Marine Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110975.avif` |
-| Plan: Lead Lined Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019409B.avif` |
-| Plan: Lead Lined Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019580D.avif` |
-| Plan: Lead Lined Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110889.avif` |
 | Plan: Light Boxes | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BFF.avif` |
 | Plan: Light Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Light Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
@@ -6893,24 +5231,10 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Pianos | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509746.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
-| Plan: Pocketed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442E.avif` |
-| Plan: Pocketed Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194414.avif` |
-| Plan: Pocketed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442C.avif` |
-| Plan: Pocketed Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E567.avif` |
-| Plan: Pocketed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019442D.avif` |
-| Plan: Pocketed Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019408C.avif` |
-| Plan: Pocketed Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0019592A.avif` |
-| Plan: Pocketed Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957CF.avif` |
-| Plan: Pocketed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F5.avif` |
-| Plan: Pocketed Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E3.avif` |
-| Plan: Pocketed Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110884.avif` |
-| Plan: Pocketed Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110875.avif` |
 | Plan: Pool Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BF5.avif` |
 | Plan: Portable Toilet | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000310BA.avif` |
 | Plan: Potted Plants | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94CE.avif` |
 | Plan: Pre-War Dressers | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D6528.avif` |
-| Plan: Protective Lining Marine Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E8B6.avif` |
-| Plan: Protective Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E860.avif` |
 | Plan: Pulse Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-grenade.avif` |
 | Plan: Pulse Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `pulse-mine.avif` |
 | Plan: Raider Leathers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `raider-leathers.avif` |
@@ -6920,32 +5244,11 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Raider Power Left Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C55.avif` |
 | Plan: Raider Power Right Arm | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C53.avif` |
 | Plan: Raider Power Right Leg | `wp-content/uploads/guide-images/plan-checklist/power-armour/` | `00140C56.avif` |
-| Plan: Resistant Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E873.avif` |
 | Plan: Road Leathers *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `road-leathers.avif` |
 | Plan: Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E8539.avif` |
 | Plan: Rug Set 2 | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E853B.avif` |
-| Plan: Shadowed Combat Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD5.avif` |
-| Plan: Shadowed Combat Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD7.avif` |
-| Plan: Shadowed Combat Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184BD6.avif` |
-| Plan: Shadowed Leather Armor Arm | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4A.avif` |
-| Plan: Shadowed Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4C.avif` |
-| Plan: Shadowed Leather Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00182F4B.avif` |
-| Plan: Shadowed Metal Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018401F.avif` |
-| Plan: Shadowed Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184006.avif` |
-| Plan: Shadowed Metal Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00184016.avif` |
-| Plan: Shadowed Robot Armor Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6D4.avif` |
-| Plan: Shadowed Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6FF.avif` |
-| Plan: Shadowed Robot Armor Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E0.avif` |
-| Plan: Shielded Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E84E.avif` |
 | Plan: Single Display Shelf | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000EE3CF.avif` |
 | Plan: Small Letters Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D5B33.avif` |
-| Plan: Strengthened Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194419.avif` |
-| Plan: Strengthened Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0018E56C.avif` |
-| Plan: Strengthened Marine Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110962.avif` |
-| Plan: Strengthened Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00194091.avif` |
-| Plan: Strengthened Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001957E5.avif` |
-| Plan: Strengthened Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E8.avif` |
-| Plan: Strengthened Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110878.avif` |
 | Plan: Sturdy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Sturdy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Sturdy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
@@ -6985,20 +5288,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Trapper Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110897.avif` |
 | Plan: Trapper Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110899.avif` |
 | Plan: Trash Can | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D651E.avif` |
-| Plan: Treated Lining Raider Underarmor | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `0016E87F.avif` |
-| Plan: Ultra-Light Build Combat Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B1F.avif` |
-| Plan: Ultra-Light Build Leather Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B28.avif` |
-| Plan: Ultra-Light Build Leather Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B27.avif` |
-| Plan: Ultra-Light Build Marine Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110973.avif` |
-| Plan: Ultra-Light Build Marine Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110960.avif` |
-| Plan: Ultra-Light Build Metal Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2A.avif` |
-| Plan: Ultra-Light Build Metal Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B29.avif` |
-| Plan: Ultra-Light Build Raider Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B2B.avif` |
-| Plan: Ultra-Light Build Raider Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00245B47.avif` |
-| Plan: Ultra-Light Build Robot Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6F9.avif` |
-| Plan: Ultra-Light Build Robot Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0051C6E6.avif` |
-| Plan: Ultra-Light Build Trapper Armor Chest | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `00110887.avif` |
-| Plan: Ultra-Light Build Trapper Armor Limbs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `001108C4.avif` |
 | Plan: Undershirt & Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `undershirt-jeans.avif` |
 | Plan: Vault 76 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-76-jumpsuit.avif` |
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
