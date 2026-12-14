@@ -1,0 +1,75 @@
+name: Build CAMP Build Planner JSON
+
+# DF CAMP Build Planner (/df/camp/build-planner/), Dec 2026.
+# Every Build Menu item with its budget, size, snap template, plan, scrap and
+# Atom Shop name, plus the snap points and wallpapers. Fully generative: a
+# patch's new exports (tools/export_from_esm.py STATNAMES SNAPS + the usual
+# CAMP exports) are all it needs.
+#   live -> dist/camp_planner/      (reads tsv/)
+#   PTS  -> dist/pts/camp_planner/  (reads tsv/pts/)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tsv/WORKSHOP_Export_*.json'
+      - 'tsv/STATNAMES_Export_*.tsv'
+      - 'tsv/SNAPS_Export_*.tsv'
+      - 'tsv/OMOD_Export_*.tsv'
+      - 'tsv/COBJ*_Export*.tsv'
+      - 'tsv/ENTM_Export*.tsv'
+      - 'tsv/LVLI_Export*.tsv'
+      - 'tsv/LCTN_Export*.tsv'
+      - 'tsv/CONT_Export*.tsv'
+      - 'tsv/KYWD_Export*.tsv'
+      - 'tsv/pts/**'
+      - 'src/build_camp_planner_json.py'
+      - 'src/build_build_menu_items_json.py'
+      - 'src/build_camp_items_json.py'
+      - '.github/workflows/build-camp-planner.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dist-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Build CAMP Build Planner (live)
+        run: python src/build_camp_planner_json.py
+
+      - name: Build CAMP Build Planner (PTS)
+        # Non-fatal: the live page must still publish if tsv/pts/ is thin.
+        run: python src/build_camp_planner_json.py --pts || echo "PTS build skipped"
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/camp_planner
+          git add dist/pts/camp_planner 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Build CAMP Build Planner data [skip ci]"
+          git fetch origin main
+          git pull --rebase origin main
+          git push origin main

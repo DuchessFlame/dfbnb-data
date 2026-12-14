@@ -20,7 +20,11 @@ straight from the game files, so these no longer need xEdit:
     CURV    CURV_Export_<Month>_<Year>_CURV.tsv      (ExportCURVToTSV.pas; points: extract_curvetables.py + CI)
     CMPO    CMPO_Export_<Month>_<Year>.tsv          (ExportCMPOToTSV.pas)
     STATNAMES STATNAMES_Export_<Month>_<Year>.tsv   (FormID / Sig / EDID / FULL of STAT, MSTT,
-            DOOR, SCOL, LIGH, MOVS - names for CAMP build-menu pieces; no .pas)
+            DOOR, SCOL, LIGH, MOVS, ACTI, FURN, CONT, TERM, FLOR - names for CAMP build-menu pieces,
+            plus CAMP Build Planner columns: budget multiplier, bounds, model, snap template,
+            placement flags, attach slots; no .pas)
+    SNAPS   SNAPS_Export_<Month>_<Year>_Templates / _Nodes.tsv  (workshop snap templates + snap points
+            for the CAMP Build Planner; no .pas)
     RESO    RESO_Export_<Month>_<Year>.tsv          (ExportRESOToTSV.pas)
     BPTD    BPTD_Export_<Month>_<Year>.tsv          (ExportBPTDToTSV.pas)
     ECAT    ECAT_Export_<Month>_<Year>.tsv          (ExportECATToTSV.pas)
@@ -6069,18 +6073,90 @@ NEEDS_REFS = {"OMOD", "PERK", "ARMO2", "AVTR", "BOOK", "BOOK2", "COBJ", "CONT", 
 # exports that need Referenced By for more than their own records
 REF_TARGETS = {"ARMO2": armo2_ref_targets, "BOOK2": book2_ref_targets, "NPC2": npc2_ref_targets, "MISC2": misc2_ref_targets, "ACTI2": acti2_ref_targets, "NOTE2": note2_ref_targets, "TERM2": term2_ref_targets}
 
-STATNAMES_SIGS = ["STAT", "MSTT", "DOOR", "SCOL", "LIGH", "MOVS"]
+STATNAMES_SIGS = ["STAT", "MSTT", "DOOR", "SCOL", "LIGH", "MOVS",
+                  # 14 Dec 2026 (Duchess): the rest of what Build Menu recipes place, for the CAMP Build Planner
+                  "ACTI", "FURN", "CONT", "TERM", "FLOR"]
+# CAMP Build Planner columns (14 Dec 2026). Budget: WorkshopBudgetObjectMultiplier
+# (AVIF 0033D522, exe: "modify an item's build cost"); not set = the AV's default (NAM0, 1.0).
+CAMP_BUDGET_AV = "WorkshopBudgetObjectMultiplier"
+CAMP_PLACEMENT_KW = {"WorkshopMustBeSnapped", "WorkshopNoStacking", "WorkshopNoStackingOn", "WorkshopClampWall",
+                     "WorkshopUseMinimumBuildRadius", "WorkshopStackedItemParent"}
+
+
+def _camp_cols(esm, r, avdef):
+    """Budget multiplier, Set (Y/N), bounds min/max, model, snap template,
+    workshop placement AVs, placement keywords, attach slots (ap_wallpaper...)."""
+    props = {}
+    for v in r.all("PRPS"):
+        for i in range(0, len(v) - 11, 12):
+            f, val, _c = struct.unpack_from("<IfI", v, i)
+            props[esm.edid_of(f) or "%08X" % f] = val
+    bud = props.get(CAMP_BUDGET_AV)
+    ob = r.first("OBND")
+    ob = struct.unpack("<6h", ob[:12]) if ob and len(ob) >= 12 else None
+    modl = r.first("MODL")
+    sntp = r.first("SNTP")
+    kw = r.first("KWDA")
+    kws = [esm.edid_of(x) for x in struct.unpack("<%dI" % (len(kw) // 4), kw)] if kw else []
+    appr = r.first("APPR")
+    slots = [esm.edid_of(x) for x in struct.unpack("<%dI" % (len(appr) // 4), appr)] if appr else []
+    place = ["%s=%s" % (k, _fmt_float(v)) for k, v in sorted(props.items())
+             if k != CAMP_BUDGET_AV and ("Workshop" in k or k == "IsWorkshopPlanter")]
+    return [_fmt_float(bud if bud is not None else avdef), "Y" if bud is not None else "N",
+            " ".join(map(str, ob[:3])) if ob else "", " ".join(map(str, ob[3:])) if ob else "",
+            cc(modl.rstrip(b"\0").decode("latin-1")) if modl else "",
+            esm.edid_of(struct.unpack("<I", sntp[:4])[0]) if sntp else "",
+            "; ".join(place), " | ".join(k for k in kws if k in CAMP_PLACEMENT_KW), " | ".join(slots)]
 
 
 def exp_statnames(esm):
     """Names of the world objects build-menu recipes place (walls, clutter, signs,
     doors, lights...). The CAMP build menu's workshop_LL_* lists point at these;
     the Challenge Keyword Finder names each build-menu piece from this file."""
-    out = ["FormID\tSig\tEDID\tFULL"]
+    # 14 Dec 2026: CAMP Build Planner columns added on the end (readers pick columns by name)
+    out = ["FormID\tSig\tEDID\tFULL\tBudgetMultiplier\tBudgetSet\tBoundsMin\tBoundsMax\tModel"
+           "\tSnapTemplate\tPlacementAVs\tPlacementKeywords\tAttachSlots"]
+    av = next((a for a in esm.records.get("AVIF", []) if a.edid == CAMP_BUDGET_AV), None)
+    n0 = av.first("NAM0") if av else None
+    avdef = struct.unpack("<f", n0[:4])[0] if n0 else 1.0
     for sig in STATNAMES_SIGS:
         for r in R.xedit_order(esm, sig):
-            out.append("\t".join(["%08X" % r.fid, sig, cc(r.edid), cc(esm.lstring(r.full))]))
+            out.append("\t".join(["%08X" % r.fid, sig, cc(r.edid), cc(esm.lstring(r.full))] + _camp_cols(esm, r, avdef)))
     return out
+
+
+def exp_snaps(esm):
+    """CAMP Build Planner (14 Dec 2026): workshop snap templates (STMP) and snap
+    points (STND). An object's SNTP names its template; each template lists its
+    snap points (position, rotation); a point's NNAM is the point it joins to."""
+    def nm(f):
+        return esm.edid_of(f) or "%08X" % f
+    tmpl = ["Template FormID\tTemplate EDID\tNode ID\tNode EDID\tX\tY\tZ\tRotX\tRotY\tRotZ"
+            "\tBounds\tSTPT\tSNFG"]
+    for r in R.xedit_order(esm, "STMP"):
+        bn = r.first("BNAM")
+        bounds = " ".join(_fmt_float(x) for x in struct.unpack_from("<6f", bn)) if bn and len(bn) >= 24 else ""
+        stpt = r.first("STPT")
+        snfg = r.first("SNFG")
+        extra = [bounds, str(_u32(stpt)) if stpt else "", str(_u32(snfg)) if snfg else ""]
+        nodes = [v for k, v in r.subs if k == "ENAM" and len(v) >= 32]
+        if not nodes:
+            tmpl.append("\t".join(["%08X" % r.fid, cc(r.edid), "", "", "", "", "", "", "", ""] + extra))
+        for v in nodes:
+            i, nf = struct.unpack_from("<II", v)
+            xyz = struct.unpack_from("<3f", v, 8)
+            rot = struct.unpack_from("<3f", v, 20)
+            tmpl.append("\t".join(["%08X" % r.fid, cc(r.edid), str(i), nm(nf)]
+                                   + [_fmt_float(x) for x in xyz + rot] + extra))
+    nodes = ["FormID\tEDID\tJoinsTo\tFlags\tColour\tAngles"]
+    for r in R.xedit_order(esm, "STND"):
+        nn = r.first("NNAM")
+        fn = r.first("FNAM")
+        cn = r.first("CNAM")
+        nodes.append("\t".join(["%08X" % r.fid, cc(r.edid), nm(_u32(nn)) if nn else "",
+                                 str(_u32(fn)) if fn else "0", cn.hex().upper() if cn else "",
+                                 " ".join(_fmt_float(struct.unpack("<f", v[:4])[0]) for v in r.all("FLTV"))]))
+    return {"_Templates": tmpl, "_Nodes": nodes}
 
 
 EXPORTS = {
@@ -6099,7 +6175,8 @@ EXPORTS = {
     "KYWD": (["KYWD"], "KYWD_Export", exp_kywd),
     "CURV": (["CURV"], "CURV_Export", exp_curv),
     "CMPO": (["CMPO"], "CMPO_Export", exp_cmpo),
-    "STATNAMES": (STATNAMES_SIGS, "STATNAMES_Export", exp_statnames),
+    "STATNAMES": (STATNAMES_SIGS + ["AVIF"], "STATNAMES_Export", exp_statnames),
+    "SNAPS": (["STMP", "STND"], "SNAPS_Export", exp_snaps),
     "RESO": (["RESO"], "RESO_Export", exp_reso),
     "BPTD": (["BPTD"], "BPTD_Export", exp_bptd),
     "ECAT": (["ECAT"], "ECAT_Export", exp_ecat),
