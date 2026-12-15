@@ -1,6 +1,6 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-14 from the server listing of 2026-12-14T07:48:15Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-15 from the server listing of 2026-12-14T07:48:15Z.
 
 **2068 items have no picture on the server**: 72 are already on your computer and just need uploading, 1996 need art found (4621 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
