@@ -477,6 +477,12 @@ def material_textures(ba2, mat):
     for m in re.finditer(rb"([\x01-\xff])\x00\x00\x00([ -~]{4,255}?\.dds)\x00", d, re.I):
         found.append(m.group(2).decode("latin1"))
     info = {"magic": d[:4].decode("latin1", "replace")}
+    # Alpha test (15 Dec 2026): a .bgsm cuts holes only when its alpha-test flag
+    # (byte 42) is on, at its own cut-off (byte 41, 0-255). A fixed 0.5 punched holes
+    # in the Fasnacht balloons (cut-off 3) and in solid parts with the flag off.
+    info["cut"] = 0.5
+    if info["magic"] == "BGSM" and len(d) > 42:
+        info["cut"] = (d[41] / 255.0) if d[42] else 0.0
     diffuse = next((f for f in found if re.search(r"_d\.dds$", f, re.I)), found[0] if found else None)
     return diffuse, info
 
@@ -515,7 +521,7 @@ def _raster(sx, sy, sz, uv, shade, tris, tex, zbuf, color, mode, opacity, tint):
                 r = tex[ty, tx, 0] * tint[0]; g = tex[ty, tx, 1] * tint[1]; bl = tex[ty, tx, 2] * tint[2]
                 al = tex[ty, tx, 3]
                 if mode == 0:
-                    if al < 0.5:
+                    if al < opacity:                    # solid parts: opacity = alpha cut-off
                         continue
                     zbuf[py, px] = z
                     color[py, px, 0] = r * s; color[py, px, 1] = g * s; color[py, px, 2] = bl * s
@@ -563,6 +569,8 @@ def render(parts, textures, size=1024, yaw=30.0, pitch=18.0, effects=True, ss=2)
         m = (q.get("material") or "").lower()
         # glass barely tints; liquids/glows a little more (in-game shaders add refraction we skip)
         op = 0.10 if "glass" in m else (0.18 if ("liquid" in m or "water" in m or "mixture" in m) else 0.30)
+        if mode == 0:
+            op = q.get("cut", 0.5)                      # the material's own alpha cut-off
         _raster(sx, sy, sz, q["uv"].astype(np.float32), shade, q["tris"], tex.astype(np.float32),
                 zbuf, color, mode, np.float32(op), tint)
     img = Image.fromarray((np.clip(color, 0, 1) * 255).astype(np.uint8), "RGBA")
@@ -605,6 +613,7 @@ def main():
             kind = "effect" if mat.lower().endswith(".bgem") else kind
         q["kind"], q["material"] = kind or "lit", mat
         diffuse, _info = material_textures(ba2, mat)
+        q["cut"] = _info.get("cut", 0.5)
         q["texture"] = diffuse or texset
         if q["texture"] and q["texture"] not in textures:
             textures[q["texture"]] = load_texture(ba2, q["texture"])

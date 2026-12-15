@@ -291,6 +291,27 @@ def build(ch):
         wall.append({"id": f, "name": C.clean_str(r.get("FULL") or ""), "edid": r.get("OMOD_EDID"),
                      "atomShop": (r.get("OMOD_EDID") or "").upper().startswith("ATX"),
                      "materialSwap": swaps.get(f) or None, "inBuildMenu": "workshop_LL_Wallpapers" in refs})
+    # each wallpaper's swatch: the picture the Wallpaper checklist already uses
+    # (dist/wallpapers.json, one per entitlement, named after its store texture).
+    # Linked exactly: wallpaper OMOD <- its recipe (COBJ CNAM) <- HasEntitlement(ENTM).
+    site_wp = {}
+    try:
+        site = json.load(open(os.path.join(D.dist, "wallpapers.json"), encoding="utf-8"))
+        site_wp = {w.get("formId"): w.get("imageUrl") for w in site.get("wallpapers", []) if w.get("imageUrl")}
+    except (OSError, ValueError):
+        print("[warn] dist/wallpapers.json missing - wallpapers have no swatches")
+    by_cnam = collections.defaultdict(list)
+    for rid, c in D.cobj.items():
+        cn = B.fid(c.get("CNAM_FormID"))
+        if cn:
+            by_cnam[cn].append(rid)
+    for w in wall:
+        ents = set(D.entry_entm.get(w["id"]) or [])
+        for rid in by_cnam.get(w["id"], []):
+            ents |= set(D.cobj_entm.get(rid) or [])
+        img = next((site_wp[e] for e in sorted(ents) if e in site_wp), None)
+        if img:
+            w["image"] = img
     wall.sort(key=lambda w: (w["name"] or "").lower())
 
     # ------------------------------------------------ write
