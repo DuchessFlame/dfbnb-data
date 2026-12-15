@@ -435,12 +435,16 @@ def index(channel="live"):
     proxy_plan = {}
     for c in cobj_rows:
         gnam = _fid(c.get("GNAM_FormID"))
-        if gnam and "CondProxy" in (c.get("COBJ_EDID") or ""):
+        # zzz = cut by Bethesda: a leftover CondProxy can still point at a live plan
+        # (zzzSCORE_S23 Bathtub Blunder -> the Critter Cooker plan), 15 Dec 2026
+        if gnam and "CondProxy" in (c.get("COBJ_EDID") or "") and not _DEAD_RE.match(c.get("COBJ_EDID") or ""):
             proxy_plan[_fid(c.get("COBJ_FormID"))] = gnam
 
     # ---- 3. CNDF: CondProxy + ENTM in the same condition set -----------
     by_entm = {}
     for r in cndf_rows:
+        if _DEAD_RE.match(r.get("EDID") or ""):      # cut condition sets (zzzSCORE_...)
+            continue
         conds = " ".join((r.get(f"Cond{i}") or "") for i in range(1, 18))
         if "GoldVendor" not in conds:
             continue

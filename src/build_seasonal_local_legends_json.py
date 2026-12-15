@@ -82,6 +82,58 @@ def kw_names(fish):
     return {k.get("name", "") for k in fish.get("keywords") or []}
 
 
+def keyword_challenges():
+    """Lifetime fishing challenges that count ANY fish carrying a keyword
+    (Seasonal_<Season> / LocalLegend), read from the CHAL + CNDF exports.
+    Returns [(challenge name, keyword, note)]. A _SUB step is listed under
+    its _META parent, with the step name as the note (e.g. "Catch Fish From
+    Every Season" / "Any Winter Fish")."""
+    import csv
+    csv.field_size_limit(10 ** 9)
+    ch = "pts" if PTS else "live"
+    chal_p = tsv_source.newest("CHAL_Export_*.tsv", channel=ch, required=False)
+    cndf_p = tsv_source.newest("CNDF_Export_*.tsv", channel=ch, required=False)
+    if not chal_p:
+        return []
+    kw_re = re.compile(r"HasKeyword\|[^|]*\|[^|]*\|(Fishing_FishType_(?:LocalLegend|Seasonal_[A-Za-z]+)) \[KYWD")
+    cndf_kw = {}
+    if cndf_p:
+        with open(cndf_p, encoding="utf-8", errors="replace", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                conds = [v for k, v in r.items() if k and k.startswith("Cond") and k != "CondCount" and v]
+                kws = {m.group(1) for c in conds for m in [kw_re.search(c)] if m}
+                if len(conds) == 1 and len(kws) == 1:
+                    cndf_kw[(r.get("FormID") or "").upper()] = kws.pop()
+    rows = []
+    with open(chal_p, encoding="utf-8", errors="replace", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    by_edid = {r.get("EDID") or "": r for r in rows}
+    out = []
+    for r in rows:
+        edid = r.get("EDID") or ""
+        if edid.lower().startswith("zzz") or r.get("ENAM") != "Fishing" or r.get("CNAM") != "Lifetime":
+            continue
+        conds = [v for k, v in r.items() if k and k.startswith("Cond") and k != "CondCount" and v]
+        if len(conds) != 1:
+            continue
+        m = kw_re.search(conds[0])
+        kw = m.group(1) if m else None
+        if not kw:
+            m2 = re.search(r"IsTrueForConditionForm\|.*?\[CNDF:([0-9A-Fa-f]{8})\]", conds[0])
+            kw = cndf_kw.get(m2.group(1).upper()) if m2 else None
+        if not kw:
+            continue
+        name, note = (r.get("FULL") or "").strip(), ""
+        if edid.endswith("_SUB"):
+            parent = by_edid.get(re.sub(r"_[^_]+_SUB$", "_META", edid))
+            if not parent or (parent.get("EDID") or "").lower().startswith("zzz"):
+                continue
+            name, note = (parent.get("FULL") or "").strip(), "Step: " + name
+        if name:
+            out.append((name, kw, note))
+    return out
+
+
 def legend_spots():
     """FISH EDID -> {location, seasonIndex} from the Local Legend LVLI conditions."""
     path = tsv_source.newest("LVLI_Export_*_LVLI_Entries.tsv",
@@ -159,6 +211,8 @@ def main():
         return {"name": name, "required": info[1] if info else None,
                 "reward": reward, "note": c.get("note") or ""}
 
+    kw_chals = keyword_challenges()
+
     listing = {rel.lower(): rel for rel, _size in (ii._listing_cached(ii.LISTING_PATH) or [])}
 
     def spot_pics(fish, location):
@@ -178,6 +232,16 @@ def main():
                                  "caption": f"{location} - {cap.lower()}" if location else cap})
                     break
         return pics
+
+    def with_kw_chals(rows, kws):
+        """Add every keyword-wide challenge this fish counts towards (e.g. the
+        season's Catch A <Season> Seasonal Fish, Catch Any Local Legend)."""
+        have = {r["name"].lower() for r in rows}
+        for name, kw, note in kw_chals:
+            if kw in kws and name.lower() not in have:
+                have.add(name.lower())
+                rows.append(chal_row({"name": name, "note": note}))
+        return rows
 
     out_fish = []
     for edid, f in fish_by_edid.items():
@@ -210,7 +274,7 @@ def main():
             "bait": f.get("bait") or [],
             "recipes": [{"name": r.get("name"), "effect": r.get("effect") or "",
                          "ingredients": r.get("ingredients") or []} for r in f.get("recipes") or []],
-            "challenges": [chal_row(c) for c in life],
+            "challenges": with_kw_chals([chal_row(c) for c in life], kws),
         })
 
     order = {k: i for i, (k, _l) in enumerate(SEASONS)}

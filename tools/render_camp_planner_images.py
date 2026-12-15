@@ -26,8 +26,10 @@ Read-only on the game folder. Uses src/render_game_model.py (NIF / BGSM / BA2 / 
 Usage (Workhorse; needs numpy, pillow, numba):
   python tools\render_camp_planner_images.py --out "D:\GitHub\dfbnb-build-planner-images"
   options: --data <Fallout76\Data>  --limit 20  --only 00011A54,004941E6  --minutes 60
+           --redo keys.json   re-draw these picture keys even though they exist (a JSON list;
+                              the file is rewritten with what is left, so it can run in chunks)
 """
-import argparse, datetime, hashlib, io, json, math, os, sys, time, urllib.request
+import argparse, datetime, hashlib, io, json, math, os, struct, sys, time, urllib.request, zlib
 import numpy as np
 from PIL import Image
 
@@ -71,9 +73,96 @@ def planner_items():
     return ids
 
 
+# ------------------------------------------------------------------ pack-ins (15 Dec 2026)
+# A PKIN (Collectron stations, ally camp objects, gates, defensive walls, shelter
+# entrances, crop plants) is not one model: its CNAM names a hidden interior CELL that
+# holds several placed objects. Its picture is every object in that cell, each at its
+# own place, turn and size. A FLST recipe (Corn, Tato, Radio...) is drawn as its first
+# entry. PACKINS[fid] = [(model, swaps, 4x4 matrix), ...]; the model key is "PKIN:<fid>".
+PACKINS = {}
+SKIP_IN_PACKIN = ("marker", "editor", "collision", "trigger", "navcut")
+
+
+def _ref_matrix(pos, rot, scale):
+    """Placed reference -> 4x4. Angles are radians, clockwise seen down each axis
+    (Bethesda), applied X then Y then Z."""
+    rx, ry, rz = (-a for a in rot)
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    M = np.eye(4); M[:3, :3] = (Rz @ Ry @ Rx) * scale; M[:3, 3] = pos
+    return M
+
+
+def cell_refs(esm_path, cells):
+    """{cell fid: [(base fid, pos, rot, scale, swap fid)]} for the wanted interior cells,
+    read straight from the ESM (only those cells' groups are opened)."""
+    out = {c: [] for c in cells}
+    with open(esm_path, "rb") as f:
+        size = os.path.getsize(esm_path)
+
+        def refs(end, cell):
+            while f.tell() < end:
+                hdr = f.read(24)
+                ds = struct.unpack("<I", hdr[4:8])[0]
+                if hdr[:4] == b"GRUP":
+                    refs(f.tell() + ds - 24, cell)
+                    continue
+                flags = struct.unpack("<I", hdr[8:12])[0]
+                data = f.read(ds)
+                if hdr[:4] != b"REFR" or flags & 0x800:        # initially disabled
+                    continue
+                if flags & 0x40000:
+                    data = zlib.decompress(data[4:])
+                base, pos, rot, sc, sw, p = None, (0, 0, 0), (0, 0, 0), 1.0, 0, 0
+                while p + 6 <= len(data):
+                    k = data[p:p + 4]; ln = struct.unpack_from("<H", data, p + 4)[0]; v = data[p + 6:p + 6 + ln]
+                    if k == b"NAME":
+                        base = struct.unpack("<I", v[:4])[0]
+                    elif k == b"DATA" and ln >= 24:
+                        vals = struct.unpack("<6f", v[:24]); pos, rot = vals[:3], vals[3:]
+                    elif k == b"XSCL":
+                        sc = struct.unpack("<f", v[:4])[0]
+                    elif k == b"XMSP":
+                        sw = struct.unpack("<I", v[:4])[0]
+                    p += 6 + ln
+                if base:
+                    out[cell].append((base, pos, rot, sc, sw))
+
+        def walk(end, in_cell_top):
+            while f.tell() < end:
+                hdr = f.read(24)
+                ds = struct.unpack("<I", hdr[4:8])[0]
+                if hdr[:4] != b"GRUP":
+                    f.seek(ds, 1)
+                    continue
+                label, gtype = hdr[8:12], struct.unpack("<i", hdr[12:16])[0]
+                if gtype == 0:
+                    if label == b"CELL":
+                        walk(f.tell() + ds - 24, True)
+                    else:
+                        f.seek(ds - 24, 1)
+                elif gtype == 6:
+                    cf = struct.unpack("<I", label)[0]
+                    if cf in out:
+                        refs(f.tell() + ds - 24, cf)
+                    else:
+                        f.seek(ds - 24, 1)
+                elif in_cell_top and gtype in (2, 3):
+                    walk(f.tell() + ds - 24, True)
+                else:
+                    f.seek(ds - 24, 1)
+
+        f.seek(24 + struct.unpack("<I", f.read(8)[4:8])[0])   # skip the TES4 header
+        walk(size, False)
+    return out
+
+
 def esm_models(data, fids):
-    """FormID -> (model path, material swap {original: replacement}) from one ESM pass."""
-    e = Esm(data, OBJ_SIGS + ["MSWP"], want_index=False)
+    """FormID -> (model path, material swap {original: replacement}) from one ESM pass.
+    Pack-ins get the key "PKIN:<fid>" and their pieces go in PACKINS."""
+    e = Esm(data, OBJ_SIGS + ["MSWP", "PKIN", "FLST", "NPC_", "ARMO", "ARMA"], want_index=False)
     swaps = {}
     for r in e.records["MSWP"]:
         out, cur = {}, None
@@ -96,6 +185,76 @@ def esm_models(data, fids):
                 continue
             mf = int.from_bytes(mods[:4], "little") if mods and len(mods) >= 4 else 0
             found["%08X" % r.fid] = (modl.rstrip(b"\0").decode("latin1"), mf, swaps.get(mf, {}))
+
+    # pack-ins, and form lists whose first entry is a pack-in or a model
+    obj = {}
+    for sig in OBJ_SIGS:
+        for r in e.records[sig]:
+            modl, mods = r.first("MODL"), r.first("MODS")
+            if modl:
+                mf = int.from_bytes(mods[:4], "little") if mods and len(mods) >= 4 else 0
+                obj[r.fid] = (modl.rstrip(b"\0").decode("latin1"), mf, (r.edid or "").lower())
+    pkin = {r.fid: r for r in e.records["PKIN"]}
+    flst = {r.fid: [int.from_bytes(v[:4], "little") for k, v in r.subs if k == "LNAM"] for r in e.records["FLST"]}
+    target = {}
+    for f in fids:
+        fid = int(f, 16)
+        if f in found:
+            continue
+        if fid in flst and flst[fid]:
+            first = flst[fid][0]
+            if first in obj:
+                m, mf, _ = obj[first]
+                found[f] = (m, mf, swaps.get(mf, {}))
+                continue
+            fid = first
+        if fid in pkin:
+            cnam = pkin[fid].first("CNAM")
+            if cnam:
+                target[f] = (fid, int.from_bytes(cnam[:4], "little"))
+    # turrets and spotlights are actors (NPC_): their look is the skin armour (WNAM ->
+    # ARMO -> ARMA male model) for their race. "Dummy" FX skins are left out.
+    npc = {r.fid: r for r in e.records["NPC_"]}
+    armo = {r.fid: r for r in e.records["ARMO"]}
+    arma = {r.fid: r for r in e.records["ARMA"]}
+    u32 = lambda v: int.from_bytes(v[:4], "little")
+    for f in fids:
+        n = npc.get(int(f, 16))
+        if f in found or not n:
+            continue
+        race = n.first("RNAM"); race = u32(race) if race else 0
+        wnam = n.first("WNAM")
+        a = armo.get(u32(wnam)) if wnam else None
+        if not a:
+            continue
+        addons = [arma[u32(v)] for k, v in a.subs if k == "MODL" and u32(v) in arma]
+        mine = [x for x in addons if x.first("RNAM") and u32(x.first("RNAM")) == race] or addons
+        pieces = []
+        for x in mine:
+            m = x.first("MOD2")
+            m = m.rstrip(b"\0").decode("latin1") if m else ""
+            if m and "dummy" not in m.lower():
+                pieces.append((m, {}, np.eye(4)))
+        if pieces:
+            PACKINS[int(f, 16)] = pieces
+            found[f] = ("PKIN:" + f, 0, {})          # drawn like a pack-in: all its pieces
+
+    if target:
+        refs = cell_refs(os.path.join(data, "SeventySix.esm"), {c for _, c in target.values()})
+        for f, (pfid, cell) in target.items():
+            pieces = []
+            for base, pos, rot, sc, sw in refs.get(cell, []):
+                if base not in obj:
+                    continue                                   # actors (Collectron robots), lights with no mesh
+                m, mf, ed = obj[base]
+                if any(w in ed or w in m.lower() for w in SKIP_IN_PACKIN):
+                    continue
+                sws = dict(swaps.get(mf, {})); sws.update(swaps.get(sw, {}))
+                pieces.append((m, sws, _ref_matrix(pos, rot, sc)))
+            if pieces:
+                key = "PKIN:%08X" % pfid
+                PACKINS[pfid] = pieces
+                found[f] = (key, 0, {})
     return found
 
 
@@ -124,6 +283,20 @@ def texture(ba2, path):
 
 
 def load_parts(ba2, model, swaps):
+    if model.startswith("PKIN:"):                     # every piece of a pack-in, placed
+        parts, tex = [], {}
+        for m, sws, M in PACKINS.get(int(model[5:], 16), []):
+            pp, tt = load_parts(ba2, m, sws)
+            if not pp:
+                continue
+            for q in pp:
+                q = dict(q)
+                q["wpos"] = q["wpos"] @ M[:3, :3].T + M[:3, 3]
+                n = q["wnrm"] @ M[:3, :3].T
+                q["wnrm"] = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
+                parts.append(q)
+            tex.update(tt)
+        return (parts or None), tex
     raw = ba2.read(model)
     if not raw:
         return None, None
@@ -204,7 +377,9 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="stop after this many new picture sets")
     ap.add_argument("--only", default="", help="FormIDs, comma separated (testing)")
     ap.add_argument("--minutes", type=float, default=0, help="stop after this long (it picks up next run)")
+    ap.add_argument("--redo", default="", help="JSON list of picture keys to re-draw (rewritten as it goes)")
     a = ap.parse_args()
+    redo = set(json.load(open(a.redo, encoding="utf-8"))) if a.redo else set()
     os.makedirs(a.out, exist_ok=True)
     man_path = os.path.join(a.out, "manifest.json")
     man = {"version": VERSION, "items": {}, "images": {}}
@@ -229,8 +404,10 @@ def main():
         groups.setdefault(key, (model, swaps, []))[2].append(fid)
         man["items"][fid] = key
     names = ["tile", "top"] + [f"iso{y}" for y in ISO_YAWS]
-    todo = [k for k in groups if not (k in man["images"] and
+    todo = [k for k in groups if k in redo or not (k in man["images"] and
             all(os.path.exists(os.path.join(a.out, f"{k}_{n}.avif")) for n in names))]
+    if redo:
+        todo.sort(key=lambda k: k not in redo)   # the re-draws first
     print(f"  {len(groups)} picture sets ({len(groups) - len(todo)} already made, {len(todo)} to make)", flush=True)
 
     done = fails = 0
@@ -264,6 +441,9 @@ def main():
                 entry["iso"][str(yaw)] = info
             man["images"][key] = entry
             done += 1
+            if key in redo:
+                redo.discard(key)
+                json.dump(sorted(redo), open(a.redo, "w", encoding="utf-8"))
         except Exception as ex:
             print(f"  [error] {model}: {ex}")
             fails += 1

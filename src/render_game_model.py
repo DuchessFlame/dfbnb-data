@@ -332,8 +332,38 @@ class Nif:
         if attrs & 0x20:
             o = ((desc >> 24) & 0xF) * 4
             col = raw[:, o:o + 4].astype(np.float32) / 255.0
+        weights = bones = None
+        if attrs & 0x40:                             # skinned: 4 half-float weights + 4 bone indices
+            o = ((desc >> 28) & 0xF) * 4
+            weights = raw[:, o:o + 8].copy().view(np.float16).astype(np.float32).reshape(nv, 4)
+            bones = raw[:, o + 8:o + 12].astype(np.int64)
         return {"name": name, "flags": flags, "T": T, "R": R, "scale": sc, "pos": pos, "uv": uv,
-                "nrm": nrm, "col": col, "tris": tris, "shader": shader, "alpha": alpha, "skinned": skin >= 0}
+                "nrm": nrm, "col": col, "tris": tris, "shader": shader, "alpha": alpha, "skinned": skin >= 0,
+                "skin": skin, "weights": weights, "bones": bones}
+
+    def skin_matrices(self, skin_idx, node_world):
+        """BSSkin::Instance -> one 4x4 per bone: the bone's place in the model x the
+        skin-to-bone transform from BSSkin::BoneData (rotation used as stored, like nodes)."""
+        if not (0 <= skin_idx < len(self.blocks)) or self.blocks[skin_idx][0] != "BSSkin::Instance":
+            return None
+        b = self.b
+        _t, p, _sz = self.blocks[skin_idx]
+        _target, data, nb = struct.unpack_from("<iiI", b, p)
+        bones = struct.unpack_from(f"<{nb}i", b, p + 12)
+        if not (0 <= data < len(self.blocks)) or self.blocks[data][0] != "BSSkin::BoneData":
+            return None
+        _dt, dp, _dsz = self.blocks[data]
+        if struct.unpack_from("<I", b, dp)[0] != nb:
+            return None
+        out = []
+        for k, bi in enumerate(bones):
+            o = dp + 4 + k * 68                      # bound sphere 16, rotation 36, translation 12, scale 4
+            R = np.array(struct.unpack_from("<9f", b, o + 16)).reshape(3, 3)
+            T = np.array(struct.unpack_from("<3f", b, o + 52))
+            sc = struct.unpack_from("<f", b, o + 64)[0]
+            L = np.eye(4); L[:3, :3] = R * sc; L[:3, 3] = T
+            out.append(node_world.get(bi, np.eye(4)) @ L)
+        return np.array(out)
 
     def material(self, shader_idx):
         """(material path, kind, texture-set first texture). Name field of the shader
@@ -360,10 +390,37 @@ class Nif:
         return mat, kind, tex
 
 
+FX_NODES = ("fx",)            # water spray / wet patches / steam cards: effects, not the object
+
+
+def _is_fx(name):
+    n = (name or "").lower()
+    return n in FX_NODES or n.startswith("fx_")
+
+
 def collect(nif):
     """Walk the scene graph from the root, composing node transforms, and return every
-    visible mesh part in model space."""
+    visible mesh part in model space.
+
+    15 Dec 2026 fixes (Build Planner pictures):
+    - a mesh part's own rotation is used as stored, the same as nodes. R.T put turned
+      parts in the wrong place (Rusted Jack-O-Lite candle floating off, planter roots
+      sticking out, the shower's water cone).
+    - skinned parts (posed by bones) are placed by their bones, so they no longer lie on
+      their side (Outdoor Shower).
+    - nodes named FX / FX_* (water runs, wet floor, spray cones) are left out."""
     out = []
+    node_world = {}
+
+    def worlds(i, M, depth=0):                   # every node's place, hidden ones too (bones)
+        if depth > 64 or not nif.blocks[i][0].endswith("Node"):
+            return
+        _n, _f, T, R, sc, _p = nif.av(i)
+        L = np.eye(4); L[:3, :3] = R * sc; L[:3, 3] = T
+        node_world[i] = M @ L
+        for c in nif.children(i):
+            worlds(c, node_world[i], depth + 1)
+    worlds(0, np.eye(4))
 
     def walk(i, M, depth=0):
         t = nif.blocks[i][0]
@@ -373,7 +430,20 @@ def collect(nif):
             sh = nif.shape(i)
             if not sh or (sh["flags"] & 1):
                 return
-            L = np.eye(4); L[:3, :3] = sh["R"].T * sh["scale"]; L[:3, 3] = sh["T"]
+            S = nif.skin_matrices(sh["skin"], node_world) if sh["weights"] is not None else None
+            if S is not None and int(sh["bones"].max()) < len(S):
+                ph = np.c_[sh["pos"], np.ones(len(sh["pos"]))]
+                p = np.zeros((len(ph), 3)); n = np.zeros((len(ph), 3))
+                for j in range(4):
+                    Mj = S[sh["bones"][:, j]]
+                    wj = sh["weights"][:, j:j + 1]
+                    p += wj * np.einsum("nij,nj->ni", Mj[:, :3, :], ph)
+                    n += wj * np.einsum("nij,nj->ni", Mj[:, :3, :3], sh["nrm"])
+                n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
+                sh["wpos"], sh["wnrm"] = p, n
+                out.append(sh)
+                return
+            L = np.eye(4); L[:3, :3] = sh["R"] * sh["scale"]; L[:3, 3] = sh["T"]
             W = M @ L
             p = sh["pos"] @ W[:3, :3].T + W[:3, 3]
             n = sh["nrm"] @ W[:3, :3].T
@@ -382,7 +452,7 @@ def collect(nif):
             out.append(sh)
         elif t.endswith("Node") or t in ("NiNode",):
             name, flags, T, R, sc, _p = nif.av(i)
-            if flags & 1:
+            if flags & 1 or _is_fx(name):
                 return
             # Node rotations apply as stored (R), not transposed. R.T flipped any
             # node turned 90 degrees (Xerxo's rocket ride rendered upside down,

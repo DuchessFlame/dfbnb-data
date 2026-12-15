@@ -403,6 +403,11 @@ SOURCES = {
         os.path.join(REPO, "data", "terminal_locations", "geo", f"{slug}.json")),
     # DF Collectables - Robot Models (spawns_configs/robot_models.py). Farming-shaped
     # doc (shape A); one geo cache keyed by the bare decimal ref.
+    # DF Farming - Consumables - Magazines (spawns_configs/magazines.py). Farming-shaped
+    # doc (shape A); one geo cache keyed by the bare decimal ref.
+    "magazines": lambda slug: (
+        os.path.join(REPO, "dist", "magazine_spawns", "magazines_spawns.json"),
+        os.path.join(REPO, "data", "magazine_spawns", "geo_cache.json")),
     "robot-models": lambda slug: (
         os.path.join(REPO, "dist", "robot_model_spawns", "robot_models_spawns.json"),
         os.path.join(REPO, "data", "robot_model_spawns", "geo_cache.json")),

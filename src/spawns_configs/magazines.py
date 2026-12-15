@@ -456,6 +456,12 @@ def run(argv=None):
     print(f"[magazines] OK — {placements} placements across {total} markers, "
           f"every marker's spawns[] matches its count.")
 
+    # Used For, Farming Tips, Collectrons, Treasure Maps, Random Encounters and the
+    # rated Events / Containers / Creatures / Vendors — the Deathclaw Egg expand
+    # set, joined by the shared farming code. DB-free; see magazine_guide_enrich.py.
+    import magazine_guide_enrich
+    magazine_guide_enrich.enrich(OUT_FILE)
+
     if db_ok:
         ebuild.save_cache(cache, GEO_CACHE)
         print(f"[magazines] geo cache saved ({len(cache)} placements) for DB-free CI rebuilds.")

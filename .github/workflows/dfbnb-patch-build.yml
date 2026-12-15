@@ -1408,6 +1408,18 @@ jobs:
       - name: Build Buffs Guide Pages JSON
         run: python src/build_buff_guides_json.py --data-dir tsv --outdir dist
 
+      # --- MAGAZINES (DF Farming - Consumables) ---
+      # Location guide: Used For, Farming Tips, Collectrons, Treasure Maps, Random
+      # Encounters and the rated Events / Containers / Creatures / Vendors on the
+      # committed spawn doc (DB-free; the spawn points come from the geo cache).
+      # Checklist: one row per issue with its own obtain routes, buffs and keywords.
+      # MUST run after Build Buffs Guide Pages JSON (reads buff_guides/magazines.json),
+      # the vendors, treasure maps and camp-item builds.
+      - name: Build Magazines Location Guide + Checklist JSON
+        run: |
+          python src/magazine_guide_enrich.py
+          python src/build_magazines_checklist_json.py
+
       # --- FISHING ---
       # Reads FISH/GLOB/LVLI TSVs directly and emits dist/fishing.json with
       # fish metadata, spawn rate tables per bait type, axolotl monthly
@@ -1482,6 +1494,9 @@ jobs:
         run: |
           python src/build_seasonal_local_legends_json.py
           python src/build_seasonal_local_legends_json.py --pts
+          # Fails the build if a fish is missing a challenge the Fishing Challenges list says it counts for.
+          python src/verify_seasonal_local_legends_json.py
+          python src/verify_seasonal_local_legends_json.py --pts
 
       # --- AXOLOTL GUIDE (/df/fishing/axolotl-guide/) ---
       # Checklist-style page (3 Dec 2026). Reads the Fish Journal (both channels),

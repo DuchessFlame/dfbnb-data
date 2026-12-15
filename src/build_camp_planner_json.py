@@ -23,6 +23,13 @@ Writes dist/camp_planner/ (--pts: dist/pts/camp_planner/):
   snaps.json      the snap templates the items use, and every snap point
   wallpapers.json the wallpapers and which walls take them
 
+Where an item comes from (15 Dec 2026): items[].sources, one entry per way to get it,
+worked out with the same rules as the CAMP item pages so the two never disagree:
+  build_camp_items_json.resolve_obtain (ENTM EDID -> Atom Shop / Scoreboard season /
+  Fallout 1st / Community) and gold_vendor.index (ENTM -> gold-vendor plan, vendor,
+  rank, price). Before this every entitlement was called "Atom Shop", so scoreboard
+  items were mislabelled and Gold Bullion items had no tag.
+
   python src/build_camp_planner_json.py [--pts]
 """
 import argparse, collections, datetime, json, os, re, sys
@@ -34,6 +41,7 @@ if HERE not in sys.path:
 
 import build_build_menu_items_json as B   # noqa: E402  Data(), leaves(), fid(), rows(), newest()
 import build_camp_items_json as C         # noqa: E402  plan + scrap helpers
+import gold_vendor                        # noqa: E402  ENTM -> gold-vendor plan (Gold Bullion route)
 
 CAMP_WORKBENCH = "WorkshopWorkbenchCamp"
 CAMP_LOCATION = "CampDefaultLocation"
@@ -63,8 +71,63 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+MINI_RE = re.compile(r"^SCORE_MiniSeason_(?:\d{4}_)?([A-Za-z]+)_ENTM_", re.I)
+EVENT_RE = re.compile(r"^DE\d{4}_([A-Za-z]+)_ENTM_", re.I)
+
+
+def _words(camel):
+    """SunsetStranger -> Sunset Stranger (all-caps runs like MMMFE stay together)."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", camel).replace("Of", "of").strip()
+
+
+def sources_for(ents, D, GV):
+    """Every way to get an item, from its entitlements (ENTM). Same rules as the CAMP
+    item pages: gold_vendor for Gold Bullion, resolve_obtain for the rest."""
+    out, seen = [], set()
+    for x in ents:
+        edid = D.entm[x].get("EDID") or ""
+        ob = C.resolve_obtain(edid, {})
+        season = ob.get("seasonNumber")
+        g = GV.details_for_entm(x) if GV else None
+        if g:
+            s = {"type": "gold", "plan": g.get("plan_name") or "", "vendor": g.get("vendor") or "",
+                 "cost": C.safe_int(g.get("cost") or 0) or None}
+            for k_out, k_in in (("rank", "rank"), ("faction", "faction")):
+                if g.get(k_in):
+                    s[k_out] = g[k_in]
+            if g.get("minerva_cost"):
+                s["minervaCost"] = C.safe_int(g["minerva_cost"])
+            if season:
+                s["season"] = season
+        elif ob["method"] == "scoreboard":
+            s = {"type": "scoreboard", "season": season}
+            theme = C._SEASON_THEMES.get(season, "")
+            if theme:
+                s["theme"] = theme
+        elif ob["method"] in ("atom", "f1", "community"):
+            s = {"type": ob["method"]}
+        elif MINI_RE.match(edid):                 # SCORE_MiniSeason_2025_SunsetStranger_ENTM_...
+            s = {"type": "miniseason", "name": _words(MINI_RE.match(edid).group(1))}
+        elif EVENT_RE.match(edid):                # DE2024_Halloween_ENTM_... (seasonal events)
+            s = {"type": "event", "name": _words(EVENT_RE.match(edid).group(1))}
+        elif edid.startswith("Babylon_"):         # Babylon = Nuclear Winter (removed mode)
+            s = {"type": "nuclearwinter"}
+        else:
+            continue
+        key = json.dumps(s, sort_keys=True)
+        if key not in seen:
+            seen.add(key)
+            out.append(s)
+    return out
+
+
 def build(ch):
     D = B.Data(ch)
+    try:
+        GV = gold_vendor.index(ch)
+    except Exception as ex:          # no gold data: the other sources still work
+        print(f"[warn] gold vendor index: {ex}")
+        GV = None
     nw = lambda pat, **kw: B.newest(pat, ch, **kw)
     stat = {B.fid(r["FormID"]): r for r in B.rows(nw("STATNAMES_Export_*.tsv"))}
     if not stat or "BudgetMultiplier" not in next(iter(stat.values())):
@@ -152,8 +215,12 @@ def build(ch):
                             mult = (o.get("props") or {}).get("WorkshopBudgetObjectMultiplier")
                             it["budget"] = mult if mult is not None else 1.0
                         if e:
-                            it["atomShop"] = C.clean_str(e.get("FULL") or "") or True
                             it["entm"] = B.fid(e.get("FormID"))
+                            src = sources_for(ents, D, GV)
+                            if src:
+                                it["sources"] = src
+                            if any(x["type"] in ("atom", "f1") for x in src):
+                                it["atomShop"] = C.clean_str(e.get("FULL") or "") or True
                         by_cat[mc["key"]][of] = it
                     ids.append(of)
                 if not ids:
@@ -173,6 +240,21 @@ def build(ch):
         if mc["subs"]:
             mc["file"] = f"items_{mc['key']}.json"
             menu.append(mc)
+
+    # one spelling per mini-season / event name ("Lovehurts" and "LoveHurts" in the files)
+    best = {}
+    for its in by_cat.values():
+        for it in its.values():
+            for sr in it.get("sources", []):
+                if "name" in sr:
+                    k = sr["name"].replace(" ", "").lower()
+                    if sr["name"].count(" ") > best.get(k, "").count(" ") or k not in best:
+                        best[k] = sr["name"]
+    for its in by_cat.values():
+        for it in its.values():
+            for sr in it.get("sources", []):
+                if "name" in sr:
+                    sr["name"] = best[sr["name"].replace(" ", "").lower()]
 
     # ------------------------------------------------ snaps
     tmpl = collections.defaultdict(lambda: {"nodes": []})
