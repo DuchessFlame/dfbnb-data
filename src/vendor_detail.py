@@ -26,6 +26,8 @@ import glob
 import os
 import re
 
+import tsv_source  # newest export by the date in its name, not mtime (Kat 15 Dec 2026)
+
 csv.field_size_limit(10 ** 9)
 
 
@@ -75,7 +77,7 @@ class VendorDetail:
         books = [p for p in glob.glob(os.path.join(tsv_dir, "BOOK_Export_*.tsv"))
                  if "Locations" not in p and "BOOK2" not in os.path.basename(p)]
         if books:
-            with open(max(books, key=os.path.getmtime), encoding="utf-8",
+            with open(max(books, key=tsv_source.export_key), encoding="utf-8",
                       errors="replace", newline="") as f:
                 for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
                     try:
@@ -84,7 +86,7 @@ class VendorDetail:
                         pass
         lists = glob.glob(os.path.join(tsv_dir, "LVLI_Export_*_LVLI_List.tsv"))
         if lists:
-            with open(max(lists, key=os.path.getmtime), encoding="utf-8",
+            with open(max(lists, key=tsv_source.export_key), encoding="utf-8",
                       errors="replace", newline="") as f:
                 for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
                     self.list_edid[_fid(r.get("LVLI_FormID"))] = (r.get("LVLI_EDID") or "").strip()

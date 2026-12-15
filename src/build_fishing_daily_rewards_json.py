@@ -61,6 +61,7 @@ from rng76 import Rng76Data, read_tsv, newest, pick  # noqa: E402
 # like the cooked-meal effects on the Field Journal page (same GLOB tier resolution,
 # same "+X Stat for Y min" formatting). We only borrow its pure helpers.
 import build_fish_journal_json as _fj  # noqa: E402
+import tsv_source  # noqa: E402
 
 PTS = "--pts" in sys.argv
 
@@ -371,7 +372,7 @@ def _build_recipe_buff_map(root):
     # 2026, which predates the Fall seasonal meals).
     eff_cands = [p for p in glob.glob(os.path.join(root, "ALCH_Export_*Effects*.tsv"))
                  if PTS == ("PTS" in os.path.basename(p))]
-    eff_path = max(eff_cands, key=os.path.getmtime) if eff_cands else None
+    eff_path = max(eff_cands, key=tsv_source.export_key) if eff_cands else None  # tsv_source.export_key: the date in the file name, not mtime (CI stamps every file the same; Kat 15 Dec 2026)
     eff_map = _fj.build_alch_effects(read_tsv(eff_path) if eff_path else [], glob_map)
 
     # ALCH main -> per-food: FULL name + diet (from ingredient keyword columns).

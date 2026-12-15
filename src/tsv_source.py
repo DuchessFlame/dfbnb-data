@@ -484,6 +484,31 @@ _DERIVED_ASSIGN = re.compile(
     r"^\s*([A-Za-z_]\w*)\s*=\s*[\[\(].*\bfor\s+\w+\s+in\s+([A-Za-z_]\w*)\b"
 )
 
+_CODE_LINES = {}
+
+
+def _code_lines(lines):
+    """Line numbers holding real code (not comments or strings), so the mtime
+    check doesn't trip on a comment that explains the old bug."""
+    key = id(lines)
+    if key not in _CODE_LINES:
+        import io
+        import tokenize
+        out = set()
+        try:
+            for tok in tokenize.generate_tokens(io.StringIO("\n".join(lines)).readline):
+                if tok.type not in (tokenize.COMMENT, tokenize.STRING, tokenize.NL,
+                                    tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT):
+                    out.update(range(tok.start[0], tok.end[0] + 1))
+        except (tokenize.TokenError, IndentationError, SyntaxError):
+            out = set(range(1, len(lines) + 1))
+        _CODE_LINES.clear()
+        _CODE_LINES[key] = out
+    return _CODE_LINES[key]
+
+
+_MTIME_KEY = re.compile(r"key\s*=\s*(?:lambda\s+\w+\s*:\s*)?(?:\(?[^)]*,\s*)?os\.path\.getmtime")
+
 _LINT_SKIP = {"tsv_source.py", "normalize_pts_tsv.py"}
 
 
@@ -532,6 +557,20 @@ def lint(roots=("src", "tools")) -> int:
                 for i, line in enumerate(lines, 1):
                     window = line + (" " + lines[i].strip() if i < len(lines) else "")
                     if "tsv_source" in window:
+                        continue
+
+                    # (c) any mtime key, wherever the file list came from. The
+                    # checks below only fire when "_Export_" is on the line, so a
+                    # helper that takes the pattern as an argument slipped past:
+                    # build_movement_speed_calculator_json.py published power
+                    # armour as slowed by weapon weight (Kat 15 Dec 2026). A
+                    # fallback inside an except: (tsv_source failed to import)
+                    # is allowed.
+                    if _MTIME_KEY.search(line) and i in _code_lines(lines):
+                        before = " ".join(lines[max(0, i - 4):i - 1])
+                        if "except" not in before:
+                            problems.append(f"{rel}:{i}  mtime sort — every file shares the "
+                                            f"checkout timestamp in CI\n      {line.strip()[:100]}")
                         continue
 
                     # (a) selection split across statements: the glob is in a

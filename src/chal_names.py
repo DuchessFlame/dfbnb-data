@@ -22,6 +22,8 @@ import glob
 import os
 import re
 
+import tsv_source
+
 csv.field_size_limit(10 ** 9)
 
 
@@ -72,7 +74,7 @@ class Index:
     def newest(cls, tsv_dir, pattern="CHAL_Export_*.tsv"):
         files = [p for p in glob.glob(os.path.join(tsv_dir, pattern))
                  if "_Rewards" not in p and "_Refs" not in p]
-        return cls(max(files, key=os.path.getmtime) if files else None)
+        return cls(max(files, key=tsv_source.export_key) if files else None)  # tsv_source.export_key: the date in the file name, not mtime (CI stamps every file the same; Kat 15 Dec 2026)
 
     def name(self, fid, full=None):
         """Display name for a CHAL FormID; `full` is used (with the count) when

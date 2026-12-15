@@ -49,22 +49,12 @@ TSV = os.path.join(REPO, "tsv")
 warnings: list[str] = []
 
 
-MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
-                                         "september", "october", "november", "december"], 1)}
-
-
-def file_date(path: str):
-    # Newest by the date in the file NAME (2026-11-14_0957 or December_2026). Not mtime: on the GitHub
-    # runner every checked-out file has the same mtime, so the live build picked the September PERKEP
-    # export and lost PowerArmorPerk (Kat 15 Dec 2026).
-    n = os.path.basename(path)
-    m = re.search(r"(\d{4})-(\d{2})-(\d{2})(?:_(\d{4}))?", n)
-    if m:
-        return (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 0))
-    m = re.search(r"([A-Za-z]+)_(\d{4})", n)
-    if m and m.group(1).lower() in MONTHS:
-        return (int(m.group(2)), MONTHS[m.group(1).lower()], 0, 0)
-    return (0, 0, 0, 0)
+sys.path.insert(0, HERE)
+import tsv_source  # noqa: E402
+# Newest export by the date in the file NAME, never mtime: on the GitHub runner every checked-out
+# file has the same mtime, so the live build picked the September PERKEP export and lost
+# PowerArmorPerk (Kat 15 Dec 2026).
+file_date = tsv_source.export_key
 
 
 def newest(pattern: str, pts_ok: bool = True) -> str | None:

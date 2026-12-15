@@ -1,0 +1,85 @@
+name: Check Season Pages (missing pictures + search)
+
+# Renders every season's Scoreboard and Upcoming Rewards page with the live page
+# scripts over the newest data, then checks every picture is really on the site
+# and the Search Guide highlight still works. tools/check_season_pages.cjs has the
+# details. Report: dist/reports/season_pages_check.json
+#
+# Goes red (and GitHub emails Kat) when a picture goes missing that wasn't missing
+# last time, a page won't render, or the search highlight breaks. Pictures that
+# were already missing stay listed as warnings. (Duchess, 15 Dec 2026 - after
+# Dario's missing player icons and the "SawgillPlayer Icon" highlight bug were
+# only found by hand.)
+#
+# Runs:
+#   - after every DFBNB Patch Build (new season data)
+#   - every day (picks up page-script uploads and new pictures on the server)
+#   - when the checker or the server listing changes, or by hand
+
+on:
+  workflow_dispatch: {}
+  workflow_run:
+    workflows: ["DFBNB Patch Build"]
+    types: [completed]
+  schedule:
+    - cron: "43 21 * * *"   # 05:43 Perth time
+  push:
+    branches: [main]
+    paths:
+      - "tools/check_season_pages.cjs"
+      - "data/server_listing.tsv"
+      - ".github/workflows/check-season-pages.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dist-main
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install jsdom
+        run: npm install --no-save --no-package-lock jsdom@24
+
+      - name: Check every season page
+        id: check
+        continue-on-error: true
+        run: |
+          mkdir -p dist/reports
+          git show HEAD:dist/reports/season_pages_check.json > /tmp/baseline.json 2>/dev/null || echo '{}' > /tmp/baseline.json
+          node tools/check_season_pages.cjs --baseline /tmp/baseline.json
+
+      - name: Commit the report
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/reports/season_pages_check.json
+          if git diff --cached -I '"generated":' --quiet; then
+            echo "No real changes."
+            exit 0
+          fi
+          git commit -m "Season pages check report"
+          git fetch origin main
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Fail if something new broke
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "::error::A season page has a new missing picture, didn't render, or its search highlight broke. See the warnings above and dist/reports/season_pages_check.json."
+          exit 1

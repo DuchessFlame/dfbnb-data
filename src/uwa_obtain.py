@@ -1260,7 +1260,7 @@ def prize_terminal_costs(items, idx, tsv_dir):
     if not paths:
         return 0
     menu = []                      # (term edid, text, cost)
-    for r in _rows(max(paths, key=os.path.getmtime)):
+    for r in _rows(max(paths, key=tsv_source.export_key)):
         if "ITEM" not in (_q(r.get("Row")), _q(r.get("ItemType"))):
             continue
         text = _q(r.get("Text")) or _q(r.get("Display"))
@@ -1312,7 +1312,7 @@ def _script_chances(tsv_dir):
     out = {}
     if not files:
         return out
-    with open(max(files, key=os.path.getmtime), encoding="utf-8", errors="replace", newline="") as f:
+    with open(max(files, key=tsv_source.export_key), encoding="utf-8", errors="replace", newline="") as f:
         by = {}
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             if r.get("Type") != "obj":
@@ -1470,7 +1470,7 @@ def choice_reward_notes(items, idx, tsv_dir):
         return 0
     by_gmrw = defaultdict(list)          # GMRW edid -> [(list edid, tier func)]
     list_gmrw = {}
-    for r in _rows(max(paths, key=os.path.getmtime)):
+    for r in _rows(max(paths, key=tsv_source.export_key)):
         it = _q(r.get("RewardedItem")).split(":")
         if len(it) < 3 or it[2] != "LVLI":
             continue
