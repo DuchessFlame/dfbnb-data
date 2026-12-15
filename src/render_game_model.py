@@ -213,8 +213,17 @@ def record_subs(esm, fid):
     return None, []
 
 
+def _game_path(p):
+    """A few models name their material by Bethesda's build-PC path
+    ("C:\\Projects\\76\\Build\\PC\\Data\\Materials\\ATX\\..."): keep it from Materials\\ on,
+    so material swaps match and the textures load (the ATX carpet floors, 15 Dec 2026)."""
+    q = (p or "").replace("/", "\\")
+    i = q.lower().find("\\materials\\")
+    return q[i + 1:] if i > 0 and ":" in q[:3] else p
+
+
 def _matkey(p):
-    p = (p or "").replace("/", "\\").lower()
+    p = _game_path(p or "").replace("/", "\\").lower()
     return p[10:] if p.startswith("materials\\") else p
 
 
@@ -338,7 +347,7 @@ class Nif:
             k = struct.unpack_from("<i", self.b, off)[0]
             s = self.s(k)
             if s.lower().endswith((".bgsm", ".bgem")):
-                mat = s; break
+                mat = _game_path(s); break
         tex = None
         for off in range(p, p + sz - 3):
             k = struct.unpack_from("<i", self.b, off)[0]

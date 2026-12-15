@@ -9,10 +9,12 @@ tsv/SPEEDX_Export_* (tools/esm_speed_extract.py reads SeventySix.esm; the xEdit 
 actor value column). How effects add up comes from each magic effect's archetype:
   0  Value Modifier       every one adds (Speed Demon, Dead Man Sprinting, Overdrive Servos,
                           Emergency Protocols)
-  34 Peak Value Modifier  only refuses to stack with effects carrying its no-stack keyword
-                          (Assoc. Item 2, SPEEDX NoStackKeyword). None of the speed effects has
-                          one, so they all add up (Creation Kit wiki; patch 56 notes: Propelling
-                          "+5% up to +25% on full stack"). Kat 14 Nov 2026.
+  34 Peak Value Modifier  boosts that use the SAME Peak magic effect don't add up - only the
+                          biggest counts (Matt, Ask the Devs #37, 1 Dec 2026: Gun Runner, Squad
+                          Maneuvers and Portable Power all use AbPerkFortifyMoveSpeedEffect). So the
+                          group is the no-stack keyword if there is one, else the MGEF EDID.
+                          Freight Train and Jaguar Speed use that effect too. (Kat 15 Dec 2026;
+                          replaces the 14 Nov "they all add up" rule.)
 When each one works comes from its conditions (IsSprinting 1 = sprinting only, 0 = not sprinting,
 WornHasKeyword ArmorTypePower / WeaponTypeRanged, IsMemberOfAPlayerTeam, GetHealthPercentage,
 GetValuePercent Health, GetIsPlayerGhoul + GetValue Rads, Mutation_Check_UseSuperVersion = Strange
@@ -47,14 +49,32 @@ TSV = os.path.join(REPO, "tsv")
 warnings: list[str] = []
 
 
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                         "september", "october", "november", "december"], 1)}
+
+
+def file_date(path: str):
+    # Newest by the date in the file NAME (2026-11-14_0957 or December_2026). Not mtime: on the GitHub
+    # runner every checked-out file has the same mtime, so the live build picked the September PERKEP
+    # export and lost PowerArmorPerk (Kat 15 Dec 2026).
+    n = os.path.basename(path)
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})(?:_(\d{4}))?", n)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 0))
+    m = re.search(r"([A-Za-z]+)_(\d{4})", n)
+    if m and m.group(1).lower() in MONTHS:
+        return (int(m.group(2)), MONTHS[m.group(1).lower()], 0, 0)
+    return (0, 0, 0, 0)
+
+
 def newest(pattern: str, pts_ok: bool = True) -> str | None:
     if PTS and pts_ok:
-        c = sorted(glob.glob(os.path.join(TSV, "pts", pattern.replace("_Export_", "_Export_PTS_"))))
+        c = glob.glob(os.path.join(TSV, "pts", pattern.replace("_Export_", "_Export_PTS_")))
         if c:
-            return c[-1]
+            return max(c, key=file_date)
         warnings.append("no PTS %s - used live" % pattern)
     c = glob.glob(os.path.join(TSV, pattern))
-    return max(c, key=os.path.getmtime) if c else None
+    return max(c, key=file_date) if c else None
 
 
 def read_tsv(path):
@@ -102,10 +122,11 @@ def when(r):
 
 
 def grp(r):
-    # Peak Value Modifier with a no-stack keyword: only the biggest with that keyword counts.
-    # No keyword (every speed effect, Nov 2026) = stacks like a Value Modifier.
-    kw = (r.get("NoStackKeyword") or "").strip()
-    return kw if r.get("Archetype") == "34" and kw else None
+    # Peak Value Modifier: only the biggest boost using the same effect counts (Ask the Devs #37).
+    # Grouped by its no-stack keyword if it has one, else by the magic effect itself.
+    if r.get("Archetype") != "34":
+        return None
+    return (r.get("NoStackKeyword") or "").strip() or r.get("MGEF_EDID") or None
 
 
 def ranked(edid):
@@ -209,11 +230,24 @@ if cap is None:
 # Values: dist/exe_settings.json (src/exe_settings.py) - the ESM value replaces the exe default.
 # AP needed to run again: fMinAPRecoverToEnableEncumberedRunning (ESM 40; server-side).
 encumbered = None
-exe_path = os.path.join(REPO, "dist", "exe_settings.json")
+# The PTS workflow clears dist/ first, so fall back to the committed copy (Kat 15 Dec 2026: the PTS JSON
+# had no weapon weight because fMoveWeightMin only lives in the exe settings).
 es = {}
-if os.path.exists(exe_path):
-    es = json.load(open(exe_path, encoding="utf-8")).get("settings") or {}
-    es = es if isinstance(es, dict) else {x["name"]: x for x in es}
+for rel in (["dist/pts/exe_settings.json"] if PTS else []) + ["dist/exe_settings.json"]:
+    txt = None
+    if os.path.exists(os.path.join(REPO, rel)):
+        txt = open(os.path.join(REPO, rel), encoding="utf-8").read()
+    else:
+        try:
+            import subprocess
+            txt = subprocess.run(["git", "show", "HEAD:" + rel], cwd=REPO, capture_output=True, text=True,
+                                 encoding="utf-8", check=True).stdout
+        except Exception:
+            txt = None
+    if txt:
+        es = json.loads(txt).get("settings") or {}
+        es = es if isinstance(es, dict) else {x["name"]: x for x in es}
+        break
 gmst_vals = {}
 if gm:
     for r in read_tsv(gm):
