@@ -310,7 +310,8 @@ def load_parts(ba2, model, swaps):
             mat = sw if sw.lower().startswith("materials") else "Materials\\" + sw
             kind = "effect" if mat.lower().endswith(".bgem") else kind
         q["kind"], q["material"] = kind or "lit", mat
-        diffuse, _ = G.material_textures(ba2, mat)
+        diffuse, minfo = G.material_textures(ba2, mat)
+        q["cut"] = minfo.get("cut", 0.5)
         q["texture"] = diffuse or texset
         if q["texture"] and q["texture"] not in tex:
             tex[q["texture"]] = texture(ba2, q["texture"])
@@ -356,6 +357,8 @@ def render_fixed(parts, textures, yaw, pitch, upp=UPP, ss=2, effects=True):
         mode = 1 if q["kind"] == "effect" else 0
         m = (q.get("material") or "").lower()
         op = 0.10 if "glass" in m else (0.18 if ("liquid" in m or "water" in m or "mixture" in m) else 0.30)
+        if mode == 0:
+            op = q.get("cut", 0.5)                      # the material's own alpha cut-off
         G._raster(sx, sy, sz, q["uv"].astype(np.float32), shade, q["tris"], tex.astype(np.float32),
                   zbuf, color, mode, np.float32(op), np.array([1, 1, 1], np.float32))
     img = Image.fromarray((np.clip(color, 0, 1) * 255).astype(np.uint8), "RGBA")
