@@ -12,7 +12,7 @@
     20
    ],
    "when": "run",
-   "group": null,
+   "group": "AbPerkFortifyMoveSpeedEffect",
    "src": {
     "type": "SPEL",
     "edid": "AbPerkGunRunner"
@@ -27,7 +27,7 @@
     20
    ],
    "when": "run",
-   "group": null,
+   "group": "AbPerkFortifyMoveSpeedEffect",
    "src": {
     "type": "SPEL",
     "edid": "AbPerkSquadManeuvers"
@@ -43,7 +43,7 @@
     30
    ],
    "when": "run",
-   "group": null,
+   "group": "AbPerkFortifyMoveSpeedEffect",
    "src": {
     "type": "SPEL",
     "edid": "AbPerkPortablePower"
@@ -77,7 +77,7 @@
     20
    ],
    "when": "sprint",
-   "group": null,
+   "group": "AbPerkFortifyMoveSpeedEffect",
    "src": {
     "type": "SPEL",
     "edid": "GHL_AbPerkJaguarSpeed"
@@ -102,7 +102,7 @@
   "name": "Freight Train",
   "value": 10,
   "when": "sprint",
-  "group": null,
+  "group": "AbPerkFortifyMoveSpeedEffect",
   "src": {
    "type": "SPEL",
    "edid": "AbPerkFreightTrain"
@@ -141,7 +141,7 @@
    "star": 4,
    "perPiece": 5,
    "when": "both",
-   "group": null,
+   "group": "Legendary_PowerArmor_PropellingApplyMoveSpeedPerkEffect",
    "src": {
     "type": "ENCH",
     "edid": "ench_LegendaryPowerArmor_Propelling"
@@ -154,7 +154,7 @@
    "value": 20,
    "minutes": 60,
    "when": "both",
-   "group": null,
+   "group": "Food_FortifyMoveSpeedEffect",
    "src": {
     "type": "ALCH",
     "edid": "SeasonalFish_Meal_SummerWastelandFishSandwich"
@@ -179,7 +179,7 @@
   "min": 0,
   "max": 60,
   "slowest": 0.6,
-  "powerArmourIgnores": false,
+  "powerArmourIgnores": true,
   "src": {
    "type": "GMST+PERK",
    "edid": "fMoveWeightMin/Max, fMoveWeightFactorSpeedPercentageMin, PowerArmorPerk"
