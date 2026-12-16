@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-15 from the server listing of 2026-12-14T07:48:15Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-16 from the server listing of 2026-12-16T07:52:56Z.
 
-**2068 items have no picture on the server**: 72 are already on your computer and just need uploading, 1996 need art found (4621 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2065 items have no picture on the server**: 72 are already on your computer and just need uploading, 1993 need art found (4618 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -644,7 +644,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Western Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E329.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (758)
+## Plan Checklists - Workshop (C.A.M.P.) (756)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -902,7 +902,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Goliath Leg Display | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00754FBA.avif` |
 | Plan: Gorilla Chair | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0069687D.avif` |
 | Plan: Grafton Monster Poster *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006B2E7B.avif` |
-| Plan: Greek Letters Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003F476B.avif` |
 | Plan: Green Car Stash Box | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F2769.avif` |
 | Plan: Green Wall Mounted Headlamp | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F276A.avif` |
 | Plan: Green Wall Mounted Headlamp | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F276B.avif` |
@@ -1262,7 +1261,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Slot Machine Podiums | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007272FD.avif` |
 | Plan: Slot Machine Podiums *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00727316.avif` |
 | Plan: Slumber Mill Motel Sign *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00750FA4.avif` |
-| Plan: Small Letters Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D5B33.avif` |
 | Plan: Specimen Jar *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076E835.avif` |
 | Plan: Spin the Wheel Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A923.avif` |
 | Plan: Spin The Wheel Poster *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066F3DE.avif` |
@@ -5092,7 +5090,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `005A5443.avif` |
 
-## Treasure Maps - Treasure Maps (239)
+## Treasure Maps - Treasure Maps (238)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5248,7 +5246,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E8539.avif` |
 | Plan: Rug Set 2 | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E853B.avif` |
 | Plan: Single Display Shelf | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000EE3CF.avif` |
-| Plan: Small Letters Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D5B33.avif` |
 | Plan: Sturdy Combat Arms | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C7.avif` |
 | Plan: Sturdy Combat Legs | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C5.avif` |
 | Plan: Sturdy Combat Torso | `wp-content/uploads/guide-images/plan-checklist/body-armour/` | `0011D3C3.avif` |
