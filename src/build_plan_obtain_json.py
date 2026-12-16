@@ -288,6 +288,7 @@ def build_book_entry_index():
     return book_entries
 
 # ── categorisation ───────────────────────────────────────────────────────────
+_RX_ARMOUR_PIERCING = re.compile(r"armou?r[-_]?(?:pen\w*|piercing)", re.I)
 PHYS_SIGS = {"WEAP","ARMO","FURN","CONT","STAT","MSTT","ACTI","MISC","KEYM"}
 def classify_plan(book_edid, cobj):
     """Return (category, has_image_box, cnam_sig, cnam_fid, cnam_edid)."""
@@ -302,10 +303,16 @@ def classify_plan(book_edid, cobj):
     is_mod = (sig == "OMOD") or ("recipe_mod_" in e) or ("_mod_" in co_edid) \
              or ("paint" in blob) or ("skin" in blob)
     if is_mod:
+        # "ArmorPen" / "ArmorPiercing" is an armour-PIERCING weapon mod (the
+        # Piercing / Stinging / Perforating magazines, an SMG receiver), not
+        # armour. Read as armour, 14 weapon mods were typed "armour" and showed
+        # "Category: Armour Mod / Paint" (Duchess, 16 Dec 2026).
+        pierce = bool(_RX_ARMOUR_PIERCING.search(blob))
+        blob_a = _RX_ARMOUR_PIERCING.sub("", blob)
         if "backpack" in blob:                     cat = "backpack-mod"
-        elif any(k in blob for k in ("armor","armour","powerarmor","power_armor","pa_")):
+        elif any(k in blob_a for k in ("armor","armour","powerarmor","power_armor","pa_")):
             cat = "armour"
-        elif any(k in blob for k in ("weapon","melee","ranged","gun","rifle","pistol")):
+        elif pierce or any(k in blob_a for k in ("weapon","melee","ranged","gun","rifle","pistol")):
             cat = "weapon"
         else:                                       cat = "recipe"
         return cat, False, sig, cnam_fid, cnam_edid

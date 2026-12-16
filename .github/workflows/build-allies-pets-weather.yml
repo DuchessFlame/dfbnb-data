@@ -136,14 +136,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: rebuild allies/pets/weather/cryos/fridges/dispensers/repair-bots JSON [skip ci]"
-          file_pattern: |
-            dist/vendors.json
-            dist/weather_stations.json
-            dist/allies.json
-            dist/pets.json
-            dist/pet-furniture.json
-            dist/pet-apparel.json
-            dist/cryos.json
-            dist/fridges.json
-            dist/dispensers.json
-            dist/repair-bots.json
+          # One line, space-separated: git-auto-commit@v5 reads only the FIRST line of
+          # a multi-line file_pattern, so the other files were never committed.
+          file_pattern: dist/vendors.json dist/weather_stations.json dist/allies.json dist/pets.json dist/pet-furniture.json dist/pet-apparel.json dist/cryos.json dist/fridges.json dist/dispensers.json dist/repair-bots.json

@@ -6132,8 +6132,11 @@ def exp_snaps(esm):
     def nm(f):
         return esm.edid_of(f) or "%08X" % f
     # GNAM = offset added to every snap point (walls 0,-128,0; roofs 0,0,-256); TNAM kept as found
+    # PNAM = parent template: its snap points belong to this template too (16 Dec 2026: 54
+    # templates, upper floors/walls/roofs among them, take their edge points from
+    # workshopSnap_WrhsMaster01)
     tmpl = ["Template FormID\tTemplate EDID\tNode ID\tNode EDID\tX\tY\tZ\tRotX\tRotY\tRotZ"
-            "\tBounds\tSTPT\tSNFG\tGNAM\tTNAM"]
+            "\tBounds\tSTPT\tSNFG\tGNAM\tTNAM\tParent"]
     for r in R.xedit_order(esm, "STMP"):
         bn = r.first("BNAM")
         bounds = " ".join(_fmt_float(x) for x in struct.unpack_from("<6f", bn)) if bn and len(bn) >= 24 else ""
@@ -6142,14 +6145,19 @@ def exp_snaps(esm):
         gn = r.first("GNAM")
         tn = r.first("TNAM")
         vec = lambda v, n: " ".join(_fmt_float(x) for x in struct.unpack_from("<%df" % n, v)) if v and len(v) >= 4 * n else ""
-        extra = [bounds, str(_u32(stpt)) if stpt else "", str(_u32(snfg)) if snfg else "", vec(gn, 3), vec(tn, 6)]
-        nodes = [v for k, v in r.subs if k == "ENAM" and len(v) >= 32]
+        pn = r.first("PNAM")
+        extra = [bounds, str(_u32(stpt)) if stpt else "", str(_u32(snfg)) if snfg else "", vec(gn, 3), vec(tn, 6),
+                 nm(_u32(pn)) if pn else ""]
+        # a snap point is 36 bytes (index, STND, x y z, rot x y z, 4 more) or 24 bytes
+        # (index, STND, x y z, rot z only) - 16 Dec 2026: the short ones (679 points,
+        # 214 templates: flat roofs, fences, doors, quarter floors, the master) were dropped
+        nodes = [v for k, v in r.subs if k == "ENAM" and len(v) >= 24]
         if not nodes:
             tmpl.append("\t".join(["%08X" % r.fid, cc(r.edid), "", "", "", "", "", "", "", ""] + extra))
         for v in nodes:
             i, nf = struct.unpack_from("<II", v)
             xyz = struct.unpack_from("<3f", v, 8)
-            rot = struct.unpack_from("<3f", v, 20)
+            rot = struct.unpack_from("<3f", v, 20) if len(v) >= 32 else (0.0, 0.0, struct.unpack_from("<f", v, 20)[0])
             tmpl.append("\t".join(["%08X" % r.fid, cc(r.edid), str(i), nm(nf)]
                                    + [_fmt_float(x) for x in xyz + rot] + extra))
     nodes = ["FormID\tEDID\tJoinsTo\tFlags\tColour\tAngles"]

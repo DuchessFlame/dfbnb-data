@@ -534,6 +534,13 @@ AREA_CODE = {
     "burn":          "Burning Springs",
     "storm":         "Skyline Valley",
     "p62":           "The Drifter",
+    # Hideouts (live from Dec 2026). The QUEST export can't name the code: its
+    # HIDE quests disagree ("Hideouts Master Quest", "Chasing A Lead", an
+    # <Alias> title), so routes printed the raw "HIDE Drifter" (Duchess, 16 Dec
+    # 2026). The Drifter is the Hideouts boss; his lists name him in full.
+    "hide":               "Hideouts",
+    "hide_crlld_drifter": "Hideouts - The Drifter",
+    "hide_crlls_drifter": "Hideouts - The Drifter",
     "moon":          "Milepost Zero",
     "w05":           "Wastelanders",
     "bs01":          "Steel Dawn",
@@ -548,6 +555,9 @@ AREA_CODE = {
     "legendary":     "Legendary",
     "nw":            "Nuclear Winter",
 }
+
+# Codes above that are also ordinary words. Mid-name they expand only in capitals.
+_CODE_ALSO_A_WORD = {"hide"}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 2a. CONTENT-TYPE PARENTHETICAL
@@ -1542,7 +1552,11 @@ def source_label(edid, quests=None):
         # "Infestations_LL_Rewards_SpecialEvents_SDOW" is the Slasher variant of
         # the Infestation pool, and leaving the raw SDOW in the label loses the
         # one thing that row was telling the reader.
-        w = (AREA_CODE.get(low)
+        # A code that is also an everyday word only counts mid-name when it is
+        # written as the code: "HIDE" is Hideouts, but the "Hide" in
+        # Showmen_CowHide is a cow hide (Duchess, 16 Dec 2026).
+        code = None if (low in _CODE_ALSO_A_WORD and not t.isupper()) else AREA_CODE.get(low)
+        w = (code
              or (quests.family.get(low) if quests else None)
              or expand(t))
         if w:

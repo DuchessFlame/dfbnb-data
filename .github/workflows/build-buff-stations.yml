@@ -87,6 +87,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: rebuild buff-stations JSON [skip ci]"
-          file_pattern: |
-            dist/buff-stations.json
-            dist/well-rested-buffs.json
+          # One line, space-separated: git-auto-commit@v5 reads only the FIRST line of
+          # a multi-line file_pattern, so the other files were never committed.
+          file_pattern: dist/buff-stations.json dist/well-rested-buffs.json
