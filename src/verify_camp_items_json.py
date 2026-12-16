@@ -366,6 +366,32 @@ def check_plan_routes(dist: Path) -> list[str]:
     return problems
 
 
+def check_ally_romance(dist: Path) -> list[str]:
+    """How to Romance (16 Dec 2026): every romanceable ally has steps and a
+    benefit, and every quoted line still exists in its dialogue export.
+    A line Bethesda reworded shows up here as missingQuotes rather than as a
+    step on the page the reader can't find in game."""
+    allies = dist / "allies.json"
+    if not allies.exists():
+        return []
+    out = []
+    for i in json.loads(allies.read_text(encoding="utf-8")).get("items", []):
+        name = i.get("displayName")
+        rom = i.get("romance")
+        if (i.get("buffsAndEffects") or {}).get("romanceable") and not rom:
+            out.append(f"allies.json: {name} is romanceable but has no How to Romance block")
+        if not rom:
+            continue
+        if not rom.get("steps"):
+            out.append(f"allies.json: {name} How to Romance has no steps")
+        if not (rom.get("benefit") or {}).get("name"):
+            out.append(f"allies.json: {name} How to Romance has no Romance Benefit")
+        for q in rom.get("missingQuotes") or []:
+            out.append(f"allies.json: {name} romance line not in the dialogue export "
+                       f"(fix data/camp/allies.json romance_lead_in / romance_avoid): {q!r}")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dist", default="dist", help="Folder holding the built JSON")
@@ -405,6 +431,12 @@ def main() -> int:
         all_problems.extend(sb)
     else:
         print("  OK   allies.json Scoreboard routes match season_rewards.tsv")
+
+    rm = check_ally_romance(dist)
+    if rm:
+        all_problems.extend(rm)
+    else:
+        print("  OK   allies.json How to Romance (steps, benefit, every quoted line in the dialogue)")
 
     pr = check_plan_routes(dist)
     if pr:

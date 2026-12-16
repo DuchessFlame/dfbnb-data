@@ -307,5 +307,37 @@
       "00585CC2": "Settler Wanderer",
       "008B4502": "Cambot Nine (render replaces the GNN poster art)"
     }
+  },
+  "romance_notes": "How to Romance sub-expand (Duchess, 16 Dec 2026). Everything else in the guide is read from the ALLYDLG dialogue export by ally_romance_guide(): the [Flirt] choices, the flirt count the romance choice needs, the romance choice itself and the replies that accept it. These two tables only hold what the dialogue tree cannot put in order: lead-in steps before the romance choice, and choices to avoid. Every quoted line is checked against the ally's own dialogue on each build; a quote that no longer exists fails verify_camp_items_json.py instead of shipping a step that can't be picked. Keyed by the ALLYDLG AllyGuess name.",
+  "romance_lead_in": {
+    "Adelaide": [
+      {
+        "text": "Ask her for tips about robots.",
+        "quotes": [
+          "[Flirt] I am well aware, I just wanted a... hands-on demonstration."
+        ]
+      },
+      {
+        "text": "Ask what she can actually teach you. Her answer unlocks a lost memory about Frankie.",
+        "quotes": [
+          "Wait, so you can't teach me anything about robots?"
+        ]
+      },
+      {
+        "text": "Help her through the Frankie memory with the kind replies.",
+        "quotes": [
+          "No, but you can own it. Grow from it.",
+          "You're not defined by something that happened to you. What's important is how you handle it."
+        ]
+      }
+    ]
+  },
+  "romance_avoid": {
+    "Adelaide": [
+      "Actually, let me think on it more."
+    ],
+    "Beckett": [
+      "On second thought, maybe we should take our time and just remain friends."
+    ]
   }
 }

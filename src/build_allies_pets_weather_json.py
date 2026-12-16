@@ -3088,6 +3088,233 @@ def resolve_ally_dialog(token: str, display_name: str = ""):
     return None
 
 
+# --- How to Romance (Duchess, 16 Dec 2026) ----------------------------------
+# Read from the same ALLYDLG export as the Dialogue sub-expand:
+#   * the [Flirt] choices, in the order the ally's script offers them
+#   * the flirt count the romance choice needs (full allies, COMP_AV_FlirtCount_*):
+#     the choice whose reply checks the HIGHEST count with ">=" is the romance one
+#   * the [Romance] choice (Lite allies) and the replies that accept it: the next
+#     player choices in the same scene whose replies do not jump back to the
+#     main scene (the ones that do are the "no thanks" answers)
+#   * romanceable = the ally's dialogue checks a *Romance* actor value or offers
+#     a [Romance] choice
+# data/camp/allies.json only adds lead-in steps and choices to avoid; every
+# quote there is checked against this ally's dialogue (missingQuotes).
+# Romance Benefit comes from the SPEL / PERK exports: Lite allies get the
+# _Romance variant of their own buff spell; full allies get Lover's Embrace
+# (COMP_WellRested3_LoversEmbrace) in place of Kindred Spirit.
+_ROM_LEAD = {k.lower(): v for k, v in (_CFG_ALLIES.get("romance_lead_in") or {}).items()}
+_ROM_AVOID = {k.lower(): v for k, v in (_CFG_ALLIES.get("romance_avoid") or {}).items()}
+_WELL_RESTED_GUIDE = "/bnb/specials-stats/well-rested/well-rested-buffs/"
+_COND_RE = re.compile(r"^(\d{3})\d*\|([-\d.]+)\|(\w+)\|[^|]*\|[^|]*\|([^|\[]+?)\s*(?:\[|\|)")
+
+
+def _rom_conds(cond_text):
+    """[(op, value, function, param)] from one Lines row's Conditions column.
+    op: '==', '!=' or '>=' (the three the companion scripts use)."""
+    out = []
+    for part in (cond_text or "").split(" ; "):
+        m = _COND_RE.match(part.strip())
+        if not m:
+            continue
+        op = {"100": "==", "010": "!=", "110": ">="}.get(m.group(1), m.group(1))
+        try:
+            val = float(m.group(2))
+        except ValueError:
+            continue
+        param = m.group(4).strip().split(" ")[0]          # drop the quoted display name
+        out.append((op, val, m.group(3), param))
+    return out
+
+
+def _load_romance_rows():
+    by_ally = {}
+    if not ALLYDLG_LINES_PATH:
+        return by_ally, {}
+    for r in load_tsv(ALLYDLG_LINES_PATH):
+        q = (r.get("QuestEDID") or "")
+        if "_cut" in q.lower() or q.lower().startswith("zzz"):
+            continue
+        a = (r.get("AllyGuess") or "").strip().lower()
+        if a:
+            by_ally.setdefault(a, []).append(r)
+    topics = {}
+    tpath = Path(str(ALLYDLG_LINES_PATH).replace("_Lines.tsv", "_Topics.tsv"))
+    if tpath.exists():
+        for t in load_tsv(tpath):
+            topics[(t.get("TopicFormID") or "").strip()] = t
+    return by_ally, topics
+
+
+_ROM_ROWS, _ROM_TOPICS = _load_romance_rows()
+
+
+def _spel_effect_rows(spel_edid):
+    if not SPEL_EFF_PATH:
+        return []
+    if not hasattr(_spel_effect_rows, "_cache"):
+        _spel_effect_rows._cache = {}
+        for r in load_tsv(SPEL_EFF_PATH):
+            _spel_effect_rows._cache.setdefault(r.get("SPEL_EDID") or "", []).append(r)
+    return _spel_effect_rows._cache.get(spel_edid, [])
+
+
+def _hours(seconds):
+    s = float(seconds or 0)
+    if s >= 3600 and s % 3600 == 0:
+        h = int(s // 3600)
+        return f"{h} hour{'s' if h != 1 else ''}"
+    m = int(round(s / 60))
+    return f"{m} minute{'s' if m != 1 else ''}"
+
+
+def _well_rested_benefit():
+    """Lover's Embrace vs Kindred Spirit, from SPEL effects + PERK text."""
+    def parts(spel):
+        rows = _spel_effect_rows(spel)
+        if not rows:
+            return None
+        name = (rows[0].get("SPEL_FULL") or "").strip()
+        dur = rows[0].get("EFIT_Duration") or "0"
+        special = ""
+        for r in rows[1:]:
+            av = (r.get("EFID_MGEF_EDID") or "")
+            if av.startswith("Fortify") and "Homebody" in (r.get("Conditions") or ""):
+                stat = av.replace("Fortify", "")
+                special = f"+{int(float(r.get('EFIT_Magnitude') or 0))} {stat}"
+        return name, dur, special
+    le = parts("COMP_WellRested3_LoversEmbrace")
+    ks = parts("COMP_WellRested3_KindredSpirit")
+    if not le:
+        return None
+    xp = ""
+    for p in perk_rows:
+        if p["edid"] == "COMP_WellRestedXPBonus3_LoversEmbrace":
+            m = re.search(r"\+\s*(\d+)%\s*XP", p["desc"])
+            xp = f"+{m.group(1)}% XP" if m else ""
+    lines = []
+    if xp:
+        lines.append(f"{xp} for {_hours(le[1])}")
+    if le[2]:
+        lines.append(f"With the Homebody perk: {le[2]}" + (f" (Kindred Spirit gives {ks[2]})" if ks and ks[2] else ""))
+    return {"name": le[0], "instead": ks[0] if ks else "", "lines": lines,
+            "link": {"text": "Well Rested Buffs", "url": _WELL_RESTED_GUIDE}}
+
+
+def _lite_romance_benefit(rows, buff_lines):
+    """The _Romance variant of a Lite ally's own buff spell."""
+    spells = set()
+    for r in rows:
+        for op, val, fn, param in _rom_conds(r.get("Conditions")):
+            if fn == "HasMagicEffect" and param.endswith("_Effect"):
+                spells.add(param)
+    if not hasattr(_spel_effect_rows, "_cache"):
+        _spel_effect_rows("")
+    base = rom_sp = None
+    for spel, effs in _spel_effect_rows._cache.items():
+        for e in effs:
+            me = e.get("EFID_MGEF_EDID") or ""
+            if me in spells:
+                base = e
+            elif me in {s + "_Romance" for s in spells}:
+                rom_sp = e
+    if not rom_sp:
+        return None
+    same = base is not None and (base.get("EFIT_Duration"), base.get("EFIT_Magnitude")) == \
+        (rom_sp.get("EFIT_Duration"), rom_sp.get("EFIT_Magnitude"))
+    lines = list(buff_lines or [])
+    if same:
+        lines.append("Same strength as the normal buff. Romancing changes its name and the dialogue")
+    _nm = (rom_sp.get("SPEL_FULL") or "").strip()
+    if _nm.count('"') % 2:                       # the TSV reader eats a closing quote
+        _nm += '"'
+    return {"name": _nm,
+            "instead": (base.get("SPEL_FULL") or "").strip() if base else "",
+            "lines": lines, "link": None}
+
+
+def ally_romance_guide(token, display, buff_lines=None):
+    """The How to Romance block for one ally, or None if not romanceable."""
+    key = None
+    for cand in (token, display):
+        k = (cand or "").strip().lower()
+        if k in _ROM_ROWS:
+            key = k
+            break
+    if key is None and len((token or "").strip()) >= 4:
+        key = next((k for k in _ROM_ROWS if (token or "").strip().lower() in k), None)
+    if key is None:
+        return None
+    rows = _ROM_ROWS[key]
+    prompt_of = lambda r: (r.get("PlayerPrompt") or "").strip() or \
+        (_ROM_TOPICS.get((r.get("TopicFormID") or "").strip(), {}).get("TopicPrompt") or "").strip()
+    all_prompts = {prompt_of(r).lower() for r in rows if prompt_of(r)}
+
+    romance_avs = {p for r in rows for _o, _v, fn, p in _rom_conds(r.get("Conditions"))
+                   if fn == "GetValue" and "romance" in p.lower()}
+    rom_topic = next((r for r in rows if prompt_of(r).startswith("[Romance]")), None)
+    if not romance_avs and not rom_topic:
+        return None
+
+    steps, kind = [], "full" if any("_Full_" in (r.get("QuestEDID") or "") for r in rows) else "lite"
+    flirts = []
+    for r in sorted(rows, key=lambda r: (int(r.get("TopicOrder") or 0), int(r.get("InfoOrder") or 0))):
+        p = prompt_of(r)
+        if p.startswith("[Flirt]") and p not in flirts:
+            flirts.append(p)
+
+    if kind == "full":
+        best = None
+        for r in rows:
+            for op, val, fn, p in _rom_conds(r.get("Conditions")):
+                if fn == "GetValue" and "flirtcount" in p.lower() and op == ">=" and prompt_of(r):
+                    if best is None or val > best[0]:
+                        best = (val, prompt_of(r))
+        flirts = [f for f in flirts if not best or f != best[1]]
+        if flirts:
+            steps.append({"text": "Pick the [Flirt] choices whenever they come up:", "quotes": flirts})
+        if best:
+            n = int(best[0])
+            steps.append({"text": f"After {n} flirt{'s' if n != 1 else ''}, pick:", "quotes": [best[1]]})
+        benefit = _well_rested_benefit()
+    else:
+        for st in _ROM_LEAD.get(key, []):
+            steps.append({"text": st.get("text", ""), "quotes": list(st.get("quotes") or [])})
+        if rom_topic:
+            steps.append({"text": "When she asks why you helped her, pick:" if key == "adelaide" else "Pick:",
+                          "quotes": [prompt_of(rom_topic)]})
+            order = int(rom_topic.get("TopicOrder") or 0)
+            by_order = {}
+            for r in rows:
+                by_order.setdefault(int(r.get("TopicOrder") or 0), []).append(r)
+            accept = []
+            for o in range(order + 1, order + 12):
+                rs = by_order.get(o)
+                if not rs:
+                    continue
+                t = _ROM_TOPICS.get((rs[0].get("TopicFormID") or "").strip(), {})
+                p = (t.get("TopicPrompt") or "").strip()
+                if (t.get("TopicCategory") or "") != "Scene":
+                    break
+                if not p:
+                    continue
+                if any("TSCE=" in (r.get("Links") or "") for r in rs):
+                    continue
+                accept.append(p)
+            if accept:
+                steps.append({"text": "Then reassure her with any one of:" if key == "adelaide" else "Then pick any one of:",
+                              "quotes": accept})
+        benefit = _lite_romance_benefit(rows, buff_lines)
+
+    avoid = list(_ROM_AVOID.get(key, []))
+    missing = [q for st in steps for q in st["quotes"] if q.lower() not in all_prompts] + \
+              [q for q in avoid if q.lower() not in all_prompts]
+    if missing:
+        print(f"  [WARN] {display}: romance quotes not in the dialogue export: {missing}")
+    return {"kind": kind, "benefit": benefit, "steps": steps, "avoid": avoid,
+            "romanceFlags": sorted(romance_avs), "missingQuotes": missing}
+
+
 def ally_token(cobj_edid: str) -> str:
     """The ally's short token from its COBJ EDID.
 
@@ -3302,7 +3529,11 @@ def build_allies():
 
         # Buffs & Effects: passive buff + romanceable flag (both from TSVs)
         _ally_buff = resolve_ally_buff(meta.get("buff_token", ""))
-        _ally_romance = ally_romanceable(meta.get("rom_token", ""))
+        _ally_rom_guide = ally_romance_guide(meta.get("_token", ""), display,
+                                             (_ally_buff or {}).get("lines", []))
+        # Romanceable: the ally's own dialogue (romance actor value / [Romance]
+        # choice) decides; the old rom_token match stays as a fallback.
+        _ally_romance = bool(_ally_rom_guide) or ally_romanceable(meta.get("rom_token", ""))
         # Record EDIDs (W05_AbCompanionLiteAllyInitialSpell_RaiderPunk) are
         # technical data, not buff text - a reader can't use them. Anything
         # that looks like an EDID (no spaces, has an underscore) moves to
@@ -3383,6 +3614,8 @@ def build_allies():
             # quest and so no lines; the renderer drops the section entirely
             # rather than showing an empty box on half the roster.
             "dialog":           resolve_ally_dialog(meta.get("_token", ""), display),
+            # How to Romance sub-expand (16 Dec 2026). None = not romanceable.
+            "romance":          _ally_rom_guide,
             "inventory":        _ally_inventory,
             "buildInfo":        _ally_build_info,
             "craftingRequirements": _ally_craft,
