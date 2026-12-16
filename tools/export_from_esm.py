@@ -6135,8 +6135,10 @@ def exp_snaps(esm):
     # PNAM = parent template: its snap points belong to this template too (16 Dec 2026: 54
     # templates, upper floors/walls/roofs among them, take their edge points from
     # workshopSnap_WrhsMaster01)
+    # ParentOmit = ONAM list (17 Dec 2026): the parent's snap points (by Node ID) this
+    # template does NOT use - e.g. the sloped roof keeps only the master's Roof01Bottom 20
     tmpl = ["Template FormID\tTemplate EDID\tNode ID\tNode EDID\tX\tY\tZ\tRotX\tRotY\tRotZ"
-            "\tBounds\tSTPT\tSNFG\tGNAM\tTNAM\tParent"]
+            "\tBounds\tSTPT\tSNFG\tGNAM\tTNAM\tParent\tParentOmit"]
     for r in R.xedit_order(esm, "STMP"):
         bn = r.first("BNAM")
         bounds = " ".join(_fmt_float(x) for x in struct.unpack_from("<6f", bn)) if bn and len(bn) >= 24 else ""
@@ -6147,7 +6149,8 @@ def exp_snaps(esm):
         vec = lambda v, n: " ".join(_fmt_float(x) for x in struct.unpack_from("<%df" % n, v)) if v and len(v) >= 4 * n else ""
         pn = r.first("PNAM")
         extra = [bounds, str(_u32(stpt)) if stpt else "", str(_u32(snfg)) if snfg else "", vec(gn, 3), vec(tn, 6),
-                 nm(_u32(pn)) if pn else ""]
+                 nm(_u32(pn)) if pn else "",
+                 " ".join(str(_u32(v)) for k, v in r.subs if k == "ONAM")]
         # a snap point is 36 bytes (index, STND, x y z, rot x y z, 4 more) or 24 bytes
         # (index, STND, x y z, rot z only) - 16 Dec 2026: the short ones (679 points,
         # 214 templates: flat roofs, fences, doors, quarter floors, the master) were dropped
@@ -6162,10 +6165,12 @@ def exp_snaps(esm):
                                    + [_fmt_float(x) for x in xyz + rot] + extra))
     nodes = ["FormID\tEDID\tJoinsTo\tFlags\tColour\tAngles"]
     for r in R.xedit_order(esm, "STND"):
-        nn = r.first("NNAM")
+        # a point can join several points (17 Dec 2026: 41 do, e.g. a wall top takes a
+        # floor edge AND a sloped roof's bottom edge) - keep them all, comma separated
+        nn = [v for k, v in r.subs if k == "NNAM"]
         fn = r.first("FNAM")
         cn = r.first("CNAM")
-        nodes.append("\t".join(["%08X" % r.fid, cc(r.edid), nm(_u32(nn)) if nn else "",
+        nodes.append("\t".join(["%08X" % r.fid, cc(r.edid), ", ".join(nm(_u32(v)) for v in nn),
                                  str(_u32(fn)) if fn else "0", cn.hex().upper() if cn else "",
                                  " ".join(_fmt_float(struct.unpack("<f", v[:4])[0]) for v in r.all("FLTV"))]))
     return {"_Templates": tmpl, "_Nodes": nodes}

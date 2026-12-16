@@ -11,11 +11,11 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 000A737B	defaultSnapNode_PowerInput		1	FFFFFFFF	
 000A737C	defaultSnapNode_PowerOutput		1	FFFFFFFF	
 000A737F	SnapNode_Wall01R	SnapNode_Wall01L	0	00800000	
-000A7380	SnapNode_Wall01Bottom	SnapNode_Floor01Foundation	0	80008000	-90.000000 90.000000 90.000000
-000A7381	SnapNode_Wall01Top	SnapNode_Floor01	0	80008000	
+000A7380	SnapNode_Wall01Bottom	SnapNode_Floor01Foundation, SnapNode_Floor01	0	80008000	-90.000000 90.000000 90.000000
+000A7381	SnapNode_Wall01Top	SnapNode_Floor01, SnapNode_Roof01Bottom	0	80008000	
 000A7382	SnapNode_Floor01Foundation		1	64000000	-90.000000 90.000000 90.000000
 00011C3D	SnapNode_Roof01Top		1	8080FF00	
-00011C40	test_xTestNode_Gray01	test_xTestNode_Gray01	1	80808000	-90.000000 90.000000 90.000000
+00011C40	test_xTestNode_Gray01	test_xTestNode_Gray01, test_xTestNode_Blue01, test_xTestNode_Red01, test_xTestNode_Black01, test_xTestNode_White01	1	80808000	-90.000000 90.000000 90.000000
 00011C41	test_xTestNode_Black01		0	80808000	-90.000000 90.000000 90.000000
 00011C42	test_xTestNode_White01		1	FFFFFF00	-90.000000 90.000000 90.000000
 00011C43	test_xTestNode_Red01	test_xTestNode_Blue01	0	FF000000	-90.000000 90.000000 90.000000
@@ -30,13 +30,13 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 000894F3	SnapNode_Roof01Flat02	SnapNode_Wall01Top	1	D4D4FF00	-90.000000 90.000000 90.000000
 00089509	SnapNode_Staircase01B	SnapNode_Staircase01T	0	FF802000	-90.000000 90.000000 90.000000
 00089511	SnapNode_Staircase01T	SnapNode_Staircase01B	0	FF802000	-90.000000 90.000000 90.000000
-00089525	SnapNode_Post01T	SnapNode_Post01B	0	C080FF00	-90.000000 90.000000 90.000000
-0008952B	SnapNode_Post01B	SnapNode_Floor01	0	C080FF00	-90.000000 90.000000 90.000000
+00089525	SnapNode_Post01T	SnapNode_Post01B, SnapNode_Floor01, SnapNode_Floor01Foundation, SnapNode_Floor01Sm_A, SnapNode_Floor01Sm_A_noselfsnap	0	C080FF00	-90.000000 90.000000 90.000000
+0008952B	SnapNode_Post01B	SnapNode_Floor01, SnapNode_Floor01Foundation, SnapNode_Floor01Sm_A, SnapNode_Post01T, SnapNode_Floor01Sm_A_noselfsnap	0	C080FF00	-90.000000 90.000000 90.000000
 0008953C	SnapNode_Door01	SnapNode_DoorFrame01	0	FFFF0000	
 00089541	SnapNode_DoorFrame01	SnapNode_Door01	0	FFFF0000	-90.000000 90.000000 90.000000
-0008B157	SnapNode_Floor01Sm_B	SnapNode_Post01B	1	FFB4B400	-90.000000 90.000000 90.000000
+0008B157	SnapNode_Floor01Sm_B	SnapNode_Post01B, SnapNode_Floor01Sm_A, SnapNode_Post01T, SnapNode_Floor01Sm_A_noselfsnap	1	FFB4B400	-90.000000 90.000000 90.000000
 0000406C	SnapNode_Wall01Stacking	SnapNode_Wall01Bottom	0	FF80FF00	
-0012D5C4	SnapNode_Roof01Flat01	SnapNode_Roof01Top	1	A0A0FF00	
+0012D5C4	SnapNode_Roof01Flat01	SnapNode_Roof01Top, SnapNode_Wall01Top	1	A0A0FF00	
 00002AB8	SnapNode_DemoSnapNode01	test_xTestNode_Blue01	0	00FF0000	
 00012E5F	defaultSnapNode_CeilingClamp		1	FFFFFFFF	
 0008D4AB	SnapNode_LightboxL		0	FF006400	-90.000000 90.000000 90.000000
@@ -64,7 +64,7 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 002D34A5	SnapNode_PerimeterWall01	SnapNode_PerimeterWall01_Hinge01	2	FF800000	-90.000000 90.000000 45.000000
 002D576E	SnapNode_Collector_Aluminum_A		0	8000FF00	-90.000000 90.000000 90.000000
 002D5771	SnapNode_Collector_Aluminum_B	SnapNode_Collector_Aluminum_A	0	8000FF00	-90.000000 90.000000 90.000000
-00033C28	SnapNode_Floor01_NoFoundationSnap	SnapNode_Post01T	1	FF008000	-90.000000 90.000000 90.000000
+00033C28	SnapNode_Floor01_NoFoundationSnap	SnapNode_Post01T, SnapNode_StairToFloor01T, SnapNode_Floor01, SnapNode_Wall01Bottom, SnapNode_Post01B, SnapNode_Wall01Top	1	FF008000	-90.000000 90.000000 90.000000
 001D9EE8	SnapNode_PerimeterWall02	SnapNode_PerimeterWall02_Hinge01	2	FF800000	-0.000000 90.000000 90.000000
 001DA861	SnapNode_PerimeterWall02_Hinge01	SnapNode_PerimeterWall02	2	FF800000	-90.000000 0.000000 90.000000
 001DB27C	CUT_SnapNode_PerimeterWall02_StairAttach		0	FF800000	-90.000000 90.000000 45.000000
@@ -72,10 +72,10 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 002FD897	SnapNode_PerimeterWall02_Stacking01T	SnapNode_PerimeterWall02_Stacking01B	0	FFB56A00	-90.000000 60.000000 30.000000
 002D40B8	SnapNode_PerimeterWall02_Wedge01A		1	EBFF7700	-90.000000 90.000000 45.000000
 002D40DE	SnapNode_PerimeterWall02_Wedge01B	SnapNode_PerimeterWall02_Wedge01A	1	EBFF7700	-90.000000 90.000000 45.000000
-002D41DE	SnapNode_PerimeterWall02_Railing01Sm	SnapNode_PerimeterWall02_Wedge01B	0	EBFF7700	-90.000000 90.000000 45.000000
-00111566	SnapNode_PerimeterWall02_Railing01MedA	SnapNode_PerimeterWall02_Railing01MedB	0	EBFF7700	-90.000000 90.000000 45.000000
+002D41DE	SnapNode_PerimeterWall02_Railing01Sm	SnapNode_PerimeterWall02_Wedge01B, SnapNode_PerimeterWall02_Wedge01A	0	EBFF7700	-90.000000 90.000000 45.000000
+00111566	SnapNode_PerimeterWall02_Railing01MedA	SnapNode_PerimeterWall02_Railing01MedB, SnapNode_Floor01Sm_B	0	EBFF7700	-90.000000 90.000000 45.000000
 00111836	SnapNode_PerimeterWall02_Railing01MedB		0	EBFF7700	-90.000000 90.000000 45.000000
-001132D4	SnapNode_PerimeterWall02_Railing01LgA	SnapNode_Floor01Foundation	0	EBFF7700	-90.000000 90.000000 45.000000
+001132D4	SnapNode_PerimeterWall02_Railing01LgA	SnapNode_Floor01Foundation, SnapNode_PerimeterWall02_Railing01LgB, SnapNode_Floor01	0	EBFF7700	-90.000000 90.000000 45.000000
 00113364	SnapNode_PerimeterWall02_Railing01LgB		0	EBFF7700	-90.000000 90.000000 45.000000
 0008FA45	SnapNode_World01A	SnapNode_World01B	0	FF00FF00	-90.000000 90.000000 90.000000
 000E8D89	SnapNode_World01B	SnapNode_World01A	0	FF00FF00	-90.000000 90.000000 90.000000
@@ -91,8 +91,8 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 0031AF19	SnapNode_Collector_Nuclear_B	SnapNode_Collector_Nuclear_A	0	8000FF00	-90.000000 90.000000 90.000000
 0031AF1A	SnapNode_Collector_Steel_A		0	8000FF00	-90.000000 90.000000 90.000000
 0031AF1B	SnapNode_Collector_Steel_B	SnapNode_Collector_Steel_A	0	8000FF00	-90.000000 90.000000 90.000000
-00322CFB	SnapNode_StairToFloor01B	SnapNode_Floor01	0	00802000	-90.000000 90.000000 90.000000
-00322CFC	SnapNode_StairToFloor01T	SnapNode_Floor01	0	00802000	-90.000000 90.000000 90.000000
+00322CFB	SnapNode_StairToFloor01B	SnapNode_Floor01, SnapNode_Floor01_NoFoundationSnap, SnapNode_Floor01Foundation	0	00802000	-90.000000 90.000000 90.000000
+00322CFC	SnapNode_StairToFloor01T	SnapNode_Floor01, SnapNode_Floor01_NoFoundationSnap, SnapNode_Floor01Foundation	0	00802000	-90.000000 90.000000 90.000000
 00322D07	SnapNode_Collector_Silver_A		0	8000FF00	-90.000000 90.000000 90.000000
 00322D08	SnapNode_Collector_Silver_B	SnapNode_Collector_Silver_A	0	8000FF00	-90.000000 90.000000 90.000000
 00322D09	SnapNode_Collector_Coal_A		0	8000FF00	-90.000000 90.000000 90.000000
@@ -123,16 +123,16 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 005261FD	SnapNode_WallToFloor01Sm	SnapNode_Floor01Sm_B	0	FFFF0000	-90.000000 90.000000 90.000000
 00526204	CUT_SnapNode_FoundationToStaircase01B		0	00320000	0.000000 45.000000 90.000000
 003B813D	SnapNode_FenceToFoundation01	SnapNode_Floor01Foundation	0	00320000	0.000000 45.000000 90.000000
-003E3B1B	SnapNode_StairsWithFloorTopSm	SnapNode_Post01B	0	FF242400	-90.000000 90.000000 90.000000
-003E3B1A	SnapNode_StairsWithFloorTop	SnapNode_Floor01_NoFoundationSnap	0	93000000	-90.000000 90.000000 90.000000
-003E3B17	SnapNode_StairsWithFloorBottomSm	SnapNode_Post01B	0	FFDDDD00	-90.000000 90.000000 90.000000
-003E3B18	SnapNode_StairsWithFloorBottom	SnapNode_Floor01	0	FF8C8C00	-90.000000 90.000000 90.000000
-003C945F	SnapNode_PerimeterWall02_Wall01	SnapNode_PerimeterWall02_Railing01LgA	0	FF787800	-90.000000 90.000000 45.000000
+003E3B1B	SnapNode_StairsWithFloorTopSm	SnapNode_Post01B, SnapNode_Post01T, SnapNode_Floor01Sm_B	0	FF242400	-90.000000 90.000000 90.000000
+003E3B1A	SnapNode_StairsWithFloorTop	SnapNode_Floor01_NoFoundationSnap, SnapNode_Post01T, SnapNode_Post01B, SnapNode_Wall01Bottom, SnapNode_StairToFloor01T, SnapNode_Floor01, SnapNode_StairToFloor01B	0	93000000	-90.000000 90.000000 90.000000
+003E3B17	SnapNode_StairsWithFloorBottomSm	SnapNode_Post01B, SnapNode_Post01T, SnapNode_Floor01Sm_B	0	FFDDDD00	-90.000000 90.000000 90.000000
+003E3B18	SnapNode_StairsWithFloorBottom	SnapNode_Floor01, SnapNode_Post01B, SnapNode_Floor01_NoFoundationSnap, SnapNode_Post01T, SnapNode_Wall01Bottom	0	FF8C8C00	-90.000000 90.000000 90.000000
+003C945F	SnapNode_PerimeterWall02_Wall01	SnapNode_PerimeterWall02_Railing01LgA, SnapNode_Wall01Bottom	0	FF787800	-90.000000 90.000000 45.000000
 0042FF0F	SnapNode_StairsWithPostsBottom	SnapNode_Floor01Foundation	1	FF800000	-90.000000 90.000000 90.000000
-00437978	SnapNode_Roof01Cap	SnapNode_Roof01Bottom	1	0000FF00	-90.000000 90.000000 90.000000
+00437978	SnapNode_Roof01Cap	SnapNode_Roof01Bottom, SnapNode_Wall01Top, SnapNode_Roof01Top	1	0000FF00	-90.000000 90.000000 90.000000
 0043A938	SnapNode_FoundationStairsToFoundation01B		0	FF800000	-90.000000 90.000000 90.000000
 0043A935	SnapNode_FoundationStairsToFoundation01A	SnapNode_FoundationStairsToFoundation01B	0	FF800000	-90.000000 90.000000 90.000000
-0043E839	SnapNode_Floor01Foundation_Ramp	SnapNode_Wall01Bottom	1	64000000	-90.000000 90.000000 90.000000
+0043E839	SnapNode_Floor01Foundation_Ramp	SnapNode_Wall01Bottom, SnapNode_Floor01Foundation, SnapNode_Post01B, SnapNode_PerimeterWall02_Railing01LgA, SnapNode_Post01T, SnapNode_FenceToFoundation01	1	64000000	-90.000000 90.000000 90.000000
 0044D2E8	SnapNode_Floor01FoundationCOPY0000		1	64000000	-90.000000 90.000000 90.000000
 004862C8	SnapNode_Floor01Sm_A_noselfsnap		0	FFC80000	-90.000000 90.000000 90.000000
 003F38A3	DisplayNode_Weapon_Melee1h_Generic01		4	FF000000	-90.000000 90.000000 90.000000
@@ -155,7 +155,7 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 003F38A1	DisplayNode_Weapon_Heavy_GatlingPlasma01		4	20208000	-90.000000 90.000000 90.000000
 003F38A5	delete_DisplayNode_Weapon_Melee2h_Pitchfork01		0	FFFFFFFF	-90.000000 90.000000 90.000000
 003F6B75	DisplayNode_Magazines		4	FFFFFF00	-90.000000 90.000000 90.000000
-003FA6F0	SnapNode_ATX_Columns01Top	SnapNode_ATX_Columns01Bottom	0	00FF0000	-90.000000 90.000000 90.000000
+003FA6F0	SnapNode_ATX_Columns01Top	SnapNode_ATX_Columns01Bottom, SnapNode_ATX_Columns01Items	0	00FF0000	-90.000000 90.000000 90.000000
 003FA6F3	SnapNode_ATX_Columns01Items	SnapNode_ATX_Columns01Top	0	00FFFF00	-90.000000 90.000000 90.000000
 003FA6F1	SnapNode_ATX_Columns01Bottom	SnapNode_ATX_Columns01Top	0	FF000000	-90.000000 90.000000 90.000000
 003FBBAE	SnapNode_Roof01TopTOWall01Bottom	SnapNode_Wall01Bottom	0	80008000	-90.000000 90.000000 90.000000
@@ -169,12 +169,12 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 0041556B	DisplayNode_Weapon_Unarmed		4	0000FF00	-90.000000 90.000000 90.000000
 0041556D	DisplayNode_Weapon_Heavy_AutoGrenadeLauncher01		4	80000000	-90.000000 90.000000 90.000000
 0041556C	DisplayNode_Weapon_Rifle_Crossbow01		4	0000FF00	-90.000000 90.000000 90.000000
-00416607	SnapNode_PerimeterWall02_NoStairsR01	SnapNode_PerimeterWall02_StairsL01	0	FF800000	-0.000000 90.000000 90.000000
-00416604	SnapNode_PerimeterWall02_StairsR01	SnapNode_PerimeterWall02_NoStairsL01	0	FF800000	-0.000000 90.000000 90.000000
-00416608	SnapNode_PerimeterWall02_NoStairsL02	SnapNode_PerimeterWall02_NoStairsR02	0	FF800000	-0.000000 90.000000 90.000000
-00416609	SnapNode_PerimeterWall02_NoStairsR02	SnapNode_PerimeterWall02_NoStairsL02	0	FF800000	-0.000000 90.000000 90.000000
-00416606	SnapNode_PerimeterWall02_NoStairsL01	SnapNode_PerimeterWall02_StairsR01	0	FF800000	-0.000000 90.000000 90.000000
-00416603	SnapNode_PerimeterWall02_StairsL01	SnapNode_PerimeterWall02_NoStairsR01	0	FF800000	-0.000000 90.000000 90.000000
+00416607	SnapNode_PerimeterWall02_NoStairsR01	SnapNode_PerimeterWall02_StairsL01, SnapNode_PerimeterWall02_NoStairsL01, SnapNode_PerimeterWall02_NoStairsL02	0	FF800000	-0.000000 90.000000 90.000000
+00416604	SnapNode_PerimeterWall02_StairsR01	SnapNode_PerimeterWall02_NoStairsL01, SnapNode_PerimeterWall02_StairsL01	0	FF800000	-0.000000 90.000000 90.000000
+00416608	SnapNode_PerimeterWall02_NoStairsL02	SnapNode_PerimeterWall02_NoStairsR02, SnapNode_PerimeterWall02_NoStairsR01	0	FF800000	-0.000000 90.000000 90.000000
+00416609	SnapNode_PerimeterWall02_NoStairsR02	SnapNode_PerimeterWall02_NoStairsL02, SnapNode_PerimeterWall02_NoStairsL01	0	FF800000	-0.000000 90.000000 90.000000
+00416606	SnapNode_PerimeterWall02_NoStairsL01	SnapNode_PerimeterWall02_StairsR01, SnapNode_PerimeterWall02_NoStairsR02, SnapNode_PerimeterWall02_NoStairsR01	0	FF800000	-0.000000 90.000000 90.000000
+00416603	SnapNode_PerimeterWall02_StairsL01	SnapNode_PerimeterWall02_NoStairsR01, SnapNode_PerimeterWall02_StairsR01	0	FF800000	-0.000000 90.000000 90.000000
 0041C96B	DisplayNode_Weapon_Unarmed_Knuckes01		4	4040FF00	-90.000000 90.000000 90.000000
 0041C965	DisplayNode_Weapon_Unarmed_MoleMiner01		4	FF000000	-90.000000 90.000000 90.000000
 0041C96C	DisplayNode_Weapon_Unarmed_PowerFist01		4	FFFF0000	-90.000000 90.000000 90.000000
@@ -192,8 +192,8 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 0042670A	DisplayNode_Weapon_Melee1h_DLC04CommieWhacker01		4	0000FF00	-90.000000 90.000000 90.000000
 00426704	DisplayNode_Weapon_Unarmed_BearArms01		4	00FFFF00	-90.000000 90.000000 90.000000
 00386F8B	babylon_SnapNode_Stairs	babylon_SnapNode_StairsTop	0	4A0AF500	-90.000000 90.000000 45.000000
-00386F88	babylon_SnapNode_Walls_Low	babylon_SnapNode_Walls_Low	2	0AF5D200	-90.000000 90.000000 45.000000
-00386F87	babylon_SnapNode_Walls	babylon_SnapNode_Walls_Low	2	0AF5D200	-90.000000 90.000000 45.000000
+00386F88	babylon_SnapNode_Walls_Low	babylon_SnapNode_Walls_Low, babylon_SnapNode_Walls	2	0AF5D200	-90.000000 90.000000 45.000000
+00386F87	babylon_SnapNode_Walls	babylon_SnapNode_Walls_Low, babylon_SnapNode_Walls	2	0AF5D200	-90.000000 90.000000 45.000000
 00427651	DisplayNode_Weapon_Melee1h_DLC04PaddleBall01		4	00FFFF00	-90.000000 90.000000 90.000000
 0042764E	DisplayNode_Weapon_Melee1h_Drill01		4	00FFFF00	-90.000000 90.000000 90.000000
 0054B359	DisplayNode_Weapon_Melee2h_Shovel01		4	FF000600	-90.000000 90.000000 90.000000
@@ -202,7 +202,7 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 005719F0	SnapNode_PorchCorner_Int_L	SnapNode_PorchCorner_Int_R	0	FF000000	-90.000000 90.000000 90.000000
 005719EF	SnapNode_PorchCorner_L	SnapNode_PorchCorner_R	0	FF000000	-90.000000 90.000000 90.000000
 005719EE	SnapNode_PorchCorner_R		0	FF000000	-90.000000 90.000000 90.000000
-005719ED	SnapNode_Porch	SnapNode_Porch	0	FF000000	-90.000000 90.000000 90.000000
+005719ED	SnapNode_Porch	SnapNode_Porch, SnapNode_Floor01Foundation	0	FF000000	-90.000000 90.000000 90.000000
 005719F3	SnapNode_PorchRailing_B		0	FF000000	-90.000000 90.000000 90.000000
 0058BCFD	babylon_SnapNode_StairsTop	babylon_SnapNode_Stairs	0	4A0AF500	-90.000000 90.000000 45.000000
 0059167A	Snapnode_Curtains_B		0	FFFFFFFF	-90.000000 90.000000 90.000000
@@ -239,7 +239,7 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 005DBD1C	SnapNode_ATX_WesternBar_L	SnapNode_ATX_WesternBar_R	0	FF000000	-90.000000 90.000000 90.000000
 005DBD1D	SnapNode_ATX_WesternBar_R	SnapNode_ATX_WesternBar_L	0	FF000000	-90.000000 90.000000 90.000000
 005DC1F7	SnapNode_ATX_EncampmentBridge		1	FF000000	-90.000000 90.000000 90.000000
-005DC6F8	SnapNode_SnapToFoundation_NoSelfSnap	SnapNode_Floor01Foundation_Ramp	0	64000000	-90.000000 90.000000 90.000000
+005DC6F8	SnapNode_SnapToFoundation_NoSelfSnap	SnapNode_Floor01Foundation_Ramp, SnapNode_Floor01Foundation	0	64000000	-90.000000 90.000000 90.000000
 005DD318	SnapNode_ATX_EncampmentFence_Door	SnapNode_ATX_EncampmentFence_Door	3	FF000000	-90.000000 90.000000 45.000000
 005E4535	SnapNode_ATX_FlyingFortress_Door	SnapNode_ATX_FlyingFortress_Door	0	FF000000	-90.000000 90.000000 90.000000
 005E9584	SnapNode_Shelters_VaultRailing_Straight_R	SnapNode_Shelters_VaultRailing_Straight_L	0	FF000000	-90.000000 90.000000 90.000000
@@ -249,7 +249,7 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 005ED771	SnapNode_ATX_BoS_ScoutTower_Door	SnapNode_ATX_BoS_ScoutTower_Door	0	FF000000	-90.000000 90.000000 90.000000
 005EDECA	DisplayNode_Weapon_Melee2h_GrelokStaff		4	00FF0000	-90.000000 90.000000 90.000000
 005EEB42	SnapNode_Shelters_VaultCatwalk_Straight_R	SnapNode_Shelters_VaultCatwalk_Straight_L	0	FF000000	-90.000000 90.000000 90.000000
-005EEB43	SnapNode_Shelters_VaultCatwalk_Corner	SnapNode_Shelters_VaultCatwalk_Straight_L	0	FF000000	-90.000000 90.000000 90.000000
+005EEB43	SnapNode_Shelters_VaultCatwalk_Corner	SnapNode_Shelters_VaultCatwalk_Straight_L, SnapNode_Shelters_VaultCatwalk_Straight_R	0	FF000000	-90.000000 90.000000 90.000000
 005EEB44	SnapNode_Shelters_VaultCatwalk_Straight_L	SnapNode_Shelters_VaultCatwalk_Straight_R	0	FF000000	-90.000000 90.000000 90.000000
 005EEC86	SnapNode_ATX_ModularConsole_R	SnapNode_ATX_ModularConsole_L	0	FF000000	-90.000000 90.000000 90.000000
 005EEC87	SnapNode_ATX_ModularConsole_C	SnapNode_ATX_ModularConsole_C	0	FF000000	-90.000000 90.000000 90.000000
@@ -312,8 +312,8 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 0074F51C	SnapNode_XPD_AC_SeaCreaturePillarBottom	SnapNode_XPD_AC_SeaCreaturePillarTop	0	FD1A1300	-90.000000 90.000000 90.000000
 0076C25C	SnapNode_ATX_Chimney_OldGlory_Mid	SnapNode_ATX_Chimney_OldGlory_Bottom	0	C60D0D00	-90.000000 90.000000 90.000000
 0076C25D	SnapNode_ATX_Chimney_OldGlory_MidTop	SnapNode_ATX_Chimney_OldGlory_Mid	0	C60D0D00	-90.000000 90.000000 90.000000
-0076C25A	SnapNode_ATX_Chimney_OldGlory_Top	SnapNode_ATX_Chimney_OldGlory_MidTop	0	C60D0D00	-90.000000 90.000000 90.000000
-0076C25B	SnapNode_ATX_Chimney_OldGlory_Bottom	SnapNode_ATX_Chimney_OldGlory_Top	0	C60D0D00	-90.000000 90.000000 90.000000
+0076C25A	SnapNode_ATX_Chimney_OldGlory_Top	SnapNode_ATX_Chimney_OldGlory_MidTop, SnapNode_ATX_Chimney_OldGlory_Bottom	0	C60D0D00	-90.000000 90.000000 90.000000
+0076C25B	SnapNode_ATX_Chimney_OldGlory_Bottom	SnapNode_ATX_Chimney_OldGlory_Top, SnapNode_ATX_Chimney_OldGlory_Mid	0	C60D0D00	-90.000000 90.000000 90.000000
 0076F97F	DisplayNode_Weapon_Heavy_Cremator01		4	FF800000	-90.000000 90.000000 90.000000
 0077EE6B	SnapNode_ATX_SkullTower_Door	SnapNode_ATX_SkullTower_Door	0	FF000000	-90.000000 90.000000 90.000000
 007861B4	SnapNode_ATX_Chimney_OldGlory_Fireplace_A	SnapNode_ATX_Chimney_OldGlory_Fireplace_B	0	FF000000	-90.000000 90.000000 90.000000
@@ -327,7 +327,7 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 00787EC1	SnapNode_ATX_Workshop_FortFortress_Gate_A	SnapNode_ATX_Workshop_FortFortress_Gate_B	0	C60D0D00	-90.000000 90.000000 90.000000
 00787EC2	SnapNode_ATX_Workshop_FortFortress_Gate_Fence		1	C60D0D00	-90.000000 90.000000 90.000000
 00787EC3	SnapNode_ATX_Workshop_FortFortress_GateFrame	SnapNode_ATX_Workshop_FortFortress_GateDoor	0	C60D0D00	-90.000000 90.000000 90.000000
-00795770	SnapNode_S18_Metalsheet_Steel_Barricade	SnapNode_S18_Metalsheet_Steel_Barricade	1	FF000000	-90.000000 90.000000 90.000000
+00795770	SnapNode_S18_Metalsheet_Steel_Barricade	SnapNode_S18_Metalsheet_Steel_Barricade, SnapNode_ATX_Traincar_doors	1	FF000000	-90.000000 90.000000 90.000000
 00797B79	DisplayNode_Snowglobe_Display		4	80008000	-90.000000 90.000000 90.000000
 00797B7A	SnapNode_Snowglobe		0	80008000	-90.000000 90.000000 90.000000
 0079B10F	SnapNode_StairsWithTurn_Bottom	SnapNode_StairsWithTurn_Top	0	FF8C8C00	-90.000000 90.000000 90.000000
@@ -347,13 +347,13 @@ FormID	EDID	JoinsTo	Flags	Colour	Angles
 007E8B88	zzz_SnapNode_ATX_lightdecorslantL_addon	zzz_SnapNode_ATX_lightdecorslantL_wall	0	FF000000	-90.000000 90.000000 90.000000
 0080611C	DisplayNode_Fish_Large_Offset		4	0000FF00	-90.000000 90.000000 90.000000
 00806B1F	DisplayNode_Fish_Small_Axolotl		4	0000FF00	-90.000000 90.000000 90.000000
-00839861	ATX_Structure_TrainBridgeSet_Mid_B_STND	ATX_Structure_TrainBridgeSet_Mid_A_STND	0	FF000000	-90.000000 90.000000 90.000000
-00839862	ATX_Structure_TrainBridgeSet_End_STND	ATX_Structure_TrainBridgeSet_Mid_A_STND	1	FF000000	-90.000000 90.000000 90.000000
-00839863	ATX_Structure_TrainBridgeSet_Mid_A_STND	ATX_Structure_TrainBridgeSet_Mid_B_STND	0	FF000000	-90.000000 90.000000 90.000000
-00839864	ATX_Structure_TrainBridgeSet_Straight_C_STND	ATX_Structure_TrainBridgeSet_Straight_B_STND	0	FF000000	-90.000000 90.000000 90.000000
-00839865	ATX_Structure_TrainBridgeSet_Straight_A_STND	ATX_Structure_TrainBridgeSet_Straight_C_STND	0	FF000000	-90.000000 90.000000 90.000000
+00839861	ATX_Structure_TrainBridgeSet_Mid_B_STND	ATX_Structure_TrainBridgeSet_Mid_A_STND, ATX_Structure_TrainBridgeSet_End_STND	0	FF000000	-90.000000 90.000000 90.000000
+00839862	ATX_Structure_TrainBridgeSet_End_STND	ATX_Structure_TrainBridgeSet_Mid_A_STND, ATX_Structure_TrainBridgeSet_Mid_B_STND	1	FF000000	-90.000000 90.000000 90.000000
+00839863	ATX_Structure_TrainBridgeSet_Mid_A_STND	ATX_Structure_TrainBridgeSet_Mid_B_STND, ATX_Structure_TrainBridgeSet_End_STND	0	FF000000	-90.000000 90.000000 90.000000
+00839864	ATX_Structure_TrainBridgeSet_Straight_C_STND	ATX_Structure_TrainBridgeSet_Straight_B_STND, ATX_Structure_TrainBridgeSet_Straight_A_STND, ATX_Structure_TrainBridgeSet_Straight_D_STND	0	FF000000	-90.000000 90.000000 90.000000
+00839865	ATX_Structure_TrainBridgeSet_Straight_A_STND	ATX_Structure_TrainBridgeSet_Straight_C_STND, ATX_Structure_TrainBridgeSet_Straight_B_STND	0	FF000000	-90.000000 90.000000 90.000000
 00839866	ATX_Structure_TrainBridgeSet_Straight_B_STND	ATX_Structure_TrainBridgeSet_Straight_A_STND	0	FF000000	-90.000000 90.000000 90.000000
-00843E60	ATX_Structure_TrainBridgeSet_Straight_D_STND	ATX_Structure_TrainBridgeSet_Straight_A_STND	0	FF000000	-90.000000 90.000000 90.000000
+00843E60	ATX_Structure_TrainBridgeSet_Straight_D_STND	ATX_Structure_TrainBridgeSet_Straight_A_STND, ATX_Structure_TrainBridgeSet_Straight_B_STND, ATX_Structure_TrainBridgeSet_Straight_C_STND	0	FF000000	-90.000000 90.000000 90.000000
 0087D1BC	VanityLight_LightNode_Default_Portrait_Spot_Bounce		0	FFFFFF00	-90.000000 90.000000 90.000000
 0087D1BD	VanityLight_LightNode_Default_Portrait_Spot_Fill		0	FFFFFF00	-90.000000 90.000000 90.000000
 0087D1BE	VanityLight_LightNode_Default_Portrait_Spot_Rim		0	FFFFFF00	-90.000000 90.000000 90.000000

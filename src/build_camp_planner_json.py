@@ -257,24 +257,42 @@ def build(ch):
                     sr["name"] = best[sr["name"].replace(" ", "").lower()]
 
     # ------------------------------------------------ snaps
+    # A template with a Parent (e.g. workshopSnap_WrhsMaster01) also has the parent's
+    # snap points, EXCEPT those listed in its ParentOmit (the parent's Node IDs it leaves
+    # out). 17 Dec 2026: the sloped roof keeps only the master's Roof01Bottom (its low
+    # edge), an upper floor keeps the Floor01 edges and Floor01Sm_A quarter marks.
+    # Never merge all parent points - tested 16 Dec, that makes wrong snaps.
     tmpl = collections.defaultdict(lambda: {"nodes": []})
     node_names = set()
+    by_tmpl = collections.defaultdict(list)
     for r in B.rows(nw("SNAPS_Export_*_Templates.tsv")):
-        t = r["Template EDID"]
-        if t not in used_snaps:
-            continue
-        tmpl[t]["bounds"] = nums(r.get("Bounds"))
-        if r.get("GNAM"):   # offset added to every snap point (walls 0,-128,0)
-            tmpl[t]["offset"] = nums(r["GNAM"])
-        if r.get("Node EDID"):
-            tmpl[t]["nodes"].append({"node": r["Node EDID"],
-                                     "pos": [C.safe_float(r[k]) for k in ("X", "Y", "Z")],
-                                     "rot": [C.safe_float(r[k]) for k in ("RotX", "RotY", "RotZ")]})
-            node_names.add(r["Node EDID"])
+        by_tmpl[r["Template EDID"]].append(r)
+    def point(r):
+        node_names.add(r["Node EDID"])
+        return {"node": r["Node EDID"],
+                "pos": [C.safe_float(r[k]) for k in ("X", "Y", "Z")],
+                "rot": [C.safe_float(r[k]) for k in ("RotX", "RotY", "RotZ")]}
+    for t in sorted(used_snaps):
+        for r in by_tmpl.get(t, []):
+            tmpl[t]["bounds"] = nums(r.get("Bounds"))
+            if r.get("GNAM"):   # offset added to every snap point (walls 0,-128,0)
+                tmpl[t]["offset"] = nums(r["GNAM"])
+            if r.get("Node EDID"):
+                tmpl[t]["nodes"].append(point(r))
+        rows = by_tmpl.get(t) or [{}]
+        parent = rows[0].get("Parent")
+        if parent and "ParentOmit" in rows[0]:   # an older export has no ParentOmit: skip
+            omit = set((rows[0].get("ParentOmit") or "").split())
+            for r in by_tmpl.get(parent, []):
+                if r.get("Node EDID") and r.get("Node ID") not in omit:
+                    tmpl[t]["nodes"].append(point(r))
     nodes = {}
     for r in B.rows(nw("SNAPS_Export_*_Nodes.tsv")):
         if r["EDID"] in node_names:
-            nodes[r["EDID"]] = {"joinsTo": r.get("JoinsTo") or None}
+            # a point can join several points ("A, B"): one name stays a string, several
+            # become a list (the planner JS reads both)
+            j = [x.strip() for x in (r.get("JoinsTo") or "").split(",") if x.strip()]
+            nodes[r["EDID"]] = {"joinsTo": (j[0] if len(j) == 1 else j) if j else None}
 
     # ------------------------------------------------ wallpapers
     swaps = collections.defaultdict(str)
