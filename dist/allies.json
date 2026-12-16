@@ -1365,6 +1365,60 @@
           }
         ]
       },
+      "romance": {
+        "kind": "lite",
+        "benefit": {
+          "name": "Human/Robot... \"Interfacing\"",
+          "instead": "Human/Robot Interfacing",
+          "lines": [
+            "Take 25% less damage from robots. Do +15% damage against robots.",
+            "Same strength as the normal buff. Romancing changes its name and the dialogue"
+          ],
+          "link": null
+        },
+        "steps": [
+          {
+            "text": "Ask her for tips about robots.",
+            "quotes": [
+              "[Flirt] I am well aware, I just wanted a... hands-on demonstration."
+            ]
+          },
+          {
+            "text": "Ask what she can actually teach you. Her answer unlocks a lost memory about Frankie.",
+            "quotes": [
+              "Wait, so you can't teach me anything about robots?"
+            ]
+          },
+          {
+            "text": "Help her through the Frankie memory with the kind replies.",
+            "quotes": [
+              "No, but you can own it. Grow from it.",
+              "You're not defined by something that happened to you. What's important is how you handle it."
+            ]
+          },
+          {
+            "text": "When she asks why you helped her, pick:",
+            "quotes": [
+              "[Romance] I want to be able to get close to you."
+            ]
+          },
+          {
+            "text": "Then reassure her with any one of:",
+            "quotes": [
+              "I like that you're different. It's fun.",
+              "We may have different hardware, but I think we're still compatible.",
+              "You were never worried about being like someone else before. Why start now?"
+            ]
+          }
+        ],
+        "avoid": [
+          "Actually, let me think on it more."
+        ],
+        "romanceFlags": [
+          "ATX_COMP_AV_Adelaide_Variable_Romance_SAVED"
+        ],
+        "missingQuotes": []
+      },
       "inventory": {
         "totalItems": 32,
         "groups": [
@@ -8503,6 +8557,46 @@
           }
         ]
       },
+      "romance": {
+        "kind": "full",
+        "benefit": {
+          "name": "Lover's Embrace",
+          "instead": "Kindred Spirit",
+          "lines": [
+            "+5% XP for 3 hours",
+            "With the Homebody perk: +2 Charisma (Kindred Spirit gives +2 Perception)"
+          ],
+          "link": {
+            "text": "Well Rested Buffs",
+            "url": "/bnb/specials-stats/well-rested/well-rested-buffs/"
+          }
+        },
+        "steps": [
+          {
+            "text": "Pick the [Flirt] choices whenever they come up:",
+            "quotes": [
+              "[Flirt] I didn't know you felt that deeply about me, Beckett.",
+              "[Flirt] I wanted you to know that I'm glad we've been getting along so well. I hope you feel the same way.",
+              "[Flirt] Beckett, I'm really sorry about your brother. I just wanted you to know that I'm here for you if you need me.",
+              "[Flirt] Edwin's gang probably needs someone stronger, more courageous. Maybe you should take over his gang.",
+              "[Flirt] Weird. I can't imagine why someone as appealing as you would be friends with a guy like that."
+            ]
+          },
+          {
+            "text": "After 3 flirts, pick:",
+            "quotes": [
+              "[Flirt] I think it's obvious how we truly feel about each other."
+            ]
+          }
+        ],
+        "avoid": [
+          "On second thought, maybe we should take our time and just remain friends."
+        ],
+        "romanceFlags": [
+          "COMP_AV_Beckett_FirstRomanceDone"
+        ],
+        "missingQuotes": []
+      },
       "inventory": {
         "totalItems": 62,
         "groups": [
@@ -9846,6 +9940,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 13,
         "groups": [
@@ -18947,6 +19042,58 @@
           }
         ]
       },
+      "romance": {
+        "kind": "full",
+        "benefit": {
+          "name": "Lover's Embrace",
+          "instead": "Kindred Spirit",
+          "lines": [
+            "+5% XP for 3 hours",
+            "With the Homebody perk: +2 Charisma (Kindred Spirit gives +2 Perception)"
+          ],
+          "link": {
+            "text": "Well Rested Buffs",
+            "url": "/bnb/specials-stats/well-rested/well-rested-buffs/"
+          }
+        },
+        "steps": [
+          {
+            "text": "Pick the [Flirt] choices whenever they come up:",
+            "quotes": [
+              "[Flirt] We make a good team together.",
+              "[Flirt] I'm not glad your ship crashed but I am glad you're here, Commander.",
+              "[Flirt] I'm dying to know more about you, Sofia. You're intriguing.",
+              "[Flirt] Sofia... I'm here for you, however you may need me.",
+              "[Flirt] I'm glad that staying at my C.A.M.P. is helpful to you. I am certainly glad you're here.",
+              "[Flirt] How are we doing, Commander?",
+              "[Flirt] If you're the Mistress of Mystery, then who am I?",
+              "[Flirt] After all this is done... wanna play some Red Menace?",
+              "[Flirt] I love coming home because I know you'll be here, Sofia.",
+              "[Flirt] I'm ready for anything as long as my Commander is at my side.",
+              "[Flirt] How are we doing, Sofia?",
+              "[Flirt] I care about you, too. A great deal.",
+              "[Flirt] It feels good to have you here in my home.",
+              "[Flirt] I'm not good at expressing it, but I wanted you to know...",
+              "[Flirt] There's always a place for you here, Sofia.",
+              "[Flirt] What's left for you to do, Sofia?",
+              "[Flirt] I should make a joke about you falling from heaven, right?",
+              "[Flirt] Athena is gone. You did it, Sofia. You're amazing.",
+              "[Flirt] So, you achieved all your goals, hmm?"
+            ]
+          },
+          {
+            "text": "After 15 flirts, pick:",
+            "quotes": [
+              "I've come to care about you as more than a friend."
+            ]
+          }
+        ],
+        "avoid": [],
+        "romanceFlags": [
+          "COMP_AV_Astronaut_IntialRomanceDone"
+        ],
+        "missingQuotes": []
+      },
       "inventory": {},
       "buildInfo": "Power Required: 0\nFlamingo Units: 1",
       "craftingRequirements": [],
@@ -20679,6 +20826,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 98,
         "groups": [
@@ -22511,6 +22659,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 1500,
         "groups": [
@@ -31054,6 +31203,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 28,
         "groups": [
@@ -32514,6 +32664,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 89,
         "groups": [
@@ -34668,6 +34819,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 81,
         "groups": [
@@ -36539,6 +36691,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 51,
         "groups": [
@@ -38202,6 +38355,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 243,
         "groups": [
@@ -40815,6 +40969,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 54,
         "groups": [
@@ -42117,6 +42272,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 36,
         "groups": [
@@ -45647,6 +45803,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {},
       "buildInfo": "Power Required: 0\nFlamingo Units: 1",
       "craftingRequirements": [],
@@ -47146,6 +47303,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 330,
         "groups": [
@@ -51498,6 +51656,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {},
       "buildInfo": "Power Required: 0\nFlamingo Units: 1",
       "craftingRequirements": [],
@@ -54019,6 +54178,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {},
       "buildInfo": "Power Required: 0\nFlamingo Units: 1",
       "craftingRequirements": [],
@@ -55312,6 +55472,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 9,
         "groups": [
@@ -56630,6 +56791,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 58,
         "groups": [
@@ -57911,6 +58073,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 225,
         "groups": [
@@ -60109,6 +60272,7 @@
           }
         ]
       },
+      "romance": null,
       "inventory": {
         "totalItems": 107,
         "groups": [
