@@ -302,8 +302,6 @@ def build():
         "sub": "Track which letter and number sets you have, from the Atom Shop, the Scoreboard and in-game plans.",
         "noun": {"one": "letter set", "many": "letter sets"},
         "keep_order": False,
-        "note": ["Atom Shop, Scoreboard and in-game sets.",
-                 "Each row is a whole set: the letters, plus numbers and punctuation where the set has them."],
         "source_files": [os.path.basename(entm_path), os.path.basename(SEASONS_TSV), "atom_shop.json",
                          os.path.basename(pm)],
         "count": len(items),

@@ -43,6 +43,7 @@ SOURCE_ORDER = [
     ("mutated-packs", "Mutated Party Packs"),
     ("challenges",  "Challenges"),
     ("raids",       "Raids"),
+    ("hideouts",    "Hideouts"),
     ("scoreboard",  "Scoreboard"),
     ("gold",        "Gold Bullion Vendors"),
     ("vendors",     "Vendors (Caps)"),
@@ -83,6 +84,10 @@ _RX_MAPS = re.compile(r"treasure map|buried treasure|grave digging|lucky strike|
 _ACTIVITY = re.compile(r"expedition|"
                        r"\bactivity\b|dig site|treasure map|caravan", re.I)
 _RX_RAID = re.compile(r"\braids?\b", re.I)
+# Hideouts (Duchess, 16 Dec 2026): the Drifter and the rest of the Hideouts
+# content carry the HIDE_ code, which the route label can still print raw
+# ("HIDE Drifter"). Case-sensitive on the code so the word "hide" can't match.
+_RX_HIDEOUT = re.compile(r"(?i:\bhideouts?\b)|(?:^|\s)HIDE(?:\s|$)")
 _RX_QUEST = re.compile(r"\(quest\)|\bside quests?\b|\bquest reward|\bquests?\b", re.I)
 _RX_EVENT = re.compile(r"^event:|public events?\b", re.I)
 
@@ -121,7 +126,57 @@ def _public_event_rx(data_dir):
     return re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")\b", re.I)
 
 
+# FormID -> EditorID of every leveled list, loaded by group_rows(). A route's
+# printed name doesn't always say what it belongs to: the Hunt for the Treasure
+# Hunter pails print as "Mole Miner Pail", which no rule recognises, so 35 plans
+# fell through to World Loot (Duchess, 16 Dec 2026). The lists behind the route
+# still carry the content's name (LL_TreasureHunt_Chest_Loot_Tier_02), so when
+# the label only reaches the World Loot fallback, the list names get a turn.
+_LIST_NAMES = {}
+
+
+def _load_list_names(data_dir):
+    out = {}
+    path = tsv_source.newest(os.path.join(data_dir or "", "LVLI_Export_*_LVLI_List.tsv"), required=False)
+    if not path:
+        return out
+    csv.field_size_limit(1 << 30)
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            fid = (row.get("LVLI_FormID") or "").strip().upper()
+            if fid:
+                out[fid] = (row.get("LVLI_EDID") or "").strip()
+    return out
+
+
+def _edid_words(edid):
+    """LL_TreasureHunt_Chest_Tier_02 -> "LL Treasure Hunt Chest Tier 02"."""
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", edid or "")
+    return re.sub(r"[_\s]+", " ", s).strip()
+
+
+# Only the named content buckets may be picked up from a list's EditorID. The
+# word "quest" or "vendor" in editor wiring proves nothing, so quests / vendors /
+# enemies are never inferred from it.
+_LIST_NAME_BUCKETS = {"daily-ops", "minerva", "mutated-packs", "infestations",
+                      "party-crashers", "bounty", "maps", "seasonal", "raids", "hideouts",
+                      "events", "activities"}
+
+
 def route_bucket(route, seasonal_rx, event_rx=None):
+    b = _label_bucket(route, seasonal_rx, event_rx)
+    if b == "loot" and _LIST_NAMES:
+        for fid in route.get("lvli") or []:
+            edid = _LIST_NAMES.get(str(fid).upper())
+            if not edid:
+                continue
+            nb = _label_bucket({"route": _edid_words(edid)}, seasonal_rx, event_rx)
+            if nb in _LIST_NAME_BUCKETS:
+                return nb
+    return b
+
+
+def _label_bucket(route, seasonal_rx, event_rx=None):
     label = route.get("route") or ""
     st = (route.get("source_type") or "").lower()
     low = label.lower()
@@ -151,6 +206,8 @@ def route_bucket(route, seasonal_rx, event_rx=None):
         return "seasonal"
     if _RX_RAID.search(label):
         return "raids"
+    if _RX_HIDEOUT.search(label):
+        return "hideouts"
     # Events before activities: "Event: Seismic Activity" is an event whose
     # name happens to contain the word "activity".
     if _RX_EVENT.search(label) or (event_rx is not None and event_rx.search(label)):
@@ -177,7 +234,8 @@ def unlock_bucket(sentence):
         return "challenges"
     if "stamp" in s:
         return "stamps"
-    if "gold bullion" in s or "gold vendor" in s:
+    # "gold-bullion" too: Mr. Moore's line is "Named as gold-bullion vendor stock".
+    if re.search(r"gold[- ]bullion|gold vendor", s):
         return "gold"
     if "atom shop" in s:
         return "atom"
@@ -281,6 +339,9 @@ def group_rows(rows, dist_dir, title_key, type_labels, data_dir=None):
         print(f"[new-plans] WARNING row tidy skipped: {exc}")
     rx = _seasonal_rx(dist_dir)
     erx = _public_event_rx(data_dir)
+    _LIST_NAMES.clear()
+    _LIST_NAMES.update(_load_list_names(data_dir))
+    print(f"[new-plans] list names loaded: {len(_LIST_NAMES)}")
     bare = {((r.get("plan_item") or {}).get("formid") or "").upper() for r in rows
             if not (r.get("obtain_routes") or r.get("obtain_unlocks") or r.get("retired_routes"))}
     holders = _book_holders(data_dir, bare - {""})

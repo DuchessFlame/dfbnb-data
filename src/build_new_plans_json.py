@@ -371,9 +371,16 @@ def classify_group(item):
         # type; then the EDID as a last resort. type is trusted over an EDID
         # keyword because an "Armor Piercing" RECEIVER is a weapon mod whose EDID
         # contains "armor", which a blind _RX_ARMOUR test would misfile.
-        if folder in _ARMOUR_FOLDERS or typ == "armour":
+        # Folder strictly before type: plan_master types the armour-piercing
+        # magazines (mod_*_Magazine_Reload-ArmorPen) "armour", but they resolve
+        # into the weapons folder and are weapon mods (Duchess, 16 Dec 2026).
+        if folder in _ARMOUR_FOLDERS:
             return "armour-mod"
-        if folder == "weapons" or typ == "weapon":
+        if folder == "weapons":
+            return "weapon-mod"
+        if typ == "armour":
+            return "armour-mod"
+        if typ == "weapon":
             return "weapon-mod"
         if _RX_ARMOUR.search(blob) or _RX_NOT_WEAPON.search(blob):
             return "armour-mod"
