@@ -3187,18 +3187,30 @@ def _well_rested_benefit():
     ks = parts("COMP_WellRested3_KindredSpirit")
     if not le:
         return None
-    xp = ""
-    for p in perk_rows:
-        if p["edid"] == "COMP_WellRestedXPBonus3_LoversEmbrace":
-            m = re.search(r"\+\s*(\d+)%\s*XP", p["desc"])
-            xp = f"+{m.group(1)}% XP" if m else ""
+    def xp_of(edid):
+        for p in perk_rows:
+            if p["edid"] == edid:
+                m = re.search(r"\+\s*(\d+)%\s*XP", p["desc"])
+                return f"+{m.group(1)}%" if m else ""
+        return ""
+    xp = xp_of("COMP_WellRestedXPBonus3_LoversEmbrace")
+    ks_xp = xp_of("COMP_WellRestedXPBonus3_KindredSpirit")
     lines = []
     if xp:
-        lines.append(f"{xp} for {_hours(le[1])}")
+        lines.append(f"{xp} XP for {_hours(le[1])}")
     if le[2]:
-        lines.append(f"With the Homebody perk: {le[2]}" + (f" (Kindred Spirit gives {ks[2]})" if ks and ks[2] else ""))
+        lines.append(f"With the Homebody Perk Card: {le[2]}" + (f" (Kindred Spirit gives {ks[2]})" if ks and ks[2] else ""))
+    # Before / after table for the page (Duchess, 16 Dec 2026): one row per
+    # thing the buff does, Friends column = Kindred Spirit, Romanced = Lover's Embrace.
+    rows = [["Buff", ks[0] if ks else "", le[0]]]
+    if xp or ks_xp:
+        rows.append(["XP", f"{ks_xp} for {_hours(ks[1])}" if ks and ks_xp else "",
+                     f"{xp} for {_hours(le[1])}" if xp else ""])
+    if le[2] or (ks and ks[2]):
+        rows.append(["With Homebody Perk Card", ks[2] if ks else "", le[2]])
     return {"name": le[0], "instead": ks[0] if ks else "", "lines": lines,
-            "link": {"text": "Well Rested Buffs", "url": _WELL_RESTED_GUIDE}}
+            "compare": {"columns": ["Friends", "Romanced"], "rows": rows},
+            "link": {"text": "Well Rested Buff Guide", "url": _WELL_RESTED_GUIDE}}
 
 
 def _lite_romance_benefit(rows, buff_lines):
@@ -3228,9 +3240,16 @@ def _lite_romance_benefit(rows, buff_lines):
     _nm = (rom_sp.get("SPEL_FULL") or "").strip()
     if _nm.count('"') % 2:                       # the TSV reader eats a closing quote
         _nm += '"'
-    return {"name": _nm,
-            "instead": (base.get("SPEL_FULL") or "").strip() if base else "",
-            "lines": lines, "link": None}
+    _base_nm = (base.get("SPEL_FULL") or "").strip() if base else ""
+    out = {"name": _nm, "instead": _base_nm, "lines": lines, "link": None}
+    # Before / after table (Duchess, 16 Dec 2026). Only when the strength is
+    # the same, so the effect text is true for both columns.
+    if same and _base_nm:
+        rows = [["Buff", _base_nm, _nm]]
+        for ln in (buff_lines or []):
+            rows.append(["Effect", ln, ln])
+        out["compare"] = {"columns": ["Friends", "Romanced"], "rows": rows}
+    return out
 
 
 def ally_romance_guide(token, display, buff_lines=None):
