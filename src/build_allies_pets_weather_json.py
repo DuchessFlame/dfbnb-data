@@ -2502,6 +2502,71 @@ def _duration_text(secs):
     return f"Lasts {secs} seconds"
 
 
+# Hunger / thirst maths (Duchess, 17 Dec 2026: "add some maths or figures").
+# All from the game files, no hand numbers:
+#   meter size  = GLOB SURV_HungerThreshold_5_Max / SURV_ThirstThreshold_5_Max
+#   normal rate = SURV_Hunger_Effect / SURV_Thirst_Effect magnitude in
+#                 SURV_Hunger_Ability / SURV_Thirst_Ability (points a second)
+#   "freeze"    = a perk the buff applies that multiplies Mod Spell Magnitude
+#                 by 0 for SURV_EffectTypeHunger / SURV_EffectTypeThirst
+#   "fill"      = a Restore effect on SURV_Hunger / SURV_Thirst at least the
+#                 size of the meter
+_HT = (("Hunger", "SURV_Hunger", "SURV_HungerThreshold_5_Max", "SURV_Hunger_Ability",
+        "SURV_Hunger_Effect", "SURV_EffectTypeHunger"),
+       ("Thirst", "SURV_Thirst", "SURV_ThirstThreshold_5_Max", "SURV_Thirst_Ability",
+        "SURV_Thirst_Effect", "SURV_EffectTypeThirst"))
+
+
+def _ht_meter(glob_edid, abil, eff):
+    size = next((_num(g.get("FLTV")) for g in glob_rows if (g.get("EDID") or "") == glob_edid), 0.0)
+    rate = next((_num(e.get("EFIT_Magnitude")) for e in _bd()["eff"].get(abil, [])
+                 if (e.get("EFID_MGEF_EDID") or "").strip() == eff), 0.0)
+    return size, rate
+
+
+def _hunger_thirst_lines(effects, dur):
+    d = _bd()
+    filled, frozen = set(), set()
+    for e in effects:
+        me = (e.get("EFID_MGEF_EDID") or "").strip()
+        mg = d["mgef"].get(me, {})
+        av = (mg.get("ActorValue") or "").strip()
+        mag = _num(e.get("EFIT_Magnitude"))
+        for label, avn, gmax, abil, eff, kw in _HT:
+            if av == avn and me.lower().startswith("restore"):
+                size, _r = _ht_meter(gmax, abil, eff)
+                if size and mag >= size:
+                    filled.add(label)
+        perk = (mg.get("PerkToApply") or "").strip()
+        for r in d["perkep"].get(perk, []):
+            if (r.get("Entry Point") or r.get("EntryPoint") or "").strip() != "Mod Spell Magnitude":
+                continue
+            fn = (r.get("Function") or "").strip()
+            vals = [v for k, v in r.items() if k and k.lower().startswith("value")]
+            if not fn.startswith("Multiply") or not any(_num(v) == 0 and (v or "").strip() for v in vals[:1]):
+                continue
+            conds = " ".join(v or "" for v in r.values())
+            for label, *_x, kw in _HT:
+                if kw in conds:
+                    frozen.add(label)
+    # Plain wording (Duchess, 17 Dec 2026): "Fills your food and water bars to
+    # full, then freezes them" - no meter maths, no tooltip line beside it.
+    order = [h[0] for h in _HT]
+    bar = {"Hunger": "food", "Thirst": "water"}
+    f = [bar[x] for x in order if x in filled]
+    z = [bar[x] for x in order if x in frozen]
+    if f and f == z:
+        many = len(f) > 1
+        return [f"Fills your {' and '.join(f)} bar{'s' if many else ''} to full, "
+                f"then freezes {'them' if many else 'it'}"]
+    lines = []
+    if f:
+        lines.append(f"Fills your {' and '.join(f)} bar{'s' if len(f) > 1 else ''} to full")
+    if z:
+        lines.append(f"Freezes your {' and '.join(z)} bar{'s' if len(z) > 1 else ''}")
+    return lines
+
+
 def _spell_detail(sp):
     """(name, figure lines, duration secs) for one spell."""
     d = _bd()
@@ -2519,6 +2584,10 @@ def _spell_detail(sp):
             if f not in lines:
                 lines.append(f)
         dur = max(dur, int(_num(e.get("EFIT_Duration"))))
+    ht = _hunger_thirst_lines(d["eff"].get(sp, []), dur)
+    if ht:
+        # These replace the game's own tooltip ("Hunger & thirst do not increase.").
+        lines = ht
     return d["full"].get(sp, ""), lines, dur
 
 
@@ -3251,8 +3320,9 @@ def _lite_romance_benefit(rows, buff_lines):
         out["summary"] = [
             f"Romancing renames the buff from {_base_nm} to {_nm}." if _nm != _base_nm
             else "Romancing keeps the same buff.",
-            f"It works exactly the same{': ' + eff[0].lower() + eff[1:] if eff else '.'}",
-            "The Homebody Perk Card doesn't boost it, romanced or not.",
+            "It works exactly the same, romanced or not.",
+            *([f"Effect: {eff}"] if eff else []),
+            "The Homebody Perk Card doesn't boost it.",
             "Romancing only changes the buff's name and the dialogue.",
         ]
     return out
