@@ -687,27 +687,6 @@
     "activities/by_page/uranium-fever-all-rewards.json": {
       "structural_change": true
     },
-    "allies.json": {
-      "key": "edid",
-      "added": [],
-      "removed": [],
-      "changed": [
-        {
-          "key": "SCORE_S14_CAMP_GrandmaJunko_Chair_FURN",
-          "label": "SCORE_S14_CAMP_GrandmaJunko_Chair_FURN",
-          "fields": [
-            "buffsAndEffects"
-          ]
-        },
-        {
-          "key": "SCORE_S16_CAMP_Adelaide_Table_FURN",
-          "label": "SCORE_S16_CAMP_Adelaide_Table_FURN",
-          "fields": [
-            "romance"
-          ]
-        }
-      ]
-    },
     "apparel_formids.json": {
       "structural_change": true
     },
@@ -17904,6 +17883,9 @@
     "currency_guides/guide-legendary-modules.json": {
       "structural_change": true
     },
+    "currency_guides/guide-legendary-scrip.json": {
+      "structural_change": true
+    },
     "currency_guides/guide-treasury-notes.json": {
       "structural_change": true
     },
@@ -18114,28 +18096,37 @@
     "farming_guides.json": {
       "structural_change": true
     },
-    "farming_spawns/chems-addictol_spawns.json": {
+    "farming_spawns/blamco-brand-mac-and-cheese_spawns.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "farming_spawns/chems-radaway-diluted_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/chems-calmex_spawns.json": {
+    "farming_spawns/cotton-candy-bites_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/chems-daddy-o_spawns.json": {
-      "structural_change": true
+    "farming_spawns/fancy-lads-snack-cakes_spawns.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": []
     },
-    "farming_spawns/chems-day-tripper_spawns.json": {
-      "structural_change": true
-    },
-    "farming_spawns/chems-fury_spawns.json": {
-      "structural_change": true
-    },
-    "farming_spawns/chems-overdrive_spawns.json": {
-      "structural_change": true
-    },
-    "farming_spawns/chems-x-cell_spawns.json": {
+    "farming_spawns/funnel-cake_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/honeycomb_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/instamash_spawns.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "farming_spawns/noodle-cup_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/plant-strangler-pod_spawns.json": {
@@ -18144,10 +18135,19 @@
       "removed": [],
       "changed": []
     },
-    "farming_spawns/salt-pepper-spices-sugar_spawns.json": {
+    "farming_spawns/pork-n-beans_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/sugar-bombs_spawns.json": {
+    "farming_spawns/potato-crisps_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/salisbury-steak_spawns.json": {
+      "key": "name",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "farming_spawns/salt-pepper-spices-sugar_spawns.json": {
       "structural_change": true
     },
     "fishing.json": {
@@ -31949,8 +31949,7 @@
             "changes",
             "image_source",
             "images",
-            "merged_plans",
-            "obtain_routes"
+            "merged_plans"
           ]
         },
         {
@@ -32567,8 +32566,7 @@
           "fields": [
             "changes",
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -32627,8 +32625,7 @@
           "fields": [
             "changes",
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -32637,8 +32634,7 @@
           "fields": [
             "changes",
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -40926,7 +40922,8 @@
           "fields": [
             "changes",
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -40953,7 +40950,8 @@
           "fields": [
             "changes",
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -40989,7 +40987,8 @@
           "fields": [
             "changes",
             "image_source",
-            "images"
+            "images",
+            "obtain_routes"
           ]
         },
         {
@@ -41016,8 +41015,7 @@
           "fields": [
             "changes",
             "image_source",
-            "images",
-            "obtain_routes"
+            "images"
           ]
         },
         {
@@ -53232,6 +53230,13 @@
           ]
         },
         {
+          "key": "PlayerTitles_Suffix_Researcher",
+          "label": "PlayerTitles_Suffix_Researcher",
+          "fields": [
+            "debug"
+          ]
+        },
+        {
           "key": "RTSV_PlayerTitles_Prefix_Marshal",
           "label": "RTSV_PlayerTitles_Prefix_Marshal",
           "fields": [
@@ -53553,6 +53558,13 @@
           "fields": [
             "imageUrl",
             "images"
+          ]
+        },
+        {
+          "key": "SFS09_PlayerTitles_Suffix_Manager",
+          "label": "SFS09_PlayerTitles_Suffix_Manager",
+          "fields": [
+            "debug"
           ]
         },
         {
