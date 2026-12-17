@@ -3242,13 +3242,19 @@ def _lite_romance_benefit(rows, buff_lines):
         _nm += '"'
     _base_nm = (base.get("SPEL_FULL") or "").strip() if base else ""
     out = {"name": _nm, "instead": _base_nm, "lines": lines, "link": None}
-    # Before / after table (Duchess, 16 Dec 2026). Only when the strength is
-    # the same, so the effect text is true for both columns.
+    # Same strength (Duchess, 17 Dec 2026): a Friends vs Romanced table with two
+    # matching columns looked broken, so say plainly that nothing changes.
+    # Homebody only boosts the Well Rested buffs, never an ally's own buff.
     if same and _base_nm:
-        rows = [["Buff", _base_nm, _nm]]
-        for ln in (buff_lines or []):
-            rows.append(["Effect", ln, ln])
-        out["compare"] = {"columns": ["Friends", "Romanced"], "rows": rows}
+        eff = " ".join(l.rstrip(".") + "." for l in (buff_lines or [])[:1])
+        out["noChange"] = True
+        out["summary"] = [
+            f"Romancing renames the buff from {_base_nm} to {_nm}." if _nm != _base_nm
+            else "Romancing keeps the same buff.",
+            f"It works exactly the same{': ' + eff[0].lower() + eff[1:] if eff else '.'}",
+            "The Homebody Perk Card doesn't boost it, romanced or not.",
+            "Romancing only changes the buff's name and the dialogue.",
+        ]
     return out
 
 
