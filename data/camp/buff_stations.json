@@ -155,12 +155,7 @@
         "utility"
       ],
       "entm": "ATX_ENTM_CAMP_FloorDecor_BloodTransfusionPump",
-      "how": null,
-      "buff": "Restores health and removes rads when used",
-      "rows": [
-        "Ghoul Characters: Gain rads instead",
-        "Cooldown: 15 minutes between uses"
-      ]
+      "how": null
     },
     {
       "fid": "008B1D5A",
@@ -169,7 +164,6 @@
       ],
       "entm": "ATX_ENTM_CAMP_Utility_Sharpening",
       "how": null,
-      "buff": "Sharpening Stone: 5% chance to gain a Blood Pack on melee kills for 30 minutes.",
       "spell": "008D1C9C “Sharpening Stone”"
     },
     {
@@ -179,10 +173,6 @@
       ],
       "entm": "SCORE_S24_ENTM_CAMP_Utility_HealingArch",
       "how": null,
-      "buff": "Restores health when you walk through it",
-      "rows": [
-        "Healing: Restore Health, 2 HP per second for 1 second each pass"
-      ],
       "spell": "008AEDDB SCORE_S24_SPELL_HealingArch “Restore Health”"
     }
   ],
@@ -458,13 +448,7 @@
   },
   "interaction_notes": "Per-station 'interaction' field. FURN -> animation (anim_keyword = first KWDA keyword matching anim_keyword_re); ACTI -> instant; ACTI carrying a walkthrough_keywords keyword -> walkthrough. machine_animates = the ACTI object itself animates (keyword or script listed above) while the player does not.",
   "gold_how_notes": "Healing Arch (0089AD98): hand-kept because src/gold_vendor.py joins ENTM -> plan through a *CondProxy*_GoldVendor COBJ + CNDF, and this plan is SCORE_S24_Recipe_HealingArch_StampVendor (COBJ SCORE_S24_co_HealingArch_StampVendor, no CondProxy/GoldVendor token). Samuel stocks it directly (LVLI 005A0AC3 entry 37, condition HasEntitlement(SCORE_S24_ENTM_CAMP_Utility_HealingArch)); BOOK price global Econ_GoldVendor_Tier_13 = 4000.",
-  "buff_text": {
-    "0089ADB0": "Accuracy Boost: +25% V.A.T.S. Accuracy for 2 hours.",
-    "00897409": "Rush of Love: +25% Chem Duration for 60 minutes.",
-    "008B1553": "Rip’s Bounty: cryptids may drop extra scraps for 60 minutes.",
-    "005D98A5": "Cures all diseases when used.",
-    "00755EB1": "+5% XP for 60 minutes — solo buff (player only)."
-  },
+  "buff_text": {},
   "spell_notes": {
     "0089ADB0": "0089ADB5 “Accuracy Boost”",
     "00897409": "00897408 “Rush of Love”",
@@ -478,6 +462,12 @@
     "00755EB1": "0076B52B FurnitureTypeXPBonus"
   },
   "buff_text_notes": {
-    "_why": "FURN FormID -> Output text. The furniture keyword (e.g. FurnituretypeAccuracy) maps to its spell (SPELL_FurnitureBuffAccuracy) only inside a Papyrus script property on the Player record, which no export carries, so these stay hand rows. Moved out of the Python 12 Dec 2026."
+    "_": "Emptied 17 Dec 2026: every Output & Effects line, duration and cooldown is now read from the game files by src/buff_effects.py. Do not type figures back in here."
+  },
+  "effect_spell_links": {
+    "00755EB1": "MothmanEnlightenmentXPBonusSpell"
+  },
+  "effect_spell_links_notes": {
+    "00755EB1": "Sacred Mothman Tome: nothing in SeventySix.esm or the client scripts links the tome (keyword FurnitureTypeXPBonus) to a spell; the cast is server-side. MothmanEnlightenmentXPBonusSpell is the tome's buff (Wisdom of the Mothman). Only the link is kept here: the +XP and duration are read from that SPEL."
   }
 }

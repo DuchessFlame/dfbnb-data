@@ -1,0 +1,56 @@
+name: Build CAMP Workshops JSON
+
+# /df/camp/how-water-purifiers-work/ and /df/camp/workshop-guide/
+#   live -> dist/camp_workshops.json      (reads tsv/)
+#   PTS  -> dist/pts/camp_workshops.json  (reads tsv/pts/)
+# The full patch / PTS builds run it too.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tsv/WorkshopRatings_Export_*.tsv'
+      - 'tsv/pts/WorkshopRatings_Export_*.tsv'
+      - 'tsv/RESO_Export_*.tsv'
+      - 'tsv/LCTN_Export_*.tsv'
+      - 'src/build_camp_workshops_json.py'
+      - '.github/workflows/build-camp-workshops.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build CAMP Workshops JSON (live)
+        run: python src/build_camp_workshops_json.py --out-dir dist
+
+      - name: Build CAMP Workshops JSON (PTS)
+        # Non-fatal: the live pages must still publish if tsv/pts/ is thin.
+        run: python src/build_camp_workshops_json.py --channel pts --out-dir dist/pts || echo "PTS build skipped"
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/camp_workshops.json
+          git add dist/pts/camp_workshops.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Build CAMP Workshops data [skip ci]"
+          git fetch origin main
+          git pull --rebase origin main
+          git push origin main

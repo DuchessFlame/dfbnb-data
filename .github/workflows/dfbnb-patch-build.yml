@@ -1293,6 +1293,13 @@ jobs:
       - name: Build Storage Boxes JSON
         run: python src/build_storage_boxes_json.py
 
+      # --- WATER PURIFIERS + WORKSHOP GUIDE (/df/camp/how-water-purifiers-work/, /df/camp/workshop-guide/) ---
+      # Purifier ratings / storage, the water cycle, the CAMP's ratings and every public
+      # workshop's ratings, buildings, enemies and events. Needs the WorkshopRatings export
+      # (tools/export_workshop_ratings_from_esm.py, run on the PC with the game files).
+      - name: Build CAMP Workshops JSON
+        run: python src/build_camp_workshops_json.py
+
       # --- COBJ RECIPES (Buffs n Brew crafting data) ---
       - name: Build COBJ Recipes JSON
         run: python src/build_cobj_recipes_json.py
@@ -1649,6 +1656,11 @@ jobs:
 
       - name: Build Ranged Damage Calculator JSON
         run: python src/build_melee_damage_calculator_json.py --ranged
+
+      # --- AP SUSTAIN CALCULATOR (Kat 18 Dec 2026, requested by Souls Diesonb) ---
+      # Reads the AP + V.A.T.S. calculator JSON built above + PERKEP/SPEL/MGEF/OMOD/GLOB/ALCH/WEAP exports.
+      - name: Build AP Sustain Calculator JSON
+        run: python src/build_ap_sustain_calculator_json.py
 
       - name: Sanity check dist outputs
         run: |

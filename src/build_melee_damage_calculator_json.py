@@ -31,8 +31,18 @@ Every number comes from the game files or data built from them (nothing typed in
   crit        dist/calculators/vats_crit_calculator.json "crit" + each weapon's crit mods.
   food etc.   dist/calculators/food_buff_calculator.json items whose effect reaches these weapons.
 
-Left OFF the pages (server-side, no PC code reads them): power attacks, vs crippled / bleeding /
-burning / poisoned, per crippled limb, execute, torso, far / close, per AP, Science! energy mult,
+Target bonuses (Ask the Devs #31, Matt 17 Dec 2026): damage vs crippled / bleeding / burning /
+poisoned targets and per crippled limb ADD into the same damage bonus as the normal % bonuses.
+  cards       AbPerkSlugger / AbPerkGladiator (Wound Salter) / AbPerkShotgunner (Easy Target) /
+              AbPerkTormentor / AbPerkArcherExpert (Deal Sealer) effects on those actor values -> "targetCards".
+              Peak Value Modifier effects on the SAME magic effect don't add up, only the biggest counts
+              (same rule as Ask the Devs #37), so each fx carries its MGEF as "group".
+  legendary   Severing, Pyromaniac's, Viper's, Bully's -> outs with k "target" and t (crippled /
+              bleeding / burning / poisoned / limbs). Executioner's LGND_ExecuteDmg is the same +50 its
+              "Mod Weapon DMG Bonus Mult" entry already adds (target at or below 40% HP), so it isn't
+              counted twice.
+Left OFF the pages (server-side, no PC code reads them): power attacks, torso, far / close, per AP,
+Science! energy mult,
 Explosive payload; sneak attacks (Kat 8 Nov: hidden until the devs answer). Those cards are listed
 in "laterCards".
 """
@@ -55,16 +65,21 @@ WARN = []
 NEVER_ACTIVE_EFFECTS = {"E08A_Gulpershine_GulperSmackerBuff_ME"}
 # Read only through default objects (DFOB) or damage-type records; no PC code uses them (exe checked 7-8 Nov),
 # so how they stack is server-side -> left off until the devs answer (Ask the Devs #30, #31, #32).
-SERVER_SIDE_AVS = {"STAT_DmgPowerAttack", "STAT_DmgVsCrippled", "STAT_DmgVsBleeding", "STAT_DmgPerCrippled",
-                   "LGND_ExecuteDmg", "STAT_DmgVsBurning", "STAT_DmgVsPoisoned",
+SERVER_SIDE_AVS = {"STAT_DmgPowerAttack",
                    "STAT_DmgVsTorso", "STAT_DmgVsFar", "STAT_DmgVsClose", "STAT_DmgAP", "STAT_DmgMultEnergy",
                    "LGND_ExplosivePayload",
                    "STAT_SneakAttackBonus"}   # Kat 8 Nov: sneak off both pages until the devs answer
+# Ask the Devs #31 (Matt, 17 Dec 2026): these add into the damage bonus when the target is in that state
+TARGET_AVS = {"STAT_DmgVsCrippled": "crippled", "STAT_DmgVsBleeding": "bleeding", "STAT_DmgVsBurning": "burning",
+              "STAT_DmgVsPoisoned": "poisoned", "STAT_DmgPerCrippled": "limbs"}
+TARGET_CARD_SPELLS = [("AbPerkSlugger", "Slugger01", "Slugger"), ("AbPerkGladiator", "Gladiator01", "Wound Salter"),
+                      ("AbPerkShotgunner", "Shotgunner01", "Easy Target"), ("AbPerkTormentor", "Tormentor01", "Tormentor"),
+                      ("AbPerkArcherExpert", "ArcherExpert01", "Deal Sealer")]
 # perk cards whose damage is one of those (shown by name only, "not on the calculator yet")
 # cards that only add a server-side bonus (target hit / crippled / far / close / weak spot / sneak)
-LATER_CARDS = {"melee": ["Slugger", "Wound Salter", "Heavy Hitter", "Ninja", "Faulty Spots"],
-               "ranged": ["Center Masochist", "Down Ranger", "Guerrilla", "Gunslinger", "Number Cruncher", "Easy Target",
-                          "Tormentor", "Science!", "Covert Operative", "Faulty Spots"]}
+LATER_CARDS = {"melee": ["Heavy Hitter", "Ninja", "Faulty Spots"],
+               "ranged": ["Center Masochist", "Down Ranger", "Guerrilla", "Gunslinger", "Number Cruncher",
+                          "Shotgun Champ", "Science!", "Covert Operative", "Faulty Spots"]}
 
 
 def warn(m):
@@ -410,6 +425,21 @@ def main():
                 if vals: c["ranks"] = vals; break
             if not c.get("ranks"): warn("Radiation Power ranks not found")
     later_cards = LATER_CARDS[KIND]
+    # ---- target-state cards (Ask the Devs #31) ----------------------------------------
+    target_cards = []
+    for spell, perk, dname in TARGET_CARD_SPELLS:
+        rows_ = [x for x in spel_fx(spell, None) if mgef_av.get(x["mgef"]) in TARGET_AVS and not x["curve"]]
+        if not rows_: warn(f"target card {dname} ({spell}): no target effects"); continue
+        kw = sorted(set(re.findall(r"WornHasKeyword\((WeaponType\w+) \[KYWD:[0-9A-F]+\][^)]*\) = 1\.0", " ".join(x["cond"] for x in rows_))))
+        if KIND == "melee" and "WeaponTypeRanged" in kw: continue
+        if KIND == "ranged" and "WeaponTypeMeleeGeneral" in kw: continue
+        fx = {}
+        for x in rows_:
+            m = x["mgef"]; fx.setdefault(m, []).append(x["v"])
+        n, sp = pk_name(perk, dname)
+        target_cards.append({"id": "tc_" + perk.lower(), "n": n, "special": sp, "any": kw,
+                             "fx": [{"av": mgef_av[m], "t": TARGET_AVS[mgef_av[m]], "ranks": v, "group": m,
+                                     "peak": mgef_arch.get(m) == "Peak Value Modifier"} for m, v in fx.items()]})
     sneak_per = None   # sneak hidden (Kat 8 Nov) - kept in the JSON for later
     for r in ep.get("PlayerPerk", []):
         if r.get("EntryPoint") == "Mod Sneak Attack Mult" and "STAT_SneakAttackBonus" in (r.get("Raw") or ""): sneak_per = fnum(r.get("Value"))
@@ -439,6 +469,8 @@ def main():
         av = re.sub(r"\s*\[AVIF.*", "", rec.get("actorValue") or "").strip()
         epn = (rec.get("entryPoint") or "").strip()
         if av in SERVER_SIDE_AVS: return "later", av
+        if av == "LGND_ExecuteDmg": return None, av          # counted through its own entry point (see top)
+        if av in TARGET_AVS: return "target", av
         if av == "Strength": return "str", av
         if av in reach and not reach[av].get("skip"): return "pile", av
         if epn == "Mod Weapon DMG Bonus Mult" and (rec.get("function") or "").startswith("Add Value"): return "pileEP", "STAT_DmgAll"
@@ -487,6 +519,7 @@ def main():
                         if v is None:
                             m = re.search(r"([+-]?[0-9.]+)", o.get("text") or ""); v = fnum(m.group(1)) if m else None
                         x["v"] = r2(v)
+                    if k == "target": x["t"] = TARGET_AVS[av]
                     outs.append(x)
                 # max consecutive hits for Furious / Pounder's
                 for o in blk.get("outputs", []):
@@ -547,7 +580,7 @@ def main():
            # melee moved to SPECIALs & Stats > Melee Damage (30 Nov 2026); ranged stays in Calculators
            "page": {"path": ("/bnb/specials-stats/melee-damage/melee-damage-calculator/" if KIND == "melee"
                              else f"/bnb/calculators/{KIND}-damage-calculator/"), "title": f"{KIND.title()} Damage Calculator"},
-           "weapons": weapons, "reach": reach, "enemies": enemy_av, "strength": strength, "cards": cards,
+           "weapons": weapons, "reach": reach, "enemies": enemy_av, "strength": strength, "cards": cards, "targetCards": target_cards,
            "sneakPer": sneak_per, "mutations": mutations, "legendary": leg, "items": items,
            "partyBoy": (fd.get("mechanics") or {}).get("partyGirl"), "crit": crit,
            "laterAvs": sorted(SERVER_SIDE_AVS),

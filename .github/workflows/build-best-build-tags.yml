@@ -6,6 +6,8 @@ on:
     paths:
       - 'tsv/KYWD_Export*.tsv'
       - 'tsv/FLST_Export*.tsv'
+      - 'tsv/pts/KYWD_Export*.tsv'
+      - 'tsv/pts/FLST_Export*.tsv'
       - 'src/build_best_build_tags_json.py'
       - 'src/tsv_source.py'
       - '.github/workflows/build-best-build-tags.yml'
@@ -32,6 +34,14 @@ jobs:
             --tsv-root tsv \
             --outdir dist
 
+      # PTS copy for the PTS toggle (Mia #1471). Same builder on tsv/pts/;
+      # non-fatal so the live page still publishes if the PTS pull is thin.
+      - name: Build Best Builds tag JSON (PTS)
+        run: |
+          python src/build_best_build_tags_json.py \
+            --tsv-root tsv/pts --channel pts \
+            --outdir dist/pts || echo "PTS build skipped"
+
       # A truncated or half-parsed export would otherwise commit a JSON with a
       # handful of tags in it and quietly gut the page. 300 is well under the
       # 363 the game currently ships and well above any plausible partial read.
@@ -55,6 +65,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add dist/best-build-tags.json
+          git add dist/pts/best-build-tags.json 2>/dev/null || true
           git diff --cached --quiet && echo "No changes to commit" || \
             git commit -m "chore: rebuild Best Builds tag JSON [skip ci]"
 

@@ -3169,6 +3169,86 @@ def exp_cell(esm):
     return out
 
 
+# --------------------------------------------------------------- PKIN ------
+PKIN_PIECE_SIGS = STATNAMES_SIGS_PKIN = ["STAT", "MSTT", "DOOR", "SCOL", "LIGH", "MOVS", "ACTI", "FURN",
+                                         "CONT", "TERM", "FLOR", "NPC_", "MISC", "IDLM", "PKIN"]
+
+
+def exp_pkin(esm):
+    """Pack-ins (17 Dec 2026, Duchess: CAMP budget "including the pack in ones").
+    One row per PKIN: its cell (CNAM) and every placed piece in that cell,
+    Piece_N = ref|SIG|base|EDID|budget multiplier|Y/N set|model. A build-menu
+    recipe whose CNAM is a PKIN places all of these at once, so its CAMP budget
+    cost is the sum of the pieces (src/camp_budget.py). Editor markers (model
+    under Markers\\) are listed too; the builder leaves them out."""
+    import zlib
+    unpack = struct.unpack_from
+    av = next((a for a in esm.records.get("AVIF", []) if a.edid == CAMP_BUDGET_AV), None)
+    n0 = av.first("NAM0") if av else None
+    avdef = struct.unpack("<f", n0[:4])[0] if n0 else 1.0
+    cell_of = {}
+    for r in esm.records.get("PKIN", []):
+        c = _u32(r.first("CNAM"))
+        if c:
+            cell_of[c] = r
+    kids = {}
+    with open(esm.esm_path, "rb") as f:
+        size = os.path.getsize(esm.esm_path)
+
+        def walk(end, cell):
+            while f.tell() < end:
+                hdr = f.read(24)
+                ds = unpack("<I", hdr, 4)[0]
+                if hdr[:4] == b"GRUP":
+                    gt = unpack("<i", hdr, 12)[0]
+                    lab = unpack("<I", hdr, 8)[0]
+                    walk(f.tell() + ds - 24, lab if gt in (8, 9, 10) else (None if gt == 6 else cell))
+                    continue
+                if cell in cell_of and hdr[:4] in (b"REFR", b"ACHR"):
+                    kids.setdefault(cell, []).append(unpack("<I", hdr, 12)[0])
+                f.seek(ds, 1)
+
+        f.seek(24 + struct.unpack("<I", f.read(24)[4:8])[0])
+        while f.tell() < size:
+            hdr = f.read(24)
+            ds = unpack("<I", hdr, 4)[0]
+            if hdr[8:12] in (b"CELL", b"WRLD"):
+                walk(f.tell() + ds - 24, None)
+            else:
+                f.seek(ds - 24, 1)
+    esm.prefetch_world([x for v in kids.values() for x in v])
+    rows = []
+    for c, pk in sorted(cell_of.items(), key=lambda kv: kv[1].fid):
+        pieces = []
+        for rf in kids.get(c, []):
+            w = esm.world_record(rf)
+            nm = w[1].first("NAME") if w else None
+            base = _u32(nm) if nm else 0
+            if not base:
+                continue
+            sg = esm.sig_of(base)
+            br = esm.get(base)
+            bud, setf, modl = avdef, "N", ""
+            if br is not None:
+                for v in br.all("PRPS"):
+                    for i in range(0, len(v) - 11, 12):
+                        fa, val, _c = struct.unpack_from("<IfI", v, i)
+                        if esm.edid_of(fa) == CAMP_BUDGET_AV:
+                            bud, setf = val, "Y"
+                m = br.first("MODL")
+                modl = m.rstrip(b"\0").decode("latin-1") if m else ""
+            pieces.append("|".join(["%08X" % rf, sg, "%08X" % base, _ccell(esm.edid_of(base)).replace("|", "/"),
+                                    _fmt_float(bud), setf, cc(modl).replace("|", "/")]))
+        rows.append(["%08X" % pk.fid, _ccell(pk.edid), _ccell(esm.full_of(pk.fid)).replace("|", "/"),
+                     "%08X" % c, str(len(pieces))] + [pieces])
+    mi = max((len(x[-1]) for x in rows), default=0)
+    out = ["\t".join(["PKIN_FormID", "PKIN_EDID", "PKIN_FULL", "CELL_FormID", "PieceCount"]
+                     + ["Piece_%d" % i for i in range(1, mi + 1)])]
+    for r_ in rows:
+        out.append("\t".join(r_[:-1] + r_[-1] + [""] * (mi - len(r_[-1]))))
+    return out
+
+
 # --------------------------------------------------------------- WTHR ------
 def exp_wthr(esm):
     """!!!Wordpress - ExportWTHRToTSV.pas - weathers: keywords (FormID:EDID:SIG, sorted as
@@ -6244,6 +6324,7 @@ EXPORTS = {
     "PERKEP": (["PERK"], "PERKEP_Export", exp_perkep),
     "QUEST": (["QUST"], "QUEST_Export", exp_quest),
     "CELL": (["PKIN", "ENTM"], "SurvivalTentInteriors_Export", exp_cell),
+    "PKIN": (STATNAMES_SIGS_PKIN + ["AVIF"], "PKIN_Export", exp_pkin),
     "WTHR": (["WTHR"], "WTHR_Export", exp_wthr),
     "REFR": (["ACTI", "LCTN"], "REFR_Placements", exp_refr_placements),
     "LORE": (["NOTE", "BOOK"], "ALLYDLG_Export", exp_lore),

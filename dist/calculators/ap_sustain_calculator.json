@@ -1,0 +1,1119 @@
+{
+ "version": 1,
+ "generated": "2026-12-17T21:38:53+00:00",
+ "channel": "live",
+ "sources": {
+  "MGEF": "MGEF_Export_December_2026.tsv",
+  "SPEL": "SPEL_Export_December_2026_EFFECTS.tsv",
+  "PERKEP": "PERKEP_Export_December_2026.tsv",
+  "OMOD": "OMOD_Export_December_2026.tsv",
+  "OMODPROP": "OMOD_Export_December_2026_Properties.tsv",
+  "GLOB": "GLOB_Export_December_2026.tsv",
+  "ALCH": "ALCH_Export_December_2026.tsv",
+  "ALCHFX": "ALCH_Export_December_2026_Effects.tsv",
+  "WEAP": "WEAP_Export_December_2026_DNAM.tsv",
+  "vats_crit_calculator.json": "dist/calculators/vats_crit_calculator.json",
+  "ap_calculator.json": "dist/calculators/ap_calculator.json",
+  "exe_settings": "dist/exe_settings.json"
+ },
+ "pages": {
+  "ap": "/bnb/specials-stats/ap-regen/ap-refresh-calculator/",
+  "vats": "/bnb/specials-stats/vats-crits/vats-crit-luck-calculator/"
+ },
+ "onCrit": [
+  {
+   "key": "conductors",
+   "name": "Conductor's",
+   "star": 4,
+   "kind": "weapon legendary",
+   "instant": 10,
+   "perSec": 20,
+   "secs": 5,
+   "total": 110,
+   "team": true,
+   "src": {
+    "type": "PERK+SPEL",
+    "edid": "Legendary_Weapon_ConductorsPlayerPerk / Legendary_Weapon_ConductorsPlayerRestoreSpell"
+   }
+  }
+ ],
+ "onKill": [
+  {
+   "key": "inertial",
+   "name": "Inertial",
+   "star": 2,
+   "kind": "weapon legendary",
+   "ap": 15,
+   "src": {
+    "type": "OMOD+PERK",
+    "edid": "mod_Legendary_Weapon2_APViaKill / LegendaryAPViaKillPerk"
+   }
+  },
+  {
+   "key": "slugBuster",
+   "name": "Slug Buster",
+   "star": 0,
+   "kind": "unique weapon",
+   "ap": 60,
+   "src": {
+    "type": "OMOD+PERK",
+    "edid": "mod_Custom_SlugBuster / LegendaryAPViaKillPerk"
+   }
+  },
+  {
+   "key": "food_SeasonalFish_Meal_WinterFishSauce",
+   "name": "Fish Sauce",
+   "star": 0,
+   "kind": "food",
+   "ap": 5,
+   "minutes": 60,
+   "src": {
+    "type": "ALCH+PERK",
+    "edid": "SeasonalFish_Meal_WinterFishSauce / APReplenishOnKillFood_Perk"
+   }
+  }
+ ],
+ "grimReaper": {
+  "name": "Grim Reaper's Sprint",
+  "special": "Luck",
+  "points": [
+   [
+    1,
+    0.06
+   ],
+   [
+    15,
+    0.14
+   ],
+   [
+    30,
+    0.2
+   ],
+   [
+    60,
+    0.3
+   ],
+   [
+    100,
+    0.36
+   ]
+  ],
+  "src": {
+   "type": "PERK+CURV",
+   "edid": "GrimReapersSprint01 / GrimReapersSprintBonus"
+  }
+ },
+ "cost": {
+  "vatsOptimized": {
+   "name": "V.A.T.S. Optimized",
+   "star": 3,
+   "mult": 0.65,
+   "src": {
+    "type": "OMOD",
+    "edid": "mod_Legendary_Weapon3_VATSCostAP"
+   }
+  },
+  "scanners": {
+   "name": "Scanner's",
+   "star": 4,
+   "pieces": [
+    1,
+    0.95,
+    0.9,
+    0.85,
+    0.8,
+    0.75,
+    0.75
+   ],
+   "src": {
+    "type": "PERK",
+    "edid": "Legendary_PowerArmor_ScannersPerk"
+   }
+  },
+  "comboBreaker": {
+   "name": "Combo-Breaker's",
+   "star": 4,
+   "chance": 50,
+   "chanceAuto": 10,
+   "src": {
+    "type": "PERK+GLOB",
+    "edid": "Legendary_Weapon_ComboBreakerPerk"
+   }
+  },
+  "bloodSacrifice": {
+   "name": "Blood Sacrifice!",
+   "ranks": [
+    2.5,
+    2.25,
+    2,
+    1.5
+   ],
+   "src": {
+    "type": "PERK",
+    "edid": "LGN_BloodSacrifice_Perk01-04"
+   }
+  },
+  "jellyFingers": {
+   "name": "Jelly Fingers",
+   "mult": 1.5,
+   "src": {
+    "type": "PERK",
+    "edid": "SURV_Disease_JellyFingers_Perk"
+   }
+  }
+ },
+ "regen": {
+  "pause": 1,
+  "pauseSrc": "fDamagedAPRegenDelay",
+  "combatMult": 0.75,
+  "combatMultSrc": "fCombatActionPointsRegenRateMult"
+ },
+ "weapons": [
+  {
+   "n": ".44 Pistol",
+   "e": "44",
+   "cls": "pistol",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": ".50 Cal Machine Gun",
+   "e": "50CalMachineGun",
+   "cls": "heavy",
+   "ap": 12,
+   "autoMelee": false
+  },
+  {
+   "n": "10mm Pistol",
+   "e": "10mm",
+   "cls": "pistol",
+   "ap": 15,
+   "autoMelee": false
+  },
+  {
+   "n": "10mm Submachine Gun",
+   "e": "10mmSMG",
+   "cls": "rifle",
+   "ap": 14,
+   "autoMelee": false
+  },
+  {
+   "n": "Alien Blaster",
+   "e": "AlienBlaster",
+   "cls": "pistol",
+   "ap": 17,
+   "autoMelee": false
+  },
+  {
+   "n": "Alien Disintegrator",
+   "e": "AlienRifle",
+   "cls": "rifle",
+   "ap": 17,
+   "autoMelee": false
+  },
+  {
+   "n": "Anti-Scorched 10mm Submachine Gun",
+   "e": "DEPRECATED_MTR06_10mmSMG_ScorchedKiller",
+   "cls": "rifle",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Assault Rifle",
+   "e": "AssaultRifle",
+   "cls": "rifle",
+   "ap": 17,
+   "autoMelee": false
+  },
+  {
+   "n": "Assaultron Blade",
+   "e": "DLC01_AssaultronBlade",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Auto Axe",
+   "e": "AutoAxe",
+   "cls": "melee",
+   "ap": 9,
+   "autoMelee": true
+  },
+  {
+   "n": "Auto Grenade Launcher",
+   "e": "AutoGrenadeLauncher",
+   "cls": "heavy",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Baseball Bat",
+   "e": "BaseballBat",
+   "cls": "melee",
+   "ap": 40,
+   "autoMelee": false
+  },
+  {
+   "n": "Baton",
+   "e": "Baton",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Bear Arm",
+   "e": "BearArm",
+   "cls": "melee",
+   "ap": 32,
+   "autoMelee": false
+  },
+  {
+   "n": "Black Powder Blunderbuss",
+   "e": "Blackpowder_Pistol_Blunderbuss",
+   "cls": "pistol",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Black Powder Pistol",
+   "e": "Blackpowder_Pistol",
+   "cls": "pistol",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Black Powder Rifle",
+   "e": "BlackPowder_Rifle",
+   "cls": "rifle",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Board",
+   "e": "Board",
+   "cls": "melee",
+   "ap": 34,
+   "autoMelee": false
+  },
+  {
+   "n": "Bone Club",
+   "e": "BoneClub",
+   "cls": "melee",
+   "ap": 31,
+   "autoMelee": false
+  },
+  {
+   "n": "Bone Hammer",
+   "e": "Bonehammer",
+   "cls": "melee",
+   "ap": 49,
+   "autoMelee": false
+  },
+  {
+   "n": "Bow",
+   "e": "RegularBow",
+   "cls": "bow",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Bowie Knife",
+   "e": "BowieKnife",
+   "cls": "melee",
+   "ap": 19,
+   "autoMelee": false
+  },
+  {
+   "n": "Boxing Glove",
+   "e": "BoxingGlove",
+   "cls": "melee",
+   "ap": 27,
+   "autoMelee": false
+  },
+  {
+   "n": "Broadsider",
+   "e": "Broadsider",
+   "cls": "heavy",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Cattleprod",
+   "e": "Cattleprod",
+   "cls": "melee",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Chainsaw",
+   "e": "Chainsaw_76",
+   "cls": "melee",
+   "ap": 9,
+   "autoMelee": true
+  },
+  {
+   "n": "Chaos Engine",
+   "e": "HIDE_crDrifterM79",
+   "cls": "heavy",
+   "ap": 10,
+   "autoMelee": false
+  },
+  {
+   "n": "Chinese Officer Sword",
+   "e": "ChineseOfficerSword",
+   "cls": "melee",
+   "ap": 31,
+   "autoMelee": false
+  },
+  {
+   "n": "Circuit Breaker",
+   "e": "10mm_CircuitBreaker",
+   "cls": "pistol",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Combat Knife",
+   "e": "Knife",
+   "cls": "melee",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Combat Rifle",
+   "e": "CombatRifle",
+   "cls": "rifle",
+   "ap": 15,
+   "autoMelee": false
+  },
+  {
+   "n": "Combat Shotgun",
+   "e": "CombatShotgun",
+   "cls": "shotgun",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Commie Whacker",
+   "e": "DLC04_CommieWhacker",
+   "cls": "melee",
+   "ap": 12,
+   "autoMelee": false
+  },
+  {
+   "n": "Compound Bow",
+   "e": "CompoundBow",
+   "cls": "bow",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Cremator",
+   "e": "Cremator",
+   "cls": "heavy",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Crossbow",
+   "e": "Crossbow",
+   "cls": "bow",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Crusader",
+   "e": "bospistol",
+   "cls": "pistol",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Cryolator",
+   "e": "Cryolator",
+   "cls": "heavy",
+   "ap": 10,
+   "autoMelee": false
+  },
+  {
+   "n": "Cultist Blade",
+   "e": "CultistBlade",
+   "cls": "melee",
+   "ap": 30,
+   "autoMelee": false
+  },
+  {
+   "n": "Cultist Dagger",
+   "e": "CultistDagger",
+   "cls": "melee",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Death Tambo",
+   "e": "DeathTambo",
+   "cls": "melee",
+   "ap": 29,
+   "autoMelee": false
+  },
+  {
+   "n": "Deathclaw Gauntlet",
+   "e": "DeathclawGauntlet",
+   "cls": "melee",
+   "ap": 35,
+   "autoMelee": false
+  },
+  {
+   "n": "Dom Pedro",
+   "e": "Nitro",
+   "cls": "pistol",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Double-Barrel Shotgun",
+   "e": "DoubleBarrelShotgun",
+   "cls": "shotgun",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Drill",
+   "e": "Drill",
+   "cls": "melee",
+   "ap": 8,
+   "autoMelee": true
+  },
+  {
+   "n": "Electro Enforcer",
+   "e": "ElectroEnforcer",
+   "cls": "melee",
+   "ap": 58,
+   "autoMelee": false
+  },
+  {
+   "n": "Enclave Plasma",
+   "e": "Enclave_PlasmaGun",
+   "cls": "pistol",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Fat Man",
+   "e": "Fatman",
+   "cls": "heavy",
+   "ap": 40,
+   "autoMelee": false
+  },
+  {
+   "n": "Fire Axe",
+   "e": "FireAxe",
+   "cls": "melee",
+   "ap": 44,
+   "autoMelee": false
+  },
+  {
+   "n": "Flamer",
+   "e": "Flamer",
+   "cls": "heavy",
+   "ap": 10,
+   "autoMelee": false
+  },
+  {
+   "n": "Gamma Gun",
+   "e": "GammaGun",
+   "cls": "pistol",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Gatling Gun",
+   "e": "GatlingGun",
+   "cls": "heavy",
+   "ap": 14,
+   "autoMelee": false
+  },
+  {
+   "n": "Gatling Laser",
+   "e": "GatlingLaser",
+   "cls": "heavy",
+   "ap": 8,
+   "autoMelee": false
+  },
+  {
+   "n": "Gatling Plasma",
+   "e": "GatlingPlasma",
+   "cls": "heavy",
+   "ap": 14,
+   "autoMelee": false
+  },
+  {
+   "n": "Gauntlet",
+   "e": "Gauntlet",
+   "cls": "melee",
+   "ap": 32,
+   "autoMelee": false
+  },
+  {
+   "n": "Gauss Minigun",
+   "e": "GaussMinigun",
+   "cls": "heavy",
+   "ap": 14,
+   "autoMelee": false
+  },
+  {
+   "n": "Gauss Pistol",
+   "e": "GaussPistol",
+   "cls": "pistol",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Gauss Rifle",
+   "e": "GaussRifle",
+   "cls": "rifle",
+   "ap": 30,
+   "autoMelee": false
+  },
+  {
+   "n": "Gauss Shotgun",
+   "e": "gaussshotgun",
+   "cls": "shotgun",
+   "ap": 24,
+   "autoMelee": false
+  },
+  {
+   "n": "Golf Club",
+   "e": "GolfClub",
+   "cls": "melee",
+   "ap": 40,
+   "autoMelee": false
+  },
+  {
+   "n": "Grognak's Axe",
+   "e": "DN160_GrognakAxe",
+   "cls": "melee",
+   "ap": 46,
+   "autoMelee": false
+  },
+  {
+   "n": "Guitar Sword",
+   "e": "GuitarSword",
+   "cls": "melee",
+   "ap": 32,
+   "autoMelee": false
+  },
+  {
+   "n": "Gulper Smacker",
+   "e": "E08A_GulperSmacker",
+   "cls": "melee",
+   "ap": 45,
+   "autoMelee": false
+  },
+  {
+   "n": "Handmade Rifle",
+   "e": "DLC04_HandMadeGun",
+   "cls": "rifle",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Harpoon Gun",
+   "e": "DLC03_HarpoonGun",
+   "cls": "heavy",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Hatchet",
+   "e": "Hatchet",
+   "cls": "melee",
+   "ap": 29,
+   "autoMelee": false
+  },
+  {
+   "n": "Hellstorm Missile Launcher",
+   "e": "BOSRocketLauncher",
+   "cls": "heavy",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Hog Splitter",
+   "e": "HogSplitter",
+   "cls": "melee",
+   "ap": 46,
+   "autoMelee": false
+  },
+  {
+   "n": "Hunting Rifle",
+   "e": "HuntingRifle",
+   "cls": "rifle",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Knuckles",
+   "e": "Knuckles",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Laser Gun",
+   "e": "LaserGun",
+   "cls": "pistol",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Lead Pipe",
+   "e": "LeadPipe",
+   "cls": "melee",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "Lever Action Rifle",
+   "e": "DLC03_LeverGun",
+   "cls": "rifle",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Light Machine Gun",
+   "e": "MG42",
+   "cls": "heavy",
+   "ap": 10,
+   "autoMelee": false
+  },
+  {
+   "n": "M79 Grenade Launcher",
+   "e": "M79",
+   "cls": "heavy",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Machete",
+   "e": "Machete",
+   "cls": "melee",
+   "ap": 31,
+   "autoMelee": false
+  },
+  {
+   "n": "Meat Hook",
+   "e": "DLC03_MeatHook",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Minigun",
+   "e": "Minigun",
+   "cls": "heavy",
+   "ap": 8,
+   "autoMelee": false
+  },
+  {
+   "n": "Missile Launcher",
+   "e": "MissileLauncher",
+   "cls": "heavy",
+   "ap": 25,
+   "autoMelee": false
+  },
+  {
+   "n": "Mole Miner Gauntlet",
+   "e": "MoleMinerGauntlet",
+   "cls": "melee",
+   "ap": 31,
+   "autoMelee": false
+  },
+  {
+   "n": "Multi-Purpose Axe",
+   "e": "WoodCuttingAxe",
+   "cls": "melee",
+   "ap": 43,
+   "autoMelee": false
+  },
+  {
+   "n": "Pepper Shaker",
+   "e": "PepperShaker",
+   "cls": "heavy",
+   "ap": 14,
+   "autoMelee": false
+  },
+  {
+   "n": "Pickaxe",
+   "e": "Pickaxe",
+   "cls": "melee",
+   "ap": 43,
+   "autoMelee": false
+  },
+  {
+   "n": "Pipe Bolt-Action",
+   "e": "PipeBoltAction",
+   "cls": "pistol",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Pipe Gun",
+   "e": "PipeGun",
+   "cls": "pistol",
+   "ap": 13,
+   "autoMelee": false
+  },
+  {
+   "n": "Pipe Revolver",
+   "e": "PipeRevolver",
+   "cls": "pistol",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Pipe Wrench",
+   "e": "PipeWrench",
+   "cls": "melee",
+   "ap": 27,
+   "autoMelee": false
+  },
+  {
+   "n": "Pitchfork",
+   "e": "Pitchfork",
+   "cls": "melee",
+   "ap": 33,
+   "autoMelee": false
+  },
+  {
+   "n": "Plasma Caster",
+   "e": "PlasmaCaster",
+   "cls": "heavy",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Plasma Cutter",
+   "e": "PlasmaSword",
+   "cls": "melee",
+   "ap": 39,
+   "autoMelee": false
+  },
+  {
+   "n": "Plasma Gun",
+   "e": "PlasmaGun",
+   "cls": "pistol",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Pole Hook",
+   "e": "DLC03_PoleHook",
+   "cls": "melee",
+   "ap": 38,
+   "autoMelee": false
+  },
+  {
+   "n": "Pool Cue",
+   "e": "PoolCue",
+   "cls": "melee",
+   "ap": 36,
+   "autoMelee": false
+  },
+  {
+   "n": "Power Fist",
+   "e": "PowerFist",
+   "cls": "melee",
+   "ap": 33,
+   "autoMelee": false
+  },
+  {
+   "n": "Pump-Action Shotgun",
+   "e": "PumpActionShotgun",
+   "cls": "shotgun",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Radium Rifle",
+   "e": "RadiumRifle",
+   "cls": "rifle",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "Railway Rifle",
+   "e": "SDOW_HTO_crSlasher_Boss_RailwayRifle",
+   "cls": "rifle",
+   "ap": 15,
+   "autoMelee": false
+  },
+  {
+   "n": "Revolutionary Sword",
+   "e": "RevolutionarySword",
+   "cls": "melee",
+   "ap": 30,
+   "autoMelee": false
+  },
+  {
+   "n": "Ripper",
+   "e": "Ripper",
+   "cls": "melee",
+   "ap": 9,
+   "autoMelee": true
+  },
+  {
+   "n": "Rolling Pin",
+   "e": "RollingPin",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Sheepsquatch Club",
+   "e": "SheepSquatchClub",
+   "cls": "melee",
+   "ap": 32,
+   "autoMelee": false
+  },
+  {
+   "n": "Sheepsquatch Staff",
+   "e": "SheepsquatchStaff",
+   "cls": "melee",
+   "ap": 49,
+   "autoMelee": false
+  },
+  {
+   "n": "Shepherd's Crook",
+   "e": "ShepherdsCrook",
+   "cls": "melee",
+   "ap": 43,
+   "autoMelee": false
+  },
+  {
+   "n": "Shishkebab",
+   "e": "Shishkebab",
+   "cls": "melee",
+   "ap": 38,
+   "autoMelee": false
+  },
+  {
+   "n": "Shovel",
+   "e": "Shovel",
+   "cls": "melee",
+   "ap": 39,
+   "autoMelee": false
+  },
+  {
+   "n": "Sickle",
+   "e": "Sickle",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Single Action Revolver",
+   "e": "SingleActionRevolver",
+   "cls": "pistol",
+   "ap": 24,
+   "autoMelee": false
+  },
+  {
+   "n": "Ski Sword",
+   "e": "SkiSword",
+   "cls": "melee",
+   "ap": 32,
+   "autoMelee": false
+  },
+  {
+   "n": "Slasher Knife",
+   "e": "SDOW_crKnife_SlasherBoss",
+   "cls": "melee",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Sledgehammer",
+   "e": "Sledgehammer",
+   "cls": "melee",
+   "ap": 44,
+   "autoMelee": false
+  },
+  {
+   "n": "Spear",
+   "e": "Spear",
+   "cls": "melee",
+   "ap": 31,
+   "autoMelee": false
+  },
+  {
+   "n": "Splinter",
+   "e": "HIDE_crDrifter10mmSMG",
+   "cls": "rifle",
+   "ap": 10,
+   "autoMelee": false
+  },
+  {
+   "n": "Submachine Gun",
+   "e": "SubmachineGun",
+   "cls": "rifle",
+   "ap": 15,
+   "autoMelee": false
+  },
+  {
+   "n": "Super Sledge",
+   "e": "SuperSledge",
+   "cls": "melee",
+   "ap": 52,
+   "autoMelee": false
+  },
+  {
+   "n": "Switchblade",
+   "e": "Switchblade",
+   "cls": "melee",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Tempest",
+   "e": "HIDE_crDrifterAssaultronBlade",
+   "cls": "melee",
+   "ap": 10,
+   "autoMelee": false
+  },
+  {
+   "n": "Tenderizer",
+   "e": "MeatTenderizer",
+   "cls": "melee",
+   "ap": 46,
+   "autoMelee": false
+  },
+  {
+   "n": "Tesla",
+   "e": "DLC01LightningGun",
+   "cls": "rifle",
+   "ap": 17,
+   "autoMelee": false
+  },
+  {
+   "n": "Tesla Cannon",
+   "e": "TeslaCannon",
+   "cls": "heavy",
+   "ap": 19,
+   "autoMelee": false
+  },
+  {
+   "n": "Tesla Rifle",
+   "e": "SDOW_HTO_crSlasher_Boss_LightningGun",
+   "cls": "rifle",
+   "ap": 30,
+   "autoMelee": false
+  },
+  {
+   "n": "The Dragon",
+   "e": "BlackPowder_Rifle_Dragon",
+   "cls": "rifle",
+   "ap": 28,
+   "autoMelee": false
+  },
+  {
+   "n": "The Fixer",
+   "e": "CombatRifle_Fixer",
+   "cls": "rifle",
+   "ap": 16,
+   "autoMelee": false
+  },
+  {
+   "n": "The Invader",
+   "e": "atx_alienprobe",
+   "cls": "melee",
+   "ap": 18,
+   "autoMelee": false
+  },
+  {
+   "n": "Thirst Zapper",
+   "e": "ThirstZapper",
+   "cls": "pistol",
+   "ap": 20,
+   "autoMelee": false
+  },
+  {
+   "n": "Tire Iron",
+   "e": "TireIron",
+   "cls": "melee",
+   "ap": 26,
+   "autoMelee": false
+  },
+  {
+   "n": "Ultracite Gatling Laser",
+   "e": "Ultracite_GatlingLaser",
+   "cls": "heavy",
+   "ap": 12,
+   "autoMelee": false
+  },
+  {
+   "n": "Ultracite Laser Gun",
+   "e": "UltraciteLaserGun",
+   "cls": "pistol",
+   "ap": 14,
+   "autoMelee": false
+  },
+  {
+   "n": "Ultracite Terror Sword",
+   "e": "RD01_UltraciteTerrorSword",
+   "cls": "melee",
+   "ap": 51,
+   "autoMelee": false
+  },
+  {
+   "n": "V63 Laser Carbine",
+   "e": "meltdown",
+   "cls": "rifle",
+   "ap": 30,
+   "autoMelee": false
+  },
+  {
+   "n": "V63 Zweihaender",
+   "e": "Stormcutter",
+   "cls": "melee",
+   "ap": 47,
+   "autoMelee": false
+  },
+  {
+   "n": "Walking Cane",
+   "e": "WalkingCane",
+   "cls": "melee",
+   "ap": 37,
+   "autoMelee": false
+  },
+  {
+   "n": "War Drum",
+   "e": "WarDrum",
+   "cls": "melee",
+   "ap": 48,
+   "autoMelee": false
+  },
+  {
+   "n": "War Glaive",
+   "e": "WarGlaive",
+   "cls": "melee",
+   "ap": 45,
+   "autoMelee": false
+  },
+  {
+   "n": "War Shrike",
+   "e": "WarShrike",
+   "cls": "melee",
+   "ap": 50,
+   "autoMelee": false
+  },
+  {
+   "n": "Western Revolver",
+   "e": "DLC04_Revolver",
+   "cls": "pistol",
+   "ap": 22,
+   "autoMelee": false
+  }
+ ],
+ "warnings": []
+}

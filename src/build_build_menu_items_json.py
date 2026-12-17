@@ -61,6 +61,7 @@ if HERE not in sys.path:
 
 import tsv_source                         # noqa: E402
 import camp_build_menu                    # noqa: E402
+import camp_budget                        # noqa: E402
 import build_camp_items_json as C         # noqa: E402  shared CAMP helpers
 
 csv.field_size_limit(10 ** 9)
@@ -155,7 +156,17 @@ class Data:
                                "premium": "premium" in (r.get("XALG_Flags") or "").lower()}
         self.book = {fid(r["FormID"]): r for r in rows(newest("BOOK_Export_*.tsv", ch, exclude=["_Locations"]))}
         glob_rows = list(rows(newest("GLOB_Export_*.tsv", ch)))
+        self.glob_rows = glob_rows
         self.glob_index = C.build_index(glob_rows, "FormID")
+        # Magic effects: description (<mag>), flags (bit 2 = detrimental) and
+        # the resist actor value, for the "spell on use" rows (decon shower).
+        self.mgef = {fid(r.get("MGEF_FormID")): r
+                     for r in rows(newest("MGEF_Export_*.tsv", ch, exclude=["_Explosions"]))}
+        self.avif_full = {(r.get("EDID") or "").strip(): C.clean_str(r.get("FULL") or "")
+                          for r in rows(newest("AVIF_Export_*.tsv", ch, exclude=["_Refs"]))}
+        # CAMP budget cost, pack-ins included (src/camp_budget.py).
+        import camp_budget
+        self.budget = camp_budget.Budget(ch)
         # WorkshopCount GLOBs -> the recipes they limit (same rule as the buff stations)
         self.limits = collections.defaultdict(list)
         for r in glob_rows:
@@ -214,6 +225,9 @@ def _fmt_secs(s):
     s = int(round(s))
     if s >= 3600 and s % 3600 == 0:
         return f"{s // 3600} hour{'s' if s // 3600 != 1 else ''}"
+    if s >= 3600 and s % 60 == 0:
+        h, m = divmod(s // 60, 60)
+        return f"{h} hour{'s' if h != 1 else ''} {m} min"
     if s >= 60:
         m = s / 60
         return f"{m:g} min"
@@ -221,6 +235,17 @@ def _fmt_secs(s):
 
 
 _ROBOT = re.compile(r"RobotFaction.*?=\s*1\.0", re.I)
+
+
+def _who(cond):
+    """Who a spell effect applies to, from its conditions: robots only, not
+    robots, players only. Empty when it applies to everyone."""
+    m = re.search(r"GetInFaction\(RobotFaction[^)]*\)\s*=\s*([01])", cond)
+    if m:
+        return " (robots only)" if m.group(1) == "1" else " (not robots)"
+    if re.search(r"GetIsPlayer\([^)]*\)\s*=\s*1", cond):
+        return " (players only)"
+    return ""
 
 
 def spell_rows(D, spel_fid):
@@ -233,6 +258,12 @@ def spell_rows(D, spel_fid):
         mag = C.safe_float(r.get("EFIT_Magnitude") or "") or 0.0
         dur = C.safe_float(r.get("EFIT_Duration") or "") or 0.0
         robots = bool(_ROBOT.search(r.get("Conditions") or ""))
+        who = _who(r.get("Conditions") or "")
+        m = D.mgef.get(fid(r.get("EFID_MGEF_FormID")), {})
+        desc = C.clean_str(m.get("DNAM_MagicItemDescription") or "")
+        flags = m.get("DATA_Flags") or ""
+        resist = re.search(r'"([^"]+)"', m.get("ResistValue") or "")
+        label = re.sub(r"\s*(Effect)?(DUPLICATE\d*)?$", "", name).strip() or name
         if mgef.startswith("SURV_Drink_Effect"):
             out.append(f"Quenches Thirst: {mag:g} ({_fmt_secs(mag)})")
         elif mgef.startswith("SURV_Food_Effect"):
@@ -243,11 +274,21 @@ def spell_rows(D, spel_fid):
             total = mag * dur if dur > 1 else mag
             out.append(f"Restores Health: {total:g}" + (f" over {_fmt_secs(dur)}" if dur > 1 else ""))
         elif name and not name.startswith(("SURV_", "zzz")):
-            label = re.sub(r"DUPLICATE\d*$", "", name).strip()
-            val = f"{mag:g}" if mag else "Yes"
-            if dur > 1:
+            # The effect's own in-game description with the magnitude filled
+            # in ("Remove <mag> points of Radiation."), else a detrimental
+            # effect with a resist value is damage of that type, else the
+            # figure (or Yes for a no-magnitude effect such as a cure).
+            if "<mag>" in desc:
+                val = desc.replace("<mag>", f"{mag:g}").replace("<dur>", _fmt_secs(dur)).rstrip(".")
+                val = re.sub(r"^(Remove|Restore|Increase|Reduce|Cure)\b", lambda x: x.group(1) + "s", val)
+            elif len(flags) > 2 and flags[2] == "1" and resist and mag:
+                kind = re.sub(r"\s*Resistance$", "", resist.group(1)).strip()
+                val = f"{mag:g} {kind} damage"
+            else:
+                val = f"{mag:g}" if mag else "Yes"
+            if dur > 1 and "<dur>" not in desc:
                 val += f" for {_fmt_secs(dur)}"
-            out.append(f"{label}{' (robots)' if robots else ''}: {val}")
+            out.append(f"{label}{who}: {val}")
     return out
 
 
@@ -317,11 +358,31 @@ def output_for(D, o, name):
     if "playerrechargerkeyword" in o["kw"].lower():
         core = "Plasma Cores" if "plasma" in (name + o["edid"]).lower() else "Fusion Cores"
         info = f"Recharges {core} placed in it while it is powered."
+        # Recharger stash groups (DFOB WorkshopStashActivatorGroupTypeRecharger
+        # -> FLST of GLOBs): the group GLOB for this core type is how many cores
+        # it holds; the ChargeRate GLOB (DFOB ...RechargerChargeRate_DO) is the
+        # charge added per minute, in percent (1 = 1% a minute, 100 minutes
+        # from empty to full, which matches players' timings).
+        word = core[:-1].replace(" ", "").lower()          # fusioncore / plasmacore
+        hold = rate = None
+        for g in D.glob_rows:
+            refs = " ".join(v or "" for k, v in g.items() if k and k.lower().startswith("ref"))
+            e = (g.get("EDID") or "")
+            if "WorkshopStashActivatorGroupType_Recharger:FLST" in refs and e.lower().endswith(word):
+                hold = C.safe_float(g.get("FLTV") or "")
+            if "WorkshopStashActivatorGroupRechargerChargeRate_DO:DFOB" in refs:
+                rate = C.safe_float(g.get("FLTV") or "")
+        if hold:
+            out_rows.append(f"Holds: {hold:g} {core}")
+        if rate:
+            full = 100 / rate
+            out_rows.append(f"Charge Rate: {rate:g}% per minute")
+            out_rows.append(f"Empty to Full: {_fmt_secs(full * 60)}")
     return info, out_rows, production, notes, bucket
 
 
 # ---------------------------------------------------------------- items
-def build_info(D, recipe, o):
+def build_info(D, recipe, o, obj_fid=""):
     camp = work = None
     for e, val in D.limits.get(recipe, []):
         if re.search(r"_camp$", e, re.I):
@@ -332,12 +393,20 @@ def build_info(D, recipe, o):
     if camp is None and work is not None and len(lims) == 1:
         camp = work
     p = o["props"]
-    power = bool((p.get("PowerRequired") or 0) > 0 or "workshopcanbepowered" in o["kw"].lower())
-    flam = p.get("WorkshopBudgetObjectMultiplier")
+    # Power: the PowerRequired property is the power units it draws. A
+    # powerable object with no figure still needs power, so it says Yes.
+    pw = p.get("PowerRequired")
+    if pw:
+        power = f"{pw:g}"
+    elif "workshopcanbepowered" in o["kw"].lower():
+        power = "Yes"
+    else:
+        power = "No"
+    flam = D.budget.cost(obj_fid, p)
     return ("Build Limit per Camp: {}\nBuild Limit per Workshop: {}\nPower Required: {}\n"
             "Flamingo Units: {}").format(
         camp if camp is not None else "—", work if work is not None else "—",
-        "Yes" if power else "No", f"{flam:g}" if flam is not None else "—")
+        power, camp_budget.fmt(flam))
 
 
 def leaves(D, f, seen):
@@ -387,7 +456,7 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
         "tradeable": obtain.get("tradeable"),
         "planName": book.get("planName") or "",
         "craftingRequirements": C.fvpa_to_array(C.effective_fvpa(cobj)) if cobj else [],
-        "buildInfo": build_info(D, recipe, o),
+        "buildInfo": build_info(D, recipe, o, obj_fid),
         "outputInfo": info,
         "outputRows": out_rows,
         "outputNotes": notes,
@@ -407,9 +476,36 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
         tech += [f"ENTM EDID: {entm_edid}", f"ENTM FormID: {entm_fid}"]
     if o["edid"]:
         tech += [f"{o['sig']} EDID: {o['edid']}", f"{o['sig']} FormID: {obj_fid}"]
+    if D.budget.is_pkin(obj_fid):
+        tech += [f"PKIN EDID: {D.budget.pkin[obj_fid]['edid']}", f"PKIN FormID: {obj_fid}"]
+        tech += [f"Pack-in Piece: {e} ({s}) = {camp_budget.fmt(c)} Flamingo Units"
+                 for e, s, c in D.budget.pieces(obj_fid)]
     tech += [f"COBJ EDID: {cobj.get('COBJ_EDID', '')}", f"COBJ FormID: {recipe}"]
     item["technicalNotes"] = "\n".join(tech)
     return item
+
+
+# Store unlocks: the item lands on the account, it can't be traded.
+BOUND_ROUTES = {"Scoreboard", "Atom Shop", "Limited Time Bundle", "Fallout 1st"}
+
+
+def set_tradeable(items):
+    """Tradeable = can the PLAN be traded (Duchess, 17 Dec 2026). Each plan
+    route already carries its plan's own flag (BOOK keywords, via the plan
+    checklist / gold vendor data); store routes are bound. The item row says
+    Yes when any way of getting it gives a tradeable plan, No when none does."""
+    for it in items:
+        flags = []
+        for r in it.get("obtainRoutes") or []:
+            if not r.get("populated"):
+                continue
+            if r.get("tradeable") is None and r.get("route") in BOUND_ROUTES:
+                r["tradeable"] = False
+            flags.append(r.get("tradeable"))
+        if any(f is True for f in flags):
+            it["tradeable"] = True
+        elif flags and all(f is False for f in flags):
+            it["tradeable"] = False
 
 
 def camp_guides():
@@ -496,6 +592,7 @@ def build(ch):
     # Plan-checklist sources + Limited Time Bundles (camp_plan_routes.py).
     import camp_plan_routes
     camp_plan_routes.enrich(items, D.dist, "build-menu")
+    set_tradeable(items)
     out = {"generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "type": "build_menu_items", "count": len(items), "items": items}
     os.makedirs(D.dist, exist_ok=True)

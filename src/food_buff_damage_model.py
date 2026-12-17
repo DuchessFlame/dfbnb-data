@@ -177,7 +177,9 @@ def damage_mechanics(rules, data_dir, warn=print):
         "scale": dm.get("scale", 10),
         "luck": dm.get("luck", 15),
         "luckCurve": sorted(luck or []),
-        "critBase": gm.get("fVATSCriticalChargeBase") or 0,
+        # Ask the Devs #19 (Matt, 17 Dec 2026): the Luck curve alone fills the meter; the GMST base is only a
+        # fallback for when the curve isn't set, so it's not added on top.
+        "critBase": 0 if luck else (gm.get("fVATSCriticalChargeBase") or 0),
         "critCost": ep_value(dm.get("crit_cost_perk", "CriticalSavvy03"), "Mod VATS Critical Cost") or 100,
         "betterCrit": ep_value(dm.get("crit_bonus_perk", "BetterCriticals03"), "Mod My Critical Hit Damage Mult") or 0,
         "allBuilds": cards(dm.get("all_builds")),

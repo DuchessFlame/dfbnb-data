@@ -259,7 +259,11 @@ def main():
     if len([k for k in wb if k]) > 1: warn(f"player weapons with different crit charge bonus: {wb}")
     meter = {
         "max": exe_limit,
-        "base": gm.get("fVATSCriticalChargeBase"), "gmstMult": gm.get("fVATSCriticalChargeMult"),
+        # Ask the Devs #19 (Matt, 17 Dec 2026): a V.A.T.S. hit fills the meter by the Luck curve ONLY.
+        # fVATSCriticalChargeBase / Mult (5 + 1.5 x Luck) are a fallback used only when the curve isn't set,
+        # so they're never added on top. base = 0 while the curve is there; the GMST values are kept as "fallback".
+        "base": 0 if curves.get("CT_LuckVATSCriticalCharge") else gm.get("fVATSCriticalChargeBase"),
+        "fallback": {"base": gm.get("fVATSCriticalChargeBase"), "mult": gm.get("fVATSCriticalChargeMult")},
         "weaponBonus": weapon_bonus,
         "luckyHit": omod_prop("mod_Legendary_Weapon3_CritSpeed", "CriticalChargeBonus"),
         "luckyHitName": omod_name.get("mod_Legendary_Weapon3_CritSpeed", "Lucky Hit"),

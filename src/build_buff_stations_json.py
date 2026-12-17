@@ -39,6 +39,7 @@ import re
 from pathlib import Path
 import tsv_source          # one resolver for every export selection
 import camp_config       # hand-maintained tables live in data/camp/*.json
+import camp_budget       # CAMP budget cost, pack-ins included
 import gold_vendor       # generative Gold Bullion route (ENTM -> vendor plan)
 import reusable_images   # art the site already hosts — season_images first
 from cut_content import CUT_OBTAIN_TEXT
@@ -223,6 +224,10 @@ LVLI_BY_MEMBER = {}
 # from one recipe, so it shares that recipe's WorkshopCount limit.
 LVLI_ENTRIES_BY_LIST = {}
 LVLI_EDID = {}
+# (build list, member) -> the entry's conditions: what unlocks that entry in
+# the build menu (HasLearnedRecipe = a plan, HasEntitlement = Atom Shop,
+# IsTrueForConditionForm = a CNDF holding either). Mia #1474.
+LVLI_ENTRY_COND = {}
 if LVLI_ENTRIES_PATH:
     for r in rows(LVLI_ENTRIES_PATH):
         lvli = (r.get("LVLI_FormID") or "").strip().upper()
@@ -234,6 +239,8 @@ if LVLI_ENTRIES_PATH:
         member = ref.split(":")[0].strip().upper() if ref else ""
         if lvli and member:
             LVLI_BY_MEMBER.setdefault(member, []).append(lvli)
+            LVLI_ENTRY_COND[(lvli, member)] = " ".join(
+                (r.get(f"Cond{i}") or "") for i in range(1, 11))
             bits = [b.strip() for b in ref.split(":")]
             LVLI_ENTRIES_BY_LIST.setdefault(lvli, []).append(
                 (member, bits[1] if len(bits) > 1 else "", bits[2] if len(bits) > 2 else ""))
@@ -731,12 +738,58 @@ def image_for(entm, furn_edid):
     return IMG_BASE + (furn_edid or "").lower() + ".avif"
 
 
+COBJ_BY_FID = {(r.get("COBJ_FormID") or "").strip().upper(): r for r in ALL_COBJ_ROWS}
+_CNDF_TEXT = {(r.get("FormID") or r.get("CNDF_FormID") or "").strip().upper(): "\t".join(str(v) for v in r.values())
+              for r in _tsv_rows("CNDF_Export_*.tsv")}
+_RECIPE_RE = re.compile(r"HasLearnedRecipe[(|][^\[]*\[COBJ:([0-9A-F]{8})\]")
+_CNDF_RE = re.compile(r"IsTrueForConditionForm[(|][^\[]*\[CNDF:([0-9A-F]{8})\]")
+
+
+def _entry_plan(lvli, fid, list_cobj):
+    """Plan for one build-list entry, read from the entry's own conditions:
+    HasLearnedRecipe(<CondProxy COBJ>) -> that COBJ's plan; a CNDF -> the
+    recipe inside it; HasEntitlement only -> no plan (Atom Shop); no
+    condition -> the build list recipe's own plan."""
+    cond = LVLI_ENTRY_COND.get((lvli, fid), "")
+    recipes = _RECIPE_RE.findall(cond)
+    for cn in _CNDF_RE.findall(cond):
+        recipes += _RECIPE_RE.findall(_CNDF_TEXT.get(cn, ""))
+    for rc in recipes:
+        row = COBJ_BY_FID.get(rc)
+        if row:
+            plan = plan_name_for_row(row)
+            if plan:
+                return plan
+    if cond.strip():
+        return ""
+    return plan_name_for_row(list_cobj)
+
+
+def crafting_via_build_list(fid):
+    """(fvpa, plan, found): the build list the item is an entry of, its
+    recipe's components, and the plan that unlocks this entry."""
+    for lvli in LVLI_BY_MEMBER.get((fid or "").upper(), []):
+        for c in COBJ_BY_CNAM.get(lvli, []):
+            fv = (c.get("FVPA") or "").strip()
+            if fv:
+                return fv, _entry_plan(lvli, (fid or "").upper(), c), True
+    return "", "", False
+
+
 def crafting_for(fid, furn_edid):
     for c in COBJ_BY_CNAM.get(fid, []):
         fv = _row_fvpa(c)
         plan = plan_name_for_row(c)
         if fv or plan:
             return fvpa_to_text(fv), plan, fvpa_to_array(fv)
+    # Real recipe chain: item -> build list entry (+ its unlock condition)
+    # -> the build list's recipe. Runs before any name matching (Mia #1474:
+    # the Vault Girl Arm Wrestle Machine took the Vault Girl statue's recipe).
+    fv, plan, found = crafting_via_build_list(fid)
+    if found:
+        return fvpa_to_text(fv), plan, fvpa_to_array(fv)
+    # Not on any build list (e.g. Rusty Saxophone): only a CondProxy row
+    # (no CNAM, plan only) whose EDID names the item can stand in.
     token = re.sub(r"^(ATX_|SCORE_S\d+_|SCORE_)", "", furn_edid or "").split("_")[-1].lower()
     if len(token) >= 6:
         # Scan every COBJ row (CondProxy rows have no CNAM, so they're not in
@@ -745,6 +798,8 @@ def crafting_for(fid, furn_edid):
         # over a bare name-only proxy row.
         fallback = None
         for c in ALL_COBJ_ROWS:
+            if (c.get("CNAM_FormID") or "").strip():
+                continue   # a recipe for some other object (Mia #1474)
             if token in c.get("COBJ_EDID", "").lower():
                 fv = _row_fvpa(c)
                 plan = plan_name_for_row(c)
@@ -786,6 +841,9 @@ def auto_how(fid, furn_edid, entm, premium, season):
     return "—"
 
 
+_BUDGET = camp_budget.Budget(_TECH_CH)
+
+
 def build_info_for(fid):
     """Generative Build Information from the FURN record: Power Required (from
     the PowerRequired property or a WorkshopCanBePowered/PowerConnection
@@ -796,29 +854,27 @@ def build_info_for(fid):
     r = FURN.get(fid) or ACTI.get(fid)
     if not r:
         return ""
-    flamingo = None
-    power = False
+    props = {}
+    power = None
+    powerable = False
     for i in range(1, 11):
         av = (r.get(f"Prop_{i}_AV") or "").strip()
         val = (r.get(f"Prop_{i}_Val") or "").strip()
-        if av == "WorkshopBudgetObjectMultiplier":
-            try:
-                flamingo = int(float(val))
-            except ValueError:
-                pass
-        elif av == "PowerRequired":
-            try:
-                if float(val) > 0:
-                    power = True
-            except ValueError:
-                pass
+        try:
+            props[av] = float(val)
+        except ValueError:
+            continue
+        if av == "PowerRequired" and props[av] > 0:
+            power = props[av]
     for i in range(1, 11):
         kw = (r.get(f"KW_{i}") or "").strip().lower()
         if "workshopcanbepowered" in kw or "workshoppowerconnection" in kw:
-            power = True
-    lines = [f"Power Required: {'Yes' if power else 'No'}"]
-    if flamingo is not None:
-        lines.append(f"Flamingo Units: {flamingo}")
+            powerable = True
+    # Power: the figure it draws (PowerRequired); Flamingo Units: CAMP budget
+    # cost from camp_budget (base cost x multiplier, 1 when not set, 17 Dec 2026).
+    pw = f"{power:g}" if power else ("Yes" if powerable else "No")
+    lines = [f"Power Required: {pw}",
+             f"Flamingo Units: {camp_budget.fmt(_BUDGET.cost(fid, props))}"]
     return "\n".join(lines)
 
 
@@ -983,17 +1039,10 @@ def build_output(fid, groups):
         rows = rows + list(spec.get("rows") or [])
     elif fid in BUFF_TEXT:
         info, rows = split_buff(BUFF_TEXT[fid])
-    elif "welltuned" in groups:
-        info, rows = "Well Tuned: +25% AP regen", ["Duration: 60 minutes", SOLO_ROW]
-    elif "wellrested" in groups:
-        info, rows = "Rested: +5% XP", ["Duration: 60 minutes", SOLO_ROW]
     else:
-        stats = [STAT_NAME[g] for g in groups if g in STAT_NAME]
-        if stats:
-            info = " and ".join(f"+2 {s}" for s in stats)
-            rows = ["Duration: 30 minutes", SOLO_ROW]
-        else:
-            info = ""
+        # No typed figures: buff_effects.py fills the line, duration and
+        # cooldown from the item's spells further down (17 Dec 2026).
+        info = ""
     if "wellrested" in groups:
         rows += HOMEBODY_ROWS
     if "welltuned" in groups:
@@ -1335,7 +1384,7 @@ _GV.report_unstocked(items_out)
 # side by side never show different headings (user requirement, 23 Sep 2026).
 # Item-specific facts that are not one of the fixed rows (variant list, ghoul
 # note, cooldown) become plain sentences under the table — no extra headings.
-OUTPUT_FIXED = ["Duration", "Applies To", "Stacks With Other Buffs", "Stacks On Itself"]
+OUTPUT_FIXED = ["Duration", "Cooldown", "Applies To", "Stacks With Other Buffs", "Stacks On Itself"]
 BUILD_FIXED  = ["Build Limit CAMP", "Build Limit Workshop", "Shares a Build Limit with",
                 "Power Required", "Flamingo Units"]
 TECH_FIXED   = ["EDID", "FormID", "ENTM EDID", "ENTM FormID", "Buff Keyword",
@@ -1434,7 +1483,11 @@ for _it in items_out:
 # The shorter row is used, which matches the in-game testing in Duchess's
 # Well Rested guide (2 hours, Homebody adds +2 Agility for 2 hours).
 SPEL_FX_PATH = _resolve_tsv("SPEL_EFFECTS_TSV", "SPEL_Export_*_EFFECTS.tsv", "SPEL_Export_EFFECTS.tsv")
-MGEF_PATH    = _resolve_tsv("MGEF_TSV",         "MGEF_Export_*.tsv",         "MGEF_Export.tsv")
+# Not the MGEF _Explosions companion export: "MGEF_Export_*.tsv" also matches
+# it, and it has no effect descriptions, so the XP line and every duration came
+# out empty / "0 minutes" on the Well Rested Buffs guide (Duchess, 17 Dec 2026).
+MGEF_PATH = Path(os.environ.get("MGEF_TSV", "").strip()) if os.environ.get("MGEF_TSV", "").strip() \
+    else Path(tsv_source.newest("MGEF_Export_*.tsv", channel=_TECH_CH, exclude=["_Explosions"]))
 print(f"  SPEL effects: {SPEL_FX_PATH}\n  MGEF: {MGEF_PATH}")
 
 SPEL_FX = {}
@@ -1566,6 +1619,21 @@ def apply_rested(it):
 
 for _it in items_out:
     apply_rested(_it)
+
+# ------------------------------------------- Output & Effects figures (generative)
+# Every effect line, the Duration and the Cooldown row read from the item's
+# spells (script properties / Buff Spell), their GLOBs, MGEFs and AVIF names.
+# See src/buff_effects.py. Rested-family items keep the info line set above.
+import buff_effects  # noqa: E402
+_FX = buff_effects.Effects(_tsv_rows, FURN_PATH, ACTI_PATH, fmt_duration, rows,
+                           _CFG.get("effect_spell_links", {}))
+_fx_none = []
+for _it in items_out:
+    _rested = bool(BED_KEY_BY_FID.get(_it["formId"])) or "wellrested" in (_it.get("buffTypes") or [])
+    if not _FX.apply(_it, OUTPUT_FIXED, keep_info=_rested):
+        _fx_none.append(_it["displayName"])
+if _fx_none:
+    print("  [WARN] no spell found for Output & Effects:", ", ".join(_fx_none))
 
 # Build Menu path + CAMP page (Player Buffs / Instruments / Services) per item.
 import camp_build_menu  # noqa: E402
