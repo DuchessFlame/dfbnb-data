@@ -6,7 +6,8 @@ name: Build CAMP Build Planner JSON
 # patch's new exports (tools/export_from_esm.py STATNAMES SNAPS + the usual
 # CAMP exports) are all it needs.
 #   live -> dist/camp_planner/      (reads tsv/)
-#   PTS  -> dist/pts/camp_planner/  (reads tsv/pts/)
+#   Live items only, no PTS build (Duchess, 17 Dec 2026). The site's PTS
+#   toggle is hidden on this page (df-bnb-pts.js LIVE_ONLY).
 
 on:
   workflow_dispatch:
@@ -23,7 +24,6 @@ on:
       - 'tsv/LCTN_Export*.tsv'
       - 'tsv/CONT_Export*.tsv'
       - 'tsv/KYWD_Export*.tsv'
-      - 'tsv/pts/**'
       - 'src/build_camp_planner_json.py'
       - 'src/build_build_menu_items_json.py'
       - 'src/build_camp_items_json.py'
@@ -53,10 +53,6 @@ jobs:
       - name: Build CAMP Build Planner (live)
         run: python src/build_camp_planner_json.py
 
-      - name: Build CAMP Build Planner (PTS)
-        # Non-fatal: the live page must still publish if tsv/pts/ is thin.
-        run: python src/build_camp_planner_json.py --pts || echo "PTS build skipped"
-
       - name: Commit and push
         shell: bash
         run: |
@@ -64,7 +60,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add dist/camp_planner
-          git add dist/pts/camp_planner 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

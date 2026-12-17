@@ -367,7 +367,9 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
     obtain = C.resolve_obtain(entm_edid if e else (o["edid"] if o["premium"] else ""), book)
     if not e and not o["premium"] and book.get("planName"):
         obtain["display"] = "Craftable at a C.A.M.P. after learning {}.".format(book["planName"])
-    folder = "resource-producers" if page == "producers" else page
+    # Server folder per page: Producers -> resource-producers, Services ->
+    # utility-services (Kat's FileZilla folders, 17 Dec 2026).
+    folder = {"producers": "resource-producers", "services": "utility-services"}.get(page, page)
     C.IMAGE_SETS.setdefault("camp-items-" + folder, {
         "base": IMG_BASE.format(folder), "ext": ".avif", "main_from": "etdi"})
     info, out_rows, production, notes, bucket = output_for(D, o, name)
@@ -418,7 +420,12 @@ def camp_guides():
     path = os.path.join(REPO, "tsv", "guide_index.tsv")
     for r in rows(path if os.path.exists(path) else None):
         if r.get("parentId") == "df-tc-camp" and r.get("template") == "guide" and r.get("title"):
-            out[r["title"]] = r.get("url") or ""
+            out[r["title"]] = (r.get("url") or "", r["title"], "guide")
+        # Calculators too (Duchess, 17 Dec 2026): "Ammo Converter Calculator"
+        # links from any item whose name holds "Ammo Converter".
+        t = r.get("title") or ""
+        if r.get("parentId") == "df-tc-calculators" and t.endswith(" Calculator"):
+            out[t[:-len(" Calculator")]] = (r.get("url") or "", t, "calculator")
     return out
 
 
@@ -456,9 +463,10 @@ def build(ch):
                         continue
                     it = make_item(D, page, recipe, of, ent)
                     if it:
-                        for title, url in guides.items():
-                            if url and title.lower() in it["displayName"].lower():
+                        for key, (url, title, kind) in guides.items():
+                            if url and key.lower() in it["displayName"].lower():
                                 it["guideUrl"], it["guideTitle"] = url, title
+                                it["guideKind"] = kind
                         seen.add(of)
                         items.append(it)
     # One row per item as a player sees it: variants of one object that share
@@ -478,6 +486,13 @@ def build(ch):
     camp_build_menu.annotate(items, "build-menu", D.tsv)
     items = [i for i in items if i.get("pages")]
     items.sort(key=lambda i: i["displayName"].lower())
+    # Generative Gold Bullion route (src/gold_vendor.py, Duchess 17 Dec 2026).
+    # This builder had none, so the Ammo Converter (Mortimer / Minerva) and
+    # every other gold-vendor Build Menu item read "N/A".
+    import gold_vendor
+    _gv = gold_vendor.index(ch)
+    _gv.apply_to_items(items, "build menu item")
+    _gv.report_unstocked(items, "build menu item")
     # Plan-checklist sources + Limited Time Bundles (camp_plan_routes.py).
     import camp_plan_routes
     camp_plan_routes.enrich(items, D.dist, "build-menu")

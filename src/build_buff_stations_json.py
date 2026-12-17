@@ -341,26 +341,123 @@ STAT_NAME = {"strength": "Strength", "perception": "Perception",
              "endurance": "Endurance", "charisma": "Charisma",
              "intelligence": "Intelligence", "agility": "Agility", "luck": "Luck"}
 
-SPECIAL_KW = {
-    "strength":     ("005B359F ATX_FurnituretypeStrength",     "005B519D ATX_BuffStrength"),
-    "perception":   ("0065015D ATX_FurnituretypePerception",   "00650156 ATX_BuffPerception"),
-    "endurance":    ("00644EA3 ATX_FurnituretypeEndurance",    "00644EA7 ATX_BuffEndurance"),
-    "charisma":     ("0065015A ATX_FurnituretypeCharisma",     "0061F6AC ATX_BuffCharisma"),
-    "intelligence": ("0065015B ATX_FurnituretypeIntelligence", "00650155 ATX_BuffIntelligence"),
-    "agility":      ("005EDEE0 ATX_FurnituretypeAgility",      "005EDEE5 ATX_BuffAgility"),
-    "luck":         ("0065015C ATX_FurnituretypeLuck",         "0060497D ATX_BuffLuck"),
-}
+# Technical rows read from the game files (Duchess, 17 Dec 2026: no typed-in
+# FormIDs or figures). Each SPECIAL stat's buff furniture keyword is
+# ATX_Furnituretype<Stat> and its spell ATX_Buff<Stat>; the shared duration
+# and magnitude are the ATX_SPECIAL_Buff*Global GLOBs; Well Tuned's lines come
+# from SURV_WellTunedSpell's own effects. A record that goes missing in a
+# patch prints a WARN and its row is left out rather than guessed.
+# Same channel as the FURN export this run was given (the PTS workflow hands
+# this builder tsv/pts/ exports), falling back to live when PTS lacks one.
+_TECH_CH = "pts" if FURN_PATH.parent.name == "pts" else tsv_source.channel_of()
 
-DUR_NOTE = ("Duration Global: ATX_SPECIAL_BuffDurationGlobal (0065015E) = 1800s\n"
-            "Magnitude Global: ATX_SPECIAL_BuffMagnitudeGlobal (0065015F) = +2")
 
-WT_TECH = ["Instrument Keyword: 0050CD11 FurnitureTypeInstrument",
-           "Buff Spell: 0050CD15 SURV_WellTunedSpell “Well Tuned”",
-           "Buff Effect: 0050CD14 SURV_WellTunedEffect — +25 AP regen, 3600s"]
-WT_OUT = ("Well Tuned: +25% AP regen for 60 minutes.\n"
-          "Solo buff — applies to the player only.")
+def _tsv_rows(pattern, exclude=()):
+    p = tsv_source.newest(pattern, channel=_TECH_CH, exclude=list(exclude) or None, required=False)
+    if not p and _TECH_CH != "live":
+        p = tsv_source.newest(pattern, channel="live", exclude=list(exclude) or None, required=False)
+    if not p:
+        return []
+    with open(p, encoding="utf-8", errors="replace", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
 
-RESTED_OUT = "Rested: +5% XP for 60 minutes — solo buff (player only)."
+
+_KYWD_ID = {(r.get("EDID") or "").strip(): (r.get("FormID") or "").strip()
+            for r in _tsv_rows("KYWD_Export_*.tsv", exclude=("_Refs",))}
+_SPEL_HDR = {(r.get("EDID") or r.get("SPEL_EDID") or "").strip():
+             ((r.get("FormID") or r.get("SPEL_FormID") or "").strip(),
+              (r.get("FULL") or r.get("SPEL_FULL") or r.get("FULL_Name") or "").strip())
+             for r in _tsv_rows("SPEL_Export_*_HEADER.tsv")}
+_SPEL_EFF = {}
+for _r in _tsv_rows("SPEL_Export_*_EFFECTS.tsv"):
+    _SPEL_EFF.setdefault((_r.get("SPEL_EDID") or "").strip(), []).append(_r)
+_GLOB_VAL = {}
+for _r in _tsv_rows("GLOB_Export_*.tsv"):
+    _GLOB_VAL[(_r.get("EDID") or "").strip()] = ((_r.get("FormID") or "").strip(), (_r.get("FLTV") or "").strip())
+
+
+_MGEF_AV = {(r.get("EDID") or "").strip(): (r.get("ActorValue") or "").strip()
+            for r in _tsv_rows("MGEF_Export_*.tsv", exclude=("_Explosions",))}
+
+
+def _fmt_num(v):
+    try:
+        return f"{float(v):g}"
+    except (TypeError, ValueError):
+        return str(v or "")
+
+
+def _kw_ref(edid):
+    fid = _KYWD_ID.get(edid)
+    if not fid:
+        print(f"  [WARN] buff tech: keyword {edid} not in the KYWD export")
+        return ""
+    return f"{fid} {edid}"
+
+
+def _spel_ref(edid):
+    fid, _full = _SPEL_HDR.get(edid, ("", ""))
+    if not fid:
+        print(f"  [WARN] buff tech: spell {edid} not in the SPEL export")
+        return ""
+    return f"{fid} {edid}"
+
+
+SPECIAL_KW = {}
+for _g, _stat in STAT_NAME.items():
+    SPECIAL_KW[_g] = (_kw_ref(f"ATX_Furnituretype{_stat}"), _spel_ref(f"ATX_Buff{_stat}"))
+
+
+def _dur_note():
+    out = []
+    for label, edid, unit in (("Duration", "ATX_SPECIAL_BuffDurationGlobal", "s"),
+                              ("Magnitude", "ATX_SPECIAL_BuffMagnitudeGlobal", "")):
+        fid, val = _GLOB_VAL.get(edid, ("", ""))
+        if not fid:
+            print(f"  [WARN] buff tech: GLOB {edid} not in the GLOB export")
+            continue
+        v = _fmt_num(val)
+        if unit == "" and not v.startswith("-"):
+            v = "+" + v
+        out.append(f"{label} Global: {edid} ({fid}) = {v}{unit}")
+    return out
+
+
+DUR_NOTE = _dur_note()
+
+
+def _wt_tech():
+    out = []
+    kw = _kw_ref("FurnitureTypeInstrument")
+    if kw:
+        out.append(f"Instrument Keyword: {kw}")
+    fid, full = _SPEL_HDR.get("SURV_WellTunedSpell", ("", ""))
+    if fid:
+        out.append(f"Buff Spell: {fid} SURV_WellTunedSpell" + (f" \u201c{full}\u201d" if full else ""))
+    else:
+        print("  [WARN] buff tech: SURV_WellTunedSpell not in the SPEL export")
+    for e in _SPEL_EFF.get("SURV_WellTunedSpell", []):
+        me = (e.get("EFID_MGEF_EDID") or "").strip()
+        av = _MGEF_AV.get(me, "")
+        mag = _fmt_num(e.get("EFIT_Magnitude"))
+        val = f"{av} {'' if mag.startswith('-') else '+'}{mag}" if av else mag
+        body = (f"{(e.get('EFID_MGEF_FormID') or '').strip()} {me} \u2014 "
+                f"{val}, {_fmt_num(e.get('EFIT_Duration'))}s")
+        cond = (e.get("Conditions") or "").strip()
+        if not cond:
+            out.append(f"Buff Effect: {body}")
+            continue
+        # A conditional extra (e.g. melee damage while wearing Tone Death):
+        # its own row, with the condition's keyword named.
+        kws = re.findall(r"WornHasKeyword\(([A-Za-z0-9_]+)", cond)
+        when = (f"only while wearing {', '.join(kws)}" if kws
+                else "only if " + cond.rstrip(" AND").strip())
+        out.append(f"Bonus Effect: {body}, {when}")
+    return out
+
+
+WT_TECH = _wt_tech()
+RESTED_KW = _kw_ref("ATX_FurnituretypeRested")
 
 # ================================================================ AUTO-DISCOVERY
 # Buff-furniture keyword → page group(s). An item carrying two of these
@@ -1120,15 +1217,17 @@ for fid in sorted(discovered):
     g0 = [g for g in groups if g in SPECIAL_KW]
     for g in g0:
         kw, sp = SPECIAL_KW[g]
-        if fid not in VMAD_FOUND:
+        if fid not in VMAD_FOUND and kw:
             tech.append(f"{STAT_NAME[g]} Keyword: {kw}")
-        tech.append(f"{STAT_NAME[g]} Spell: {sp}")
+        if sp:
+            tech.append(f"{STAT_NAME[g]} Spell: {sp}")
     if g0:
-        tech += DUR_NOTE.split("\n")
+        tech += DUR_NOTE
     if "welltuned" in groups:
         tech += WT_TECH
     if "wellrested" in groups:
-        tech.append("Keyword: 005A4E2B ATX_FurnituretypeRested")
+        if RESTED_KW:
+            tech.append(f"Keyword: {RESTED_KW}")
     if fid in KW_NOTES:
         tech.append(f"Keyword: {KW_NOTES[fid]}")
     if fid in SPELL_NOTES:
@@ -1137,7 +1236,7 @@ for fid in sorted(discovered):
         tech.append(f"Spell: {spec['spell']}")
     if fid in VMAD_FOUND:
         _v = VMAD_FOUND[fid]
-        if not any(SPECIAL_KW[g][1].startswith(_v["fid"]) for g in g0):
+        if not any(SPECIAL_KW[g][1] and SPECIAL_KW[g][1].startswith(_v["fid"]) for g in g0):
             tech.append(f"Buff Spell: {_v['fid']} {_v['edid']}"
                         + (f" \u201c{_v['full']}\u201d" if _v['full'] else ""))
         tech.append(f"Buff Script: {_v['script']} ({_v['prop']})")

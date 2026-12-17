@@ -63,6 +63,7 @@ class _Index:
         dist_dir = Path(dist_dir)
         self.by_cnam = {}
         self.by_name = {}
+        self.by_cobj = {}
         try:
             plans = json.load(open(dist_dir / "plan_master.json", encoding="utf-8")).get("items") or []
         except Exception:
@@ -77,6 +78,15 @@ class _Index:
             f = _fid(cn.get("formid"))
             if f:
                 self.by_cnam.setdefault(f, p)
+            # Gold-vendor plans with no created object (Season 1 Ammo
+            # Converter): their CondProxy recipe is the item's own recipe EDID
+            # with "CondProxy_" added and "_GoldVendor" on the end, so it maps
+            # to the item's cobjFormId exactly (Duchess, 17 Dec 2026).
+            ced = str((p.get("cobj") or {}).get("edid") or "") if isinstance(p.get("cobj"), dict) else ""
+            if not f and "CondProxy_" in ced and ced.endswith("_GoldVendor"):
+                real = self._cobj_ids(dist_dir).get(ced.replace("CondProxy_", "", 1)[:-len("_GoldVendor")])
+                if real:
+                    self.by_cobj.setdefault(real, p)
             # A name match is only trusted for a plan that makes a CAMP object
             # or whose created object is unknown (Beer Keg's plan has no CNAM).
             if sig and sig not in _CAMP_SIGS:
@@ -85,6 +95,28 @@ class _Index:
                 continue
             self.by_name.setdefault(_norm_plan_name(p.get("name")), p)
         self.ltb = self._load_ltb(dist_dir)
+
+    _COBJ = {}
+
+    @classmethod
+    def _cobj_ids(cls, dist_dir):
+        """{COBJ EDID: FormID} from the newest COBJ export of this channel."""
+        ch = "pts" if Path(dist_dir).name == "pts" else "live"
+        if ch not in cls._COBJ:
+            out = {}
+            try:
+                import csv, tsv_source
+                path = tsv_source.newest("COBJ_Export_*.tsv", channel=ch, required=False)
+                if path:
+                    with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+                        for r in csv.DictReader(fh, delimiter="\t"):
+                            ed = (r.get("COBJ_EDID") or "").strip()
+                            if ed:
+                                out[ed] = _fid(r.get("COBJ_FormID"))
+            except Exception:
+                out = {}
+            cls._COBJ[ch] = out
+        return cls._COBJ[ch]
 
     @staticmethod
     def _load_ltb(dist_dir):
@@ -115,6 +147,9 @@ class _Index:
             p = self.by_cnam.get(_fid(item.get(k)))
             if p:
                 return p
+        p = self.by_cobj.get(_fid(item.get("cobjFormId")))
+        if p:
+            return p
         for n in (item.get("planName"), item.get("displayName"), item.get("name")):
             p = self.by_name.get(_norm_plan_name(n)) if n else None
             if p:

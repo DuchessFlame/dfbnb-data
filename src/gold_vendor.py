@@ -329,6 +329,10 @@ class GoldVendorIndex:
             entm = it.get("entmFormId") or ""
             lines = self.route_for_entm(entm) if entm else []
             named = False
+            if not lines:
+                cplan = getattr(self, "_by_cobj", {}).get(_fid(it.get("cobjFormId") or ""))
+                if cplan:
+                    lines = self._route_for_plan(cplan)
             if not lines and not entm:
                 # No ENTM on the record at all — fall back on the item's own
                 # name against the known gold-plan ENTM names. See
@@ -361,8 +365,9 @@ class GoldVendorIndex:
 
     def _plan_of_item(self, it):
         entm = _fid(it.get("entmFormId") or "")
+        cplan = getattr(self, "_by_cobj", {}).get(_fid(it.get("cobjFormId") or ""), "")
         if entm:
-            return self._by_entm.get(entm, "")
+            return self._by_entm.get(entm, "") or cplan
         for cand in (it.get("displayName"), it.get("planName")):
             plan = self._by_name.get(_norm_name(cand))
             if plan:
@@ -440,6 +445,24 @@ def index(channel="live"):
         if gnam and "CondProxy" in (c.get("COBJ_EDID") or "") and not _DEAD_RE.match(c.get("COBJ_EDID") or ""):
             proxy_plan[_fid(c.get("COBJ_FormID"))] = gnam
 
+    # Step 4b (Duchess, 17 Dec 2026): items older than the CNDF condition sets
+    # (the Season 1 Ammo Converter) have no condition naming their ENTM, so the
+    # CNDF join misses them. Their CondProxy COBJ is the item's own COBJ EDID
+    # with "CondProxy_" before "co_" and "_GoldVendor" on the end:
+    #   SCORE_workshop_co_CategoryResources_AmmoConverter            (item)
+    #   SCORE_workshop_CondProxy_co_CategoryResources_AmmoConverter_GoldVendor
+    # That maps the item's COBJ FormID to the plan exactly, no name matching.
+    cobj_by_edid = {(c.get("COBJ_EDID") or ""): _fid(c.get("COBJ_FormID")) for c in cobj_rows}
+    by_cobj = {}
+    for c in cobj_rows:
+        ed = c.get("COBJ_EDID") or ""
+        gnam = _fid(c.get("GNAM_FormID"))
+        if not gnam or "CondProxy_" not in ed or not ed.endswith("_GoldVendor") or _DEAD_RE.match(ed):
+            continue
+        real = cobj_by_edid.get(ed.replace("CondProxy_", "", 1)[:-len("_GoldVendor")])
+        if real:
+            by_cobj[real] = gnam
+
     # ---- 3. CNDF: CondProxy + ENTM in the same condition set -----------
     by_entm = {}
     for r in cndf_rows:
@@ -470,7 +493,7 @@ def index(channel="live"):
     ctx = {"stocked": stocked, "book_by_id": book_by_id,
            "glob_val": glob_val, "glob_edid": glob_edid}
 
-    for plan_fid in set(by_entm.values()):
+    for plan_fid in set(by_entm.values()) | set(by_cobj.values()):
         plan, unsold = _resolve_plan(plan_fid, **ctx)
         if plan:
             plans[plan_fid] = plan
@@ -479,7 +502,9 @@ def index(channel="live"):
 
     by_entm = {e: p for e, p in by_entm.items()
                if p in plans or p in unstocked}
-    return _index_name_fallback(by_entm, plans, unstocked, channel, ctx)
+    gv = _index_name_fallback(by_entm, plans, unstocked, channel, ctx)
+    gv._by_cobj = {c: p for c, p in by_cobj.items() if p in plans or p in unstocked}
+    return gv
 
 def _resolve_plan(plan_fid, stocked, book_by_id, glob_val, glob_edid):
         """Resolve one plan BOOK to its vendor, reputation rank and price.
