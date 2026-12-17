@@ -143,6 +143,19 @@ class _Index:
         return out
 
     def plan_for(self, item):
+        p = self._plan_for(item)
+        # A build-list plan (Plan: Pianos / Acoustic Instruments, whose created
+        # object is a workshop_LL_ list) only unlocks the base-game pieces.
+        # Atom Shop / Scoreboard pieces in the same list (Drum Set, Pipe Organ,
+        # Black Piano) are unlocked by their entitlement, not by that plan, so
+        # they must not get its vendor / drop routes (Duchess, 17 Dec 2026).
+        if p and item.get("entmFormId"):
+            cn = p.get("cnam") if isinstance(p.get("cnam"), dict) else {}
+            if "_ll_" in str(cn.get("edid") or "").lower():
+                return None
+        return p
+
+    def _plan_for(self, item):
         for k in ("furnFormId", "formId", "contFormId"):
             p = self.by_cnam.get(_fid(item.get(k)))
             if p:
@@ -150,6 +163,14 @@ class _Index:
         p = self.by_cobj.get(_fid(item.get("cobjFormId")))
         if p:
             return p
+        # A plan that unlocks a whole build list (Plan: Pianos -> the
+        # workshop_LL_Instruments_Pianos list) matches the items whose
+        # Technical block names that list (Duchess, 17 Dec 2026: the Upright
+        # and Grand Piano showed only "Base Game").
+        for m in re.finditer(r"Build List:\s*([0-9A-Fa-f]{8})", str(item.get("technicalNotes") or "")):
+            p = self.by_cnam.get(m.group(1).upper())
+            if p:
+                return p
         for n in (item.get("planName"), item.get("displayName"), item.get("name")):
             p = self.by_name.get(_norm_plan_name(n)) if n else None
             if p:
