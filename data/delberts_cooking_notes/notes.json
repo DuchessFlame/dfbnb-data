@@ -1,0 +1,71 @@
+{
+  "_readme": "Hand-kept half of /df/plan-checklists/delberts-cooking-notes/. Directions are Duchess's own words (moved from her Wix guide, 18 Dec 2026): do not reword. Order = her guide's order. Everything else on the page (spawns, buffs, ingredients, IDs) is read from the game files by src/build_delberts_cooking_notes_json.py. image_top / image_bottom = file names without .avif, in image_dir on the server. Her Wix buff notes for Fried Deerskins, Granny's Tea, Sunshine Oil and Headhunter's Headcheese no longer matched the game files, so those notes are now worked out from the files on every build: 'buff_note': true writes what buffs the dish, 'always_needs' names an ingredient to confirm.",
+  "title": "Delbert's Cooking Notes",
+  "image_dir": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/",
+  "intro": {
+    "title": "How Delbert's Notes Work",
+    "paragraphs": [
+      "There are 13 Delbert recipes to collect in total. Unlike other recipes in the game, which come in the familiar green books, these appear as single sheets of paper. They can be traded and sold through player vendors.",
+      "These recipes only spawn once per server, and your pick-up history affects their availability. If another player has already claimed the recipe on the server, it won't appear for you. Likewise, you won't be able to pick up multiple copies until you've cleared your pick-up history.",
+      "To see which Delbert recipes you've already learned, visit his mobile home in Flatwoods and use his terminal. It will display the recipes you've unlocked, which you can compare with the list below to identify the ones you're still missing."
+    ],
+    "image": "delberts-terminal",
+    "image_caption": "Delbert's terminal"
+  },
+  "groups": [
+    {
+      "key": "delbert",
+      "title": "",
+      "notes": [
+        {"form_id": "003DB3E6", "title": "Delbert's Appalachili", "marker": "Flatwoods", "slug": "delberts-appalachili",
+         "directions": "Opposite the Flatwoods Tavern, on the front porch of the house with the \"Supplies\" Responders sign out the front."},
+        {"form_id": "003E9FA9", "title": "Delbert's Bunless Cramburger", "marker": "The General's Steakhouse", "slug": "delberts-bunless-cramburger",
+         "directions": "Downstairs, in the kitchen, on the end of the bench on the right side of the kitchen."},
+        {"form_id": "003A2021", "title": "Delbert's Company Tea", "marker": "Superior Sunset Farm", "slug": "delberts-company-tea",
+         "directions": "In the basement of the house, pinned to the board on the left hand wall.",
+         "tips": ["Check the mirror in the kitchen, above the sink, for a chance to find the Healing Salve Cranberry Bog plan."]},
+        {"form_id": "003CD0E8", "title": "Delbert's Corn Pone", "marker": "Tyler County Fairgrounds", "slug": "delberts-corn-pone",
+         "directions": "In the Funnel Fun stand, on the shelf against the back wall."},
+        {"form_id": "003E9FA7", "title": "Delbert's Delicious Deerskins", "marker": "Wavy Willard's Water Park", "slug": "delberts-delicious-deerskins", "buff_note": true,
+         "dish_recipe": "co_meal_FriedDeerskinsTasty_RSVP02",
+         "directions": "As you enter via the main entry, on your left, in one of the small buildings. You will need lock pick perk cards to unlock the door on the side to gain access."},
+        {"form_id": "003A2025", "title": "Delbert's Granny's Sweet Tea", "marker": "Mac's Farm", "slug": "delberts-grannys-sweet-tea", "buff_note": true,
+         "directions": "Inside the house, on the end table on the right hand side, as you walk in the front door."},
+        {"form_id": "003E9FA8", "title": "Delbert's Mountain Hocks", "marker": "Beckwith Farm", "slug": "delberts-mountain-hocks",
+         "directions": "Near the lake that is at the back of the property. On one of the cinder blocks around the fire pit."},
+        {"form_id": "00529DE5", "title": "Delbert's Mud Cookie", "marker": "Aaronholt Homestead", "slug": "delberts-mud-cookie",
+         "directions": "On the kitchen bench, in the first house on the left.",
+         "buff_tips": ["AP Refill items can not be buffed by mutations, SIN or magazines but they do stack on top of each other providing they are the same food buff."]},
+        {"form_id": "003EAA35", "title": "Delbert's Pothole Potpie", "marker": "The Retreat", "slug": "delberts-pothole-potpie",
+         "directions": "In the building directly in front of you at the spawn in location, with the Power Armour Station out the front. Follow the stairs all the way to the top and the recipe is on the desk on the left, as you walk in the door."},
+        {"form_id": "00529DE6", "title": "Delbert's Sunshine Oil", "marker": "Welch", "slug": "delberts-sunshine-oil", "buff_note": true,
+         "directions": "Head over to the Post Office. Not the house behind the post office but the next one. Inside on the kitchen bench on the first floor.",
+         "buff_tips": ["AP Refill items can not be buffed by mutations, SIN or magazines but they do stack on top of each other providing they are the same food buff."]},
+        {"form_id": "003A201C", "title": "Delbert's Sweet Labrador Tea", "marker": "Raleigh Clay's Bunker", "slug": "delberts-sweet-labrador-tea",
+         "directions": "You will need to have finished the Free States questline to gain entry into this bunker.\n\nDownstairs, on the dining table, in the kitchen.",
+         "tips": ["Sweet Labrador Tea is a component of Company Tea. If you are using this guide to find the Company Tea recipe then make sure you swing past and grab this recipe as well.",
+                  "Make sure to check the mirror above the sink, in the room with the bath tub full of dirty dishes, for a chance to find the Healing Salve Mire plan."]},
+        {"form_id": "00529DE3", "title": "Delbert's Tato Salad Surprise", "marker": "Silva Homestead", "slug": "delberts-tato-salad-surprise",
+         "directions": "Inside the main house, on the kitchen bench."},
+        {"form_id": "00529DE4", "title": "Delbert's Traditional Chitlins", "marker": "Spruce Knob Lake", "slug": "delberts-traditional-chitlins",
+         "directions": "From the spawn in point, run towards the boat shed. The recipe will be on the edge of the picnic bench just before the boat house."}
+      ]
+    },
+    {
+      "key": "other",
+      "title": "Other Sheet Paper Recipes",
+      "blurb": "There are another 4 sheet paper recipes out in the wild that, while not written by Delbert, I thought I would include.",
+      "notes": [
+        {"form_id": "005543AE", "title": "Headhunter's Headcheese", "marker": "Bloody Frank's", "slug": "headhunters-headcheese", "always_needs": "Brahmin Meat",
+         "directions": "Upstairs, in the kitchen with the flamer trap. On the metal shelf."},
+        {"form_id": "005543AF", "title": "Frank's Fine Radstag Redemption", "marker": "Bloody Frank's", "slug": "franks-fine-radstag-redemption",
+         "directions": "Upstairs, in the mobile home/trailer a few steps down from the Headhunter's Headcheese recipe."},
+        {"form_id": "0058DD21", "title": "Brahmin Noodle Soup", "marker": "Bloody Frank's", "slug": "brahmin-noodle-soup", "not_a_recipe": true,
+         "directions": "Upstairs, in the main kitchen, on the table closest to the stoves.",
+         "tips": ["This is not an actual recipe. It is a note that also spawns in this location."]},
+        {"form_id": "005543AA", "title": "Larry's Lowcountry Mirelurk Boil", "marker": "Bloody Frank's", "slug": "larrys-lowcountry-mirelurk-boil",
+         "directions": "Head up to the top of the building where the sleeping quarters are. This recipe is on an end table near a set of bunk beds."}
+      ]
+    }
+  ]
+}

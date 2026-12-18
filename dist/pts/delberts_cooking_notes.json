@@ -1,0 +1,3700 @@
+{
+ "version": 1,
+ "generated": "2026-12-18T02:41:48Z",
+ "channel": "pts",
+ "title": "Delbert's Cooking Notes",
+ "image_dir": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/",
+ "total_spawns": 17,
+ "total_regions": 6,
+ "modifiers": {
+  "sin_abbr": "SIN",
+  "sin_label": "Strange in Numbers",
+  "glowing_gut": [
+   {
+    "rank": "R1",
+    "name": "Glowing Gut",
+    "x": 2.0
+   },
+   {
+    "rank": "R2",
+    "name": "Glowing Gut",
+    "x": 3.0
+   },
+   {
+    "rank": "R3",
+    "name": "Glowing Gut",
+    "x": 4.0
+   }
+  ]
+ },
+ "intro": {
+  "title": "How Delbert's Notes Work",
+  "paragraphs": [
+   "There are 13 Delbert recipes to collect in total. Unlike other recipes in the game, which come in the familiar green books, these appear as single sheets of paper. They can be traded and sold through player vendors.",
+   "These recipes only spawn once per server, and your pick-up history affects their availability. If another player has already claimed the recipe on the server, it won't appear for you. Likewise, you won't be able to pick up multiple copies until you've cleared your pick-up history.",
+   "To see which Delbert recipes you've already learned, visit his mobile home in Flatwoods and use his terminal. It will display the recipes you've unlocked, which you can compare with the list below to identify the ones you're still missing."
+  ],
+  "image": "delberts-terminal",
+  "image_caption": "Delbert's terminal",
+  "image_url": ""
+ },
+ "groups": [
+  {
+   "key": "delbert",
+   "title": "",
+   "blurb": "",
+   "notes": [
+    {
+     "n": 1,
+     "id": "003DB3E6",
+     "slug": "delberts-appalachili",
+     "title": "Delbert's Appalachili",
+     "fast_travel": "Flatwoods",
+     "region": "Forest",
+     "directions": "Opposite the Flatwoods Tavern, on the front porch of the house with the \"Supplies\" Responders sign out the front.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "002CB44F",
+       "cell": "FlatwoodsTavernExt",
+       "interior": false,
+       "cell_name": "",
+       "x": -108730.523438,
+       "y": 17815.425781,
+       "z": 3130.467285
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Appalachili",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 30.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Luck",
+        "value": 2.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyLuckFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Quenches Thirst",
+        "value": 540.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Drink_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-appalachili",
+       "appalachili"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 1
+      },
+      {
+       "name": "Brahmin Meat",
+       "qty": 1
+      },
+      {
+       "name": "Tato",
+       "qty": 2
+      },
+      {
+       "name": "Silt Bean",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003DB3E6"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe01_Appalachili"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Appalachili"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "002CB44F"
+        ],
+        [
+         "Cell",
+         "FlatwoodsTavernExt"
+        ],
+        [
+         "X, Y, Z",
+         "-108731, 17815, 3130"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003DB3E8"
+        ],
+        [
+         "EDID",
+         "co_meal_Appalachili_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Appalachili [003DB3E6]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003DB3E7"
+        ],
+        [
+         "EDID",
+         "AppalachiliCooked_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 2,
+     "id": "003E9FA9",
+     "slug": "delberts-bunless-cramburger",
+     "title": "Delbert's Bunless Cramburger",
+     "fast_travel": "The General's Steakhouse",
+     "region": "Cranberry Bog",
+     "directions": "Downstairs, in the kitchen, on the end of the bench on the right side of the kitchen.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D15",
+       "cell": "GeneralsSteakhouseExt03",
+       "interior": false,
+       "cell_name": "",
+       "x": 181471.546875,
+       "y": -60617.785156,
+       "z": 6094.0
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Cramburger",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Steak",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 60.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Carry Weight",
+        "value": 20.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyCarryWeightFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 1440.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 10.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-bunless-cramburger",
+       "cramburger"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Cram",
+       "qty": 1
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 1
+      },
+      {
+       "name": "Tato",
+       "qty": 2
+      },
+      {
+       "name": "Mirelurk Egg",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003E9FA9"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe04_Cramburger"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Bunless Cramburger"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D15"
+        ],
+        [
+         "Cell",
+         "GeneralsSteakhouseExt03"
+        ],
+        [
+         "X, Y, Z",
+         "181472, -60618, 6094"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003E9FAC"
+        ],
+        [
+         "EDID",
+         "co_meal_Cramburger_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Bunless Cramburger [003E9FA9]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003E9FA6"
+        ],
+        [
+         "EDID",
+         "Cramburger_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 3,
+     "id": "003A2021",
+     "slug": "delberts-company-tea",
+     "title": "Delbert's Company Tea",
+     "fast_travel": "Superior Sunset Farm",
+     "region": "Cranberry Bog",
+     "directions": "In the basement of the house, pinned to the board on the left hand wall.",
+     "tips": [
+      "Check the mirror in the kitchen, above the sink, for a chance to find the Healing Salve Cranberry Bog plan."
+     ],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D18",
+       "cell": "SuperiorSunsetFarmExt",
+       "interior": false,
+       "cell_name": "",
+       "x": 123050.03125,
+       "y": -104724.679688,
+       "z": 8318.441406
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Company Tea",
+      "weight": 0.5,
+      "value": 10,
+      "keywords": [
+       "Drink",
+       "Tasty",
+       "Tea",
+       "Herb",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "AP Regen",
+        "value": 10.0,
+        "unit": "percent",
+        "sign": true,
+        "duration": "1 hour",
+        "mgef": "FortifyActionPointRegenFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Disease Resistance",
+        "value": 20.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "1 hour",
+        "mgef": "SURV_IncreaseDiseaseResistance_Food_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Quenches Thirst",
+        "value": 1500.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Drink_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 2.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-company-tea",
+       "company-tea"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-company-tea.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Whiskey",
+       "qty": 1
+      },
+      {
+       "name": "Nuka-Cola",
+       "qty": 1
+      },
+      {
+       "name": "Cream",
+       "qty": 1
+      },
+      {
+       "name": "Sweet Labrador Tea",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003A2021"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe12_CompanyTea"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Company Tea"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D18"
+        ],
+        [
+         "Cell",
+         "SuperiorSunsetFarmExt"
+        ],
+        [
+         "X, Y, Z",
+         "123050, -104725, 8318"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003A2023"
+        ],
+        [
+         "EDID",
+         "co_meal_CompanyTea_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Company Tea [003A2021]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "00120C9B"
+        ],
+        [
+         "EDID",
+         "CompanyTea_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 4,
+     "id": "003CD0E8",
+     "slug": "delberts-corn-pone",
+     "title": "Delbert's Corn Pone",
+     "fast_travel": "Tyler County Fairgrounds",
+     "region": "Forest",
+     "directions": "In the Funnel Fun stand, on the shelf against the back wall.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D16",
+       "cell": "TylerCountyFairgroundsExt03",
+       "interior": false,
+       "cell_name": "",
+       "x": -146989.0625,
+       "y": 140704.078125,
+       "z": 1144.476318
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Corn Pone",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Cooked",
+       "Vegetable",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Charisma",
+        "value": 2.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyCharismaFood",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Restores Health",
+        "value": 45.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         },
+         {
+          "name": "Live & Love 3",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 1080.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-corn-pone",
+       "corn-pone"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Corn",
+       "qty": 2
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 1
+      },
+      {
+       "name": "Sugar",
+       "qty": 1
+      },
+      {
+       "name": "Mirelurk Egg",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003CD0E8"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe03_CornPone"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Corn Pone"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D16"
+        ],
+        [
+         "Cell",
+         "TylerCountyFairgroundsExt03"
+        ],
+        [
+         "X, Y, Z",
+         "-146989, 140704, 1144"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003CD0E9"
+        ],
+        [
+         "EDID",
+         "co_meal_CornPone_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Corn Pone [003CD0E8]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003CD0E7"
+        ],
+        [
+         "EDID",
+         "CornPoneCooked_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 5,
+     "id": "003E9FA7",
+     "slug": "delberts-delicious-deerskins",
+     "title": "Delbert's Delicious Deerskins",
+     "fast_travel": "Wavy Willard's Water Park",
+     "region": "Toxic Valley",
+     "directions": "As you enter via the main entry, on your left, in one of the small buildings. You will need lock pick perk cards to unlock the door on the side to gain access.",
+     "tips": [],
+     "buff_tips": [
+      "Buffed by Carnivore and Strange in Numbers: healing, AP Regen and hunger. Backwoodsman 6 also buffs the healing."
+     ],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D1B",
+       "cell": "WavyWillardsWaterParkExt",
+       "interior": false,
+       "cell_name": "",
+       "x": -34168.753906,
+       "y": 191597.1875,
+       "z": 9004.397461
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Fried Deerskins",
+      "weight": 1.0,
+      "value": 11,
+      "keywords": [
+       "Food",
+       "Tasty",
+       "Meat",
+       "Cooked",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 45.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "AP Regen",
+        "value": 3.0,
+        "unit": "percent",
+        "sign": true,
+        "duration": "1 hour",
+        "mgef": "FortifyActionPointRegenFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 1080.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 1.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-delicious-deerskins",
+       "fried-deerskins"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/fried-deerskins.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Bourbon",
+       "qty": 1
+      },
+      {
+       "name": "Radstag Meat",
+       "qty": 2
+      },
+      {
+       "name": "Thistle",
+       "qty": 2
+      },
+      {
+       "name": "Snaptail Reed",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003E9FA7"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe05_Deerskins"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Delicious Deerskins"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D1B"
+        ],
+        [
+         "Cell",
+         "WavyWillardsWaterParkExt"
+        ],
+        [
+         "X, Y, Z",
+         "-34169, 191597, 9004"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003E9FAA"
+        ],
+        [
+         "EDID",
+         "co_meal_FriedDeerskinsTasty_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Fried Deerskins [003D74AC]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003E9FA4"
+        ],
+        [
+         "EDID",
+         "FriedDeerskinsTasty_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 6,
+     "id": "003A2025",
+     "slug": "delberts-grannys-sweet-tea",
+     "title": "Delbert's Granny's Sweet Tea",
+     "fast_travel": "Mac's Farm",
+     "region": "Cranberry Bog",
+     "directions": "Inside the house, on the end table on the right hand side, as you walk in the front door.",
+     "tips": [],
+     "buff_tips": [
+      "Buffed by Herbivore and Strange in Numbers: healing and heal rate. Backwoodsman 6 and Live & Love 3 also buff the healing."
+     ],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D1C",
+       "cell": "MacsFarmExt",
+       "interior": false,
+       "cell_name": "",
+       "x": 171234.75,
+       "y": -68801.710938,
+       "z": 6838.932617
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Granny's Tea",
+      "weight": 0.5,
+      "value": 6,
+      "keywords": [
+       "Drink",
+       "Cooked",
+       "Tea",
+       "Herb",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 40.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "10s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         },
+         {
+          "name": "Live & Love 3",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Heal Rate",
+        "value": 0.125,
+        "unit": "flat",
+        "sign": true,
+        "duration": "1 hour",
+        "mgef": "FortifyHealRateFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Quenches Thirst",
+        "value": 900.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Drink_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 2.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-granny-s-sweet-tea",
+       "granny-s-tea"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-granny-s-sweet-tea.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Sugar Bombs",
+       "qty": 1
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 2
+      },
+      {
+       "name": "Cranberries",
+       "qty": 1
+      },
+      {
+       "name": "Soot Flower",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003A2025"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe13_GrannysTea"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Granny's Sweet Tea"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D1C"
+        ],
+        [
+         "Cell",
+         "MacsFarmExt"
+        ],
+        [
+         "X, Y, Z",
+         "171235, -68802, 6839"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003A2024"
+        ],
+        [
+         "EDID",
+         "co_meal_GrannysTea_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Granny's Sweet Tea [003A2025]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003A2026"
+        ],
+        [
+         "EDID",
+         "GrannysTea_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 7,
+     "id": "003E9FA8",
+     "slug": "delberts-mountain-hocks",
+     "title": "Delbert's Mountain Hocks",
+     "fast_travel": "Beckwith Farm",
+     "region": "Savage Divide",
+     "directions": "Near the lake that is at the back of the property. On one of the cinder blocks around the fire pit.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D1D",
+       "cell": "BeckwithFarmExt02",
+       "interior": false,
+       "cell_name": "",
+       "x": 41812.398438,
+       "y": -8747.097656,
+       "z": 34216.308594
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Mountain Hocks",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 25.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Disease Resistance",
+        "value": 10.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "SURV_IncreaseDiseaseResistance_Food_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-mountain-hocks",
+       "mountain-hocks"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-mountain-hocks.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Mole Rat Meat",
+       "qty": 2
+      },
+      {
+       "name": "Vodka",
+       "qty": 1
+      },
+      {
+       "name": "Glowing Resin",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003E9FA8"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe06_MountainHocks"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Mountain Hocks"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D1D"
+        ],
+        [
+         "Cell",
+         "BeckwithFarmExt02"
+        ],
+        [
+         "X, Y, Z",
+         "41812, -8747, 34216"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003E9FAB"
+        ],
+        [
+         "EDID",
+         "co_meal_MountainHocks_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Mountain Hocks [003E9FA8]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003E9FA5"
+        ],
+        [
+         "EDID",
+         "MountainHocks_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 8,
+     "id": "00529DE5",
+     "slug": "delberts-mud-cookie",
+     "title": "Delbert's Mud Cookie",
+     "fast_travel": "Aaronholt Homestead",
+     "region": "Forest",
+     "directions": "On the kitchen bench, in the first house on the left.",
+     "tips": [],
+     "buff_tips": [
+      "AP Refill items can not be buffed by mutations, SIN or magazines but they do stack on top of each other providing they are the same food buff."
+     ],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D1E",
+       "cell": "AaronholtHomesteadExt04",
+       "interior": false,
+       "cell_name": "",
+       "x": -123004.84375,
+       "y": 181247.75,
+       "z": 7050.072266
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Mud Cookie",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Cooked",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 25.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Restores Action Points",
+        "value": 180.0,
+        "unit": "flat",
+        "sign": false,
+        "duration": "15s",
+        "mgef": "RestoreActionPointsFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-mud-cookie",
+       "mud-cookie"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-mud-cookie.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Razorgrain",
+       "qty": 2
+      },
+      {
+       "name": "Mirelurk Egg",
+       "qty": 1
+      },
+      {
+       "name": "Blackwater Brew",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "00529DE5"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe07_MudCookie"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Mud Cookie"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D1E"
+        ],
+        [
+         "Cell",
+         "AaronholtHomesteadExt04"
+        ],
+        [
+         "X, Y, Z",
+         "-123005, 181248, 7050"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "00529DE9"
+        ],
+        [
+         "EDID",
+         "co_meal_MudCookie_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Mud Cookie [00529DE5]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "00529DDF"
+        ],
+        [
+         "EDID",
+         "MudCookie_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 9,
+     "id": "003EAA35",
+     "slug": "delberts-pothole-potpie",
+     "title": "Delbert's Pothole Potpie",
+     "fast_travel": "The Retreat",
+     "region": "The Mire",
+     "directions": "In the building directly in front of you at the spawn in location, with the Power Armour Station out the front. Follow the stairs all the way to the top and the recipe is on the desk on the left, as you walk in the door.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D21",
+       "cell": "TreehouseVillageExt03",
+       "interior": false,
+       "cell_name": "",
+       "x": 162907.828125,
+       "y": 45224.070312,
+       "z": 7755.537109
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Pothole Potpie",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Cakes & pies",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 30.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Damage Resist",
+        "value": 10.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyResistDamageFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Quenches Thirst",
+        "value": 540.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Drink_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 15.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-pothole-potpie",
+       "pothole-potpie"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Fancy Lads Snack Cakes",
+       "qty": 1
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 1
+      },
+      {
+       "name": "Squirrel Bits",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003EAA35"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe08_PotholePotpie"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Pothole Potpie"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D21"
+        ],
+        [
+         "Cell",
+         "TreehouseVillageExt03"
+        ],
+        [
+         "X, Y, Z",
+         "162908, 45224, 7756"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003EAA36"
+        ],
+        [
+         "EDID",
+         "co_meal_PotholePotpie_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Pothole Potpie [003EAA35]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003EAA34"
+        ],
+        [
+         "EDID",
+         "PotholePotpie_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 10,
+     "id": "00529DE6",
+     "slug": "delberts-sunshine-oil",
+     "title": "Delbert's Sunshine Oil",
+     "fast_travel": "Welch",
+     "region": "Ash Heap",
+     "directions": "Head over to the Post Office. Not the house behind the post office but the next one. Inside on the kitchen bench on the first floor.",
+     "tips": [],
+     "buff_tips": [
+      "Buffed by Herbivore and Strange in Numbers: damage resist.",
+      "AP Refill items can not be buffed by mutations, SIN or magazines but they do stack on top of each other providing they are the same food buff."
+     ],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D22",
+       "cell": "WelchExt04",
+       "interior": false,
+       "cell_name": "",
+       "x": -154441.21875,
+       "y": -134702.0,
+       "z": 13200.558594
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Sunshine Oil",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Drink",
+       "Tasty",
+       "Herb"
+      ],
+      "effects": [
+       {
+        "label": "Restores Action Points",
+        "value": 400.0,
+        "unit": "flat",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreActionPointsFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Damage Resist",
+        "value": 15.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "5 min",
+        "mgef": "FortifyResistDamageFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-sunshine-oil",
+       "sunshine-oil"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-sunshine-oil.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Sugar Bombs",
+       "qty": 1
+      },
+      {
+       "name": "Glowing Blood",
+       "qty": 1
+      },
+      {
+       "name": "Blight",
+       "qty": 3
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "00529DE6"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe09_SunshineOil"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Sunshine Oil"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D22"
+        ],
+        [
+         "Cell",
+         "WelchExt04"
+        ],
+        [
+         "X, Y, Z",
+         "-154441, -134702, 13201"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "00529DEA"
+        ],
+        [
+         "EDID",
+         "co_meal_SunshineOil_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Sunshine Oil [00529DE6]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "00529DE0"
+        ],
+        [
+         "EDID",
+         "SunshineOil_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 11,
+     "id": "003A201C",
+     "slug": "delberts-sweet-labrador-tea",
+     "title": "Delbert's Sweet Labrador Tea",
+     "fast_travel": "Raleigh Clay's Bunker",
+     "region": "The Mire",
+     "directions": "You will need to have finished the Free States questline to gain entry into this bunker.\n\nDownstairs, on the dining table, in the kitchen.",
+     "tips": [
+      "Sweet Labrador Tea is a component of Company Tea. If you are using this guide to find the Company Tea recipe then make sure you swing past and grab this recipe as well.",
+      "Make sure to check the mirror above the sink, in the room with the bath tub full of dirty dishes, for a chance to find the Healing Salve Mire plan."
+     ],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D14",
+       "cell": "FreeStatesBunker04",
+       "interior": true,
+       "cell_name": "Raleigh Clay's Bunker",
+       "x": 836.09021,
+       "y": 1234.960571,
+       "z": -455.300598
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Sweet Labrador Tea",
+      "weight": 0.5,
+      "value": 6,
+      "keywords": [
+       "Drink",
+       "Cooked",
+       "Tea",
+       "Herb",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "AP Regen",
+        "value": 5.0,
+        "unit": "percent",
+        "sign": true,
+        "duration": "1 hour",
+        "mgef": "FortifyActionPointRegenFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Restores Health",
+        "value": 40.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "10s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         },
+         {
+          "name": "Live & Love 3",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Quenches Thirst",
+        "value": 900.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Drink_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 2.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-sweet-labrador-tea",
+       "sweet-labrador-tea"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 2
+      },
+      {
+       "name": "Starlight Berries",
+       "qty": 1
+      },
+      {
+       "name": "Honeycomb",
+       "qty": 2
+      },
+      {
+       "name": "Rhododendron Flower",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "003A201C"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe11_LabradorTea"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Sweet Labrador Tea"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D14"
+        ],
+        [
+         "Cell",
+         "FreeStatesBunker04"
+        ],
+        [
+         "X, Y, Z",
+         "836, 1235, -455"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "003A201F"
+        ],
+        [
+         "EDID",
+         "co_meal_LabradorTea_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Sweet Labrador Tea [003A201C]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "003A2020"
+        ],
+        [
+         "EDID",
+         "SweetLabradorTea_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 12,
+     "id": "00529DE3",
+     "slug": "delberts-tato-salad-surprise",
+     "title": "Delbert's Tato Salad Surprise",
+     "fast_travel": "Silva Homestead",
+     "region": "Forest",
+     "directions": "Inside the main house, on the kitchen bench.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D23",
+       "cell": "SilvaHomesteadExt",
+       "interior": false,
+       "cell_name": "",
+       "x": -160147.515625,
+       "y": -2366.969482,
+       "z": 849.231567
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Tato Salad Surprise",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Cooked",
+       "Fruit",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 45.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         },
+         {
+          "name": "Live & Love 3",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "AP Regen",
+        "value": 5.0,
+        "unit": "percent",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyActionPointRegenFood",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 1080.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          2.0,
+          2.5
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-tato-salad-surprise",
+       "tato-salad-surprise"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-tato-salad-surprise.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Tato",
+       "qty": 1
+      },
+      {
+       "name": "Thistle",
+       "qty": 1
+      },
+      {
+       "name": "Sugar",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "00529DE3"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe10_TatoSalad"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Tato Salad Surprise"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D23"
+        ],
+        [
+         "Cell",
+         "SilvaHomesteadExt"
+        ],
+        [
+         "X, Y, Z",
+         "-160148, -2367, 849"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "00529DE7"
+        ],
+        [
+         "EDID",
+         "co_meal_TatoSaladCooked_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Tato Salad Surprise [00529DE3]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "00529DDD"
+        ],
+        [
+         "EDID",
+         "TatoSaladCooked_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 13,
+     "id": "00529DE4",
+     "slug": "delberts-traditional-chitlins",
+     "title": "Delbert's Traditional Chitlins",
+     "fast_travel": "Spruce Knob Lake",
+     "region": "Savage Divide",
+     "directions": "From the spawn in point, run towards the boat shed. The recipe will be on the edge of the picnic bench just before the boat house.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "00439D1A",
+       "cell": "SpruceKnobCampgroundExt09",
+       "interior": false,
+       "cell_name": "",
+       "x": 39063.445312,
+       "y": -118006.460938,
+       "z": 33548.902344
+      }
+     ],
+     "has_close_up": true,
+     "dish": {
+      "name": "Chitlins Con Carne",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Can spoil"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 45.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Endurance",
+        "value": 2.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyEnduranceFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 1080.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 5.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "delbert-s-traditional-chitlins",
+       "chitlins-con-carne"
+      ],
+      "image": "/wp-content/uploads/guide-images/plan-checklist/recipes/delbert-s-traditional-chitlins.avif"
+     },
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 1
+      },
+      {
+       "name": "Glowing Resin",
+       "qty": 1
+      },
+      {
+       "name": "Raw Wolf Meat",
+       "qty": 2
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "00529DE4"
+        ],
+        [
+         "EDID",
+         "RSVP00_Book_Recipe02_Chitlins"
+        ],
+        [
+         "Name",
+         "Recipe: Delbert's Traditional Chitlins"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "00439D1A"
+        ],
+        [
+         "Cell",
+         "SpruceKnobCampgroundExt09"
+        ],
+        [
+         "X, Y, Z",
+         "39063, -118006, 33549"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "00529DE8"
+        ],
+        [
+         "EDID",
+         "co_meal_Chitlins_RSVP02"
+        ],
+        [
+         "Learnt from",
+         "Recipe: Delbert's Traditional Chitlins [00529DE4]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "00529DDE"
+        ],
+        [
+         "EDID",
+         "Chitlins_RSVP02"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    }
+   ]
+  },
+  {
+   "key": "other",
+   "title": "Other Sheet Paper Recipes",
+   "blurb": "There are another 4 sheet paper recipes out in the wild that, while not written by Delbert, I thought I would include.",
+   "notes": [
+    {
+     "n": 14,
+     "id": "005543AE",
+     "slug": "headhunters-headcheese",
+     "title": "Headhunter's Headcheese",
+     "fast_travel": "Bloody Frank's",
+     "region": "The Mire",
+     "directions": "Upstairs, in the kitchen with the flamer trap. On the metal shelf.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "0055427C",
+       "cell": "BerkeleySpringsRaiderCampExt",
+       "interior": false,
+       "cell_name": "",
+       "x": 127194.117188,
+       "y": 36749.40625,
+       "z": 15251.244141
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Headhunter's Headcheese",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Cakes & pies"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 200.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Damage Resist",
+        "value": 10.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyResistDamageFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Increases Thirst",
+        "value": 180.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_AddThirst_Potion_Effect_NotChem",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 15.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "headhunter-s-headcheese",
+       "headhunter-s-headcheese"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Bone",
+       "qty": 1
+      },
+      {
+       "name": "Brahmin Meat",
+       "qty": 2
+      },
+      {
+       "name": "Salt",
+       "qty": 1
+      },
+      {
+       "name": "Spices",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "ingredient_tips": [
+      "The Brahmin Meat is always needed (2 each time)."
+     ],
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "005543AE"
+        ],
+        [
+         "EDID",
+         "WL046_Note_HeadhuntersHeadcheese"
+        ],
+        [
+         "Name",
+         "Headhunter's Headcheese"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "0055427C"
+        ],
+        [
+         "Cell",
+         "BerkeleySpringsRaiderCampExt"
+        ],
+        [
+         "X, Y, Z",
+         "127194, 36749, 15251"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "005543AB"
+        ],
+        [
+         "EDID",
+         "WL046__co_meal_HeadhuntersHeadcheese"
+        ],
+        [
+         "Learnt from",
+         "Headhunter's Headcheese [005543AE]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "005543B4"
+        ],
+        [
+         "EDID",
+         "WL046_HeadhuntersHeadcheese_Pot_DoNotUse"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 15,
+     "id": "005543AF",
+     "slug": "franks-fine-radstag-redemption",
+     "title": "Frank's Fine Radstag Redemption",
+     "fast_travel": "Bloody Frank's",
+     "region": "The Mire",
+     "directions": "Upstairs, in the mobile home/trailer a few steps down from the Headhunter's Headcheese recipe.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "0058DD22",
+       "cell": "BerkeleySpringsRaiderCampExt",
+       "interior": false,
+       "cell_name": "",
+       "x": 128305.59375,
+       "y": 36413.28125,
+       "z": 15108.130859
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Radstag Redemption",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Cakes & pies"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 200.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Damage Resist",
+        "value": 10.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyResistDamageFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Increases Thirst",
+        "value": 180.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_AddThirst_Potion_Effect_NotChem",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 15.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "frank-s-fine-radstag-redemption",
+       "radstag-redemption"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Toxic Water",
+       "qty": 1
+      },
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Radstag Meat",
+       "qty": 2
+      },
+      {
+       "name": "Tato",
+       "qty": 1
+      },
+      {
+       "name": "Bourbon",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "005543AF"
+        ],
+        [
+         "EDID",
+         "WL046_Note_RadstagRedemption"
+        ],
+        [
+         "Name",
+         "Frank's Fine Radstag Redemption"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "0058DD22"
+        ],
+        [
+         "Cell",
+         "BerkeleySpringsRaiderCampExt"
+        ],
+        [
+         "X, Y, Z",
+         "128306, 36413, 15108"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "005543AD"
+        ],
+        [
+         "EDID",
+         "WL046__co_meal_RadstagRedemption"
+        ],
+        [
+         "Learnt from",
+         "Frank's Fine Radstag Redemption [005543AF]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "005543B9"
+        ],
+        [
+         "EDID",
+         "WL046_RadstagRedemption_Pot_DoNotUse"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 16,
+     "id": "0058DD21",
+     "slug": "brahmin-noodle-soup",
+     "title": "Brahmin Noodle Soup",
+     "fast_travel": "Bloody Frank's",
+     "region": "The Mire",
+     "directions": "Upstairs, in the main kitchen, on the table closest to the stoves.",
+     "tips": [
+      "This is not an actual recipe. It is a note that also spawns in this location."
+     ],
+     "buff_tips": [],
+     "recipe": false,
+     "spawns": [
+      {
+       "ref": "0058DD23",
+       "cell": "BerkeleySpringsRaiderCampExt",
+       "interior": false,
+       "cell_name": "",
+       "x": 129660.609375,
+       "y": 35177.226562,
+       "z": 14943.920898
+      }
+     ],
+     "has_close_up": false,
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "0058DD21"
+        ],
+        [
+         "EDID",
+         "WL046_Note_BrahminNoodleSoup"
+        ],
+        [
+         "Name",
+         "Brahmin Noodle Soup Recipe"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "0058DD23"
+        ],
+        [
+         "Cell",
+         "BerkeleySpringsRaiderCampExt"
+        ],
+        [
+         "X, Y, Z",
+         "129661, 35177, 14944"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    },
+    {
+     "n": 17,
+     "id": "005543AA",
+     "slug": "larrys-lowcountry-mirelurk-boil",
+     "title": "Larry's Lowcountry Mirelurk Boil",
+     "fast_travel": "Bloody Frank's",
+     "region": "The Mire",
+     "directions": "Head up to the top of the building where the sleeping quarters are. This recipe is on an end table near a set of bunk beds.",
+     "tips": [],
+     "buff_tips": [],
+     "recipe": true,
+     "spawns": [
+      {
+       "ref": "0055427B",
+       "cell": "BerkeleySpringsRaiderCampExt",
+       "interior": false,
+       "cell_name": "",
+       "x": 129057.460938,
+       "y": 35373.144531,
+       "z": 15200.514648
+      }
+     ],
+     "has_close_up": false,
+     "dish": {
+      "name": "Mirelurk Boil",
+      "weight": 1.0,
+      "value": 6,
+      "keywords": [
+       "Food",
+       "Meat",
+       "Cooked",
+       "Cakes & pies"
+      ],
+      "effects": [
+       {
+        "label": "Restores Health",
+        "value": 200.0,
+        "unit": "health",
+        "sign": false,
+        "duration": "25s",
+        "mgef": "RestoreHealthFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": [
+         {
+          "name": "Backwoodsman 6",
+          "x": 1.5
+         }
+        ]
+       },
+       {
+        "label": "Damage Resist",
+        "value": 10.0,
+        "unit": "flat",
+        "sign": true,
+        "duration": "30 min",
+        "mgef": "FortifyResistDamageFood",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Satisfies Hunger",
+        "value": 720.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_Food_Effect",
+        "diet": {
+         "carnivore": [
+          2.0,
+          2.5
+         ],
+         "herbivore": [
+          0.0,
+          0.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Increases Thirst",
+        "value": 180.0,
+        "unit": "seconds",
+        "sign": false,
+        "duration": null,
+        "mgef": "SURV_AddThirst_Potion_Effect_NotChem",
+        "diet": {
+         "carnivore": [
+          1.0,
+          1.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       },
+       {
+        "label": "Rads",
+        "value": 15.0,
+        "unit": "rads",
+        "sign": true,
+        "duration": null,
+        "mgef": "DamageRadiationEating",
+        "diet": {
+         "carnivore": [
+          0.0,
+          0.0
+         ],
+         "herbivore": [
+          1.0,
+          1.0
+         ]
+        },
+        "magazines": []
+       }
+      ],
+      "image_slugs": [
+       "larry-s-lowcountry-mirelurk-boil",
+       "mirelurk-boil"
+      ],
+      "image": ""
+     },
+     "ingredients": [
+      {
+       "name": "Toxic Water",
+       "qty": 1
+      },
+      {
+       "name": "Wood",
+       "qty": 1
+      },
+      {
+       "name": "Mirelurk Meat",
+       "qty": 1
+      },
+      {
+       "name": "Spices",
+       "qty": 1
+      },
+      {
+       "name": "Corn",
+       "qty": 1
+      }
+     ],
+     "workbench": "Cooking Station",
+     "technical": [
+      {
+       "t": "Note (BOOK)",
+       "r": [
+        [
+         "FormID",
+         "005543AA"
+        ],
+        [
+         "EDID",
+         "WL046_Note_MirelurkBoil"
+        ],
+        [
+         "Name",
+         "Larry's Lowcountry Mirelurk Boil"
+        ]
+       ]
+      },
+      {
+       "t": "Spawn (REFR)",
+       "r": [
+        [
+         "FormID",
+         "0055427B"
+        ],
+        [
+         "Cell",
+         "BerkeleySpringsRaiderCampExt"
+        ],
+        [
+         "X, Y, Z",
+         "129057, 35373, 15201"
+        ]
+       ]
+      },
+      {
+       "t": "Recipe (COBJ)",
+       "r": [
+        [
+         "FormID",
+         "005543AC"
+        ],
+        [
+         "EDID",
+         "WL046__co_meal_MirelurkBoil"
+        ],
+        [
+         "Learnt from",
+         "Larry's Lowcountry Mirelurk Boil [005543AA]"
+        ]
+       ]
+      },
+      {
+       "t": "Dish (ALCH)",
+       "r": [
+        [
+         "FormID",
+         "005543B7"
+        ],
+        [
+         "EDID",
+         "WL046_MirelurkBoil_Pot_DoNotUse"
+        ]
+       ]
+      }
+     ],
+     "image_top": "",
+     "image_bottom": ""
+    }
+   ]
+  }
+ ],
+ "all_maps": [
+  {
+   "name": "Full 4K spawn map",
+   "desc": "Every note",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-map.jpg"
+  },
+  {
+   "name": "Numbered 4K map",
+   "desc": "Matches the list",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-map_numbered.jpg"
+  },
+  {
+   "name": "Ash Heap",
+   "desc": "Note 10",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-ash-heap-map.jpg"
+  },
+  {
+   "name": "Cranberry Bog",
+   "desc": "Notes 2, 3, 6",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-cranberry-bog-map.jpg"
+  },
+  {
+   "name": "Forest",
+   "desc": "Notes 1, 4, 8, 12",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-forest-map.jpg"
+  },
+  {
+   "name": "The Mire",
+   "desc": "Notes 9, 11, 14, 15, 16, 17",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-the-mire-map.jpg"
+  },
+  {
+   "name": "Savage Divide",
+   "desc": "Notes 7, 13",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-savage-divide-map.jpg"
+  },
+  {
+   "name": "Toxic Valley",
+   "desc": "Note 5",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-toxic-valley-map.jpg"
+  },
+  {
+   "name": "Raleigh Clay's Bunker",
+   "desc": "Note 11 (inside)",
+   "url": "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/the-mire-raleigh-clay-s-bunker-cell-map.jpg"
+  }
+ ],
+ "maps": [],
+ "missing_images": [
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-terminal.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-appalachili-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-bunless-cramburger-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-bunless-cramburger-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-company-tea-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-corn-pone-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-corn-pone-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-delicious-deerskins-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-delicious-deerskins-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-grannys-sweet-tea-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-mountain-hocks-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-mountain-hocks-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-mud-cookie-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-mud-cookie-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-pothole-potpie-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-sunshine-oil-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-sunshine-oil-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-sweet-labrador-tea-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-tato-salad-surprise-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-traditional-chitlins-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-traditional-chitlins-close-up.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/headhunters-headcheese-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/franks-fine-radstag-redemption-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/brahmin-noodle-soup-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/larrys-lowcountry-mirelurk-boil-location.avif",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-map_numbered.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-ash-heap-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-cranberry-bog-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-forest-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-the-mire-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-savage-divide-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/delberts-cooking-notes-toxic-valley-map.jpg",
+  "/wp-content/uploads/guide-images/plan-checklist/delberts-cooking-notes/the-mire-raleigh-clay-s-bunker-cell-map.jpg"
+ ]
+}

@@ -1040,6 +1040,14 @@ def main(argv=None):
                                            out_path=os.path.join(outdir, "renamed_plans.json"))
         except Exception as e:  # noqa: BLE001
             print(f"[renamed-plans] WARNING: not rebuilt: {e}")
+
+    # Delbert's Cooking Notes (/df/plan-checklists/delberts-cooking-notes/, 18 Dec 2026)
+    # rides along the same way, live and PTS (the PTS job moves dist/ to dist/pts/). Never fatal.
+    try:
+        import build_delberts_cooking_notes_json
+        build_delberts_cooking_notes_json.build(args.data_dir, outdir)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        print(f"[delberts-notes] WARNING: not rebuilt: {e}")
     return out
 
 

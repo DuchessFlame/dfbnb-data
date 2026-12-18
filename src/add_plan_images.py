@@ -146,6 +146,16 @@ def main(argv=None):
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(blob, f, ensure_ascii=False, indent=2)
         os.replace(tmp, path)
+
+    # Delbert's Cooking Notes links its photos and maps once they are on the server
+    # list (18 Dec 2026). Runs with the plan_master pass, so Refresh Images picks them up.
+    if not args.dry_run and not args.audit_overrides and any(
+            os.path.basename(p).startswith("plan_master") for p in args.paths):
+        try:
+            import build_delberts_cooking_notes_json
+            build_delberts_cooking_notes_json.refresh_pictures()
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            print(f"[delberts-notes] WARNING: pictures not re-linked: {e}")
     return 0
 
 

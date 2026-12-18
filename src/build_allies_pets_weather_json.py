@@ -2308,8 +2308,8 @@ def resolve_ally_buff(token):
 # their own labelled entries (Daphne by day / by night); a copy that does the
 # same thing (Adelaide's romance spell) or nothing (FadeToBlack) is dropped.
 # Several un-labelled spells (Sam's Tune-Up, Leo's Nuka-Inspiration) are one
-# pick among them. Allies whose quest has no MySpells, or only instant
-# services (Solomon), keep resolve_ally_buff() as before.
+# pick among them. Instant services (Solomon, Yasmin) go through
+# _service_detail(). Allies whose quest has no spells keep resolve_ally_buff().
 def _opt_tsv(env, pat, fb):
     try:
         return _resolve_tsv(env, pat, fb)
@@ -2338,7 +2338,8 @@ def _bd():
             prop = (r.get("Property") or "").strip()
             if "cooldown" in prop.lower():
                 d["cooldown"].add(q)
-            if prop != "MySpells":
+            # MySpells = the list most allies use; Spell_Meal = Yasmin's one spell.
+            if prop != "MySpells" and not prop.startswith("Spell_"):
                 continue
             m = re.match(r"^[0-9A-Fa-f]{8}:([^:]+):SPEL$", (r.get("Value") or "").strip())
             if m:
@@ -2591,6 +2592,145 @@ def _spell_detail(sp):
     return d["full"].get(sp, ""), lines, dur
 
 
+# --- What an ally's buff or service costs, and when you can have it ----------
+# Duchess, 18 Dec 2026: "how does he restore health? how much does it cost? how
+# much health?" The spell only says what it does. The price and the rules sit
+# in the conditions on the ally's dialogue lines (ALLYDLG export):
+#   GetCurrency >= N           price in caps, on the "Heal me, doc." choice
+#   GetItemCount >= N          item payment (only items in the quest's
+#                              DesiredItems list, "for payments")
+#   GetHealthPercentage <= N   only offered when you are hurt enough
+#   GetValue Rads >= N         only offered with enough rads
+#   GetNumActiveEffects...     only offered when you have a disease
+#   GetValue SURV_Hunger >= N  only offered when you are hungry enough
+#   IsDailyCooldownExpired     once a day
+_TERMS = None
+
+
+def _ctda(cell):
+    """[(op, value, function, record EDID, record FULL)] for a dialogue CTDA cell.
+    xEdit prints the type byte lowest bit first: equal, greater, less."""
+    ops = {"100": "=", "110": ">=", "101": "<=", "010": ">", "001": "<", "000": "!="}
+    out = []
+    for one in re.split(r" ; ", cell or ""):
+        p = one.strip().split("|")
+        if len(p) < 3:
+            continue
+        edid = full = ""
+        for x in p[3:]:
+            m = re.match(r'^\s*([A-Za-z0-9_]+)\s*(?:"+(.*?)"+)?\s*\[[A-Z_0-9]{4}:[0-9A-F]{8}\]', x)
+            if m:
+                edid, full = m.group(1), (m.group(2) or "")
+                break
+        out.append((ops.get(p[0].strip()[:3], ""), _num(p[1]), p[2].strip(), edid, full))
+    return out
+
+
+def _ally_terms(quest):
+    """{daily, items, caps: {kind: n}, needs: {kind: n}, mutations} for a quest."""
+    global _TERMS
+    if _TERMS is None:
+        _TERMS = {}
+        wanted = {}
+        if QUST2_PROPS_PATH:
+            for r in load_tsv(QUST2_PROPS_PATH):
+                if (r.get("Property") or "") == "DesiredItems":
+                    parts = (r.get("Value") or "").split(":")
+                    if len(parts) == 3:
+                        wanted.setdefault((r.get("QuestEDID") or "").strip(), []).append(parts[1])
+        names = {}
+        for r in (load_tsv(ALLYDLG_LINES_PATH) if ALLYDLG_LINES_PATH else []):
+            q = (r.get("QuestEDID") or "").strip()
+            t = _TERMS.setdefault(q, {"daily": False, "items": [], "caps": {}, "needs": {},
+                                      "mutations": False, "known": True})
+            said = ((r.get("PlayerPrompt") or "") or (r.get("TopicPrompt") or "")).lower()
+            conds = _ctda(r.get("Conditions"))
+            for op, val, fn, edid, full in conds:
+                if fn == "IsDailyCooldownExpired":
+                    t["daily"] = True
+                elif fn == "GetCurrency" and op == ">=" and edid == "Caps001":
+                    kind = next((k for k, w in (("disease", "disease"), ("rads", "rads"),
+                                                ("health", "heal")) if w in said), "")
+                    if kind:
+                        t["caps"][kind] = val
+                elif fn == "GetItemCount" and op == ">=" and edid in wanted.get(q, []):
+                    names.setdefault(q, {})[edid] = (full or edid, val)
+                elif fn == "GetHealthPercentage" and op == "<=" and said:
+                    t["needs"]["health"] = val
+                elif fn == "GetValue" and op == ">=" and edid == "Rads" and said:
+                    t["needs"]["rads"] = val
+                    if "lose any mutations" in (r.get("ResponseText") or "").lower():
+                        t["mutations"] = True
+                elif fn == "GetValue" and op == ">=" and edid == "SURV_Hunger" and said:
+                    t["needs"]["hunger"] = val
+                elif (fn == "GetNumActiveEffectsWithKeyword" and op == ">="
+                      and edid == "SURV_EffectTypeDisease"):
+                    t["needs"]["disease"] = val
+        for q, got in names.items():
+            _TERMS[q]["items"] = [got[e] for e in wanted[q] if e in got]
+    return _TERMS.get(quest) or {"daily": False, "items": [], "caps": {}, "needs": {},
+                                 "mutations": False}
+
+
+def _cost_line(items):
+    if not items:
+        return ""
+    n = _gfmt(max(v for _, v in items))
+    if len(items) == 1:
+        return f"Cost: {n} {items[0][0]}"
+    return f"Cost: {n} of any of these: " + ", ".join(i for i, _ in items)
+
+
+def _service_detail(quest, spells):
+    """One entry per instant service (Solomon's three, Yasmin's meal): what it
+    does with the figure, the price, when it is offered and how often."""
+    d, t, out = _bd(), _ally_terms(quest), []
+    for sp in spells:
+        kind, lines = "", []
+        for e in d["eff"].get(sp, []):
+            me = (e.get("EFID_MGEF_EDID") or "").strip()
+            mg = d["mgef"].get(me, {})
+            av = (mg.get("ActorValue") or "").strip()
+            mag = f"{_num(e.get('EFIT_Magnitude')):,.0f}"
+            if av == "Health":
+                kind = "health"
+                lines.append(f"Restores {mag} health instantly")
+            elif av == "Rads":
+                kind = "rads"
+                lines.append(f"Removes {mag} rads instantly")
+            elif me.startswith("SURV_DiseaseCure"):
+                kind = "disease"
+                desc = (mg.get("DNAM_MagicItemDescription") or "Cures one disease").strip()
+                lines.append(f"{desc} instantly")
+        if not kind:
+            lines = _hunger_thirst_lines(d["eff"].get(sp, []), 0)
+            kind = "hunger" if lines else ""
+        if not kind:
+            return []                               # unknown service: old path
+        if kind == "rads" and t["mutations"]:
+            lines.append("Can remove your mutations. The Starched Genes perk card helps protect them")
+        caps = t["caps"].get(kind)
+        if not t.get("known"):
+            # No dialogue export to read the price from: say nothing, never "Free".
+            out.append({"when": "", "name": re.sub(r"^Ally:\s*", "", d["full"].get(sp, "")), "lines": lines})
+            continue
+        lines.append(f"Cost: {_gfmt(caps)} caps" if caps else (_cost_line(t["items"]) or "Cost: Free"))
+        need = t["needs"].get(kind)
+        if need and kind == "health":
+            lines.append(f"Only offered when your health is at {_gfmt(round(need * 100, 1))}% or lower")
+        elif need and kind == "rads":
+            lines.append(f"Only offered when you have {_gfmt(need)} rads or more")
+        elif need and kind == "disease":
+            lines.append("Only offered when you have a disease")
+        elif need and kind == "hunger":
+            size = _ht_meter(*_HT[0][2:5])[0]
+            if size:
+                lines.append(f"Only offered when your food bar is at {_gfmt(round((1 - need / size) * 100, 1))}% or lower")
+        lines.append("Once a day" if t["daily"] else "No daily limit")
+        out.append({"when": "", "name": re.sub(r"^Ally:\s*", "", d["full"].get(sp, "")), "lines": lines})
+    return out
+
+
 def _ally_quest(haystack):
     """The ally's quest EDID: the longest quest name (after COMP_ /
     Camp_Lite_) found in the ally's token, names and vendor chest."""
@@ -2622,8 +2762,12 @@ def ally_buff_detail(*names):
         when = next((lab for k, lab in _VARIANT_WHEN if tail == k), "")
         rows.append({"when": when, "name": name, "lines": lines, "dur": dur})
     if not rows or all(r["dur"] <= 0 for r in rows):
-        return []                                   # instant services: old path
-    daily = "Once a day" if q in _bd()["cooldown"] else ""
+        return _service_detail(q, spells)           # instant services
+    terms = _ally_terms(q)
+    cost = _cost_line(terms["items"])
+    # The cooldown is a quest property on most allies; Maul, Daphne and Sam
+    # only carry it as a condition on their dialogue.
+    daily = "Once a day" if (q in _bd()["cooldown"] or terms["daily"]) else ""
     if len(rows) > 1 and not all(r["when"] for r in rows):
         # One pick among several (Sam's Tune-Up, Leo's Nuka-Inspiration).
         heads = [r["name"] for r in rows]
@@ -2635,15 +2779,63 @@ def ally_buff_detail(*names):
             body = "; ".join(r["lines"])
             opts.append(f"{sub}: {body}" if sub and sub != head else body)
         durs = {r["dur"] for r in rows}
-        tail = [x for x in (_duration_text(max(durs)) if len(durs) == 1 else "", daily) if x]
+        tail = [x for x in (_duration_text(max(durs)) if len(durs) == 1 else "", cost, daily) if x]
         return [{"when": "", "name": f"{head or 'One buff'} (one of these at random)",
                  "lines": opts + tail}]
     order = {"Daytime": 0, "Night-time": 1}
     rows.sort(key=lambda r: order.get(r["when"], 2))
     out = []
     for r in rows:
-        tail = [x for x in (_duration_text(r["dur"]), daily) if x]
+        tail = [x for x in (_duration_text(r["dur"]), cost, daily) if x]
         out.append({"when": r["when"], "name": r["name"], "lines": r["lines"] + tail})
+    return out
+
+
+# --- Daily quest + quest line ------------------------------------------------
+# Duchess, 18 Dec 2026: "add if they have a daily quest or a quest line".
+#   Daily quest: the ally's CAMP dialogue offers the game's radiant ally quests
+#     (condition COMP_Cond_RadiantQuest_Available). The kinds are the active
+#     quest types the same dialogue talks about.
+#   Quest line: the named COMP_Quest_Intro / Camp / Outro _Full_<Ally> quests,
+#     in that order. The lite allies only have a recruiting quest, which How to
+#     Obtain already covers.
+_ALLY_QUESTS = None
+
+
+def ally_quest_info(token):
+    """{"daily": "Yes (kill, fetch or rescue)" | "No", "line": "A, B, C" | "No"},
+    or None when the exports to tell are missing."""
+    global _ALLY_QUESTS
+    if not ALLYDLG_LINES_PATH:
+        return None
+    if _ALLY_QUESTS is None:
+        radiant, kinds, line = set(), {}, {}
+        for r in load_tsv(ALLYDLG_LINES_PATH):
+            a = (r.get("AllyGuess") or "").strip().lower()
+            c = r.get("Conditions") or ""
+            if "_Quest_Camp_" not in (r.get("QuestEDID") or ""):
+                continue
+            if "COMP_Cond_RadiantQuest_Available" in c:
+                radiant.add(a)
+            for k in re.findall(r"COMP_Cond_ActiveQuestType_(Kill|Fetch|Rescue)", c):
+                kinds.setdefault(a, set()).add(k.lower())
+        path = _opt_tsv("QUEST_TSV", "QUEST_Export_*.tsv", "QUEST_Export.tsv")
+        for r in (load_tsv(path) if path else []):
+            m = re.match(r"^COMP_Quest_(Intro|Camp|Outt?ro)_Full_([A-Za-z0-9]+)$", (r.get("EDID") or "").strip())
+            name = re.sub(r"^Ally:\s*", "", (r.get("FULL - Name") or "").strip())
+            if m and name:
+                line.setdefault(m.group(2).lower(), {})[("i", "c", "o")[("I", "C", "O").index(m.group(1)[0])]] = name
+        _ALLY_QUESTS = {"radiant": radiant, "kinds": kinds, "line": line, "named": bool(path)}
+    q, t = _ALLY_QUESTS, (token or "").lower()
+    if not t:
+        return None
+    ks = [k for k in ("kill", "fetch", "rescue") if k in q["kinds"].get(t, ())]
+    out = {"daily": "No"}
+    if t in q["radiant"]:
+        out["daily"] = "Yes" + (f" ({', '.join(ks[:-1])} or {ks[-1]})" if len(ks) > 1 else "")
+    if q["named"]:
+        names = q["line"].get(t, {})
+        out["line"] = ", ".join(names[k] for k in "ico" if k in names) or "No"
     return out
 
 
@@ -3660,6 +3852,11 @@ def build_allies():
                     (f"{v['when']} - " if v["when"] else "") + f"{v['name']}: " + "; ".join(v["lines"])
                     for v in _detail]
             _buffs_effects["hasBuff"] = True
+
+        # Daily quest / quest line rows under Romanceable.
+        _quests = ally_quest_info(meta.get("_token") or meta.get("rom_token") or "")
+        if _quests:
+            _buffs_effects["quests"] = _quests
 
         # Inventory: items the ally sells, grouped, with rng76 drop rates
         _ally_inventory = resolve_ally_inventory(
