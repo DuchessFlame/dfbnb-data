@@ -4723,8 +4723,13 @@ def build_pet_apparel():
             elif sig == "GMRW":
                 gmrw_by_entm.setdefault(e["FormID"].upper(), ed)
 
+    # HIDE_ recipes are skipped too: Bethesda has them switched off and they have
+    # no ENTM, so no picture exists. Four Ultracite ones (PTS, 18 Dec 2026) took
+    # imageUrl coverage under the 90% floor and failed the whole PTS build. They
+    # come back on their own once Bethesda drops the HIDE_ prefix.
     recipes = [c for c in cobj_rows
                if PET_APPAREL_RECIPE_KW.lower() in (c.get("FNAM_Keywords") or "").lower()
+               and not (c.get("COBJ_EDID") or "").strip().upper().startswith("HIDE_")
                and not is_cut(c.get("COBJ_EDID", ""))
                and not is_cut(c.get("CNAM_EDID", ""))]
 
