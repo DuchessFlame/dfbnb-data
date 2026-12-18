@@ -1,12 +1,12 @@
 {
  "version": 1,
  "channel": "live",
- "generated": "2026-12-17T18:33:03Z",
+ "generated": "2026-12-18T07:09:54Z",
  "observed": "2026-12-01",
  "mappalachia_game_version": "1.7.27.11",
  "title": "Fallout 76 List of All Locations",
  "image_base": "/wp-content/uploads/guide-images/data-mining/all-locations/",
- "count": 478,
+ "count": 480,
  "regions": [
   {
    "name": "Ash Heap",
@@ -1614,7 +1614,7 @@
   {
    "name": "Burning Springs",
    "slug": "burning-springs",
-   "count": 25,
+   "count": 26,
    "locations": [
     {
      "id": "abraxodyne-chemical-power-substation",
@@ -1904,6 +1904,47 @@
        "parent": "Explore Burning Springs Locations",
        "edid": "Burn_Challenge_Lifetime_Discover_BurningSpringsRegion_SUB_DinoGolf",
        "form_id": "008411F7"
+      }
+     ],
+     "fish": [],
+     "vendors": [],
+     "photo_mode": []
+    },
+    {
+     "id": "forever-farm",
+     "name": "Forever Farm",
+     "cut": false,
+     "added": "2026-12-01",
+     "notes": [
+      "Added to the game (World Pets update, 1 Dec 2026)."
+     ],
+     "type": "Farm",
+     "icon": "FarmMarker",
+     "x": -218848.0,
+     "y": -12128.0,
+     "image": "/wp-content/uploads/guide-images/data-mining/all-locations/forever-farm.avif",
+     "lctn": [
+      {
+       "form_id": "008ADA2B",
+       "edid": "LocBurnForeverFarmLocation",
+       "name": "Forever Farm"
+      },
+      {
+       "form_id": "0090D390",
+       "edid": "LocBurnForeverFarmExteriorLocation",
+       "name": "Forever Farm"
+      }
+     ],
+     "match": "name",
+     "quests": [],
+     "challenges": [
+      {
+       "name": "At the House causing traffic near the Rust Kingdom",
+       "type": "Lifetime",
+       "required": 1,
+       "parent": "Capture Burning Springs in Photomode",
+       "edid": "Burn_Challenge_Lifetime_Photomode_SUB_HouseCausingTraffic",
+       "form_id": "008411CF"
       }
      ],
      "fish": [],
@@ -15650,7 +15691,7 @@
   {
    "name": "Skyline Valley",
    "slug": "skyline-valley",
-   "count": 32,
+   "count": 33,
    "locations": [
     {
      "id": "abandoned-convoy",
@@ -15750,7 +15791,14 @@
        "form_id": "0093F217"
       }
      ],
-     "fish": [],
+     "fish": [
+      {
+       "name": "SeasonalFish_Fish_LocalLegend_Comrade",
+       "edid": "SeasonalFish_Fish_LocalLegend_Comrade",
+       "form_id": "00983D4F",
+       "season": ""
+      }
+     ],
      "vendors": [],
      "photo_mode": []
     },
@@ -16822,6 +16870,33 @@
        "form_id": "00733DB5"
       }
      ],
+     "challenges": [],
+     "fish": [],
+     "vendors": [],
+     "photo_mode": []
+    },
+    {
+     "id": "vault-63-immortality-sector",
+     "name": "Vault 63 Immortality Sector",
+     "cut": false,
+     "added": "2026-12-01",
+     "notes": [
+      "Added to the game (World Pets update, 1 Dec 2026)."
+     ],
+     "type": "Vault",
+     "icon": "Vault63Marker",
+     "x": 23102.4,
+     "y": -249696.0,
+     "image": "/wp-content/uploads/guide-images/data-mining/all-locations/vault-63-immortality-sector.avif",
+     "lctn": [
+      {
+       "form_id": "008E52A1",
+       "edid": "LocStormImmortalityCenterLocation",
+       "name": "Vault 63 Immortality Sector"
+      }
+     ],
+     "match": "name",
+     "quests": [],
      "challenges": [],
      "fish": [],
      "vendors": [],
@@ -18761,10 +18836,10 @@
   },
   {
    "region": "Skyline Valley",
-   "file": "skyline-valley-map-pts.jpg",
+   "file": "skyline-valley-map.jpg",
    "part": 1,
    "parts": 1,
-   "url": "/wp-content/uploads/guide-images/data-mining/all-locations/skyline-valley-map-pts.jpg"
+   "url": "/wp-content/uploads/guide-images/data-mining/all-locations/skyline-valley-map.jpg"
   },
   {
    "region": "Toxic Valley",
@@ -19928,13 +20003,6 @@
     "reason": "location outside Appalachia / not on a map marker"
    },
    {
-    "name": "At the House causing traffic near the Rust Kingdom",
-    "type": "Lifetime",
-    "edid": "Burn_Challenge_Lifetime_Photomode_SUB_HouseCausingTraffic",
-    "form_id": "008411CF",
-    "reason": "location outside Appalachia / not on a map marker"
-   },
-   {
     "name": "Discover your first Burning Springs Location",
     "type": "Lifetime",
     "edid": "Burn_Challenge_Lifetime_Discover_BurningSpringsRegion_Intro",
@@ -20341,6 +20409,13 @@
     "reason": "region-wide (whole region, not one marker)"
    },
    {
+    "name": "Epic - Kill an Enemy in the Ash Heap Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_AshHeap_Epic",
+    "form_id": "0097BED3",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
     "name": "Epic - Kill an Enemy in the Burning Springs Region",
     "type": "Weekly",
     "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_BurningSprings_Epic",
@@ -20348,10 +20423,101 @@
     "reason": "region-wide (whole region, not one marker)"
    },
    {
+    "name": "Epic - Kill an Enemy in the Cranberry Bog Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_CranberryBog_Epic",
+    "form_id": "0097BED5",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Epic - Kill an Enemy in the Forest Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_Forest_Epic",
+    "form_id": "0097BED7",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Epic - Kill an Enemy in the Mire Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_Mire_Epic",
+    "form_id": "0097BED9",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Epic - Kill an Enemy in the Savage Divide Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_SavageDivide_Epic",
+    "form_id": "0097BEDB",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Epic - Kill an Enemy in the Skyline Valley Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_SkylineValley_Epic",
+    "form_id": "0097BEDD",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Epic - Kill an Enemy in the Toxic Valley Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_ToxicValley_Epic",
+    "form_id": "0097BEDF",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Ash Heap Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_AshHeap",
+    "form_id": "0097BED2",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
     "name": "Kill an Enemy in the Burning Springs Region",
     "type": "Weekly",
     "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_BurningSprings",
     "form_id": "0085A435",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Cranberry Bog Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_CranberryBog",
+    "form_id": "0097BED4",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Forest Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_Forest",
+    "form_id": "0097BED6",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Mire Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_Mire",
+    "form_id": "0097BED8",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Savage Divide Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_SavageDivide",
+    "form_id": "0097BEDA",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Skyline Valley Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_SkylineValley",
+    "form_id": "0097BEDC",
+    "reason": "region-wide (whole region, not one marker)"
+   },
+   {
+    "name": "Kill an Enemy in the Toxic Valley Region",
+    "type": "Weekly",
+    "edid": "SCORE_Challenge_Weekly_Kill_Enemy_Region_ToxicValley",
+    "form_id": "0097BEDE",
     "reason": "region-wide (whole region, not one marker)"
    },
    {

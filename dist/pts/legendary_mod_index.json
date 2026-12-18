@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated": "2026-12-17T18:49:03Z",
+ "generated": "2026-12-18T07:21:44Z",
  "channel": "pts",
- "count": 151,
+ "count": 149,
  "builds": [
   {
    "key": "2020-04",
@@ -394,7 +394,9 @@
     }
    ],
    "attachUnique": 500,
-   "uniques": [],
+   "uniques": [
+    "Tarnished Claw"
+   ],
    "history": [
     {
      "b": "2025-07",
@@ -3750,7 +3752,6 @@
     "Crowd Control",
     "Foundation's Vengeance",
     "Shattered Grounds",
-    "Splinter",
     "The Kabloom"
    ],
    "history": [
@@ -4309,6 +4310,7 @@
     "Commander's Charge",
     "Elder's Mark",
     "Face Breaker",
+    "Mr. Lacerator",
     "Ticket to Revenge",
     "Western Spirit"
    ],
@@ -6180,56 +6182,6 @@
    "oldNames": []
   },
   {
-   "id": "4-locked",
-   "name": "Locked",
-   "star": 4,
-   "applies": [
-    "Ranged weapons"
-   ],
-   "desc": [
-    {
-     "to": [],
-     "text": "+40% damage to distant targets while aiming down the sights."
-    }
-   ],
-   "descSource": "written",
-   "abbr": {
-    "codes": [],
-    "note": ""
-   },
-   "creatures": null,
-   "creatureNotes": [],
-   "craft": {
-    "bench": "",
-    "comps": []
-   },
-   "attach": [
-    {
-     "bench": "Weapons Workbench",
-     "to": [
-      "Ranged weapons"
-     ],
-     "cost": [
-      {
-       "name": "Legendary Scrip",
-       "qty": 100
-      }
-     ]
-    }
-   ],
-   "attachUnique": 1000,
-   "uniques": [],
-   "history": [
-    {
-     "b": "2026-04",
-     "when": "Apr 2026",
-     "what": "Added"
-    }
-   ],
-   "first": "2026-04",
-   "oldNames": []
-  },
-  {
    "id": "1-lucid",
    "name": "Lucid",
    "star": 1,
@@ -6916,15 +6868,24 @@
    "name": "Nimble",
    "star": 3,
    "applies": [
-    "Ranged weapons"
+    "Weapons",
+    "Armour"
    ],
    "desc": [
     {
-     "to": [],
-     "text": "+100% movement speed while aiming."
+     "to": [
+      "Weapons"
+     ],
+     "text": "+8% Evade Chance"
+    },
+    {
+     "to": [
+      "Armour"
+     ],
+     "text": "+2% Evade Chance"
     }
    ],
-   "descSource": "written",
+   "descSource": "game",
    "abbr": {
     "codes": [
      "FMSWA",
@@ -6949,9 +6910,21 @@
    },
    "attach": [
     {
+     "bench": "Armour Workbench",
+     "to": [
+      "Armour"
+     ],
+     "cost": [
+      {
+       "name": "Legendary Scrip",
+       "qty": 50
+      }
+     ]
+    },
+    {
      "bench": "Weapons Workbench",
      "to": [
-      "Ranged weapons"
+      "Weapons"
      ],
      "cost": [
       {
@@ -6963,6 +6936,7 @@
    ],
    "attachUnique": 500,
    "uniques": [
+    "Last Stand",
     "Perfect Storm"
    ],
    "history": [
@@ -8108,7 +8082,9 @@
     }
    ],
    "attachUnique": 500,
-   "uniques": [],
+   "uniques": [
+    "Firestorm"
+   ],
    "history": [
     {
      "b": "2021-07",
@@ -8559,67 +8535,6 @@
     }
    ],
    "first": "2025-01",
-   "oldNames": []
-  },
-  {
-   "id": "3-reflex",
-   "name": "Reflex",
-   "star": 3,
-   "applies": [
-    "Armour"
-   ],
-   "desc": [
-    {
-     "to": [],
-     "text": "2% chance to evade an attack."
-    }
-   ],
-   "descSource": "written",
-   "abbr": {
-    "codes": [],
-    "note": ""
-   },
-   "creatures": null,
-   "creatureNotes": [],
-   "craft": {
-    "bench": "Tinker's Workbench",
-    "comps": [
-     {
-      "name": "Bobblehead: Agility",
-      "qty": 1
-     },
-     {
-      "name": "Legendary Module",
-      "qty": 60
-     }
-    ]
-   },
-   "attach": [
-    {
-     "bench": "Armour Workbench",
-     "to": [
-      "Armour"
-     ],
-     "cost": [
-      {
-       "name": "Legendary Scrip",
-       "qty": 50
-      }
-     ]
-    }
-   ],
-   "attachUnique": 500,
-   "uniques": [
-    "Last Stand"
-   ],
-   "history": [
-    {
-     "b": "2025-12",
-     "when": "Dec 2025",
-     "what": "Added"
-    }
-   ],
-   "first": "2025-12",
    "oldNames": []
   },
   {
@@ -10826,7 +10741,6 @@
    ],
    "attachUnique": 500,
    "uniques": [
-    "Chaos Engine",
     "Grand Finale",
     "Nuka-Launcher",
     "Overkill",

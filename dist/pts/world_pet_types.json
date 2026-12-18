@@ -1909,7 +1909,7 @@
       "fCreatureOutOfCombatHealthRegenDelay": {
         "value": 15,
         "from": "ESM",
-        "serverSide": false
+        "serverSide": true
       },
       "fCreatureOutOfCombatHealthRegenPlayerMinDist": {
         "value": 5000,
@@ -1919,15 +1919,10 @@
       "fCombatHealthRegenRateMult": {
         "value": 0,
         "from": "ESM",
-        "serverSide": false
+        "serverSide": true
       },
       "fWorldPetInvulerabilityTimer": {
         "value": 3,
-        "from": "exe",
-        "serverSide": true
-      },
-      "iWorldPetWoundedPickBonus": {
-        "value": 100,
         "from": "exe",
         "serverSide": true
       }
@@ -3148,6 +3143,82 @@
       ],
       "skins": [
         {
+          "name": "Albino Deathclaw",
+          "formId": "00951645",
+          "edid": "SCORE_S28_CAMPPets_Actor_Deathclaw_AlbinoDC",
+          "obtainSource": "Scoreboard",
+          "tradeable": false,
+          "description": "Absent pigmentation does not stop this Albino Deathclaw from being any less deadly and friendly, as your pet!",
+          "obtainRoutes": [
+            {
+              "route": "Caps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Stamps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Scoreboard",
+              "populated": true,
+              "lines": [
+                "Purchase with tickets from the Season 28 Scoreboard."
+              ],
+              "tradeable": false,
+              "dropRate": "N/A"
+            },
+            {
+              "route": "Gold Bullion",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Atom Shop",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Limited Time Bundle",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Events & Activities",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Quests",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Challenges",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            }
+          ],
+          "seasonNumber": 28
+        },
+        {
           "name": "Deathclaw",
           "formId": "008A52AC",
           "edid": "ATX_CAMPPets_Actor_Deathclaw_Template",
@@ -3871,6 +3942,156 @@
           ]
         },
         {
+          "name": "Husky",
+          "formId": "00945D38",
+          "edid": "ATX_CAMPPets_Actor_Dog_Husky",
+          "obtainSource": "Atom Shop",
+          "tradeable": false,
+          "description": "Run wild and free with the Husky.",
+          "obtainRoutes": [
+            {
+              "route": "Caps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Stamps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Scoreboard",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Gold Bullion",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Atom Shop",
+              "populated": true,
+              "lines": [
+                "Purchased from the Atomic Shop — sold individually or as part of a bundle."
+              ],
+              "tradeable": false,
+              "dropRate": "N/A"
+            },
+            {
+              "route": "Limited Time Bundle",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Events & Activities",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Quests",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Challenges",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            }
+          ]
+        },
+        {
+          "name": "Liberated RoboPaw",
+          "formId": "0094B642",
+          "edid": "ATX_CAMPPets_Actor_Dog_RoboPawFreeStates",
+          "obtainSource": "Atom Shop",
+          "tradeable": false,
+          "description": "This Robopaw has been liberated to join the Free States.",
+          "obtainRoutes": [
+            {
+              "route": "Caps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Stamps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Scoreboard",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Gold Bullion",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Atom Shop",
+              "populated": true,
+              "lines": [
+                "Purchased from the Atomic Shop — sold individually or as part of a bundle."
+              ],
+              "tradeable": false,
+              "dropRate": "N/A"
+            },
+            {
+              "route": "Limited Time Bundle",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Events & Activities",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Quests",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Challenges",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            }
+          ]
+        },
+        {
           "name": "Mongrel",
           "formId": "0084132D",
           "edid": "ATX_CAMPPets_Actor_Dog_Mongrel",
@@ -4472,6 +4693,81 @@
             }
           ],
           "seasonNumber": 19
+        },
+        {
+          "name": "Yote",
+          "formId": "0094464C",
+          "edid": "ATX_CAMPPets_Actor_Dog_Yote",
+          "obtainSource": "Atom Shop",
+          "tradeable": false,
+          "description": "Half dog, half coyote, all good puppy.",
+          "obtainRoutes": [
+            {
+              "route": "Caps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Stamps",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Scoreboard",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Gold Bullion",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Atom Shop",
+              "populated": true,
+              "lines": [
+                "Purchased from the Atomic Shop — sold individually or as part of a bundle."
+              ],
+              "tradeable": false,
+              "dropRate": "N/A"
+            },
+            {
+              "route": "Limited Time Bundle",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Events & Activities",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Quests",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            },
+            {
+              "route": "Challenges",
+              "populated": false,
+              "lines": [],
+              "tradeable": null,
+              "dropRate": null
+            }
+          ]
         }
       ],
       "combat": {

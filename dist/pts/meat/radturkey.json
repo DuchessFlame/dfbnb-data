@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (NPC/LVLI/ALCH) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -33,6 +33,11 @@
   {
    "name": "Intestine",
    "form_id": "003EEA40",
+   "rate_display": "100%"
+  },
+  {
+   "name": "Thrasher Meat",
+   "form_id": "0090F911",
    "rate_display": "100%"
   }
  ],
@@ -69,10 +74,10 @@
    {
     "edid": "LLD_Creature_RadTurkey",
     "form_id": "0075469D",
-    "row_count": 4,
-    "direct_items": 1,
+    "row_count": 5,
+    "direct_items": 2,
     "pool_count": 3,
-    "item_count": 9324,
+    "item_count": 9325,
     "rows": [
      {
       "kind": "pool",
@@ -176,6 +181,16 @@
         "rate_display": "2.025%"
        }
       ]
+     },
+     {
+      "kind": "item",
+      "name": "Thrasher Meat",
+      "form_id": "0090F911",
+      "edid": "HIDE_ThrasherMeat",
+      "sig": "ALCH",
+      "qty": 1,
+      "rate_value": 1.0,
+      "rate_display": "100%"
      }
     ]
    }
@@ -688,6 +703,6 @@
   "total": 0,
   "note": null
  },
- "blurb": "The Rad Turkey in Fallout 76 — drops Intestine, 9 NPC variants, 23 known spawn points.",
+ "blurb": "The Rad Turkey in Fallout 76 — drops Intestine, Thrasher Meat, 9 NPC variants, 23 known spawn points.",
  "map_base": "/wp-content/uploads/guide-images/farming-meat/rad-turkey/"
 }

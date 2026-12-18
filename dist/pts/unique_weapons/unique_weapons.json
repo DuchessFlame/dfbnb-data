@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated": "2026-12-17T22:40:03Z",
-  "channel": "pts",
-  "count": 96,
+  "generated": "2026-12-18T07:14:07Z",
+  "channel": "live",
+  "count": 98,
   "weapons": [
     {
       "name": "Abraxo Gun",
@@ -4831,7 +4831,7 @@
         {
           "star": 3,
           "name": "Nimble",
-          "edid": "mod_Legendary_Weapon3_Guns_MoveSpeedSights",
+          "edid": "mod_Legendary_Weapon3_Nimble",
           "formId": "004ED02E",
           "fixed": true
         }
@@ -6127,6 +6127,12 @@
             {
               "property": "Keywords",
               "value": "CustomItem_SpeciallyNamed \"\"\"\" [KYWD:00471871]",
+              "value2": "2",
+              "function": "ADD"
+            },
+            {
+              "property": "Keywords",
+              "value": "HasLegendary_Weapon_APViaKill \"\"\"\" [KYWD:00606B67]",
               "value2": "2",
               "function": "ADD"
             },
@@ -8182,6 +8188,68 @@
       "enchantments": [],
       "craftable": false,
       "planName": null,
+      "howToObtain": "Unknown",
+      "questName": null,
+      "tradeable": true,
+      "isCut": false
+    },
+    {
+      "name": "Weapons",
+      "formId": "0010EC97",
+      "edid": "DLC01MrHandyBuzzBlade",
+      "weaponType": "Melee",
+      "baseWeapon": "Blade",
+      "stats": {
+        "damage": 0,
+        "fireRate": 1.0,
+        "range": 10,
+        "accuracy": 0,
+        "weight": 10.0,
+        "value": 50,
+        "ammoType": null,
+        "capacity": 0,
+        "apCost": 8,
+        "stagger": null,
+        "critMult": 2.0,
+        "damageCurve": "CT_Player_Damage_Universal_Tier11 [CURV:0080F1FB]",
+        "minLevel": 15
+      },
+      "legendaryEffects": [],
+      "customMods": [],
+      "enchantments": [],
+      "craftable": true,
+      "planName": "Plan: Mr. Handy Buzz Blade",
+      "howToObtain": "Unknown",
+      "questName": null,
+      "tradeable": true,
+      "isCut": false
+    },
+    {
+      "name": "Weapons",
+      "formId": "0010DB0F",
+      "edid": "10mmSMG",
+      "weaponType": "Rifle",
+      "baseWeapon": "10mm Submachine Gun",
+      "stats": {
+        "damage": 7,
+        "fireRate": 0.9,
+        "range": 2565,
+        "accuracy": 0,
+        "weight": 3.0,
+        "value": 70,
+        "ammoType": "10mm Round",
+        "capacity": 30,
+        "apCost": 14,
+        "stagger": null,
+        "critMult": 2.25,
+        "damageCurve": "CT_Player_Damage_Universal_Tier18 [CURV:0080F202]",
+        "minLevel": 10
+      },
+      "legendaryEffects": [],
+      "customMods": [],
+      "enchantments": [],
+      "craftable": true,
+      "planName": "Plan: 10mm Submachine Gun",
       "howToObtain": "Unknown",
       "questName": null,
       "tradeable": true,

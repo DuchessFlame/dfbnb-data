@@ -1,8 +1,8 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
-  "lists_in_closure": 325,
+  "lists_in_closure": 342,
   "source_totals": {
    "direct": 434,
    "npc": 10,
@@ -34,44 +34,44 @@
      "rate_display": "100%"
     },
     {
-     "name": "Vault Trunk",
-     "rate": 0.3860867464592409,
-     "rate_display": "38.6087%"
-    },
-    {
      "name": "Cooler",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
     },
     {
      "name": "Mayor's Safe",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
     },
     {
      "name": "Pre-War Safe",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
-    },
-    {
-     "name": "Safe",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
     },
     {
      "name": "Security Office Safe",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
     },
     {
      "name": "Super Duper Mart Safe",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
     },
     {
      "name": "Underdweller Dropbox",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Safe",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Vault Trunk",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
     },
     {
      "name": "Government Aid Drop",
@@ -180,8 +180,8 @@
     },
     {
      "name": "Refrigerator",
-     "rate": 0.004166666666666652,
-     "rate_display": "0.4167%"
+     "rate": 0.00029761904761904656,
+     "rate_display": "0.0298%"
     }
    ]
   }
@@ -1988,7 +1988,7 @@
      },
      {
       "name": "Water Breathing",
-      "display": "Breathe Underwater.",
+      "display": "+4 Water Breathing",
       "duration": "1 hour 30 min",
       "label": "Water Breathing",
       "value": 4.0,
@@ -2366,7 +2366,7 @@
      },
      {
       "name": "Scorched Repellent",
-      "display": "15% Reduced damage from Scorched",
+      "display": "+1 Scorched Repellent",
       "duration": "10 min",
       "label": "Scorched Repellent",
       "value": 1.0,
@@ -2429,7 +2429,7 @@
      },
      {
       "name": "Scorched Repellent",
-      "display": "15% Reduced damage from Scorched",
+      "display": "+1 Scorched Repellent",
       "duration": "10 min",
       "label": "Scorched Repellent",
       "value": 1.0,
@@ -2492,7 +2492,7 @@
      },
      {
       "name": "Scorched Repellent",
-      "display": "15% Reduced damage from Scorched",
+      "display": "+1 Scorched Repellent",
       "duration": "10 min",
       "label": "Scorched Repellent",
       "value": 1.0,
@@ -2664,7 +2664,7 @@
      },
      {
       "name": "Resist Radiation Exposure",
-      "display": "+125 Rad Resist.",
+      "display": "+125 Resist Radiation Exposure",
       "duration": "10 min",
       "label": "Resist Radiation Exposure",
       "value": 125.0,
@@ -2769,7 +2769,7 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "Remove 60 points of Radiation.",
+      "display": "+60 Remove Radiation",
       "duration": "5s",
       "label": "Remove Radiation",
       "value": 60.0,
@@ -3167,7 +3167,7 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "Remove 30 points of Radiation.",
+      "display": "+30 Remove Radiation",
       "duration": "5s",
       "label": "Remove Radiation",
       "value": 30.0,
@@ -3239,7 +3239,7 @@
      },
      {
       "name": "Resist Radiation Exposure",
-      "display": "+600 Rad Resist.",
+      "display": "+600 Resist Radiation Exposure",
       "duration": "15 min",
       "label": "Resist Radiation Exposure",
       "value": 600.0,
@@ -3673,7 +3673,7 @@
      },
      {
       "name": "Water Breathing",
-      "display": "Breathe Underwater.",
+      "display": "+4 Water Breathing",
       "duration": "1 hour 30 min",
       "label": "Water Breathing",
       "value": 4.0,
@@ -4304,11 +4304,6 @@
      },
      {
       "route": "Ally repeatable quests (rescue)",
-      "rate_display": "0.1172%",
-      "kind": "quest"
-     },
-     {
-      "route": "Chasing A Lead",
       "rate_display": "0.1172%",
       "kind": "quest"
      },
@@ -5886,10 +5881,10 @@
    "name": "CB04 Reward Container List",
    "type": "Event / Activity",
    "note": "Chance the item is in the CB04 Reward Container List reward pool per event/activity payout.",
-   "rate_value": 0.447478,
-   "rate_display": "44.7478%",
+   "rate_value": 0.401651,
+   "rate_display": "40.1651%",
    "rate_lines": [
-    "44.7478%"
+    "40.1651%"
    ]
   },
   {
@@ -6061,6 +6056,30 @@
    ]
   },
   {
+   "list_id": "0094F835",
+   "edid": "HIDE_LL_QuestRewards_Medium",
+   "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.09,
+   "rate_display": "9%",
+   "rate_lines": [
+    "9%"
+   ]
+  },
+  {
+   "list_id": "0094F836",
+   "edid": "HIDE_LL_QuestRewards_Easy",
+   "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.09,
+   "rate_display": "9%",
+   "rate_lines": [
+    "9%"
+   ]
+  },
+  {
    "list_id": "006BEE20",
    "edid": "MOON_LL_Carver_QuestReward",
    "name": "Costa Business: Carver",
@@ -6193,54 +6212,6 @@
    ]
   },
   {
-   "list_id": "0094F837",
-   "edid": "HIDE_BloodyRewardPackLoot_Easy",
-   "name": "HIDE Bloody Reward Pack Loot Easy",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Bloody Reward Pack Loot Easy reward pool per event/activity payout.",
-   "rate_value": 0.074074,
-   "rate_display": "7.4074%",
-   "rate_lines": [
-    "7.4074%"
-   ]
-  },
-  {
-   "list_id": "0094F839",
-   "edid": "HIDE_BloodyRewardPackLoot_Hard",
-   "name": "HIDE Bloody Reward Pack Loot Hard",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Bloody Reward Pack Loot Hard reward pool per event/activity payout.",
-   "rate_value": 0.074074,
-   "rate_display": "7.4074%",
-   "rate_lines": [
-    "7.4074%"
-   ]
-  },
-  {
-   "list_id": "0094F838",
-   "edid": "HIDE_BloodyRewardPackLoot_Marked",
-   "name": "HIDE Bloody Reward Pack Loot Marked",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Bloody Reward Pack Loot Marked reward pool per event/activity payout.",
-   "rate_value": 0.074074,
-   "rate_display": "7.4074%",
-   "rate_lines": [
-    "7.4074%"
-   ]
-  },
-  {
-   "list_id": "0094F83A",
-   "edid": "HIDE_BloodyRewardPackLoot_Medium",
-   "name": "HIDE Bloody Reward Pack Loot Medium",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Bloody Reward Pack Loot Medium reward pool per event/activity payout.",
-   "rate_value": 0.074074,
-   "rate_display": "7.4074%",
-   "rate_lines": [
-    "7.4074%"
-   ]
-  },
-  {
    "list_id": "00635071",
    "edid": "E07A_Mothman_CultistHighPriestReward_Loot",
    "name": "Mothman Cultist High Priest Reward Loot",
@@ -6286,6 +6257,78 @@
    "rate_display": "7.4074%",
    "rate_lines": [
     "7.4074%"
+   ]
+  },
+  {
+   "list_id": "0094F83B",
+   "edid": "HIDE_LL_QuestRewards_Marked",
+   "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.071429,
+   "rate_display": "7.1429%",
+   "rate_lines": [
+    "7.1429%"
+   ]
+  },
+  {
+   "list_id": "0094F83C",
+   "edid": "HIDE_LL_QuestRewards_Hard",
+   "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.071429,
+   "rate_display": "7.1429%",
+   "rate_lines": [
+    "7.1429%"
+   ]
+  },
+  {
+   "list_id": "00975278",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Easy",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Easy",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Easy reward pool per event/activity payout.",
+   "rate_value": 0.005952,
+   "rate_display": "0.5952%",
+   "rate_lines": [
+    "0.5952%"
+   ]
+  },
+  {
+   "list_id": "00976551",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Hard",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Hard",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Hard reward pool per event/activity payout.",
+   "rate_value": 0.005952,
+   "rate_display": "0.5952%",
+   "rate_lines": [
+    "0.5952%"
+   ]
+  },
+  {
+   "list_id": "0097655A",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Marked",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Marked",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Marked reward pool per event/activity payout.",
+   "rate_value": 0.005952,
+   "rate_display": "0.5952%",
+   "rate_lines": [
+    "0.5952%"
+   ]
+  },
+  {
+   "list_id": "0097655B",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Medium",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Medium",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Medium reward pool per event/activity payout.",
+   "rate_value": 0.005952,
+   "rate_display": "0.5952%",
+   "rate_lines": [
+    "0.5952%"
    ]
   }
  ],

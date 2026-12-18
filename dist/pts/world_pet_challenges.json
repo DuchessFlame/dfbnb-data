@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T18:48:04.049048Z",
+  "generated": "2026-12-18T07:20:59.776708Z",
   "source": "CHAL/CNDF TSV exports (build_world_pet_challenges_json.py)",
   "total": 20,
   "groups": [
@@ -7,6 +7,34 @@
       "name": "Daily",
       "rotation": true,
       "challenges": [
+        {
+          "form_id": "00965601",
+          "edid": "SCORE_Challenge_Daily_QuestComplete_WorldPet_Public_Mutations",
+          "record": "CHAL",
+          "name": "Complete a Mutated Public Event with any Pet",
+          "group": "Daily",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Daily",
+          "required": 1,
+          "counter": "Quests Completed",
+          "desc": "",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Daily",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            "Target.GetPublicEventHasMutation(NULL - Null Reference [00000000]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1"
+          ]
+        },
         {
           "form_id": "0094F843",
           "edid": "SCORE_Challenge_Daily_Event_Activity_WorldPet_Any",
@@ -254,6 +282,7 @@
           "conditions_display": [
             ".PlayerHasQuest(Event: The Mothman Equinox [QUST:006173A1]) = 1",
             "Target.HasKeyword(ActorTypeCultist [KYWD:00571D9E]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
             ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1",
             "Target.GetIsRace(Human [RACE:00013746]) = 1",
             "Target.GetIsRace(Ghoul [RACE:000EAFB6]) = 1"
@@ -284,6 +313,155 @@
           "rotation": true,
           "conditions_display": [
             "Target.HasKeyword(FestiveScorchedKeyword [KYWD:00630019]) > 0",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
+          ]
+        },
+        {
+          "form_id": "00965605",
+          "edid": "SCORE_Challenge_Daily_Kill_Legendary_WorldPet_Fasnacht",
+          "record": "CHAL",
+          "name": "Kill a Legendary Enemy during \"Fasnacht Day\" with any Pet",
+          "group": "Daily",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Daily",
+          "required": 1,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Daily",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1",
+            "Target.GetValue(Epic Rank [AVIF:002129A2]) > 0"
+          ]
+        },
+        {
+          "form_id": "00965603",
+          "edid": "SCORE_Challenge_Daily_Kill_Mutant_Hound_WorldPet_Fasnacht",
+          "record": "CHAL",
+          "name": "Kill a Mutant Hound during \"Fasnacht Day\" with any Pet",
+          "group": "Daily",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Daily",
+          "required": 3,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Daily",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            "Target.GetIsRace(FEV Hound [RACE:00090C33]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
+          ]
+        },
+        {
+          "form_id": "00965602",
+          "edid": "SCORE_Challenge_Daily_Kill_Mutated_Enemies_WorldPet",
+          "record": "CHAL",
+          "name": "Kill a Mutated Enemy with any Pet",
+          "group": "Daily",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Daily",
+          "required": 10,
+          "counter": "Mutated Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Daily",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
+          ]
+        },
+        {
+          "form_id": "00965615",
+          "edid": "SCORE_Challenge_Daily_Kill_Radstag_WorldPet_Mothman_Equinox",
+          "record": "CHAL",
+          "name": "Kill a Radstag during The Mothman Equinox Event with any Pet",
+          "group": "Daily",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Daily",
+          "required": 3,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Daily",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: The Mothman Equinox [QUST:006173A1]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1",
+            "Target.GetIsRace(Radstag [RACE:0007ED1D]) = 1"
+          ]
+        },
+        {
+          "form_id": "00965604",
+          "edid": "SCORE_Challenge_Daily_Kill_Radtoad_WorldPet_Fasnacht",
+          "record": "CHAL",
+          "name": "Kill a Radtoad during \"Fasnacht Day\" with any Pet",
+          "group": "Daily",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Daily",
+          "required": 3,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Daily",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            "Target.GetIsRace(Radtoad [RACE:00011B6A]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
             ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
           ]
         },
@@ -312,6 +490,7 @@
           "rotation": true,
           "conditions_display": [
             ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
             ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
           ]
         },
@@ -486,6 +665,34 @@
       "rotation": true,
       "challenges": [
         {
+          "form_id": "00965611",
+          "edid": "SCORE_Challenge_Weekly_QuestComplete_WorldPet_Public_Mutations",
+          "record": "CHAL",
+          "name": "Complete a Mutated Public Event with any Pet",
+          "group": "Weekly",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Weekly",
+          "required": 3,
+          "counter": "Quests Completed",
+          "desc": "",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Weekly",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            "Target.GetPublicEventHasMutation(NULL - Null Reference [00000000]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1"
+          ]
+        },
+        {
           "form_id": "0095B554",
           "edid": "SCORE_Challenge_Weekly_QuestComplete_WorldPet_Fasnacht",
           "record": "CHAL",
@@ -650,9 +857,158 @@
           "conditions_display": [
             ".PlayerHasQuest(Event: The Mothman Equinox [QUST:006173A1]) = 1",
             "Target.HasKeyword(ActorTypeCultist [KYWD:00571D9E]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
             ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1",
             "Target.GetIsRace(Human [RACE:00013746]) = 1",
             "Target.GetIsRace(Ghoul [RACE:000EAFB6]) = 1"
+          ]
+        },
+        {
+          "form_id": "0096560B",
+          "edid": "SCORE_Challenge_Weekly_Kill_Legendary_WorldPet_Fasnacht",
+          "record": "CHAL",
+          "name": "Kill a Legendary Enemy during \"Fasnacht Day\" with any Pet",
+          "group": "Weekly",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Weekly",
+          "required": 3,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Weekly",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1",
+            "Target.GetValue(Epic Rank [AVIF:002129A2]) > 0"
+          ]
+        },
+        {
+          "form_id": "0096560D",
+          "edid": "SCORE_Challenge_Weekly_Kill_Mutant_Hound_WorldPet_Fasnacht",
+          "record": "CHAL",
+          "name": "Kill a Mutant Hound During \"Fasnacht Day\" with any Pet",
+          "group": "Weekly",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Weekly",
+          "required": 15,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Weekly",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            "Target.GetIsRace(FEV Hound [RACE:00090C33]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
+          ]
+        },
+        {
+          "form_id": "00965600",
+          "edid": "SCORE_Challenge_Weekly_Kill_Mutated_Enemies_WorldPet",
+          "record": "CHAL",
+          "name": "Kill a Mutated Enemy with any Pet",
+          "group": "Weekly",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Weekly",
+          "required": 30,
+          "counter": "Mutated Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Weekly",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
+          ]
+        },
+        {
+          "form_id": "00965614",
+          "edid": "SCORE_Challenge_Weekly_Kill_Radstag_WorldPet_Mothman_Equinox",
+          "record": "CHAL",
+          "name": "Kill a Radstag during The Mothman Equinox Event with any Pet",
+          "group": "Weekly",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Weekly",
+          "required": 15,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Weekly",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: The Mothman Equinox [QUST:006173A1]) = 1",
+            "Target.GetIsRace(Radstag [RACE:0007ED1D]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
+          ]
+        },
+        {
+          "form_id": "0096560F",
+          "edid": "SCORE_Challenge_Weekly_Kill_Radtoad_WorldPet_Fasnacht",
+          "record": "CHAL",
+          "name": "Kill a Radtoad during \"Fasnacht Day\" with any Pet",
+          "group": "Weekly",
+          "active_pet": "Any World Pet",
+          "tier": 0,
+          "type_label": "Weekly",
+          "required": 15,
+          "counter": "Total Enemies Killed",
+          "desc": "Your active World Pet's own attack (its bite or claws) has to land the killing blow. Your own kills don't count, even with your pet beside you. Any creature, critter or enemy NPC counts.",
+          "reward": "S.C.O.R.E.",
+          "reward_items": [
+            {
+              "name": "S.C.O.R.E.",
+              "kind": "score"
+            }
+          ],
+          "reward_note": "",
+          "scope": "Weekly",
+          "classification": "Sub Challenge (Unsorted)",
+          "rotation": true,
+          "conditions_display": [
+            ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            "Target.GetIsRace(Radtoad [RACE:00011B6A]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
+            ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
           ]
         },
         {
@@ -680,6 +1036,7 @@
           "rotation": true,
           "conditions_display": [
             ".PlayerHasQuest(Event: Fasnacht Day [QUST:0049886E]) = 1",
+            ".IsTrueForConditionForm(WorldPets_PetChallenge_CheckPetActive_Condition_IsPet [CNDF:008B53A3]) = 1",
             ".CHAL_DoesTargetWeaponHaveKeyword(World Pets Unarmed [KYWD:008C90FB]) = 1"
           ]
         },

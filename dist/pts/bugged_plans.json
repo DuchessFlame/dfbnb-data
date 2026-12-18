@@ -1,6 +1,6 @@
 {
  "_generated_by": "src/build_bugged_plans_json.py",
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "channel": "pts",
  "exports": {
   "WEAP": "WEAP_Export_December_2026_Base.tsv",
@@ -17,34 +17,4565 @@
   "CMPT": "CMPT_Export_December_2026.tsv"
  },
  "stats": {
-  "lists_total": 11322,
+  "lists_total": 11611,
   "dead_entries_shadowed_switch": 6,
-  "dead_entries_never_rolls": 30,
+  "dead_entries_never_rolls": 45,
   "dead_entries_shadowed": 6,
-  "lists_live": 8916,
-  "plans_scanned": 3139,
-  "plans_cut": 327,
+  "lists_live": 9126,
+  "plans_scanned": 3260,
+  "plans_cut": 331,
   "plans_via_unreferenced_gmrw": 27,
-  "scrap_scanned": 982,
-  "titles_scanned": 524,
-  "titles_entitlement_or_default": 284,
-  "titles_skipped_cut_or_atom": 161,
-  "titles_checked": 52,
+  "scrap_scanned": 1058,
+  "titles_scanned": 561,
+  "titles_entitlement_or_default": 294,
+  "titles_skipped_cut_or_atom": 174,
+  "titles_checked": 62,
   "moved_to_cut_content": 4
  },
  "counts": {
-  "total": 1,
-  "broken_item": 1,
-  "conf_check": 1,
+  "total": 97,
+  "unobtainable": 95,
+  "broken_item": 2,
+  "conf_check": 97,
   "confirmed": 0,
   "titles": 0,
-  "plans": 1,
+  "plans": 97,
   "not_checked": 0,
   "kat_bugged": 0,
   "unreleased": 0
  },
  "sections": [],
  "items": [
+  {
+   "id": "0095A748",
+   "name": "\"Ignited\" Security Baton Rod Mod",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS P72 Security Baton Mods reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_P72_SecurityBaton_Mods) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS P72 Security Baton Mods."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0095A748",
+     "edid": "SCORE_S27_Recipe_Baton_Rod_Bundle_Ignited_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74D",
+      "edid": "SCORE_S27_co_Weapon_Baton_Rod_Bundle_Ignited_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E88D",
+   "name": "Plan: Auto axe Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CB",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_AutoAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Auto Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_AutoAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Auto Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E88D",
+     "edid": "Recipe_Weapon_Melee_AutoAxe_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E871",
+      "edid": "co_mod_Melee_Grip_AutoAxe_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E83F",
+      "edid": "mod_Melee_Grip_AutoAxe_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E88E",
+   "name": "Plan: Auto axe Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CB",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_AutoAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Auto Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_AutoAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Auto Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E88E",
+     "edid": "Recipe_Weapon_Melee_AutoAxe_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E872",
+      "edid": "co_mod_Melee_Grip_AutoAxe_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E840",
+      "edid": "mod_Melee_Grip_AutoAxe_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E88F",
+   "name": "Plan: Auto axe Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CB",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_AutoAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Auto Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_AutoAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Auto Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E88F",
+     "edid": "Recipe_Weapon_Melee_AutoAxe_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E875",
+      "edid": "co_mod_Melee_Grip_AutoAxe_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E843",
+      "edid": "mod_Melee_Grip_AutoAxe_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "00978298",
+   "name": "Plan: Baseball Bat Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C4",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_BaseballBat",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Baseball Bat reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_BaseballBat) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Baseball Bat."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00978298",
+     "edid": "Recipe_Weapon_Melee_BaseballBat_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978103",
+      "edid": "co_mod_Melee_Grip_BaseballBat_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978211",
+      "edid": "mod_Melee_Grip_BaseballBat_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "00978299",
+   "name": "Plan: Baseball Bat Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C4",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_BaseballBat",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Baseball Bat reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_BaseballBat) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Baseball Bat."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "00978299",
+     "edid": "Recipe_Weapon_Melee_BaseballBat_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978104",
+      "edid": "co_mod_Melee_Grip_BaseballBat_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978212",
+      "edid": "mod_Melee_Grip_BaseballBat_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0097829A",
+   "name": "Plan: Baseball Bat Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C4",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_BaseballBat",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Baseball Bat reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_BaseballBat) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Baseball Bat."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0097829A",
+     "edid": "Recipe_Weapon_Melee_BaseballBat_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978107",
+      "edid": "co_mod_Melee_Grip_BaseballBat_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978215",
+      "edid": "mod_Melee_Grip_BaseballBat_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0097829B",
+   "name": "Plan: Board Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B2",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Board",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Board reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Board) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Board."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0097829B",
+     "edid": "Recipe_Weapon_Melee_Board_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978108",
+      "edid": "co_mod_Melee_Grip_Board_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978216",
+      "edid": "mod_Melee_Grip_Board_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0097829C",
+   "name": "Plan: Board Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B2",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Board",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Board reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Board) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Board."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0097829C",
+     "edid": "Recipe_Weapon_Melee_Board_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978109",
+      "edid": "co_mod_Melee_Grip_Board_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978217",
+      "edid": "mod_Melee_Grip_Board_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0097829D",
+   "name": "Plan: Board Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B2",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Board",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Board reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Board) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Board."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0097829D",
+     "edid": "Recipe_Weapon_Melee_Board_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097810C",
+      "edid": "co_mod_Melee_Grip_Board_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097821A",
+      "edid": "mod_Melee_Grip_Board_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A1",
+   "name": "Plan: Bowie Knife Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B4",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_BowieKnife",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Bowie Knife reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_BowieKnife) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Bowie Knife."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A1",
+     "edid": "Recipe_Weapon_Melee_BowieKnife_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978112",
+      "edid": "co_mod_Melee_Grip_BowieKnife_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978220",
+      "edid": "mod_Melee_Grip_BowieKnife_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A2",
+   "name": "Plan: Bowie Knife Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B4",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_BowieKnife",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Bowie Knife reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_BowieKnife) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Bowie Knife."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A2",
+     "edid": "Recipe_Weapon_Melee_BowieKnife_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978113",
+      "edid": "co_mod_Melee_Grip_BowieKnife_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978221",
+      "edid": "mod_Melee_Grip_BowieKnife_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A3",
+   "name": "Plan: Bowie Knife Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B4",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_BowieKnife",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Bowie Knife reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_BowieKnife) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Bowie Knife."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A3",
+     "edid": "Recipe_Weapon_Melee_BowieKnife_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978116",
+      "edid": "co_mod_Melee_Grip_BowieKnife_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978224",
+      "edid": "mod_Melee_Grip_BowieKnife_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A4",
+   "name": "Plan: Cattleprod Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C5",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Cattleprod",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Cattleprod reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Cattleprod) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Cattleprod."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A4",
+     "edid": "Recipe_Weapon_Melee_Cattleprod_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978117",
+      "edid": "co_mod_Melee_Grip_Cattleprod_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978225",
+      "edid": "mod_Melee_Grip_Cattleprod_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A5",
+   "name": "Plan: Cattleprod Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C5",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Cattleprod",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Cattleprod reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Cattleprod) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Cattleprod."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A5",
+     "edid": "Recipe_Weapon_Melee_Cattleprod_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978118",
+      "edid": "co_mod_Melee_Grip_Cattleprod_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978226",
+      "edid": "mod_Melee_Grip_Cattleprod_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A6",
+   "name": "Plan: Cattleprod Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C5",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Cattleprod",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Cattleprod reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Cattleprod) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Cattleprod."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A6",
+     "edid": "Recipe_Weapon_Melee_Cattleprod_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097811B",
+      "edid": "co_mod_Melee_Grip_Cattleprod_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978229",
+      "edid": "mod_Melee_Grip_Cattleprod_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E88A",
+   "name": "Plan: Chainsaw Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CC",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Chainsaw",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Chainsaw reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Chainsaw) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Chainsaw."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E88A",
+     "edid": "Recipe_Weapon_Melee_Chainsaw_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E876",
+      "edid": "co_mod_Melee_Grip_Chainsaw_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E844",
+      "edid": "mod_Melee_Grip_Chainsaw_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E88B",
+   "name": "Plan: Chainsaw Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CC",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Chainsaw",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Chainsaw reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Chainsaw) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Chainsaw."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E88B",
+     "edid": "Recipe_Weapon_Melee_Chainsaw_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E877",
+      "edid": "co_mod_Melee_Grip_Chainsaw_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E845",
+      "edid": "mod_Melee_Grip_Chainsaw_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E88C",
+   "name": "Plan: Chainsaw Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CC",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Chainsaw",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Chainsaw reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Chainsaw) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Chainsaw."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E88C",
+     "edid": "Recipe_Weapon_Melee_Chainsaw_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E87A",
+      "edid": "co_mod_Melee_Grip_Chainsaw_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E848",
+      "edid": "mod_Melee_Grip_Chainsaw_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A7",
+   "name": "Plan: Commie Whacker Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B5",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_CommieWhacker",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Commie Whacker reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_CommieWhacker) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Commie Whacker."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A7",
+     "edid": "Recipe_Weapon_Melee_CommieWhacker_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097811C",
+      "edid": "co_mod_Melee_Grip_CommieWhacker_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097822A",
+      "edid": "mod_Melee_Grip_CommieWhacker_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A8",
+   "name": "Plan: Commie Whacker Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B5",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_CommieWhacker",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Commie Whacker reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_CommieWhacker) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Commie Whacker."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A8",
+     "edid": "Recipe_Weapon_Melee_CommieWhacker_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097811D",
+      "edid": "co_mod_Melee_Grip_CommieWhacker_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097822B",
+      "edid": "mod_Melee_Grip_CommieWhacker_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782A9",
+   "name": "Plan: Commie Whacker Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B5",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_CommieWhacker",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Commie Whacker reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_CommieWhacker) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Commie Whacker."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782A9",
+     "edid": "Recipe_Weapon_Melee_CommieWhacker_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978120",
+      "edid": "co_mod_Melee_Grip_CommieWhacker_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097822E",
+      "edid": "mod_Melee_Grip_CommieWhacker_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782AA",
+   "name": "Plan: Drill Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C6",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Drill",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Drill reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Drill) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Drill."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782AA",
+     "edid": "Recipe_Weapon_Melee_Drill_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978121",
+      "edid": "co_mod_Melee_Grip_Drill_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097822F",
+      "edid": "mod_Melee_Grip_Drill_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782AB",
+   "name": "Plan: Drill Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C6",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Drill",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Drill reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Drill) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Drill."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782AB",
+     "edid": "Recipe_Weapon_Melee_Drill_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978122",
+      "edid": "co_mod_Melee_Grip_Drill_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978230",
+      "edid": "mod_Melee_Grip_Drill_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782AC",
+   "name": "Plan: Drill Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C6",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Drill",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Drill reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Drill) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Drill."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782AC",
+     "edid": "Recipe_Weapon_Melee_Drill_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978125",
+      "edid": "co_mod_Melee_Grip_Drill_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978233",
+      "edid": "mod_Melee_Grip_Drill_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782AD",
+   "name": "Plan: Electro Enforcer Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CE",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_ElectroEnforcer",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Electro Enforcer reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_ElectroEnforcer) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Electro Enforcer."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782AD",
+     "edid": "Recipe_Weapon_Melee_ElectroEnforcer_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978126",
+      "edid": "co_mod_Melee_Grip_ElectroEnforcer_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978234",
+      "edid": "mod_Melee_Grip_ElectroEnforcer_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782AE",
+   "name": "Plan: Electro Enforcer Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CE",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_ElectroEnforcer",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Electro Enforcer reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_ElectroEnforcer) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Electro Enforcer."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782AE",
+     "edid": "Recipe_Weapon_Melee_ElectroEnforcer_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978127",
+      "edid": "co_mod_Melee_Grip_ElectroEnforcer_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978235",
+      "edid": "mod_Melee_Grip_ElectroEnforcer_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782AF",
+   "name": "Plan: Electro Enforcer Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CE",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_ElectroEnforcer",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Electro Enforcer reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_ElectroEnforcer) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Electro Enforcer."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782AF",
+     "edid": "Recipe_Weapon_Melee_ElectroEnforcer_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097812A",
+      "edid": "co_mod_Melee_Grip_ElectroEnforcer_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978238",
+      "edid": "mod_Melee_Grip_ElectroEnforcer_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B0",
+   "name": "Plan: Fire Axe Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B7",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_FireAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Fire Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_FireAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Fire Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B0",
+     "edid": "Recipe_Weapon_Melee_FireAxe_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097812B",
+      "edid": "co_mod_Melee_Grip_FireAxe_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978239",
+      "edid": "mod_Melee_Grip_FireAxe_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B1",
+   "name": "Plan: Fire Axe Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B7",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_FireAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Fire Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_FireAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Fire Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B1",
+     "edid": "Recipe_Weapon_Melee_FireAxe_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097812C",
+      "edid": "co_mod_Melee_Grip_FireAxe_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097823A",
+      "edid": "mod_Melee_Grip_FireAxe_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B2",
+   "name": "Plan: Fire Axe Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B7",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_FireAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Fire Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_FireAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Fire Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B2",
+     "edid": "Recipe_Weapon_Melee_FireAxe_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097812F",
+      "edid": "co_mod_Melee_Grip_FireAxe_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097823D",
+      "edid": "mod_Melee_Grip_FireAxe_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B3",
+   "name": "Plan: Golf Club Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B8",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GolfClub",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Golf Club reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GolfClub) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Golf Club."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B3",
+     "edid": "Recipe_Weapon_Melee_GolfClub_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978130",
+      "edid": "co_mod_Melee_Grip_GolfClub_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097823E",
+      "edid": "mod_Melee_Grip_GolfClub_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B4",
+   "name": "Plan: Golf Club Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B8",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GolfClub",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Golf Club reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GolfClub) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Golf Club."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B4",
+     "edid": "Recipe_Weapon_Melee_GolfClub_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978131",
+      "edid": "co_mod_Melee_Grip_GolfClub_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097823F",
+      "edid": "mod_Melee_Grip_GolfClub_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B5",
+   "name": "Plan: Golf Club Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B8",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GolfClub",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Golf Club reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GolfClub) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Golf Club."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B5",
+     "edid": "Recipe_Weapon_Melee_GolfClub_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978134",
+      "edid": "co_mod_Melee_Grip_GolfClub_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978242",
+      "edid": "mod_Melee_Grip_GolfClub_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B6",
+   "name": "Plan: Grognak Axe Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C7",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GrognakAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Grognak Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GrognakAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Grognak Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B6",
+     "edid": "Recipe_Weapon_Melee_GrognakAxe_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978135",
+      "edid": "co_mod_Melee_Grip_GrognakAxe_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978243",
+      "edid": "mod_Melee_Grip_GrognakAxe_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B7",
+   "name": "Plan: Grognak Axe Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C7",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GrognakAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Grognak Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GrognakAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Grognak Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B7",
+     "edid": "Recipe_Weapon_Melee_GrognakAxe_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978136",
+      "edid": "co_mod_Melee_Grip_GrognakAxe_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978244",
+      "edid": "mod_Melee_Grip_GrognakAxe_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B8",
+   "name": "Plan: Grognak Axe Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C7",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GrognakAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Grognak Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GrognakAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Grognak Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B8",
+     "edid": "Recipe_Weapon_Melee_GrognakAxe_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978139",
+      "edid": "co_mod_Melee_Grip_GrognakAxe_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978247",
+      "edid": "mod_Melee_Grip_GrognakAxe_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782B9",
+   "name": "Plan: Guitar Sword Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C8",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GuitarSword",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Guitar Sword reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GuitarSword) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Guitar Sword."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782B9",
+     "edid": "Recipe_Weapon_Melee_GuitarSword_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097813A",
+      "edid": "co_mod_Melee_Grip_GuitarSword_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978248",
+      "edid": "mod_Melee_Grip_GuitarSword_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782BA",
+   "name": "Plan: Guitar Sword Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C8",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GuitarSword",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Guitar Sword reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GuitarSword) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Guitar Sword."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782BA",
+     "edid": "Recipe_Weapon_Melee_GuitarSword_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097813B",
+      "edid": "co_mod_Melee_Grip_GuitarSword_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978249",
+      "edid": "mod_Melee_Grip_GuitarSword_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782BB",
+   "name": "Plan: Guitar Sword Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C8",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GuitarSword",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Guitar Sword reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GuitarSword) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Guitar Sword."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782BB",
+     "edid": "Recipe_Weapon_Melee_GuitarSword_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097813E",
+      "edid": "co_mod_Melee_Grip_GuitarSword_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097824C",
+      "edid": "mod_Melee_Grip_GuitarSword_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E895",
+   "name": "Plan: Gulper Smacker Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CD",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GulperSmacker",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Gulper Smacker reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GulperSmacker) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Gulper Smacker."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E895",
+     "edid": "Recipe_Weapon_Melee_GulperSmacker_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E880",
+      "edid": "co_mod_Melee_Grip_GulperSmacker_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E84E",
+      "edid": "mod_Melee_Grip_GulperSmacker_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E894",
+   "name": "Plan: Gulper Smacker Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CD",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GulperSmacker",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Gulper Smacker reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GulperSmacker) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Gulper Smacker."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E894",
+     "edid": "Recipe_Weapon_Melee_GulperSmacker_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E881",
+      "edid": "co_mod_Melee_Grip_GulperSmacker_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E84F",
+      "edid": "mod_Melee_Grip_GulperSmacker_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E893",
+   "name": "Plan: Gulper Smacker Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CD",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_GulperSmacker",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Gulper Smacker reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_GulperSmacker) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Gulper Smacker."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E893",
+     "edid": "Recipe_Weapon_Melee_GulperSmacker_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E884",
+      "edid": "co_mod_Melee_Grip_GulperSmacker_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E852",
+      "edid": "mod_Melee_Grip_GulperSmacker_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782BC",
+   "name": "Plan: Hatchet Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B9",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Hatchet",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Hatchet reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Hatchet) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Hatchet."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782BC",
+     "edid": "Recipe_Weapon_Melee_Hatchet_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097813F",
+      "edid": "co_mod_Melee_Grip_Hatchet_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097824D",
+      "edid": "mod_Melee_Grip_Hatchet_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782BD",
+   "name": "Plan: Hatchet Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B9",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Hatchet",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Hatchet reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Hatchet) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Hatchet."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782BD",
+     "edid": "Recipe_Weapon_Melee_Hatchet_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978140",
+      "edid": "co_mod_Melee_Grip_Hatchet_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097824E",
+      "edid": "mod_Melee_Grip_Hatchet_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782BE",
+   "name": "Plan: Hatchet Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B9",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Hatchet",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Hatchet reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Hatchet) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Hatchet."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782BE",
+     "edid": "Recipe_Weapon_Melee_Hatchet_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978143",
+      "edid": "co_mod_Melee_Grip_Hatchet_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978251",
+      "edid": "mod_Melee_Grip_Hatchet_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782BF",
+   "name": "Plan: Lead Pipe Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BA",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_LeadPipe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Lead Pipe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_LeadPipe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Lead Pipe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782BF",
+     "edid": "Recipe_Weapon_Melee_LeadPipe_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978144",
+      "edid": "co_mod_Melee_Grip_LeadPipe_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978252",
+      "edid": "mod_Melee_Grip_LeadPipe_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C0",
+   "name": "Plan: Lead Pipe Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BA",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_LeadPipe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Lead Pipe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_LeadPipe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Lead Pipe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C0",
+     "edid": "Recipe_Weapon_Melee_LeadPipe_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978145",
+      "edid": "co_mod_Melee_Grip_LeadPipe_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978253",
+      "edid": "mod_Melee_Grip_LeadPipe_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C1",
+   "name": "Plan: Lead Pipe Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BA",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_LeadPipe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Lead Pipe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_LeadPipe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Lead Pipe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C1",
+     "edid": "Recipe_Weapon_Melee_LeadPipe_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978148",
+      "edid": "co_mod_Melee_Grip_LeadPipe_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978256",
+      "edid": "mod_Melee_Grip_LeadPipe_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E6",
+   "name": "Plan: Multi-purpose Axe Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C3",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WoodCuttingAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Wood Cutting Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WoodCuttingAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Wood Cutting Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E6",
+     "edid": "Recipe_Weapon_Melee_WoodCuttingAxe_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978185",
+      "edid": "co_mod_Melee_Grip_WoodCuttingAxe_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978293",
+      "edid": "mod_Melee_Grip_WoodCuttingAxe_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E7",
+   "name": "Plan: Multi-purpose Axe Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C3",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WoodCuttingAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Wood Cutting Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WoodCuttingAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Wood Cutting Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E7",
+     "edid": "Recipe_Weapon_Melee_WoodCuttingAxe_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978186",
+      "edid": "co_mod_Melee_Grip_WoodCuttingAxe_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978294",
+      "edid": "mod_Melee_Grip_WoodCuttingAxe_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E8",
+   "name": "Plan: Multi-purpose Axe Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C3",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WoodCuttingAxe",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Wood Cutting Axe reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WoodCuttingAxe) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Wood Cutting Axe."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E8",
+     "edid": "Recipe_Weapon_Melee_WoodCuttingAxe_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978189",
+      "edid": "co_mod_Melee_Grip_WoodCuttingAxe_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978297",
+      "edid": "mod_Melee_Grip_WoodCuttingAxe_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C2",
+   "name": "Plan: Pitchfork Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BB",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Pitchfork",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Pitchfork reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Pitchfork) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Pitchfork."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C2",
+     "edid": "Recipe_Weapon_Melee_Pitchfork_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978149",
+      "edid": "co_mod_Melee_Grip_Pitchfork_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978257",
+      "edid": "mod_Melee_Grip_Pitchfork_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C3",
+   "name": "Plan: Pitchfork Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BB",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Pitchfork",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Pitchfork reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Pitchfork) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Pitchfork."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C3",
+     "edid": "Recipe_Weapon_Melee_Pitchfork_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097814A",
+      "edid": "co_mod_Melee_Grip_Pitchfork_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978258",
+      "edid": "mod_Melee_Grip_Pitchfork_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C4",
+   "name": "Plan: Pitchfork Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BB",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Pitchfork",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Pitchfork reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Pitchfork) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Pitchfork."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C4",
+     "edid": "Recipe_Weapon_Melee_Pitchfork_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097814D",
+      "edid": "co_mod_Melee_Grip_Pitchfork_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097825B",
+      "edid": "mod_Melee_Grip_Pitchfork_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C5",
+   "name": "Plan: Pole Hook Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B6",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_PoleHook",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Pole Hook reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_PoleHook) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Pole Hook."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C5",
+     "edid": "Recipe_Weapon_Melee_PoleHook_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097814E",
+      "edid": "co_mod_Melee_Grip_PoleHook_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097825C",
+      "edid": "mod_Melee_Grip_PoleHook_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C6",
+   "name": "Plan: Pole Hook Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B6",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_PoleHook",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Pole Hook reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_PoleHook) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Pole Hook."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C6",
+     "edid": "Recipe_Weapon_Melee_PoleHook_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097814F",
+      "edid": "co_mod_Melee_Grip_PoleHook_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097825D",
+      "edid": "mod_Melee_Grip_PoleHook_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C7",
+   "name": "Plan: Pole Hook Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868B6",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_PoleHook",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Pole Hook reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_PoleHook) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Pole Hook."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C7",
+     "edid": "Recipe_Weapon_Melee_PoleHook_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978152",
+      "edid": "co_mod_Melee_Grip_PoleHook_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978260",
+      "edid": "mod_Melee_Grip_PoleHook_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C8",
+   "name": "Plan: Pool Cue Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BC",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_PoolCue",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Cue reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_PoolCue) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Cue."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C8",
+     "edid": "Recipe_Weapon_Melee_PoolCue_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978153",
+      "edid": "co_mod_Melee_Grip_PoolCue_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978261",
+      "edid": "mod_Melee_Grip_PoolCue_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782C9",
+   "name": "Plan: Pool Cue Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BC",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_PoolCue",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Cue reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_PoolCue) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Cue."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782C9",
+     "edid": "Recipe_Weapon_Melee_PoolCue_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978154",
+      "edid": "co_mod_Melee_Grip_PoolCue_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978262",
+      "edid": "mod_Melee_Grip_PoolCue_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782CA",
+   "name": "Plan: Pool Cue Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BC",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_PoolCue",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Cue reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_PoolCue) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Cue."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782CA",
+     "edid": "Recipe_Weapon_Melee_PoolCue_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978157",
+      "edid": "co_mod_Melee_Grip_PoolCue_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978265",
+      "edid": "mod_Melee_Grip_PoolCue_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782CB",
+   "name": "Plan: Rolling Pin Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BD",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_RollingPin",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Rolling Pin reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_RollingPin) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Rolling Pin."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782CB",
+     "edid": "Recipe_Weapon_Melee_RollingPin_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978158",
+      "edid": "co_mod_Melee_Grip_RollingPin_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978266",
+      "edid": "mod_Melee_Grip_RollingPin_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782CC",
+   "name": "Plan: Rolling Pin Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BD",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_RollingPin",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Rolling Pin reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_RollingPin) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Rolling Pin."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782CC",
+     "edid": "Recipe_Weapon_Melee_RollingPin_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978159",
+      "edid": "co_mod_Melee_Grip_RollingPin_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978267",
+      "edid": "mod_Melee_Grip_RollingPin_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782CD",
+   "name": "Plan: Rolling Pin Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BD",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_RollingPin",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Rolling Pin reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_RollingPin) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Rolling Pin."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782CD",
+     "edid": "Recipe_Weapon_Melee_RollingPin_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097815C",
+      "edid": "co_mod_Melee_Grip_RollingPin_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097826A",
+      "edid": "mod_Melee_Grip_RollingPin_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009559D1",
+   "name": "Plan: Security Baton Grip Mod Bundle #1",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS P72 Security Baton Mods reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_P72_SecurityBaton_Mods) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS P72 Security Baton Mods."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009559D1",
+     "edid": "SCORE_S27_Recipe_Baton_Grip_Bundle1_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A749",
+      "edid": "SCORE_S27_co_Weapon_Baton_Grip_Bundle1_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009559D2",
+   "name": "Plan: Security Baton Grip Mod Bundle #2",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS P72 Security Baton Mods reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_P72_SecurityBaton_Mods) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS P72 Security Baton Mods."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009559D2",
+     "edid": "SCORE_S27_Recipe_Baton_Grip_Bundle2_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74A",
+      "edid": "SCORE_S27_co_Weapon_Baton_Grip_Bundle2_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009559D3",
+   "name": "Plan: Security Baton Grip Mod Bundle #3",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS P72 Security Baton Mods reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_P72_SecurityBaton_Mods) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS P72 Security Baton Mods."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009559D3",
+     "edid": "SCORE_S27_Recipe_Baton_Grip_Bundle3_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74B",
+      "edid": "SCORE_S27_co_Weapon_Baton_Grip_Bundle3_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0095A747",
+   "name": "Plan: Security Baton Rod Mod Bundle #1",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "0095A74E",
+       "edid": "LLC_PTS_P72_SecurityBaton_Mods",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The LLC PTS P72 Security Baton Mods reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLC_PTS_P72_SecurityBaton_Mods) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to LLC PTS P72 Security Baton Mods."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0095A747",
+     "edid": "SCORE_S27_Recipe_Baton_Rod_Bundle1_StampVendor",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0095A74C",
+      "edid": "SCORE_S27_co_Weapon_Baton_Rod_Bundle1_StampVendor",
+      "type": "COBJ"
+     }
+    ],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E898",
+   "name": "Plan: Sheepsquatch Staff Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C9",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_SheepsquatchStaff",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Sheepsquatch Staff reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_SheepsquatchStaff) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Sheepsquatch Staff."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E898",
+     "edid": "Recipe_Weapon_Melee_SheepsquatchStaff_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E885",
+      "edid": "co_mod_Melee_Grip_SheepsquatchStaff_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E853",
+      "edid": "mod_Melee_Grip_SheepsquatchStaff_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E897",
+   "name": "Plan: Sheepsquatch Staff Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C9",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_SheepsquatchStaff",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Sheepsquatch Staff reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_SheepsquatchStaff) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Sheepsquatch Staff."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E897",
+     "edid": "Recipe_Weapon_Melee_SheepsquatchStaff_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E886",
+      "edid": "co_mod_Melee_Grip_SheepsquatchStaff_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E854",
+      "edid": "mod_Melee_Grip_SheepsquatchStaff_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E896",
+   "name": "Plan: Sheepsquatch Staff Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C9",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_SheepsquatchStaff",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Sheepsquatch Staff reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_SheepsquatchStaff) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Sheepsquatch Staff."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E896",
+     "edid": "Recipe_Weapon_Melee_SheepsquatchStaff_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E889",
+      "edid": "co_mod_Melee_Grip_SheepsquatchStaff_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E857",
+      "edid": "mod_Melee_Grip_SheepsquatchStaff_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D1",
+   "name": "Plan: Shepherd's Crook Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BE",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_ShepherdsCrook",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Shepherds Crook reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_ShepherdsCrook) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Shepherds Crook."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D1",
+     "edid": "Recipe_Weapon_Melee_ShepherdCrook_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978162",
+      "edid": "co_mod_Melee_Grip_ShepherdCrook_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978270",
+      "edid": "mod_Melee_Grip_ShepherdCrook_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D2",
+   "name": "Plan: Shepherd's Crook Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BE",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_ShepherdsCrook",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Shepherds Crook reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_ShepherdsCrook) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Shepherds Crook."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D2",
+     "edid": "Recipe_Weapon_Melee_ShepherdCrook_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978163",
+      "edid": "co_mod_Melee_Grip_ShepherdCrook_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978271",
+      "edid": "mod_Melee_Grip_ShepherdCrook_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D3",
+   "name": "Plan: Shepherd's Crook Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BE",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_ShepherdsCrook",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Shepherds Crook reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_ShepherdsCrook) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Shepherds Crook."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D3",
+     "edid": "Recipe_Weapon_Melee_ShepherdCrook_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978166",
+      "edid": "co_mod_Melee_Grip_ShepherdCrook_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978274",
+      "edid": "mod_Melee_Grip_ShepherdCrook_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D4",
+   "name": "Plan: Sickle Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BF",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Sickle",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Sickle reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Sickle) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Sickle."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D4",
+     "edid": "Recipe_Weapon_Melee_Sickle_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978167",
+      "edid": "co_mod_Melee_Grip_Sickle_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978275",
+      "edid": "mod_Melee_Grip_Sickle_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D5",
+   "name": "Plan: Sickle Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BF",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Sickle",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Sickle reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Sickle) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Sickle."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D5",
+     "edid": "Recipe_Weapon_Melee_Sickle_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978168",
+      "edid": "co_mod_Melee_Grip_Sickle_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978276",
+      "edid": "mod_Melee_Grip_Sickle_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D6",
+   "name": "Plan: Sickle Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868BF",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Sickle",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Sickle reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Sickle) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Sickle."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D6",
+     "edid": "Recipe_Weapon_Melee_Sickle_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097816B",
+      "edid": "co_mod_Melee_Grip_Sickle_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978279",
+      "edid": "mod_Melee_Grip_Sickle_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D7",
+   "name": "Plan: Switchblade Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C0",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Switchblade",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Switchblade reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Switchblade) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Switchblade."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D7",
+     "edid": "Recipe_Weapon_Melee_Switchblade_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097816C",
+      "edid": "co_mod_Melee_Grip_Switchblade_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097827A",
+      "edid": "mod_Melee_Grip_Switchblade_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D8",
+   "name": "Plan: Switchblade Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C0",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Switchblade",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Switchblade reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Switchblade) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Switchblade."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D8",
+     "edid": "Recipe_Weapon_Melee_Switchblade_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097816D",
+      "edid": "co_mod_Melee_Grip_Switchblade_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097827B",
+      "edid": "mod_Melee_Grip_Switchblade_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782D9",
+   "name": "Plan: Switchblade Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C0",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Switchblade",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Switchblade reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Switchblade) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Switchblade."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782D9",
+     "edid": "Recipe_Weapon_Melee_Switchblade_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978170",
+      "edid": "co_mod_Melee_Grip_Switchblade_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097827E",
+      "edid": "mod_Melee_Grip_Switchblade_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782DA",
+   "name": "Plan: Tenderizer Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CF",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Tenderizer",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Tenderizer reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Tenderizer) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Tenderizer."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782DA",
+     "edid": "Recipe_Weapon_Melee_Tenderizer_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978171",
+      "edid": "co_mod_Melee_Grip_Tenderizer_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097827F",
+      "edid": "mod_Melee_Grip_Tenderizer_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782DB",
+   "name": "Plan: Tenderizer Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CF",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Tenderizer",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Tenderizer reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Tenderizer) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Tenderizer."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782DB",
+     "edid": "Recipe_Weapon_Melee_Tenderizer_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978172",
+      "edid": "co_mod_Melee_Grip_Tenderizer_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978280",
+      "edid": "mod_Melee_Grip_Tenderizer_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782DC",
+   "name": "Plan: Tenderizer Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CF",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Tenderizer",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Tenderizer reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Tenderizer) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Tenderizer."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782DC",
+     "edid": "Recipe_Weapon_Melee_Tenderizer_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978175",
+      "edid": "co_mod_Melee_Grip_Tenderizer_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978283",
+      "edid": "mod_Melee_Grip_Tenderizer_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782DD",
+   "name": "Plan: Tire Iron Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C1",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_TireIron",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Tire Iron reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_TireIron) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Tire Iron."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782DD",
+     "edid": "Recipe_Weapon_Melee_TireIron_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978176",
+      "edid": "co_mod_Melee_Grip_TireIron_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978284",
+      "edid": "mod_Melee_Grip_TireIron_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782DE",
+   "name": "Plan: Tire Iron Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C1",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_TireIron",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Tire Iron reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_TireIron) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Tire Iron."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782DE",
+     "edid": "Recipe_Weapon_Melee_TireIron_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978177",
+      "edid": "co_mod_Melee_Grip_TireIron_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978285",
+      "edid": "mod_Melee_Grip_TireIron_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782DF",
+   "name": "Plan: Tire Iron Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C1",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_TireIron",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Tire Iron reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_TireIron) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Tire Iron."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782DF",
+     "edid": "Recipe_Weapon_Melee_TireIron_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097817A",
+      "edid": "co_mod_Melee_Grip_TireIron_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978288",
+      "edid": "mod_Melee_Grip_TireIron_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E892",
+   "name": "Plan: V63 Zweihaender Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868D0",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Stormcutter",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Stormcutter reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Stormcutter) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Stormcutter."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E892",
+     "edid": "Recipe_Weapon_Melee_StormCutter_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E87B",
+      "edid": "co_mod_Melee_Grip_StormCutter_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E849",
+      "edid": "mod_Melee_Grip_StormCutter_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E891",
+   "name": "Plan: V63 Zweihaender Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868D0",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Stormcutter",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Stormcutter reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Stormcutter) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Stormcutter."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E891",
+     "edid": "Recipe_Weapon_Melee_StormCutter_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E87C",
+      "edid": "co_mod_Melee_Grip_StormCutter_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E84A",
+      "edid": "mod_Melee_Grip_StormCutter_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "0096E890",
+   "name": "Plan: V63 Zweihaender Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868D0",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_Stormcutter",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Stormcutter reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_Stormcutter) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Stormcutter."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "0096E890",
+     "edid": "Recipe_Weapon_Melee_StormCutter_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0096E87F",
+      "edid": "co_mod_Melee_Grip_StormCutter_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0096E84D",
+      "edid": "mod_Melee_Grip_StormCutter_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E0",
+   "name": "Plan: Walking Cane Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C2",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WalkingCane",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Walking Cane reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WalkingCane) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Walking Cane."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E0",
+     "edid": "Recipe_Weapon_Melee_WalkingCane_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097817B",
+      "edid": "co_mod_Melee_Grip_WalkingCane_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978289",
+      "edid": "mod_Melee_Grip_WalkingCane_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E1",
+   "name": "Plan: Walking Cane Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C2",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WalkingCane",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Walking Cane reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WalkingCane) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Walking Cane."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E1",
+     "edid": "Recipe_Weapon_Melee_WalkingCane_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097817C",
+      "edid": "co_mod_Melee_Grip_WalkingCane_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097828A",
+      "edid": "mod_Melee_Grip_WalkingCane_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E2",
+   "name": "Plan: Walking Cane Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868C2",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WalkingCane",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee Walking Cane reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WalkingCane) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee Walking Cane."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E2",
+     "edid": "Recipe_Weapon_Melee_WalkingCane_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "0097817F",
+      "edid": "co_mod_Melee_Grip_WalkingCane_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097828D",
+      "edid": "mod_Melee_Grip_WalkingCane_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E3",
+   "name": "Plan: War Drum Agile Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CA",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WarDrum",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee War Drum reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WarDrum) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee War Drum."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E3",
+     "edid": "Recipe_Weapon_Melee_WarDrum_Grip_Agile",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978180",
+      "edid": "co_mod_Melee_Grip_WarDrum_Agile",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097828E",
+      "edid": "mod_Melee_Grip_WarDrum_Agile",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E4",
+   "name": "Plan: War Drum Firm Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CA",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WarDrum",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee War Drum reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WarDrum) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee War Drum."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E4",
+     "edid": "Recipe_Weapon_Melee_WarDrum_Grip_Firm",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978181",
+      "edid": "co_mod_Melee_Grip_WarDrum_Firm",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "0097828F",
+      "edid": "mod_Melee_Grip_WarDrum_Firm",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
+  {
+   "id": "009782E5",
+   "name": "Plan: War Drum Stabilized Grip",
+   "kind": "plan",
+   "severity": "unobtainable",
+   "bugs": [
+    {
+     "kind": "orphan",
+     "strong": false,
+     "title": "Reward list isn't connected to anything",
+     "records": [
+      {
+       "form_id": "009868CA",
+       "edid": "LLS_Mods_Recipes_Weapons_Melee_WarDrum",
+       "type": "LVLI"
+      }
+     ],
+     "summary": "The Mods Weapons Melee War Drum reward pool that holds this plan isn't hooked up to anything, so it never drops.",
+     "detail": "The leveled list that holds this plan (LLS_Mods_Recipes_Weapons_Melee_WarDrum) isn't referenced by any quest reward, enemy, container, vendor or parent list, so nothing in the game ever rolls it. It looks like it belongs to Mods Weapons Melee War Drum."
+    }
+   ],
+   "still_from": [],
+   "technical": {
+    "plan": {
+     "form_id": "009782E5",
+     "edid": "Recipe_Weapon_Melee_WarDrum_Grip_Stable",
+     "type": "BOOK"
+    },
+    "recipes": [
+     {
+      "form_id": "00978184",
+      "edid": "co_mod_Melee_Grip_WarDrum_Stable",
+      "type": "COBJ"
+     }
+    ],
+    "creates": [
+     {
+      "form_id": "00978292",
+      "edid": "mod_Melee_Grip_WarDrum_Stable",
+      "type": "OMOD"
+     }
+    ]
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
+  },
   {
    "id": "003E9FA7",
    "name": "Recipe: Delbert's Delicious Deerskins",
@@ -74,6 +4605,36 @@
    "confirmed": false,
    "first_seen": "2026-09-23",
    "is_new": false
+  },
+  {
+   "id": "00797CED",
+   "name": "Plan: V63 Laser Carbine Standard Stock",
+   "kind": "plan",
+   "severity": "broken_item",
+   "bugs": [
+    {
+     "kind": "no_recipe",
+     "title": "Teaches nothing",
+     "summary": "Reading this plan doesn't unlock anything — no craftable recipe is linked to it.",
+     "detail": "No recipe in the game files is linked to this plan, so reading it doesn't unlock anything."
+    }
+   ],
+   "still_from": [
+    "Burning Springs - Gun Meltdown vendor"
+   ],
+   "technical": {
+    "plan": {
+     "form_id": "00797CED",
+     "edid": "Recipe_Weapon_Ranged_Meltdown_StandardGrip",
+     "type": "BOOK"
+    },
+    "recipes": [],
+    "creates": []
+   },
+   "confidence": "check",
+   "confirmed": false,
+   "first_seen": "2026-12-18",
+   "is_new": true
   }
  ],
  "unreleased": [],
@@ -99,101 +4660,6 @@
     "Plan: Survivor's Bow Skin",
     "Plan: Survivor's Cattle Prod Skin",
     "Plan: Survivors Denim Underarmor"
-   ]
-  },
-  {
-   "list": {
-    "form_id": "008A830F",
-    "edid": "LLC_PTS_Locker_Default",
-    "type": "LVLI"
-   },
-   "source": "PTS test locker",
-   "plans": [
-    "\"Ignited\" Security Baton Rod Mod",
-    "Plan: 50 Cal Machine Gun Aligned Grip",
-    "Plan: 50 Cal Machine Gun Aligned Long Barrel",
-    "Plan: 50 Cal Machine Gun Aligned Short Barrel",
-    "Plan: 50 Cal Machine Gun Forceful Grip",
-    "Plan: 50 Cal Machine Gun Piercing Magazine",
-    "Plan: 50 Cal Machine Gun Precise Grip",
-    "Plan: 50 Cal Machine Gun Refined Receiver",
-    "Plan: 50 Cal Machine Gun Severe Receiver",
-    "Plan: 50 Cal Machine Gun Stinging Magazine",
-    "Plan: 50 Cal Machine Gun Swift Magazine",
-    "Plan: 50 Cal Machine Gun Vicious Receiver",
-    "Plan: Crusader Pistol Aligned Long Barrel",
-    "Plan: Crusader Pistol Aligned Short Barrel",
-    "Plan: Crusader Pistol Comfort Grip",
-    "Plan: Crusader Pistol Forceful Grip",
-    "Plan: Crusader Pistol Piercing Magazine",
-    "Plan: Crusader Pistol Precise Grip",
-    "Plan: Crusader Pistol Refined Receiver",
-    "Plan: Crusader Pistol Severe Receiver",
-    "Plan: Crusader Pistol Stinging Magazine",
-    "Plan: Crusader Pistol Swift Magazine",
-    "Plan: Crusader Pistol Vicious Receiver",
-    "Plan: Gauss Pistol Aligned Energy Barrel",
-    "Plan: Gauss Pistol Aligned Grip",
-    "Plan: Gauss Pistol Aligned Suppressed Barrel",
-    "Plan: Gauss Pistol Fierce Receiver",
-    "Plan: Gauss Pistol Forceful Grip",
-    "Plan: Gauss Pistol Piercing Magazine",
-    "Plan: Gauss Pistol Precise Grip",
-    "Plan: Gauss Pistol Severe Receiver",
-    "Plan: Gauss Pistol Steadfast Receiver",
-    "Plan: Gauss Pistol Stinging Magazine",
-    "Plan: Gauss Pistol Swift Magazine",
-    "Plan: Gauss Pistol Vigorous Receiver",
-    "Plan: Gauss Shotgun Aligned Long Barrel",
-    "Plan: Gauss Shotgun Aligned Shielded Barrel",
-    "Plan: Gauss Shotgun Aligned Short Barrel",
-    "Plan: Gauss Shotgun Fierce Receiver",
-    "Plan: Gauss Shotgun Piercing Magazine",
-    "Plan: Gauss Shotgun Scorched Killer's Receiver",
-    "Plan: Gauss Shotgun Severe Receiver",
-    "Plan: Gauss Shotgun Steadfast Receiver",
-    "Plan: Gauss Shotgun Stinging Magazine",
-    "Plan: Gauss Shotgun Swift Magazine",
-    "Plan: Gauss Shotgun Vigorous Receiver",
-    "Plan: LMG Aligned Long Barrel",
-    "Plan: LMG Aligned Standard Barrel",
-    "Plan: LMG Aligned Stock",
-    "Plan: LMG Aligned Stub Barrel",
-    "Plan: LMG Compensator",
-    "Plan: LMG Forceful Stock",
-    "Plan: LMG Piercing Magazine",
-    "Plan: LMG Precise Stock",
-    "Plan: LMG Refined Receiver",
-    "Plan: LMG Severe Receiver",
-    "Plan: LMG Stinging Magazine",
-    "Plan: LMG Swift Magazine",
-    "Plan: LMG Vicious Receiver",
-    "Plan: M79 Aligned Grip",
-    "Plan: M79 Aligned Long Barrel",
-    "Plan: M79 Aligned Short Barrel",
-    "Plan: M79 Forceful Stock",
-    "Plan: M79 Precise Stock",
-    "Plan: M79 Refined Receiver",
-    "Plan: M79 Reliable Stock",
-    "Plan: M79 Severe Receiver",
-    "Plan: M79 Vicious Receiver",
-    "Plan: Plasma Caster Automatic Barrel",
-    "Plan: Plasma Caster Gamma Wave Emitter",
-    "Plan: Plasma Caster Short Scope",
-    "Plan: Plasma Caster Splitter Barrel",
-    "Plan: Security Baton Grip Mod Bundle #1",
-    "Plan: Security Baton Grip Mod Bundle #2",
-    "Plan: Security Baton Grip Mod Bundle #3",
-    "Plan: Security Baton Rod Mod Bundle #1",
-    "Plan: Single Action Revolver Fierce Receiver",
-    "Plan: Single Action Revolver Refined Receiver",
-    "Plan: Single Action Revolver Severe Receiver",
-    "Plan: Single Action Revolver Steadfast Receiver",
-    "Plan: Single Action Revolver Vicious Receiver",
-    "Plan: Single Action Revolver Vigorous Receiver",
-    "Plan: Single-Action Revolver Aligned Grip",
-    "Plan: Single-Action Revolver Aligned Long Barrel",
-    "Plan: Single-Action Revolver Precise Grip"
    ]
   }
  ],
@@ -421,7 +4887,33 @@
    "export": "BOOK_Export_December_2026.tsv"
   }
  ],
- "held_back": [],
+ "held_back": [
+  {
+   "id": "007FFFDA",
+   "name": "Plan: Crackler Grenade",
+   "why": [
+    "rng76 gives 10.00% from HIDE_LL_DrifterUniqueItems_Weapons"
+   ]
+  },
+  {
+   "id": "0098DAA9",
+   "name": "Plan: Hellcat Dead Drop Paint",
+   "why": [
+    "rng76 gives 25.00% from HIDE_LL_UniqueItems_Hideouts_PowerArmor_Hellcat_DeadDrop",
+    "checklist shows Fallen Deputy's Pack - Marked at 1.25% through a live list",
+    "checklist shows Fallen Deputy's Pack - Lethal at 0.875% through a live list"
+   ]
+  },
+  {
+   "id": "0098DAAA",
+   "name": "Plan: Brotherhood Recon Dead Drop Paint",
+   "why": [
+    "rng76 gives 8.33% from HIDE_LL_UniqueItems_Hideouts_Armor_BOSInfantry_DeadDrop",
+    "checklist shows Fallen Deputy's Pack - Marked at 0.4167% through a live list",
+    "checklist shows Fallen Deputy's Pack - Lethal at 0.2917% through a live list"
+   ]
+  }
+ ],
  "hidden_not_a_bug": 0,
  "checklist_dead_routes": [],
  "switched_off_starts": []

@@ -1,8 +1,8 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
-  "lists_in_closure": 77,
+  "lists_in_closure": 83,
   "source_totals": {
    "container": 1368,
    "direct": 24,
@@ -48,7 +48,25 @@
     "rate_display": "20%"
    }
   },
-  "resource_generators": null,
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Mystery Egg Basket",
+     "edid": "ATX_ENTM_CAMP_Collector_EggBasket",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Radscorpion Egg",
+       "form_id": "0004693B",
+       "rate": 0.47,
+       "rate_display": "47%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
   "containers": {
    "types": [
     {
@@ -322,7 +340,7 @@
      },
      {
       "name": "Cure Random Addiction",
-      "display": "Cures a random addiction.",
+      "display": "+1 Cure Random Addiction",
       "duration": null,
       "label": "Cure Random Addiction",
       "value": 1.0,
@@ -792,7 +810,7 @@
      },
      {
       "name": "Cure All Addictions",
-      "display": "Cure all addictions.",
+      "display": "+1 Cure All Addictions",
       "duration": null,
       "label": "Cure All Addictions",
       "value": 1.0,
@@ -1606,6 +1624,18 @@
    "count": 1
   },
   {
+   "name": "Marshal Canton",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "4.0799%"
+   ],
+   "rate_display": "4.0799%",
+   "rate_value": 0.040799,
+   "count": 1
+  },
+  {
    "name": "Sam Nguyen",
    "marker": "",
    "region": "",
@@ -1695,6 +1725,30 @@
  "gallery": null,
  "random_encounters": [],
  "events_activities": [
+  {
+   "list_id": "0094F83B",
+   "edid": "HIDE_LL_QuestRewards_Marked",
+   "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.081597,
+   "rate_display": "8.1597%",
+   "rate_lines": [
+    "8.1597%"
+   ]
+  },
+  {
+   "list_id": "0094F83C",
+   "edid": "HIDE_LL_QuestRewards_Hard",
+   "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.041667,
+   "rate_display": "4.1667%",
+   "rate_lines": [
+    "4.1667%"
+   ]
+  },
   {
    "list_id": "005FF9CA",
    "edid": "BS02_MQ01_Penance_LL_Quest_Rewards",
