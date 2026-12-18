@@ -67,7 +67,9 @@ INGREDIENT_NAMES = {
     "LL_CookingFlavor_Spices": "Spices", "LL_Food_Single_VegetableCorn": "Corn",
     "LL_Food_Single_VegetableTato": "Tato", "LL_Drink_Alcohol_Bourbon": "Bourbon",
 }
+# Every magazine whose perk multiplies a food / drink effect (checked against all Magazine_*Perk entries, 18 Dec 2026).
 MAGAZINES = (("Magazine_Backwoodsman06Perk", "Backwoodsman 6"),
+             ("Magazine_Backwoodsman08Perk", "Backwoodsman 8"),
              ("Magazine_LiveAndLove03Perk", "Live & Love 3"))
 
 
@@ -231,18 +233,12 @@ BUFF_WORDS = {"Restores Health": "healing", "Satisfies Hunger": "hunger", "Quenc
 
 
 def buff_note(effects):
-    """What buffs this dish, in one line, worked out from the perk rules (notes.json: "buff_note": true)."""
+    """Which diet mutation buffs this dish (the page lists magazines in their own table), worked out from the perk rules (notes.json: "buff_note": true)."""
     out = []
     for key in ("carnivore", "herbivore"):
         up = [BUFF_WORDS.get(e["label"], e["label"]) for e in effects if e["diet"][key][0] > 1]
         if up:
             out.append(f"Buffed by {key.capitalize()} and Strange in Numbers: {_join(up)}.")
-    by_label = {}
-    for e in effects:
-        if e["magazines"]:
-            by_label[e["label"]] = [m["name"] for m in e["magazines"]]
-    for label, mags in by_label.items():
-        out.append(f"{_join(mags)} also {'buffs' if len(mags) == 1 else 'buff'} the {BUFF_WORDS.get(label, label)}.")
     return " ".join(out)
 
 
@@ -350,6 +346,9 @@ def build(data_dir=None, outdir=None, pts=None):
                                                          ["Learnt from", f"{rec.get('GNAM_FULL', '')} [{rec.get('GNAM_FormID', '')}]"]]})
                 tech.append({"t": "Dish (ALCH)", "r": [["FormID", dish_id], ["EDID", rec["CNAM_EDID"]]]})
                 if not linked:
+                    # Goes away by itself if Bethesda links the note to a recipe.
+                    n["tips"] = n["tips"] + [f"In the game files, this note isn't linked to a recipe, so it may not teach you anything. "
+                                             f"{name} is learned from the normal \"{rec.get('GNAM_FULL')}\" instead."]
                     _warn(f"{h['title']}: the files do not link this note to a recipe; {name} is learnt from {rec.get('GNAM_FULL')}")
             n["technical"] = tech
             notes.append(n)
@@ -360,6 +359,7 @@ def build(data_dir=None, outdir=None, pts=None):
            "channel": "pts" if pts else "live", "title": hand["title"], "image_dir": base,
            "total_spawns": n_spawn, "total_regions": len(regions),
            "modifiers": {"sin_abbr": "SIN", "sin_label": "Strange in Numbers",
+                         "magazines": [name for _, name in MAGAZINES],
                          "glowing_gut": used_for.build_modifiers(data_dir).get("glowing_gut", [])},
            "intro": hand["intro"], "groups": groups,
            "all_maps": _maps(base, groups)}
