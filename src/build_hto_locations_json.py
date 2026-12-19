@@ -4,21 +4,21 @@
 build_hto_locations_json.py
 Build HTO (Infestations) location JSON for buffsnbrew.com.
 
-Two data-sourcing modes:
+Source of truth (live AND PTS, since 19 Dec 2026): the game's own list of
+places an infestation can start,
+  HTO_HostileTakeOver_Master_EventPlayList_AllRegions [TEPF:00897401].
+It is the only infestation playlist switched on (EventToggle_AllRegions = 1;
+the region-only and "sans region" ones are 0). Read from the LCTN exports: the
+Refs sheet lists every record pointing at a location, so each location whose
+refs include 00897401 is on the list. Names and regions come from the LCTN
+sheet, coordinates from data/mappalachia_coords.json.
 
-  CURATED (default / live):
-    Source of truth is the CURATED_LOCATIONS allowlist below -- the dev-verified
-    list of confirmed infestation spawn locations. Formids are kept where known;
-    map coordinates are looked up from data/mappalachia_coords.json.
-    To add/remove a spawn location, edit CURATED_LOCATIONS.
-
-  GENERATIVE (--pts or --generative):
-    Reads the LCTN TSV from the active TSV_DIR, finds every LCTN record tagged
-    with the LocTypeHostileTakeover keyword (008A1490), excludes workshops
-    (LocTypeWorkshop 000234F1 or "Workshop" in EDID/name), resolves regions
-    from EDID prefixes (with PNAM fallback), and looks up map coordinates from
-    data/mappalachia_coords.json. This way, if Bethesda adds or removes HTO
-    locations on PTS, the page reflects it automatically.
+Not used as the source, on purpose:
+  - A hand-kept list. It was one until 19 Dec 2026 and went stale: it still had
+    The Whitespring Golf Club and Morgantown after they left the playlist.
+  - The LocTypeHostileTakeover keyword (008A1490). Morgantown still carries the
+    tag but has been off the playlist since the September 2026 export.
+    Differences between the two are printed in the build log.
 
 Output paths:
   (default / live)  -> dist/infestations/hto_locations.json
@@ -28,10 +28,8 @@ The global PTS toggle (df-bnb-pts.js) redirects fetches from dist/ to dist/pts/,
 so the renderer loads the right twin automatically.
 
 Flags:
-  --pts          PTS mode (tsv/pts/ input, dist/pts/ output, generative)
-  --generative   Generative mode without PTS paths (for the normalize-then-
-                 relocate PTS workflow that reads from tsv/ and relocates to
-                 dist/pts/ after build)
+  --pts          PTS mode (tsv/pts/ input, dist/pts/ output)
+  --generative   Accepted for the PTS workflow; every build is generative now.
 """
 
 import json, os, sys, glob, csv, sqlite3
@@ -40,7 +38,6 @@ from collections import Counter
 import tsv_source          # one resolver for every export selection
 
 PTS = "--pts" in sys.argv
-GENERATIVE = PTS or "--generative" in sys.argv
 
 _REPO_ROOT  = Path(__file__).resolve().parent.parent
 TSV_DIR     = _REPO_ROOT / "tsv" / ("pts" if PTS else "")
@@ -53,7 +50,8 @@ _MAPPALACHIA_CANDIDATES = [
     _REPO_ROOT.parent / "Mappalachia" / "data" / "mappalachia.db",
 ]
 
-KEYWORD_FORMID = "008A1490"
+PLAYLIST_FORMID = "00897401"  # HTO_HostileTakeOver_Master_EventPlayList_AllRegions
+KEYWORD_FORMID = "008A1490"   # LocTypeHostileTakeover (cross-check only)
 WORKSHOP_KEYWORD = "000234F1"  # LocTypeWorkshop
 
 EDID_REGION_MAP = {
@@ -74,55 +72,6 @@ PNAM_REGION_MAP = {
 }
 
 REGION_ORDER = ["Ash Heap","Cranberry Bog","Savage Divide","The Forest","The Mire","Toxic Valley","Unknown"]
-
-# -- Curated, dev-verified spawn locations (source of truth) --
-# (name, region, formid)  -- formid "" where unknown (new locations).
-CURATED_LOCATIONS = [
-    # Cranberry Bog
-    ("Fort Defiance",                    "Cranberry Bog", "00004143"),
-    ("Appalachian Antiques",             "Cranberry Bog", "00004148"),
-    ("The General's Steakhouse",         "Cranberry Bog", "0000E131"),
-    ("Ranger District Office",           "Cranberry Bog", "0009A026"),
-    # The Forest
-    ("Aaronholt Homestead",              "The Forest",    "00004145"),
-    ("Bolton Greens",                    "The Forest",    "00096ABB"),
-    ("Charleston Trainyard",             "The Forest",    "0010CCE9"),
-    ("The Giant Teapot",                 "The Forest",    "0009A04F"),
-    ("Greg's Mine Supply",               "The Forest",    "00091F0A"),
-    ("Morgantown",                       "The Forest",    "00048318"),
-    ("Morgantown Trainyard",             "The Forest",    "0008CD53"),
-    ("New Gad",                          "The Forest",    "0009A24F"),
-    # Poseidon Energy Plant WV-06 removed Sept 2026 -- it carried no FormID and
-    # is absent from HTO_HostileTakeOver_Master_EventPlayList_AllRegions
-    # [TEPF:00897401], the game's actual infestation location list.
-    ("Summersville Dam",                 "The Forest",    "002E8048"),
-    ("Summersville Docks",               "The Forest",    "0009A18D"),
-    ("Tyler County Fairgrounds",         "The Forest",    "000A1B7E"),
-    # Savage Divide
-    ("Huntersville",                     "Savage Divide", "0008FEE3"),
-    ("New Appalachian Central Trainyard","Savage Divide", "00095519"),
-    ("Sons of Dane Compound",            "Savage Divide", "0010A0B8"),
-    ("Palace of the Winding Path",       "Savage Divide", "00096A63"),
-    ("Pleasant Valley Cabins",           "Savage Divide", "000193A9"),
-    ("Pleasant Valley Ski Resort",       "Savage Divide", "000193A7"),
-    ("Seneca Rocks Visitor Center",      "Savage Divide", "0009A0D1"),
-    ("Sunnytop Ski Lanes",               "Savage Divide", "00007332"),
-    ("The Whitespring Golf Club",        "Savage Divide", "0009A451"),
-    # Ash Heap
-    ("AMS Testing Site",                 "Ash Heap",      "003919F5"),
-    ("Beckley",                          "Ash Heap",      "00329729"),
-    ("Brim Quarry",                      "Ash Heap",      "00217A8D"),
-    ("Lewisburg",                        "Ash Heap",      "0009056E"),
-    ("Mount Blair Trainyard",            "Ash Heap",      "00093D5F"),
-    ("Welch",                            "Ash Heap",      "000B4871"),
-    # The Mire
-    ("Berkeley Springs",                 "The Mire",      "0000414B"),
-    ("Dyer Chemical",                    "The Mire",      "00055E01"),
-    ("Harpers Ferry",                    "The Mire",      "00070368"),
-    # Toxic Valley
-    ("Grafton",                          "Toxic Valley",  "0006DE2D"),
-    ("Grafton Steel",                    "Toxic Valley",  "0006D2F2"),
-]
 
 
 def newest(pattern):
@@ -147,11 +96,7 @@ def region_from_edid(edid):
 
 
 def build_from_lctn():
-    """Read LCTN TSV and extract locations tagged with LocTypeHostileTakeover.
-
-    Returns the same list-of-dicts structure as the curated path so the rest
-    of build() can treat both sources identically.
-    """
+    """Every location on the infestation playlist [TEPF:00897401]."""
     lctn_path = newest("LCTN_Export_*_LCTN.tsv")
     if not lctn_path:
         print(f"ERROR: No LCTN_Export_*_LCTN.tsv found in {TSV_DIR}")
@@ -160,8 +105,24 @@ def build_from_lctn():
     rows = read_tsv(lctn_path)
     print(f"Read {len(rows)} LCTN records from {os.path.basename(lctn_path)}")
 
+    # The Refs sheet of the SAME export says which locations the playlist uses
+    refs_path = lctn_path.replace("_LCTN.tsv", "_Refs.tsv")
+    if not os.path.exists(refs_path):
+        print(f"ERROR: missing {os.path.basename(refs_path)}")
+        sys.exit(1)
+    playlist = set()
+    with open(refs_path, encoding="utf-8-sig", errors="replace") as f:
+        for line in f:
+            cells = line.rstrip("\r\n").split("\t")
+            if any(c.startswith(PLAYLIST_FORMID + ":") for c in cells[1:]):
+                playlist.add(cells[0])
+    if not playlist:
+        print(f"ERROR: nothing references the infestation playlist {PLAYLIST_FORMID}")
+        sys.exit(1)
+
     locations = []
     skipped_workshops = []
+    tag_only = []
 
     for row in rows:
         # Scan keyword columns (KW_1 .. KW_13) for HTO and Workshop keywords
@@ -174,12 +135,14 @@ def build_from_lctn():
             if WORKSHOP_KEYWORD in kw:
                 has_workshop = True
 
-        if not has_hto:
-            continue
-
         edid   = row.get("LCTN_EDID", "")
         name   = row.get("LCTN_FULL", "")
         formid = row.get("LCTN_FormID", "")
+
+        if formid not in playlist:
+            if has_hto:
+                tag_only.append(f"{name} [{formid}]")
+            continue
 
         # Skip records with no display name (test/debug stubs)
         if not name:
@@ -207,7 +170,9 @@ def build_from_lctn():
             "workshop": False,
         })
 
-    print(f"HTO locations found: {len(locations)}")
+    print(f"Playlist locations: {len(playlist)}, kept: {len(locations)}")
+    if tag_only:
+        print(f"Tagged for infestations but NOT on the playlist (left out): {', '.join(tag_only)}")
     if skipped_workshops:
         print(f"Workshops excluded ({len(skipped_workshops)}):")
         for w in skipped_workshops:
@@ -265,20 +230,13 @@ def load_coords():
 
 
 def build():
-    mode = "PTS" if PTS else ("GENERATIVE" if GENERATIVE else "LIVE")
+    mode = "PTS" if PTS else "LIVE"
     print(f"build_hto_locations_json.py  [{mode}]")
     print(f"  TSV_DIR:  {TSV_DIR}")
     print(f"  DIST_DIR: {DIST_DIR}")
     print("=" * 60)
 
-    if GENERATIVE:
-        locations = build_from_lctn()
-    else:
-        locations = [
-            {"formid": fid, "name": name, "region": region, "workshop": False}
-            for (name, region, fid) in CURATED_LOCATIONS
-        ]
-        print(f"Curated spawn locations: {len(locations)}")
+    locations = build_from_lctn()
 
     coords_lookup = load_coords()
     coords_found = 0
@@ -309,9 +267,7 @@ def build():
     output = {
         "_meta": {
             "generator": "build_hto_locations_json.py",
-            "source": "LCTN TSV (LocTypeHostileTakeover keyword)" if GENERATIVE
-                      else "curated allowlist (dev-verified)",
-            "keyword_edid": "LocTypeHostileTakeover",
+            "source": "HTO_HostileTakeOver_Master_EventPlayList_AllRegions [TEPF:00897401] via LCTN Refs",
             "total_locations": len(locations),
             "coords_source": "Mappalachia" if coords_found else "none",
             "detection_radius": 18000,
