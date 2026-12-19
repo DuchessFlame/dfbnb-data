@@ -1497,18 +1497,18 @@ _Couldn't key this file to records; contents differ._
 **Changed (28)**
 - ATX_Community2020_ATLAS_ENTM_CAMP_Utility_Collectron_BoS  `ATX_Community2020_ATLAS_ENTM_CAMP_Utility_Collectron_BoS` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_BivBev  `ATX_ENTM_CAMP_Utility_Collectron_BivBev` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Communist  `ATX_ENTM_CAMP_Utility_Collectron_Communist` — fields: releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Communist  `ATX_ENTM_CAMP_Utility_Collectron_Communist` — fields: imageUrl, releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_CopperBot  `ATX_ENTM_CAMP_Utility_Collectron_CopperBot` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Fasnacht  `ATX_ENTM_CAMP_Utility_Collectron_Fasnacht` — fields: releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Fasnacht  `ATX_ENTM_CAMP_Utility_Collectron_Fasnacht` — fields: imageUrl, releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_FloraTron  `ATX_ENTM_CAMP_Utility_Collectron_FloraTron` — fields: description, displayName, production, releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_FreeStates  `ATX_ENTM_CAMP_Utility_Collectron_FreeStates` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog  `ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog` — fields: releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog  `ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog` — fields: imageUrl, releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_Liberated  `ATX_ENTM_CAMP_Utility_Collectron_Liberated` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_LumberjackCollectron  `ATX_ENTM_CAMP_Utility_Collectron_LumberjackCollectron` — fields: releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_Peppino  `ATX_ENTM_CAMP_Utility_Collectron_Peppino` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Raider  `ATX_ENTM_CAMP_Utility_Collectron_Raider` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Santa  `ATX_ENTM_CAMP_Utility_Collectron_Santa` — fields: releaseDate
-- ATX_ENTM_CAMP_Utility_Collectron_Scavenger  `ATX_ENTM_CAMP_Utility_Collectron_Scavenger` — fields: releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Raider  `ATX_ENTM_CAMP_Utility_Collectron_Raider` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Santa  `ATX_ENTM_CAMP_Utility_Collectron_Santa` — fields: imageUrl, releaseDate
+- ATX_ENTM_CAMP_Utility_Collectron_Scavenger  `ATX_ENTM_CAMP_Utility_Collectron_Scavenger` — fields: imageUrl, releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_SirLoin  `ATX_ENTM_CAMP_Utility_Collectron_SirLoin` — fields: production, releaseDate
 - ATX_ENTM_CAMP_Utility_Collectron_ToxicBob  `ATX_ENTM_CAMP_Utility_Collectron_ToxicBob` — fields: releaseDate
 - ATX_EvidenceCollectionAssistantResource_Collector  `ATX_EvidenceCollectionAssistantResource_Collector` — fields: releaseDate
@@ -1517,12 +1517,12 @@ _Couldn't key this file to records; contents differ._
 - SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster  `SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster` — fields: howToObtain, obtainRoutes, releaseDate
 - SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler  `SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler` — fields: howToObtain, obtainRoutes, releaseDate
 - SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot  `SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot` — fields: howToObtain, obtainRoutes, releaseDate
-- SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand  `SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand` — fields: howToObtain, obtainRoutes, releaseDate
+- SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand  `SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand` — fields: howToObtain, imageUrl, obtainRoutes, releaseDate
 - SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola  `SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola` — fields: howToObtain, obtainRoutes, releaseDate
 - SCORE_S5_ENTM_CAMP_Utility_Collectron_RedRocket  `SCORE_S5_ENTM_CAMP_Utility_Collectron_RedRocket` — fields: releaseDate
 - SCORE_S6_ENTM_CAMP_Utility_Collectron_FETCH  `SCORE_S6_ENTM_CAMP_Utility_Collectron_FETCH` — fields: imageUrl, releaseDate
-- SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver  `SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver` — fields: releaseDate
-- zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot  `zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot` — fields: howToObtain, releaseDate
+- SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver  `SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver` — fields: imageUrl, releaseDate
+- zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot  `zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot` — fields: howToObtain, imageUrl, releaseDate
 
 ## `community/plan_check_mule_pc.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
@@ -2889,7 +2889,7 @@ _Couldn't key this file to records; contents differ._
 ## `titles_data.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `titles_player.json`  ·  +27 / -0 / ~47
+## `titles_player.json`  ·  +27 / -0 / ~49
 
 **Added (27)**
 - ATX_PlayerTitles_Prefix_Married  `ATX_PlayerTitles_Prefix_Married`
@@ -2920,7 +2920,7 @@ _Couldn't key this file to records; contents differ._
 - SCORE_S28_PlayerTitles_Suffix_Alive  `SCORE_S28_PlayerTitles_Suffix_Alive`
 - SCORE_S28_PlayerTitles_Suffix_Dead  `SCORE_S28_PlayerTitles_Suffix_Dead`
 
-**Changed (47)**
+**Changed (49)**
 - ATX_PlayerTitles_Prefix_AdVictoriam  `ATX_PlayerTitles_Prefix_AdVictoriam` — fields: releaseDate, releaseLabel, releaseYear, source
 - ATX_PlayerTitles_Prefix_Contessa  `ATX_PlayerTitles_Prefix_Contessa` — fields: releaseDate, releaseLabel, source
 - ATX_PlayerTitles_Prefix_Gleaming  `ATX_PlayerTitles_Prefix_Gleaming` — fields: source
@@ -2932,6 +2932,7 @@ _Couldn't key this file to records; contents differ._
 - HIDE_PlayerTitles_Both_Endurer  `HIDE_PlayerTitles_Both_Endurer` — fields: debug, howToObtain, source, unlockType
 - HIDE_PlayerTitles_Both_Prevailer  `HIDE_PlayerTitles_Both_Prevailer` — fields: debug, howToObtain, source, unlockType
 - HIDE_PlayerTitles_Both_Resolute  `HIDE_PlayerTitles_Both_Resolute` — fields: debug, howToObtain, source, unlockType
+- PlayerTitles_Suffix_Researcher  `PlayerTitles_Suffix_Researcher` — fields: debug
 - SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw  `SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw` — fields: imageUrl, images
 - SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Prefix_Salty  `SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Prefix_Salty` — fields: imageUrl, images
 - SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Suffix_MarshalMalow  `SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Suffix_MarshalMalow` — fields: imageUrl, images
@@ -2960,8 +2961,7 @@ _Couldn't key this file to records; contents differ._
 - SCORE_S24_PlayerTitles_Prefix_Space  `SCORE_S24_PlayerTitles_Prefix_Space` — fields: imageUrl, images
 - SCORE_S24_PlayerTitles_Suffix_Extraterrestrial  `SCORE_S24_PlayerTitles_Suffix_Extraterrestrial` — fields: imageUrl, images
 - SCORE_S24_PlayerTitles_Suffix_Terrestrial  `SCORE_S24_PlayerTitles_Suffix_Terrestrial` — fields: imageUrl, images
-- SCORE_S25_PlayerTitles_Prefix_Infested  `SCORE_S25_PlayerTitles_Prefix_Infested` — fields: imageUrl, images
-- …and 7 more
+- …and 9 more
 
 ## `titles_player_generator.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
