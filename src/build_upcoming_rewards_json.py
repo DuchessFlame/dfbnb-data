@@ -61,7 +61,7 @@ from pathlib import Path
 import tsv_source          # one resolver for every export selection
 
 # The one routing rule, shared with the renderers. See src/asset_paths.py.
-from asset_paths import fill_emote_images
+from asset_paths import fill_emote_images, tent_url
 
 # Shared drop-rate engine — SAME source of truth used by build_drop_rates.py and
 # build_camp_items_json.py. Resource-generator OUTPUT lists are resolved through
@@ -84,8 +84,12 @@ TAG = "[build_upcoming_rewards]"
 
 # SCORE_S27_LegacyS10_ENTM_... = a reward added to the Season 10 legacy re-run
 # that ships with Season 27. It belongs to the LEGACY season (group 2).
-EDID_RE = re.compile(r"^(?:zzz_?|ZZZ_?)?SCORE_S(\d+)(?:_LegacyS(\d+))?_ENTM_(.+)$", re.IGNORECASE)
-DISABLED_RE = re.compile(r"^(?:zzz|ZZZ)_")
+# ANY other word between the season and ENTM (SCORE_S28_F1_ENTM_ tents,
+# SCORE_S28_Shelters_ENTM_, _Moon_, _Valentines_, whatever Bethesda adds next) is a
+# normal reward of that season; before 20 Dec 2026 they were silently dropped.
+EDID_RE = re.compile(r"^(?:zzz_?|ZZZ_?)?SCORE_S(\d+)(?:_LegacyS(\d+)|_[A-Za-z0-9]+)?_ENTM_(.+)$", re.IGNORECASE)
+# Cut content. Bethesda does not always type the underscore ("zzzSCORE_S28_...").
+DISABLED_RE = re.compile(r"^zzz_?", re.IGNORECASE)
 
 # ------- Category display names (from ATX_Entitlement_Category_Store_*) -------
 CATEGORY_DISPLAY = {
@@ -275,6 +279,43 @@ def _curated_item(row, season_num):
     return item
 
 
+def collapse_repeats(items):
+    """One line per reward on a re-run's A-Z list (Duchess, 20 Dec 2026).
+
+    season_rewards.tsv holds a returning reward twice - its original rank row and
+    its re-run page row - and a board hands out the same consumable at many ranks
+    (Atoms x 150 at ten of them). The Scoreboard page needs every row; this page
+    has no ranks, pages or costs, so each extra row just looked like a double.
+
+    Rows with the same name become one. Every original rank is kept in
+    `originalRanks` and blanks are filled from the other rows. The 1st badge comes
+    from the re-run board when the reward is on it, else from the original rows;
+    mixed copies (some 1st, some free) count as not 1st.
+    """
+    groups = {}
+    for item in items:
+        key = " ".join((item.get("name") or "").lower().split()) or item["id"]
+        groups.setdefault(key, []).append(item)
+
+    out = []
+    for group in groups.values():
+        item = dict(group[0])
+        for other in group[1:]:
+            for k, v in other.items():
+                if item.get(k) in (None, "", []):
+                    item[k] = v
+        onboard = [g for g in group if g.get("_rerunPage")] or group
+        item["falloutFirst"] = all(g.get("falloutFirst") for g in onboard)
+        item.pop("_rerunPage", None)
+        ranks = sorted({g["originalRank"] for g in group if g.get("originalRank")})
+        if ranks:
+            item["originalRank"] = ranks[0]
+            if len(ranks) > 1:
+                item["originalRanks"] = ranks
+        out.append(item)
+    return out
+
+
 def merge_original_run(season_num, pts_items, label):
     """Fold the season's ORIGINAL board into its re-run Upcoming Rewards list.
 
@@ -339,6 +380,12 @@ def merge_original_run(season_num, pts_items, label):
         else:
             item = _curated_item(row, season_num)
 
+        # The board's own 1st badge beats the export's Premium flag, so this page
+        # agrees with the Scoreboard page (Catacombs Wallpaper: badge yes, flag no).
+        item["falloutFirst"] = str(row.get("isFirst") or "").strip().lower() in ("1", "true", "yes")
+        if (row.get("page") or "").strip():
+            item["_rerunPage"] = True
+
         rank = safe_int(row.get("rank") or "", 0)
         if rank:
             item["originalRank"] = rank
@@ -382,6 +429,10 @@ def merge_original_run(season_num, pts_items, label):
           "%d added for the re-run, %d export-only, %d total"
           % (season_num, counts["board"], counts["added"], counts["pts_only"],
              len(merged)))
+    rows = len(merged)
+    merged = collapse_repeats(merged)
+    print(TAG + " S%d: %d repeated row(s) folded, %d rewards listed"
+          % (season_num, rows - len(merged), len(merged)))
     return merged
 
 
@@ -630,6 +681,87 @@ def find_reso_tsv(tsv_dir):
     return Path(hit) if hit else None
 
 
+# Only these C.A.M.P. groups hold things that produce items (every real match from
+# S4 to S28 is in one of them).
+_PRODUCER_RE = re.compile(r"^CAMP_(?:Utility|Collector)_", re.IGNORECASE)
+
+
+def reso_match_score(entm_suffix, reso_key):
+    """0 = this RESO record does not belong to this reward.
+
+    The producer must carry the item's WHOLE name, optionally followed by what it
+    makes (SlimeCake -> SlimeCake_Cake). Finding a producer's short name somewhere
+    INSIDE an item's name is not a match: that is how "stASH box" got the
+    AshResource list and "GOLD desk fan" the Gold Collectron's (20 Dec 2026).
+    When in doubt this returns 0: no Output list beats a wrong one."""
+    if not _PRODUCER_RE.match(entm_suffix or ""):
+        return 0
+    key = _reso_name_key(entm_suffix)
+    if len(key) < 4 or not (reso_key or "").startswith(key):
+        return 0
+    return len(key) + (500 if reso_key == key else 0)
+
+
+# Real cases that have gone wrong before. Checked at the start of EVERY build; if a
+# later edit breaks one, the build stops instead of publishing the mistake.
+_REWARD_CASES = [
+    # (entitlement, season it belongs to, or None = must be skipped)
+    ("SCORE_S28_ENTM_CAMP_FloorDecor_SOJ", 28),
+    ("SCORE_S28_F1_ENTM_SurvivalTent_Skin_PrisonBus", 28),
+    ("SCORE_S28_Shelters_ENTM_ShelterEntrance_BountyHunter", 28),
+    ("SCORE_S15_Valentines_ENTM_Apparel_Headwear_HeartGlasses", 15),
+    ("SCORE_S28_LegacyS09_ENTM_CAMP_WallDecor_EndOfSeasonArt", 9),
+    ("zzzSCORE_S28_ENTM_CAMP_Lights_Wall_HangingForeverFarm", None),
+    ("ZZZ_SCORE_S28_ENTM_DisplayCase_BeerSteins_SOJDisplay", None),
+]
+_OUTPUT_CASES = [
+    # (entitlement suffix, RESO record, must it match?)
+    ("CAMP_StashBox_BankSafe", "AshResource", False),
+    ("CAMP_AmmoStashBox_FullyLoaded", "AshResource", False),
+    ("CAMP_FloorDecor_GoldDeskfan", "ATX_Resource_Collectron_Gold", False),
+    ("CAMP_Structure_RaiderTavern", "ATX_Resource_Raider_Collectron", False),
+    ("CAMP_Utility_NukaQuantumCandyMachine", "SCORE_S11_Resource_Collectron_NukaQuantum", False),
+    ("CAMP_Utility_Collectron_Farmworker", "SCORE_S28_Resource_Collectron_Farmworker", True),
+    ("CAMP_Utility_SlimeCake", "SCORE_S20_Resource_SlimeCake_Cake", True),
+    ("CAMP_Utility_Collectron_NukaCola", "ATX_Resource_Collectron_NukaCola", True),
+    ("CAMP_Collector_Beehive", "SCORE_S4_Beehive", True),
+]
+
+
+def season_of_reward(edid):
+    """The season a reward is listed under, or None when it is cut / not a reward."""
+    m = EDID_RE.match(edid or "")
+    if not m or DISABLED_RE.match(edid):
+        return None
+    return int(m.group(2) or m.group(1))
+
+
+def self_check():
+    bad = ["%s -> %s, expected %s" % (e, season_of_reward(e), want)
+           for e, want in _REWARD_CASES if season_of_reward(e) != want]
+    bad += ["%s + %s should%s match" % (e, r, "" if want else " NOT")
+            for e, r, want in _OUTPUT_CASES
+            if bool(reso_match_score(e, _reso_name_key(r))) != want]
+    if bad:
+        raise SystemExit(TAG + " [ERROR] self-check failed, nothing written:\n  "
+                         + "\n  ".join(bad))
+    print(TAG + " Self-check: %d cases pass" % (len(_REWARD_CASES) + len(_OUTPUT_CASES)))
+
+
+def report_unlisted(entm_tsv, seasons):
+    """Name every SCORE_S{N} entitlement the pattern did not recognise, so a new
+    naming style shows up in the build log (yellow warning on GitHub)."""
+    missed = []
+    for row in read_tsv(entm_tsv):
+        edid = (row.get("EDID") or "").strip()
+        m = re.search(r"SCORE_S0*(\d+)_", edid, re.IGNORECASE)
+        if (m and int(m.group(1)) in seasons and not DISABLED_RE.match(edid)
+                and not EDID_RE.match(edid)):
+            missed.append(edid)
+    for edid in missed:
+        print("::warning::" + TAG + " not listed, unknown name pattern: " + edid)
+
+
 class GeneratorOutputResolver:
     """Resolves a resource-generator ENTM to its production drop list via rng76.
 
@@ -678,26 +810,20 @@ class GeneratorOutputResolver:
     def _find_reso(self, entm_edid):
         """Best RESO match for an ENTM EDID: prefer same season, then longest
         shared name-key containment (a specific producer wins over a generic)."""
-        suffix = re.sub(r"^(?:zzz_?|ZZZ_?)?SCORE_S\d+(?:_LegacyS\d+)?_ENTM_", "", entm_edid or "",
+        suffix = re.sub(r"^(?:zzz_?|ZZZ_?)?SCORE_S\d+(?:_[A-Za-z0-9]+)?_ENTM_", "", entm_edid or "",
                         flags=re.IGNORECASE)
-        ik = _reso_name_key(suffix)
-        if len(ik) < 4:
-            return None
         want_season = _season_of_edid(entm_edid)
-        best, best_len = None, 0
+        best, best_score = None, 0
         for season, rk, row in self._reso_keys:
-            if not rk:
+            if want_season is not None and season is not None and season != want_season:
                 continue
-            if not (ik in rk or rk in ik):
+            score = reso_match_score(suffix, rk)
+            if not score:
                 continue
-            season_ok = (want_season is None or season is None or season == want_season)
-            if not season_ok:
-                continue
-            L = min(len(ik), len(rk))
-            # same-season matches outrank cross-season; then longer shared key wins
-            score = L + (1000 if season == want_season else 0)
-            if score > best_len:
-                best, best_len = row, score
+            if season == want_season:
+                score += 1000          # this season's own producer always wins
+            if score > best_score:
+                best, best_score = row, score
         return best
 
     def match(self, entm_edid):
@@ -888,6 +1014,9 @@ def extract_seasons(entm_tsv, overrides, target_season=None, gen_resolver=None):
             "ddsHandle": (etip + etdi),
             "edid": edid,
         }
+        # Tent skins are one shared file named after the tent (asset_paths.tent_url).
+        if suffix.startswith("SurvivalTent_"):
+            item["imageUrl"] = tent_url(name)
 
         # Drop non-collectible entitlements (season pass + S.C.O.R.E. boosts)
         # from the upcoming pages. Kept out here so nothing downstream sees them.
@@ -1031,6 +1160,7 @@ def main():
     out_dir = Path(args.out_dir) if args.out_dir else DIST_DIR
 
     print(TAG + " Starting Upcoming Rewards build...")
+    self_check()
 
     if args.entm_tsv:
         entm_tsv = Path(args.entm_tsv)
@@ -1143,6 +1273,8 @@ def main():
               + "  (" + str(len(items)) + " items, A-Z)")
         written.add(snum)
         built += 1
+
+    report_unlisted(entm_tsv, {n for n in written if season_items[n]})
 
     # ---- prune ----
     #

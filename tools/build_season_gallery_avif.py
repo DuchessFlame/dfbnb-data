@@ -57,16 +57,23 @@ def _mount_root():
     env = os.environ.get("SEASON_IMAGES_ROOT")
     if env and os.path.isdir(env):
         return os.path.dirname(env.rstrip("/"))
-    for base in sorted(glob.glob("/sessions/*/mnt")):
+    # 20 Dec 2026: also works when the whole "Guides and Stuff" folder is connected,
+    # and when run straight on Windows (either laptop's profile).
+    bases = sorted(glob.glob("/sessions/*/mnt")) + sorted(glob.glob("/sessions/*/mnt/Guides and Stuff"))
+    if os.environ.get("USERPROFILE"):
+        bases.append(os.path.join(os.environ["USERPROFILE"], "OneDrive", "Guides and Stuff"))
+    for base in bases:
         if os.path.isdir(os.path.join(base, ".Season Images")):
             return base
-    sys.exit("Could not find a mounted '.Season Images' folder under /sessions/*/mnt")
+    sys.exit("Could not find '.Season Images' under /sessions/*/mnt or OneDrive\\Guides and Stuff")
 
 
 _MNT = _mount_root()
 SEASON_IMAGES_ROOT = os.path.join(_MNT, ".Season Images")
-STAGE_ROOT = os.path.join(_MNT, "1 site-data", "json", "uploads",
-                          "fo76", "season_images")
+_SITE = os.path.join(_MNT, "1 site-data")
+if not os.path.isdir(_SITE):
+    _SITE = os.path.join(_MNT, "Json Files for Website", "1 site-data")
+STAGE_ROOT = os.path.join(_SITE, "json", "uploads", "fo76", "season_images")
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".jfif", ".avif")
 

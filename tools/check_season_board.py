@@ -14,6 +14,11 @@ says PASS or FAIL for each thing the Season 27 job got stuck on (2 Dec 2026):
      (tsv/season_legacy_rerun_costs.tsv) with the same cards per page.
   6. dist/calculators/season_tickets_s{N}.json was rebuilt from the TSV
      (layout "pages", every card on a page, page unlock ranks present).
+  7. Calculators: the regular pages cost exactly 2,475 tickets (Rank 100's worth),
+     and all_seasons.json has the season's name and dates (both calculators and the
+     S.C.O.R.E. page read it).
+  8. Upcoming Rewards (this season and the legacy one): no reward listed twice, and
+     every Fallout 1st badge agrees with the Scoreboard page.
 
 It changes nothing. Exit code 0 = all PASS, 1 = something FAILed.
 
@@ -199,6 +204,48 @@ def main() -> int:
                                 "'Build Season Rewards Data' workflow went green"))
         else:
             res.append(("PASS", f"{jp.name}: {len(items)} cards on {len(j['pages'])} pages"))
+
+    # 7. calculators (20 Dec 2026)
+    def cost(r):
+        try:
+            return int((r.get("cost") or "0").strip() or 0)
+        except ValueError:
+            return 0
+    regular = sum(cost(r) for r in paged if not pkey(r["page"]).startswith("B"))
+    bonus1 = sum(cost(r) for r in paged if pkey(r["page"]) == "B1")
+    res.append(("PASS" if regular == 2475 else "FAIL",
+                f"ticket costs: regular pages total {regular:,} (should be 2,475), Bonus Page 1 {bonus1:,}"))
+    ap_ = REPO / "dist" / "calculators" / "all_seasons.json"
+    seasons = json.loads(ap_.read_text(encoding="utf-8")).get("seasons", []) if ap_.exists() else []
+    me = next((s for s in seasons if s.get("number") == n), None)
+    ok = bool(me and me.get("name") and me.get("startDate") and me.get("endDate"))
+    res.append(("PASS" if ok else "FAIL",
+                f"all_seasons.json: S{n} " + (f"{me['name']}, {me['startDate']} to {me['endDate']}"
+                + (" (estimated)" if me.get("endDateEstimated") else "") if ok else
+                "is missing or has no name/dates - the calculators will show the wrong season")))
+
+    # 8. Upcoming Rewards: doubles and 1st badges (20 Dec 2026: S4 and S10 listed every
+    #    returning reward twice, and 38 badges disagreed with the boards)
+    for num in [str(n)] + sorted(starts):
+        up = REPO / "dist" / "calculators" / f"upcoming_rewards_s{num}.json"
+        if not up.exists():
+            continue
+        items = json.loads(up.read_text(encoding="utf-8")).get("items") or []
+        names = Counter((i.get("name") or "").strip().lower() for i in items)
+        doubles = [k for k, v in names.items() if v > 1]
+        res.append(("FAIL" if doubles else "PASS",
+                    f"Upcoming Rewards S{num}: " + (f"{len(doubles)} reward(s) listed twice: {', '.join(doubles[:8])}"
+                    if doubles else f"{len(items)} rewards, none listed twice")))
+        badge = defaultdict(set)
+        for r in read_tsv(TSV / "season_rewards.tsv"):
+            if (r.get("seasonNumber") or "").strip() == num and (r.get("page") or "").strip():
+                badge[(r.get("name") or "").strip().lower()].add((r.get("isFirst") or "").strip().upper() == "TRUE")
+        wrong = [i["name"] for i in items
+                 if len(badge.get(i["name"].strip().lower(), ())) == 1
+                 and bool(i.get("falloutFirst")) not in badge[i["name"].strip().lower()]]
+        res.append(("FAIL" if wrong else "PASS", f"Upcoming Rewards S{num}: " +
+                    (f"Fallout 1st badge differs from the Scoreboard on {', '.join(wrong[:8])}" if wrong else
+                     "Fallout 1st badges agree with the Scoreboard")))
 
     for status, msg in res:
         print(f"{status:4}  {msg}")

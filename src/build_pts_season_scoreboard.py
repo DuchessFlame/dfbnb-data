@@ -62,9 +62,26 @@ SEASONS_TSV = TSV_DIR / "fallout76_seasons.tsv"
 REWARDS_TSV = TSV_DIR / "season_rewards.tsv"
 TAG = "[build_pts_season_scoreboard]"
 
-EDID_RE = re.compile(r"^(?:zzz_?|ZZZ_?)?SCORE_S(\d+)_ENTM_(.+)$", re.IGNORECASE)
-DISABLED_RE = re.compile(r"^(?:zzz|ZZZ)_")
+# Any word between the season and ENTM (_F1_ tents, _Shelters_ ...) is a normal reward
+# of that season; only _LegacyS{N}_ is not (it belongs to the re-run season).
+EDID_RE = re.compile(r"^(?:zzz_?|ZZZ_?)?SCORE_S(\d+)(?:_(?!Legacy)[A-Za-z0-9]+)?_ENTM_(.+)$", re.IGNORECASE)
+# Cut content. Bethesda does not always type the underscore ("zzzSCORE_S28_...").
+DISABLED_RE = re.compile(r"^zzz_?", re.IGNORECASE)
 ITEMS_PER_PAGE = 8
+
+
+def self_check():
+    """Real names that were handled wrongly before 20 Dec 2026. Runs on every build and
+    stops it if a later edit breaks them (fuller list: build_upcoming_rewards_json.py)."""
+    cases = [("SCORE_S28_ENTM_CAMP_FloorDecor_SOJ", True),
+             ("SCORE_S28_F1_ENTM_SurvivalTent_Skin_PrisonBus", True),
+             ("SCORE_S28_Shelters_ENTM_ShelterEntrance_BountyHunter", True),
+             ("SCORE_S28_LegacyS09_ENTM_CAMP_WallDecor_EndOfSeasonArt", False),
+             ("zzzSCORE_S28_ENTM_CAMP_Lights_Wall_HangingForeverFarm", False)]
+    bad = [e for e, want in cases
+           if bool(EDID_RE.match(e) and not DISABLED_RE.match(e)) != want]
+    if bad:
+        raise SystemExit(TAG + " [ERROR] self-check failed, nothing written: " + ", ".join(bad))
 
 # Entitlements that exist in ENTM but are NOT board rewards, so they must never be
 # rendered as ones. Account_PremiumBattlePass is the real-money Season Pass that
@@ -465,6 +482,7 @@ def main():
     out_dir = Path(args.out_dir) if args.out_dir else DIST_DIR
 
     print(TAG + " Starting PTS season scoreboard build...")
+    self_check()
 
     if args.entm_tsv:
         entm_tsv = Path(args.entm_tsv)
