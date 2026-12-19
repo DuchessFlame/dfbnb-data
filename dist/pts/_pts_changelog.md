@@ -2892,7 +2892,7 @@ _Couldn't key this file to records; contents differ._
 ## `titles_data.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `titles_player.json`  ·  +27 / -0 / ~49
+## `titles_player.json`  ·  +27 / -0 / ~47
 
 **Added (27)**
 - ATX_PlayerTitles_Prefix_Married  `ATX_PlayerTitles_Prefix_Married`
@@ -2923,7 +2923,7 @@ _Couldn't key this file to records; contents differ._
 - SCORE_S28_PlayerTitles_Suffix_Alive  `SCORE_S28_PlayerTitles_Suffix_Alive`
 - SCORE_S28_PlayerTitles_Suffix_Dead  `SCORE_S28_PlayerTitles_Suffix_Dead`
 
-**Changed (49)**
+**Changed (47)**
 - ATX_PlayerTitles_Prefix_AdVictoriam  `ATX_PlayerTitles_Prefix_AdVictoriam` — fields: releaseDate, releaseLabel, releaseYear, source
 - ATX_PlayerTitles_Prefix_Contessa  `ATX_PlayerTitles_Prefix_Contessa` — fields: releaseDate, releaseLabel, source
 - ATX_PlayerTitles_Prefix_Gleaming  `ATX_PlayerTitles_Prefix_Gleaming` — fields: source
@@ -2935,7 +2935,6 @@ _Couldn't key this file to records; contents differ._
 - HIDE_PlayerTitles_Both_Endurer  `HIDE_PlayerTitles_Both_Endurer` — fields: debug, howToObtain, source, unlockType
 - HIDE_PlayerTitles_Both_Prevailer  `HIDE_PlayerTitles_Both_Prevailer` — fields: debug, howToObtain, source, unlockType
 - HIDE_PlayerTitles_Both_Resolute  `HIDE_PlayerTitles_Both_Resolute` — fields: debug, howToObtain, source, unlockType
-- PlayerTitles_Suffix_Researcher  `PlayerTitles_Suffix_Researcher` — fields: debug
 - SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw  `SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw` — fields: imageUrl, images
 - SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Prefix_Salty  `SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Prefix_Salty` — fields: imageUrl, images
 - SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Suffix_MarshalMalow  `SCORE_MiniSeason_2025_MMMFE_PlayerTitles_Suffix_MarshalMalow` — fields: imageUrl, images
@@ -2964,7 +2963,8 @@ _Couldn't key this file to records; contents differ._
 - SCORE_S24_PlayerTitles_Prefix_Space  `SCORE_S24_PlayerTitles_Prefix_Space` — fields: imageUrl, images
 - SCORE_S24_PlayerTitles_Suffix_Extraterrestrial  `SCORE_S24_PlayerTitles_Suffix_Extraterrestrial` — fields: imageUrl, images
 - SCORE_S24_PlayerTitles_Suffix_Terrestrial  `SCORE_S24_PlayerTitles_Suffix_Terrestrial` — fields: imageUrl, images
-- …and 9 more
+- SCORE_S25_PlayerTitles_Prefix_Infested  `SCORE_S25_PlayerTitles_Prefix_Infested` — fields: imageUrl, images
+- …and 7 more
 
 ## `titles_player_generator.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
