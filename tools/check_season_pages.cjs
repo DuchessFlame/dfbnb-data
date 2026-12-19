@@ -98,11 +98,27 @@ async function render(script, page, season) {
     url, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
   });
   const w = dom.window;
-  w.fetch = pageFetch;
+  // Count this page's downloads, so it isn't closed while one is still coming
+  // (the gallery list loads late and crashed the whole check, Dec 2026).
+  w.__busy = { open: 0, last: Date.now() };
+  const done = () => { w.__busy.open--; w.__busy.last = Date.now(); };
+  w.fetch = (url, opts) => {
+    w.__busy.open++;
+    const p = pageFetch(url, opts);
+    p.then(done, done);
+    return p;
+  };
   w.eval(script);
   await w[page.api].mount(new URL(url).pathname);
   await sleep(300);
   return w;
+}
+
+/* Wait until the page has had nothing downloading for half a second. Each
+   download gives up after 30 s by itself, so this can't hang for long. */
+async function settle(w) {
+  const stop = Date.now() + 90000;
+  while (Date.now() < stop && (w.__busy.open > 0 || Date.now() - w.__busy.last < 500)) await sleep(100);
 }
 
 function imagesOf(w) {
@@ -171,6 +187,11 @@ async function exists(uploadsPath, listing, cache) {
   const report = { generated: new Date().toISOString(), scripts: JS_DIR ? "local " + JS_DIR : "live", listingFiles: listing.size,
                    pagesChecked: 0, imagesChecked: 0, missing: [], unknown: [], highlight: [], errors: [] };
 
+  // A page script that breaks late is reported like any other page error, so the
+  // rest of the seasons still get checked and the report is still written.
+  let current = "";
+  process.on("unhandledRejection", e => report.errors.push(`${current}: ${(e && e.message) || e}`));
+
   for (const page of PAGES) {
     let script;
     try { script = await getScript(page.file); }
@@ -178,6 +199,7 @@ async function exists(uploadsPath, listing, cache) {
     let highlightDone = false;
     for (const season of seasons) {
       const where = `season-${season}/${page.kind}`;
+      current = where;
       let w;
       try { w = await render(script, page, season); }
       catch (e) { report.errors.push(`${where}: ${e.message || e}`); continue; }
@@ -201,6 +223,7 @@ async function exists(uploadsPath, listing, cache) {
         if (bad) report.highlight.push(`${page.file} (${where}): ${bad}`);
         highlightDone = true;
       }
+      await settle(w);
       w.close();
     }
   }
