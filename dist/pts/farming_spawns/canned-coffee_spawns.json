@@ -1,8 +1,8 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
-  "lists_in_closure": 4,
+  "lists_in_closure": 18,
   "source_totals": {
    "container": 2972,
    "direct": 32,
@@ -67,6 +67,46 @@
      "name": "Whitesprings Trash Can",
      "rate": 0.3693781876599036,
      "rate_display": "36.9378%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Mayor's Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Pre-War Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Security Office Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Super Duper Mart Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Underdweller Dropbox",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Vault Trunk",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
     }
    ]
   },
@@ -316,7 +356,7 @@
      },
      {
       "name": "Reduces Limb Damage",
-      "display": "-25% Limb DMG taken",
+      "display": "+25 Reduces Limb Damage",
       "duration": "2 min",
       "label": "Reduces Limb Damage",
       "value": 25.0,
@@ -423,7 +463,20 @@
  "info_notes": null,
  "gallery": null,
  "random_encounters": null,
- "events_activities": [],
+ "events_activities": [
+  {
+   "list_id": "003FB9B0",
+   "edid": "CB04_RewardContainerList",
+   "name": "CB04 Reward Container List",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the CB04 Reward Container List reward pool per event/activity payout.",
+   "rate_value": 0.335167,
+   "rate_display": "33.5167%",
+   "rate_lines": [
+    "33.5167%"
+   ]
+  }
+ ],
  "regions": [
   {
    "region": "Ash Heap",

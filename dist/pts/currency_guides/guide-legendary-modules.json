@@ -746,13 +746,6 @@
       "plan": ""
      },
      {
-      "name": "3★ Reflex",
-      "stars": 3,
-      "workbench": "Tinker's Workbench",
-      "cost": 60,
-      "plan": ""
-     },
-     {
       "name": "3★ Resilient",
       "stars": 3,
       "workbench": "Tinker's Workbench",
@@ -1323,41 +1316,6 @@
       "plan": ""
      },
      {
-      "name": "Secret Settler Chest Piece",
-      "stars": 0,
-      "workbench": "Armor Workbench",
-      "cost": 2,
-      "plan": "Plan: Secret Settler Chest Piece"
-     },
-     {
-      "name": "Secret Settler Left Arm",
-      "stars": 0,
-      "workbench": "Armor Workbench",
-      "cost": 2,
-      "plan": "Plan: Secret Settler Left Arm"
-     },
-     {
-      "name": "Secret Settler Left Leg",
-      "stars": 0,
-      "workbench": "Armor Workbench",
-      "cost": 2,
-      "plan": "Plan: Secret Settler Left Leg"
-     },
-     {
-      "name": "Secret Settler Right Arm",
-      "stars": 0,
-      "workbench": "Armor Workbench",
-      "cost": 2,
-      "plan": "Plan: Secret Settler Right Arm"
-     },
-     {
-      "name": "Secret Settler Right Leg",
-      "stars": 0,
-      "workbench": "Armor Workbench",
-      "cost": 2,
-      "plan": "Plan: Secret Settler Right Leg"
-     },
-     {
       "name": "Sole Survivor",
       "stars": 0,
       "workbench": "Weapon Workbench",
@@ -1713,7 +1671,7 @@
     ],
     "expected": 1.0,
     "condition_chance": null,
-    "via": "XPD_AC_LL_Mission_Reward_Repeatable"
+    "via": "XPD_LL_Mission_Reward_Repeatable"
    },
    {
     "name": "Atlantic City: The Human Condition",
@@ -1729,7 +1687,7 @@
     ],
     "expected": 1.0,
     "condition_chance": null,
-    "via": "XPD_AC_LL_Mission_Reward_Repeatable"
+    "via": "XPD_LL_Mission_Reward_Repeatable"
    },
    {
     "name": "Atlantic City: The Most Sensational Game",
@@ -1745,7 +1703,7 @@
     ],
     "expected": 1.0,
     "condition_chance": null,
-    "via": "XPD_AC_LL_Mission_Reward_Repeatable"
+    "via": "XPD_LL_Mission_Reward_Repeatable"
    },
    {
     "name": "The Pitt: From Ashes to Fire",
@@ -2786,30 +2744,18 @@
     "via": "BountyHunt_GruntHunt_LL_QuestRewards"
    },
    {
-    "name": "Hideout::",
+    "name": "Hideout :",
     "type": "Quest",
     "tier": "",
     "amounts": [
      {
-      "qty": 5,
+      "qty": 8,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
-     },
-     {
-      "qty": 4,
-      "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
-     },
-     {
-      "qty": 3,
-      "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 1.0,
+      "rate_display": "100%"
      }
     ],
-    "expected": 4.0,
+    "expected": 8.0,
     "condition_chance": null,
     "via": "HIDE_LL_QuestRewards_Marked"
    },

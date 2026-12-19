@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generated": "2026-12-17T18:32:43.819032+00:00",
-  "count": 51,
+  "generated": "2026-12-18T18:08:27.338885+00:00",
+  "count": 52,
   "slots": [
     "ap_armor_Lining",
     "ap_underarmor_style"
   ],
   "new_pill": {
     "mode": "vs-live",
-    "newest": "BOOK_Export_PTS_2026-11-14_0949.tsv",
+    "newest": "BOOK_Export_PTS_2026-12-18_0534.tsv",
     "baseline": "BOOK_Export_December_2026.tsv",
     "count": 0
   },
@@ -16,8 +16,393 @@
     {
       "key": "skin",
       "label": "Skins",
-      "count": 15,
+      "count": 16,
       "items": [
+        {
+          "kind": "plan",
+          "recipe_only": true,
+          "brand": "df",
+          "type": "apparel",
+          "id": "RECIPE_0097AD0E",
+          "name": "Dead Drop Underarmor",
+          "has_image_box": true,
+          "image_dir": "underarmour",
+          "obtain": "This plan is learnt directly — there is no physical plan item to find. It is not random loot; see below.",
+          "category_label": "Apparel (learnt directly)",
+          "obtain_routes": [],
+          "obtain_unlocks": [
+            "Reward for completing the challenge: Hideouts - Complete Bonus Objectives — 12 Items Acquired."
+          ],
+          "plan_item": null,
+          "cobj": {
+            "formid": "0097AD0E",
+            "edid": "co_Armor_Underarmor_DeadDrop"
+          },
+          "cnam": {
+            "formid": "009782F7",
+            "edid": "Armor_DeadDrop_Underarmor",
+            "sig": "ARMO"
+          },
+          "tradeable": false,
+          "stops_dropping": null,
+          "effects": {
+            "summary": "These are the two mods every skin comes fitted with — Standard Lining and Standard Style. Swap either at an armour workbench and these numbers change. The garment itself has no stats of its own.",
+            "rows": [
+              {
+                "label": "Damage Resistance",
+                "value": "+12 at Lv 1 → +37 at Lv 50",
+                "points": [
+                  {
+                    "lv": 1,
+                    "v": "+12"
+                  },
+                  {
+                    "lv": 5,
+                    "v": "+14"
+                  },
+                  {
+                    "lv": 10,
+                    "v": "+15"
+                  },
+                  {
+                    "lv": 15,
+                    "v": "+17"
+                  },
+                  {
+                    "lv": 20,
+                    "v": "+19"
+                  },
+                  {
+                    "lv": 25,
+                    "v": "+22"
+                  },
+                  {
+                    "lv": 30,
+                    "v": "+24"
+                  },
+                  {
+                    "lv": 35,
+                    "v": "+27"
+                  },
+                  {
+                    "lv": 40,
+                    "v": "+30"
+                  },
+                  {
+                    "lv": 45,
+                    "v": "+34"
+                  },
+                  {
+                    "lv": 50,
+                    "v": "+37"
+                  }
+                ],
+                "curve": "CT_Player_Armor_Universal_Tier17"
+              },
+              {
+                "label": "Energy Resistance",
+                "value": "+12 at Lv 1 → +37 at Lv 50",
+                "points": [
+                  {
+                    "lv": 1,
+                    "v": "+12"
+                  },
+                  {
+                    "lv": 5,
+                    "v": "+14"
+                  },
+                  {
+                    "lv": 10,
+                    "v": "+15"
+                  },
+                  {
+                    "lv": 15,
+                    "v": "+17"
+                  },
+                  {
+                    "lv": 20,
+                    "v": "+19"
+                  },
+                  {
+                    "lv": 25,
+                    "v": "+22"
+                  },
+                  {
+                    "lv": 30,
+                    "v": "+24"
+                  },
+                  {
+                    "lv": 35,
+                    "v": "+27"
+                  },
+                  {
+                    "lv": 40,
+                    "v": "+30"
+                  },
+                  {
+                    "lv": 45,
+                    "v": "+34"
+                  },
+                  {
+                    "lv": 50,
+                    "v": "+37"
+                  }
+                ],
+                "curve": "CT_Player_Armor_Universal_Tier17"
+              },
+              {
+                "label": "Radiation Resistance",
+                "value": "+12 at Lv 1 → +37 at Lv 50",
+                "points": [
+                  {
+                    "lv": 1,
+                    "v": "+12"
+                  },
+                  {
+                    "lv": 5,
+                    "v": "+14"
+                  },
+                  {
+                    "lv": 10,
+                    "v": "+15"
+                  },
+                  {
+                    "lv": 15,
+                    "v": "+17"
+                  },
+                  {
+                    "lv": 20,
+                    "v": "+19"
+                  },
+                  {
+                    "lv": 25,
+                    "v": "+22"
+                  },
+                  {
+                    "lv": 30,
+                    "v": "+24"
+                  },
+                  {
+                    "lv": 35,
+                    "v": "+27"
+                  },
+                  {
+                    "lv": 40,
+                    "v": "+30"
+                  },
+                  {
+                    "lv": 45,
+                    "v": "+34"
+                  },
+                  {
+                    "lv": 50,
+                    "v": "+37"
+                  }
+                ],
+                "curve": "CT_Player_Armor_Universal_Tier17"
+              },
+              {
+                "label": "Fire Resistance",
+                "value": "+12 at Lv 1 → +37 at Lv 50",
+                "points": [
+                  {
+                    "lv": 1,
+                    "v": "+12"
+                  },
+                  {
+                    "lv": 5,
+                    "v": "+14"
+                  },
+                  {
+                    "lv": 10,
+                    "v": "+15"
+                  },
+                  {
+                    "lv": 15,
+                    "v": "+17"
+                  },
+                  {
+                    "lv": 20,
+                    "v": "+19"
+                  },
+                  {
+                    "lv": 25,
+                    "v": "+22"
+                  },
+                  {
+                    "lv": 30,
+                    "v": "+24"
+                  },
+                  {
+                    "lv": 35,
+                    "v": "+27"
+                  },
+                  {
+                    "lv": 40,
+                    "v": "+30"
+                  },
+                  {
+                    "lv": 45,
+                    "v": "+34"
+                  },
+                  {
+                    "lv": 50,
+                    "v": "+37"
+                  }
+                ],
+                "curve": "CT_Player_Armor_Universal_Tier17"
+              },
+              {
+                "label": "Cryo Resistance",
+                "value": "+12 at Lv 1 → +37 at Lv 50",
+                "points": [
+                  {
+                    "lv": 1,
+                    "v": "+12"
+                  },
+                  {
+                    "lv": 5,
+                    "v": "+14"
+                  },
+                  {
+                    "lv": 10,
+                    "v": "+15"
+                  },
+                  {
+                    "lv": 15,
+                    "v": "+17"
+                  },
+                  {
+                    "lv": 20,
+                    "v": "+19"
+                  },
+                  {
+                    "lv": 25,
+                    "v": "+22"
+                  },
+                  {
+                    "lv": 30,
+                    "v": "+24"
+                  },
+                  {
+                    "lv": 35,
+                    "v": "+27"
+                  },
+                  {
+                    "lv": 40,
+                    "v": "+30"
+                  },
+                  {
+                    "lv": 45,
+                    "v": "+34"
+                  },
+                  {
+                    "lv": 50,
+                    "v": "+37"
+                  }
+                ],
+                "curve": "CT_Player_Armor_Universal_Tier17"
+              },
+              {
+                "label": "Poison Resistance",
+                "value": "+12 at Lv 1 → +37 at Lv 50",
+                "points": [
+                  {
+                    "lv": 1,
+                    "v": "+12"
+                  },
+                  {
+                    "lv": 5,
+                    "v": "+14"
+                  },
+                  {
+                    "lv": 10,
+                    "v": "+15"
+                  },
+                  {
+                    "lv": 15,
+                    "v": "+17"
+                  },
+                  {
+                    "lv": 20,
+                    "v": "+19"
+                  },
+                  {
+                    "lv": 25,
+                    "v": "+22"
+                  },
+                  {
+                    "lv": 30,
+                    "v": "+24"
+                  },
+                  {
+                    "lv": 35,
+                    "v": "+27"
+                  },
+                  {
+                    "lv": 40,
+                    "v": "+30"
+                  },
+                  {
+                    "lv": 45,
+                    "v": "+34"
+                  },
+                  {
+                    "lv": 50,
+                    "v": "+37"
+                  }
+                ],
+                "curve": "CT_Player_Armor_Universal_Tier17"
+              },
+              {
+                "label": "Endurance",
+                "value": "+2",
+                "points": null,
+                "curve": null
+              },
+              {
+                "label": "Charisma",
+                "value": "+2",
+                "points": null,
+                "curve": null
+              },
+              {
+                "label": "Agility",
+                "value": "+2",
+                "points": null,
+                "curve": null
+              }
+            ]
+          },
+          "cut": false,
+          "cut_reason": null,
+          "changes": [],
+          "obtain_ledger": [
+            {
+              "label": "Challenges",
+              "unlocks": [
+                0
+              ],
+              "drop": "N/A"
+            }
+          ],
+          "source_tag": "CHAL",
+          "images": [],
+          "image_source": "",
+          "plan_page": "underarmour",
+          "plan_page_group": null,
+          "group": "skin",
+          "set": "Other",
+          "tier": null,
+          "tier_label": null,
+          "is_new": false,
+          "effects_source": "default mods",
+          "effects_from_defaults": true,
+          "default_mods": {
+            "lining": "Standard Lining",
+            "style": "Standard Style"
+          }
+        },
         {
           "kind": "plan",
           "brand": "df",
@@ -30121,29 +30506,6 @@
               }
             },
             {
-              "route": "Chasing A Lead",
-              "source_type": "event-quest",
-              "rate": 0.0001838235,
-              "rate_display": "0.0184%",
-              "lvli": [
-                "0043B779"
-              ],
-              "quest_reward": true,
-              "kind": "quest",
-              "conditions": [],
-              "retired_because": [
-                "activity is not played in that region"
-              ],
-              "region_detail": {
-                "played_in": [
-                  "Skyline Valley"
-                ],
-                "via": "game files",
-                "conditions": []
-              },
-              "quest_guide": "008F362C"
-            },
-            {
               "route": "Cheating Death",
               "source_type": "event-quest",
               "rate": 0.0001838235,
@@ -34163,29 +34525,6 @@
               }
             },
             {
-              "route": "Chasing A Lead",
-              "source_type": "event-quest",
-              "rate": 0.0001838235,
-              "rate_display": "0.0184%",
-              "lvli": [
-                "0043B779"
-              ],
-              "quest_reward": true,
-              "kind": "quest",
-              "conditions": [],
-              "retired_because": [
-                "activity is not played in that region"
-              ],
-              "region_detail": {
-                "played_in": [
-                  "Skyline Valley"
-                ],
-                "via": "game files",
-                "conditions": []
-              },
-              "quest_guide": "008F362C"
-            },
-            {
               "route": "Cheating Death",
               "source_type": "event-quest",
               "rate": 0.0001838235,
@@ -37469,29 +37808,6 @@
               "quest_guide": "00548B7A"
             },
             {
-              "route": "Chasing A Lead",
-              "source_type": "event-quest",
-              "rate": 0.0003676471,
-              "rate_display": "0.0368%",
-              "lvli": [
-                "0043B779"
-              ],
-              "quest_reward": true,
-              "kind": "quest",
-              "conditions": [],
-              "retired_because": [
-                "activity is not played in that region"
-              ],
-              "region_detail": {
-                "played_in": [
-                  "Skyline Valley"
-                ],
-                "via": "game files",
-                "conditions": []
-              },
-              "quest_guide": "008F362C"
-            },
-            {
               "route": "Cheating Death",
               "source_type": "event-quest",
               "rate": 0.0003676471,
@@ -39450,29 +39766,6 @@
                 "via": "game files",
                 "conditions": []
               }
-            },
-            {
-              "route": "Chasing A Lead",
-              "source_type": "event-quest",
-              "rate": 0.0001838235,
-              "rate_display": "0.0184%",
-              "lvli": [
-                "0043B779"
-              ],
-              "quest_reward": true,
-              "kind": "quest",
-              "conditions": [],
-              "retired_because": [
-                "activity is not played in that region"
-              ],
-              "region_detail": {
-                "played_in": [
-                  "Skyline Valley"
-                ],
-                "via": "game files",
-                "conditions": []
-              },
-              "quest_guide": "008F362C"
             },
             {
               "route": "Cheating Death",
@@ -43801,29 +44094,6 @@
               }
             },
             {
-              "route": "Chasing A Lead",
-              "source_type": "event-quest",
-              "rate": 0.0001838235,
-              "rate_display": "0.0184%",
-              "lvli": [
-                "0043B779"
-              ],
-              "quest_reward": true,
-              "kind": "quest",
-              "conditions": [],
-              "retired_because": [
-                "activity is not played in that region"
-              ],
-              "region_detail": {
-                "played_in": [
-                  "Skyline Valley"
-                ],
-                "via": "game files",
-                "conditions": []
-              },
-              "quest_guide": "008F362C"
-            },
-            {
               "route": "Cheating Death",
               "source_type": "event-quest",
               "rate": 0.0001838235,
@@ -45871,15 +46141,6 @@
         "Take the ritual pile"
       ],
       "availability": "Only available for the duration of The Slasher Seasonal Content"
-    },
-    "008F362C": {
-      "name": "Chasing A Lead",
-      "steps": [
-        "Find Marshal Canton at the Trading Post",
-        "Speak to Marshal Canton",
-        "Activate a Hideout Lead from your Pip-Boy",
-        "Complete a Hideout"
-      ]
     }
   }
 }

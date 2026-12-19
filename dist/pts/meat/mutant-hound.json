@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (NPC/LVLI/ALCH) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -47,6 +47,20 @@
   },
   {
    "type": "Daily",
+   "name": "Kill a Mutant Hound during \"Fasnacht Day\"",
+   "required": 3,
+   "edid": "SCORE_Challenge_Daily_Kill_Mutant_Hound_Fasnacht",
+   "page": "daily"
+  },
+  {
+   "type": "Daily",
+   "name": "Kill a Mutant Hound during \"Fasnacht Day\" with any Pet",
+   "required": 3,
+   "edid": "SCORE_Challenge_Daily_Kill_Mutant_Hound_WorldPet_Fasnacht",
+   "page": "daily"
+  },
+  {
+   "type": "Daily",
    "name": "Sell Mutant Hound Chops to an NPC vendor",
    "required": 1,
    "edid": "SCORE_Challenge_Daily_Barter_Sell_Mutant_hound_chops",
@@ -63,7 +77,7 @@
  "farming_tips": null,
  "events_activities": [
   {
-   "name": "Hideout: :",
+   "name": "Hideout :",
    "edid": "HIDEHideoutQuest",
    "type": "15",
    "location": "",

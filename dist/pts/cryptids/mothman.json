@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (KYWD/NPC/LVLI) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -70,6 +70,13 @@
   },
   {
    "type": "Daily",
+   "name": "Kill a Radstag during The Mothman Equinox Event with any Pet",
+   "required": 3,
+   "edid": "SCORE_Challenge_Daily_Kill_Radstag_WorldPet_Mothman_Equinox",
+   "page": "daily"
+  },
+  {
+   "type": "Daily",
    "name": "Kill Cultists during The Mothman Equinox event",
    "required": 10,
    "edid": "SCORE_Challenge_Daily_Kill_Cultists_Mothman_Equinox",
@@ -130,12 +137,19 @@
    "required": 1,
    "edid": "SCORE_Challenge_Weekly_Picture_Creatures_GlowingCryptid_Camera_Epic",
    "page": "weekly"
+  },
+  {
+   "type": "Weekly",
+   "name": "Kill a Radstag during The Mothman Equinox Event",
+   "required": 15,
+   "edid": "SCORE_Challenge_Weekly_Kill_Radstag_Mothman_Equinox",
+   "page": "weekly"
   }
  ],
  "farming_tips": null,
  "events_activities": [
   {
-   "name": "Hideout: :",
+   "name": "Hideout :",
    "edid": "HIDEHideoutQuest",
    "type": "15",
    "location": "",

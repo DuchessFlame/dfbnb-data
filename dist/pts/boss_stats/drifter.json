@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T18:23:59+00:00",
+ "generated": "2026-12-18T18:01:52+00:00",
  "channel": "pts",
  "isPts": true,
  "sources": {
@@ -51,19 +51,19 @@
    "formId": "0080225F",
    "name": "The Drifter",
    "race": "HIDE_Drifter",
-   "levelMin": 250,
-   "levelMax": 300,
-   "hpMin": 208457,
-   "hpMax": 452402,
-   "healthCurve": "CT_Creatures_Health_Universal_Tier40",
+   "levelMin": 150,
+   "levelMax": 150,
+   "hpMin": 155006,
+   "hpMax": 155006,
+   "healthCurve": "CT_Creatures_Health_Universal_Tier46",
    "statsFrom": "",
    "resist": {
-    "DR": 733,
-    "ER": 733,
-    "Fire": 545,
-    "Cryo": 427,
-    "Poison": 545,
-    "Rad": 545
+    "DR": 354,
+    "ER": 259,
+    "Fire": 98,
+    "Cryo": 98,
+    "Poison": 98,
+    "Rad": 178
    },
    "speedMult": 100.0,
    "epicRank": 4.0,
@@ -72,23 +72,23 @@
    "weapons": [
     {
      "edid": "HIDE_crDrifter10mmSMG",
-     "name": "Splinter",
+     "name": "Foxfire",
      "ammo": "10mm Round",
      "range": 1250,
      "type": "Gun",
-     "damageMin": 171,
-     "damageMax": 328,
-     "damageCurve": "CT_Creatures_Damage_Universal_Tier15"
+     "damageMin": 74,
+     "damageMax": 74,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier20"
     },
     {
      "edid": "HIDE_crDrifterAssaultronBlade",
-     "name": "Tempest",
+     "name": "Trencher",
      "ammo": "",
      "range": 256,
      "type": "OneHandSword",
-     "damageMin": 387,
-     "damageMax": 702,
-     "damageCurve": "CT_Creatures_Damage_Universal_Tier25"
+     "damageMin": 459,
+     "damageMax": 459,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier40"
     },
     {
      "edid": "HIDE_crDrifterGrenade_Crackler",
@@ -102,70 +102,17 @@
     },
     {
      "edid": "HIDE_crDrifterM79",
-     "name": "Chaos Engine",
+     "name": "Cauldron",
      "ammo": "40mm Grenade Round",
-     "range": 5000,
+     "range": 3437,
      "type": "Gun",
-     "damageMin": 49,
-     "damageMax": 102,
+     "damageMin": 12,
+     "damageMax": 12,
      "damageCurve": "CT_Creatures_Damage_Universal_Tier01"
     }
    ],
-   "weakSpot": "Air Tank — takes 1.25× damage",
-   "limbs": [
-    {
-     "name": "Head",
-     "pct": 20.0,
-     "mult": 1.0,
-     "hpMin": 41691,
-     "hpMax": 90480,
-     "severable": false,
-     "alsoHitVia": [],
-     "weakSpot": false
-    },
-    {
-     "name": "Torso",
-     "pct": 80.0,
-     "mult": 1.0,
-     "hpMin": 166766,
-     "hpMax": 361922,
-     "severable": false,
-     "alsoHitVia": [],
-     "weakSpot": false
-    },
-    {
-     "name": "Arms (each)",
-     "pct": 20.0,
-     "mult": 1.0,
-     "hpMin": 41691,
-     "hpMax": 90480,
-     "severable": false,
-     "alsoHitVia": [],
-     "weakSpot": false
-    },
-    {
-     "name": "Legs (each)",
-     "pct": 25.0,
-     "mult": 1.0,
-     "hpMin": 52114,
-     "hpMax": 113100,
-     "severable": false,
-     "alsoHitVia": [
-      "Feet"
-     ],
-     "weakSpot": false
-    },
-    {
-     "name": "Air Tank",
-     "pct": 5.0,
-     "mult": 1.25,
-     "hpMin": 10423,
-     "hpMax": 22620,
-     "severable": false,
-     "alsoHitVia": [],
-     "weakSpot": true
-    }
-   ],
+   "weakSpot": "None — no body part takes bonus damage",
+   "limbs": [],
    "bodyPartData": "HIDE_Drifter_BodyPartData"
   }
  ],
@@ -192,12 +139,6 @@
    },
    {
     "edid": "",
-    "name": "Fortify Speed",
-    "summary": "Moves faster than normal.",
-    "detail": ""
-   },
-   {
-    "edid": "",
     "name": "Enraged",
     "summary": "Goes into an enraged state.",
     "detail": ""
@@ -215,7 +156,7 @@
   "rows": [
    [
     "Level range",
-    "250 – 300"
+    "150 – 150"
    ],
    [
     "Where",
@@ -223,11 +164,11 @@
    ],
    [
     "Lethal runs",
-    "0% chance to appear"
+    "30% chance to appear"
    ],
    [
     "Marked runs",
-    "0% chance to appear"
+    "100% chance to appear"
    ],
    [
     "Stagger",
@@ -245,24 +186,19 @@
   "resist": [
    {
     "name": "The Drifter",
-    "DR": 733,
-    "ER": 733,
-    "Fire": 545,
-    "Cryo": 427,
-    "Poison": 545,
-    "Rad": 545
+    "DR": 354,
+    "ER": 259,
+    "Fire": 98,
+    "Cryo": 98,
+    "Poison": 98,
+    "Rad": 178
    }
   ]
  },
  "health": {
   "intro": "Health is read from the curve table assigned to The Drifter, across the levels he spawns between.",
   "levels": [
-   250,
-   260,
-   270,
-   280,
-   290,
-   300
+   150
   ],
   "rows": [
    {
@@ -270,14 +206,9 @@
     "bosses": [
      "The Drifter"
     ],
-    "curve": "CT_Creatures_Health_Universal_Tier40",
+    "curve": "CT_Creatures_Health_Universal_Tier46",
     "values": [
-     208457,
-     241791,
-     281451,
-     328709,
-     385085,
-     452402
+     155006
     ]
    }
   ]
@@ -287,11 +218,11 @@
   "rows": [
    {
     "boss": "The Drifter",
-    "weapon": "Tempest",
-    "levelMin": 250,
-    "levelMax": 300,
-    "damageMin": 387,
-    "damageMax": 702
+    "weapon": "Trencher",
+    "levelMin": 150,
+    "levelMax": 150,
+    "damageMin": 459,
+    "damageMax": 459
    }
   ]
  },
@@ -303,48 +234,73 @@
   "intro": "Other Drifter versions: the levelled ones that Hideouts actually spawn.",
   "rows": [
    {
-    "edid": "HIDE_LvlDrifter_Combatant",
+    "edid": "HIDE_LvlDrifter_Combatant_Hard",
+    "formId": "0097BDF4",
+    "name": "The Drifter",
+    "race": "HIDE_Drifter",
+    "levelMin": 150,
+    "levelMax": 150,
+    "hpMin": 581089,
+    "hpMax": 581089,
+    "healthCurve": "CT_Creatures_Health_Universal_Tier54",
+    "statsFrom": "",
+    "resist": {
+     "DR": 383,
+     "ER": 259,
+     "Fire": 98,
+     "Cryo": 98,
+     "Poison": 98,
+     "Rad": 178
+    },
+    "speedMult": 120.0,
+    "epicRank": 4.0,
+    "faction": "Drifter",
+    "role": "mob",
+    "loadout": "Combatant_Hard"
+   },
+   {
+    "edid": "HIDE_LvlDrifter_Combatant_Marked",
     "formId": "008CE231",
     "name": "The Drifter",
     "race": "HIDE_Drifter",
-    "levelMin": 250,
-    "levelMax": 300,
-    "hpMin": 208457,
-    "hpMax": 452402,
-    "healthCurve": "CT_Creatures_Health_Universal_Tier40",
+    "levelMin": 190,
+    "levelMax": 190,
+    "hpMin": 732335,
+    "hpMax": 732335,
+    "healthCurve": "CT_Creatures_Health_Universal_Tier53",
     "statsFrom": "",
     "resist": {
-     "DR": 733,
-     "ER": 733,
-     "Fire": 545,
-     "Cryo": 427,
-     "Poison": 545,
-     "Rad": 545
+     "DR": 476,
+     "ER": 476,
+     "Fire": 137,
+     "Cryo": 137,
+     "Poison": 137,
+     "Rad": 1579
     },
     "speedMult": 100.0,
     "epicRank": 4.0,
     "faction": "Drifter",
     "role": "mob",
-    "loadout": "Combatant"
+    "loadout": "Combatant_Marked"
    },
    {
     "edid": "HIDE_LvlDrifter_Watcher",
     "formId": "008CE232",
     "name": "The Drifter",
     "race": "HIDE_Drifter",
-    "levelMin": 250,
-    "levelMax": 300,
-    "hpMin": 208457,
-    "hpMax": 452402,
-    "healthCurve": "CT_Creatures_Health_Universal_Tier40",
+    "levelMin": 150,
+    "levelMax": 150,
+    "hpMin": 155006,
+    "hpMax": 155006,
+    "healthCurve": "CT_Creatures_Health_Universal_Tier46",
     "statsFrom": "",
     "resist": {
-     "DR": 733,
-     "ER": 733,
-     "Fire": 545,
-     "Cryo": 427,
-     "Poison": 545,
-     "Rad": 545
+     "DR": 354,
+     "ER": 259,
+     "Fire": 98,
+     "Cryo": 98,
+     "Poison": 98,
+     "Rad": 178
     },
     "speedMult": 100.0,
     "epicRank": 4.0,

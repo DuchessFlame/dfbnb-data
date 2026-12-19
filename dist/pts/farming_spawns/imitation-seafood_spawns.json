@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "imitation-seafood",
@@ -249,7 +249,7 @@
     {
      "name": "Scoutmaster Collectron Station",
      "edid": "SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster",
-     "obtain": "Purchase from Samuel for 4000 Gold Bullion. Requires unlocking the Pioneer Scouts: Skyline Valley Scoreboard (Season 17).",
+     "obtain": "Purchase with tickets from the Pioneer Scouts: Skyline Valley Scoreboard (Season 17)",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -265,7 +265,48 @@
   },
   "resource_generators": null,
   "containers": {
-   "types": []
+   "types": [
+    {
+     "name": "Cooler",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Mayor's Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Pre-War Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Security Office Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Super Duper Mart Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Underdweller Dropbox",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Vault Trunk",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
+    }
+   ]
   }
  },
  "vendor_list": [
@@ -302,7 +343,20 @@
    "count": 1
   }
  ],
- "events_activities": [],
+ "events_activities": [
+  {
+   "list_id": "003FB9B0",
+   "edid": "CB04_RewardContainerList",
+   "name": "CB04 Reward Container List",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the CB04 Reward Container List reward pool per event/activity payout.",
+   "rate_value": 0.335167,
+   "rate_display": "33.5167%",
+   "rate_lines": [
+    "33.5167%"
+   ]
+  }
+ ],
  "treasure_maps": {
   "maps": []
  },

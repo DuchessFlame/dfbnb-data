@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated": "2026-12-17T23:05:38.429359+00:00",
-  "isPts": true,
+  "generated": "2026-12-18T18:33:31.431060+00:00",
+  "isPts": false,
   "source": {
     "base": "dist/challenges/challenges.json",
     "gmrwTsv": "GMRW_Export_December_2026.tsv",
@@ -847,7 +847,7 @@
       "label": "Lifetime",
       "blurb": "",
       "trackable": true,
-      "count": 49,
+      "count": 52,
       "track_ids": [
         "Challenge_Lifetime_Fishing_Progress_01_META",
         "Challenge_Lifetime_Fishing_Progress_02_META",
@@ -878,8 +878,11 @@
         "Challenge_Lifetime_Fishing_SeasonalFish_Fall_Any",
         "Challenge_Lifetime_Fishing_SeasonalFish_Fall_LocalLegend",
         "Challenge_Lifetime_Fishing_SeasonalFish_Fall_Any_02",
+        "Challenge_Lifetime_Fishing_SeasonalFish_Spring_Any",
         "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any",
+        "Challenge_Lifetime_Fishing_SeasonalFish_Spring_LocalLegend",
         "Challenge_Lifetime_Fishing_SeasonalFish_Winter_LocalLegend",
+        "Challenge_Lifetime_Fishing_SeasonalFish_Spring_Any_02",
         "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any_02",
         "Challenge_Lifetime_Fishing_SeasonalFish_AllSeasons_META",
         "Challenge_Lifetime_Fishing_Any_LocalLegend",
@@ -1643,6 +1646,32 @@
           "trackable": true
         },
         {
+          "form_id": "00948137",
+          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Spring_Any",
+          "name": "Catch A Spring Seasonal Fish",
+          "required": 1,
+          "counter": "Fish Caught",
+          "type_label": "Lifetime",
+          "group_key": "lifetime",
+          "reward": "Title: Meadow",
+          "reward_source": "cobj",
+          "reward_desc": "",
+          "image_url": "",
+          "conditions_display": [
+            "Target.HasKeyword(Fishing_FishType_Seasonal_Spring [KYWD:008B3D5F]) = 1"
+          ],
+          "is_meta": false,
+          "is_sub": false,
+          "children": [],
+          "guides": [
+            {
+              "title": "Seasonal Fish & Local Legends Guide",
+              "url": "/df/fishing/seasonal-fish-local-legends-guide/"
+            }
+          ],
+          "trackable": true
+        },
+        {
           "form_id": "0094305B",
           "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_Any",
           "name": "Catch A Winter Seasonal Fish",
@@ -1669,6 +1698,32 @@
           "trackable": true
         },
         {
+          "form_id": "00948139",
+          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Spring_LocalLegend",
+          "name": "Catch Spring Seasonal Local Legend: \"Crimson Comrade\"",
+          "required": 1,
+          "counter": "Fish Caught",
+          "type_label": "Lifetime",
+          "group_key": "lifetime",
+          "reward": "Plan: Candied Comrade",
+          "reward_source": "cobj",
+          "reward_desc": "",
+          "image_url": "",
+          "conditions_display": [
+            "Target.GetIsID(Crimson Comrade [ALCH:00945F65]) = 1"
+          ],
+          "is_meta": false,
+          "is_sub": false,
+          "children": [],
+          "guides": [
+            {
+              "title": "Seasonal Fish & Local Legends Guide",
+              "url": "/df/fishing/seasonal-fish-local-legends-guide/"
+            }
+          ],
+          "trackable": true
+        },
+        {
           "form_id": "0094305D",
           "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Winter_LocalLegend",
           "name": "Catch Winter Seasonal Local Legend: \"Fastenfisch\"",
@@ -1682,6 +1737,32 @@
           "image_url": "/wp-content/uploads/guide-images/fishing/fishing-guide-images/fishing-challenges-rewards/FishSauce.avif",
           "conditions_display": [
             "Target.GetIsID(Fastenfisch [ALCH:00921E4B]) = 1"
+          ],
+          "is_meta": false,
+          "is_sub": false,
+          "children": [],
+          "guides": [
+            {
+              "title": "Seasonal Fish & Local Legends Guide",
+              "url": "/df/fishing/seasonal-fish-local-legends-guide/"
+            }
+          ],
+          "trackable": true
+        },
+        {
+          "form_id": "00948138",
+          "edid": "Challenge_Lifetime_Fishing_SeasonalFish_Spring_Any_02",
+          "name": "Catch Spring Seasonal Fish",
+          "required": 15,
+          "counter": "Fish Caught",
+          "type_label": "Lifetime",
+          "group_key": "lifetime",
+          "reward": "Title: Blooming",
+          "reward_source": "cobj",
+          "reward_desc": "",
+          "image_url": "",
+          "conditions_display": [
+            "Target.HasKeyword(Fishing_FishType_Seasonal_Spring [KYWD:008B3D5F]) = 1"
           ],
           "is_meta": false,
           "is_sub": false,

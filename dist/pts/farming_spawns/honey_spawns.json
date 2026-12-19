@@ -1,8 +1,8 @@
 {
  "_meta": {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
-  "lists_in_closure": 12,
+  "lists_in_closure": 16,
   "source_totals": {
    "container": 175,
    "direct": 18,
@@ -184,6 +184,107 @@
   },
   "challenges": [],
   "recipes": [
+   {
+    "name": "Candied Comrade",
+    "form_id": "00984B62",
+    "recipe_edid": "co_meal_Fishing_SpringCandy",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Sugar",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Honey",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/honey/",
+      "is_main": true
+     },
+     {
+      "name": "Spring Fish Cube",
+      "qty": 5
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 20 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 20.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Endurance",
+      "display": "+4 Fortify Endurance",
+      "duration": "1 hour",
+      "label": "Endurance",
+      "value": 4.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Fortify Fire Resist",
+      "display": "+60 Fortify Fire Resist",
+      "duration": "1 hour",
+      "label": "Fire Resist",
+      "value": 60.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Fortify Energy Resist",
+      "display": "+60 Fortify Energy Resist",
+      "duration": "1 hour",
+      "label": "Energy Resist",
+      "value": 60.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Unlocked by the challenge: Catch Spring Seasonal Local Legend: \"Crimson Comrade\""
+   },
    {
     "name": "Fermentable Mountain Honey Moonshine",
     "form_id": "003F3054",
@@ -461,11 +562,6 @@
      },
      {
       "route": "Ally repeatable quests (rescue)",
-      "rate_display": "0.1172%",
-      "kind": "quest"
-     },
-     {
-      "route": "Chasing A Lead",
       "rate_display": "0.1172%",
       "kind": "quest"
      },

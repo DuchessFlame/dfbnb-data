@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-17",
-  "generated": "2026-12-17T18:59:59+00:00",
-  "count": 324,
+  "version": "2026-12-18",
+  "generated": "2026-12-18T18:27:13+00:00",
+  "count": 328,
   "category_labels": {
     "food": "Food",
     "chems": "Chems",
@@ -19,7 +19,7 @@
   "categories": {
     "food": {
       "label": "Food",
-      "count": 227,
+      "count": 231,
       "items": [
         {
           "name": "Aged Mirelurk Queen Steak",
@@ -2172,6 +2172,164 @@
             "bench_keywords": [
               "Meal_Recipe_Meat",
               "Meal_Recipe_Food"
+            ]
+          }
+        },
+        {
+          "name": "Candied Comrade",
+          "recipe_edid": "co_meal_Fishing_SpringCandy",
+          "category": "food",
+          "workbench": "Cooking Station",
+          "ingredients": [
+            {
+              "edid": "c_Wood",
+              "name": "Wood",
+              "qty": 1
+            },
+            {
+              "edid": "CookingFlavor_Sugar",
+              "name": "Sugar",
+              "qty": 2
+            },
+            {
+              "edid": "Honey",
+              "name": "Honey",
+              "qty": 2
+            },
+            {
+              "edid": "SeasonalFish_Meal_SpringCube",
+              "name": "Spring Fish Cube",
+              "qty": 5
+            }
+          ],
+          "howToObtain": [],
+          "output": {
+            "name": "Candied Comrade",
+            "edid": "SeasonalFish_Meal_SpringCandy",
+            "formId": "00984B62",
+            "weight": 1.0,
+            "value": 40,
+            "mutation": "Carnivore",
+            "effects": [
+              {
+                "name": "Rads",
+                "edid": "DamageRadiationEating",
+                "magnitude": 2.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RadiationDamage_Mag_1_Low",
+                "dur_glob": null
+              },
+              {
+                "name": "Satisfy Hunger",
+                "edid": "SURV_Food_Effect",
+                "magnitude": 720.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RestoreHunger_Mag_3_Medium",
+                "dur_glob": null
+              },
+              {
+                "name": "Restore Health",
+                "edid": "RestoreHealthFood",
+                "magnitude": 0.8,
+                "duration": 25.0,
+                "dur_display": "25s",
+                "mag_glob": "SURV_Food_Heal_Mag_3_Medium",
+                "dur_glob": "SURV_Food_Heal_Dur_Standard"
+              },
+              {
+                "name": "Fortify Endurance",
+                "edid": "FortifyEnduranceFood",
+                "magnitude": 4.0,
+                "duration": 3600.0,
+                "dur_display": "1 hour",
+                "mag_glob": "SURV_Food_Effect_SPECIAL_Mag_4_Large",
+                "dur_glob": "SURV_Food_Effect_Any_Dur_2_Medium"
+              },
+              {
+                "name": "Fortify Fire Resist",
+                "edid": "FortifyResistFireFood",
+                "magnitude": 60.0,
+                "duration": 3600.0,
+                "dur_display": "1 hour",
+                "mag_glob": "SURV_Food_Effect_FortifyResistEnergy_Mag_4_VeryHigh",
+                "dur_glob": "SURV_Food_Effect_Any_Dur_2_Medium"
+              },
+              {
+                "name": "Fortify Energy Resist",
+                "edid": "FortifyResistEnergyFood",
+                "magnitude": 60.0,
+                "duration": 3600.0,
+                "dur_display": "1 hour",
+                "mag_glob": "SURV_Food_Effect_FortifyResistEnergy_Mag_4_VeryHigh",
+                "dur_glob": "SURV_Food_Effect_Any_Dur_2_Medium"
+              }
+            ],
+            "spoils_to": "Spoiled Meat",
+            "spoil_time": {
+              "base_minutes": 240,
+              "curve_type": "Cooked Meat",
+              "curve_edid": "CT_FoodHealth_CookedMeat",
+              "curve_formId": "0052B5BB",
+              "source": "curv_points",
+              "scope": "food",
+              "tiers": [
+                {
+                  "kind": "storage",
+                  "label": "Fridge",
+                  "rate_mult": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 480.0,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Refrigerator_SpoilRate"
+                },
+                {
+                  "kind": "storage",
+                  "label": "Freezer",
+                  "rate_mult": 0.0,
+                  "reduction_pct": 100,
+                  "minutes": null,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Freezer_SpoilRate"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 1",
+                  "magnitude": 0.45,
+                  "reduction_pct": 45,
+                  "minutes": 436.36,
+                  "source": "SPEL:AbPerkGoodWithSalt[0]"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 2",
+                  "magnitude": 0.9,
+                  "reduction_pct": 90,
+                  "minutes": 2400.0,
+                  "source": "SPEL:AbPerkGoodWithSalt[1]"
+                },
+                {
+                  "kind": "mod",
+                  "label": "Refrigerated Backpack mod",
+                  "magnitude": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 480.0,
+                  "source": "ENCH:EnchBackpack_Effect_Refrigerated"
+                }
+              ]
+            },
+            "addiction_name": null,
+            "addiction_chance": 0.0
+          },
+          "technical": {
+            "recipe_edid": "co_meal_Fishing_SpringCandy",
+            "output_edid": "SeasonalFish_Meal_SpringCandy",
+            "output_formId": "00984B62",
+            "bnam_edid": "Workbench_Crafting_Cooking",
+            "cnam_edid": "SeasonalFish_Meal_SpringCandy",
+            "bench_keywords": [
+              "Meal_Recipe_Meat",
+              "Meal_Recipe_Food",
+              "Meal_Recipe_Prepared"
             ]
           }
         },
@@ -17837,6 +17995,145 @@
           }
         },
         {
+          "name": "Piercing Poke Bowl",
+          "recipe_edid": "co_meal_Fishing_SpringBowl",
+          "category": "food",
+          "workbench": "Cooking Station",
+          "ingredients": [
+            {
+              "edid": "CarrotVegetable",
+              "name": "Carrot",
+              "qty": 1
+            },
+            {
+              "edid": "CookingFlavor_Pepper",
+              "name": "Pepper",
+              "qty": 1
+            },
+            {
+              "edid": "SiltBeanVegetable",
+              "name": "Silt Bean",
+              "qty": 2
+            },
+            {
+              "edid": "SeasonalFish_Meal_SpringCube",
+              "name": "Spring Fish Cube",
+              "qty": 1
+            }
+          ],
+          "howToObtain": [],
+          "output": {
+            "name": "Piercing Poke Bowl",
+            "edid": "SeasonalFish_Meal_SpringBowl",
+            "formId": "0095599E",
+            "weight": 1.0,
+            "value": 40,
+            "mutation": null,
+            "effects": [
+              {
+                "name": "Rads",
+                "edid": "DamageRadiationEating",
+                "magnitude": 2.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RadiationDamage_Mag_1_Low",
+                "dur_glob": null
+              },
+              {
+                "name": "Satisfy Hunger",
+                "edid": "SURV_Food_Effect",
+                "magnitude": 720.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RestoreHunger_Mag_3_Medium",
+                "dur_glob": null
+              },
+              {
+                "name": "Restore Health",
+                "edid": "RestoreHealthFood",
+                "magnitude": 0.8,
+                "duration": 25.0,
+                "dur_display": "25s",
+                "mag_glob": "SURV_Food_Heal_Mag_3_Medium",
+                "dur_glob": "SURV_Food_Heal_Dur_Standard"
+              },
+              {
+                "name": "Add Piercing Damage Perk",
+                "edid": "SeasonalFish_SpringBowl_Addperk",
+                "magnitude": 1.0,
+                "duration": 3600.0,
+                "dur_display": "1 hour",
+                "mag_glob": null,
+                "dur_glob": "SURV_Food_Effect_Any_Dur_2_Medium"
+              }
+            ],
+            "spoils_to": "Spoiled Meat",
+            "spoil_time": {
+              "base_minutes": 240,
+              "curve_type": "Cooked Meat",
+              "curve_edid": "CT_FoodHealth_CookedMeat",
+              "curve_formId": "0052B5BB",
+              "source": "curv_points",
+              "scope": "food",
+              "tiers": [
+                {
+                  "kind": "storage",
+                  "label": "Fridge",
+                  "rate_mult": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 480.0,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Refrigerator_SpoilRate"
+                },
+                {
+                  "kind": "storage",
+                  "label": "Freezer",
+                  "rate_mult": 0.0,
+                  "reduction_pct": 100,
+                  "minutes": null,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Freezer_SpoilRate"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 1",
+                  "magnitude": 0.45,
+                  "reduction_pct": 45,
+                  "minutes": 436.36,
+                  "source": "SPEL:AbPerkGoodWithSalt[0]"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 2",
+                  "magnitude": 0.9,
+                  "reduction_pct": 90,
+                  "minutes": 2400.0,
+                  "source": "SPEL:AbPerkGoodWithSalt[1]"
+                },
+                {
+                  "kind": "mod",
+                  "label": "Refrigerated Backpack mod",
+                  "magnitude": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 480.0,
+                  "source": "ENCH:EnchBackpack_Effect_Refrigerated"
+                }
+              ]
+            },
+            "addiction_name": null,
+            "addiction_chance": 0.0
+          },
+          "technical": {
+            "recipe_edid": "co_meal_Fishing_SpringBowl",
+            "output_edid": "SeasonalFish_Meal_SpringBowl",
+            "output_formId": "0095599E",
+            "bnam_edid": "Workbench_Crafting_Cooking",
+            "cnam_edid": "SeasonalFish_Meal_SpringBowl",
+            "bench_keywords": [
+              "Meal_Recipe_Food",
+              "Meal_Recipe_Prepared"
+            ]
+          }
+        },
+        {
           "name": "Poached Angler",
           "recipe_edid": "co_meal_AnglerMeatCooked",
           "category": "food",
@@ -23356,8 +23653,8 @@
           ],
           "howToObtain": [],
           "output": {
-            "name": "Spring Filet",
-            "edid": "SeasonalFish_Meal_SpringFillet",
+            "name": "Spring Fish Cube",
+            "edid": "SeasonalFish_Meal_SpringCube",
             "formId": "008B76D0",
             "weight": 0.1,
             "value": 8,
@@ -23451,6 +23748,121 @@
             "output_formId": "008B76D0",
             "bnam_edid": "Workbench_Crafting_Cooking",
             "cnam_edid": "SeasonalFish_Meal_SpringFillet",
+            "bench_keywords": [
+              "Meal_Recipe_Food",
+              "Meal_Recipe_FishBits"
+            ]
+          }
+        },
+        {
+          "name": "Spring Fish Cube",
+          "recipe_edid": "SeasonalFish_CO_Meal_SpringFilletFromOrangeOverseer",
+          "category": "food",
+          "workbench": "Cooking Station",
+          "ingredients": [
+            {
+              "edid": "SeasonalFish_Meal_Medium_Raw_OrangeOverseer",
+              "name": "Orange Overseer",
+              "qty": 1
+            }
+          ],
+          "howToObtain": [],
+          "output": {
+            "name": "Spring Fish Cube",
+            "edid": "SeasonalFish_Meal_SpringCube",
+            "formId": "008B76D0",
+            "weight": 0.1,
+            "value": 8,
+            "mutation": "Carnivore",
+            "effects": [
+              {
+                "name": "Satisfy Hunger",
+                "edid": "SURV_Food_Effect",
+                "magnitude": 240.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RestoreHunger_Mag_1_Tiny",
+                "dur_glob": null
+              },
+              {
+                "name": "Rads",
+                "edid": "DamageRadiationEating",
+                "magnitude": 2.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RadiationDamage_Mag_1_Low",
+                "dur_glob": null
+              },
+              {
+                "name": "Restore Health",
+                "edid": "RestoreHealthFood",
+                "magnitude": 0.16,
+                "duration": 0.16,
+                "dur_display": "0s",
+                "mag_glob": "SURV_Food_Heal_Mag_1_Tiny",
+                "dur_glob": "SURV_Food_Heal_Mag_1_Tiny"
+              }
+            ],
+            "spoils_to": "Spoiled Meat",
+            "spoil_time": {
+              "base_minutes": 75,
+              "curve_type": "Raw Meat",
+              "curve_edid": "CT_FoodHealth_RawMeat",
+              "curve_formId": "0052B5BD",
+              "source": "curv_points",
+              "scope": "food",
+              "tiers": [
+                {
+                  "kind": "storage",
+                  "label": "Fridge",
+                  "rate_mult": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 150.0,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Refrigerator_SpoilRate"
+                },
+                {
+                  "kind": "storage",
+                  "label": "Freezer",
+                  "rate_mult": 0.0,
+                  "reduction_pct": 100,
+                  "minutes": null,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Freezer_SpoilRate"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 1",
+                  "magnitude": 0.45,
+                  "reduction_pct": 45,
+                  "minutes": 136.36,
+                  "source": "SPEL:AbPerkGoodWithSalt[0]"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 2",
+                  "magnitude": 0.9,
+                  "reduction_pct": 90,
+                  "minutes": 750.0,
+                  "source": "SPEL:AbPerkGoodWithSalt[1]"
+                },
+                {
+                  "kind": "mod",
+                  "label": "Refrigerated Backpack mod",
+                  "magnitude": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 150.0,
+                  "source": "ENCH:EnchBackpack_Effect_Refrigerated"
+                }
+              ]
+            },
+            "addiction_name": null,
+            "addiction_chance": 0.0
+          },
+          "technical": {
+            "recipe_edid": "SeasonalFish_CO_Meal_SpringFilletFromOrangeOverseer",
+            "output_edid": "SeasonalFish_Meal_SpringCube",
+            "output_formId": "008B76D0",
+            "bnam_edid": "Workbench_Crafting_Cooking",
+            "cnam_edid": "SeasonalFish_Meal_SpringCube",
             "bench_keywords": [
               "Meal_Recipe_Food",
               "Meal_Recipe_FishBits"
@@ -28511,6 +28923,140 @@
               "Meal_Recipe_Plants",
               "Meal_Recipe_Food",
               "Meal_Recipe_Prepared"
+            ]
+          }
+        },
+        {
+          "name": "Thrasher Shock Shank",
+          "recipe_edid": "HIDE_co_meal_ThrasherMeat_ThrasherLeg",
+          "category": "food",
+          "workbench": "Cooking Station",
+          "ingredients": [
+            {
+              "edid": "c_Wood",
+              "name": "Wood",
+              "qty": 2
+            },
+            {
+              "edid": "CookingFlavor_Spices",
+              "name": "Spices",
+              "qty": 2
+            },
+            {
+              "edid": "HIDE_ThrasherMeat",
+              "name": "Thrasher Meat",
+              "qty": 1
+            }
+          ],
+          "howToObtain": [],
+          "output": {
+            "name": "Thrasher Shock Shank",
+            "edid": "HIDE_ThrasherMeat_Cooked_ThrasherLeg",
+            "formId": "0090FBD1",
+            "weight": 0.25,
+            "value": 4,
+            "mutation": "Carnivore",
+            "effects": [
+              {
+                "name": "Rads",
+                "edid": "DamageRadiationEating",
+                "magnitude": 10.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RadiationDamage_Mag_3_High",
+                "dur_glob": null
+              },
+              {
+                "name": "Disease Chance",
+                "edid": "SURV_DiseaseVector_Food_Effect",
+                "magnitude": 3.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_DiseaseChance_Mag_3_High",
+                "dur_glob": null
+              },
+              {
+                "name": "Satisfy Hunger",
+                "edid": "SURV_Food_Effect",
+                "magnitude": 360.0,
+                "duration": 0.0,
+                "dur_display": null,
+                "mag_glob": "SURV_Food_RestoreHunger_Mag_2_Small",
+                "dur_glob": null
+              },
+              {
+                "name": "Fortify Energy Resist",
+                "edid": "FortifyResistEnergyFood",
+                "magnitude": 60.0,
+                "duration": 900.0,
+                "dur_display": "15 min",
+                "mag_glob": "SURV_Food_Effect_FortifyResistEnergy_Mag_4_VeryHigh",
+                "dur_glob": "SURV_Food_Effect_Any_Dur_0_VeryShort"
+              }
+            ],
+            "spoils_to": "Spoiled Meat",
+            "spoil_time": {
+              "base_minutes": 75,
+              "curve_type": "Raw Meat",
+              "curve_edid": "CT_FoodHealth_RawMeat",
+              "curve_formId": "0052B5BD",
+              "source": "curv_points",
+              "scope": "food",
+              "tiers": [
+                {
+                  "kind": "storage",
+                  "label": "Fridge",
+                  "rate_mult": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 150.0,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Refrigerator_SpoilRate"
+                },
+                {
+                  "kind": "storage",
+                  "label": "Freezer",
+                  "rate_mult": 0.0,
+                  "reduction_pct": 100,
+                  "minutes": null,
+                  "source": "GLOB:WorkshopStashActivatorGroup_Freezer_SpoilRate"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 1",
+                  "magnitude": 0.45,
+                  "reduction_pct": 45,
+                  "minutes": 136.36,
+                  "source": "SPEL:AbPerkGoodWithSalt[0]"
+                },
+                {
+                  "kind": "perk",
+                  "label": "Good with Salt Rank 2",
+                  "magnitude": 0.9,
+                  "reduction_pct": 90,
+                  "minutes": 750.0,
+                  "source": "SPEL:AbPerkGoodWithSalt[1]"
+                },
+                {
+                  "kind": "mod",
+                  "label": "Refrigerated Backpack mod",
+                  "magnitude": 0.5,
+                  "reduction_pct": 50,
+                  "minutes": 150.0,
+                  "source": "ENCH:EnchBackpack_Effect_Refrigerated"
+                }
+              ]
+            },
+            "addiction_name": null,
+            "addiction_chance": 0.0
+          },
+          "technical": {
+            "recipe_edid": "HIDE_co_meal_ThrasherMeat_ThrasherLeg",
+            "output_edid": "HIDE_ThrasherMeat_Cooked_ThrasherLeg",
+            "output_formId": "0090FBD1",
+            "bnam_edid": "Workbench_Crafting_Cooking",
+            "cnam_edid": "HIDE_ThrasherMeat_Cooked_ThrasherLeg",
+            "bench_keywords": [
+              "Meal_Recipe_Meat",
+              "Meal_Recipe_Food"
             ]
           }
         },
