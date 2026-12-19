@@ -129,15 +129,17 @@ def _norm_rows(rows):
     return out
 
 
-def legend(img, title, rows=(), keys=(), corner="top-left", avoid=()):
+def legend(img, title, rows=(), keys=(), corner="top-left", avoid=(), scale=1.0):
     """Draw THE legend box on img (in place) and return (x0, y0, x1, y1).
 
     rows: [(label, count[, colour[, shape]])] or dicts {label, count, colour, shape,
           sub (second line), text (overrides label+count), swatch (callable d,cx,cy,size)}
     keys: [(label, "solid"|"dashed", colour)] - line samples, drawn in the same box.
     avoid: [(x, y)] points; the box moves to top-right if any would sit under it.
+    scale: shrink the whole box on a map where the house size would cover markers
+          (Duchess 19 Dec 2026, infestation map). Leave at 1.0 otherwise.
     """
-    U = unit(img)
+    U = unit(img) * scale
     d = ImageDraw.Draw(img)
     f_t, f_r, f_s = font(TITLE_U * U), font(ROW_U * U), font(SUB_U * U)
     rows = _norm_rows(rows)
