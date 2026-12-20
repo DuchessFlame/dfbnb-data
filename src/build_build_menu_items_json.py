@@ -448,6 +448,11 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
     # utility-services (Kat's FileZilla folders, 17 Dec 2026).
     folder = {"producers": "resource-generators", "water": "resource-generators",
               "services": "utility-services"}.get(page, page)
+    # Mystery machines (pay caps, get one random item) have their own page and
+    # picture folder (Duchess, 20 Dec 2026). The script property says what one is.
+    mystery = isinstance(vmad_props(o["vmad"]).get("pColaDispensed"), tuple)
+    if mystery:
+        folder = "mystery-machines"
     C.IMAGE_SETS.setdefault("camp-items-" + folder, {
         "base": IMG_BASE.format(folder), "ext": ".avif", "main_from": "etdi"})
     info, out_rows, production, notes, bucket = output_for(D, o, name)
@@ -475,6 +480,8 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
     }
     if o["sig"]:
         item[o["sig"].lower() + "FormId"] = obj_fid
+    if mystery:
+        item["mysteryMachine"] = True
     if production:
         item["production"] = production
         item["intervalDisplay"] = production.get("intervalDisplay") or ""

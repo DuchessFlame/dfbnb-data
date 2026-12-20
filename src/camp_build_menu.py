@@ -27,6 +27,7 @@ Page rules (Duchess, 11 Oct 2026 - see claude/camp-build-menu-handoff.md):
   build_menu_items.json ("build-menu" mode, build_build_menu_items_json.py)
     each Build Menu section the item is in -> that page (Services, Water,
     Producers, Food, Player Buffs, Instruments), plus the producers water rule
+    pay-per-use random machines ("mysteryMachine") -> mystery-machines only
   every other CAMP JSON        -> its own page key (the caller passes it)
 
 PTS: tsv/pts/ carries no WORKSHOP export, so a PTS build falls back to the live
@@ -111,6 +112,9 @@ SUB_PAGE = {"services": "services", "water": "water", "producers": "producers",
 
 
 def _menu_pages(item):
+    # Like the dispensers, they have their own page instead of Producers.
+    if item.get("mysteryMachine"):
+        return ["mystery-machines"]
     pages = []
     for p in item.get("buildMenu") or []:
         key = SUB_PAGE.get((p.get("sub") or "").lower())

@@ -45,6 +45,7 @@ LOCAL = {
     "dispensers": r".CAMP Items\Dispensers",
     "food": r".CAMP Items\Food",
     "fridges-and-cryos": r".CAMP Items\Fridges and Cryos",
+    "mystery-machines": r".CAMP Items\Mystery Machines",
     "repair-bots": r".CAMP Items\Repair Bots",
     "resource-generators": r".CAMP Items\Resource Generator",
     "utility-services": r".CAMP Items\Services",
@@ -62,6 +63,10 @@ def local_folder(rel):
     if folder.startswith("guide-images/pets/world-pets/"):     # cats, dogs, radhogs, deathclaws
         return r".Pets\CAMP Pets\Pets" + "\\" + folder.rsplit("/", 1)[1].title()
     if rel.startswith(CAMP):
+        # Two pages share one server folder; on the PC each page has its own.
+        name = rel.rsplit("/", 1)[-1]
+        if folder == CAMP + "buff-stations" and "instrument" in name:
+            return r".CAMP Items\utility instruments"
         return LOCAL.get(folder[len(CAMP):], "")
     if folder.startswith("season_images/"):
         return r".Season Images\(that season)"
