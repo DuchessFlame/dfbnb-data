@@ -118,6 +118,20 @@ jobs:
       - name: Clear dist for a clean PTS build
         run: rm -rf dist && mkdir -p dist
 
+      # 21 Dec 2026 (Nerditbabe: PTS toggle lost the Fortune Teller Machine on Player Buffs
+      # and 3 letter sets on Letters & Numbers). The builders that pick hosted art
+      # (Titles, Camp Items, Allies/Pets/Weather, Buff Stations, Build Menu, Displays,
+      # Letters & Numbers) read dist/atom_shop.json, dist/bundles.json and
+      # dist/season_images/ to find pictures already on the server. "Clear dist" wiped
+      # them, so PTS fell back to guessed paths that 404. Pictures live on the same
+      # server for both channels, so restore the committed live copies here.
+      # season_images is removed again before the relocate step so it never lands in dist/pts.
+      - name: Seed hosted-art indexes from the committed live copies
+        run: |
+          git show HEAD:dist/atom_shop.json > dist/atom_shop.json || echo "::warning::no dist/atom_shop.json in HEAD"
+          git show HEAD:dist/bundles.json > dist/bundles.json || echo "::warning::no dist/bundles.json in HEAD"
+          git checkout HEAD -- dist/season_images || echo "::warning::no dist/season_images in HEAD"
+
       # ===== DROP RATES (must run before titles, events) =====
       - name: Build Drop Rates JSON
         run: python src/build_drop_rates.py
@@ -1888,6 +1902,9 @@ jobs:
         run: python src/verify_camp_items_json.py --dist dist --allow-missing
 
       # --- RELOCATE TO dist/pts AND COMMIT (PTS channel) ---
+      - name: Drop the seeded season_images index before relocating
+        run: rm -rf dist/season_images
+
       - name: Relocate build output into dist/pts
         shell: bash
         run: |

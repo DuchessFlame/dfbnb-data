@@ -1,27 +1,40 @@
-name: Check CAMP Pictures (missing uploads)
+name: Check Pictures (whole site, live + PTS)
 
-# Points the CAMP pages at newly uploaded pictures, then lists every picture a
-# CAMP page wants that is not on the server, with the Guides and Stuff folder and
-# the FileZilla folder for each (src/check_camp_pictures.py).
-# Report: dist/reports/camp_pictures_check.json
+# The ONE picture check for the site (Kat, 21 Dec 2026: "we have 3 scripts that
+# all kind of do the same thing"). Two parts:
+#   1. src/check_camp_pictures.py - every picture every built page points at, live
+#      AND PTS, against data/server_listing.tsv. CAMP pages also get the item-level
+#      check (no picture set, house photos, Guides and Stuff folder for each).
+#      Report: dist/reports/camp_pictures_check.json
+#   2. tools/check_season_pages.cjs - renders every Scoreboard / Upcoming Rewards
+#      page with the live page scripts (pictures only the page script builds) and
+#      tests the Search Guide highlight. Report: dist/reports/season_pages_check.json
+#      (was its own workflow, check-season-pages.yml, merged in here.)
 #
-# Goes red (and GitHub emails Kat) when a live page is missing a picture that
-# wasn't missing last time. PTS-only gaps are listed as early warning.
-# (Duchess, 20 Dec 2026 - 168 missing pictures were only found by hand.)
+# Goes red (and GitHub emails Kat) when a picture goes missing that wasn't missing
+# last time - on a live page, or on a PTS page where the live page has the picture -
+# or a season page won't render, or its search highlight breaks. Already-known
+# gaps and new PTS-only items with no art yet stay listed without failing.
+# Check Title Art (check-title-art.yml) stays separate: it rebuilds the title
+# picture index, it isn't a checker.
 #
-# Runs after every server list push, after every patch / PTS build, and by hand.
+# Runs after every patch / PTS build, every day, after every server list push,
+# and by hand.
 
 on:
   workflow_dispatch: {}
   workflow_run:
     workflows: ["DFBNB Patch Build", "DFBNB PTS Build"]
     types: [completed]
+  schedule:
+    - cron: "43 21 * * *"   # once a day
   push:
     branches: [main]
     paths:
       - "data/server_listing.tsv"
       - "data/camp/no_picture.json"
       - "src/check_camp_pictures.py"
+      - "tools/check_season_pages.cjs"
       - ".github/workflows/check-camp-pictures.yml"
 
 permissions:
@@ -34,7 +47,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -52,10 +65,26 @@ jobs:
           python src/camp_plan_routes.py --dist dist
           python src/camp_plan_routes.py --dist dist/pts
 
-      - name: List missing pictures
+      - name: List missing pictures (whole site, live + PTS)
         id: check
         continue-on-error: true
         run: python src/check_camp_pictures.py
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install jsdom
+        run: npm install --no-save --no-package-lock jsdom@24
+
+      - name: Render every season page (pictures + search highlight)
+        id: seasons
+        continue-on-error: true
+        run: |
+          mkdir -p dist/reports
+          git show HEAD:dist/reports/season_pages_check.json > /tmp/baseline.json 2>/dev/null || echo '{}' > /tmp/baseline.json
+          node tools/check_season_pages.cjs --baseline /tmp/baseline.json
 
       - name: Commit
         shell: bash
@@ -63,17 +92,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add dist
-          if git diff --cached --quiet; then
+          if git diff --cached -I '"generated":' --quiet; then
             echo "No changes."
             exit 0
           fi
-          git commit -m "CAMP pictures check"
+          git commit -m "Pictures check"
           git fetch origin main
           git pull --rebase origin main
           git push origin main
 
-      - name: Fail if a picture is newly missing
-        if: steps.check.outcome == 'failure'
+      - name: Fail if something new broke
+        if: steps.check.outcome == 'failure' || steps.seasons.outcome == 'failure'
         run: |
-          echo "::error::New CAMP pictures are missing from the server. Open the 'List missing pictures' step for the folders."
+          echo "::error::A picture is newly missing (live, or PTS where live has it), or a season page broke. Open 'List missing pictures' / 'Render every season page' for the folders and details."
           exit 1

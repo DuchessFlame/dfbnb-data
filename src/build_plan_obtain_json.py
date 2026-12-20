@@ -91,6 +91,7 @@ import plan_activity_regions  # an activity only gives the regional plans of whe
 import plan_learn_routes    # quest-taught recipes, quest items, unused/duplicate plans (see module)
 import plan_conditions      # drop conditions per source (LVLI entry CTDAs)
 import plan_display_names   # row titles: model-first weapon paint names
+import plan_materials       # crafting components per recipe (COBJ FVPA)
 import plan_recipe_rows     # rows for recipes that have no plan book at all
 import plan_images           # row art: published images first, staged files second
 import add_weapon_groups    # weapon page grouping: weapon -> Mods / Skins
@@ -2493,6 +2494,12 @@ def main(argv=None):
     if not args.offset and not args.limit and not args.only:
         print("[plan-obtain] row titles:")
         plan_display_names.report(plan_display_names.attach(items, TSV, newest))
+
+    # Crafting components for the Crafting Requirements sub-expand
+    # (plan_materials). Reads the row's COBJ FVPA; runs on the finished roster.
+    if not args.offset and not args.limit and not args.only:
+        print("[plan-obtain] crafting requirements:")
+        plan_materials.report(plan_materials.attach(items, TSV))
 
     out = {
         "version": 1,
