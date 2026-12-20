@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T23:05:17.676513Z",
-  "source": "FISH_Export_PTS_2026-11-14_0956.tsv",
+  "generated": "2026-12-20T13:44:20.894926Z",
+  "source": "FISH_Export_PTS_2026-12-18_0540.tsv",
   "seasonRule": {
     "rolloverDates": [
       {
@@ -380,7 +380,7 @@
             {
               "name": "Fish Sauce",
               "station": "",
-              "effect": "",
+              "effect": "+5 AP On Kill for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -684,7 +684,7 @@
           ],
           "recipes": [
             {
-              "name": "Spring Filet",
+              "name": "Spring Fish Cube",
               "station": "",
               "effect": "",
               "ingredients": [
@@ -693,10 +693,67 @@
                   "qty": 1
                 }
               ]
+            },
+            {
+              "name": "Piercing Poke Bowl",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Carrot",
+                  "qty": 1
+                },
+                {
+                  "item": "Pepper",
+                  "qty": 1
+                },
+                {
+                  "item": "Silt Bean",
+                  "qty": 2
+                },
+                {
+                  "item": "Spring Fish Cube",
+                  "qty": 1
+                }
+              ]
+            },
+            {
+              "name": "Candied Comrade",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Wood",
+                  "qty": 1
+                },
+                {
+                  "item": "Sugar",
+                  "qty": 2
+                },
+                {
+                  "item": "Honey",
+                  "qty": 2
+                },
+                {
+                  "item": "Spring Fish Cube",
+                  "qty": 5
+                }
+              ]
             }
           ],
           "challenges": {
-            "lifetime": [],
+            "lifetime": [
+              {
+                "name": "Catch A Spring Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              },
+              {
+                "name": "Catch Spring Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              }
+            ],
             "daily": [
               {
                 "name": "Epic - Catch a Fish",
@@ -2298,7 +2355,7 @@
             {
               "name": "Fish Sauce",
               "station": "",
-              "effect": "",
+              "effect": "+5 AP On Kill for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -2350,6 +2407,169 @@
               },
               {
                 "name": "Catch a Fish in the Forest Region",
+                "reward": "Score"
+              }
+            ],
+            "weekly": [
+              {
+                "name": "Epic - Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish while it is Raining",
+                "reward": "Score"
+              }
+            ]
+          },
+          "weather": [
+            "Clear",
+            "Rain",
+            "Rad Storm",
+            "Sandstorm"
+          ],
+          "bait": [
+            "Basic",
+            "Improved",
+            "Superior"
+          ]
+        },
+        {
+          "id": "00983D4F",
+          "edid": "SeasonalFish_Fish_LocalLegend_Comrade",
+          "name": "Crimson Comrade",
+          "size": "Large",
+          "region": "Skyline Valley",
+          "image": null,
+          "value": 50,
+          "fishBits": 5,
+          "legendary": true,
+          "splash": "WaterSplash_ExtraLarge_Glowing",
+          "stats": {
+            "startProgress": 0.35,
+            "drawInSpeed": 0.05,
+            "escapeSpeed": 0.5,
+            "maxStamina": 10,
+            "minStamina": 7,
+            "maxJumpDelay": 2.5,
+            "minJumpDelay": 2.0,
+            "jumpSpeed": 125,
+            "maxJumpDistance": 120,
+            "minJumpDistance": 50,
+            "minInitialAngle": 75,
+            "maxInitialAngle": 150
+          },
+          "keywords": [
+            {
+              "id": "007ABE89",
+              "name": "Fishing_FishSize_Large"
+            },
+            {
+              "id": "007ABE8A",
+              "name": "ObjectTypeFish"
+            },
+            {
+              "id": "007BC5E8",
+              "name": "Fishing_FishType_SkylineValley"
+            },
+            {
+              "id": "00804F7E",
+              "name": "Fishing_FishType_LocalLegend"
+            },
+            {
+              "id": "008B3D5F",
+              "name": "Fishing_FishType_Seasonal_Spring"
+            }
+          ],
+          "recipes": [
+            {
+              "name": "Spring Fish Cube",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Crimson Comrade",
+                  "qty": 1
+                }
+              ]
+            },
+            {
+              "name": "Piercing Poke Bowl",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Carrot",
+                  "qty": 1
+                },
+                {
+                  "item": "Pepper",
+                  "qty": 1
+                },
+                {
+                  "item": "Silt Bean",
+                  "qty": 2
+                },
+                {
+                  "item": "Spring Fish Cube",
+                  "qty": 1
+                }
+              ]
+            },
+            {
+              "name": "Candied Comrade",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Wood",
+                  "qty": 1
+                },
+                {
+                  "item": "Sugar",
+                  "qty": 2
+                },
+                {
+                  "item": "Honey",
+                  "qty": 2
+                },
+                {
+                  "item": "Spring Fish Cube",
+                  "qty": 5
+                }
+              ]
+            }
+          ],
+          "challenges": {
+            "lifetime": [
+              {
+                "name": "Catch Spring Seasonal Local Legend: \"Crimson Comrade\"",
+                "reward": "Recipe: Candied Comrade",
+                "note": "Counts toward: Catch Fish From Every Season"
+              }
+            ],
+            "daily": [
+              {
+                "name": "Epic - Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish while Intoxicated",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Epic - Catch a Fish while not intoxicated",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish in the Skyline Valley Region",
                 "reward": "Score"
               }
             ],
@@ -9365,7 +9585,7 @@
             {
               "name": "Fish Sauce",
               "station": "",
-              "effect": "",
+              "effect": "+5 AP On Kill for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -9669,7 +9889,7 @@
           ],
           "recipes": [
             {
-              "name": "Spring Filet",
+              "name": "Spring Fish Cube",
               "station": "",
               "effect": "",
               "ingredients": [
@@ -9678,10 +9898,67 @@
                   "qty": 1
                 }
               ]
+            },
+            {
+              "name": "Piercing Poke Bowl",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Carrot",
+                  "qty": 1
+                },
+                {
+                  "item": "Pepper",
+                  "qty": 1
+                },
+                {
+                  "item": "Silt Bean",
+                  "qty": 2
+                },
+                {
+                  "item": "Spring Fish Cube",
+                  "qty": 1
+                }
+              ]
+            },
+            {
+              "name": "Candied Comrade",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Wood",
+                  "qty": 1
+                },
+                {
+                  "item": "Sugar",
+                  "qty": 2
+                },
+                {
+                  "item": "Honey",
+                  "qty": 2
+                },
+                {
+                  "item": "Spring Fish Cube",
+                  "qty": 5
+                }
+              ]
             }
           ],
           "challenges": {
-            "lifetime": [],
+            "lifetime": [
+              {
+                "name": "Catch A Spring Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              },
+              {
+                "name": "Catch Spring Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              }
+            ],
             "daily": [
               {
                 "name": "Epic - Catch a Fish",

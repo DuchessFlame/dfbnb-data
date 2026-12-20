@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-20T01:16:23.894200+00:00",
+  "generated": "2026-12-20T13:45:01.851572+00:00",
   "isPts": true,
   "seasons": [
     {
@@ -169,7 +169,7 @@
       ],
       "recipes": [
         {
-          "name": "Spring Filet",
+          "name": "Spring Fish Cube",
           "effect": "",
           "ingredients": [
             {
@@ -177,9 +177,168 @@
               "qty": 1
             }
           ]
+        },
+        {
+          "name": "Piercing Poke Bowl",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Carrot",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Silt Bean",
+              "qty": 2
+            },
+            {
+              "item": "Spring Fish Cube",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Candied Comrade",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 1
+            },
+            {
+              "item": "Sugar",
+              "qty": 2
+            },
+            {
+              "item": "Honey",
+              "qty": 2
+            },
+            {
+              "item": "Spring Fish Cube",
+              "qty": 5
+            }
+          ]
         }
       ],
       "challenges": [
+        {
+          "name": "Catch A Spring Seasonal Fish",
+          "required": 1,
+          "reward": "Title: Meadow",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch Spring Seasonal Fish",
+          "required": 15,
+          "reward": "Title: Blooming",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch Fish From Every Season",
+          "required": 4,
+          "reward": "Title: Seasoned",
+          "note": "Step: Any Spring Fish"
+        }
+      ]
+    },
+    {
+      "id": "00983D4F",
+      "edid": "SeasonalFish_Fish_LocalLegend_Comrade",
+      "name": "Crimson Comrade",
+      "season": "spring",
+      "isLocalLegend": true,
+      "size": "Large",
+      "value": 50,
+      "fishBits": 5,
+      "location": "Camp Liberty",
+      "regions": [
+        "Skyline Valley"
+      ],
+      "image": "",
+      "pictures": [],
+      "weather": [
+        "Clear",
+        "Rain",
+        "Rad Storm",
+        "Sandstorm"
+      ],
+      "bait": [
+        "Basic",
+        "Improved",
+        "Superior"
+      ],
+      "recipes": [
+        {
+          "name": "Spring Fish Cube",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Crimson Comrade",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Piercing Poke Bowl",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Carrot",
+              "qty": 1
+            },
+            {
+              "item": "Pepper",
+              "qty": 1
+            },
+            {
+              "item": "Silt Bean",
+              "qty": 2
+            },
+            {
+              "item": "Spring Fish Cube",
+              "qty": 1
+            }
+          ]
+        },
+        {
+          "name": "Candied Comrade",
+          "effect": "",
+          "ingredients": [
+            {
+              "item": "Wood",
+              "qty": 1
+            },
+            {
+              "item": "Sugar",
+              "qty": 2
+            },
+            {
+              "item": "Honey",
+              "qty": 2
+            },
+            {
+              "item": "Spring Fish Cube",
+              "qty": 5
+            }
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "name": "Catch Spring Seasonal Local Legend: \"Crimson Comrade\"",
+          "required": 1,
+          "reward": "Recipe: Candied Comrade",
+          "note": "Counts toward: Catch Fish From Every Season"
+        },
+        {
+          "name": "Catch Any Local Legend",
+          "required": 1,
+          "reward": "Plan: Fishing Display Plaque; Title: Cove",
+          "note": ""
+        },
         {
           "name": "Catch Fish From Every Season",
           "required": 4,
@@ -731,7 +890,7 @@
         },
         {
           "name": "Fish Sauce",
-          "effect": "",
+          "effect": "+5 AP On Kill for 60 min",
           "ingredients": [
             {
               "item": "Boiled Water",
@@ -838,7 +997,7 @@
         },
         {
           "name": "Fish Sauce",
-          "effect": "",
+          "effect": "+5 AP On Kill for 60 min",
           "ingredients": [
             {
               "item": "Boiled Water",
