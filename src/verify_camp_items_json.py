@@ -366,6 +366,26 @@ def check_plan_routes(dist: Path) -> list[str]:
     return problems
 
 
+def check_scoreboard_rows(dist: Path) -> list[str]:
+    """A season item always shows its Scoreboard in How to Obtain, also when a
+    gold vendor sells the plan too (20 Dec 2026: seven collectrons showed only
+    Gold Bullion)."""
+    problems = []
+    for name in sorted(CONTRACT):
+        try:
+            items = json.loads((dist / name).read_text(encoding="utf-8")).get("items", [])
+        except (OSError, ValueError, AttributeError):
+            continue
+        for it in items:
+            routes = {r.get("route"): r for r in it.get("obtainRoutes") or []}
+            if (it.get("seasonNumber") and "Scoreboard" in routes
+                    and not routes["Scoreboard"].get("populated")
+                    and not it.get("cutContent")):
+                problems.append(f"{name}: {it.get('displayName')} is a Season "
+                                f"{it['seasonNumber']} item with no Scoreboard source")
+    return problems
+
+
 def check_ally_romance(dist: Path) -> list[str]:
     """How to Romance (16 Dec 2026): every romanceable ally has steps and a
     benefit, and every quoted line still exists in its dialogue export.
@@ -437,6 +457,12 @@ def main() -> int:
         all_problems.extend(rm)
     else:
         print("  OK   allies.json How to Romance (steps, benefit, every quoted line in the dialogue)")
+
+    sb = check_scoreboard_rows(dist)
+    if sb:
+        all_problems.extend(sb)
+    else:
+        print("  OK   every season item shows its Scoreboard source")
 
     pr = check_plan_routes(dist)
     if pr:

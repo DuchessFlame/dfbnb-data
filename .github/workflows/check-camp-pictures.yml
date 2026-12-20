@@ -1,0 +1,79 @@
+name: Check CAMP Pictures (missing uploads)
+
+# Points the CAMP pages at newly uploaded pictures, then lists every picture a
+# CAMP page wants that is not on the server, with the Guides and Stuff folder and
+# the FileZilla folder for each (src/check_camp_pictures.py).
+# Report: dist/reports/camp_pictures_check.json
+#
+# Goes red (and GitHub emails Kat) when a live page is missing a picture that
+# wasn't missing last time. PTS-only gaps are listed as early warning.
+# (Duchess, 20 Dec 2026 - 168 missing pictures were only found by hand.)
+#
+# Runs after every server list push, after every patch / PTS build, and by hand.
+
+on:
+  workflow_dispatch: {}
+  workflow_run:
+    workflows: ["DFBNB Patch Build", "DFBNB PTS Build"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "data/server_listing.tsv"
+      - "data/camp/no_picture.json"
+      - "src/check_camp_pictures.py"
+      - ".github/workflows/check-camp-pictures.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dist-main
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Point the pages at newly uploaded pictures
+        run: |
+          python src/camp_plan_routes.py --dist dist
+          python src/camp_plan_routes.py --dist dist/pts
+
+      - name: List missing pictures
+        id: check
+        continue-on-error: true
+        run: python src/check_camp_pictures.py
+
+      - name: Commit
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "CAMP pictures check"
+          git fetch origin main
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Fail if a picture is newly missing
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "::error::New CAMP pictures are missing from the server. Open the 'List missing pictures' step for the folders."
+          exit 1

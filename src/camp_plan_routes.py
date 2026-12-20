@@ -95,6 +95,7 @@ class _Index:
                 continue
             self.by_name.setdefault(_norm_plan_name(p.get("name")), p)
         self.ltb = self._load_ltb(dist_dir)
+        self.shop = self._load_shop(dist_dir)
 
     _COBJ = {}
 
@@ -117,6 +118,25 @@ class _Index:
                 out = {}
             cls._COBJ[ch] = out
         return cls._COBJ[ch]
+
+    @staticmethod
+    def _load_shop(dist_dir):
+        """{ENTM FormID: line} for everything on the Atom Shop request list
+        (dist/atom_shop.json "items"): sold alone, or only inside a bundle."""
+        out = {}
+        try:
+            rows = json.load(open(dist_dir / "atom_shop.json", encoding="utf-8")).get("items") or []
+        except Exception:
+            return out
+        for r in rows:
+            for b in r.get("bundleItems") or []:
+                if _fid(b.get("formId")):
+                    out.setdefault(_fid(b.get("formId")),
+                                   "Can be purchased with certain bundles from the Atom Shop.")
+        for r in rows:
+            if not r.get("isBundle") and _fid(r.get("formId")):
+                out[_fid(r.get("formId"))] = "Purchase from the Atom Shop."
+        return out
 
     @staticmethod
     def _load_ltb(dist_dir):
@@ -268,6 +288,18 @@ def enrich(items, dist_dir=None, page=""):
                 atx.update(populated=False, lines=[], tradeable=None, dropRate=None)
             changes.append(f"{page}: {it.get('displayName')} -> Limited Time Bundle")
 
+        # 1b - Scoreboard pieces the Atom Shop sells later (F.E.T.C.H. is on
+        # Bethesda's items-available-to-request list). Duchess, 20 Dec 2026.
+        atx = by.get("Atom Shop")
+        if (atx is not None and not atx.get("populated")
+                and not (lr or {}).get("populated")
+                and not (it.get("cutContent") or it.get("cut")
+                         or it.get("status") in ("cut", "unreleased"))):
+            line = idx.shop.get(_fid(it.get("entmFormId")))
+            if line:
+                atx.update(populated=True, lines=[line], tradeable=False, dropRate="N/A")
+                changes.append(f"{page}: {it.get('displayName')} -> Atom Shop")
+
         # 2 - resolved plan routes. Never for an item the page already calls
         # cut / not released: a plan source there contradicts the page, and the
         # contradiction is Duchess's call, not this step's.
@@ -314,8 +346,10 @@ def apply_pages(dist_dir, names):
         items = data.get("items") if isinstance(data, dict) else None
         if not isinstance(items, list):
             continue
+        before = json.dumps(items)
         changes = enrich(items, dist_dir, name)
-        if changes:
+        # A newly matched picture is not in `changes` but still has to be saved.
+        if json.dumps(items) != before:
             f.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
             print(f"  {name}: {len(changes)} filled")
             total += len(changes)

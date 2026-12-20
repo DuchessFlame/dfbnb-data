@@ -322,7 +322,7 @@ def ltb_how_for(entm_id):
 
 def simple_obtain_routes(season_num=None, gold_block="", atom_shop=False,
                          tradeable=None, quest_lines=None, fallout1st=False,
-                         entm_id=""):
+                         entm_id="", atom_how=""):
     """Build the How to Obtain route array for the simpler camp item types
     (pets / pet furniture / pet apparel / cryos / fridges / allies) from the
     same signals their howToObtain string is built from.
@@ -347,7 +347,8 @@ def simple_obtain_routes(season_num=None, gold_block="", atom_shop=False,
     if _ltb:
         populated["Limited Time Bundle"] = ([_ltb], tradeable, "N/A")
     elif atom_shop:
-        populated["Atom Shop"] = ([ATX_F1_HOW if fallout1st else ATX_HOW], tradeable, "N/A")
+        populated["Atom Shop"] = (
+            [atom_how or (ATX_F1_HOW if fallout1st else ATX_HOW)], tradeable, "N/A")
     if quest_lines:
         # Quest unlocks bind to the character, so the route is never tradeable.
         populated["Quests"] = (list(quest_lines), False, "N/A")
@@ -4006,6 +4007,33 @@ PET_FURNITURE_ENTM_IDS = sorted({
 PET_FURNITURE_ANIMAL = _CFG_PETS["pet_furniture_animal"]
 
 
+def _placeholder_pet_furniture():
+    """ENTM FormIDs of pet furniture Bethesda never finished: the placed FURN
+    uses the same model as an older pet furniture item AND no store picture has
+    ever been uploaded for it (Knick Knack Table is built with the Cat Tree's
+    model and the game has no picture of it). The picture test keeps a real
+    recolour, which also shares a model, on the page. Placeholders go to Cut
+    Content and come back by themselves once the item is finished (Duchess,
+    20 Dec 2026)."""
+    path = tsv_source.newest("STATNAMES_Export_*.tsv", required=False)
+    if not path:
+        return set()
+    by_model = {}
+    for r in load_tsv(path):
+        if (r.get("Sig") == "FURN" and r.get("Model")
+                and re.search(r"CAMPPets_(Idle)?Furniture", r.get("EDID", ""), re.I)
+                and not is_cut(r.get("EDID", ""))):
+            by_model.setdefault(r["Model"].replace("\\", "/").lower(), []).append(
+                (r["FormID"].upper(), r["EDID"]))
+    copies = {re.sub(r"^.*_", "", ed).lower()
+              for rows in by_model.values() if len(rows) > 1
+              for _, ed in sorted(rows)[1:]}
+    return {e["FormID"] for e in entm_rows
+            if e.get("FormID") in PET_FURNITURE_ENTM_IDS
+            and _server_key(os.path.splitext(e.get("ETDI", ""))[0]) not in SERVER_FILES
+            and re.sub(r"^.*_", "", e.get("EDID", "")).lower() in copies}
+
+
 # ---------------------------------------------------------------------------
 # PET DETAILS (CAMP Pets page "Pet Details" sub-expand)
 # ---------------------------------------------------------------------------
@@ -4421,6 +4449,8 @@ PET_FURNITURE_FRAMES = {
     "atx_camp_camppets_dog_plotthound": 1,
     "atx_camp_camppets_cat_siamese": 1,
     "atx_camp_camppets_radhog_hampshire": 2,
+    "atx_camp_camppets_dog_husky": 2,
+    "atx_camp_camppets_dog_robopawfreestates": 1,
     "score_s27_camp_camppets_radhog_bloodhog": 1,
     "score_s27_camp_camppets_dog_vt_robopaw": 1,
     "score_s27_camp_camppets_cat_vt_robopaw": 2,
@@ -4493,6 +4523,9 @@ def build_pets():
             if is_fallout1st(furn, entm):
                 source = "Fallout 1st"
             how    = ATX_F1_HOW if source == "Fallout 1st" else ATX_HOW
+            # A limited-time free offer is server-side, so it can't be read from
+            # the files: data/camp/pets.json "atom_shop_override".
+            how    = _CFG_PETS.get("atom_shop_override", {}).get(entm_id) or how
 
         # Build Information + Crafting Requirements. Limits come from the
         # CAMPPets_WorkshopCount / _CAMP globals (1 pet per camp and per
@@ -4525,7 +4558,8 @@ def build_pets():
                                  atom_shop=(season_num is None),
                                  tradeable=False,
                                  fallout1st=(source == "Fallout 1st"),
-                                 entm_id=entm_id),
+                                 entm_id=entm_id,
+                                 atom_how=_CFG_PETS.get("atom_shop_override", {}).get(entm_id, "")),
             "imageUrl":      pet_img,
             "homeImageUrl":  home_img,
             "imageCarousel": carousel,
@@ -4580,6 +4614,7 @@ def pet_build_list_free(*form_ids) -> bool:
 
 def build_pet_furniture():
     items = []
+    placeholders = _placeholder_pet_furniture()
     for entm_id in PET_FURNITURE_ENTM_IDS:
         entm = entm_by_id.get(entm_id, {})
         if not entm:
@@ -4638,8 +4673,10 @@ def build_pet_furniture():
             "buildInfo":     "",
             "craftingRequirements": (pet_build_list_craft(entm_id)
                                      or craft_array_for(entm_id, edid_hint=edid)),
-            "cutContent":    is_cut(edid),
+            "cutContent":    is_cut(edid) or entm_id in placeholders,
         })
+        if entm_id in placeholders:
+            print(f"  [cut] pet furniture {display}: still on another item's model, kept off the page")
 
     items.sort(key=lambda x: x["displayName"])
     return {"items": items}
@@ -5167,9 +5204,16 @@ def build_fridges_cryos():
                       if spoil == 0 else
                       f"Food and drink stored inside spoil at {_fc_pct(spoil * 100)} of the normal rate.")
         else:
+            # Worded as SPEED: "reduces spoilage by 50%" read as if food spoils
+            # to 50% and then stops (Duchess, 20 Dec 2026).
             reduction = -spoil * 100
-            spoilage = _fc_pct(reduction)
-            output = f"Reduces the spoilage rate of food and drink stored inside by {_fc_pct(reduction)}."
+            rate = 1 + spoil
+            spoilage = f"{_fc_pct(reduction)} slower"
+            times = f"{1 / rate:.2f}".rstrip("0").rstrip(".") if rate > 0 else ""
+            speed = "half the normal speed" if rate == 0.5 else f"{_fc_pct(rate * 100)} of the normal speed"
+            lasts = "twice as long" if times == "2" else f"{times} times as long"
+            output = (f"Slows spoilage. Food and drink stored inside spoil at {speed}, "
+                      f"so they last {lasts}.")
 
         # --- build information ----------------------------------------------
         wc = _FC_WC_BY_COBJ.get(recipe_fid, {})

@@ -436,9 +436,10 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
     obtain = C.resolve_obtain(entm_edid if e else (o["edid"] if o["premium"] else ""), book)
     if not e and not o["premium"] and book.get("planName"):
         obtain["display"] = "Craftable at a C.A.M.P. after learning {}.".format(book["planName"])
-    # Server folder per page: Producers -> resource-producers, Services ->
+    # Server folder per page: Producers + Water -> resource-generators, Services ->
     # utility-services (Kat's FileZilla folders, 17 Dec 2026).
-    folder = {"producers": "resource-producers", "services": "utility-services"}.get(page, page)
+    folder = {"producers": "resource-generators", "water": "resource-generators",
+              "services": "utility-services"}.get(page, page)
     C.IMAGE_SETS.setdefault("camp-items-" + folder, {
         "base": IMG_BASE.format(folder), "ext": ".avif", "main_from": "etdi"})
     info, out_rows, production, notes, bucket = output_for(D, o, name)

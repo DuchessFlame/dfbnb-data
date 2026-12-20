@@ -307,6 +307,12 @@ def _tsv_date_key(path):
 def _find_latest_tsv(tsv_root, glob_pattern):
     import glob as globmod
     hits = globmod.glob(os.path.join(tsv_root, glob_pattern), recursive=True)
+    # "**" also walks into tsv/pts/. A PTS export newer than the live one (18 Dec
+    # 2026) would put PTS-only items on the live pages, so a live root never
+    # reads that folder. The PTS build normalises its exports into tsv/ first.
+    if "pts" not in os.path.normpath(tsv_root).split(os.sep):
+        hits = [h for h in hits
+                if "pts" not in os.path.relpath(h, tsv_root).split(os.sep)[:-1]]
     if not hits: return None
     return sorted(hits, key=_tsv_date_key, reverse=True)[0]
 
@@ -655,18 +661,20 @@ def resolve_obtain(entm_edid, book_data):
     if season:
         theme = _SEASON_THEMES.get(season, "")
         sb_label = "{} Scoreboard (Season {})".format(theme, season) if theme else "Season {} Scoreboard".format(season)
+        # The Scoreboard is always a source of a SCORE_S item, also when a gold
+        # vendor sells its plan too: seven collectrons showed only the Gold
+        # Bullion row (Duchess, 20 Dec 2026). S<=15 claim, S>=16 tickets. A
+        # theme that opens with "A"/"An" takes no "the".
+        art = "" if re.match(r"an?\s", sb_label, re.IGNORECASE) else "the "
+        result["scoreboardLine"] = "{} {}{}".format(
+            "Claim from" if season <= 15 else "Purchase with tickets from", art, sb_label)
         if result["goldBullionPrice"] and result["vendor"]:
             result.update(method="gold", badge="gold",
                 display="Purchase from {} for {} Gold Bullion. Requires unlocking the {}.".format(
                     result["vendor"], result["goldBullionPrice"], sb_label))
         else:
-            # Camp-item-expands skill: S≤15 "Claim from", S≥16 "Purchase with tickets from"
-            if season <= 15:
-                result.update(method="scoreboard", badge="scoreboard",
-                    display="Claim from the {}".format(sb_label))
-            else:
-                result.update(method="scoreboard", badge="scoreboard",
-                    display="Purchase with tickets from the {}".format(sb_label))
+            result.update(method="scoreboard", badge="scoreboard",
+                display=result["scoreboardLine"])
         return result
     if (entm_edid or "").upper().startswith("ATX_"):
         result.update(method="atom", badge="atom", display="Purchase from the Atom Shop.")
@@ -699,10 +707,10 @@ def build_obtain_routes(obtain, book_data):
     routes = []
     for route_label in OBTAIN_ROUTE_ORDER:
         entry = {"route": route_label, "populated": False, "lines": [], "tradeable": None, "dropRate": None}
-        if route_label == "Scoreboard" and method == "scoreboard":
+        if route_label == "Scoreboard" and obtain.get("scoreboardLine"):
             entry["populated"] = True
-            entry["lines"] = [obtain.get("display", "")]
-            entry["tradeable"] = tradeable
+            entry["lines"] = [obtain["scoreboardLine"]]
+            entry["tradeable"] = False          # claimed rewards are bound
             entry["dropRate"] = "N/A"
         elif route_label == "Gold Bullion" and method == "gold":
             entry["populated"] = True
@@ -729,7 +737,7 @@ def build_obtain_routes(obtain, book_data):
         elif route_label == "Atom Shop" and method in ("atom", "f1"):
             entry["populated"] = True
             entry["lines"] = [obtain.get("display", "Can be purchased with certain bundles from the Atom Shop.")]
-            entry["tradeable"] = tradeable
+            entry["tradeable"] = False          # Atom Shop unlocks are bound
             entry["dropRate"] = "N/A"
         elif route_label == "Events & Activities" and method == "community":
             entry["populated"] = True
@@ -919,7 +927,7 @@ IMAGE_SETS = {
         "main_from": "etdi",
     },
     "camp-items-resource-producers": {
-        "base": "/wp-content/uploads/guide-images/camp-items/resource-producers",
+        "base": "/wp-content/uploads/guide-images/camp-items/resource-generators",
         "ext": ".avif",
         "main_from": "etdi",
     },
@@ -1121,7 +1129,30 @@ def build_collectron_entm_index(entm_rows):
 COLLECTRON_TOKEN_ALIASES = {
     "scrapall": "scavenger",   # ATX_Resource_Scrap_CollectronAll -> Scavenger
     "scrap":    "scavenger",
+    # ENTM ..._EvidenceCollectionAssistantCollectron_ECT: without this the page
+    # listed the station twice, once with no picture (20 Dec 2026).
+    "evidencecollectionassistant": "evidencecollectionassistantcollectronect",
 }
+
+def collectron_store_state(entm_row):
+    """Can a player have this collectron at all? Read off its own ENTM record.
+
+    "cut"        - zzz record, or nothing that builds or sells it references
+                   the entitlement (no build list, recipe or gold-vendor list):
+                   Free States and Copper, Dec 2026.
+    "unreleased" - on the build list, but the store record has no store
+                   category yet, so the Atom Shop cannot list it (FloraTron on
+                   live, Dec 2026; the PTS record already has one).
+    ""           - normal.
+    Every answer flips by itself when Bethesda finishes the record."""
+    if not entm_row: return ""
+    if starts_cut(clean_str(entm_row.get("EDID") or "")): return "cut"
+    refs = clean_str(entm_row.get("ReferencedBy") or "")
+    # A Scoreboard / gold item is tied to its recipe by a ..._COBJ_..._Condition
+    # record instead of sitting on a list itself.
+    if not re.search(r":(?:LVLI|COBJ)(?:\||$)|_COBJ_\w*:CNDF", refs): return "cut"
+    if not clean_str(entm_row.get("KEYWORDS") or ""): return "unreleased"
+    return ""
 
 # Generic words that carry no identity — stripped before tokenising.
 _GENERIC_TOKENS = {"atx", "score", "zzz", "entm", "camp", "utility", "resource",
@@ -1693,6 +1724,14 @@ def main():
             item["workshops"] = _workshop_names(grp, workshop_names)
             ws_items.append(item)      # public-workshop built-in, not a CAMP item
             continue
+        if is_col:
+            state = collectron_store_state(entm_row)
+            if state:
+                item["status"] = state
+                item["cutContent"] = state == "cut"
+                for r in item["obtainRoutes"]:
+                    r.update(populated=False, lines=[], tradeable=None, dropRate=None)
+                item["howToObtain"] = dict(item["howToObtain"], method="default", display="")
         (col_items if is_col else res_items).append(item)
     # Entitlement-only collectrons (no RESO): cut or unreleased, appended so the
     # page is a complete list rather than only what the RESO grouping found.

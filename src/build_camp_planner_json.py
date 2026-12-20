@@ -51,6 +51,21 @@ SKIP_CATS = {"History", "Favorites", "Quest", "Testing",   # empty or not real C
 DEAD = B.DEAD
 
 
+def _pages_cut(dist):
+    """ENTM FormIDs the CAMP pages keep off the site (unfinished or cut items,
+    e.g. the Knick Knack Table still on the Cat Tree's model, 20 Dec 2026)."""
+    out = set()
+    for name in ("pet-furniture", "pets", "collectrons", "fridges", "cryos"):
+        try:
+            rows = json.load(open(os.path.join(dist, name + ".json"), encoding="utf-8"))["items"]
+        except (OSError, ValueError, KeyError):
+            continue
+        out |= {str(r.get("entmFormId") or "").upper() for r in rows if r.get("cutContent")}
+    out.discard("")
+    return out
+
+
+
 def props(r):
     out = {}
     for i in range(1, 40):
@@ -129,6 +144,7 @@ def build(ch):
         print(f"[warn] gold vendor index: {ex}")
         GV = None
     nw = lambda pat, **kw: B.newest(pat, ch, **kw)
+    pages_cut = _pages_cut(D.dist)
     stat = {B.fid(r["FormID"]): r for r in B.rows(nw("STATNAMES_Export_*.tsv"))}
     if not stat or "BudgetMultiplier" not in next(iter(stat.values())):
         sys.exit("STATNAMES export missing or old - run: python tools/export_from_esm.py STATNAMES SNAPS")
@@ -190,6 +206,8 @@ def build(ch):
                     ents = D.entry_entm.get(of) or (D.cobj_entm.get(recipe) if len(objs) == 1 else [])
                     ents = [x for x in ents if x in D.entm and not DEAD.search(D.entm[x].get("EDID") or "")]
                     e = D.entm.get(ents[0]) if ents else None
+                    if ents and B.fid(ents[0]) in pages_cut:
+                        continue        # a CAMP page calls it cut / unfinished
                     name = (C.clean_str((e or {}).get("FULL") or "") or C.clean_str((s or {}).get("FULL") or "")
                             or o.get("full") or C.clean_str(cobj.get("CNAM_FULL") or ""))
                     if not name:
