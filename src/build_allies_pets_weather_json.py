@@ -458,7 +458,9 @@ def is_cut(edid):
 LEGACY_STOREFRONT = "/wp-content/uploads/storefront"
 CAMP_ITEMS_BASE   = "/wp-content/uploads/guide-images/camp-items"
 IMAGE_BASES = {
-    # CAMP Pets page split into three server folders (Kat made them 13 Nov 2026).
+    # The pets themselves share the World Pets folders, one per animal (Kat moved
+    # them 20 Dec 2026) - see pet_folder(). This base is only for a pet whose file
+    # name doesn't say which animal it is.
     "pets":              CAMP_ITEMS_BASE + "/camp-pets/pets",
     "pet-furniture":     CAMP_ITEMS_BASE + "/camp-pets/camp-pet-furniture",
     "pet-apparel":       CAMP_ITEMS_BASE + "/camp-pets/camp-pet-apparel",
@@ -504,6 +506,15 @@ def _server_key(stem):
 SERVER_FILES = _load_server_listing()
 
 
+WORLD_PETS_BASE = "/wp-content/uploads/guide-images/pets/world-pets"
+
+
+def pet_folder(name):
+    """atx_camp_camppets_cat_farm -> .../world-pets/cats ('' when no animal in it)."""
+    m = re.search(r"_camppets_(cat|dog|radhog|deathclaw)_", name)
+    return f"{WORLD_PETS_BASE}/{m.group(1)}s" if m else ""
+
+
 def storefront_img_url(ecil_val, folder=""):
     """
     Convert a .dds ECIL/ETDI image value to its published avif URL.
@@ -527,6 +538,8 @@ def storefront_img_url(ecil_val, folder=""):
         _sm = re.match(r"score_s0*(\d+)_", name)
         if _sm:
             return f"/wp-content/uploads/season_images/season-{_sm.group(1)}/{name}.avif"
+    if folder == "pets":
+        base = pet_folder(name) or base
     if base:
         # Ally art routes through the one asset rule: Scoreboard allies' frames
         # live in their season folder, Atom Shop allies' in camp-allies.

@@ -43,6 +43,7 @@ LOCAL = {
     "camp-pets/pets": r".Pets\CAMP Pets\Pets",
     "collectrons": r".CAMP Items\Collectrons",
     "dispensers": r".CAMP Items\Dispensers",
+    "food": r".CAMP Items\Food",
     "fridges-and-cryos": r".CAMP Items\Fridges and Cryos",
     "repair-bots": r".CAMP Items\Repair Bots",
     "resource-generators": r".CAMP Items\Resource Generator",
@@ -58,6 +59,8 @@ def server_files():
 
 def local_folder(rel):
     folder = rel.rsplit("/", 1)[0]
+    if folder.startswith("guide-images/pets/world-pets/"):     # cats, dogs, radhogs, deathclaws
+        return r".Pets\CAMP Pets\Pets" + "\\" + folder.rsplit("/", 1)[1].title()
     if rel.startswith(CAMP):
         return LOCAL.get(folder[len(CAMP):], "")
     if folder.startswith("season_images/"):

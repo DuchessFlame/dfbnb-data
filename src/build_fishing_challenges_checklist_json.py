@@ -40,9 +40,11 @@ REWARD PRIORITY (per challenge):
 Two modes:
   (default / live)  reads dist/            -> dist/fishing_challenges_checklist.json
   --pts             reads dist/pts/ twins  -> dist/pts/fishing_challenges_checklist.json
-                    (there is no PTS challenges base, so the challenge set is the
-                     live base; only the Big Fish quest metadata is read from the
-                     PTS twin.)
+                    The challenge set comes from dist/pts/challenges/challenges.json
+                    and the rewards from the newest tsv/pts/ exports. (Until 20 Dec
+                    2026 this mode used the LIVE challenges, from before a PTS
+                    challenges file existed, so every Patch Build wiped the PTS-only
+                    challenges that the PTS Build had just written.)
 
 Env overrides (used by the in-session sandbox verifier, ignored in CI):
   FCC_OUT       override the output file path
@@ -70,6 +72,10 @@ PTS = "--pts" in sys.argv
 
 # ------------------------------------------------------------------ helpers
 def newest(pattern):
+    if PTS:
+        hit = tsv_source.newest(pattern, channel="pts", required=False)
+        if hit:
+            return hit          # no PTS export of this type -> the live one below
     files = glob.glob(os.path.join(TSV_DIR, pattern))
     if not files:
         return None
@@ -137,6 +143,12 @@ def build_desc_lookup():
         files += glob.glob(os.path.join(TSV_DIR, pat))
     files = [f for f in files if not _DESC_SIDECAR_RE.search(f)]
     files.sort(key=tsv_source.export_key)   # newest last -> newest wins
+    if PTS:                                  # newest PTS export of each type on top
+        for rec in ("OMOD", "ALCH", "BOOK", "ENTM", "KEYM"):
+            pts = [f for f in glob.glob(os.path.join(TSV_DIR, "pts", rec + "_Export_*.tsv"))
+                   if not _DESC_SIDECAR_RE.search(f)]
+            if pts:
+                files.append(max(pts, key=tsv_source.export_key))
     for path in files:
         rows = read_tsv(path)
         if not rows or "DESC" not in rows[0]:
@@ -457,12 +469,16 @@ def build_plyt_titles():
 
 
 # ------------------------------------------------------------------ base items
-def load_base_items():
-    path = os.path.join(DIST_DIR, "challenges", "challenges.json")
-    data = load_json(path)
+def base_path(is_pts):
+    return os.path.join(DIST_DIR, "pts" if is_pts else "", "challenges", "challenges.json")
+
+
+def load_base_items(is_pts):
+    data = load_json(base_path(is_pts))
     if not data:
+        # Never fall back to the live list for PTS: that is the bug this replaced.
         raise SystemExit(
-            "[fishing-cc] dist/challenges/challenges.json not found. "
+            "[fishing-cc] " + os.path.relpath(base_path(is_pts), ROOT) + " not found. "
             "Run build_challenges_json_v3.py first."
         )
     try:
@@ -700,7 +716,7 @@ def build(is_pts):
                "fishing_challenges_checklist_rewards.json"), {}) or {}
     overlay = overlay_full.get("rewards", {})
     images = overlay_full.get("images", {})
-    base = load_base_items()
+    base = load_base_items(is_pts)
 
     big_fish_path = os.path.join(DIST_DIR, "pts" if is_pts else "",
                                  "fishing_big_fish.json")
@@ -719,9 +735,20 @@ def build(is_pts):
         gk = group_key_for(it)
         if not gk:
             continue
-        buckets[gk].append(make_item(it, gk, overlay, cobj, gmrw, images,
-                                     cobj_desc, gmrw_desc, guide_by_slug,
-                                     gmrw_ref, plyt))
+        def mk(row):
+            return make_item(row, gk, overlay, cobj, gmrw, images, cobj_desc,
+                             gmrw_desc, guide_by_slug, gmrw_ref, plyt)
+
+        item = mk(it)
+        # challenges.json v4 already nests a META's steps in `children`. They used to
+        # be loose rows that nest_metas() collected; left unread they were dropped,
+        # and every META in this feed had no steps (found 20 Dec 2026).
+        for sub in it.get("children") or []:
+            child = mk(sub)
+            child["is_sub"] = True
+            child["type_label"] = "Sub challenge"
+            item["children"].append(child)
+        buckets[gk].append(item)
 
     groups = []
     for gk in GROUP_ORDER:
@@ -750,7 +777,7 @@ def build(is_pts):
         "generated": datetime.now(timezone.utc).isoformat(),
         "isPts": is_pts,
         "source": {
-            "base": "dist/challenges/challenges.json",
+            "base": "dist/%schallenges/challenges.json" % ("pts/" if is_pts else ""),
             "gmrwTsv": os.path.basename(newest("GMRW_Export_*.tsv") or ""),
             "overlay": "src/fishing_challenges_checklist_rewards.json",
         },

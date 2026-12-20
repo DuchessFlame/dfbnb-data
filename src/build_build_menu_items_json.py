@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 build_build_menu_items_json.py - every CAMP Build Menu object that no other CAMP
-builder covers, for the Services / Water / Producers pages (Oct 2026).
+builder covers, for the Services / Water / Producers pages (Oct 2026), and the
+whole Resources > Food tab for the Food page (Dec 2026, food_items()).
 
 Walks the game's own Build Menu (workshop.json via WORKSHOP_Export) for the
 sections in SECTIONS, expands each recipe to the objects it places (a recipe's
@@ -72,6 +73,10 @@ SECTIONS = {
     "Resources_Water":     "water",
     "Resources_Producers": "producers",
 }
+# Resources > Food is built by food_items() below: one row per recipe (all of
+# it, nothing skipped as "covered"), with the plant's grow-back time and the
+# boosts that work on it (src/harvest_boosts.py).
+FOOD_SECTION = "Resources_Food"
 # Every CAMP dist JSON whose items are already covered by another builder.
 COVERED_FILES = ("buff-stations.json", "resource_producers.json", "collectrons.json",
                  "workshop_producers.json", "weather_stations.json", "repair-bots.json",
@@ -155,7 +160,10 @@ class Data:
                                "props": props, "vmad": r.get("VMAD_Scripts") or "",
                                "premium": "premium" in (r.get("XALG_Flags") or "").lower()}
         self.book = {fid(r["FormID"]): r for r in rows(newest("BOOK_Export_*.tsv", ch, exclude=["_Locations"]))}
-        glob_rows = list(rows(newest("GLOB_Export_*.tsv", ch)))
+        # Filled cells only: GLOB is thousands of Ref columns wide, and the blank
+        # ones alone took 1.5 GB.
+        glob_rows = [{k: v for k, v in r.items() if v or k == "EDID"}
+                     for r in rows(newest("GLOB_Export_*.tsv", ch))]
         self.glob_rows = glob_rows
         self.glob_index = C.build_index(glob_rows, "FormID")
         # Magic effects: description (<mag>), flags (bit 2 = detrimental) and
@@ -486,6 +494,138 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
     return item
 
 
+# ---------------------------------------------------------------- food
+def _minutes(hours):
+    m = round(hours * 60, 1)
+    return f"{m:g} min"
+
+
+def food_items(D, recipes):
+    """One item per Resources > Food recipe. What it gives, how fast it grows
+    back and which boosts work all come from the flora record it places:
+      flora -> its resource actor value (AVIF refs) -> RESO -> NAM4 interval GLOB.
+    Every crop carries the one "Food" value, so they share a single timer; each
+    pot plant has a value (and timer) of its own."""
+    import harvest_boosts
+    HB = harvest_boosts.Boosts(D.ch, animals=False)
+    cat = harvest_boosts.catalogue(HB)["plants"]
+    # actor value EDID -> the flora that carry it
+    av_flora = collections.defaultdict(set)
+    # Read by position: the Ref columns make this one thousands of cells wide.
+    with open(newest("AVIF_Export_*.tsv", D.ch, exclude=["_Refs"]), encoding="utf-8", errors="replace") as f:
+        ix = next(f).rstrip("\n").split("\t").index("EDID")
+        for ln in f:
+            c = ln.rstrip("\n").split("\t")
+            if len(c) > ix and c[ix].strip().upper() in D.reso_by_av:
+                av_flora[c[ix].strip()] |= {v[:8].upper() for v in c if v.endswith(":FLOR")}
+    # A crop with several looks is a form list of pack-ins, not a leveled list.
+    members = collections.defaultdict(list)
+    for r in rows(newest("FLST_Export_*_Entries.tsv", D.ch)):
+        members[fid(r["FLST_FormID"])].append(fid(r["Entry_FormID"]))
+    learn = {fid(r["COBJ_FormID"]): r.get("LRNM_LearnMethod") or ""
+             for r in rows(newest("COBJ2_Export_*.tsv", D.ch))}
+    plan_img = {}
+    try:
+        pm = json.load(open(os.path.join(REPO, "dist", "plan_master.json"), encoding="utf-8"))
+        for p in pm.get("items") or []:
+            c = ((p.get("cobj") or {}).get("formid") or "").upper()
+            if c and p.get("images"):
+                plan_img[c] = p["images"][0]
+    except OSError:
+        pass
+    pages = {u["name"]: u["url"] for u in HB.plants()[0] if u.get("url")}
+    out = []
+    for recipe in recipes:
+        cobj = D.cobj.get(recipe, {})
+        if not cobj or DEAD.search(cobj.get("COBJ_EDID") or ""):
+            continue
+        objs = leaves(D, fid(cobj.get("CNAM_FormID")), set())
+        objs = [x for of in objs for x in (members.get(of) or [of])]
+        flora = []
+        for of in objs:
+            if D.budget.is_pkin(of):
+                for p in D.budget.pkin[of]["pieces"]:
+                    if p["sig"] == "FLOR":
+                        flora.append(p["base"])
+                    elif p["sig"] == "LVLI":       # normal plant or its nuke-zone swap
+                        flora += [x for x in leaves(D, p["base"], set()) if x in HB.flora
+                                  and not harvest_boosts.NUKED.search(HB.flora[x]["edid"])]
+            elif of in HB.flora:
+                flora.append(of)
+        flora = [f for f in dict.fromkeys(flora) if f in HB.flora]
+        if not flora:
+            print(f"::warning::[food] {cobj.get('COBJ_EDID')} places no plant - skipped", file=sys.stderr)
+            continue
+        it = make_item(D, "food", recipe, objs[0], "")
+        if not it:
+            continue
+        name = it["displayName"]
+        parts = [p.split(":") for p in (cobj.get("FVPA") or "").split("|") if p]
+        if len(parts) == len(it["craftingRequirements"]):
+            for c, p in zip(it["craftingRequirements"], parts):
+                c["name"] = HB.by_edid.get(p[0]) or c["name"]
+        b = [HB.flora_boosts(f) for f in flora]
+        picked = b[0]["item_name"] or name
+        qtys = sorted({x["qty"] for x in b})
+        av = next((a for a in sorted(av_flora) if flora[0] in av_flora[a]), None)
+        reso = D.reso_by_av[av.upper()][0] if av else None
+        g = C.extract_glob_formid(C.clean_str(reso.get("NAM4_Interval") or "")) if reso else None
+        hours = C.glob_fltv(D.glob_index, g) if g else None
+        if not hours:
+            raise SystemExit(f"[food] no grow-back time found for {name} ({flora[0]}) - nothing written")
+        shared = len(av_flora[av]) > 1
+        it["formId"] = recipe if shared else fid(reso.get("FormID"))   # pots keep their old id, so ticks survive
+        it["intervalDisplay"] = ""
+        it["outputInfo"] = ""
+        give = f"{qtys[0]}" if len(qtys) == 1 else f"{qtys[0]} or {qtys[-1]}, depending on the size of the plant"
+        it["outputRows"] = [f"You Get: {picked}", f"Amount per Harvest: {give}"]
+        if shared:
+            it["outputRows"] += [f"Grows Back: One crop every {_minutes(hours)}",
+                                 f"Per Hour: About {round(1 / hours)}, shared by all your crops"]
+            it["outputNotes"] = ["Every crop in the Food tab runs off the same timer. Planting more gives you more "
+                                 "to pick at once. It doesn't make them grow back faster."]
+        else:
+            it["outputRows"] += [f"Grows Back: Every {_minutes(hours)}", f"Per Hour: {1 / hours:g}"]
+            it["outputNotes"] = ["This pot has its own timer. It doesn't share one with your crops."]
+        it["growBack"] = _minutes(hours)
+        # boosts: yes only when they work on every version the recipe places
+        works = {"backwoodsman_4": "bwn4", "gamma_tea": "gamma_tea", "turbo_fert": "turbo",
+                 "green_thumb": "green_thumb", "tune_up": "green_thumb", "verdant": "verdant"}
+        it["harvestBoosts"] = [{"name": c["name"], "type": c["type"], "effect": c["effect"],
+                                "works": all(x[works[c["key"]]] for x in b)} for c in cat]
+        on = {c["name"] for c in it["harvestBoosts"] if c["works"]}
+        adds = sum(n in on for n in ("Backwoodsman 4", "Gamma Green Tea", "Verdant Season"))
+        mult = 1
+        for k, n in (("green_thumb", "Green Thumb"), ("tune_up", "Sam's Tune-Up")):
+            if n in on:
+                mult *= int(HB.perk[k]["amount"])
+        it["harvestBest"] = {"base": qtys[-1], "total": (qtys[-1] * (1 + sum(
+            n in on for n in ("Backwoodsman 4", "Verdant Season"))) + ("Gamma Green Tea" in on)) * mult,
+            "adds": adds}
+        if "picked up" in learn.get(recipe, ""):
+            need = C.clean_str(cobj.get("GNAM_FULL") or "") or picked
+            it["obtainRoutes"].insert(0, {"route": "Picking It Up", "populated": True, "lines": [
+                f"Unlocks the first time you pick up {need}. There is no plan to learn."],
+                "tradeable": None, "dropRate": None})
+            it["noPlan"] = True         # so Crafting Requirements doesn't invent a "Plan: Corn"
+            it["howToObtain"]["display"] = f"Unlocks the first time you pick up {need}."
+        if not it.get("imageUrl"):
+            # Pots: their plan picture. Crops: renders named after the item in
+            # camp-items/food/ (local: .CAMP Items\\Food).
+            it["imageUrl"] = plan_img.get(recipe) or (
+                IMG_BASE.format("food") + "/" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".avif")
+        url = next((pages[n] for n in (name, name.replace(" Plant", ""), picked,
+                                       picked.replace("Wild ", "")) if n in pages), "")
+        if url:
+            it["guideUrl"], it["guideTitle"], it["guideKind"] = url, f"{name} farming", "guide"
+        it["bucket"] = "Crops" if shared else "Pot Plants"
+        it["technicalNotes"] += "".join(
+            f"\nFLOR EDID: {HB.flora[f]['edid']}\nFLOR FormID: {f}" for f in flora
+            if f != objs[0]) + (f"\nRESO EDID: {reso.get('EDID')}\nRESO FormID: {fid(reso.get('FormID'))}")
+        out.append(it)
+    return out
+
+
 # Store unlocks: the item lands on the account, it can't be traded.
 BOUND_ROUTES = {"Scoreboard", "Atom Shop", "Limited Time Bundle", "Fallout 1st"}
 
@@ -539,6 +679,9 @@ def build(ch):
     for cat in D.menu:
         for sub in cat.get("SubCategories") or []:
             sedid = sub["CategoryKeyword"]["FormEditorID"]
+            if sedid.endswith(FOOD_SECTION):
+                items += food_items(D, ["%08X" % int(rec["FormID"]) for rec in sub.get("Recipes") or []])
+                continue
             page = next((p for k, p in SECTIONS.items() if sedid.endswith(k)), None)
             if not page:
                 continue

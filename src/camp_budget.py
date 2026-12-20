@@ -28,10 +28,12 @@ REPO = os.path.dirname(HERE)
 
 
 def _rows(path):
+    # One row at a time, never a list: PKIN is hundreds of columns wide and
+    # holding it all took over 1 GB.
     if not path:
-        return []
+        return
     with open(path, encoding="utf-8", errors="replace", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+        yield from csv.DictReader(f, delimiter="\t")
 
 
 def _f(v, d=None):
@@ -57,7 +59,9 @@ class Budget:
             if m is not None:
                 self.mult[(r.get("FormID") or "").upper()] = m
         self.pkin = {}
-        for r in _rows(nw("PKIN_Export_*.tsv")):
+        # The PTS exports carry no pack-ins, so PTS reads the live ones.
+        for r in _rows(nw("PKIN_Export_*.tsv")
+                       or tsv_source.newest("PKIN_Export_*.tsv", required=False)):
             pieces = []
             for k, v in r.items():
                 if k and k.startswith("Piece_") and v:

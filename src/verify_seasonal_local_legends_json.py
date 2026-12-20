@@ -69,6 +69,13 @@ def main():
     problems = []
     has = {f["name"]: {(c.get("name") or "").strip().lower() for c in f.get("challenges") or []}
            for f in fish}
+    # A step of a META is shown under the META's name with the note "Step: <step name>"
+    # (Catch Fish From Every Season / Step: Any Winter Fish), so that counts as listed.
+    for f in fish:
+        for c in f.get("challenges") or []:
+            note = (c.get("note") or "").strip()
+            if note.lower().startswith("step: "):
+                has[f["name"]].add(note[6:].strip().lower())
     by_name = {f["name"].lower(): f for f in fish}
 
     def need(f, item, why):

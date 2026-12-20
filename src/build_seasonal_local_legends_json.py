@@ -82,6 +82,14 @@ def kw_names(fish):
     return {k.get("name", "") for k in fish.get("keywords") or []}
 
 
+# Challenge name -> (reward text, required count) straight from the CHAL export
+# (MNAM / TNAM). Filled by keyword_challenges(). Fallback only: the PTS Fishing
+# Challenges checklist is built on the LIVE challenge list, so a challenge that only
+# exists on the PTS (the Spring ones, Dec 2026) is not in it and came out with no
+# reward, which failed the verify step and the whole Patch Build / Refresh Images.
+CHAL_RAW = {}
+
+
 def keyword_challenges():
     """Lifetime fishing challenges that count ANY fish carrying a keyword
     (Seasonal_<Season> / LocalLegend), read from the CHAL + CNDF exports.
@@ -108,6 +116,13 @@ def keyword_challenges():
     with open(chal_p, encoding="utf-8", errors="replace", newline="") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
     by_edid = {r.get("EDID") or "": r for r in rows}
+    for r in rows:
+        nm = (r.get("FULL") or "").strip().lower()
+        if (nm and r.get("ENAM") == "Fishing" and r.get("CNAM") == "Lifetime"
+                and not (r.get("EDID") or "").lower().startswith("zzz")):
+            need = (r.get("TNAM") or "").strip()
+            CHAL_RAW.setdefault(nm, ((r.get("MNAM") or "").strip(),
+                                     int(need) if need.isdigit() else None))
     out = []
     for r in rows:
         edid = r.get("EDID") or ""
@@ -203,7 +218,7 @@ def main():
     def chal_row(c):
         name = (c.get("name") or "").strip()
         reward = c.get("reward") or ""
-        info = chal_info.get(name.lower())
+        info = chal_info.get(name.lower()) or CHAL_RAW.get(name.lower())
         if info and (not reward or reward in ("—", "-")):
             reward = info[0]
         if reward in ("—", "-"):

@@ -1,7 +1,8 @@
 name: Build Build Menu Items JSON
 
 # Every CAMP Build Menu object (Utility > Services, Resources > Water,
-# Resources > Producers) that no other CAMP builder covers.
+# Resources > Producers) that no other CAMP builder covers, plus the whole
+# Resources > Food tab.
 #   live -> dist/build_menu_items.json      (reads tsv/)
 #   PTS  -> dist/pts/build_menu_items.json  (reads tsv/pts/)
 # The full patch / PTS builds run it too, after the other CAMP builders.
@@ -24,6 +25,10 @@ on:
       - 'tsv/PKIN_Export*.tsv'
       - 'tsv/STATNAMES_Export*.tsv'
       - 'tsv/MGEF_Export*.tsv'
+      - 'tsv/FLOR_Export*.tsv'
+      - 'tsv/FLST_Export*.tsv'
+      - 'tsv/AVIF_Export*.tsv'
+      - 'src/harvest_boosts.py'
       - 'src/camp_budget.py'
       - 'src/build_build_menu_items_json.py'
       - 'src/camp_build_menu.py'

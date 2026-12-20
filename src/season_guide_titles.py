@@ -26,18 +26,27 @@ byte (other sessions' uncommitted rows included) is kept exactly.
 Called by build_season_rewards.py and build_pts_season_scoreboard.py, so adding
 the name to fallout76_seasons.tsv and running either build is all it takes.
 
+It also fills the website's own copies, when the folder is on this PC (20 Dec 2026:
+S28's name reached the repo but not these, so the live menu kept the old name):
+    Guides and Stuff/Json Files for Website/1 site-data/raw/guide_index.tsv
+    Guides and Stuff/Json Files for Website/1 site-data/nav.json
+Those two still have to be uploaded to /wp-content/uploads/ by hand. In GitHub
+Actions the folder isn't there and this step is skipped.
+
 USAGE:  python src/season_guide_titles.py            # apply
         python src/season_guide_titles.py --dry-run  # report only
 """
 
 import argparse
 import csv
+import json
 import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 GUIDE_INDEX = REPO_ROOT / "tsv" / "guide_index.tsv"
 SEASONS_TSV = REPO_ROOT / "tsv" / "fallout76_seasons.tsv"
+SITE_DATA = REPO_ROOT.parents[1] / "Guides and Stuff" / "Json Files for Website" / "1 site-data"
 TAG = "[season_guide_titles]"
 
 HUB_RE = re.compile(r"^df-sc-scoreboards-season-(\d+)$")
@@ -61,7 +70,50 @@ def season_names(path=SEASONS_TSV):
     return out
 
 
-def sync(dry_run=False, guide_index=GUIDE_INDEX, seasons_tsv=SEASONS_TSV):
+def sync_nav(nav, dry_run=False, guide_index=GUIDE_INDEX):
+    """Give nav.json's bare season titles the title their guide_index.tsv row has."""
+    with guide_index.open(encoding="utf-8-sig", newline="") as f:
+        titles = {r["id"]: r["title"] for r in csv.DictReader(f, delimiter="\t")}
+    lines = nav.read_bytes().decode("utf-8").split("\n")
+    changed, rid = 0, ""
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*"id": "([^"]+)"', line)
+        if m:
+            rid = m.group(1)
+            continue
+        m = re.match(r'(\s*"title": )("(?:Legacy Season|Season) \d+(?: - [^"]*)?")(,?\r?)$', line)
+        if not m or not (HUB_RE.match(rid) or PAGE_RE.match(rid)) or rid not in titles:
+            continue
+        new = json.dumps(titles[rid], ensure_ascii=False)
+        if new != m.group(2):
+            lines[i] = m.group(1) + new + m.group(3)
+            changed += 1
+            print(TAG + (" would rename " if dry_run else " renamed ") + "nav.json " + rid + " -> " + new)
+    if changed and not dry_run:
+        text = "\n".join(lines)
+        json.loads(text)          # never write a broken menu
+        nav.write_bytes(text.encode("utf-8"))
+    return changed
+
+
+def sync_site_copies(dry_run=False):
+    tsv, nav = SITE_DATA / "raw" / "guide_index.tsv", SITE_DATA / "nav.json"
+    changed = []
+    if tsv.exists() and _fill(dry_run, tsv, SEASONS_TSV):
+        changed.append("guide_index.tsv")
+    if nav.exists() and sync_nav(nav, dry_run):
+        changed.append("nav.json")
+    if changed:
+        print(TAG + " UPLOAD to /wp-content/uploads/: " + ", ".join(changed))
+
+
+def sync(dry_run=False):
+    changes = _fill(dry_run)
+    sync_site_copies(dry_run)
+    return changes
+
+
+def _fill(dry_run=False, guide_index=GUIDE_INDEX, seasons_tsv=SEASONS_TSV):
     """Fill bare season titles. Returns a list of (row id, old title, new title)."""
     names = season_names(seasons_tsv)
     raw = guide_index.read_bytes().decode("utf-8")
