@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-21T21:42:24Z",
+  "generated": "2026-12-21T22:42:14Z",
   "channel": "live",
-  "count": 134,
+  "count": 139,
   "counts": {
     "weapon": 125,
-    "armour": 9,
+    "armour": 14,
     "powerArmour": 0
   },
   "items": [
@@ -6904,6 +6904,157 @@
       "imageSameAsBase": true
     },
     {
+      "id": "m79-2",
+      "name": "Cauldron",
+      "kind": "Weapon",
+      "subType": "Explosive",
+      "base": "M79 Grenade Launcher",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "3 Physical",
+        "fireRate": 1.0,
+        "range": 4124,
+        "weight": 6.0,
+        "value": 30,
+        "ammoType": "40mm Grenade Round",
+        "capacity": 1,
+        "apCost": 16,
+        "critMult": 2.5,
+        "minLevel": 15
+      },
+      "starEffects": [],
+      "inherentEffect": "+10% Explosion Radius per Kill while on a Kill Streak (Max 10) (the game files say: player explosion scale +1% per stack)",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0008F0EF",
+      "edid": "M79",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Cauldron",
+          "edid": "mod_Custom_Cauldron",
+          "formId": "00802185",
+          "kind": "unique",
+          "desc": "+10% Explosion Radius per Kill while on a Kill Streak (Max 10) (the game files say: player explosion scale +1% per stack)",
+          "effectCheck": {
+            "status": "mismatch",
+            "claimed": [
+              "10%",
+              "Max 10"
+            ],
+            "notFound": [
+              "10%",
+              "Max 10"
+            ],
+            "files": [
+              "player explosion scale +1% per stack"
+            ]
+          }
+        },
+        {
+          "name": "Long Barrel",
+          "edid": "mod_M79_Barrel_Long",
+          "formId": "0008F173",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "True Stock",
+          "edid": "mod_M79_StockFull_Hipaccuracy",
+          "formId": "0008F10A",
+          "kind": "preinstalled",
+          "desc": ""
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Drifter Loot Bag — 5.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Hideout — 15.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
       "id": "chainsaw-76",
       "name": "Cauterizer",
       "kind": "Weapon",
@@ -11790,6 +11941,172 @@
       ]
     },
     {
+      "id": "10mmsmg-4",
+      "name": "Foxfire",
+      "kind": "Weapon",
+      "subType": "Rifle",
+      "base": "10mm Submachine Gun",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "59 Physical at level 50",
+        "fireRate": 0.9,
+        "range": 2565,
+        "weight": 3.0,
+        "value": 70,
+        "ammoType": "10mm Round",
+        "capacity": 30,
+        "apCost": 14,
+        "critMult": 2.25,
+        "minLevel": 10
+      },
+      "starEffects": [],
+      "inherentEffect": "Bleeding Damage Scales with AGI: Scales: +36 at 1 AGI, +41 at 5 AGI, +46 at 10 AGI, +52 at 15 AGI, +58 at 20 AGI, +66 at 25 AGI, +74 at 30 AGI, +84 at 35 AGI, +95 at 40 AGI, +107 at 45 AGI, +121 at 50 AGI",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0010DB0F",
+      "edid": "10mmSMG",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Foxfire",
+          "edid": "mod_Custom_Foxfire",
+          "formId": "00802188",
+          "kind": "unique",
+          "desc": "Bleeding Damage Scales with AGI: Scales: +36 at 1 AGI, +41 at 5 AGI, +46 at 10 AGI, +52 at 15 AGI, +58 at 20 AGI, +66 at 25 AGI, +74 at 30 AGI, +84 at 35 AGI, +95 at 40 AGI, +107 at 45 AGI, +121 at 50 AGI",
+          "effectCheck": {
+            "status": "none",
+            "claimed": [],
+            "notFound": [],
+            "files": [
+              "mod Weap Unique Bleed Effect: curve 36 at 1, 41 at 5, 46 at 10, 52 at 15, 58 at 20, 66 at 25, 74 at 30, 84 at 35, 95 at 40, 107 at 45, 121 at 50"
+            ]
+          }
+        },
+        {
+          "name": "Vicious Receiver",
+          "edid": "mod_10mmSMG_Receiver_CritDMG-HipAccuracy",
+          "formId": "0002D344",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "True Long Barrel",
+          "edid": "mod_10mmSMG_Barrel_Long_HipAccuracy",
+          "formId": "002FD904",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "True Stock",
+          "edid": "mod_10mmSMG_Grip_HipAccuracy",
+          "formId": "0010D8B3",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "Perforating Magazine",
+          "edid": "mod_10mmSMG_Magazine_ArmorPen",
+          "formId": "002FD90F",
+          "kind": "preinstalled",
+          "desc": ""
+        },
+        {
+          "name": "Reflex Sight (Dot)",
+          "edid": "mod_10mmSMG_SCOPE_Reflex_Base",
+          "formId": "0072AECB",
+          "kind": "preinstalled",
+          "desc": ""
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Drifter Loot Bag — 5.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Hideout — 15.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
       "id": "broadsider",
       "name": "Grand Finale",
       "kind": "Weapon",
@@ -13904,6 +14221,586 @@
       ]
     },
     {
+      "id": "armor-secretservice-torso-2",
+      "name": "M53 \"Wolf\"",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Chest Piece",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 2.19,
+        "value": 60,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Drops with one of 3 possible effects (listed below).",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "00568FA9",
+      "edid": "Armor_SecretService_Torso",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [],
+      "rolledEffects": 3,
+      "confirmedByGameFiles": false,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Hideout — 10.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "armor-secretservice-armleft-2",
+      "name": "M53 Arm Left \"Trident\"",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Left Arm",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 60,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Drops with one of 3 possible effects (listed below).",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "00597669",
+      "edid": "Armor_SecretService_ArmLeft",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [],
+      "rolledEffects": 3,
+      "confirmedByGameFiles": false,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Hideout — 10.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "armor-secretservice-legleft",
+      "name": "M53 Leg Left \"Pilgrim\"",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Left Leg",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 25,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Drops with one of 3 possible effects (listed below).",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0059766B",
+      "edid": "Armor_SecretService_LegLeft",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [],
+      "rolledEffects": 3,
+      "confirmedByGameFiles": false,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Hideout — 10.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "armor-secretservice-armright",
+      "name": "M53 Right Arm \"Trident\"",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Right Arm",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 60,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Drops with one of 3 possible effects (listed below).",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0059766A",
+      "edid": "Armor_SecretService_ArmRight",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [],
+      "rolledEffects": 3,
+      "confirmedByGameFiles": false,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Hideout — 10.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "armor-secretservice-legright",
+      "name": "M53 Right Leg \"Pilgrim\"",
+      "kind": "Armour",
+      "subType": "Secret Service Armor",
+      "base": "Secret Service Right Leg",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "physical": 0,
+        "energy": 0,
+        "fire": 0,
+        "cryo": 0,
+        "poison": 0,
+        "rad": 0,
+        "weight": 1.08,
+        "value": 25,
+        "health": 100,
+        "minLevel": null
+      },
+      "starEffects": [],
+      "inherentEffect": "Drops with one of 3 possible effects (listed below).",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0059766C",
+      "edid": "Armor_SecretService_LegRight",
+      "inCurrentExport": true,
+      "isCut": false,
+      "uniqueMods": [],
+      "rolledEffects": 3,
+      "confirmedByGameFiles": false,
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Drifter Loot Bag — 3.3333%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made armour",
+            "Source: Hideout — 10.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
       "id": "plasmagun",
       "name": "Meadow Breeze Sprayer",
       "kind": "Weapon",
@@ -15100,352 +15997,6 @@
       ],
       "recordIds": [],
       "planFormId": ""
-    },
-    {
-      "id": "m79-2",
-      "name": "mod Custom Cauldron",
-      "kind": "Weapon",
-      "subType": "Explosive",
-      "base": "M79 Grenade Launcher",
-      "image": "",
-      "ddsHandle": "",
-      "stats": {
-        "damage": "3 Physical",
-        "fireRate": 1.0,
-        "range": 4124,
-        "weight": 6.0,
-        "value": 30,
-        "ammoType": "40mm Grenade Round",
-        "capacity": 1,
-        "apCost": 16,
-        "critMult": 2.5,
-        "minLevel": 15
-      },
-      "starEffects": [],
-      "inherentEffect": "Named weapon only — no unique effect",
-      "buffs": [],
-      "cosmeticOnly": false,
-      "cosmeticNote": "",
-      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
-      "sourceType": "Quest",
-      "sourceRef": "Hideout",
-      "questName": "Hideout",
-      "craftable": false,
-      "planName": "",
-      "tradeable": true,
-      "formId": "0008F0EF",
-      "edid": "M79",
-      "inCurrentExport": true,
-      "isCut": false,
-      "confirmedByGameFiles": false,
-      "uniqueMods": [],
-      "namedOnly": true,
-      "obtainRoutes": [
-        {
-          "route": "Caps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Stamps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Scoreboard",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Gold Bullion",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Atom Shop",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Limited Time Bundle",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Events & Activities",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Drifter Loot Bag — 5.0000%"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Quests",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Hideout — 15.0000%"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Challenges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        }
-      ],
-      "recordIds": []
-    },
-    {
-      "id": "10mmsmg-4",
-      "name": "mod Custom Foxfire",
-      "kind": "Weapon",
-      "subType": "Rifle",
-      "base": "10mm Submachine Gun",
-      "image": "",
-      "ddsHandle": "",
-      "stats": {
-        "damage": "59 Physical at level 50",
-        "fireRate": 0.9,
-        "range": 2565,
-        "weight": 3.0,
-        "value": 70,
-        "ammoType": "10mm Round",
-        "capacity": 30,
-        "apCost": 14,
-        "critMult": 2.25,
-        "minLevel": 10
-      },
-      "starEffects": [],
-      "inherentEffect": "Bleeding Damage Scales with AGI",
-      "buffs": [],
-      "cosmeticOnly": false,
-      "cosmeticNote": "",
-      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
-      "sourceType": "Quest",
-      "sourceRef": "Hideout",
-      "questName": "Hideout",
-      "craftable": false,
-      "planName": "",
-      "tradeable": true,
-      "formId": "0010DB0F",
-      "edid": "10mmSMG",
-      "inCurrentExport": true,
-      "isCut": false,
-      "confirmedByGameFiles": false,
-      "uniqueMods": [],
-      "obtainRoutes": [
-        {
-          "route": "Caps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Stamps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Scoreboard",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Gold Bullion",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Atom Shop",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Limited Time Bundle",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Events & Activities",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Drifter Loot Bag — 5.0000%"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Quests",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Hideout — 15.0000%"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Challenges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        }
-      ],
-      "recordIds": []
-    },
-    {
-      "id": "dlc01-assaultronblade-2",
-      "name": "mod Custom Trencher",
-      "kind": "Weapon",
-      "subType": "Melee",
-      "base": "Blade",
-      "image": "",
-      "ddsHandle": "",
-      "stats": {
-        "damage": "130 Physical at level 50",
-        "fireRate": 1.0,
-        "range": 10,
-        "weight": 1.0,
-        "value": 70,
-        "ammoType": null,
-        "capacity": 0,
-        "apCost": 26,
-        "critMult": 3.5,
-        "minLevel": 25
-      },
-      "starEffects": [],
-      "inherentEffect": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10)",
-      "buffs": [],
-      "cosmeticOnly": false,
-      "cosmeticNote": "",
-      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
-      "sourceType": "Quest",
-      "sourceRef": "Hideout",
-      "questName": "Hideout",
-      "craftable": false,
-      "planName": "",
-      "tradeable": true,
-      "formId": "0010F3F2",
-      "edid": "DLC01_AssaultronBlade",
-      "inCurrentExport": true,
-      "isCut": false,
-      "confirmedByGameFiles": false,
-      "uniqueMods": [],
-      "obtainRoutes": [
-        {
-          "route": "Caps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Stamps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Scoreboard",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Gold Bullion",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Atom Shop",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Limited Time Bundle",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Events & Activities",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Drifter Loot Bag — 5.0000%"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Quests",
-          "populated": true,
-          "lines": [
-            "Drops: Ready-made weapon",
-            "Source: Hideout — 15.0000%"
-          ],
-          "tradeable": true,
-          "dropRate": "",
-          "conditions": [],
-          "conditionsChecked": true
-        },
-        {
-          "route": "Challenges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        }
-      ],
-      "recordIds": []
     },
     {
       "id": "baseballbat",
@@ -23644,6 +24195,150 @@
           "lines": [
             "Drops: Ready-made armour",
             "Source: Bureau of Tourism — 100.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Challenges",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "dlc01-assaultronblade-2",
+      "name": "Trencher",
+      "kind": "Weapon",
+      "subType": "Melee",
+      "base": "Blade",
+      "image": "",
+      "ddsHandle": "",
+      "stats": {
+        "damage": "130 Physical at level 50",
+        "fireRate": 1.0,
+        "range": 10,
+        "weight": 1.0,
+        "value": 70,
+        "ammoType": null,
+        "capacity": 0,
+        "apCost": 26,
+        "critMult": 3.5,
+        "minLevel": 25
+      },
+      "starEffects": [],
+      "inherentEffect": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10) (the game files say: ab Enable Kill Streak 1)",
+      "buffs": [],
+      "cosmeticOnly": false,
+      "cosmeticNote": "",
+      "howToObtain": "Quest: Hideout / Event: Drifter Loot Bag",
+      "sourceType": "Quest",
+      "sourceRef": "Hideout",
+      "questName": "Hideout",
+      "craftable": false,
+      "planName": "",
+      "tradeable": true,
+      "formId": "0010F3F2",
+      "edid": "DLC01_AssaultronBlade",
+      "inCurrentExport": true,
+      "isCut": false,
+      "confirmedByGameFiles": false,
+      "uniqueMods": [
+        {
+          "name": "Trencher",
+          "edid": "mod_Custom_Trencher",
+          "formId": "0080218B",
+          "kind": "unique",
+          "desc": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10) (the game files say: ab Enable Kill Streak 1)",
+          "effectCheck": {
+            "status": "mismatch",
+            "claimed": [
+              "10%",
+              "Max 10"
+            ],
+            "notFound": [
+              "10%",
+              "Max 10"
+            ],
+            "files": [
+              "ab Enable Kill Streak 1"
+            ]
+          }
+        },
+        {
+          "name": "Electrified",
+          "edid": "dlc01_mod_melee_assaultronblade_Shock",
+          "formId": "0010F3F3",
+          "kind": "preinstalled",
+          "desc": ""
+        }
+      ],
+      "obtainRoutes": [
+        {
+          "route": "Caps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Stamps",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Scoreboard",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Gold Bullion",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Atom Shop",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Limited Time Bundle",
+          "populated": false,
+          "lines": [],
+          "tradeable": null,
+          "dropRate": null
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Drifter Loot Bag — 5.0000%"
+          ],
+          "tradeable": true,
+          "dropRate": "",
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Quests",
+          "populated": true,
+          "lines": [
+            "Drops: Ready-made weapon",
+            "Source: Hideout — 15.0000%"
           ],
           "tradeable": true,
           "dropRate": "",
