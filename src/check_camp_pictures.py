@@ -186,6 +186,31 @@ def pictures_in(path, empties=None):
     return out
 
 
+
+def item_names(path):
+    """Every item name on a page JSON, with or without a picture."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    out = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            n = next((o[k] for k in NAME_KEYS if isinstance(o.get(k), str) and o[k].strip()), None)
+            if n:
+                out.add(n)
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(data)
+    return out
+
+
 def scan_site(root, server_norm, skip_pts):
     """{uploads path: {file, items, pages, from, to}} for pictures not on the server,
     plus {page file: set of item names} for every page (used for the PTS split)."""
@@ -193,6 +218,7 @@ def scan_site(root, server_norm, skip_pts):
     for path, rel_file in page_files(root, skip_pts):
         seen = names.setdefault(rel_file, set())
         ok = pictured.setdefault(rel_file, set())
+        seen.update(item_names(path))
         for rel, name, key in pictures_in(path, empty.setdefault(rel_file, set())):
             if name:
                 seen.add(name)
@@ -244,12 +270,18 @@ def main():
     camp_pts = scan(dist / "pts", server, skip)
     site_pts, _, pts_pictured, pts_empty = scan_site(dist / "pts", server_norm, skip_pts=False)
     pts_all = {k: v for k, v in merge(camp_pts, site_pts).items() if k not in live}
-    pts_wrong, pts_new = {}, {}
+    pts_wrong, not_uploaded, pts_new = {}, {}, {}
     for k, v in pts_all.items():
-        # CAMP rows name the page without ".json"
-        on_live = any(n in live_names.get(pg if pg.endswith(".json") else pg + ".json", ())
-                      for pg in v["pages"] for n in v["items"])
-        (pts_wrong if on_live else pts_new)[k] = v
+        pages = [pg if pg.endswith(".json") else pg + ".json" for pg in v["pages"]]
+        on_live = any(n in live_names.get(pg, ()) for pg in pages for n in v["items"])
+        live_ok = any((n, kk, True) in live_pictured.get(pg, ()) for pg in pages for n in v["items"]
+                      for kk in PIC_KEYS)
+        if not on_live:
+            pts_new[k] = v            # new on PTS, no art uploaded yet
+        elif live_ok:
+            pts_wrong[k] = v          # live shows a working picture, PTS points elsewhere
+        else:
+            not_uploaded[k] = v       # never uploaded: live hides it, PTS shows it broken
     # An item whose picture field is EMPTY on PTS while the same field has a
     # working picture on live (e.g. the three letter sets, 21 Dec 2026).
     for pg, slots in pts_empty.items():
@@ -285,12 +317,14 @@ def main():
                       f"  <- {', '.join(r['items'][:3]) or '?'}  [{', '.join(r['pages'][:2])}]")
 
     show("Missing on LIVE pages", live, set(new_live), full=False)
-    show("Missing on PTS only - item is on live too, so PTS picked a wrong picture", pts_wrong, set(new_pts), full=True)
+    show("Missing on PTS only - live shows a working picture, PTS points at a wrong one", pts_wrong, set(new_pts), full=True)
+    show("Never uploaded - live leaves the picture out, PTS shows it broken", not_uploaded, set(), full=False)
     show("Missing on PTS only - new PTS items with no picture uploaded yet", pts_new, set(), full=False)
     if a.dry_run:
         return 0
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"live": live, "pts_wrong": pts_wrong, "pts_new": pts_new}, indent=1,
+    path.write_text(json.dumps({"live": live, "pts_wrong": pts_wrong,
+                               "not_uploaded": not_uploaded, "pts_new": pts_new}, indent=1,
                                ensure_ascii=False) + "\n", encoding="utf-8")
     if first_run:
         print("\nFirst whole-site run: today's missing pictures are recorded; from the next run only NEW ones fail.")

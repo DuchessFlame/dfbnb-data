@@ -48,6 +48,7 @@ import tsv_source                              # noqa: E402
 import build_farming_used_for as used_for      # noqa: E402
 import build_cobj_recipes_json as cobj         # noqa: E402
 import build_food_buff_calculator_json as food  # noqa: E402
+from build_recipe_guide_json import WORKBENCH_PRETTY  # noqa: E402
 
 csv.field_size_limit(min(sys.maxsize, 2 ** 31 - 1))
 
@@ -334,7 +335,10 @@ def build(data_dir=None, outdir=None, pts=None):
                 for i in n["ingredients"]:
                     if "_" in i["name"]:
                         _warn(f"{h['title']}: no plain name for ingredient {i['name']}")
-                n["workbench"] = "Cooking Station"
+                bench = rec.get("BNAM_EDID", "").strip()
+                n["workbench"] = WORKBENCH_PRETTY.get(bench) or rec.get("BNAM_FULL", "").strip() or "Cooking Station"
+                if bench not in WORKBENCH_PRETTY:
+                    _warn(f"{h['title']}: unknown workbench {bench or '(none)'} - check the Made at line")
                 if h.get("buff_note"):
                     n["buff_tips"] = [t for t in [buff_note(effects)] if t] + n["buff_tips"]
                 need = next((i for i in n["ingredients"] if i["name"] == h.get("always_needs")), None)
