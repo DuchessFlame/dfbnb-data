@@ -57,6 +57,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+
+# Scoreboard items also sold in the Atomic Shop (data/camp/build_menu_items.json).
+try:
+    with open(os.path.join(REPO, "data", "camp", "build_menu_items.json"), encoding="utf-8") as _f:
+        ATOM_SHOP_RELEASES = {k: v for k, v in json.load(_f).get("atom_shop_releases", {}).items()
+                              if not k.startswith("_")}
+except FileNotFoundError:
+    ATOM_SHOP_RELEASES = {}
+ATX_SHOP_LINE = "Can be purchased with certain bundles from the Atom Shop."
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
@@ -497,6 +506,16 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
         tech += [f"Pack-in Piece: {e} ({s}) = {camp_budget.fmt(c)} Flamingo Units"
                  for e, s, c in D.budget.pieces(obj_fid)]
     tech += [f"COBJ EDID: {cobj.get('COBJ_EDID', '')}", f"COBJ FormID: {recipe}"]
+    # Atom Shop re-release (Duchess, 21 Dec 2026): a Scoreboard item Bethesda
+    # later sold in the Atomic Shop under the same entitlement (AmmoPoints Ammo
+    # Converter, 500 Atoms). The sale isn't in any export, so it's kept in
+    # data/camp/build_menu_items.json.
+    rel = ATOM_SHOP_RELEASES.get(entm_fid or "")
+    if rel:
+        for r in item["obtainRoutes"]:
+            if r.get("route") == "Atom Shop":
+                r.update(populated=True, lines=[ATX_SHOP_LINE], tradeable=False, dropRate="N/A")
+        tech.append(f"Atom Shop Release: {rel}")
     item["technicalNotes"] = "\n".join(tech)
     return item
 

@@ -271,6 +271,12 @@ def enrich(items, dist_dir=None, page=""):
         camp_images.fix(items, page)
     except ImportError:
         pass
+    # NEW pill: first-seen month from the monthly exports (camp_first_seen.py).
+    try:
+        import camp_first_seen
+        camp_first_seen.stamp(items, dist_dir)
+    except ImportError:
+        pass
     for it in items or []:
         routes = it.get("obtainRoutes")
         if not isinstance(routes, list) or not routes:

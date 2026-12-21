@@ -173,7 +173,9 @@ class Effects:
                     main.append(line)
                     durs.append(d)
                 elif who.startswith("worn:"):
-                    cond.append(("While wearing " + who[5:], f"{line} for {self.fmt_duration(d)}" if d > 1 else line))
+                    # "equipped", not "wearing" (Duchess, 21 Dec 2026): WornHasKeyword
+                    # also matches a weapon in hand (Tone Death is a Death Tambo).
+                    cond.append(("While " + who[5:] + " is equipped", f"{line} for {self.fmt_duration(d)}" if d > 1 else line))
                 else:
                     main.append(line)
                     durs.append(d)

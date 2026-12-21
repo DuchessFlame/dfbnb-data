@@ -1299,6 +1299,34 @@ FISHING_RAINY_KWS     = {
     "ATX_Weather_WeatherTypeKW_ThunderStorm",
 }
 
+# Generative (Duchess, 21 Dec 2026): read the keyword sets straight from the
+# fishing CNDFs, so a keyword Bethesda adds to a condition is picked up on the
+# next export. The sets above are only the fallback if the CNDF export is missing.
+def _fishing_kws_from_cndf():
+    try:
+        path = _resolve_tsv("CNDF_TSV", "CNDF_Export_*.tsv", "CNDF_Export.tsv")
+    except Exception:
+        path = None
+    if not path or not os.path.exists(path):
+        return {}
+    want = {"Fishing_IsCampGlowingWeather_Condition": "glow",
+            "Fishing_IsCampSandstormWeather_Condition": "sand",
+            "Fishing_IsCampRainyWeather_Condition": "rain"}
+    out = {}
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            cells = line.split("\t", 2)
+            if len(cells) > 1 and cells[1] in want:
+                out[want[cells[1]]] = set(re.findall(
+                    r"GetCurrentCAMPWeatherHasKeyword\|[^|]*\|[^|]*\|([A-Za-z0-9_]+) \[KYWD:", line))
+    return {k: v for k, v in out.items() if v}
+
+_FISH_CNDF = _fishing_kws_from_cndf()
+FISHING_GLOWING_KWS   = _FISH_CNDF.get("glow", FISHING_GLOWING_KWS)
+FISHING_SANDSTORM_KWS = _FISH_CNDF.get("sand", FISHING_SANDSTORM_KWS)
+FISHING_RAINY_KWS     = _FISH_CNDF.get("rain", FISHING_RAINY_KWS)
+print(f"  [weather] fishing keywords from CNDF: {sorted(_FISH_CNDF) or 'none (fallback sets)'}")
+
 def _wthr_kw_edids(wthr_row):
     """Extract the set of keyword EDIDs from a WTHR_Export row.
 
@@ -1332,10 +1360,8 @@ def _classify_wthr_keywords(kw_set):
     BOTH keywords) labels as Nuke Storm; both trigger the same glowing
     catch table.
     """
-    if "s_wt_StormNuke" in kw_set:
-        return "Nuke Storm"
-    if "s_wt_StormRad" in kw_set:
-        return "Rad Storm"
+    if kw_set & FISHING_GLOWING_KWS:
+        return "Nuke Storm" if "s_wt_StormNuke" in kw_set else "Rad Storm"
     if kw_set & FISHING_SANDSTORM_KWS:
         return "Sandstorm"
     if kw_set & FISHING_RAINY_KWS:
@@ -5309,6 +5335,17 @@ def build_fridges_cryos():
         notes.append(f"ENTM Link: {_FC_LINK_BY_ACTI.get(acti_fid, '—')}")
 
         etdi = entm.get("ETDI", "").strip()
+        # Unreleased (Duchess, 21 Dec 2026): an ACTI tied to its ENTM by EDID
+        # alone has no build list and no recipe behind it, so the store item
+        # can't be built (Blood Spattered Refrigerator: same model + skin as
+        # the Bloody Arktos, ACTI named "Arktos Refrigerator"). House rule:
+        # an entitlement with nothing in game behind it is "unreleased".
+        fc_status = "unreleased" if _FC_LINK_BY_ACTI.get(acti_fid, "").startswith("EDID match only") else ""
+        if fc_status:
+            for r in routes:
+                r.update(populated=False, lines=[], tradeable=None, dropRate=None)
+            how = ""
+            notes.append("Status: Unreleased - no build list or recipe references this item, so it can't be built")
         items.append({
             "formId":            entm_id,
             "entmFormId":        entm_id,
@@ -5335,6 +5372,7 @@ def build_fridges_cryos():
             "technicalNotes":    "\n".join(notes),
             "xalgFlags":         acti.get("XALG_Flags", ""),
             "cutContent":        is_cut(edid),
+            "status":            fc_status,
         })
 
     items.sort(key=lambda x: x["displayName"].lower())
