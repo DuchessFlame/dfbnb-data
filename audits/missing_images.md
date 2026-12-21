@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-16 from the server listing of 2026-12-16T07:52:56Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-21 from the server listing of 2026-12-21T00:55:40Z.
 
-**2065 items have no picture on the server**: 72 are already on your computer and just need uploading, 1993 need art found (4618 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2063 items have no picture on the server**: 72 are already on your computer and just need uploading, 1991 need art found (4616 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -644,7 +644,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Western Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E329.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (756)
+## Plan Checklists - Workshop (C.A.M.P.) (754)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1368,10 +1368,8 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Wanted Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEE3.avif` |
 | Plan: Wanted Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00857C70.avif` |
 | Plan: Warehouse Building Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00088267.avif` |
-| Plan: Water Pump | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00332681.avif` |
 | Plan: Water Purifier | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00464834.avif` |
 | Plan: Water Purifier - Small | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00471384.avif` |
-| Plan: Water Well | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00582109.avif` |
 | Plan: Welcome Mats | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005C8961.avif` |
 | Plan: Welcome to Ohio Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00844A8B.avif` |
 | Plan: Wendigo Colossus Heads | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005A6E67.avif` |
