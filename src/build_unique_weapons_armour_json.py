@@ -579,7 +579,11 @@ def build_fresh_weapon(omod_fid, omod_row, host, combos, weap_base, weap_dnam,
     hosts = host.get(omod_fid, [])
     omod_edid = strip_q(omod_row.get("OMOD_EDID", ""))
     full = strip_q(omod_row.get("FULL", ""))
-    name = clean_display(full) or camelcase_to_display(omod_edid)
+    # A custom mod with no FULL (the Drifter's Cauldron / Foxfire / Trencher, PTS Dec 2026)
+    # is named from its EditorID tail, never "mod Custom Cauldron"; uwa_names then
+    # applies the in-game INNR name.
+    name = clean_display(full) or camelcase_to_display(
+        re.sub(r"^(?:\w+?_)?mod_Custom_", "", omod_edid or "", flags=re.I))
     it = blank_item()
     it["kind"] = "Weapon"
     it["name"] = name
@@ -876,6 +880,71 @@ def discover_armour_sets(lvli_idx, armo_tbl, known_names, omod_by_fid=None):
                         it.setdefault("uniqueMods", []).append({
                             "name": name, "edid": em.group(1), "formId": norm_formid(em.group(2)),
                             "kind": "unique", "desc": desc})
+                it["howToObtain"] = "Source unconfirmed"
+                it["sourceType"] = "Unknown"
+                it["sourceRef"] = ""
+                items.append(it)
+    items += _discover_selector_armour(lvli_idx, armo_tbl, known_names, omod_by_fid, seen)
+    return items
+
+
+_ARMO_SELECTOR = re.compile(
+    r"^(?P<edid>modcol_custom_(?P<set>[A-Za-z0-9]+)_(?P<slot>\w+?)_Selector)\b.*\[OMOD:(?P<fid>[0-9A-Fa-f]{8})\]", re.I)
+
+
+def _discover_selector_armour(lvli_idx, armo_tbl, known_names, omod_by_fid, seen):
+    """Named pieces whose effect is rolled (PTS Dec 2026, the Drifter's M53 set:
+    'M53 Arm Left "Trident"'). The piece is an ARMO ObjectTemplate combination
+    with its own name that includes a modcol_custom_<Set>_<Piece>_Selector; the
+    selector's own mods are the effects it can roll (one each). Its leveled
+    list is the ..._LL_Armor_..._<Set>_<Piece> list. Nothing typed per set."""
+    armour_rows, combos, _slots = armo_tbl
+    omod_by_fid = omod_by_fid or {}
+    items = []
+    for armo_fid, cmap in combos.items():
+        row = armour_rows.get(armo_fid, {})
+        if _ARMO_DEAD.search(strip_q(row.get("ARMO_EDID", ""))):
+            continue
+        for _ci, cd in cmap.items():
+            name = (cd["full"] or "").strip()
+            if name.count('"') % 2:
+                name += '"'          # strip_q took the closing quote of 'M53 "Wolf"'
+            for m in cd["mods"]:
+                mm = _ARMO_SELECTOR.match(m)
+                if not mm or not name or mm.group("edid") in seen:
+                    continue
+                if _ARMO_DEAD.search(mm.group("edid")) or norm_name(name) in known_names:
+                    continue
+                seen.add(mm.group("edid"))
+                token, slot = mm.group("set"), mm.group("slot")
+                sel = omod_by_fid.get(norm_formid(mm.group("fid")), {})
+                rolls = re.findall(r"([A-Za-z0-9_]+)\s+(?:\"[^\[]*?\s+)?\[OMOD:([0-9A-Fa-f]{8})\]",
+                                   strip_q(sel.get("Includes_Flat", "")))
+                rolls = [(e, norm_formid(f)) for e, f in rolls if not _ARMO_DEAD.search(e)]
+                own = [e for e in lvli_idx
+                       if re.search(rf"(^|_)LL_Armor_(\w+_)?{re.escape(token)}_{re.escape(slot)}$", e, re.I)
+                       and not _ARMO_DEAD.search(e)]
+                base_label = strip_q(row.get("ARMO_FULL", "")) or token
+                it = blank_item()
+                it["kind"] = "Armour"
+                it["name"] = name
+                it["subType"] = armour_family(base_label)
+                it["base"] = base_label
+                it["stats"] = armo_stats(row) if row else {}
+                it["starEffects"] = []
+                it["formId"] = armo_fid
+                it["edid"] = strip_q(row.get("ARMO_EDID", ""))
+                it["tradeable"] = None
+                it["inCurrentExport"] = True
+                it["_cmod_fids"] = [f for _e, f in rolls]
+                it["_rosterLists"] = own
+                for n, (e, f) in enumerate(rolls, 1):
+                    it.setdefault("uniqueMods", []).append({
+                        "name": f"Possible effect {n}", "edid": e, "formId": f, "kind": "unique",
+                        "desc": strip_q(omod_by_fid.get(f, {}).get("DESC", ""))})
+                if len(rolls) > 1:
+                    it["rolledEffects"] = len(rolls)
+                    it["inherentEffect"] = f"Drops with one of {len(rolls)} possible effects (listed below)."
                 it["howToObtain"] = "Source unconfirmed"
                 it["sourceType"] = "Unknown"
                 it["sourceRef"] = ""

@@ -284,9 +284,22 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
                         "craftFrom": "Hideout Lead: Lethal", "usedIn": uses,
                         "recipes": [r for r in recipes if r["makes"] in uses]}
 
+    # The Drifter's named armour pieces (PTS Dec 2026): the pools hand out the
+    # base Secret Service piece, but his own leveled lists build it from the
+    # ObjectTemplate combination that carries a modcol_custom_<Set>_<Piece>_Selector,
+    # whose name is the piece's in-game name ('M53 Arm Left "Trident"').
+    named = {}
+    for r in rows("ARMO_Export_*_ObjectTemplate.tsv"):
+        if re.match(r"^modcol_custom_\w+_Selector\b", r.get("Include_Mod") or "", re.I) \
+                and (r.get("Combination_FULL") or "").strip():
+            named.setdefault((r.get("ARMO_FormID") or "").strip().upper(), r["Combination_FULL"].strip())
     for coll in (drifter.get("deathLoot") or [], (drifter.get("lootBag") or {}).get("pools") or []):
         for pl in coll:
             pl["label"] = _POOL_LABEL_FIX.get(pl["label"], pl["label"])
+            for it in pl.get("items") or []:
+                nm = named.get((it.get("formid") or "").upper())
+                if nm and it.get("name") != nm:
+                    it["base"], it["name"] = it.get("name"), nm
             tok = re.sub(r"^HIDE_crLLS_Drifter_Rewards_", "", pl.get("edid") or "")
             tg = next((g for g in globs if g.startswith(f"HIDE_LCP_Drifter_{tok}Reward") and g.endswith("_Toggle")), None)
             if tg:
@@ -457,10 +470,24 @@ def main():
 
     intro = next((g for g in gm if g["EDID"] == "HIDE_QuestReward_Intro_CantonBreadcrumb_GMRW"), None)
     intro_q = next((q.get("FULL - Name") for q in rows("QUEST_Export_*.tsv") if q.get("EDID") == "HIDE_Intro_CantonBreadcrumb"), "")
+    # Bonus objectives, as the quest shows them ("(Bonus) Kill both Lieutenants").
+    # Read every build so the guide follows the files (PTS Dec 2026 changed them).
+    def _alias_words(m):
+        a = re.sub(r"^(Actor|Ref|Loc)_|_(Bonus|Alias)$", "", m.group(1), flags=re.I)
+        return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", a).replace("_", " ").lower()
+    bonus = []
+    for q in rows("QUST2_Export_*_RewardQuests.tsv"):
+        t = (q.get("Text") or "").strip()
+        if q.get("QuestEDID") == "HIDEHideoutQuest" and q.get("RowKind") == "Objective" \
+                and t.lower().startswith("(bonus)"):
+            t = re.sub(r"<Alias=([^>]+)>", _alias_words, t[len("(bonus)"):]).strip()
+            bonus.append({"index": int(q.get("Index") or 0), "text": t[:1].upper() + t[1:]})
+    bonus.sort(key=lambda b: b["index"])
     doc = {
         "_meta": {"generated": datetime.date.today().isoformat(), "channel": CHANNEL,
                   "isPts": CHANNEL == "pts", "engine": "rng76"},
         "difficulties": [diffs[k] for k in DIFF_ORDER],
+        "bonusObjectives": bonus,
         "drifter": drifter,
         "leads": {"items": [lead_by_diff[k] for k in DIFF_ORDER if k in lead_by_diff],
                   "sources": lead_sources, "recipes": recipes,
