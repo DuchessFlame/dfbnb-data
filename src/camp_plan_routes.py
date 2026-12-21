@@ -94,8 +94,49 @@ class _Index:
             if str(p.get("type") or "").lower() in ("weapon", "armour", "apparel", "backpack-mod"):
                 continue
             self.by_name.setdefault(_norm_plan_name(p.get("name")), p)
+        self.by_proxy = self._proxy_plans(dist_dir, plans)
         self.ltb = self._load_ltb(dist_dir)
         self.shop = self._load_shop(dist_dir)
+
+    @classmethod
+    def _proxy_plans(cls, dist_dir, plans):
+        """{item EDID tail: plan} from CondProxy recipes. A kit plan (Plan:
+        Pittsburgh Street Kit) unlocks several pieces, each through its own
+        workshop_co_CondProxy_<Group>_<Piece> recipe whose GNAM is the plan,
+        but plan_master keeps only one of them, so the Pitt Fire Hydrant read
+        as base game (Duchess, 21 Dec 2026). Keys are the EDID tails of two or
+        more parts (FireHydrant_Pitt, Water_FireHydrant_Pitt)."""
+        by_plan = {}
+        for p in plans:
+            if p.get("cut"):
+                continue
+            pi = p.get("plan_item") if isinstance(p.get("plan_item"), dict) else {}
+            f = _fid(pi.get("formid"))
+            if f:
+                by_plan.setdefault(f, p)
+        out = {}
+        if not by_plan:
+            return out
+        ch = "pts" if Path(dist_dir).name == "pts" else "live"
+        try:
+            import csv, tsv_source
+            path = tsv_source.newest("COBJ_Export_*.tsv", channel=ch, required=False)
+            if not path:
+                return out
+            with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+                for r in csv.DictReader(fh, delimiter="\t"):
+                    ed = (r.get("COBJ_EDID") or "").strip()
+                    if "CondProxy_" not in ed or ed.endswith("_GoldVendor"):
+                        continue
+                    p = by_plan.get(_fid(r.get("GNAM_FormID")))
+                    if not p:
+                        continue
+                    parts = ed.split("CondProxy_", 1)[1].split("_")
+                    for i in range(0, len(parts) - 1):
+                        out.setdefault("_".join(parts[i:]).lower(), p)
+        except Exception:
+            return {}
+        return out
 
     _COBJ = {}
 
@@ -191,6 +232,14 @@ class _Index:
             p = self.by_cnam.get(m.group(1).upper())
             if p:
                 return p
+        # Kit plans unlock pieces through CondProxy recipes (no ENTM items only).
+        if not item.get("entmFormId"):
+            ed = str(item.get("edid") or "")
+            tail = re.sub(r"^(?:workshop_|ATX_workshop_)", "", ed, flags=re.I).lower()
+            if tail.count("_") >= 1:
+                p = self.by_proxy.get(tail)
+                if p:
+                    return p
         for n in (item.get("planName"), item.get("displayName"), item.get("name")):
             p = self.by_name.get(_norm_plan_name(n)) if n else None
             if p:
@@ -325,6 +374,14 @@ def enrich(items, dist_dir=None, page=""):
                      tradeable=(False if label in ("Challenges", "Scrap to Learn") else trade),
                      dropRate=drop)
             changes.append(f"{page}: {it.get('displayName')} -> {label} (from {plan.get('name')})")
+            # A plan source means it is not base game (Pitt Fire Hydrant read
+            # "Available in the base game." beside its kit plan, 21 Dec 2026).
+            how = it.get("howToObtain")
+            if isinstance(how, dict) and how.get("method") == "default":
+                how.update(method="plan", planName=plan.get("name"),
+                           display=plan.get("name"), badge="plan")
+            if not it.get("planName"):
+                it["planName"] = plan.get("name") or ""
     for c in changes:
         print("  [plan-routes] " + c)
     return changes
