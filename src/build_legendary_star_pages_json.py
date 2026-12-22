@@ -359,6 +359,15 @@ class Data:
         for r in S.rows("PERKEP_Export_*.tsv", cols=["PERK_FormID", "PERK_EDID", "EffectIndex", "EffectType", "EntryPoint", "Function", "Value", "Ability_EDID", "Conditions", "Raw"]):
             self.perkep[q(r["PERK_FormID"]).upper()].append(r)
         self.avif = {q(r["FormID"]).upper(): r for r in S.rows("AVIF_Export_*.tsv", cols=["FormID", "EDID", "FULL", "DESC"])}
+        # the item that carries an "opens a reward list" effect, by its in-game name
+        # (22 Dec 2026: "Challenge Raids RD01 Weekly..." is the Gleaming Depths Reward Cache)
+        full = {q(r["ALCH_FormID"]).upper(): q(r["FULL"]) for r in
+                S.rows("ALCH_Export_*.tsv", exclude="_Effects", required=False, cols=["ALCH_FormID", "FULL"])}
+        self.item_of_effect = {}
+        for r in S.rows("ALCH_Export_*_Effects.tsv", required=False, cols=["ALCH_FormID", "MGEF_FormID"]):
+            n = full.get(q(r["ALCH_FormID"]).upper())
+            if n:
+                self.item_of_effect.setdefault(q(r["MGEF_FormID"]).upper(), n)
         self.avif_by_edid = {q(r["EDID"]): r for r in self.avif.values()}
         self.glob = {}
         for r in S.rows("GLOB_Export_*.tsv", cols=["FormID", "EDID", "FLTV", "Value"]):
@@ -1071,7 +1080,7 @@ def holder_label(D, sig, edid, fid, list_fid):
     if sig == "LGDI":
         return ("Legendary enemies", "Any 4" + STAR + " legendary enemy")
     if sig == "MGEF":
-        return ("Item you open / use", BG.camel(re.sub(r"_?Effect$", "", edid)))
+        return ("Item you open / use", D.item_of_effect.get(fid.upper()) or BG.camel(re.sub(r"_?Effect$", "", edid)))
     if sig == "CONT":
         return ("Container", BG.camel(edid))
     if sig == "QUST":

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-22T04:03:52Z",
+ "generated": "2026-12-22T06:10:15Z",
  "channel": "pts",
  "count": 149,
  "builds": [
@@ -117,11 +117,33 @@
    "desc": [
     {
      "to": [],
-     "text": "Take 50% less falling damage."
+     "text": "Take 50% less falling damage with one piece. Two pieces stop it completely."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Falling damage you take"
+     ],
+     "rows": [
+      [
+       "1",
+       "50% less"
+      ],
+      [
+       "2 to 5",
+       "None"
+      ]
+     ],
+     "cap": "No falling damage with 2 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "50F"
@@ -287,11 +309,45 @@
    "desc": [
     {
      "to": [],
-     "text": "Your limbs take 15% less damage."
+     "text": "Your limbs take 15% less damage for each piece worn, up to 75% less with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Less damage to your limbs"
+     ],
+     "rows": [
+      [
+       "1",
+       "15%"
+      ],
+      [
+       "2",
+       "30%"
+      ],
+      [
+       "3",
+       "45%"
+      ],
+      [
+       "4",
+       "60%"
+      ],
+      [
+       "5",
+       "75%"
+      ]
+     ],
+     "cap": "75% with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "15L",
@@ -895,11 +951,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Lowers your chance of catching a disease from the world around you (+25 Environmental Disease Resistance)."
+     "text": "Lowers your chance of catching a disease from the world around you: +25 Environmental Disease Resistance for each piece worn, up to +125 with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Environmental Disease Resistance"
+     ],
+     "rows": [
+      [
+       "1",
+       "+25"
+      ],
+      [
+       "2",
+       "+50"
+      ],
+      [
+       "3",
+       "+75"
+      ],
+      [
+       "4",
+       "+100"
+      ],
+      [
+       "5",
+       "+125"
+      ]
+     ],
+     "cap": "+125 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "ER",
@@ -1214,11 +1305,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Weapons you carry weigh 20% less (not grenades and mines)."
+     "text": "Weapons you carry weigh 20% less for each piece worn (not grenades and mines). The game stops at 90% less, so the fifth piece only does half as much."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Weight taken off your weapons"
+     ],
+     "rows": [
+      [
+       "1",
+       "20%"
+      ],
+      [
+       "2",
+       "40%"
+      ],
+      [
+       "3",
+       "60%"
+      ],
+      [
+       "4",
+       "80%"
+      ],
+      [
+       "5",
+       "90%"
+      ]
+     ],
+     "cap": "90% with 5 pieces. The game never lets it go past 90%",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "WWR",
@@ -1836,11 +1962,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Ammo weighs 20% less."
+     "text": "Ammo weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Weight taken off your ammo"
+     ],
+     "rows": [
+      [
+       "1",
+       "20%"
+      ],
+      [
+       "2",
+       "40%"
+      ],
+      [
+       "3",
+       "60%"
+      ],
+      [
+       "4",
+       "80%"
+      ],
+      [
+       "5",
+       "90%"
+      ]
+     ],
+     "cap": "90% with 5 pieces. The game never lets it go past 90%",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "AWR",
@@ -2099,11 +2260,13 @@
    ],
    "desc": [
     {
-     "to": [],
-     "text": "The lower your Health, the more damage you do, up to +130% at 20% Health or less. No bonus at full Health."
+     "to": [
+      "Weapons"
+     ],
+     "text": "Damage Increases up to +130% as Health Decreases"
     }
    ],
-   "descSource": "written",
+   "descSource": "game",
    "values": [
     {
      "to": [
@@ -2115,43 +2278,47 @@
      ],
      "rows": [
       [
-       "20% or less",
+       "5% or less",
        "+130%"
       ],
       [
-       "30%",
-       "+113.75%"
+       "15%",
+       "+116.32%"
       ],
       [
-       "40%",
-       "+97.5%"
+       "25%",
+       "+102.63%"
       ],
       [
-       "50%",
-       "+81.25%"
+       "35%",
+       "+88.95%"
       ],
       [
-       "60%",
-       "+65%"
+       "45%",
+       "+75.26%"
       ],
       [
-       "70%",
-       "+48.75%"
+       "55%",
+       "+61.58%"
       ],
       [
-       "80%",
-       "+32.5%"
+       "65%",
+       "+47.89%"
       ],
       [
-       "90%",
-       "+16.25%"
+       "75%",
+       "+34.21%"
       ],
       [
-       "100%",
-       "0%"
+       "85%",
+       "+20.53%"
+      ],
+      [
+       "95%",
+       "+6.84%"
       ]
      ],
-     "cap": "+130% at 20% Health or less",
+     "cap": "+130% at 5% Health or less",
      "smooth": true
     }
    ],
@@ -2227,11 +2394,14 @@
    ],
    "desc": [
     {
-     "to": [],
-     "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 20% Health or below. Pieces stack (about 41% less with all 5 pieces)."
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Grants up to 10% Damage Reduction at lower Health Percent"
     }
    ],
-   "descSource": "written",
+   "descSource": "game",
    "values": [
     {
      "to": [
@@ -2248,7 +2418,7 @@
      ],
      "rows": [
       [
-       "20% or less",
+       "15% or less",
        "-10%",
        "-19%",
        "-27.1%",
@@ -2280,7 +2450,7 @@
        "0%"
       ]
      ],
-     "cap": "-41% with 5 pieces at 20% Health or less",
+     "cap": "-41% with 5 pieces at 15% Health or less",
      "smooth": true,
      "what": "Damage you take"
     }
@@ -3191,11 +3361,45 @@
    "desc": [
     {
      "to": [],
-     "text": "Enemies you hit with Pain Train bleed for up to 200 damage over 5 seconds."
+     "text": "Enemies you hit with Pain Train bleed for 20 damage over 5 seconds for each piece worn, up to 100 with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Bleed damage over 5 seconds"
+     ],
+     "rows": [
+      [
+       "1",
+       "+20"
+      ],
+      [
+       "2",
+       "+40"
+      ],
+      [
+       "3",
+       "+60"
+      ],
+      [
+       "4",
+       "+80"
+      ],
+      [
+       "5",
+       "+100"
+      ]
+     ],
+     "cap": "+100 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [],
     "note": ""
@@ -3685,11 +3889,46 @@
       "Armour",
       "Power Armour"
      ],
-     "text": "5% chance to block attacks automatically."
+     "text": "5% chance to block attacks automatically for each piece worn, up to 25% with all 5 pieces. It adds to the 40% from a Defender's melee weapon."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Chance to block automatically"
+     ],
+     "rows": [
+      [
+       "1",
+       "5%"
+      ],
+      [
+       "2",
+       "10%"
+      ],
+      [
+       "3",
+       "15%"
+      ],
+      [
+       "4",
+       "20%"
+      ],
+      [
+       "5",
+       "25%"
+      ]
+     ],
+     "cap": "25% with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "RD15B",
@@ -3785,11 +4024,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Radiation damage heals faster (+100 Radiation Damage Recovery)."
+     "text": "Radiation damage heals faster: +100 Radiation Damage Recovery for each piece worn, up to +500 with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Radiation Damage Recovery"
+     ],
+     "rows": [
+      [
+       "1",
+       "+100"
+      ],
+      [
+       "2",
+       "+200"
+      ],
+      [
+       "3",
+       "+300"
+      ],
+      [
+       "4",
+       "+400"
+      ],
+      [
+       "5",
+       "+500"
+      ]
+     ],
+     "cap": "+500 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "RRD"
@@ -7921,7 +8195,41 @@
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Cooldown"
+     ],
+     "rows": [
+      [
+       "1",
+       "5 minutes"
+      ],
+      [
+       "2",
+       "4 minutes"
+      ],
+      [
+       "3",
+       "3 minutes"
+      ],
+      [
+       "4",
+       "2 minutes"
+      ],
+      [
+       "5",
+       "1 minute"
+      ]
+     ],
+     "cap": "1 minute with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "LS",
@@ -8727,11 +9035,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Poisons enemies near you for 10 damage per second."
+     "text": "Poisons enemies near you for 10 damage per second for each piece worn, up to 50 with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Poison damage per second"
+     ],
+     "rows": [
+      [
+       "1",
+       "+10"
+      ],
+      [
+       "2",
+       "+20"
+      ],
+      [
+       "3",
+       "+30"
+      ],
+      [
+       "4",
+       "+40"
+      ],
+      [
+       "5",
+       "+50"
+      ]
+     ],
+     "cap": "+50 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [],
     "note": ""
@@ -9293,7 +9636,41 @@
     }
    ],
    "descSource": "game",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Chance to evade"
+     ],
+     "rows": [
+      [
+       "1",
+       "2%"
+      ],
+      [
+       "2",
+       "4%"
+      ],
+      [
+       "3",
+       "6%"
+      ],
+      [
+       "4",
+       "8%"
+      ],
+      [
+       "5",
+       "10%"
+      ]
+     ],
+     "cap": "10% with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "FMSWA",
@@ -9668,11 +10045,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Junk weighs 20% less."
+     "text": "Junk weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Weight taken off your junk"
+     ],
+     "rows": [
+      [
+       "1",
+       "20%"
+      ],
+      [
+       "2",
+       "40%"
+      ],
+      [
+       "3",
+       "60%"
+      ],
+      [
+       "4",
+       "80%"
+      ],
+      [
+       "5",
+       "90%"
+      ]
+     ],
+     "cap": "90% with 5 pieces. The game never lets it go past 90%",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "JWR",
@@ -10630,11 +11042,46 @@
    "desc": [
     {
      "to": [],
-     "text": "+5 Action Point regeneration."
+     "text": "+5 Action Point regeneration for each piece worn, up to +25 with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Action Point regeneration"
+     ],
+     "rows": [
+      [
+       "1",
+       "+5"
+      ],
+      [
+       "2",
+       "+10"
+      ],
+      [
+       "3",
+       "+15"
+      ],
+      [
+       "4",
+       "+20"
+      ],
+      [
+       "5",
+       "+25"
+      ]
+     ],
+     "cap": "+25 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "AP",
@@ -11595,11 +12042,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Your Health slowly regenerates (+0.5 Heal Rate)."
+     "text": "Your Health slowly regenerates: +0.5 Heal Rate for each piece worn, up to +2.5 with all 5 pieces."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Heal Rate"
+     ],
+     "rows": [
+      [
+       "1",
+       "+0.5"
+      ],
+      [
+       "2",
+       "+1"
+      ],
+      [
+       "3",
+       "+1.5"
+      ],
+      [
+       "4",
+       "+2"
+      ],
+      [
+       "5",
+       "+2.5"
+      ]
+     ],
+     "cap": "+2.5 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "R",
@@ -11675,11 +12157,70 @@
    "desc": [
     {
      "to": [],
-     "text": "Gain Health and Action Point regeneration as you fill your Hunger and Thirst meters."
+     "text": "Regain Health while you are fed and Action Points while you are hydrated. The fuller each meter and the more pieces you wear, the more you regain (see Values). The Rejuvenated perk raises it when you are full, but rank 2 only counts while you have 100 Rads or less. It doesn't work for Ghouls."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Partly fed or fed",
+      "Well fed",
+      "Full",
+      "Full, with Rejuvenated rank 1",
+      "Full, with Rejuvenated rank 2"
+     ],
+     "what": "Health per second from Hunger, and the same in Action Points per second from Thirst",
+     "rows": [
+      [
+       "1",
+       "+1",
+       "+2",
+       "+3",
+       "+4",
+       "+6"
+      ],
+      [
+       "2",
+       "+2",
+       "+4",
+       "+6",
+       "+8",
+       "+12"
+      ],
+      [
+       "3",
+       "+3",
+       "+6",
+       "+9",
+       "+12",
+       "+18"
+      ],
+      [
+       "4",
+       "+4",
+       "+8",
+       "+12",
+       "+16",
+       "+24"
+      ],
+      [
+       "5",
+       "+5",
+       "+10",
+       "+15",
+       "+20",
+       "+30"
+      ]
+     ],
+     "cap": "+30 per second with 5 pieces (full, with Rejuvenated rank 2)",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [],
     "note": ""
@@ -12167,11 +12708,52 @@
    "desc": [
     {
      "to": [],
-     "text": "+1 to your Lockpicking and Hacking level, so you can pick locks and hack terminals one level higher."
+     "text": "+1 to your Lockpicking and Hacking level for each piece worn, so each piece lets you pick locks and hack terminals one level higher."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Lockpicking level",
+      "Hacking level"
+     ],
+     "rows": [
+      [
+       "1",
+       "+1",
+       "+1"
+      ],
+      [
+       "2",
+       "+2",
+       "+2"
+      ],
+      [
+       "3",
+       "+3",
+       "+3"
+      ],
+      [
+       "4",
+       "+4",
+       "+4"
+      ],
+      [
+       "5",
+       "+5",
+       "+5"
+      ]
+     ],
+     "cap": "Lockpicking level +5 with 5 pieces, Hacking level +5 with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "SAFE",
@@ -12504,11 +13086,51 @@
    "desc": [
     {
      "to": [],
-     "text": "Enemies are 25% less likely to detect you, and you make 25% less noise while sneaking."
+     "text": "For each piece worn you are harder to detect (+25) and make 25% less noise while sneaking. Four pieces take the noise away completely."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Harder to detect",
+      "Less noise while sneaking"
+     ],
+     "rows": [
+      [
+       "1",
+       "+25",
+       "25%"
+      ],
+      [
+       "2",
+       "+50",
+       "50%"
+      ],
+      [
+       "3",
+       "+75",
+       "75%"
+      ],
+      [
+       "4",
+       "+100",
+       "100%"
+      ],
+      [
+       "5",
+       "+125",
+       "100%"
+      ]
+     ],
+     "cap": "Harder to detect +125 with 5 pieces, Less noise while sneaking 100% with 4 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "Sneak",
@@ -13898,11 +14520,46 @@
    "desc": [
     {
      "to": [],
-     "text": "Food, drink and chems weigh 20% less."
+     "text": "Food, drink and chems weigh 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Weight taken off food, drink and chems"
+     ],
+     "rows": [
+      [
+       "1",
+       "20%"
+      ],
+      [
+       "2",
+       "40%"
+      ],
+      [
+       "3",
+       "60%"
+      ],
+      [
+       "4",
+       "80%"
+      ],
+      [
+       "5",
+       "90%"
+      ]
+     ],
+     "cap": "90% with 5 pieces. The game never lets it go past 90%",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [
      "FDC",
@@ -15347,11 +16004,45 @@
    "desc": [
     {
      "to": [],
-     "text": "2% chance to evade an attack."
+     "text": "2% chance to evade an attack for each piece worn, up to 10% with all 5 pieces. It doesn't work while you are over your carry weight."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Armour"
+     ],
+     "head": [
+      "Pieces worn",
+      "Chance to evade"
+     ],
+     "rows": [
+      [
+       "1",
+       "2%"
+      ],
+      [
+       "2",
+       "4%"
+      ],
+      [
+       "3",
+       "6%"
+      ],
+      [
+       "4",
+       "8%"
+      ],
+      [
+       "5",
+       "10%"
+      ]
+     ],
+     "cap": "10% with 5 pieces",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [],
     "note": ""

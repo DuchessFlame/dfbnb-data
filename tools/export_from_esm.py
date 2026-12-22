@@ -16,6 +16,7 @@ straight from the game files, so these no longer need xEdit:
     SPEL    SPEL_Export_<Month>_<Year>_HEADER/_EFFECTS/_CONDITIONS.tsv  (ExportSPELToCSV.pas)
     GLOB    GLOB_Export_<Month>_<Year>.tsv          (ExportGLOBToCSV.pas)
     AVIF    AVIF_Export_<Month>_<Year>.tsv          (ExportAVIFToTSV.pas)
+    AVLIM   AVLIM_Export_<Month>_<Year>.tsv         (Python only: each stat's start value, lowest and highest)
     KYWD    KYWD_Export_<Month>_<Year>.tsv + _Refs  (ExportKYWDToCSV.pas)
     CURV    CURV_Export_<Month>_<Year>_CURV.tsv      (ExportCURVToTSV.pas; points: extract_curvetables.py + CI)
     CMPO    CMPO_Export_<Month>_<Year>.tsv          (ExportCMPOToTSV.pas)
@@ -518,6 +519,21 @@ def exp_avif(esm):
         rows.append((["%08X" % r.fid, cc(r.edid), cc(esm.lstring(r.full)), cc(esm.lstring(r.first("DESC"))),
                       cc(esm.lstring(r.first("ANAM"))), str(len(refs))], refs))
     return _pad_refs(rows, ["FormID", "EDID", "FULL", "DESC", "ANAM", "ReferencedByCount"])
+
+
+def exp_avlim(esm):
+    """What each stat starts at and how low / high the game lets it go (NAM0 / NAM5 / NAM6),
+    e.g. Legendary_Armor_WeightAmmoValue stops at 90, so five 20% pieces give 90%.
+    Blank = no limit. A file of its own: AVIF_Export ends in Referenced By columns."""
+    out = ["FormID\tEDID\tDefault\tMin\tMax"]
+    for r in R.xedit_order(esm, "AVIF"):
+        row = []
+        for sub in ("NAM0", "NAM5", "NAM6"):
+            v = r.first(sub)
+            v = struct.unpack("<f", v[:4])[0] if v and len(v) >= 4 else None
+            row.append("" if v is None or abs(v) > 1e30 else _fmt_float(v))
+        out.append("\t".join(["%08X" % r.fid, cc(r.edid)] + row))
+    return out
 
 
 # ------------------------------------------------------------- KYWD ------
@@ -6348,6 +6364,7 @@ EXPORTS = {
     "SPEL": (["SPEL"], "SPEL_Export", exp_spel),
     "GLOB": (["GLOB"], "GLOB_Export", exp_glob),
     "AVIF": (["AVIF"], "AVIF_Export", exp_avif),
+    "AVLIM": (["AVIF"], "AVLIM_Export", exp_avlim),
     "KYWD": (["KYWD"], "KYWD_Export", exp_kywd),
     "CURV": (["CURV"], "CURV_Export", exp_curv),
     "CMPO": (["CMPO"], "CMPO_Export", exp_cmpo),

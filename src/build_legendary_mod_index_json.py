@@ -727,6 +727,22 @@ def main():
             on_unique[str(se.get("formId", "")).upper()].add(u["name"])
 
     wording = jload(WORDING, {}) or {}
+    avlim = newest(tsv_dir, "AVLIM_Export_*.tsv", live_tsv)
+    if not avlim:
+        log("WARN no AVLIM_Export (stat limits): the per-piece Values tables are missing")
+    curve_file = {}
+    cf = newest(tsv_dir, "CURV_Export_*_CURV.tsv", live_tsv)
+    if cf:
+        with open(cf, encoding="utf-8-sig", errors="replace", newline="") as f:
+            for r in csv.reader(f, delimiter="\t"):
+                if len(r) > 2 and r[2].lower().endswith(".json"):
+                    curve_file[r[1]] = r[2].replace("\\", "/").lower()
+
+    def curve_points(edid):
+        d = jload(os.path.join(CURVE_ROOT, curve_file.get(edid, "-")))
+        return [(p["x"], p["y"]) for p in d["curve"]] if d else None
+
+    gamedata = legendary_mod_values.game(avlim, newest(tsv_dir, "SPEL_Export_*_EFFECTS.tsv", live_tsv), curve_points)
     codes = wording.get("codes", {})
     descs = wording.get("desc", {})
     notes = wording.get("creatureNotes", {})
@@ -755,6 +771,11 @@ def main():
                 # numbers read straight from the ESM (records the exports don't carry, e.g. an
                 # actor value's default) are listed with their source in "evidence"
                 vpool, vpct = set(pool), set(pct_pool)
+                # totals worked out from the files (pieces added up, stat limits)
+                for t in legendary_mod_values.tables(it, None, {}, gamedata):
+                    for x in NUM_RE.findall(" ".join([t["cap"]] + [c for row in t["rows"] for c in row[1:]])):
+                        vpool.add(round(abs(float(x.replace(",", ""))), 3))
+                        vpct.add(round(abs(float(x.replace(",", ""))), 3))
                 for e in v:
                     for n in (e.get("evidence") or {}).get("numbers", []):
                         vpool.add(round(float(n), 3))
@@ -817,7 +838,7 @@ def main():
         mods.append({
             "id": it["id"], "name": it["name"], "star": it["star"], "applies": it["appliesTo"],
             "desc": desc, "descSource": src,
-            "values": legendary_mod_values.tables(it, desc if src == "written" else None, wording.get("valueLabels", {})),
+            "values": legendary_mod_values.tables(it, desc if src == "written" else None, wording.get("valueLabels", {}), gamedata),
             "abbr": {"codes": ab.get("codes", []), "note": ab.get("note", "")},
             "creatures": cre, "creatureNotes": cnotes,
             "craft": {"bench": box.get("workbench", ""), "comps": comps},

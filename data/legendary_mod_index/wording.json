@@ -980,7 +980,7 @@
   ],
   "1|Regenerating": [
    {
-    "text": "Your Health slowly regenerates (+0.5 Heal Rate)."
+    "text": "Your Health slowly regenerates: +0.5 Heal Rate for each piece worn, up to +2.5 with all 5 pieces."
    }
   ],
   "1|Sniper's": [
@@ -1055,7 +1055,7 @@
   ],
   "2|Antiseptic": [
    {
-    "text": "Lowers your chance of catching a disease from the world around you (+25 Environmental Disease Resistance)."
+    "text": "Lowers your chance of catching a disease from the world around you: +25 Environmental Disease Resistance for each piece worn, up to +125 with all 5 pieces."
    }
   ],
   "2|Basher's": [
@@ -1201,7 +1201,7 @@
   ],
   "2|Powered": [
    {
-    "text": "+5 Action Point regeneration."
+    "text": "+5 Action Point regeneration for each piece worn, up to +25 with all 5 pieces."
    }
   ],
   "2|Pyro-Technician's": [
@@ -1265,7 +1265,7 @@
   ],
   "3|Acrobat's": [
    {
-    "text": "Take 50% less falling damage."
+    "text": "Take 50% less falling damage with one piece. Two pieces stop it completely."
    }
   ],
   "3|Active": [
@@ -1275,7 +1275,7 @@
   ],
   "3|Adamantium": [
    {
-    "text": "Your limbs take 15% less damage."
+    "text": "Your limbs take 15% less damage for each piece worn, up to 75% less with all 5 pieces."
    }
   ],
   "3|Agility": [
@@ -1285,7 +1285,7 @@
   ],
   "3|Arms Keeper's": [
    {
-    "text": "Weapons you carry weigh 20% less (not grenades and mines)."
+    "text": "Weapons you carry weigh 20% less for each piece worn (not grenades and mines). The game stops at 90% less, so the fifth piece only does half as much."
    }
   ],
   "3|Barbarian": [
@@ -1295,7 +1295,7 @@
   ],
   "3|Belted": [
    {
-    "text": "Ammo weighs 20% less."
+    "text": "Ammo weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
    }
   ],
   "3|Blocker": [
@@ -1340,12 +1340,12 @@
      "Armour",
      "Power Armour"
     ],
-    "text": "5% chance to block attacks automatically."
+    "text": "5% chance to block attacks automatically for each piece worn, up to 25% with all 5 pieces. It adds to the 40% from a Defender's melee weapon."
    }
   ],
   "3|Dissipating": [
    {
-    "text": "Radiation damage heals faster (+100 Radiation Damage Recovery)."
+    "text": "Radiation damage heals faster: +100 Radiation Damage Recovery for each piece worn, up to +500 with all 5 pieces."
    }
   ],
   "3|Diver's": [
@@ -1440,7 +1440,7 @@
   ],
   "3|Pack Rat's": [
    {
-    "text": "Junk weighs 20% less."
+    "text": "Junk weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
    }
   ],
   "3|Perception": [
@@ -1450,7 +1450,7 @@
   ],
   "3|Reflex": [
    {
-    "text": "2% chance to evade an attack."
+    "text": "2% chance to evade an attack for each piece worn, up to 10% with all 5 pieces. It doesn't work while you are over your carry weight."
    }
   ],
   "3|Resilient": [
@@ -1460,12 +1460,12 @@
   ],
   "3|Safecracker's": [
    {
-    "text": "+1 to your Lockpicking and Hacking level, so you can pick locks and hack terminals one level higher."
+    "text": "+1 to your Lockpicking and Hacking level for each piece worn, so each piece lets you pick locks and hack terminals one level higher."
    }
   ],
   "3|Secret Agent's": [
    {
-    "text": "Enemies are 25% less likely to detect you, and you make 25% less noise while sneaking."
+    "text": "For each piece worn you are harder to detect (+25) and make 25% less noise while sneaking. Four pieces take the noise away completely."
    }
   ],
   "3|Sentinel's": [
@@ -1490,7 +1490,7 @@
   ],
   "3|Thru-hiker's": [
    {
-    "text": "Food, drink and chems weigh 20% less."
+    "text": "Food, drink and chems weigh 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
    }
   ],
   "3|Toxic": [
@@ -1548,7 +1548,7 @@
   ],
   "4|Choo-Choo's": [
    {
-    "text": "Enemies you hit with Pain Train bleed for up to 200 damage over 5 seconds."
+    "text": "Enemies you hit with Pain Train bleed for 20 damage over 5 seconds for each piece worn, up to 100 with all 5 pieces."
    }
   ],
   "4|Combo-Breaker's": [
@@ -1610,7 +1610,7 @@
   ],
   "4|Miasma's": [
    {
-    "text": "Poisons enemies near you for 10 damage per second."
+    "text": "Poisons enemies near you for 10 damage per second for each piece worn, up to 50 with all 5 pieces."
    }
   ],
   "4|Pin-Pointer's": [
@@ -1667,7 +1667,13 @@
   ],
   "4|Rejuvenator's": [
    {
-    "text": "Gain Health and Action Point regeneration as you fill your Hunger and Thirst meters."
+    "text": "Regain Health while you are fed and Action Points while you are hydrated. The fuller each meter and the more pieces you wear, the more you regain (see Values). The Rejuvenated perk raises it when you are full, but rank 2 only counts while you have 100 Rads or less. It doesn't work for Ghouls.",
+    "evidence": {
+     "numbers": [
+      100
+     ],
+     "source": "SURV_Hunger_Ability [SPEL:00026841] / SURV_Thirst_Ability [SPEL:00054DF3] conditions: Rads <= 100"
+    }
    }
   ],
   "4|Runner's": [
@@ -1850,6 +1856,7 @@
   "4|Stalwart's": "How fast power armour breaks",
   "4|Thrill-Seeker's": "Reload and melee attack speed",
   "4|Charged": "Extra damage",
+  "4|Choo-Choo's": "Bleed damage over 5 seconds",
   "3|Active": "Max Action Points",
   "3|Healthy": "Max Health",
   "3|Burning|W": "Fire damage over 7 seconds",
