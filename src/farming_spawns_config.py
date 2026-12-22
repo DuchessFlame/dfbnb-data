@@ -62,6 +62,11 @@ CREAM = {
     # Resolve Position by the item's own base FormID too (like Mappalachia), catching
     # any directly world-placed base the ref columns miss. Needs a local DB reseed.
     "place_item_bases": True,
+    "maps_expand": True,
+    "fixed_sources": ["direct", "static"],
+    # The "Generate Resource Button" in Cow Spots Creamery, not a bottle: the creamery
+    # has 14 cream spots, which is also what Dario counted in game (22 Dec 2026).
+    "exclude_refs": ["08C8D1"],
     "items": [
         {
             "formid": "0012DB3D",
@@ -600,6 +605,17 @@ MIRELURK_EGG = {
     # JSON has random_encounters: null gets no section at all.
     "random_encounters": [],
     "place_item_bases": True,   # pull-by-base (like Mappalachia); needs a local DB reseed
+    "map_base": "/wp-content/uploads/guide-images/farming-eggs/mirelurk-eggs/",
+    "map_ext": ".jpg",
+    "maps_expand": True,
+    "fixed_sources": ["harvestable"],
+    # 8 eggs inside Black Pool Caverns (HIDE04SkylineCaverns, a raider hideout). It has no
+    # map marker in the live game yet, so nobody can go there. Take this out when it opens.
+    "exclude_markers": ["Black Pool Caverns"],
+    "marker_renames": {
+        # Same names as the Deathclaw Egg page.
+        "Enclave Research Facility": "Transmission Station 1AT-U03 (Enclave Research Facility)",
+    },
     "items": [
         {
             "formid": "0023E9D4",

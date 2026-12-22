@@ -1,0 +1,1055 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/lure-weed.json + data/plant_guide_extras.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-lure-weed",
+ "name": "Lure Weed",
+ "form_id": "00111346",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Vegetable",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 5,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Lure Weed is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (360/6 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 360.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [],
+  "recipes": [
+   {
+    "name": "Chew Stick",
+    "form_id": "002944CA",
+    "recipe_edid": "co_meal_AnglerLureWeedVegetableCooked",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Lure Weed",
+      "qty": 1,
+      "url": "/bnb/farming/plants/lure-weed/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Luck",
+      "display": "+1 Fortify Luck",
+      "duration": "30 min",
+      "label": "Luck",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": null,
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Feast Side Table",
+     "edid": "ATX_ENTM_CAMP_Collector_FeastSideTable",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Lure Weed",
+       "form_id": "00111346",
+       "rate": 0.020833,
+       "rate_display": "2.0833%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [
+    {
+     "name": "Cooler",
+     "rate": 0.01990000000000003,
+     "rate_display": "1.99%"
+    },
+    {
+     "name": "Lunch Pail",
+     "rate": 0.01990000000000003,
+     "rate_display": "1.99%"
+    },
+    {
+     "name": "Sunny's Lunch Pail",
+     "rate": 0.01990000000000003,
+     "rate_display": "1.99%"
+    },
+    {
+     "name": "Chem Cooler",
+     "rate": 0.010000000000000009,
+     "rate_display": "1%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.010000000000000009,
+     "rate_display": "1%"
+    },
+    {
+     "name": "Duffle Bag",
+     "rate": 0.010000000000000009,
+     "rate_display": "1%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.0020000000000000018,
+     "rate_display": "0.2%"
+    }
+   ]
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Marie",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "10%"
+   ],
+   "rate_display": "10%",
+   "rate_value": 0.1,
+   "count": 1
+  },
+  {
+   "name": "Duchess",
+   "marker": "The Wayward",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "6.775%"
+   ],
+   "rate_display": "6.775%",
+   "rate_value": 0.06775,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Chad",
+   "marker": "Camden Park",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Lewisburg Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Welch Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Pete Rutledge",
+   "marker": "City Hall",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Fast Nicky",
+   "marker": "Quentino's Night Club",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Carmen",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "May",
+   "marker": "Highway Town Interior",
+   "region": "Burning Springs",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Hocking Hills Vendor Bot",
+   "marker": "Hocking Hills Train Station",
+   "region": "Burning Springs",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Phoenix",
+   "marker": "Watoga Shopping Plaza",
+   "region": "Cranberry Bog",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Watoga Vendor Bot",
+   "marker": "Watoga Station",
+   "region": "Cranberry Bog",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Mack",
+   "marker": "Charleston Fire Department",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Charleston Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Bob",
+   "marker": "Flatwoods",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Morgantown Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sutton Station",
+   "region": "Forest",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Sunny",
+   "marker": "Foundation",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Grahm",
+   "marker": "Monongah Power Plant",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Pleasant Valley Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "R&G Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sunnytop Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Brotherhood Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Free States Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Responders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Shopping Mall Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "The Whitespring Station Vendor",
+   "marker": "Whitespring Station",
+   "region": "Savage Divide",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Murry",
+   "marker": "",
+   "region": "Skyline Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Wallace",
+   "marker": "Berkeley Springs Station",
+   "region": "The Mire",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Beckham",
+   "marker": "Raleigh Clay's Bunker",
+   "region": "The Mire",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Greg",
+   "marker": "Grafton",
+   "region": "Toxic Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Grafton Station",
+   "region": "Toxic Valley",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Molly",
+   "marker": "The Crater",
+   "region": "Toxic Valley",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "A.T.H.E.N.A.",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Astronaut Emerson Vendor",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Beckett",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Daphne",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Hunter",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Marshal Canton",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Sam Nguyen",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Scavenger Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 6
+  },
+  {
+   "name": "Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Traveling Merchant",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Vera Thornberg",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  },
+  {
+   "name": "Xerxo",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "2.5%"
+   ],
+   "rate_display": "2.5%",
+   "rate_value": 0.025,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "005FF9CA",
+   "edid": "BS02_MQ01_Penance_LL_Quest_Rewards",
+   "name": "A Knight's Penance",
+   "type": "Primary",
+   "note": "Chance the item is in the A Knight's Penance reward pool per event/activity payout.",
+   "rate_value": 0.01,
+   "rate_display": "1%",
+   "rate_lines": [
+    "1%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Lure Weed Location Guide",
+ "blurb": "Where to find Lure Weed in Fallout 76. There is only one plant in the whole game, in the mineshaft inside the Tunnel of Love.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/lure-weed/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Tunnel of Love (Ash Heap)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/lure-weed/ash-heap-tunnel-of-love-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "in_place_caption": "Plant in place",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": [
+    {
+     "marker": "Tunnel of Love",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "67481E"
+     ],
+     "coords": [
+      5275.3212890625,
+      2310.1728515625
+     ],
+     "breakdown": [
+      {
+       "label": "Lure Weed",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Lure Weed",
+       "ref": "67481E",
+       "source_type": "static",
+       "coords": [
+        5275.3212890625,
+        2310.1728515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": []
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

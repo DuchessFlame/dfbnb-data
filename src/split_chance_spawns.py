@@ -114,7 +114,9 @@ def chance_block(moved, order, doc):
         "total_markers": sum(len(r["markers"]) for r in regions_out),
         "total": sum(r["placements"] for r in regions_out),
         # per-ITEM map folder; the region tile filename is appended by the renderer
-        "map_base": ebuild.image_base(doc, doc.get("set") or "", doc.get("name") or ""),
+        # The page's own folder first: a photo borrowed from another page (a recipe card in
+        # the chem galleries) must not decide where this item's maps live.
+        "map_base": doc.get("map_base") or ebuild.image_base(doc, doc.get("set") or "", doc.get("name") or ""),
     }
 
 

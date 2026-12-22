@@ -1,0 +1,718 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/gut-shroom.json + data/plant_guide_extras.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-gut-shroom",
+ "name": "Gut Shroom",
+ "form_id": "00412186",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Vegetable",
+    "Irradiated",
+    "Fungus",
+    "Glowing fungus",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 6,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Gut Shroom is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (360/6 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 360.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [],
+  "recipes": [
+   {
+    "name": "Gut Shroom Soup",
+    "form_id": "00424B70",
+    "recipe_edid": "co_meal_GutShroomCookedSoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Gut Shroom",
+      "qty": 1,
+      "url": "/bnb/farming/plants/gut-shroom/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 30 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 30.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify XP Bonus",
+      "display": "+5 Fortify XP Bonus",
+      "duration": "30 min",
+      "label": "XP Bonus",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Simple Gut Shroom Tea",
+    "form_id": "00424B6E",
+    "recipe_edid": "co_meal_GutShroomVegetableCookedTea",
+    "category": "Drink",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Gut Shroom",
+      "qty": 1,
+      "url": "/bnb/farming/plants/gut-shroom/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 10 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 10.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Perception",
+      "display": "+1 Fortify Perception",
+      "duration": "30 min",
+      "label": "Perception",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Forever Farm Agri-Bot Collectron Station",
+     "edid": "SCORE_S28_ENTM_CAMP_Utility_Collectron_Farmworker",
+     "obtain": "Purchase with tickets from the Dead or Alive Scoreboard (Season 28)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Gut Shroom",
+       "form_id": "00412186",
+       "rate": 0.012273,
+       "rate_display": "1.2273%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Communist Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_Communist",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "4 min 48 sec",
+     "items": [
+      {
+       "name": "Gut Shroom",
+       "form_id": "00412186",
+       "rate": 0.007826,
+       "rate_display": "0.7826%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Feast Side Table",
+     "edid": "ATX_ENTM_CAMP_Collector_FeastSideTable",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Gut Shroom",
+       "form_id": "00412186",
+       "rate": 0.020833,
+       "rate_display": "2.0833%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": []
+  }
+ },
+ "vendor_list": [],
+ "events_activities": [],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Gut Shroom Location Guide",
+ "blurb": "Where to find Gut Shrooms in Fallout 76, and what they are used for.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/gut-shroom/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/gut-shroom/gut-shroom.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "The Burrows (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/gut-shroom/the-mire-the-burrows-cell-map.jpg",
+   "desc": "10 spawns inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "in_place_caption": "Plant in place",
+ "fixed_note": [
+  "The Gut Shrooms in the eyes of the other Cultist Mothman skulls around the map can't be picked. The skull near Ella Ames' Bunker is the only one that works."
+ ],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": []
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Ella Ames' Bunker",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B227",
+      "59B228"
+     ],
+     "coords": [
+      178387.328125,
+      99447.3046875
+     ],
+     "breakdown": [
+      {
+       "label": "Gut Shroom",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gut Shroom #1 and #2",
+       "ref": "59B227",
+       "source_type": "static",
+       "coords": [
+        178387.328125,
+        99447.3046875
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, face southeast and align yourself with the Thunder Mt. Power Plant Yard workshop marker. Run forward, through the water, and around some trees. Keep going until you see a Cultist Mothman shrine on your left. The Cultist should attack you as you pass. If you reach the bridge, you've gone too far and need to turn back. The Gut Shrooms are in the eyes on the skull.",
+       "image_bottom": "",
+       "refs": [
+        "59B227",
+        "59B228"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "The Burrows North (inside)",
+     "count": 10,
+     "sources": {
+      "static": 10
+     },
+     "image_top": "",
+     "directions": "I suggest running ahead and completely clearing the Burrows of enemies and then fast-traveling back to the Burrows North map marker and re-entering. This will not respawn the enemies. You will need to have completed the quest Waste Management to access the last two Gut Shrooms in this location.",
+     "image_bottom": "",
+     "refs": [
+      "412469",
+      "41246A",
+      "41246B",
+      "41246C",
+      "41246D",
+      "41246E",
+      "41246F",
+      "412470",
+      "412471",
+      "412472"
+     ],
+     "coords": [
+      112.817169189453,
+      -4615.4453125
+     ],
+     "breakdown": [
+      {
+       "label": "Gut Shroom",
+       "count": 10,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gut Shroom #1",
+       "ref": "412469",
+       "source_type": "static",
+       "coords": [
+        112.817169189453,
+        -4615.4453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #2",
+       "ref": "41246A",
+       "source_type": "static",
+       "coords": [
+        1198.12475585938,
+        1723.03857421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #3",
+       "ref": "41246B",
+       "source_type": "static",
+       "coords": [
+        -199.459564208984,
+        2433.48901367187
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #4",
+       "ref": "41246C",
+       "source_type": "static",
+       "coords": [
+        -2099.52758789062,
+        1605.78186035156
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #5",
+       "ref": "41246D",
+       "source_type": "static",
+       "coords": [
+        -3501.72631835937,
+        585.460021972656
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #6",
+       "ref": "41246E",
+       "source_type": "static",
+       "coords": [
+        -5707.57421875,
+        -202.416870117187
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #7",
+       "ref": "41246F",
+       "source_type": "static",
+       "coords": [
+        -4109.45263671875,
+        3936.46459960937
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #8",
+       "ref": "412470",
+       "source_type": "static",
+       "coords": [
+        -4834.4375,
+        4122.69287109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #9",
+       "ref": "412471",
+       "source_type": "static",
+       "coords": [
+        341.948608398438,
+        7001.27490234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gut Shroom #10",
+       "ref": "412472",
+       "source_type": "static",
+       "coords": [
+        816.465270996094,
+        12045.7021484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

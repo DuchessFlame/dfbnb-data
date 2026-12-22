@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-build_scorched_statue_guide.py — /df/farming/fossilised-scorched/ (22 Dec 2026)
+build_scorched_statue_guide.py — /df/data-mining/fossilised-scorched/ (22 Dec 2026)
 
 The "Petrified Corpse" statues (ScorchedStatue01-05): what searching one can give
 you, in % order, how they fall apart, and where they stand.
@@ -54,7 +54,7 @@ BREAK = {"chance": "0050D7F5", "min": "0050D7F1", "max": "0050D7F3"}   # GLOBs
 LEVEL = 100
 MAPPALACHIA_DB = os.environ.get("MAPPALACHIA_DB", r"D:\Mappalachia\data\mappalachia.db")
 GEO_CACHE = os.path.join(REPO, "data", "farming_spawns", "geo_cache_scorched_statues.json")
-MAP_BASE = "/wp-content/uploads/guide-images/farming-guides/fossilised-scorched/"
+MAP_BASE = "/wp-content/uploads/guide-images/data-mining/fossilised-scorched/"
 RENAMES = {
     "Enclave Research Facility": "Transmission Station 1AT-U03 (Enclave Research Facility)",
     "Mezzanine Level": "Top of the World (Mezzanine Level)",

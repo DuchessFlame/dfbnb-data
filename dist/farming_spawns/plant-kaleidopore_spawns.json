@@ -1,0 +1,925 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/kaleidopore.json + data/plant_guide_extras.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-kaleidopore",
+ "name": "Kaleidopore Flower",
+ "form_id": "003FFADB",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Herb",
+    "Flowers",
+    "Kaleidopore",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 6,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Kaleidopore Flower is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (90/1.5 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 90.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [],
+  "recipes": [
+   {
+    "name": "Formula P",
+    "form_id": "00417A42",
+    "recipe_edid": "co_chem_SFS09_FormulaP",
+    "category": "Chems",
+    "workbench": "Chemistry Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Antiseptic",
+      "qty": 1,
+      "url": "/df/farming/junk/antiseptic/"
+     },
+     {
+      "name": "Ash Rose",
+      "qty": 2,
+      "url": "/bnb/farming/plants/ash-rose/"
+     },
+     {
+      "name": "Bloodleaf",
+      "qty": 1,
+      "url": "/bnb/farming/plants/bloodleaf/"
+     },
+     {
+      "name": "Kaleidopore Flower",
+      "qty": 2,
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Gun Accuracy",
+      "display": "+33 Gun Accuracy",
+      "duration": "5 min",
+      "label": "Gun Accuracy",
+      "value": 33.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Fortify Charisma",
+      "display": "+5 Fortify Charisma",
+      "duration": "5 min",
+      "label": "Charisma",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Fortify Luck",
+      "display": "+3 Fortify Luck",
+      "duration": "5 min",
+      "label": "Luck",
+      "value": 3.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Chems: Thirst",
+      "display": "Quenches thirst (180/3 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 180.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Chance Addiction Calmex",
+      "display": "35% chance of addiction",
+      "duration": null,
+      "label": "Addiction Chance",
+      "value": 35.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "GHL_SURV_Chem_Effect",
+      "display": "+720 Feral Meter (ghouls)",
+      "duration": null,
+      "label": "Feral Meter (ghouls)",
+      "value": 720.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Formula P",
+    "plan_routes": [
+     {
+      "route": "Event: Project Paradise (2 friendly creatures survived)",
+      "rate_display": "18.75%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Project Paradise (1 friendly creature survived)",
+      "rate_display": "16.6667%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Project Paradise (3 friendly creatures survived)",
+      "rate_display": "9.0909%",
+      "kind": "event"
+     },
+     {
+      "route": "Custodial Compulsions",
+      "rate_display": "1.3158%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hells Eagles",
+      "rate_display": "1.3158%",
+      "kind": "quest"
+     },
+     {
+      "route": "Regent of the Dead",
+      "rate_display": "1.3158%",
+      "kind": "quest"
+     },
+     {
+      "route": "Mutated Party Pack",
+      "rate_display": "0.641%",
+      "kind": "container"
+     },
+     {
+      "route": "Mutated Package",
+      "rate_display": "0.3205%",
+      "kind": "container"
+     }
+    ]
+   }
+  ]
+ },
+ "farming_tips": {
+  "spawn_note": "Kaleidopore Flower comes from picking Kaleidopores.",
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Crafting Formula P",
+    "text": "Don't forget to equip Chemist and Super Duper perk card when crafting Formula P."
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Gamma Green Tea",
+    "text": "+1 from flowers",
+    "type": "Drink"
+   },
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": null,
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Budding Apothecary",
+     "edid": "ATX_Resource_BuddingApothecary_Flora",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Kaleidopore Flower",
+       "form_id": "003FFADB",
+       "rate": 0.058824,
+       "rate_display": "5.8823%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": []
+  }
+ },
+ "vendor_list": [],
+ "events_activities": [],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Kaleidopore Location Guide",
+ "blurb": "Where to find Kaleidopore in Fallout 76. Picking one gives you a Kaleidopore Flower, used to make Formula P.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/kaleidopore/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Arktos Pharma Biome Lab (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/kaleidopore/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "29 spawns inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "in_place_caption": "Plant in place",
+ "fixed_counts": [
+  {
+   "count": 3,
+   "label": "in the Lobby"
+  },
+  {
+   "count": 5,
+   "label": "in Habitat B"
+  },
+  {
+   "count": 21,
+   "label": "in Habitat C"
+  }
+ ],
+ "fixed_note": [
+  "They are all inside Arktos Pharma. None grow in Habitat A."
+ ],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Arktos Pharma Biome Lab",
+     "count": 29,
+     "sources": {
+      "static": 29
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "4041B2",
+      "4041B3",
+      "4041B9",
+      "403580",
+      "403582",
+      "403587",
+      "403589",
+      "40358B",
+      "3FE9F7",
+      "3FE9F8",
+      "3FE9F9",
+      "3FE9FA",
+      "3FE9FB",
+      "3FE9FC",
+      "3FE9FD",
+      "3FE9FE",
+      "3FE9FF",
+      "3FEA00",
+      "3FEA01",
+      "3FEA02",
+      "3FEA03",
+      "3FEA04",
+      "3FEA05",
+      "3FEA06",
+      "3FEA07",
+      "3FEA08",
+      "3FEA12",
+      "3FEA13",
+      "3FEA15"
+     ],
+     "coords": [
+      -8710.515625,
+      -2509.4736328125
+     ],
+     "breakdown": [
+      {
+       "label": "Kaleidopore (Lobby)",
+       "count": 3,
+       "source_type": "static"
+      },
+      {
+       "label": "Kaleidopore (Habitat B)",
+       "count": 5,
+       "source_type": "static"
+      },
+      {
+       "label": "Kaleidopore (Habitat C)",
+       "count": 21,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Kaleidopore #1",
+       "ref": "4041B2",
+       "source_type": "static",
+       "coords": [
+        -4151.10302734375,
+        -1526.89428710938
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Lobby"
+      },
+      {
+       "label": "Kaleidopore #2",
+       "ref": "4041B3",
+       "source_type": "static",
+       "coords": [
+        -4225.12109375,
+        -1699.35144042969
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Lobby"
+      },
+      {
+       "label": "Kaleidopore #3",
+       "ref": "4041B9",
+       "source_type": "static",
+       "coords": [
+        -4054.02709960937,
+        -1858.486328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Lobby"
+      },
+      {
+       "label": "Kaleidopore #4",
+       "ref": "403580",
+       "source_type": "static",
+       "coords": [
+        -937.360656738281,
+        -4024.93872070313
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat B"
+      },
+      {
+       "label": "Kaleidopore #5",
+       "ref": "403582",
+       "source_type": "static",
+       "coords": [
+        -379.575103759766,
+        -3737.29077148438
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat B"
+      },
+      {
+       "label": "Kaleidopore #6",
+       "ref": "403587",
+       "source_type": "static",
+       "coords": [
+        927.55419921875,
+        -5333.177734375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat B"
+      },
+      {
+       "label": "Kaleidopore #7",
+       "ref": "403589",
+       "source_type": "static",
+       "coords": [
+        -25.0683879852295,
+        -5797.02392578125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat B"
+      },
+      {
+       "label": "Kaleidopore #8",
+       "ref": "40358B",
+       "source_type": "static",
+       "coords": [
+        -1497.4150390625,
+        -4374.365234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat B"
+      },
+      {
+       "label": "Kaleidopore #9",
+       "ref": "3FE9F7",
+       "source_type": "static",
+       "coords": [
+        -8710.515625,
+        -2509.4736328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #10",
+       "ref": "3FE9F8",
+       "source_type": "static",
+       "coords": [
+        -8263.4921875,
+        -2061.89282226562
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #11",
+       "ref": "3FE9F9",
+       "source_type": "static",
+       "coords": [
+        -8422.8671875,
+        -1350.29943847656
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #12",
+       "ref": "3FE9FA",
+       "source_type": "static",
+       "coords": [
+        -8412.755859375,
+        -1223.4912109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #13",
+       "ref": "3FE9FB",
+       "source_type": "static",
+       "coords": [
+        -9855.8818359375,
+        -923.5947265625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #14",
+       "ref": "3FE9FC",
+       "source_type": "static",
+       "coords": [
+        -11267.5263671875,
+        -1995.38024902344
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #15",
+       "ref": "3FE9FD",
+       "source_type": "static",
+       "coords": [
+        -11222.8369140625,
+        -2207.39868164062
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #16",
+       "ref": "3FE9FE",
+       "source_type": "static",
+       "coords": [
+        -10390.1201171875,
+        -2854.95971679687
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #17",
+       "ref": "3FE9FF",
+       "source_type": "static",
+       "coords": [
+        -11454.703125,
+        -3481.83935546875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #18",
+       "ref": "3FEA00",
+       "source_type": "static",
+       "coords": [
+        -11236.4677734375,
+        -4721.50732421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #19",
+       "ref": "3FEA01",
+       "source_type": "static",
+       "coords": [
+        -9517.2626953125,
+        -6009.31884765625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #20",
+       "ref": "3FEA02",
+       "source_type": "static",
+       "coords": [
+        -9860.3779296875,
+        -5870.43701171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #21",
+       "ref": "3FEA03",
+       "source_type": "static",
+       "coords": [
+        -8457.6689453125,
+        -4344.12890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #22",
+       "ref": "3FEA04",
+       "source_type": "static",
+       "coords": [
+        -7019.48828125,
+        -4363.81005859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #23",
+       "ref": "3FEA05",
+       "source_type": "static",
+       "coords": [
+        -6649.0830078125,
+        -5465.998046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #24",
+       "ref": "3FEA06",
+       "source_type": "static",
+       "coords": [
+        -5783.49755859375,
+        -5779.9287109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #25",
+       "ref": "3FEA07",
+       "source_type": "static",
+       "coords": [
+        -5372.98388671875,
+        -6255.81103515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #26",
+       "ref": "3FEA08",
+       "source_type": "static",
+       "coords": [
+        -6950.13525390625,
+        -3299.1533203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #27",
+       "ref": "3FEA12",
+       "source_type": "static",
+       "coords": [
+        -9873.876953125,
+        -970.515747070312
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #28",
+       "ref": "3FEA13",
+       "source_type": "static",
+       "coords": [
+        -7446.2314453125,
+        -5067.37060546875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      },
+      {
+       "label": "Kaleidopore #29",
+       "ref": "3FEA15",
+       "source_type": "static",
+       "coords": [
+        -7871.27294921875,
+        -3780.09155273438
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "Habitat C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

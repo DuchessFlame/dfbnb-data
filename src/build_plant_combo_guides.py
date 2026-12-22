@@ -34,6 +34,7 @@ single item, plus how to plant it.
 
   python src/build_plant_combo_guides.py            # live
   python src/build_plant_combo_guides.py crops      # the crop pages only
+  python src/build_plant_combo_guides.py wild       # the wild plant pages only (load_wild / build_wild)
   python src/build_plant_combo_guides.py --pts      # PTS
 """
 import collections
@@ -254,8 +255,9 @@ def farming_tips(cons, keywords, spawn_note, channel):
 # ── One item's sections ─────────────────────────────────────────────────────
 def item_doc(item, ctx, spawn_note):
     fid, name = item["form_id"], item["name"]
+    sig = item.get("sig") or "ALCH"                # MISC: a plant that gives junk
     targets = {fid}
-    cons = B.build_consumption(fid, ctx["tsv"], name)
+    cons = B.build_consumption(fid, ctx["tsv"], name) if sig == "ALCH" else None
     used_for = collections.OrderedDict([
         ("consumption", cons),
         ("modifiers", ctx["modifiers"]),
@@ -263,14 +265,18 @@ def item_doc(item, ctx, spawn_note):
         ("recipes", B.build_recipes(name, ctx["recipe_guide"], ctx["bench_cat"],
                                     ctx["tsv"], ctx["guide_urls"])),
     ])
-    src = sources.get_sources([{"formid": fid, "sig": "ALCH"}], ctx["tables"])
+    if sig == "MISC":
+        junk = B._build_junk_used_for({"items": [{"formid": fid, "full": name}]}, ctx["dist"], ctx["tsv"])
+        used_for["lead"], used_for["challenges"] = junk["lead"], junk["challenges"]
+    src = sources.get_sources([{"formid": fid, "sig": sig}], ctx["tables"])
     closure = src["lvli_closure"]
     doc = collections.OrderedDict()
     doc["name"] = name
     doc["form_id"] = fid
     doc["used_for"] = used_for
     kw = (ctx["alch"].get(fid) or {}).get("Keywords_Flat") or ""
-    tips = farming_tips(cons, kw, spawn_note, ctx["channel"])
+    tips = (junk_tips(fid, ctx, spawn_note) if sig == "MISC"
+            else farming_tips(cons, kw, spawn_note, ctx["channel"]))
     if tips:
         doc["farming_tips"] = tips
     doc["drop_rates"] = collections.OrderedDict([
@@ -665,6 +671,347 @@ def build_crop(crop, crops, ctx):
     return out_path
 
 
+# ── Wild plants: one page per plant in data/plant_guide_extras.json ─────────
+# Plants you can only pick, not grow (Dec 2026: Kaleidopore, Pitcher Plant, Fever
+# Blossom, Ginseng Root, Lure Weed, Tato Blossom). The item, its uses and every spot
+# come from the game files; the extras file only holds Duchess's own words, photos and
+# the marker names her directions start from. A new plant = a new block there, plus its
+# slug in PLANT_COMBO_PAGES (df-bnb-guide.js and the renderer).
+EXTRAS = os.path.join(REPO, "data", "plant_guide_extras.json")
+V94_GATE = "NukeFlora_SwapPercent_V94"
+
+
+def load_wild():
+    try:
+        with open(EXTRAS, encoding="utf-8") as fh:
+            return {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
+    except OSError:
+        return {}
+
+
+def wild_item(pd, ctx):
+    """The item a plant hands out: (FormID, signature). The nuked version is skipped."""
+    for fl in pd.get("flora") or []:
+        if "florarad" in (fl.get("edid") or "").lower():
+            continue
+        m = _REF.match(((ctx["flor"].get(fl["form_id"].upper()) or {}).get("Produce") or "").strip())
+        todo = [(m.group(1).upper(), m.group(3).upper())] if m else []
+        while todo:
+            fid, sig = todo.pop(0)
+            if sig in ("ALCH", "MISC"):
+                return fid, sig
+            for e in ctx["lvli"].entries_by_list.get(fid, []):
+                r = _REF.match((e.get("LVLO_Reference") or "").strip())
+                if r:
+                    todo.append((r.group(1).upper(), r.group(3).upper()))
+    return None, None
+
+
+def spot_chances(pd, ctx):
+    """({LPI list FormID (int): chance the plant is standing there}, Vault 94 swap).
+
+    A spot placed through an LPI_ list can carry its own roll (Ginseng: 65%, otherwise
+    an already-picked plant). The swap is the chance, inside Vault 94 only, that the
+    nuked version grows instead: (chance, plant name, what it gives)."""
+    own = {f["form_id"].upper() for f in pd.get("flora") or []
+           if "florarad" not in (f.get("edid") or "").lower()}
+    res, out, swap = ctx["rates"].res, {}, None
+    for lid, rows in ctx["lvli"].entries_by_list.items():
+        if not (rows and (rows[0].get("LVLI_EDID") or "").lower().startswith("lpi_")):
+            continue
+        refs = [_REF.match((e.get("LVLO_Reference") or "").strip()) for e in rows]
+        if not any(m and m.group(1).upper() in own for m in refs):
+            continue
+        for e, m in zip(rows, refs):
+            conds = [e[f"Cond{i}"] for i in range(1, 11) if e.get(f"Cond{i}")]
+            p = res.extract_grp_chance(conds)
+            if m and m.group(1).upper() in own:
+                out[int(lid, 16)] = 1.0 if p is None else p
+            elif m and p is not None and any(V94_GATE in c for c in conds):
+                fl = ctx["flor"].get(m.group(1).upper()) or {}
+                r = _REF.match((fl.get("Produce") or "").strip())
+                gives = (ctx["alch"].get(r.group(1).upper()) or {}).get("FULL") if r else ""
+                swap = (p, fl.get("FLOR_FULL") or "", (gives or "").strip())
+    return out, swap
+
+
+def _placed_bases(key):
+    """{ref hex: FormID (int) of what is placed there}, from the committed geo cache."""
+    path = os.path.join(REPO, "data", "plant_spawns", key + ".json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return {f"{int(k.rsplit(':', 1)[1]):06X}": v.get("base") for k, v in json.load(fh).items()}
+
+
+def _grows_outdoors(key):
+    path = os.path.join(REPO, "data", "plant_spawns", key + ".json")
+    with open(path, encoding="utf-8") as fh:
+        return any(v.get("space") == 2480661 for v in json.load(fh).values())   # Appalachia
+
+
+def _pct(p):
+    return f"{round(p * 100, 1):g}%"
+
+
+def shape_wild(regions, ex, key, name, chances, swap, base_of):
+    """Marker names, walking order, per-spot chances, directions and photos."""
+    from spawns_engine import route_order
+    pics = PLANT_MAPS + key + "/"
+    by = {r["region"]: r for r in regions}
+    for mv in ex.get("merge") or []:
+        src = next((l for l in by[mv["from"][0]]["locations"] if l["marker"] == mv["from"][1]), None)
+        dst = next((l for l in by[mv["to"][0]]["locations"] if l["marker"] == mv["to"][1]), None)
+        if not src or not dst:
+            print(f"::warning::[wild] {key}: can't merge {mv['from']} into {mv['to']}")
+            continue
+        for s in src["spawns"]:
+            s["note"] = mv.get("note") or ""
+        dst["spawns"] += src["spawns"]
+        dst["refs"] += src["refs"]
+        dst["count"] += src["count"]
+        by[mv["from"][0]]["locations"].remove(src)
+    route = route_order.load("plant-" + key)
+    text, used = ex.get("spawn_text") or {}, set()
+    room_of = {r: rm["name"] for rm in ex.get("rooms") or [] for r in rm["refs"]}
+    room_rank = {rm["name"]: i for i, rm in enumerate(ex.get("rooms") or [])}
+    sure = total = 0
+    tally = collections.Counter()
+    for reg in regions:
+        for loc in reg["locations"]:
+            loc["marker"] = (ex.get("rename") or {}).get(f"{reg['region']}|{loc['marker']}", loc["marker"])
+        rank = {m: i for i, m in enumerate(route["markers"].get(reg["region"], []))}
+        reg["locations"].sort(key=lambda l: (rank.get(l["marker"], 999), l["marker"].lower()))
+        for loc in reg["locations"]:
+            where = f"{reg['region']}|{loc['marker']}"
+            t = text.get(where) or {}
+            used.add(where)
+            order = {r: i for i, r in enumerate(route["spawns"].get((reg["region"], loc["marker"]), []))}
+            loc["spawns"].sort(key=lambda s: (room_rank.get(room_of.get(s["ref"]), 99), order.get(s["ref"], 999)))
+            loc["refs"] = [s["ref"] for s in loc["spawns"]] or loc["refs"]
+            loc["count"] = len(loc["refs"])
+            loc["sources"] = {"static": loc["count"]}
+            if t.get("map"):
+                loc["image_top"] = pics + t["map"]
+            if t.get("getting_there"):
+                loc["directions"] = t["getting_there"]
+            rates = collections.OrderedDict()
+            authored, seen_num = t.get("spawns") or {}, {}
+            for i, s in enumerate(loc["spawns"], 1):
+                seen_num[s["ref"]] = i
+                p = chances.get(base_of.get(s["ref"]), 1.0)
+                if swap and p < 1 and loc["marker"].startswith("Vault 94"):
+                    p *= 1 - swap[0]
+                total += 1
+                sure += p >= 1
+                rates.setdefault((room_of.get(s["ref"]), p), []).append(s)
+                tally[room_of.get(s["ref"])] += 1
+                bits = [s.get("note") or "", room_of.get(s["ref"]) or "",
+                        f"{_pct(p)} chance to be there" if p < 1 else ""]
+                s["note"] = ", ".join(b for b in bits if b)
+                if not s["note"]:
+                    s.pop("note")
+                s["label"] = f"{name} #{i}" if loc["count"] > 1 else name
+                a = authored.get(s["ref"]) or {}
+                if a.get("directions"):
+                    s["directions"] = a["directions"]
+                if a.get("item"):
+                    s["image_bottom"] = pics + a["item"]
+            for r in authored:
+                if r not in seen_num:
+                    print(f"::warning::[wild] {key}: {where}: spot {r} is no longer in the game files")
+            # Spots that share one photo and one set of directions become one block.
+            for grp in t.get("groups") or []:
+                mem = [s for s in loc["spawns"] if s["ref"] in grp]
+                if len(mem) > 1:
+                    nums = sorted(seen_num[s["ref"]] for s in mem)
+                    head = next((s for s in mem if s["ref"] in authored), mem[0])
+                    head["label"] = f"{name} #{nums[0]} {'and' if len(nums) == 2 else 'to'} #{nums[-1]}"
+                    head["refs"] = [s["ref"] for s in mem]
+                    loc["spawns"] = [s for s in loc["spawns"] if s is head or s not in mem]
+            loc["breakdown"] = [dict({"label": name + (f" ({rm})" if rm else ""), "count": len(v),
+                                      "source_type": "static"}, **({"rate_display": _pct(p)} if p < 1 else {}))
+                                for (rm, p), v in rates.items()]
+    for where in text:
+        if where not in used:
+            print(f"::warning::[wild] {key}: no marker called {where} any more")
+    counts = []
+    if room_of:
+        counts = [{"count": tally[rm["name"]], "label": f"in {'the ' if rm['name'] == 'Lobby' else ''}{rm['name']}"}
+                  for rm in ex["rooms"]]
+        if tally[None]:
+            counts.append({"count": tally[None], "label": "in other rooms"})
+    elif sure < total:
+        lo = min(p for p in chances.values())
+        counts = [{"count": sure, "label": "always there"},
+                  {"count": total - sure, "label": f"with a {_pct(lo)} chance to be there"}]
+    return regions, counts
+
+
+def junk_tips(fid, ctx, spawn_note):
+    """Farming Tips for a plant that gives a junk item (Pitcher Plant: Digested Goo)."""
+    w = 0.0
+    path = tsv_source.newest("MISC_Export_*.tsv", channel=ctx["channel"], required=False)
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        rd = csv.reader(fh, delimiter="\t")
+        col = next(rd).index("Weight")
+        for row in rd:
+            if row and row[0].upper() == fid:
+                w = float(row[col] or 0)
+                break
+    cards = perk_ranks.cards(["green_thumb", "pack_rat"], ctx["channel"])
+    ranks = []
+    for r in (cards.get("pack_rat") or {}).get("ranks") or []:
+        if r.get("percent"):
+            ranks.append({"rank": r["rank"], "reduction": r["percent"],
+                          "weight": r2(w * (1 - float(r["percent"].rstrip("%")) / 100))})
+    ft = collections.OrderedDict()
+    if spawn_note:
+        ft["spawn_note"] = spawn_note
+    ft.update([("spoils", False), ("base_weight", w), ("object_type", "Junk"),
+               ("yield_perk", "green_thumb"), ("weight_perk", "pack_rat"), ("weight_perk_ranks", ranks),
+               ("backpack_mod", None), ("armour_mod", "pack_rats"), ("magazines_affect_yield", False),
+               ("good_with_salt", False), ("perk_cards", cards)])
+    return ft
+
+
+def _misc_rows(channel):
+    path = tsv_source.newest("MISC_Export_*.tsv", channel=channel, required=False)
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        rd = csv.reader(fh, delimiter="\t")
+        head = next(rd)
+        a, b = head.index("FormID"), head.index("FULL")
+        for row in rd:
+            if len(row) > max(a, b):
+                yield {"FormID": row[a], "FULL": row[b]}
+
+
+def wild_boosts(url, ctx):
+    """(magazine lines, other lines) from dist/harvest_boosts.json, by the page's own URL."""
+    # The PTS copy carries no guide links yet, so the live one stands in for it.
+    for path in (ctx["dist_file"]("harvest_boosts.json"),
+                 os.path.join(ctx["repo_dist"], "harvest_boosts.json")):
+        with open(path, encoding="utf-8") as fh:
+            hb = json.load(fh)
+        row = next((p for p in hb["plants"] if p.get("url") == url), None)
+        if row:
+            break
+    mags, other = [], []
+    if not row:
+        print(f"::warning::[wild] no harvest boosts row for {url}")
+        return mags, other
+    for b in hb["boosts"]["plants"]:
+        if row.get(b["key"]) != "yes" or b["key"] == "green_thumb":
+            continue
+        txt = b["effect"]
+        if b["key"] == "backwoodsman_4" and row.get("backwoodsman_4_owned") == "yes":
+            txt += ", plus a guaranteed extra one in a location with a player-owned workshop"
+        (mags if b["type"] == "Magazine" else other).append({"name": b["name"], "text": txt, "type": b["type"]})
+    return mags, other
+
+
+def region_recipes(name, ctx):
+    """Regional versions of a recipe (Healing Salve, Disease Cure) that use `name`.
+    recipe_guide.json lists them under the main recipe as region_variants, with their
+    own ingredients, so build_recipes() never sees them."""
+    if "cobj_edids" not in ctx:
+        path = max((p for p in glob.glob(os.path.join(ctx["tsv"], "COBJ_Export_*.tsv"))
+                    if not p.endswith("_Refs.tsv")), key=tsv_source.export_key)
+        with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+            ctx["cobj_edids"] = {r[1] for r in csv.reader(fh, delimiter="\t") if len(r) > 1}
+    recs = []
+    for rec in B._iter_recipe_entries(ctx["recipe_guide"]):
+        for v in rec.get("region_variants") or []:
+            if name not in (v.get("ingredients") or {}) or v["edid"] == rec.get("recipe_edid"):
+                continue
+            stem = re.sub(r"_Workbench(ChemLab|Cooking)$", "", v["edid"])
+            bench = [b for s, b in (("ChemLab", "Chemistry Station"), ("Cooking", "Cooking Station"))
+                     if any(e.endswith(re.sub("^co_[a-z]+_", "", stem) + "_Workbench" + s) for e in ctx["cobj_edids"])]
+            recs.append(dict(rec, name=f"{rec['name']} ({v['region']})", recipe_edid=v["edid"],
+                             workbench=" or ".join(bench) or rec.get("workbench"), howToObtain=[],
+                             ingredients=[{"name": n, "qty": q} for n, q in v["ingredients"].items()],
+                             region_variants=None))
+    return B.build_recipes(name, {"categories": recs}, ctx["bench_cat"], ctx["tsv"], ctx["guide_urls"])
+
+
+def build_wild(key, ex, ctx):
+    path = os.path.join(ctx["plants_dir"], key + ".json")
+    if not os.path.exists(path):
+        path = os.path.join(ctx["repo_dist"], "plants", key + ".json")
+    if not os.path.exists(path):
+        print(f"  [skip] {key}: no plant doc")
+        return None
+    pd = json.load(open(path, encoding="utf-8"))
+    fid, sig = wild_item(pd, ctx)
+    if not fid:
+        print(f"::warning::[wild] {key}: no item found - skipped")
+        return None
+    if sig == "MISC":
+        name = ctx["misc_name"](fid)
+    else:
+        name = (ctx["alch"][fid].get("FULL") or "").strip()
+    slug = "plant-" + key
+    out_path = os.path.join(ctx["out_dir"], f"{slug}_spawns.json")
+    keep, keep_markers = _existing_slots(out_path)
+    prev = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else {}
+
+    spot = ex.get("spot_label") or pd["name"]
+    note = f"{name} comes from picking {spot}s." if spot != name and not spot.startswith(name) else None
+    item = item_doc({"form_id": fid, "name": name, "sig": sig}, ctx, note)
+    ft = item["farming_tips"]
+    if ex.get("tips"):
+        ft["tips"] = ex["tips"]
+    ft["magazine_notes"], ft["harvest_notes"] = wild_boosts(pd.get("url"), ctx)
+    have = {c.get("edid") for c in item["used_for"]["challenges"]}
+    item["used_for"]["challenges"] += [c for c in pd.get("used_for") or [] if c.get("edid") not in have]
+    item["used_for"]["recipes"] = sorted(item["used_for"]["recipes"] + region_recipes(name, ctx),
+                                         key=lambda r: r["name"].lower())
+
+    chances, swap = spot_chances(pd, ctx)
+    regions = merge_regions([pd], keep, keep_markers, spot)
+    regions, counts = shape_wild(regions, ex, key, spot, chances, swap, _placed_bases(key))
+    notes = list(ex.get("fixed_note") or [])
+    if swap and any(l["marker"].startswith("Vault 94") for r in regions for l in r["locations"]):
+        notes.append(f"Inside Vault 94, each spot has a {_pct(swap[0])} chance to grow the nuked version "
+                     f"({swap[1]}) instead, which gives {swap[2]}.")
+
+    doc = collections.OrderedDict()
+    doc["_meta"] = {"generated": (pd.get("_meta") or {}).get("generated") or "",
+                    "source": f"dist/plants/{key}.json + data/plant_guide_extras.json + "
+                              "farming pipeline (src/build_plant_combo_guides.py)"}
+    doc["set"], doc["slug"] = "plants", slug
+    doc.update(item)
+    doc["page_title"] = pd.get("page_title") or f"{pd['name']} Location Guide"
+    doc["blurb"] = ex.get("blurb") or pd.get("blurb") or ""
+    doc["map_base"] = PLANT_MAPS + key + "/"
+    doc["map_ext"] = ".jpg"
+    if _grows_outdoors(key):                       # indoor-only plants have no 4K world map
+        doc["full_map"] = doc["map_base"] + key + ".jpg"
+    doc["maps_expand"] = True
+    doc["interior_maps"] = crop_interiors(key, doc["map_base"], prev.get("interior_maps"))
+    doc["breakdown_lead"] = "Grows here:"
+    doc["in_place_caption"] = "Plant in place"
+    if counts:
+        doc["fixed_counts"] = counts
+    if notes:
+        doc["fixed_note"] = notes
+    doc["regions"] = regions
+    doc["chance_spawns"] = merge_chance([pd])
+    if ex.get("gallery"):
+        doc["gallery"] = [{"url": doc["map_base"] + g["file"], "caption": g["caption"],
+                           "credit": g["credit"]} for g in ex["gallery"]]
+    os.makedirs(ctx["out_dir"], exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+    n = sum(l["count"] for r in regions for l in r["locations"])
+    uf = doc["used_for"]
+    print(f"  {slug:<24} fixed:{n:>5}  {name} [{fid} {sig}]: v{len(doc['vendor_list'])} "
+          f"e{len(doc['events_activities'])} m{len(doc['treasure_maps']['maps'])} "
+          f"r{len(uf['recipes'] or [])} c{len(uf['challenges'])} int{len(doc['interior_maps'])} "
+          f"cont{len((doc['drop_rates'].get('containers') or {}).get('types') or [])}")
+    return out_path
+
+
 def load_ctx(pts):
     channel = "pts" if pts else "live"
     dist = os.path.join(REPO, "dist", "pts") if pts else os.path.join(REPO, "dist")
@@ -694,6 +1041,8 @@ def load_ctx(pts):
         "vendors": B._load_vendor_master(dist),
         "flor": _flor_rows(tsv),
         "alch": _alch_rows(tsv),
+        "misc_name": lambda fid: next(
+            (r["FULL"].strip() for r in _misc_rows(channel) if r["FormID"].upper() == fid), fid),
     }
 
 
@@ -711,11 +1060,18 @@ def main(argv=None):
     for c in crops:
         if not want or c["key"] in want or "crops" in want:
             build_crop(c, crops, ctx)
+    wild = load_wild()
+    print(f"[plant-combo-guides] {len(wild)} wild plant(s): " + ", ".join(wild))
+    for k, ex in wild.items():
+        if not want or k in want or "wild" in want:
+            build_wild(k, ex, ctx)
     # The Nuka-Cola pages use the same sections and need the same built files, so they
     # run here, after everything they read exists (both workflows call this script).
     if not want:
         import build_nuka_cola_guide_docs
         build_nuka_cola_guide_docs.main(["--pts"] if pts else [], ctx)
+        import build_nuka_cola_machines
+        build_nuka_cola_machines.main(["--pts"] if pts else [], ctx)
 
 
 if __name__ == "__main__":

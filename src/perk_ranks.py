@@ -78,6 +78,7 @@ CARDS = {
     "green_thumb":        ("GreenThumbCard",        "Green Thumb",         None),
     "can_do":             ("CanDoCard",             "Can Do!",             None),
     "cola_nut":           ("ColaNutCard",           "Cola Nut",            None),
+    "pack_rat":           ("PackRatCard",           "Pack Rat",            None),
 }
 
 _CACHE: dict = {}

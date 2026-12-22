@@ -1,0 +1,1287 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/fever-blossom.json + data/plant_guide_extras.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-fever-blossom",
+ "name": "Fever Blossom",
+ "form_id": "00113106",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Herb",
+    "Flowers",
+    "Fever blossom",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 4,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Fever Blossom is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (90/1.5 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 90.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "name": "Pick Fever Blossoms",
+    "edid": "CUT_Challenge_Weekly_Pick_Flowers_SUB_FeverBlossom",
+    "page": "cut",
+    "type": "Weekly",
+    "required": 10
+   }
+  ],
+  "recipes": [
+   {
+    "name": "Steeped Fever Blossom Tea",
+    "form_id": "002944DA",
+    "recipe_edid": "co_meal_FeverBlossomHerbTastyTea",
+    "category": "Drink",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Fever Blossom",
+      "qty": 2,
+      "url": "/bnb/farming/plants/fever-blossom/",
+      "is_main": true
+     },
+     {
+      "name": "Soot Flower",
+      "qty": 2,
+      "url": "/bnb/farming/plants/soot-flower/"
+     },
+     {
+      "name": "Honey",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/honey/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "+AP Regen",
+      "display": "+5 Action Point regen",
+      "duration": "1 hour",
+      "label": "+AP Regen",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (900/15 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 900.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+1 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 1.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Steeped Fever Blossom Tea",
+    "plan_routes": [
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "17.6025%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "17.6025%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Big Game Hunter",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Buried with Honor",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Pass the Buck",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Target Rich Environment",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Vital Equipment",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: Jail Break",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Swarm of Suitors",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Prickett's Fort Confederate Assault",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Prickett's Fort Union Defense",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Grafton Day",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Manhunt",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Patrol Duty",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Protest March",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cheating Death",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Fun and Games",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0347%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     }
+    ]
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Gamma Green Tea",
+    "text": "+1 from flowers",
+    "type": "Drink"
+   },
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "FloraTron Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_FloraTron",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "9 min",
+     "items": [
+      {
+       "name": "Fever Blossom",
+       "form_id": "00113106",
+       "rate": 0.142857,
+       "rate_display": "14.2857%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Budding Apothecary",
+     "edid": "ATX_Resource_BuddingApothecary_Flora",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Fever Blossom",
+       "form_id": "00113106",
+       "rate": 0.058824,
+       "rate_display": "5.8823%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": []
+  }
+ },
+ "vendor_list": [],
+ "events_activities": [],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Fever Blossom Location Guide",
+ "blurb": "Where to find Fever Blossoms in Fallout 76, and what they are used for.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/fever-blossom/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/fever-blossom/fever-blossom.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "The Deep (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/fever-blossom/forest-the-deep-cell-map.jpg",
+   "desc": "32 spawns inside"
+  },
+  {
+   "name": "Vault 94 (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/fever-blossom/the-mire-vault-94-cell-map.jpg",
+   "desc": "4 spawns inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "in_place_caption": "Plant in place",
+ "fixed_note": [
+  "Inside Vault 94, each spot has a 10% chance to grow the nuked version (Volatile Fever Blossom) instead, which gives Raw Crimson Flux."
+ ],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Point Pleasant",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "29CF04"
+     ],
+     "coords": [
+      -172735.25,
+      71179.921875
+     ],
+     "breakdown": [
+      {
+       "label": "Fever Blossom",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Fever Blossom",
+       "ref": "29CF04",
+       "source_type": "static",
+       "coords": [
+        -172735.25,
+        71179.921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "The Deep",
+     "count": 32,
+     "sources": {
+      "static": 32
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5454F2",
+      "5454F3",
+      "5454F4",
+      "5454F5",
+      "5454F6",
+      "5454F7",
+      "5454F8",
+      "5454F9",
+      "5454FA",
+      "5454FB",
+      "5454FC",
+      "5454FD",
+      "5454FE",
+      "5454FF",
+      "545500",
+      "545501",
+      "545502",
+      "545503",
+      "545504",
+      "54555E",
+      "5455B6",
+      "5455B8",
+      "5455BB",
+      "5455C5",
+      "5455C6",
+      "5455C9",
+      "5455D1",
+      "5455D4",
+      "5455D7",
+      "5455DD",
+      "5455E0",
+      "5469B6"
+     ],
+     "coords": [
+      8384.470703125,
+      -10500.4296875
+     ],
+     "breakdown": [
+      {
+       "label": "Fever Blossom",
+       "count": 32,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Fever Blossom #1",
+       "ref": "5454F2",
+       "source_type": "static",
+       "coords": [
+        8687.9658203125,
+        -574.094055175781
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #2",
+       "ref": "5454F3",
+       "source_type": "static",
+       "coords": [
+        9172.5849609375,
+        -837.126770019531
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #3",
+       "ref": "5454F4",
+       "source_type": "static",
+       "coords": [
+        10057.78515625,
+        -937.724487304687
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #4",
+       "ref": "5454F5",
+       "source_type": "static",
+       "coords": [
+        9721.1533203125,
+        -958.083618164062
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #5",
+       "ref": "5454F6",
+       "source_type": "static",
+       "coords": [
+        10264.8154296875,
+        -1410.62060546875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #6",
+       "ref": "5454F7",
+       "source_type": "static",
+       "coords": [
+        11195.4228515625,
+        -1668.16064453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #7",
+       "ref": "5454F8",
+       "source_type": "static",
+       "coords": [
+        10822.5615234375,
+        -1959.66064453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #8",
+       "ref": "5454F9",
+       "source_type": "static",
+       "coords": [
+        6692.02294921875,
+        -4899.40966796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #9",
+       "ref": "5454FA",
+       "source_type": "static",
+       "coords": [
+        9451.830078125,
+        -4096.91943359375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #10",
+       "ref": "5454FB",
+       "source_type": "static",
+       "coords": [
+        7359.78369140625,
+        -8962.9609375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #11",
+       "ref": "5454FC",
+       "source_type": "static",
+       "coords": [
+        8446.7900390625,
+        -9178.5908203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #12",
+       "ref": "5454FD",
+       "source_type": "static",
+       "coords": [
+        8309.10546875,
+        -10430.1396484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #13",
+       "ref": "5454FE",
+       "source_type": "static",
+       "coords": [
+        8384.470703125,
+        -10500.4296875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #14",
+       "ref": "5454FF",
+       "source_type": "static",
+       "coords": [
+        7609.13525390625,
+        -11176.7412109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #15",
+       "ref": "545500",
+       "source_type": "static",
+       "coords": [
+        9290.2978515625,
+        -11699.8515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #16",
+       "ref": "545501",
+       "source_type": "static",
+       "coords": [
+        9796.5771484375,
+        -12056.7041015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #17",
+       "ref": "545502",
+       "source_type": "static",
+       "coords": [
+        10405.07421875,
+        -10465.6044921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #18",
+       "ref": "545503",
+       "source_type": "static",
+       "coords": [
+        10439.958984375,
+        -9237.283203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #19",
+       "ref": "545504",
+       "source_type": "static",
+       "coords": [
+        10529.8291015625,
+        -9303.71875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #20",
+       "ref": "54555E",
+       "source_type": "static",
+       "coords": [
+        9412.923828125,
+        -409.973571777344
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #21",
+       "ref": "5455B6",
+       "source_type": "static",
+       "coords": [
+        10527.2763671875,
+        -3860.18383789063
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #22",
+       "ref": "5455B8",
+       "source_type": "static",
+       "coords": [
+        10207.017578125,
+        -4263.978515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #23",
+       "ref": "5455BB",
+       "source_type": "static",
+       "coords": [
+        9759.30078125,
+        -4020.0234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #24",
+       "ref": "5455C5",
+       "source_type": "static",
+       "coords": [
+        8463.8974609375,
+        -2709.59008789062
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #25",
+       "ref": "5455C6",
+       "source_type": "static",
+       "coords": [
+        8309.6806640625,
+        -2991.4287109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #26",
+       "ref": "5455C9",
+       "source_type": "static",
+       "coords": [
+        7922.79296875,
+        -3416.69775390625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #27",
+       "ref": "5455D1",
+       "source_type": "static",
+       "coords": [
+        7774.98095703125,
+        -3899.68310546875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #28",
+       "ref": "5455D4",
+       "source_type": "static",
+       "coords": [
+        6994.8623046875,
+        -3931.47583007812
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #29",
+       "ref": "5455D7",
+       "source_type": "static",
+       "coords": [
+        6630.5205078125,
+        -4231.9296875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #30",
+       "ref": "5455DD",
+       "source_type": "static",
+       "coords": [
+        6449.8623046875,
+        -5118.62841796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #31",
+       "ref": "5455E0",
+       "source_type": "static",
+       "coords": [
+        6056.7001953125,
+        -5552.16796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #32",
+       "ref": "5469B6",
+       "source_type": "static",
+       "coords": [
+        9457.4248046875,
+        -8152.10107421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Vault 94",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5BE151",
+      "5BE4F9",
+      "5BF9B3",
+      "5C0317"
+     ],
+     "coords": [
+      -14479.5078125,
+      125.595565795898
+     ],
+     "breakdown": [
+      {
+       "label": "Fever Blossom",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Fever Blossom #1",
+       "ref": "5BE151",
+       "source_type": "static",
+       "coords": [
+        -16407.3125,
+        367.225891113281
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #2",
+       "ref": "5BE4F9",
+       "source_type": "static",
+       "coords": [
+        -14479.5078125,
+        125.595565795898
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #3",
+       "ref": "5BF9B3",
+       "source_type": "static",
+       "coords": [
+        -13604.9140625,
+        2694.86059570313
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Fever Blossom #4",
+       "ref": "5C0317",
+       "source_type": "static",
+       "coords": [
+        -11603.126953125,
+        -4578.8291015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ },
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/fever-blossom/fever-blossom-credit-k1tt3h.avif",
+   "caption": "Fever Blossom",
+   "credit": "Image credit: k1tt3h on Discord"
+  }
+ ]
+}

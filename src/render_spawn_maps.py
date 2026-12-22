@@ -167,6 +167,7 @@ PAGE_TYPE_LABELS = {
     "scorchbeast": {"ambush": "Fissure Site",
                     "queen": "Scorchbeast Queen (Fissure Site Prime)",
                     "corpse": "Scorchbeast Corpse"},
+    "nuka-cola-machines": {"machine": "Nuka-Cola Machine"},
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
     "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
     "fossilised-scorched": {"static": "Petrified Corpse"},
@@ -389,6 +390,10 @@ SOURCES = {
         # it holds only the real fixed spawns, under the region / marker the page shows.
         os.path.join(REPO, "dist", "farming_spawns", f"nuka-{slug}_spawns.json"),
         os.path.join(REPO, "data", "nuka_cola_spawns", "geo_cache.json")),
+    # Nuka-Cola Machines (src/build_nuka_cola_machines.py): one dot per machine, not per bottle.
+    "nuka-machines": lambda slug: (
+        os.path.join(REPO, "dist", "farming_spawns", "nuka-machines_spawns.json"),
+        os.path.join(REPO, "data", "nuka_cola_spawns", "machines_geo.json")),
     "chainsaw": lambda slug: (
         os.path.join(REPO, "dist", "chainsaws", f"{slug}.json"),
         os.path.join(REPO, "data", "chainsaw_spawns", "geo_cache.json")),

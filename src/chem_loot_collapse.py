@@ -49,6 +49,14 @@ def collapse(doc):
     if is_chem:
         drop_types |= CHEM_ALSO_DROP
     dropped = Counter()
+    # Nothing here to strip: leave the doc alone. Counts must not be redone from the
+    # spawn blocks, because one block can stand for several spots (grouped plants) and
+    # some pages list places with no blocks at all (Fossilised Scorched), which this
+    # used to wipe (22 Dec 2026).
+    if not any(s.get("source_type") in drop_types for r in doc.get("regions", [])
+               for l in r.get("locations", []) if not l.get("spawns_compacted")
+               for s in l.get("spawns") or []):
+        return before, before
     for region in doc.get("regions", []):
         kept_locs = []
         for loc in region.get("locations", []):
@@ -64,8 +72,12 @@ def collapse(doc):
             if not kept:
                 continue
             loc["spawns"] = kept
-            loc["count"] = len(kept)
-            loc["sources"] = dict(Counter(s.get("source_type") for s in kept))
+            # A grouped block ("Mirelurk Egg #1 to #4") carries its spots in `refs`.
+            n = Counter()
+            for s in kept:
+                n[s.get("source_type")] += len(s.get("refs") or [1])
+            loc["count"] = sum(n.values())
+            loc["sources"] = dict(n)
             if isinstance(loc.get("breakdown"), list):
                 loc["breakdown"] = [b for b in loc["breakdown"]
                                     if (b.get("source_type") or b.get("type")) not in drop_types]

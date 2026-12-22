@@ -83,6 +83,7 @@ INTERIOR_REGION_OVERRIDES = {
     "Spruce Knob Boat Rental": "Savage Divide",
     "Van Lowe Taxidermy": "Ash Heap",                # Lewisburg (Duchess, 17 Oct 2026; matches the game LCTN)
     "Vault 94 G.E.C.K. Wing": "The Mire",            # part of Vault 94; the LCTN map tags it Ash Heap
+    "Vault 94 Entrance": "The Mire",                 # same (22 Dec 2026)
     "Vault-Tec Ag Research Center": "Savage Divide",
     # Still UNRESOLVED on purpose — need your call (some may be instanced player
     # Shelters with no real region, which is correct to leave off the page):

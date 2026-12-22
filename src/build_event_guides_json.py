@@ -223,8 +223,12 @@ class Data:
         self.notes = {(r["QuestFormID"], r["Index"]): r["Text"] for r in rows("QUST2_Export_*_RewardQuests.tsv")
                       if r["RowKind"] == "StageNote"}
         self.spots = {}                         # (location, marker type) -> how many places
-        for r in rows("LCTN_Export_*_LCSR.tsv", keep={"LCTN_FormID", "LocRefType_EDID", "Ref_FormID"}):
+        self.placed = {}                        # placed reference -> editorID of what stands there
+        for r in rows("LCTN_Export_*_LCSR.tsv", keep={"LCTN_FormID", "LocRefType_EDID", "Ref_FormID", "Ref_Display"}):
             self.spots.setdefault((r["LCTN_FormID"], r["LocRefType_EDID"]), set()).add(r["Ref_FormID"])
+            m = re.search(r"\(Places (\w+)", r["Ref_Display"] or "")
+            if m:
+                self.placed[r["Ref_FormID"]] = m[1]
         self.spell_size = {}
         for r in rows("SPEL_Export_*_EFFECTS.tsv"):
             g = (r["MAGG_Global"] or "").split(" ")[-1]
@@ -412,9 +416,13 @@ class Guide:
             raise KeyError(f"unknown token {m[0]}")
         return re.sub(r"\{([a-z]+(?::[^}]+)?)\}", sub, text)
 
-    def places(self, marker):
+    def marked(self, marker):
+        """Placed references in the event's location that carry the marker."""
         locs = {m for l in self.page.get("regionLocations", []) for m in re.findall(r"\[LCTN:(\w+)\]", l["location"])}
-        n = sum(len(self.d.spots.get((x, marker), ())) for x in locs)
+        return set().union(*(self.d.spots.get((x, marker), set()) for x in locs))
+
+    def places(self, marker):
+        n = len(self.marked(marker))
         if not n:
             raise KeyError(f"no {marker} in the event's location")
         return n
@@ -1034,14 +1042,58 @@ class Guide:
                 "pts": os.environ.get("DFBNB_PTS_LABEL") == "1", "review": not ok}
 
 
+def building_groups(d, g, w, key):
+    """layout "buildings" (Most Wanted cutouts and safes): one group per building, its
+    cutouts as one entry and one entry per safe. The safe's kind and what it pays come
+    from the game; every safe and cutout must be written, or the build warns."""
+    kinds, pays = w["safe_names"], {}
+    for m in w["markers"]["safes"]:
+        for ref in g.marked(m):
+            pays[ref] = int(re.search(r"(\d+)$", m)[1])
+    def img(f):
+        return "" if not f else f if f.startswith("/") else w["imageBase"] + f
+    regions, cutouts, seen = [], 0, set()
+    for grp in w["groups"]:
+        locs, c = [], grp.get("cutouts")
+        if c:
+            cutouts += c["count"]
+            locs.append({"marker": f"{c['count']} cutout{'' if c['count'] == 1 else 's'}", "count": 0, "spawns": [{
+                "label": f"{grp['name']} cutouts", "map_number": 1, "directions": c["directions"],
+                "image_top": img(grp["photo"]), "image_bottom": img(c["closeup"])}]})
+        for i, s in enumerate(grp["safes"], 1):
+            if s["ref"] not in pays:
+                warn(f"{key}: safe {s['ref']} in {grp['name']} is no longer in the event")
+                continue
+            seen.add(s["ref"])
+            kind = next(v for k, v in kinds.items() if d.placed.get(s["ref"], "").startswith(k))
+            locs.append({"marker": f"Safe {i} \u2013 {kind} ({pays[s['ref']]} Buckaroos)", "count": 0, "spawns": [{
+                "label": f"{grp['name']} safe {i}", "map_number": len(locs) + 1, "directions": s["directions"],
+                "image_top": "" if c or i > 1 else img(grp["photo"]), "image_bottom": img(s["closeup"])}]})
+        n = len(grp["safes"])
+        pill = [f"{c['count']} cutout{'' if c['count'] == 1 else 's'}"] if c else []
+        regions.append({"region": grp["name"], "pill": ", ".join(pill + [f"{n} safe{'' if n == 1 else 's'}"]), "locations": locs})
+    have = g.places(w["markers"]["cutouts"])
+    if have != cutouts:
+        warn(f"{key}: {have} cutouts in the game, {cutouts} written")
+    for ref in sorted(set(pays) - seen):
+        warn(f"{key}: safe {ref} is in the game but not written")
+    return regions, {"cutouts": have, "safes": len(pays)}
+
+
 def spawn_page(d, path):
     """data/event_guides/spawns/<event>-<page>.json -> the JSON df-bnb-collectable-locations.js reads."""
     w = json.load(open(path, encoding="utf-8"))
     key = os.path.basename(path)[:-5]
     ev = os.path.join(WORDS, w["event"] + ".json")
     g = Guide(d, w["event"], json.load(open(ev, encoding="utf-8")))
-    regions, total = [], 0
-    for grp in w["groups"]:
+    regions, total, extra = [], 0, {}
+    if w.get("layout") == "buildings":
+        regions, n = building_groups(d, g, w, key)
+        for k, v in n.items():
+            w["page_line"] = w["page_line"].replace("{" + k + "}", str(v))
+        total = sum(len(r["locations"]) for r in regions)
+        extra = {"hide_empty": True, "look": [{"url": w["imageBase"] + f, "name": t} for f, t in w.get("look") or []]}
+    for grp in w["groups"] if w.get("layout") != "buildings" else []:
         n = g.places(grp["marker"])
         if n != len(grp["spots"]):
             warn(f"{key}: {grp['name']} has {n} spots in the game, {len(grp['spots'])} written")
@@ -1057,7 +1109,7 @@ def spawn_page(d, path):
                  "item_word": w["item_word"], "item_singular": w["item_singular"], "track": False, "blurb_quote": w.get("blurb_quote", ""),
                  "page_line": g.fill(w["page_line"]), "count_line": g.fill(w["count_line"]),
                  "guide": {"text": w.get("guide_text", g.page["name"] + " Guide"), "url": f"/df/{g.cat}/{w['event']}/{w['event']}-guide/"},
-                 "tick": w["tick"], "slots": w["slots"], "open_all": True, "total": total, "regions": regions}
+                 "tick": w["tick"], "slots": w["slots"], "open_all": True, **extra, "total": total, "regions": regions}
 
 
 def main():

@@ -108,13 +108,17 @@ ALIASES = {
     "mutated-fern":          {"edid": ["fern"]},
     "glowing-fungus":        {"edid": ["fungusglowing", "glowingfungus"]},
     "brain-fungus":          {"edid": ["fungusbrain", "brainfungus"]},
-    "gut-shroom":            {"edid": ["gutshroom"]},
+    # FloraGutShroom01_1 is the unnamed copy in the eyes of the Cultist Mothman skulls.
+    # It gives nothing when picked (no Produce), so those 24 are not spawns.
+    "gut-shroom":            {"edid": ["gutshroom"], "exclude": ["floragutshroom011"]},
     "strangler-bloom":       {"edid": ["stranglerbloom"], "mappalachia": ["Strangler Bloom"]},
     "strangler-pod":         {"edid": ["stranglerpod"], "mappalachia": ["Strangler Pod"]},
     "glowing-resin":         {"edid": ["florasap"], "mappalachia": ["Glowing Resin"]},
     "lure-weed":             {"edid": ["anglerplant"], "mappalachia": ["Lure Weed"]},
     "silt-bean":             {"edid": ["siltbean"]},
-    "ginseng-root":          {"edid": ["ginseng"], "exclude": ["nuka"]},
+    # FloraRadGinseng01 (Nuka Root) gives Raw Violet Flux, not Ginseng Root. Two are
+    # placed by hand in Arktos Pharma, so it must not seed this page (22 Dec 2026).
+    "ginseng-root":          {"edid": ["ginseng"], "exclude": ["nuka", "florarad"]},
     "ash-rose":              {"edid": ["ashrose"], "exclude": ["radrose"]},
     "firecap":               {"edid": ["firecap"], "exclude": ["florarad"]},
 }
@@ -247,6 +251,11 @@ LPI_INDEX = {}
 # Entries export. Filled in run(); empty when the export is missing.
 LPI_CONTENTS = {}
 
+# LPI_ list editorID (lowercased) -> FormID from the same export. Stands in for
+# LPI_INDEX when there is no Mappalachia DB, so a CI rebuild keeps leveled-placed
+# points whose list also holds a nuked or picked version of the plant (Ginseng).
+LPI_NAMES = {}
+
 
 def load_lpi_contents(channel="live"):
     """Every `LPI_` leveled list's entries, read from the LVLI Entries export.
@@ -274,6 +283,7 @@ def load_lpi_contents(channel="live"):
                 continue
             if not row[i_edid].lower().startswith("lpi_"):
                 continue
+            LPI_NAMES[row[i_edid].lower()] = int(row[i_fid], 16)
             ref = row[i_ref].split(":", 1)[0].strip().upper()
             if ref:
                 try:
@@ -590,16 +600,17 @@ def run(argv=None):
     LPI_CONTENTS = load_lpi_contents("pts" if pts else "live")
     print(f"[plants] {len(LPI_CONTENTS)} LPI_ lists read from the LVLI Entries export.")
 
+    global LPI_INDEX
     db_ok = os.path.exists(MAPPALACHIA_DB)
     geo = con = cur = None
     if db_ok:
         geo = Geo(MAPPALACHIA_DB)
         con = sqlite3.connect(MAPPALACHIA_DB); cur = con.cursor()
-        global LPI_INDEX
         LPI_INDEX = load_lpi_index(cur)
         print("[plants] Mappalachia DB found — resolving placements + refreshing geo caches.")
         print(f"[plants] {len(LPI_INDEX)} leveled-placed-item lists indexed.")
     else:
+        LPI_INDEX = dict(LPI_NAMES)
         print("[plants] No Mappalachia DB — rebuilding from committed geo caches (CI mode).")
 
     hub = []

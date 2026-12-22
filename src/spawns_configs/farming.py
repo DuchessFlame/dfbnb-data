@@ -92,6 +92,11 @@ def _drop_excluded(cfg, tbls, seen):
     closure, nest yield, drop rates, used_for and vendor data still see it, but
     its own loose world points are removed here so Fixed Spawn Locations lists
     only the real item (and the nests). Mutates `seen` in place."""
+    # exclude_refs / exclude_markers: placements the page must not list, each with its
+    # reason beside it in the config.
+    for inst in [i for i, v in seen.items() if f"{i:06X}" in (cfg.get("exclude_refs") or ())
+                 or v[3] in (cfg.get("exclude_markers") or ())]:
+        del seen[inst]
     excl = [r for r in cfg["items"] if r.get("exclude_from_fixed_spawns")]
     if not excl:
         return
@@ -217,6 +222,65 @@ def _apply_authored(slug, regions_out):
         print(f"  [WARN] {slug}: authored markers not on the page: {sorted(left)}")
 
 
+GUIDE_EXTRAS = os.path.join(REPO, "data", "farming_guide_extras.json")
+
+
+def _apply_guide_extras(cfg, regions_out):
+    """Directions, photos and grouped spots from data/farming_guide_extras.json.
+
+    {slug: {"img": folder, "spots": {"Region|Marker": {getting_there, map, item,
+    groups: [[ref, ...]], spawns: {ref: {directions, map, item}}}}}}
+    Marker names are the ones the page shows. The file always wins, so a page can be
+    rebuilt from scratch. A group is several spots in one photo: they become one block,
+    "Cream #1 to #4". Returns the slug's entry."""
+    try:
+        with open(GUIDE_EXTRAS, encoding="utf-8") as fh:
+            ex = json.load(fh).get(cfg["slug"]) or {}
+    except FileNotFoundError:
+        return {}
+    base = cfg.get("map_base") or ex.get("img") or ""
+    img = lambda f: base + f if f else ""
+    left = set(ex.get("spots") or {})
+    for reg in regions_out:
+        for loc in reg["locations"]:
+            where = f"{reg['region']}|{loc['marker']}"
+            t = (ex.get("spots") or {}).get(where)
+            if not t:
+                continue
+            left.discard(where)
+            for k, v in (("directions", t.get("getting_there")), ("image_top", img(t.get("map"))),
+                         ("image_bottom", img(t.get("item")))):
+                if v:
+                    loc[k] = v
+            own = [s for s in loc["spawns"]
+                   if s.get("source_type") in (cfg.get("fixed_sources") or (s.get("source_type"),))]
+            nums = {s["ref"]: i for i, s in enumerate(own, 1)}
+            for s in own:
+                if len(own) > 1 and not s.get("label"):
+                    s["label"] = f"{cfg['name']} #{nums[s['ref']]}"
+            for ref, s in (t.get("spawns") or {}).items():
+                sp = next((x for x in own if x["ref"] == ref), None)
+                if not sp:
+                    print(f"  [WARN] {cfg['slug']}: {where}: spot {ref} is not in the game data")
+                    continue
+                for k, v in (("directions", s.get("directions")), ("image_top", img(s.get("map"))),
+                             ("image_bottom", img(s.get("item")))):
+                    if v:
+                        sp[k] = v
+            for grp in t.get("groups") or []:
+                mem = [s for s in own if s["ref"] in grp]
+                if len(mem) < 2:
+                    continue
+                n = sorted(nums[s["ref"]] for s in mem)
+                head = next((s for s in mem if s["ref"] == grp[0]), mem[0])
+                head["label"] = f"{cfg['name']} #{n[0]} to #{n[-1]}"
+                head["refs"] = [s["ref"] for s in mem]
+                loc["spawns"] = [s for s in loc["spawns"] if s is head or s not in mem]
+    if left:
+        print(f"  [WARN] {cfg['slug']}: extras for places not on the page: {sorted(left)}")
+    return ex
+
+
 def _counts_by_item(cfg, tbls, seen):
     """[{count, label}] per item of a multi-item set, fixed spawns only."""
     _world, static_item = _origin_maps(cfg, tbls)
@@ -331,6 +395,8 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
             if not route["markers"].get(reg["region"]):      # a walked route keeps its order
                 reg["locations"].sort(key=lambda l: l["marker"].lower())
 
+    extras = _apply_guide_extras(cfg, regions_out)
+
     # Events & Activities — event/activity reward ROOTS in the closure (§9k):
     # keyword pass + QUEST reward registry, with nested loot-bag sub-lists
     # collapsed into their outer event/activity root (c2p). Raw {list_id, edid,
@@ -358,7 +424,7 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
         "used_for": cfg.get("used_for"),
         "additional_expands": cfg.get("additional_expands"),
         "info_notes": cfg.get("info_notes"),
-        "gallery": cfg.get("gallery"),
+        "gallery": extras.get("gallery") or cfg.get("gallery"),
         "random_encounters": cfg.get("random_encounters"),
         "events_activities": events_activities,
         "regions": regions_out,
@@ -370,6 +436,11 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
     for k in ("fixed_sources", "region_root", "maps_expand"):
         if cfg.get(k):
             doc[k] = cfg[k]
+    if extras.get("tips") and doc["farming_tips"]:
+        doc["farming_tips"] = dict(doc["farming_tips"], tips=extras["tips"])
+    for k in ("fixed_note", "credits"):
+        if extras.get(k):
+            doc[k] = extras[k]
     if cfg.get("count_by_item"):
         doc["fixed_counts"] = _counts_by_item(cfg, tbls, seen)
     if cfg.get("compact_dense") and placements > ebuild.DENSE_PAGE:

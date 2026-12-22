@@ -1807,6 +1807,11 @@ jobs:
       - name: Build AP Sustain Calculator JSON
         run: python src/build_ap_sustain_calculator_json.py --pts
 
+      # --- CRIPPLING GUIDE + CALCULATOR (Kat 22 Dec 2026) -> systems/crippling.json ---
+      # BPTD limb health x NPC HP curves, limb damage cards / mods, damage to crippled targets.
+      - name: Build Crippling guide JSON
+        run: python src/build_crippling_json.py --pts
+
       - name: Sanity check dist outputs
         run: |
           ls -la dist || true
