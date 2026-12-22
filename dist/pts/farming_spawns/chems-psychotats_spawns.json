@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 333,
   "source_totals": {
-   "direct": 11,
+   "direct": 9,
    "vendor": 9
   },
   "unresolved": {}
@@ -622,20 +622,20 @@
     },
     {
      "name": "Chance Addiction Psycho",
-     "display": "35% chance to catch a disease",
+     "display": "35% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 35.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+480 GHL_SURV_Chem_Effect",
+     "display": "+480 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 480.0,
      "unit": "flat",
      "scales": true,
@@ -1366,9 +1366,9 @@
    "locations": [
     {
      "marker": "Arktos Pharma Biome Lab",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -1509,8 +1509,7 @@
       "61ACBD",
       "61BAD8",
       "61BD08",
-      "61BD0A",
-      "61C1D2"
+      "61BD0A"
      ],
      "coords": [
       -8485.4,
@@ -1520,18 +1519,6 @@
       {
        "label": "",
        "ref": "4030E7",
-       "source_type": "direct",
-       "coords": [
-        -4006.9,
-        -148.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "61C1D2",
        "source_type": "direct",
        "coords": [
         -4006.9,
@@ -2668,9 +2655,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -2768,7 +2755,6 @@
       "7385D1",
       "73860E",
       "738615",
-      "738660",
       "73868B",
       "7386E5",
       "73879E",
@@ -2797,18 +2783,6 @@
       {
        "label": "",
        "ref": "655CE9",
-       "source_type": "direct",
-       "coords": [
-        2008.1,
-        2033.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "738660",
        "source_type": "direct",
        "coords": [
         2008.1,
@@ -3133,12 +3107,10 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "45D7C8",
-       "47D13F",
-       "619ED1",
-       "61A774"
+       "47D13F"
       ]
      },
      {
@@ -3189,12 +3161,10 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "550290",
-       "5506DF",
-       "6737C3",
-       "673BF1"
+       "5506DF"
       ]
      },
      {
@@ -3355,16 +3325,12 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "31E592",
        "31E593",
        "31E594",
-       "31E595",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "31E595"
       ]
      },
      {
@@ -3679,7 +3645,7 @@
       ]
      }
     ],
-    "placements": 179
+    "placements": 171
    },
    {
     "region": "Toxic Valley",
@@ -4621,14 +4587,11 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "3652BE",
        "3665A4",
-       "3665AC",
-       "610F3F",
-       "610F62",
-       "610F66"
+       "3665AC"
       ]
      },
      {
@@ -4675,7 +4638,7 @@
       ]
      }
     ],
-    "placements": 127
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -5090,16 +5053,12 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
@@ -5116,7 +5075,7 @@
       ]
      }
     ],
-    "placements": 15
+    "placements": 11
    },
    {
     "region": "The Pitt",
@@ -5138,18 +5097,13 @@
      },
      {
       "name": "The Foundry",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -5181,11 +5135,11 @@
       ]
      }
     ],
-    "placements": 35
+    "placements": 30
    }
   ],
   "total_markers": 248,
-  "total": 810,
+  "total": 790,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/psychotats/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/psychotats/",
@@ -6163,5 +6117,33 @@
    }
   ]
  },
- "total": 20
+ "total": 15,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Arktos Pharma Biome Lab (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/psychotats/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Fort Defiance (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/psychotats/cranberry-bog-fort-defiance-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/psychotats/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Whitespring Mall (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/psychotats/savage-divide-whitespring-mall-cell-map.jpg",
+   "desc": "2 spawns inside"
+  }
+ ]
 }

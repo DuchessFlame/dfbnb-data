@@ -1,0 +1,1437 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/insects/rad-ant.json + farming pipeline (src/build_meat_guide_docs.py)"
+ },
+ "set": "insects",
+ "slug": "insect-rad-ant",
+ "name": "Ant Meat",
+ "page_title": "Rad Ant Location Guide",
+ "blurb": "Where to find Rad Ants in Fallout 76, and what Ant Meat is used for.",
+ "map_base": "/wp-content/uploads/guide-images/farming-insects/rad-ant/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-insects/rad-ant/rad-ant.jpg",
+ "maps_expand": true,
+ "recipe_obtain_expand": true,
+ "map_regions": [
+  "Savage Divide",
+  "Skyline Valley"
+ ],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/rad-ants-vs-settlers-credit-duchessflame.avif",
+   "caption": "Rad Ants fighting Settlers",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/rad-ant-lager-shelters-claim-center-entrance-credit-duchessflame.avif",
+   "caption": "Shelters Claim Center entrance, next to Vault 51",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/rad-ant-lager-shelters-claim-center-shelf-credit-duchessflame.avif",
+   "caption": "Rad Ant Lager in the Shelters Claim Center",
+   "credit": "Image credit: DuchessFlame"
+  }
+ ],
+ "inventory": {
+  "columns": [
+   "Rad Ant"
+  ],
+  "groups": [
+   {
+    "name": "Meat & Bits",
+    "note": "",
+    "rows": [
+     {
+      "name": "Ant Meat",
+      "form_id": "00112EFA",
+      "note": "",
+      "cells": [
+       {
+        "rate_display": "100%",
+        "note": ""
+       }
+      ]
+     }
+    ],
+    "sub": false
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": {
+   "note": "",
+   "rows": [
+    {
+     "creature": "Rad Ant",
+     "item": "Ant Meat",
+     "rate_display": "100%",
+     "note": ""
+    }
+   ],
+   "items": [
+    {
+     "name": "Ant Meat",
+     "qty": 1,
+     "rate_display": "100%",
+     "note": ""
+    }
+   ]
+  },
+  "collectrons": null,
+  "resource_generators": null,
+  "containers": {
+   "types": [
+    {
+     "name": "Meat Pile",
+     "rate": 0.008823529411764707,
+     "rate_display": "0.8824%"
+    }
+   ]
+  }
+ },
+ "farming_tips": {
+  "spawn_note": "Ant Meat comes from killing Rad Ants and looting the body.",
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "butchers_bounty",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "butchers_bounty": {
+    "name": "Butcher's Bounty",
+    "special": "Perception",
+    "min_level": 3,
+    "rank_count": 3,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "40% chance to find extra meat from animal corpses.",
+      "percent": "40%"
+     },
+     {
+      "rank": 2,
+      "desc": "60% chance to find extra meat from animal corpses.",
+      "percent": "60%"
+     },
+     {
+      "rank": 3,
+      "desc": "80% chance to find extra meat from animal corpses.",
+      "percent": "80%"
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Rad Ant Lager",
+    "text": "Rad Ant Lager is a carry-weight booster. Because it is classed as alcohol, it will stack on top of other carry-weight food buffs and on top of the Atom Shop carry-weight booster. It provides an additional 50 pounds carry weight for 2 minutes."
+   },
+   {
+    "heading": "Rad Ant Lager fixed spawn",
+    "text": "A Rad Ant Lager fixed spawn is inside the Shelters Claim Center next to Vault 51. Pick-up history rules apply. Photos of the entrance and the shelf are in the gallery at the bottom of this page."
+   }
+  ]
+ },
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Meat",
+    "Irradiated",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 3,
+   "addiction": null,
+   "herbivore": false,
+   "carnivore": true,
+   "note": "Ant Meat is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "3% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 3.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (720/12 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 720.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+15 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 15.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "type": "Event",
+    "name": "Uncharted Scouts: Take a Camera Picture of an Ant while wearing the Marshal Mallow T-Shirt & Shorts",
+    "required": 1,
+    "edid": "ATX_DE2024_UnchartedScouts_Week2_Challenge_Camera_RadAnt",
+    "page": "events"
+   },
+   {
+    "type": "Lifetime",
+    "name": "Take a Camera Picture of a Glowing Rad Ant",
+    "required": 1,
+    "edid": "Challenge_Lifetime_Picture_Glowing_SUB_RadAnt_Camera",
+    "page": "world"
+   },
+   {
+    "name": "Kill a Rad Ant",
+    "edid": "Challenge_Lifetime_Kill_Insects_SUB_RadAnt",
+    "page": "",
+    "type": "Lifetime",
+    "required": 1
+   },
+   {
+    "name": "Kill an Insect",
+    "edid": "Challenge_Lifetime_Kill_Creatures_SUB_Insects",
+    "page": "",
+    "type": "Lifetime",
+    "required": 1
+   },
+   {
+    "name": "Kill Insects and Bugs",
+    "edid": "Challenge_Lifetime_Kill_Insects_Low",
+    "page": "",
+    "type": "Lifetime",
+    "required": 76
+   },
+   {
+    "name": "Kill Different Kinds of Insects and Bugs",
+    "edid": "Challenge_Lifetime_Kill_Insects_META",
+    "page": "",
+    "type": "Lifetime",
+    "required": 7
+   },
+   {
+    "name": "Take a Camera Picture of a Rad Ant",
+    "edid": "Challenge_Lifetime_Picture_Creatures_SUB_RadAnt_Camera",
+    "page": "",
+    "type": "Lifetime",
+    "required": 1
+   },
+   {
+    "name": "Take a camera picture of a Rad Ant",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Tadpole_Entomologist_Sub_TakePictureOfRadant",
+    "page": "",
+    "type": "Tadpole badge: Entomologist",
+    "required": 1
+   },
+   {
+    "name": "Kill Radants",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Possum_Gardener_Sub_KillRadants",
+    "page": "",
+    "type": "Possum badge: Gardener",
+    "required": 10
+   },
+   {
+    "name": "Kill Insects",
+    "edid": "SCORE_Challenge_Daily_Kill_Insects",
+    "page": "",
+    "type": "Daily",
+    "required": 5
+   },
+   {
+    "name": "Epic - Kill Insects with an Energy Weapon",
+    "edid": "SCORE_Challenge_Daily_Kill_Insects_EnergyWeapon_Epic",
+    "page": "",
+    "type": "Daily",
+    "required": 5
+   },
+   {
+    "name": "Kill an Insect during The Big Bloom Event",
+    "edid": "SCORE_Challenge_Daily_Event_Kill_Insect_Seasonal_BigBloom",
+    "page": "",
+    "type": "Daily",
+    "required": 5
+   },
+   {
+    "name": "Kill an Insect during The Big Bloom Event while wearing a Flower Crown",
+    "edid": "SCORE_Challenge_Daily_Event_Kill_Insect_FlowerCrown_Seasonal_BigBloom",
+    "page": "",
+    "type": "Daily",
+    "required": 5
+   },
+   {
+    "name": "Kill Insects",
+    "edid": "SCORE_Challenge_Weekly_Kill_Insects",
+    "page": "",
+    "type": "Weekly",
+    "required": 30
+   },
+   {
+    "name": "Epic - Kill Insects with an Energy Weapon",
+    "edid": "SCORE_Challenge_Weekly_Kill_Insects_EnergyWeapon_Epic",
+    "page": "",
+    "type": "Weekly",
+    "required": 15
+   },
+   {
+    "name": "Epic - Kill an Insect with a Sharp or Thrown Weapon",
+    "edid": "SCORE_Challenge_Weekly_Kill_Insects_BladedWeaponORThrownWeapon_Epic",
+    "page": "",
+    "type": "Weekly",
+    "required": 30
+   },
+   {
+    "name": "Kill an Insect during The Big Bloom Event",
+    "edid": "SCORE_Challenge_Weekly_Event_Kill_Insect_Seasonal_BigBloom",
+    "page": "",
+    "type": "Weekly",
+    "required": 30
+   }
+  ],
+  "recipes": [
+   {
+    "name": "Fermentable Rad Ant Lager",
+    "form_id": "003EC3E5",
+    "recipe_edid": "co_Brewing_RadAntLager",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 2,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 1,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Ant Meat",
+      "qty": 2,
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "There is no physical plan for Rad Ant Lager. You need to complete Biv's daily quest \"Wasted on Alcohol\" until the recipe is unlocked on your character. If you have completed all the dailies and the plan is still not unlocking for you, try doing the daily on a private server."
+   },
+   {
+    "name": "Roasted Ant",
+    "form_id": "001142F9",
+    "recipe_edid": "co_meal_RadantMeatCooked",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Ant Meat",
+      "qty": 1,
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Carry Weight",
+      "display": "+10 Fortify Carry Weight",
+      "duration": "30 min",
+      "label": "Carry Weight",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   }
+  ],
+  "challenges_heading": "Challenges"
+ },
+ "vendor_list": [
+  {
+   "name": "Betty Hill",
+   "marker": "Nuka-World on Tour",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "100%"
+   ],
+   "rate_display": "100%",
+   "rate_value": 1.0,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Chad",
+   "marker": "Camden Park",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "3.483%"
+   ],
+   "rate_display": "3.483%",
+   "rate_value": 0.03483,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Mack",
+   "marker": "Charleston Fire Department",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "3.483%"
+   ],
+   "rate_display": "3.483%",
+   "rate_value": 0.03483,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Bob",
+   "marker": "Flatwoods",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "3.483%"
+   ],
+   "rate_display": "3.483%",
+   "rate_value": 0.03483,
+   "count": 1
+  },
+  {
+   "name": "Responders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "3.483%"
+   ],
+   "rate_display": "3.483%",
+   "rate_value": 0.03483,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Greg",
+   "marker": "Grafton",
+   "region": "Toxic Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "3.483%"
+   ],
+   "rate_display": "3.483%",
+   "rate_value": 0.03483,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Lewisburg Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.9605%"
+   ],
+   "rate_display": "2.9605%",
+   "rate_value": 0.029605,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Welch Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.9605%"
+   ],
+   "rate_display": "2.9605%",
+   "rate_value": 0.029605,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Charleston Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.9605%"
+   ],
+   "rate_display": "2.9605%",
+   "rate_value": 0.029605,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Morgantown Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.9605%"
+   ],
+   "rate_display": "2.9605%",
+   "rate_value": 0.029605,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Grafton Station",
+   "region": "Toxic Valley",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "2.9605%"
+   ],
+   "rate_display": "2.9605%",
+   "rate_value": 0.029605,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "0.4412%"
+   ],
+   "rate_display": "0.4412%",
+   "rate_value": 0.004412,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "0.4412%"
+   ],
+   "rate_display": "0.4412%",
+   "rate_value": 0.004412,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "name": "Event: Campfire Tales",
+   "edid": "E01C_Tales_Dark",
+   "type": "Public Event",
+   "location": "",
+   "form_id": "004648C3",
+   "spawns": true,
+   "rate_display": "Rad Ant can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/campfire-tales.avif"
+  },
+  {
+   "name": "Event: Scorched Earth",
+   "edid": "CB15_ScorchedEarth",
+   "type": "Public Event",
+   "location": "RegionCranberryBogLocation \"Cranberry Bog\" [LCTN:000012A2]",
+   "form_id": "003E271D",
+   "spawns": true,
+   "rate_display": "Rad Ant can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/scorched-earth.avif"
+  },
+  {
+   "name": "Event: Spin The Wheel",
+   "edid": "E09B_Wheel",
+   "type": "Public Event",
+   "location": "",
+   "form_id": "00634B0B",
+   "spawns": true,
+   "rate_display": "Rad Ant can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/spin-the-wheel.avif"
+  },
+  {
+   "name": "Event: Tea Time",
+   "edid": "FFZ17_TeaTime",
+   "type": "Public Event",
+   "location": "",
+   "form_id": "0004A357",
+   "spawns": true,
+   "rate_display": "Rad Ant can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/tea-time.avif"
+  },
+  {
+   "list_id": "0090312D",
+   "edid": "SDOW_LL_SQ01_RepeatableRewards",
+   "name": "Repeatable: Disturbed Grave",
+   "type": "Secondary",
+   "note": "Chance the item is in the Repeatable: Disturbed Grave reward pool per event/activity payout.",
+   "rate_value": 0.058824,
+   "rate_display": "5.8824%",
+   "rate_lines": [
+    "5.8824%"
+   ]
+  },
+  {
+   "list_id": "0092B344",
+   "edid": "SDOW_SlasherFanReward_Loot",
+   "name": "SDOW Slasher Fan Reward Loot",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the SDOW Slasher Fan Reward Loot reward pool per event/activity payout.",
+   "rate_value": 0.058824,
+   "rate_display": "5.8824%",
+   "rate_lines": [
+    "5.8824%"
+   ]
+  }
+ ],
+ "random_encounters": [
+  {
+   "form_id": "007493A8",
+   "edid": "Storm_RE_SceneRK02",
+   "name": "Ants at picnic",
+   "type": "Scene Encounters",
+   "location": "",
+   "type_url": "/df/random-encounters/random-encounter-guides/scene-random-encounters/"
+  },
+  {
+   "form_id": "0056A0BF",
+   "edid": "W05_RE_AssaultZW06",
+   "name": "Ants v Settlers",
+   "type": "Assault Encounters",
+   "location": "",
+   "type_url": "/df/random-encounters/random-encounter-guides/assault-random-encounters/"
+  },
+  {
+   "form_id": "0035EBFD",
+   "edid": "RE_AssaultMP04",
+   "name": "Deathclaw vs Ants",
+   "type": "Assault Encounters",
+   "location": "",
+   "type_url": "/df/random-encounters/random-encounter-guides/assault-random-encounters/"
+  }
+ ],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": [
+    {
+     "marker": "Van Lowe Taxidermy",
+     "count": 1,
+     "sources": {
+      "corpse": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "46F232"
+     ],
+     "coords": [
+      2002.58386230469,
+      296.933807373047
+     ],
+     "breakdown": [
+      {
+       "label": "Rad Ant Corpse",
+       "count": 1,
+       "source_type": "corpse"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Rad Ant Corpse",
+       "ref": "46F232",
+       "source_type": "corpse",
+       "coords": [
+        2002.58386230469,
+        296.933807373047
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": [
+    {
+     "marker": "Watoga Underground",
+     "count": 4,
+     "sources": {
+      "placement": 4
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-insects/rad-ant/cranberry-bog-watoga-underground-map.avif",
+     "directions": "You can only access this location if you have started Beckett's questline Thicker Than Water.\nAs this is an instanced location, you can leave and come back after a few minutes and they will keep respawning.\nFrom the fast travel point, face South and enter the double doors in front of you.",
+     "image_bottom": "",
+     "refs": [
+      "58B909",
+      "58B90A",
+      "58C9A7",
+      "58C9A9"
+     ],
+     "coords": [
+      2849.02734375,
+      11793.07421875
+     ],
+     "breakdown": [
+      {
+       "label": "Rad Ant",
+       "count": 4,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Rad Ant #1",
+       "ref": "58C9A7",
+       "source_type": "placement",
+       "coords": [
+        3313.7021484375,
+        -1943.81762695313
+       ],
+       "image_top": "",
+       "directions": "Once inside, open the double doors and go down the stairs.\nTurn right and go down the next set of stairs. Turn left, follow the room, and open the white double doors.\nIn the dining room, turn left and walk towards the blue car at the end of the room.\nTurn left at the blue car, open the double doors, and turn right.\nWalk forward and either take the stairs down in front of you or jump down. Face East and walk to the end of the room.\nTurn right, walk through the double doors, go down the stairs, and follow the platform to the end. Turn right and walk over to the terminal and consoles in the middle of the room.\nIf you wait long enough, the ants will come up to you at the terminal, otherwise face North, go down the stairs, turn left, walk forward a few steps, and face South and the Rad Ants will spawn in front of you.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #2",
+       "ref": "58C9A9",
+       "source_type": "placement",
+       "coords": [
+        4055.32153320313,
+        -2143.96484375
+       ],
+       "image_top": "",
+       "directions": "Once inside, open the double doors and go down the stairs.\nTurn right and go down the next set of stairs. Turn left, follow the room, and open the white double doors.\nIn the dining room, turn left and walk towards the blue car at the end of the room.\nTurn left at the blue car, open the double doors, and turn right.\nWalk forward and either take the stairs down in front of you or jump down. Face East and walk to the end of the room.\nTurn right, walk through the double doors, go down the stairs, and follow the platform to the end. Turn right and walk over to the terminal and consoles in the middle of the room.\nIf you wait long enough, the ants will come up to you at the terminal, otherwise face North, go down the stairs, turn left, walk forward a few steps, and face South and the Rad Ants will spawn in front of you.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #3",
+       "ref": "58B909",
+       "source_type": "placement",
+       "coords": [
+        2849.02734375,
+        11793.07421875
+       ],
+       "image_top": "",
+       "directions": "Stand at the terminal and consoles mentioned above and face East. Walk forward through the double doors, and keep walking over to the terminal and consoles in the middle of the room. Interact with the terminal and select \"Garage Door Control\" and then \"Open Door\".\nGo to the orange track on your right and follow it North.\nAt the red car, turn left and take the short tunnel to the tracks on the other side. Continue walking North and take the stairs down to the bottom.\nKill the Blood Eagles and robots, face North, and jump on the pipes. Take the stairs up on your right and open the blue double doors.\nKill the Blood Eagles and robots and head for the open garage door in the NW corner. Walk through the door and continue North until you literally hit a wall. Kill some more Blood Eagles and robots and head for the NW corner of the room.\nLook for a door/opening and \"Repair Bays M-R\" painted on the wall. Walk through the door/opening and stop at the end of the red ute/pickup truck.\nUse the door on your right to walk around and stand in front of the red ute/pickup truck.\nContinue West and enter the blue metal office on your right. Unlock the level 0 terminal and select \"Remote Door Control\" and then \"Open Door\".\nHead over to the blue metal office opposite you (South) and walk through the now open door behind the desk.\nFollow the tunnel around, go up the stairs, and follow the shelves to the very end. Take the stairs on your left and the 2 Rad Ants will be at the top.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #4",
+       "ref": "58B90A",
+       "source_type": "placement",
+       "coords": [
+        3427.52880859375,
+        11793.07421875
+       ],
+       "image_top": "",
+       "directions": "Stand at the terminal and consoles mentioned above and face East. Walk forward through the double doors, and keep walking over to the terminal and consoles in the middle of the room. Interact with the terminal and select \"Garage Door Control\" and then \"Open Door\".\nGo to the orange track on your right and follow it North.\nAt the red car, turn left and take the short tunnel to the tracks on the other side. Continue walking North and take the stairs down to the bottom.\nKill the Blood Eagles and robots, face North, and jump on the pipes. Take the stairs up on your right and open the blue double doors.\nKill the Blood Eagles and robots and head for the open garage door in the NW corner. Walk through the door and continue North until you literally hit a wall. Kill some more Blood Eagles and robots and head for the NW corner of the room.\nLook for a door/opening and \"Repair Bays M-R\" painted on the wall. Walk through the door/opening and stop at the end of the red ute/pickup truck.\nUse the door on your right to walk around and stand in front of the red ute/pickup truck.\nContinue West and enter the blue metal office on your right. Unlock the level 0 terminal and select \"Remote Door Control\" and then \"Open Door\".\nHead over to the blue metal office opposite you (South) and walk through the now open door behind the desk.\nFollow the tunnel around, go up the stairs, and follow the shelves to the very end. Take the stairs on your left and the 2 Rad Ants will be at the top.",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Gauley Mine (RobCo Auto-Cache)",
+     "count": 3,
+     "sources": {
+      "placement": 3
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-insects/rad-ant/forest-gauley-mine-robco-auto-cache-map.avif",
+     "directions": "This location is only available during The Elusive Crane questline.\nRun all the way down to the bottom of the mine. There is only one way you can go. At the bottom of the mine turn down the tunnel on your right and follow it to the end. Head towards the middle of the room and drop down into the pit.\nOnce in the pit, if you face SE, you will see a locked metal cage and door with a keypad. If you look North, you will see a piece of paper pinned to a notice board and some Nuka Cherry, and a box of Sugar Bombs on the floor in front of it.\nFinish looting and then go over to the keypad. The door keypad code is 071990.",
+     "image_bottom": "",
+     "refs": [
+      "417FCB",
+      "417FCC",
+      "53B6BE"
+     ],
+     "coords": [
+      -1505.10681152344,
+      2993.6962890625
+     ],
+     "breakdown": [
+      {
+       "label": "Rad Ant",
+       "count": 3,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Rad Ant #1",
+       "ref": "417FCB",
+       "source_type": "placement",
+       "coords": [
+        -1505.10681152344,
+        2993.6962890625
+       ],
+       "image_top": "",
+       "directions": "Go through the three doors and then turn right (East). There should be a desk to your left and a caged room in front of you. Walk over to the caged room and follow it to the end. The first Rad Ant will spawn in your path.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #2",
+       "ref": "417FCC",
+       "source_type": "placement",
+       "coords": [
+        -3004.71728515625,
+        2475.39794921875
+       ],
+       "image_top": "",
+       "directions": "Continue to follow the room around and walk through the hole in the wall. Follow the cart tracks West and then walk through the hole in the wall on your left (South). Enter the room and open the blue metal doors using the red button on the wall. Walk down the corridor and take the grey metal door on your right. It is only a few steps away and blends into the wall a bit. Open the door and enter the room. The second Rad Ant will spawn between you and the vault door.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #3",
+       "ref": "53B6BE",
+       "source_type": "placement",
+       "coords": [
+        -5556.96044921875,
+        2049.90063476562
+       ],
+       "image_top": "",
+       "directions": "Stand in the yellow circle and wait for the vault door to open. Enter the vault and follow the path to the end (West). Turn left and the third Rad Ant will be on the stairs on your right.",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Transmission Station 1AT-U03 (Enclave Research Facility)",
+     "count": 1,
+     "sources": {
+      "placement": 1
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-insects/rad-ant/forest-transmission-station-1at-u03-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5DC99F"
+     ],
+     "coords": [
+      -2623.86254882813,
+      7097.41015625
+     ],
+     "breakdown": [
+      {
+       "label": "Scorched Ant",
+       "count": 1,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Scorched Ant",
+       "ref": "5DC99F",
+       "source_type": "placement",
+       "coords": [
+        -2623.86254882813,
+        7097.41015625
+       ],
+       "image_top": "",
+       "directions": "You will need to have completed the original Enclave questline to be able to enter this location. Hacker and Lock Pick perk cards or Master Infiltrator will help a lot here as well.\nFrom the main lobby, face NE and use either the terminal or lock pick to unlock the white door on the left. Follow the corridor around until you get to a room with a green poisonous cloud. You can either jump into Power Armour, a Chinese Stealth Suit or just YOLO it through the cloud. Keep following the path around until you get to a room with a Scorched Mothman in it.\nKill the Mothman and then jump back up onto the second level. Head over to the door marked \"Exit\" in the SE corner. Walk through that door and follow the path around until you get to another lab. Jump down to the ground level and kill the Wendigo and other critters that spawn.\nHead over to the white door on the ground floor on the NE side of the room. Open it, walk through the lab, and open the white door on the other side of the room. It will spit you out into Lab B and the Rad Ant will run over to greet you.",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Monongah Power Substation MZ-03",
+     "count": 5,
+     "sources": {
+      "placement": 5
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-insects/rad-ant/savage-divide-monongah-power-substation-mz-03-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "52C8CB",
+      "52C8CC",
+      "52C8CD",
+      "52C8CE",
+      "52C8CF"
+     ],
+     "coords": [
+      -44509.80078125,
+      -126816.1953125
+     ],
+     "breakdown": [
+      {
+       "label": "Rad Ant",
+       "count": 5,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Rad Ant #1",
+       "ref": "52C8CB",
+       "source_type": "placement",
+       "coords": [
+        -44509.80078125,
+        -126816.1953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #2",
+       "ref": "52C8CC",
+       "source_type": "placement",
+       "coords": [
+        -44375.46875,
+        -126854.921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #3",
+       "ref": "52C8CD",
+       "source_type": "placement",
+       "coords": [
+        -43979.8828125,
+        -126896.4453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #4",
+       "ref": "52C8CE",
+       "source_type": "placement",
+       "coords": [
+        -44468.74609375,
+        -126701.8203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #5",
+       "ref": "52C8CF",
+       "source_type": "placement",
+       "coords": [
+        -43774.78125,
+        -126688.9375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "South River Bridge",
+     "count": 5,
+     "sources": {
+      "placement": 5
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-insects/rad-ant/skyline-valley-south-river-bridge-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6F5727",
+      "6F5728",
+      "6F5729",
+      "6F572A",
+      "6F572B"
+     ],
+     "coords": [
+      32719.994140625,
+      -236887.984375
+     ],
+     "breakdown": [
+      {
+       "label": "Rad Ant",
+       "count": 5,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Rad Ant #1",
+       "ref": "6F572A",
+       "source_type": "placement",
+       "coords": [
+        34071.99609375,
+        -240191.984375
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn West and follow the road until you get to the car park with the green porta-potties on your right. Turn right into the car park and there will be two Rad Ants.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #2",
+       "ref": "6F572B",
+       "source_type": "placement",
+       "coords": [
+        34535.99609375,
+        -239735.984375
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn West and follow the road until you get to the car park with the green porta-potties on your right. Turn right into the car park and there will be two Rad Ants.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #3",
+       "ref": "6F5729",
+       "source_type": "placement",
+       "coords": [
+        33437.828125,
+        -237010.046875
+       ],
+       "image_top": "",
+       "directions": "Face North and follow the hiking trail up the hill. Three more Rad Ants will spawn at the base of the Steel Jack Statue.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #4",
+       "ref": "6F5728",
+       "source_type": "placement",
+       "coords": [
+        33094.046875,
+        -237334.28125
+       ],
+       "image_top": "",
+       "directions": "Face North and follow the hiking trail up the hill. Three more Rad Ants will spawn at the base of the Steel Jack Statue.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Rad Ant #5",
+       "ref": "6F5727",
+       "source_type": "placement",
+       "coords": [
+        32719.994140625,
+        -236887.984375
+       ],
+       "image_top": "",
+       "directions": "Face North and follow the hiking trail up the hill. Three more Rad Ants will spawn at the base of the Steel Jack Statue.",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "fixed_counts": [
+  {
+   "source_type": "placement",
+   "count": 18,
+   "label": "live Rad Ants"
+  },
+  {
+   "source_type": "corpse",
+   "count": 1,
+   "label": "dead Rad Ant"
+  }
+ ],
+ "chance_spawns": {
+  "regions": [
+   {
+    "region": "Cranberry Bog",
+    "markers": [
+     {
+      "name": "Fort Defiance",
+      "placements": 12
+     },
+     {
+      "name": "Kerwood Mine",
+      "placements": 6
+     },
+     {
+      "name": "Thunder Mountain Substation TM-02",
+      "placements": 4
+     },
+     {
+      "name": "Watoga High School",
+      "placements": 6
+     }
+    ],
+    "placements": 28
+   },
+   {
+    "region": "Savage Divide",
+    "markers": [
+     {
+      "name": "Lucky Hole Mine",
+      "placements": 6
+     },
+     {
+      "name": "Sunnytop Ski Lanes",
+      "placements": 8
+     }
+    ],
+    "placements": 14
+   },
+   {
+    "region": "Skyline Valley",
+    "markers": [
+     {
+      "name": "Dark Hollow Manor",
+      "placements": 5
+     },
+     {
+      "name": "Grindstone Arch",
+      "placements": 12
+     },
+     {
+      "name": "Hawksbill Weather Station",
+      "placements": 11
+     },
+     {
+      "name": "Hemlock Springs Dump",
+      "placements": 2
+     },
+     {
+      "name": "Mary's Rock Tunnel",
+      "placements": 2
+     },
+     {
+      "name": "Old Rag Lookout",
+      "placements": 6
+     },
+     {
+      "name": "Ranger Station Bunker",
+      "placements": 3
+     },
+     {
+      "name": "Research Site Rhineland",
+      "placements": 3
+     },
+     {
+      "name": "Shenandoah Visitor Center",
+      "placements": 2
+     },
+     {
+      "name": "Slumber Mill Motel",
+      "placements": 6
+     },
+     {
+      "name": "South River Bridge",
+      "placements": 6
+     },
+     {
+      "name": "Susan's Cabin",
+      "placements": 3
+     },
+     {
+      "name": "Three Ponds",
+      "placements": 6
+     },
+     {
+      "name": "Thunder Mountain Substation TM-03",
+      "placements": 7
+     }
+    ],
+    "placements": 74
+   },
+   {
+    "region": "The Mire",
+    "markers": [
+     {
+      "name": "Abandoned Bunker",
+      "placements": 3
+     },
+     {
+      "name": "Crevasse Dam",
+      "placements": 3
+     },
+     {
+      "name": "Dolly Sods Lookout",
+      "placements": 2
+     },
+     {
+      "name": "Dolly Sods Wilderness",
+      "placements": 7
+     },
+     {
+      "name": "Haven Church",
+      "placements": 3
+     }
+    ],
+    "placements": 18
+   }
+  ],
+  "total_markers": 25,
+  "total": 134,
+  "no_maps": true,
+  "lead": "Rad Ants can also spawn at the places below, but they share the spot with other creatures, so a Rad Ant is not guaranteed. You might need to sneak when you first get to these locations or use a Tesla or Molotov Cocktail to get a tag off, as the other creatures will kill the Rad Ants pretty quickly."
+ },
+ "breakdown_lead": "Spawns here:",
+ "interior_maps": [
+  {
+   "name": "RobCo Auto-Cache #001 (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/forest-robco-auto-cache-001-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Transmission Station 1AT-U03 (Enclave Research Facility) (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/forest-transmission-station-1at-u03-enclave-research-facility-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Van Lowe Taxidermy (Ash Heap)",
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/ash-heap-van-lowe-taxidermy-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Watoga Underground (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-insects/rad-ant/cranberry-bog-watoga-underground-cell-map.jpg",
+   "desc": "4 spawns inside"
+  }
+ ],
+ "treasure_maps": {
+  "maps": [
+   {
+    "group": "Pint-Sized Phantoms",
+    "name": "Pint-Sized Phantoms' Map",
+    "region": "",
+    "form_id": "008F15E4",
+    "edid": "SDOW_MQ02_SlasherMap",
+    "rate": 0.058824,
+    "rate_display": "5.8824%",
+    "sources": [
+     {
+      "form_id": "0090312D",
+      "edid": "SDOW_LL_SQ01_RepeatableRewards",
+      "rate": 0.058824,
+      "rate_display": "5.8824%"
+     }
+    ]
+   }
+  ]
+ }
+}

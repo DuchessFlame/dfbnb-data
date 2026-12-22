@@ -1,0 +1,751 @@
+{
+ "_meta": {
+  "generated": "2026-12-21",
+  "source": "dist/nuka_cola_spawns_wild.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
+ },
+ "set": "nuka-cola",
+ "slug": "nuka-wild",
+ "name": "Nuka-Cola Wild",
+ "form_id": "0011329B",
+ "used_for": {
+  "consumption": {
+   "object_type": "Drink",
+   "keywords": [
+    "Drink",
+    "Soda"
+   ],
+   "weight": 1.0,
+   "value": 15,
+   "addiction": null,
+   "herbivore": false,
+   "carnivore": false,
+   "note": "Nuka-Cola Wild is a drink consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Restore Health",
+     "display": "Restores 40 Health",
+     "duration": "10s",
+     "label": "Restores Health",
+     "value": 40.0,
+     "unit": "health",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Restore Action Points",
+     "display": "+5 Action Points",
+     "duration": "5s",
+     "label": "Restore Action Points",
+     "value": 5.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Quench Thirst",
+     "display": "Quenches thirst (540/9 min)",
+     "duration": null,
+     "label": "Quenches Thirst",
+     "value": 540.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "name": "Drink Nuka-Cola Wild",
+    "edid": "SCORE_Challenge_Daily_Consume_NukaColaWild",
+    "page": "daily",
+    "type": "Daily",
+    "required": 2
+   },
+   {
+    "name": "Drink Nuka-Cola Wild",
+    "edid": "SCORE_Challenge_Weekly_Consume_NukaColaWild",
+    "page": "weekly",
+    "type": "Weekly",
+    "required": 5
+   },
+   {
+    "name": "Nuka-Connoisseur - Drink Nuka-Cola Wild",
+    "edid": "ATX_DE2022_NukaWorld_Challenge_Event_Consume_NukaCola_SUB_Wild",
+    "page": "season:nuka-world",
+    "type": "Mini Season",
+    "required": 10
+   },
+   {
+    "name": "Acquire Nuka-Cola flavors: Nuka-Cola Wild",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Possum_Collector_Sub_AcquireNukaColaNukaColaWild",
+    "page": "scouts-possum",
+    "type": "Lifetime",
+    "required": 1
+   }
+  ],
+  "recipes": []
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Collectron Station",
+     "edid": "SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola",
+     "obtain": "Claim from the Armor Ace and the Power Patrol in Cold Steel Scoreboard (Season 4)",
+     "interval": "7 min 12 sec",
+     "items": [
+      {
+       "name": "Nuka-Cola Wild",
+       "form_id": "0011329B",
+       "rate": 0.130815,
+       "rate_display": "13.0815%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Nuka-Cola Quantum Collectron Station",
+     "edid": "SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum",
+     "obtain": "Claim from the Nuka-World Scoreboard (Season 11)",
+     "interval": "7 min 12 sec",
+     "items": [
+      {
+       "name": "Nuka-Cola Wild",
+       "form_id": "0011329B",
+       "rate": 0.125685,
+       "rate_display": "12.5685%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Mystery Machine",
+     "edid": "ATX_LL_NukaColaMysteryMachine",
+     "obtain": "",
+     "interval": "",
+     "items": [
+      {
+       "name": "Nuka-Cola Wild",
+       "form_id": "0011329B",
+       "rate": 0.03625,
+       "rate_display": "3.625%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [],
+   "challenge_types": [
+    {
+     "name": "Cooler",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Mayor's Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Pre-War Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Security Office Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Super Duper Mart Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Underdweller Dropbox",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Safe",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Vault Trunk",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
+    }
+   ],
+   "challenge_lead": "While you have an active daily or weekly “Collect Nuka-Cola” challenge that counts this drink, these also have a chance:"
+  },
+  "world_spawns": {
+   "rate": 0.5,
+   "rate_display": "50%",
+   "marker_label": "Nuka-Cola Wild",
+   "banner_label": "Nuka-Cola Wild"
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Nuka-Cola Vending Machine",
+   "marker": "Nuka-World on Tour",
+   "region": "Ash Heap",
+   "count": 1,
+   "rate": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "name": "Nuka-Cola Vending Machine",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "count": 1,
+   "rate": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "name": "Bubbles",
+   "marker": "Whitespring Refuge",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "100%"
+   ],
+   "rate_display": "100%",
+   "rate_value": 1.0,
+   "count": 1
+  }
+ ],
+ "events_activities": [],
+ "treasure_maps": {
+  "maps": []
+ },
+ "farming_tips": {
+  "spoils": false,
+  "spoil_duration_hours": null,
+  "base_weight": 1.0,
+  "object_type": "Drink",
+  "yield_perk": null,
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.55
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.1
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.1,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.8
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.6
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.1
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": false,
+  "perk_cards": {
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   }
+  },
+  "extra_perks": [
+   {
+    "name": "Cola Nut",
+    "special": "Endurance",
+    "min_level": 14,
+    "ranks": 2,
+    "text": "makes the good effects of Nuka-Cola Wild 2 times as strong at rank 1 and 3 times at rank 2."
+   }
+  ],
+  "tips": [
+   {
+    "heading": "Leo Petrov (C.A.M.P. ally)",
+    "text": "Leo Petrov takes Nuka-Cola Wild. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+    "links": [
+     {
+      "name": "C.A.M.P. allies page",
+      "url": "/bnb/camp-items/allies/"
+     }
+    ],
+    "links_lead": "Every buff he can give is on the"
+   }
+  ]
+ },
+ "page_title": "Nuka Cola Wild Locations",
+ "blurb": "",
+ "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-wild/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Eta Psi House",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-wild/forest-eta-psi-house-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "The Brown House",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-wild/skyline-valley-the-brown-house-cell-map.jpg",
+   "desc": "1 spawn inside (Skyline Valley)"
+  },
+  {
+   "name": "Whitespring Refuge",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-wild/savage-divide-whitespring-refuge-cell-map.jpg",
+   "desc": "5 spawns inside (Savage Divide)"
+  }
+ ],
+ "full_map": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-wild/wild.jpg",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "Tycoon Lake",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "84FC9B"
+     ],
+     "coords": [
+      -201132.609375,
+      17547.181640625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Wild",
+       "ref": "84FC9B",
+       "source_type": "direct",
+       "coords": [
+        -201132.609375,
+        17547.181640625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Eta Psi House",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "47F35E"
+     ],
+     "coords": [
+      197.451965332031,
+      1765.60717773438
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Wild",
+       "ref": "47F35E",
+       "source_type": "direct",
+       "coords": [
+        197.451965332031,
+        1765.60717773438
+       ],
+       "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/forest-eta-psi-house-map.avif",
+       "directions": "From the spawn location, head South along the road and up the hill past the Ghoul spawns. Look for a building with a blue door on the right. Enter and stay on the ground floor. Check the \"Employees Only\" room on the SE wall for a possible spawn.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/forest-eta-psi-house-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Investigator's Cabin",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B909"
+     ],
+     "coords": [
+      63801.1171875,
+      -68095.6328125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Wild",
+       "ref": "59B909",
+       "source_type": "direct",
+       "coords": [
+        63801.1171875,
+        -68095.6328125
+       ],
+       "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/savage-divide-investigators-cabin-map.avif",
+       "directions": "From the fast travel point, run toward the cabin and clear any wolves. Continue East along the road to a building with a green roof. Enter and check the Nuka Cola machine on the West wall for a possible spawn.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/savage-divide-investigators-cabin-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Whitespring Refuge",
+     "count": 5,
+     "sources": {
+      "direct": 5
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-map.avif",
+     "directions": "Fast travel to The Whitespring Resort and select Whitespring Refuge.\n\nVeer right, ascend the stairs, and proceed to the Common Room. Enter Giuseppe’s Curios room.",
+     "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-soda-fountain.avif",
+     "refs": [
+      "627002",
+      "627003",
+      "627004",
+      "627005",
+      "627006"
+     ],
+     "coords": [
+      -6034.72412109375,
+      9278.47265625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 5,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Whitespring Station",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B955"
+     ],
+     "coords": [
+      20769.798828125,
+      -40310.1796875
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Wild",
+       "ref": "59B955",
+       "source_type": "direct",
+       "coords": [
+        20769.798828125,
+        -40310.1796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Slumber Mill Motel",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6F9B7B"
+     ],
+     "coords": [
+      21812.744140625,
+      -249806.84375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Wild",
+       "ref": "6F9B7B",
+       "source_type": "direct",
+       "coords": [
+        21812.744140625,
+        -249806.84375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "The Brown House",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "773B1C"
+     ],
+     "coords": [
+      1924.99645996094,
+      -334.412536621094
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Wild",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Wild",
+       "ref": "773B1C",
+       "source_type": "direct",
+       "coords": [
+        1924.99645996094,
+        -334.412536621094
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0
+ },
+ "vendor_guides": [
+  {
+   "name": "Nuka-World on Tour - Nuka-Cola Vending Machines",
+   "directions": "From the spawn location, turn West and head toward the large red bottle behind Wild West Showdown (Cappy's Nuka-Cade).\n\nFollow the path to Pete Myers on the picnic bench on your left. Turn SW to find the Mixer Machines at the end of the path.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/nuka-world-on-tour-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/nuka-world-on-tour-vending-machines.avif"
+  },
+  {
+   "name": "Whitespring Refuge - Bubbles",
+   "directions": "Fast travel to The Whitespring Resort and select Whitespring Refuge.\n\nVeer right, ascend the stairs, and proceed to the Common Room. Enter Giuseppe’s Curios room.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-bubbles.avif"
+  },
+  {
+   "name": "Showman's Pier - Nuka-Cola Vending Machine",
+   "directions": "Open Expeditions and select \"The Most Sensational Game\" or Showmen’s Pier.\n\nFollow the task markers to the Arcade. Inside, ascend the stairs to find the Mixer Machine near the door.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/atlantic-city-showmans-pier-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/showmans-pier-vending-machine.avif"
+  }
+ ],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-wild/nuka-cola-wild-bottle-credit-duchessflame.avif",
+   "caption": "Nuka-Cola Wild bottle",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/season_images/season-11/score_s11_utility_nukacolamysterymachine.avif",
+   "caption": "Nuka-Cola Mystery Machine",
+   "credit": "Image credit: Bethesda"
+  }
+ ]
+}

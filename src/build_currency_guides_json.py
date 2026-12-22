@@ -51,6 +51,10 @@ Vendors            NPC2_Vendors_*_Factions.tsv: every vendor FACTION whose VBCY
                    A vendor with no placement anywhere in the world is a
                    travelling vendor -> "Chance to Spawn Vendors".
 
+Guide pages        data/currency/token_guides.json + token_guides.py: hand-in
+                   currencies get the collectable guide layout and a reward
+                   checklist on the same page (Duchess, 22 Dec 2026).
+
 Usage:
   python src/build_currency_guides_json.py            # live -> dist/currency_guides/
   python src/build_currency_guides_json.py --pts      # tsv/pts -> dist/pts/currency_guides/
@@ -70,6 +74,7 @@ sys.path.insert(0, HERE)
 import rng76                                   # noqa: E402
 import rate_format                             # noqa: E402
 import tsv_source                              # noqa: E402
+import token_guides                            # noqa: E402
 from spawns_engine import sources as S        # noqa: E402
 
 csv.field_size_limit(10 ** 9)
@@ -1148,6 +1153,8 @@ def main(argv=None):
             # or takes it once the cut sources are gone (Supplies = Milepost Zero).
             print(f"  {cur['name']:<22} nothing live gives it out or takes it - treated as cut, not built")
             continue
+        # Guide + reward checklist pages (claim tickets, Technical Data, Mr. Fuzzy, Claim Tokens)
+        token_guides.apply(D, doc, rows)
         path = os.path.join(outdir, doc["slug"] + ".json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)

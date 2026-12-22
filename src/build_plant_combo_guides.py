@@ -29,7 +29,11 @@ and every section is filled by the same shared functions the other farming pages
 use (build_farming_used_for, perk_ranks, rng76). Hand-authored photos and
 directions already in the page are kept by `ref`.
 
+Also builds one page per CAMP crop (load_crops / build_crop, Dec 2026): same page,
+single item, plus how to plant it.
+
   python src/build_plant_combo_guides.py            # live
+  python src/build_plant_combo_guides.py crops      # the crop pages only
   python src/build_plant_combo_guides.py --pts      # PTS
 """
 import collections
@@ -468,6 +472,199 @@ def build_one(key, combo, ctx):
     return out_path
 
 
+# ── CAMP crops: one page per crop you can plant ─────────────────────────────
+# Every crop on the C.A.M.P. build menu (Resources > Food) gets its own page on
+# this renderer, with a "Planting" section in Farming Tips. The list, the cost,
+# the grow-back time and the harvest boosts are all read from
+# dist/build_menu_items.json (build_build_menu_items_json.py food_items(), which
+# reads them from the COBJ / FLOR / RESO records), so a new crop joins by itself
+# once it has a plant page in guide_index.tsv. Pot plants are left out: they need
+# a plan and take 2 flowers + Ceramic, so they are not "plant what you pick".
+_CROP_URL = re.compile(r"/farming/plants/([a-z0-9-]+)/")
+CAMP_FOOD_URL = "/df/camp/food/"
+
+
+def load_crops(ctx):
+    """[{key, item_id, item, qty, extra, row}] for every plantable crop."""
+    with open(ctx["dist_file"]("build_menu_items.json"), encoding="utf-8") as fh:
+        rows = [i for i in json.load(fh)["items"] if i.get("bucket") == "Crops"]
+    by_name = collections.defaultdict(list)
+    for fid, r in ctx["alch"].items():
+        by_name[(r.get("FULL") or "").strip()].append(fid)
+    learn = _learned_from(ctx["tsv"])
+    # The PTS copy of the build menu carries no guide links: use the live ones.
+    with open(os.path.join(ctx["repo_dist"], "build_menu_items.json"), encoding="utf-8") as fh:
+        live_url = {i.get("cobjFormId"): i.get("guideUrl") for i in json.load(fh)["items"]
+                    if i.get("guideUrl")}
+    out = []
+    for r in rows:
+        r["guideUrl"] = r.get("guideUrl") or live_url.get(r.get("cobjFormId"))
+        m = _CROP_URL.search(r.get("guideUrl") or "")
+        if not m:
+            print(f"  [crops] {r.get('displayName')}: no plant page yet - skipped")
+            continue
+        fid = learn.get((r.get("cobjFormId") or "").upper())
+        if fid not in ctx["alch"]:
+            print(f"::warning::[crops] {r.get('displayName')}: crop item not found - skipped")
+            continue
+        item = (ctx["alch"][fid].get("FULL") or "").strip()
+        cost = r.get("craftingRequirements") or []
+        own = next((c for c in cost if c["name"] == item), None)
+        if not own:
+            print(f"::warning::[crops] {r.get('displayName')}: recipe does not take its own crop - skipped")
+            continue
+        out.append({"key": m.group(1), "item_id": fid, "item": item, "qty": int(own["qty"]),
+                    "extra": [c for c in cost if c is not own], "row": r})
+    return sorted(out, key=lambda c: c["key"])
+
+
+def _learned_from(tsv_root):
+    """COBJ FormID -> the item that teaches it when picked up (GNAM)."""
+    cands = [p for p in glob.glob(os.path.join(tsv_root, "COBJ_Export_*.tsv"))
+             if not p.endswith("_Refs.tsv")]
+    out = {}
+    with open(max(cands, key=tsv_source.export_key), encoding="utf-8",
+              errors="replace", newline="") as fh:
+        rd = csv.reader(fh, delimiter="\t")
+        head = next(rd)
+        a, b = head.index("COBJ_FormID"), head.index("GNAM_FormID")
+        for row in rd:
+            if len(row) > max(a, b):
+                out[row[a].strip().upper()] = row[b].strip().upper()
+    return out
+
+
+def _row_value(row, label):
+    pre = label + ": "
+    return next((x[len(pre):] for x in row.get("outputRows") or [] if x.startswith(pre)), "")
+
+
+def planting_tip(crop, crops):
+    """The "Planting" block of Farming Tips: what it costs and how it works."""
+    item, n, row = crop["item"], crop["qty"], crop["row"]
+    extra = " and ".join(f"{int(c['qty'])} {c['name']}" for c in crop["extra"])
+    ten = " and ".join([f"{n * 10} {item}"] + [f"{int(c['qty']) * 10} {c['name']}" for c in crop["extra"]])
+    steps = [
+        f"Pick up {item} once, anywhere in the world. That unlocks the plant for good. "
+        f"There is no plan to buy or find.",
+        f"Collect 1 {item} for every plant you want." if n == 1 else
+        f"Collect {n} {item} for every plant you want.",
+        "Open the build menu in your C.A.M.P. and go to Resources, then Food."
+        + (f" It's listed as {row['displayName']}." if row.get("displayName") not in (None, item) else ""),
+        f"Each plant uses up {n} {item}" + (f" and {extra}." if extra else ".")
+        + f" So 10 plants need {ten}.",
+        f"Plant before you eat, cook or sell your last {item}. It spoils over time, "
+        f"and spoiled food can't be planted.",
+    ]
+    give, grow = _row_value(row, "Amount per Harvest"), _row_value(row, "Grows Back")
+    if give:
+        steps.append(f"What you get per pick: {give}"
+                     + (" (before any boosts)." if row.get("harvestBoosts") else "."))
+    if grow:
+        steps.append(f"Growing back: {grow[0].lower() + grow[1:]}. All your crops share that timer, "
+                     f"so more plants give you more to pick at once, not faster growing.")
+    if any(b["name"].startswith("Turbo-Fert") and b["works"] for b in row.get("harvestBoosts") or []):
+        steps.append("A Turbo-Fert Fertilizer grenade regrows planted crops you've picked straight away. "
+                     "It doesn't work on wild ones.")
+    lead = (f"It's one for one: every {item} you pick in the wild can become 1 plant at home."
+            if n == 1 else f"Every {n} {item} you pick in the wild can become 1 plant at home.")
+    return {"heading": f"Planting {item} at your C.A.M.P.", "text": lead, "list": steps,
+            "links": [{"name": "C.A.M.P. Food page", "url": CAMP_FOOD_URL}],
+            "links_lead": "For every crop's cost and grow-back time, see the"}, {
+            "heading": "Other crops you can plant", "text": "",
+            "links": [{"name": c["item"], "url": c["row"]["guideUrl"]}
+                      for c in sorted(crops, key=lambda c: c["item"].lower()) if c is not crop],
+            "links_lead": "These work the same way:"}
+
+
+def boost_notes(row):
+    """(magazine lines, other lines) for the harvest boosts that work on it."""
+    mags, other = [], []
+    for b in row.get("harvestBoosts") or []:
+        if not b.get("works") or b["name"] == "Green Thumb" or b["name"].startswith("Turbo-Fert"):
+            continue                       # both have their own line already
+        line = {"name": b["name"], "text": b["effect"], "type": b["type"]}
+        (mags if b["type"] == "Magazine" else other).append(line)
+    return mags, other
+
+
+def crop_interiors(key, map_base, prev):
+    """Interior cell maps from the item folder's interior_cells.csv. CI has no
+    Guides folder, so the last list is carried forward there."""
+    import render_all_maps as A
+    root = os.path.join(A.GUIDES_ROOT, ".Farming - Plants")
+    if not os.path.isdir(root):
+        return prev or []
+    path = os.path.join(A.item_folder(root, key.replace("-", " "), key),
+                        "04 Interior Maps", "interior_cells.csv")
+    if not os.path.exists(path):
+        return []
+    out = []
+    with open(path, encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("file"):
+                n = int(r.get("total_spawns") or 0)
+                out.append({"name": f"{r.get('display_name')} ({r.get('region')})",
+                            "url": map_base + r["file"],
+                            "desc": f"{n} spawn{'' if n == 1 else 's'} inside"})
+    return out
+
+
+def build_crop(crop, crops, ctx):
+    key = crop["key"]
+    path = os.path.join(ctx["plants_dir"], key + ".json")
+    if not os.path.exists(path):
+        path = os.path.join(ctx["repo_dist"], "plants", key + ".json")
+    if not os.path.exists(path):
+        print(f"  [skip] {key}: no plant doc")
+        return None
+    pd = json.load(open(path, encoding="utf-8"))
+    slug = "plant-" + key
+    out_path = os.path.join(ctx["out_dir"], f"{slug}_spawns.json")
+    keep, keep_markers = _existing_slots(out_path)
+    prev = {}
+    if os.path.exists(out_path):
+        prev = json.load(open(out_path, encoding="utf-8"))
+
+    item = item_doc({"form_id": crop["item_id"], "name": crop["item"]}, ctx, None)
+    ft = item["farming_tips"]
+    ft["tips"] = list(planting_tip(crop, crops))
+    mags, other = boost_notes(crop["row"])
+    ft["magazine_notes"], ft["harvest_notes"] = mags, other
+    # Challenges that name the plant rather than the item ("Harvest Corn, ...").
+    have = {c.get("edid") for c in item["used_for"]["challenges"]}
+    item["used_for"]["challenges"] += [c for c in pd.get("used_for") or [] if c.get("edid") not in have]
+
+    doc = collections.OrderedDict()
+    doc["_meta"] = {"generated": (pd.get("_meta") or {}).get("generated") or "",
+                    "source": f"dist/plants/{key}.json + dist/build_menu_items.json + "
+                              "farming pipeline (src/build_plant_combo_guides.py)"}
+    doc["set"], doc["slug"] = "plants", slug
+    doc.update(item)
+    doc["page_title"] = pd.get("page_title") or f"{crop['item']} Location Guide"
+    doc["blurb"] = pd.get("blurb") or ""
+    doc["map_base"] = PLANT_MAPS + key + "/"
+    doc["map_ext"] = ".jpg"
+    doc["full_map"] = doc["map_base"] + key + ".jpg"
+    doc["maps_expand"] = True
+    doc["interior_maps"] = crop_interiors(key, doc["map_base"], prev.get("interior_maps"))
+    doc["breakdown_lead"] = "Grows here:"
+    doc["regions"] = merge_regions([pd], keep, keep_markers, crop["item"])
+    doc["chance_spawns"] = merge_chance([pd])
+    for k in ("gallery",):
+        if prev.get(k):
+            doc[k] = prev[k]
+    os.makedirs(ctx["out_dir"], exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+    n = sum(l["count"] for r in doc["regions"] for l in r["locations"])
+    print(f"  {slug:<24} fixed:{n:>5}  {crop['item']}: v{len(doc['vendor_list'])} "
+          f"e{len(doc['events_activities'])} m{len(doc['treasure_maps']['maps'])} "
+          f"r{len(doc['used_for']['recipes'] or [])} c{len(doc['used_for']['challenges'])} "
+          f"int{len(doc['interior_maps'])}")
+    return out_path
+
+
 def load_ctx(pts):
     channel = "pts" if pts else "live"
     dist = os.path.join(REPO, "dist", "pts") if pts else os.path.join(REPO, "dist")
@@ -479,6 +676,7 @@ def load_ctx(pts):
         return p if os.path.exists(p) else os.path.join(REPO, "dist", name)
 
     return {
+        "dist_file": dist_file,
         "channel": channel,
         "dist": dist,
         "repo_dist": os.path.join(REPO, "dist"),
@@ -508,6 +706,16 @@ def main(argv=None):
     print(f"[plant-combo-guides] {len(keys)} page(s) — {ctx['channel']}")
     for k in keys:
         build_one(k, COMBOS[k], ctx)
+    crops = load_crops(ctx)
+    print(f"[plant-combo-guides] {len(crops)} CAMP crop(s): " + ", ".join(c["key"] for c in crops))
+    for c in crops:
+        if not want or c["key"] in want or "crops" in want:
+            build_crop(c, crops, ctx)
+    # The Nuka-Cola pages use the same sections and need the same built files, so they
+    # run here, after everything they read exists (both workflows call this script).
+    if not want:
+        import build_nuka_cola_guide_docs
+        build_nuka_cola_guide_docs.main(["--pts"] if pts else [], ctx)
 
 
 if __name__ == "__main__":

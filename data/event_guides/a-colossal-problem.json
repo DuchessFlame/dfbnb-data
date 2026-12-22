@@ -1,0 +1,115 @@
+{
+  "quest": "00583D14",
+  "category": "public-events",
+  "boss": {
+    "npc": "EN06_LvlWendigoColossus_Nuked",
+    "name": "Earle Williams"
+  },
+  "lateStage": 175,
+  "intro": [
+    "A Colossal Problem is a boss fight at the bottom of Monongah Mine in the Savage Divide. Someone has to nuke the mine to open it. Drop down the shaft, kill Earle Williams, who has turned into a Wendigo Colossus, and get out before the mine comes down on you."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (Wendigo Colossus)"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Drop down within",
+      "{obj:4}"
+    ],
+    [
+      "Late joining",
+      "Closes when the drop-down time is up"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "How it starts",
+      "A nuke on Monongah Mine"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Launch a Nuke at Monongah Mine",
+      "objectives": [
+        4
+      ],
+      "body": [
+        "The event starts when a nuke lands on Monongah Mine. Wear a hazmat suit or power armour, because the entrance is inside the blast zone.",
+        "Head into the mine building and wait at the shaft while the rubble clears."
+      ],
+      "images": [
+        [
+          "step-1-monongah-mine.avif",
+          "The entrance to Monongah Mine after the nuke."
+        ]
+      ]
+    },
+    {
+      "title": "Drop Down the Mine Shaft",
+      "objectives": [
+        10
+      ],
+      "body": [
+        "Jump down the shaft. You land safely. You have {obj:4} for everyone to drop, and after that nobody else can join, so don't wait at the top.",
+        "If nobody drops down in that time, the event ends."
+      ],
+      "images": [
+        [
+          "step-2-mine-shaft.avif",
+          "The mine shaft."
+        ]
+      ]
+    },
+    {
+      "title": "Kill Earle Williams",
+      "objectives": [
+        20
+      ],
+      "body": [
+        "Move through the tunnels into the big cavern where Earle is waiting. Wendigo Spawn attack in groups when he reaches 75%, 50% and 25% health:",
+        {
+          "enemies": []
+        },
+        "Earle's scream makes you run in fear, so keep some distance and get back into the fight as soon as it wears off."
+      ],
+      "images": [
+        [
+          "step-3-earle-williams.avif",
+          "Earle Williams in the cavern."
+        ],
+        [
+          "step-3-wendigo-spawn.avif",
+          "Wendigo Spawn attacking during the fight."
+        ]
+      ]
+    },
+    {
+      "title": "Loot Earle and Escape",
+      "objectives": [
+        40
+      ],
+      "body": [
+        "Killing Earle completes the event and starts the collapse. You have {obj:40} to get out, so loot him first and then follow the marker through the tunnel.",
+        "The event is already successful at this point and everyone taking part gets the event reward, even if you don't make it out.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-4-escape-tunnel.avif",
+          "The way out of the mine."
+        ]
+      ]
+    }
+  ],
+  "checked": "8c6557f54178"
+}

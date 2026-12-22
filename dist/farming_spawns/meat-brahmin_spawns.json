@@ -1,16 +1,49 @@
 {
  "_meta": {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "source": "dist/meat/brahmin.json + farming pipeline (src/build_meat_guide_docs.py)"
  },
  "set": "meat",
  "slug": "meat-brahmin",
- "name": "Brahmin Meat",
+ "name": "Brahmin Meat and Milk",
  "page_title": "Brahmin Location Guide",
- "blurb": "The Brahmin in Fallout 76 — drops Brahmin Meat, 46 NPC variants, 45 known spawn points.",
+ "blurb": "Where to find Brahmin in Fallout 76, how to milk them, and what Brahmin Meat and Brahmin Milk are used for.",
  "map_base": "/wp-content/uploads/guide-images/farming-meat/brahmin/",
  "map_ext": ".jpg",
  "full_map": "/wp-content/uploads/guide-images/farming-meat/brahmin/brahmin.jpg",
+ "maps_expand": true,
+ "vendors_note": "Vera Thornberg is at Middle Mountain Pitstop and sells 5 Brahmin Milk at a time.",
+ "recipe_obtain_expand": true,
+ "map_regions": [
+  "Ash Heap",
+  "Burning Springs",
+  "Cranberry Bog",
+  "Forest",
+  "Savage Divide",
+  "Skyline Valley"
+ ],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-meat/brahmin/brahmin-credit-duchessflame.avif",
+   "caption": "Brahmin",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-meat/brahmin/brahmin-flatwoods-credit-duchessflame.avif",
+   "caption": "Brahmin in Flatwoods",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-meat/brahmin/minos-credit-duchessflame.avif",
+   "caption": "Minos, Minerva's brahmin",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-transmission-station-1at-u03-enclave-research-facility-cell-map.jpg",
+   "caption": "Transmission Station 1AT-U03 (Enclave Research Facility)",
+   "credit": "Image credit: DuchessFlame"
+  }
+ ],
  "inventory": {
   "columns": [
    "Brahmin"
@@ -4224,9 +4257,72 @@
     }
    ]
   },
-  "collectrons": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Biv Bev Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_BivBev",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Brahmin Milk",
+       "form_id": "003EEA41",
+       "rate": 0.111111,
+       "rate_display": "11.1111%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Mr. Farmhand Collectron Station",
+     "edid": "SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand",
+     "obtain": "Purchase with tickets from the Appalachia Under Siege Scoreboard (Season 25)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Brahmin Milk",
+       "form_id": "003EEA41",
+       "rate": 0.04275,
+       "rate_display": "4.275%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
   "resource_generators": {
    "entries": [
+    {
+     "name": "Brahmin Milk Machine",
+     "edid": "ATX_ENTM_CAMP_Utility_BrahminMilkMachine",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Brahmin Milk",
+       "form_id": "003EEA41",
+       "rate": 1.0,
+       "rate_display": "100%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Pack Brahmin",
+     "edid": "ATX_ENTM_CAMP_Collector_PackBrahmin",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Brahmin Milk",
+       "form_id": "003EEA41",
+       "rate": 0.2,
+       "rate_display": "20%",
+       "rate_source": "computed"
+      }
+     ]
+    },
     {
      "name": "Thrasher Field Dressing Station",
      "edid": "ATX_ENTM_CAMP_Collector_RadTurkeyFieldDressingStation",
@@ -4380,7 +4476,7 @@
   }
  },
  "farming_tips": {
-  "spawn_note": "Brahmin Meat comes from killing Brahmins and looting the body.",
+  "spawn_note": "Brahmin Meat comes from killing Brahmin and looting the body. Brahmin Milk comes from milking a live Brahmin, so milk it first.",
   "spoils": true,
   "spoil_duration_hours": null,
   "base_weight": 1.0,
@@ -4497,7 +4593,121 @@
    "name": "Refrigerated Backpack",
    "reduction": "50%",
    "stacks_with_good_with_salt": false
-  }
+  },
+  "subject": "Brahmin Meat and Milk",
+  "item_weights": [
+   {
+    "name": "Brahmin Meat",
+    "base_weight": 1.0,
+    "thru_hiker": [
+     0.55,
+     0.1
+    ],
+    "grocers": 0.1
+   },
+   {
+    "name": "Brahmin Milk",
+    "base_weight": 0.25,
+    "thru_hiker": [
+     0.14,
+     0.03
+    ],
+    "grocers": 0.03
+   }
+  ],
+  "yield_subject": "Brahmin Meat",
+  "tips": [
+   {
+    "heading": "Milking",
+    "text": "Walk up to a live Brahmin and choose Milk. The higher your Charisma, the better your chance of a big milking. If a milking fails, the Brahmin kicks you and you get nothing. Each Brahmin can be milked again after 20 to 30 minutes, and that wait is shared by everyone on the server.",
+    "table": {
+     "title": "Milk by Charisma",
+     "note": "The chance stops going up at 15 Charisma.",
+     "heads": [
+      "Charisma",
+      "Chance of 3–5 milk",
+      "Chance of 1–2 milk"
+     ],
+     "rows": [
+      [
+       "1",
+       "15%",
+       "50%"
+      ],
+      [
+       "2",
+       "20%",
+       "47%"
+      ],
+      [
+       "3",
+       "25%",
+       "45%"
+      ],
+      [
+       "4",
+       "30%",
+       "43%"
+      ],
+      [
+       "5",
+       "35%",
+       "41%"
+      ],
+      [
+       "6",
+       "40%",
+       "39%"
+      ],
+      [
+       "7",
+       "45%",
+       "37%"
+      ],
+      [
+       "8",
+       "50%",
+       "35%"
+      ],
+      [
+       "9",
+       "55%",
+       "33%"
+      ],
+      [
+       "10",
+       "60%",
+       "30%"
+      ],
+      [
+       "11",
+       "65%",
+       "27%"
+      ],
+      [
+       "12",
+       "70%",
+       "24%"
+      ],
+      [
+       "13",
+       "75%",
+       "21%"
+      ],
+      [
+       "14",
+       "80%",
+       "18%"
+      ],
+      [
+       "15 to 100",
+       "85%",
+       "15%"
+      ]
+     ]
+    }
+   }
+  ]
  },
  "used_for": {
   "consumption": {
@@ -4607,6 +4817,41 @@
     "required": 5,
     "edid": "ATX_DE2022_Anniversary_Challenge_Weekly_Kill_Enemies_SUB_Brahmin",
     "page": "season:anniversary"
+   },
+   {
+    "name": "Kill a Brahmin",
+    "edid": "Challenge_Lifetime_Kill_Critters_SUB_Brahmin",
+    "page": "",
+    "type": "Lifetime",
+    "required": 1
+   },
+   {
+    "name": "Take a Camera Picture of a Brahmin",
+    "edid": "Challenge_Lifetime_Picture_Creatures_SUB_Brahmin_Camera",
+    "page": "",
+    "type": "Lifetime",
+    "required": 1
+   },
+   {
+    "name": "Milk Brahmin successfully",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Tadpole_Mammalogist_Sub_MilkBrahmin",
+    "page": "",
+    "type": "Tadpole badge: Mammalogist",
+    "required": 10
+   },
+   {
+    "name": "Take a camera picture of a Brahmin",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Tadpole_Mammalogist_Sub_TakePictureOfBrahmin",
+    "page": "",
+    "type": "Tadpole badge: Mammalogist",
+    "required": 1
+   },
+   {
+    "name": "Scrap Brahmin Hide",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Possum_Leatherworker_Sub_ScrapBrahminHide",
+    "page": "",
+    "type": "Possum badge: Leatherworker",
+    "required": 5
    }
   ],
   "recipes": [
@@ -4705,6 +4950,12 @@
     "how_to_obtain": "Recipe: Delbert's Appalachili",
     "plan_unlocks": [
      "Found at a fixed spawn point: Flatwoods Tavern"
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Meat",
+      "qty": 1
+     }
     ]
    },
    {
@@ -4774,6 +5025,106 @@
       "route": "Event: Tunnel Of Love",
       "rate_display": "1.8519%",
       "kind": "event"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Meat",
+      "qty": 2
+     }
+    ]
+   },
+   {
+    "name": "Fasnacht Donut",
+    "form_id": "00478DE9",
+    "recipe_edid": "co_meal_Donut_Fasnacht",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Cooking Oil",
+      "qty": 1
+     },
+     {
+      "name": "Salt",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Spices",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 3,
+      "is_main": true
+     },
+     {
+      "name": "Razorgrain Flour",
+      "qty": 1
+     },
+     {
+      "name": "Frog Egg",
+      "qty": 2,
+      "url": "/bnb/farming/eggs/frog/frog-guide/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Fasnacht Donut",
+    "plan_routes": [
+     {
+      "route": "Event: Fasnacht Day",
+      "rate_display": "2.1277%",
+      "kind": "event"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Milk",
+      "qty": 3
      }
     ]
    },
@@ -4865,7 +5216,13 @@
       "sign": true
      }
     ],
-    "how_to_obtain": "Headhunter's Headcheese"
+    "how_to_obtain": "Headhunter's Headcheese",
+    "uses": [
+     {
+      "name": "Brahmin Meat",
+      "qty": 2
+     }
+    ]
    },
    {
     "name": "Nuka-Bottle Dog",
@@ -4944,6 +5301,12 @@
       "route": "Event: Tunnel Of Love",
       "rate_display": "1.8519%",
       "kind": "event"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Meat",
+      "qty": 1
      }
     ]
    },
@@ -5025,6 +5388,108 @@
       "rate_display": "1.8519%",
       "kind": "event"
      }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Meat",
+      "qty": 1
+     }
+    ]
+   },
+   {
+    "name": "Pepperoni Roll",
+    "form_id": "0058F9E1",
+    "recipe_edid": "co_meal_PepperoniRollTasty",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 2,
+      "url": "/bnb/farming/plants/razorgrain/"
+     },
+     {
+      "name": "Gulper Innards",
+      "qty": 2
+     },
+     {
+      "name": "Pepper",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 2,
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 20 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 20.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Carry Weight",
+      "display": "+30 Fortify Carry Weight",
+      "duration": "1 hour",
+      "label": "Carry Weight",
+      "value": 30.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Pepperoni Roll",
+    "plan_routes": [
+     {
+      "route": "Molly (Neighborly, Raiders vendor)",
+      "rate_display": "100%",
+      "kind": "vendor"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Milk",
+      "qty": 2
+     }
     ]
    },
    {
@@ -5094,11 +5559,522 @@
       "sign": true
      }
     ],
-    "how_to_obtain": "Known by default."
+    "how_to_obtain": "Known by default.",
+    "uses": [
+     {
+      "name": "Brahmin Meat",
+      "qty": 1
+     }
+    ]
+   },
+   {
+    "name": "S'mores",
+    "form_id": "0046D292",
+    "recipe_edid": "co_meal_Smores",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Bone",
+      "qty": 1,
+      "url": "/df/farming/junk/bone/"
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 0
+     },
+     {
+      "name": "Sugar",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Spices",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Syrup",
+      "qty": 2
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 1,
+      "is_main": true
+     },
+     {
+      "name": "Razorgrain Flour",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Action Points",
+      "display": "+10 Action Points",
+      "duration": "1 hour",
+      "label": "Action Points",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: S'mores",
+    "plan_routes": [
+     {
+      "route": "Event: Campfire Tales",
+      "rate_display": "25%",
+      "kind": "event"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Milk",
+      "qty": 1
+     }
+    ]
+   },
+   {
+    "name": "Tato Salad",
+    "form_id": "005527BE",
+    "recipe_edid": "co_meal_TatoSaladCooked",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Tato",
+      "qty": 1,
+      "url": "/bnb/farming/plants/tato/"
+     },
+     {
+      "name": "Sugar",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 1,
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Health",
+      "display": "+30 Fortify Health",
+      "duration": "30 min",
+      "label": "Health",
+      "value": 30.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Tato Salad",
+    "plan_routes": [
+     {
+      "route": "Event: Grahm's Meat-Cook (best)",
+      "rate_display": "4.25%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Grahm's Meat-Cook (good)",
+      "rate_display": "0.5%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Grahm's Meat-Cook (bad)",
+      "rate_display": "0.25%",
+      "kind": "event"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Milk",
+      "qty": 1
+     }
+    ]
+   },
+   {
+    "name": "White Russian",
+    "form_id": "003F5C4D",
+    "recipe_edid": "co_Brewing_WhiteRussian",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Vodka",
+      "qty": 1
+     },
+     {
+      "name": "Canned Coffee",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/canned-coffee/"
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 3,
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Duration",
+      "display": "+180 Duration",
+      "duration": "2 min",
+      "label": "Duration",
+      "value": 180.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Reduces Limb Damage",
+      "display": "+25 Reduces Limb Damage",
+      "duration": "2 min",
+      "label": "Reduces Limb Damage",
+      "value": 25.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Happy-Go-Lucky - Fortify Luck",
+      "display": "+2 Happy-Go-Lucky - Fortify Luck",
+      "duration": "2 min",
+      "label": "Happy-Go-Lucky - Fortify Luck",
+      "value": 2.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Happy-Go-Lucky02 - Fortify Luck",
+      "display": "+3 Happy-Go-Lucky02 - Fortify Luck",
+      "duration": "2 min",
+      "label": "Happy-Go-Lucky02 - Fortify Luck",
+      "value": 3.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Chance Addiction Alcohol",
+      "display": "20% chance of addiction",
+      "duration": null,
+      "label": "Addiction Chance",
+      "value": 20.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Recipe: White Russian",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "10%",
+      "kind": "quest"
+     }
+    ],
+    "uses": [
+     {
+      "name": "Brahmin Milk",
+      "qty": 3
+     }
+    ]
    }
-  ]
+  ],
+  "items": [
+   {
+    "name": "Brahmin Meat",
+    "form_id": "0004A13F",
+    "consumption": {
+     "object_type": "Food",
+     "keywords": [
+      "Food",
+      "Raw",
+      "Meat",
+      "Irradiated",
+      "Can spoil"
+     ],
+     "weight": 1.0,
+     "value": 12,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": true,
+     "note": "Brahmin Meat is a food consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Disease Chance",
+       "display": "3% chance to catch a disease",
+       "duration": null,
+       "label": "Disease Chance",
+       "value": 3.0,
+       "unit": "percent",
+       "scales": false,
+       "zeroed": true,
+       "sign": false
+      },
+      {
+       "name": "Satisfy Hunger",
+       "display": "Satisfies hunger (1080/18 min)",
+       "duration": null,
+       "label": "Satisfies Hunger",
+       "value": 1080.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Rads",
+       "display": "+15 Rads",
+       "duration": null,
+       "label": "Rads",
+       "value": 15.0,
+       "unit": "rads",
+       "scales": false,
+       "zeroed": true,
+       "sign": true
+      }
+     ]
+    }
+   },
+   {
+    "name": "Brahmin Milk",
+    "form_id": "003EEA41",
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Can spoil"
+     ],
+     "weight": 0.25,
+     "value": 15,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Brahmin Milk is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 10 Health",
+       "duration": "10s",
+       "label": "Restores Health",
+       "value": 10.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Quench Thirst",
+       "display": "Quenches thirst (320/5 min)",
+       "duration": null,
+       "label": "Quenches Thirst",
+       "value": 320.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Satisfy Hunger",
+       "display": "Satisfies hunger (240/4 min)",
+       "duration": null,
+       "label": "Satisfies Hunger",
+       "value": 240.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Food Remove Radiation",
+       "display": "Removes 25 Rads",
+       "duration": "5s",
+       "label": "Removes Rads",
+       "value": 25.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      }
+     ]
+    }
+   },
+   {
+    "name": "Spoiled Brahmin Milk",
+    "form_id": "0040A0B7",
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Water toxic"
+     ],
+     "weight": 0.25,
+     "value": 15,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Spoiled Brahmin Milk is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Quench Thirst",
+       "display": "Quenches thirst (320/5 min)",
+       "duration": null,
+       "label": "Quenches Thirst",
+       "value": 320.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Satisfy Hunger",
+       "display": "Satisfies hunger (240/4 min)",
+       "duration": null,
+       "label": "Satisfies Hunger",
+       "value": 240.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Rads",
+       "display": "+30 Rads",
+       "duration": null,
+       "label": "Rads",
+       "value": 30.0,
+       "unit": "rads",
+       "scales": false,
+       "zeroed": true,
+       "sign": true
+      }
+     ]
+    }
+   }
+  ],
+  "subject": "Brahmin Meat and Milk",
+  "challenges_heading": "Challenges"
  },
  "vendor_list": [
+  {
+   "name": "Vera Thornberg",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "100%"
+   ],
+   "rate_display": "100%",
+   "rate_value": 1.0,
+   "count": 1
+  },
   {
    "name": "Marie",
    "marker": "Whitespring Mall",
@@ -5168,7 +6144,8 @@
    "location": "",
    "form_id": "00560B13",
    "spawns": true,
-   "rate_display": "Brahmin can spawn"
+   "rate_display": "Brahmin can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/activites/riding-shotgun.avif"
   },
   {
    "name": "Event: Beasts of Burden",
@@ -5177,7 +6154,8 @@
    "location": "LocSacramentalGladeLocation \"Sacramental Glade\" [LCTN:000616AB]",
    "form_id": "0068F383",
    "spawns": true,
-   "rate_display": "Brahmin can spawn"
+   "rate_display": "Brahmin can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/beasts-of-burden.avif"
   },
   {
    "name": "Event: Free Range",
@@ -5186,7 +6164,8 @@
    "location": "",
    "form_id": "00498662",
    "spawns": true,
-   "rate_display": "Brahmin can spawn"
+   "rate_display": "Brahmin can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/free-range-locations.avif"
   },
   {
    "name": "Event: Grahm's Meat-Cook",
@@ -5204,7 +6183,8 @@
    "location": "LocMountainsMiddleMountainCabinsLocation \"Middle Mountain Pitstop\" [LCTN:002955D1]",
    "form_id": "00690659",
    "spawns": true,
-   "rate_display": "Brahmin can spawn"
+   "rate_display": "Brahmin can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/safe-and-sound.avif"
   },
   {
    "name": "Event: Spin The Wheel",
@@ -5213,7 +6193,8 @@
    "location": "",
    "form_id": "00634B0B",
    "spawns": true,
-   "rate_display": "Brahmin can spawn"
+   "rate_display": "Brahmin can spawn",
+   "image": "/wp-content/uploads/guide-images/event-notification-images/public-events/spin-the-wheel.avif"
   },
   {
    "name": "Event: Test Your Metal",
@@ -5277,7 +6258,7 @@
      "sources": {
       "placement": 2
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/ash-heap-big-bend-tunnel-west-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
@@ -5285,8 +6266,8 @@
       "58395F"
      ],
      "coords": [
-      -45444.5,
-      -120178.8
+      -45444.54296875,
+      -120178.765625
      ],
      "breakdown": [
       {
@@ -5301,24 +6282,24 @@
        "ref": "58395E",
        "source_type": "placement",
        "coords": [
-        -45444.5,
-        -120178.8
+        -45444.54296875,
+        -120178.765625
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the fast travel point, walk straight, inside the compound and the Brahmin pen is behind the building on your left. You might need to enter the pen to find the second brahmin.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/ash-heap-big-bend-tunnel-west-brahmin.avif"
       },
       {
        "label": "Brahmin #2",
        "ref": "58395F",
        "source_type": "placement",
        "coords": [
-        -46104.2,
-        -119550.7
+        -46104.23828125,
+        -119550.6640625
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the fast travel point, walk straight, inside the compound and the Brahmin pen is behind the building on your left. You might need to enter the pen to find the second brahmin.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/ash-heap-big-bend-tunnel-west-brahmin.avif"
       }
      ]
     }
@@ -5335,7 +6316,7 @@
      "marker": "Abraxodyne Chemical Power Substation",
      "count": 1,
      "sources": {
-      "placement": 1
+      "corpse": 1
      },
      "image_top": "",
      "directions": "",
@@ -5344,24 +6325,24 @@
       "824490"
      ],
      "coords": [
-      -221766.0,
-      8125.8
+      -221765.953125,
+      8125.7802734375
      ],
      "breakdown": [
       {
-       "label": "Brahmin",
+       "label": "Brahmin Corpse",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "corpse"
       }
      ],
      "spawns": [
       {
-       "label": "Brahmin",
+       "label": "Brahmin Corpse",
        "ref": "824490",
-       "source_type": "placement",
+       "source_type": "corpse",
        "coords": [
-        -221766.0,
-        8125.8
+        -221765.953125,
+        8125.7802734375
        ],
        "image_top": "",
        "directions": "",
@@ -5384,8 +6365,8 @@
       "8338FF"
      ],
      "coords": [
-      -233148.5,
-      99034.2
+      -233148.546875,
+      99034.234375
      ],
      "breakdown": [
       {
@@ -5405,8 +6386,8 @@
        "ref": "7F1DC6",
        "source_type": "placement",
        "coords": [
-        -233148.5,
-        99034.2
+        -233148.546875,
+        99034.234375
        ],
        "image_top": "",
        "directions": "",
@@ -5417,8 +6398,8 @@
        "ref": "7F1DC7",
        "source_type": "placement",
        "coords": [
-        -233083.2,
-        98708.1
+        -233083.21875,
+        98708.1015625
        ],
        "image_top": "",
        "directions": "",
@@ -5429,8 +6410,8 @@
        "ref": "8338FF",
        "source_type": "placement",
        "coords": [
-        -233584.2,
-        100351.7
+        -233584.1875,
+        100351.734375
        ],
        "image_top": "",
        "directions": "",
@@ -5442,7 +6423,7 @@
      "marker": "Westbrook Horse Ranch",
      "count": 2,
      "sources": {
-      "placement": 2
+      "corpse": 2
      },
      "image_top": "",
      "directions": "",
@@ -5457,16 +6438,16 @@
      ],
      "breakdown": [
       {
-       "label": "Brahmin",
+       "label": "Brahmin Corpse",
        "count": 2,
-       "source_type": "placement"
+       "source_type": "corpse"
       }
      ],
      "spawns": [
       {
-       "label": "Brahmin #1",
+       "label": "Brahmin Corpse #1",
        "ref": "854253",
-       "source_type": "placement",
+       "source_type": "corpse",
        "coords": [
         -212152.0,
         46784.0
@@ -5476,12 +6457,12 @@
        "image_bottom": ""
       },
       {
-       "label": "Brahmin #2",
+       "label": "Brahmin Corpse #2",
        "ref": "854254",
-       "source_type": "placement",
+       "source_type": "corpse",
        "coords": [
-        -211737.9,
-        46434.2
+        -211737.859375,
+        46434.1875
        ],
        "image_top": "",
        "directions": "",
@@ -5500,7 +6481,7 @@
      "sources": {
       "placement": 3
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/cranberry-bog-big-bend-tunnel-east-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
@@ -5509,8 +6490,8 @@
       "56F4C2"
      ],
      "coords": [
-      115411.6,
-      -149162.4
+      115411.609375,
+      -149162.4375
      ],
      "breakdown": [
       {
@@ -5525,74 +6506,36 @@
        "ref": "56F4C0",
        "source_type": "placement",
        "coords": [
-        115411.6,
-        -149162.4
+        115411.609375,
+        -149162.4375
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the fast travel point, right in front of you.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/cranberry-bog-big-bend-tunnel-east-brahmin.avif"
       },
       {
        "label": "Brahmin #2",
        "ref": "56F4C1",
        "source_type": "placement",
        "coords": [
-        115152.3,
-        -149307.9
+        115152.3125,
+        -149307.875
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the fast travel point, right in front of you.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/cranberry-bog-big-bend-tunnel-east-brahmin.avif"
       },
       {
        "label": "Brahmin #3",
        "ref": "56F4C2",
        "source_type": "placement",
        "coords": [
-        115376.4,
-        -148718.7
+        115376.3828125,
+        -148718.671875
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Sacramental Glade",
-     "count": 1,
-     "sources": {
-      "ambush": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "6A1739"
-     ],
-     "coords": [
-      192187.4,
-      -121054.2
-     ],
-     "breakdown": [
-      {
-       "label": "Brahmin",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Brahmin",
-       "ref": "6A1739",
-       "source_type": "ambush",
-       "coords": [
-        192187.4,
-        -121054.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the fast travel point, right in front of you.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/cranberry-bog-big-bend-tunnel-east-brahmin.avif"
       }
      ]
     }
@@ -5607,7 +6550,7 @@
      "sources": {
       "placement": 2
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-anchor-farm-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
@@ -5615,8 +6558,8 @@
       "53C3E8"
      ],
      "coords": [
-      -121018.3,
-      119147.8
+      -121018.3125,
+      119147.828125
      ],
      "breakdown": [
       {
@@ -5631,24 +6574,24 @@
        "ref": "53C3E7",
        "source_type": "placement",
        "coords": [
-        -121018.3,
-        119147.8
+        -121018.3125,
+        119147.828125
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "In their pen on the right-hand side of the house.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-anchor-farm-brahmin.avif"
       },
       {
        "label": "Brahmin #2",
        "ref": "53C3E8",
        "source_type": "placement",
        "coords": [
-        -120678.1,
-        119314.0
+        -120678.0625,
+        119313.96875
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "In their pen on the right-hand side of the house.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-anchor-farm-brahmin.avif"
       }
      ]
     },
@@ -5658,15 +6601,15 @@
      "sources": {
       "placement": 1
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-blue-ridge-bunkhouse-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
       "731EE4"
      ],
      "coords": [
-      -136320.3,
-      87836.1
+      -136320.28125,
+      87836.1484375
      ],
      "breakdown": [
       {
@@ -5681,192 +6624,12 @@
        "ref": "731EE4",
        "source_type": "placement",
        "coords": [
-        -136320.3,
-        87836.1
+        -136320.28125,
+        87836.1484375
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Flatwoods",
-     "count": 9,
-     "sources": {
-      "placement": 9
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "3DB3DB",
-      "3DB3DC",
-      "3DB3DD",
-      "3DB3DE",
-      "3DB3DF",
-      "3DB3E0",
-      "3DB3E1",
-      "3DB3E2",
-      "3DB3E5"
-     ],
-     "coords": [
-      -106556.4,
-      24908.6
-     ],
-     "breakdown": [
-      {
-       "label": "Brahmin",
-       "count": 9,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Brahmin #1",
-       "ref": "3DB3DB",
-       "source_type": "placement",
-       "coords": [
-        -109939.8,
-        15377.7
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #2",
-       "ref": "3DB3DC",
-       "source_type": "placement",
-       "coords": [
-        -109241.8,
-        15923.8
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #3",
-       "ref": "3DB3DD",
-       "source_type": "placement",
-       "coords": [
-        -108671.0,
-        14510.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #4",
-       "ref": "3DB3DE",
-       "source_type": "placement",
-       "coords": [
-        -109602.8,
-        13384.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #5",
-       "ref": "3DB3DF",
-       "source_type": "placement",
-       "coords": [
-        -105909.0,
-        24937.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #6",
-       "ref": "3DB3E0",
-       "source_type": "placement",
-       "coords": [
-        -106556.4,
-        24908.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #7",
-       "ref": "3DB3E1",
-       "source_type": "placement",
-       "coords": [
-        -105664.5,
-        19435.7
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #8",
-       "ref": "3DB3E2",
-       "source_type": "placement",
-       "coords": [
-        -104414.2,
-        20228.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #9",
-       "ref": "3DB3E5",
-       "source_type": "placement",
-       "coords": [
-        -105993.2,
-        25567.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Lewis & Sons Farming Supply",
-     "count": 1,
-     "sources": {
-      "placement": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "5C44B1"
-     ],
-     "coords": [
-      -173459.3,
-      -41620.2
-     ],
-     "breakdown": [
-      {
-       "label": "Brahmin",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Brahmin",
-       "ref": "5C44B1",
-       "source_type": "placement",
-       "coords": [
-        -173459.3,
-        -41620.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "Inside the Bunkhouse, on the right.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-blue-ridge-bunkhouse-brahmin.avif"
       }
      ]
     },
@@ -5876,7 +6639,7 @@
      "sources": {
       "placement": 3
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-the-wayward-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
@@ -5885,8 +6648,8 @@
       "404365"
      ],
      "coords": [
-      -80480.0,
-      48342.2
+      -80480.0078125,
+      48342.23046875
      ],
      "breakdown": [
       {
@@ -5901,24 +6664,24 @@
        "ref": "404363",
        "source_type": "placement",
        "coords": [
-        -80480.0,
-        48342.2
+        -80480.0078125,
+        48342.23046875
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "In their pen on the right-hand side of the Wayward Pub. Note: Bessie can not be milked.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-the-wayward-brahmin.avif"
       },
       {
        "label": "Brahmin #2",
        "ref": "404364",
        "source_type": "placement",
        "coords": [
-        -80692.6,
-        48847.4
+        -80692.6484375,
+        48847.4140625
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "In their pen on the right-hand side of the Wayward Pub. Note: Bessie can not be milked.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-the-wayward-brahmin.avif"
       },
       {
        "label": "Brahmin #3",
@@ -5929,7 +6692,250 @@
         48668.0
        ],
        "image_top": "",
+       "directions": "In their pen on the right-hand side of the Wayward Pub. Note: Bessie can not be milked.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-the-wayward-brahmin.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Green Country Lodge",
+     "count": 7,
+     "sources": {
+      "placement": 7
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-green-country-lodge-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3DB3DB",
+      "3DB3DC",
+      "3DB3DD",
+      "3DB3DE",
+      "3DB3DF",
+      "3DB3E0",
+      "3DB3E5"
+     ],
+     "coords": [
+      -106556.3984375,
+      24908.580078125
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin",
+       "count": 7,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin #1",
+       "ref": "3DB3DF",
+       "source_type": "placement",
+       "coords": [
+        -105909.046875,
+        24937.556640625
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, turn West and run forward until you get to the river. Run along the river bank, behind the houses, and under the bridge. Just past the bridge, you will run into three brahmin.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #2",
+       "ref": "3DB3E5",
+       "source_type": "placement",
+       "coords": [
+        -105993.2421875,
+        25567.044921875
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, turn West and run forward until you get to the river. Run along the river bank, behind the houses, and under the bridge. Just past the bridge, you will run into three brahmin.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #3",
+       "ref": "3DB3E0",
+       "source_type": "placement",
+       "coords": [
+        -106556.3984375,
+        24908.580078125
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, turn West and run forward until you get to the river. Run along the river bank, behind the houses, and under the bridge. Just past the bridge, you will run into three brahmin.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #4",
+       "ref": "3DB3DB",
+       "source_type": "placement",
+       "coords": [
+        -109939.796875,
+        15377.7412109375
+       ],
+       "image_top": "",
+       "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #5",
+       "ref": "3DB3DC",
+       "source_type": "placement",
+       "coords": [
+        -109241.7578125,
+        15923.796875
+       ],
+       "image_top": "",
+       "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #6",
+       "ref": "3DB3DD",
+       "source_type": "placement",
+       "coords": [
+        -108671.015625,
+        14510.5498046875
+       ],
+       "image_top": "",
+       "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #7",
+       "ref": "3DB3DE",
+       "source_type": "placement",
+       "coords": [
+        -109602.8125,
+        13384.2900390625
+       ],
+       "image_top": "",
+       "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Flatwoods",
+     "count": 2,
+     "sources": {
+      "placement": 2
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-flatwoods-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3DB3E1",
+      "3DB3E2"
+     ],
+     "coords": [
+      -104414.1640625,
+      20228.328125
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin",
+       "count": 2,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin #1",
+       "ref": "3DB3E1",
+       "source_type": "placement",
+       "coords": [
+        -105664.53125,
+        19435.7265625
+       ],
+       "image_top": "",
        "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Brahmin #2",
+       "ref": "3DB3E2",
+       "source_type": "placement",
+       "coords": [
+        -104414.1640625,
+        20228.328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Lewis & Sons Farming Supply",
+     "count": 1,
+     "sources": {
+      "placement": 1
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-lewis-and-sons-farming-supply-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5C44B1"
+     ],
+     "coords": [
+      -173459.296875,
+      -41620.2421875
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin",
+       "count": 1,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin",
+       "ref": "5C44B1",
+       "source_type": "placement",
+       "coords": [
+        -173459.296875,
+        -41620.2421875
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, run straight until you see the main entrance on your right. Turn right, the greenhouse should be on your left. Walk straight and you will see the brahmin pen on your right.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/forest-lewis-and-sons-farming-supply-brahmin.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Enclave Research Facility",
+     "count": 1,
+     "sources": {
+      "corpse": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5EACE5"
+     ],
+     "coords": [
+      -4654.87548828125,
+      3483.60375976562
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin Corpse",
+       "count": 1,
+       "source_type": "corpse"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin Corpse",
+       "ref": "5EACE5",
+       "source_type": "corpse",
+       "coords": [
+        -4654.87548828125,
+        3483.60375976562
+       ],
+       "image_top": "",
+       "directions": "This Brahmin is mapped for completeness, but it cannot be reached in normal gameplay.",
        "image_bottom": ""
       }
      ]
@@ -5940,106 +6946,24 @@
    "region": "Savage Divide",
    "locations": [
     {
-     "marker": "Enclave Research Facility",
-     "count": 1,
-     "sources": {
-      "placement": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "5EACE5"
-     ],
-     "coords": [
-      -4654.9,
-      3483.6
-     ],
-     "breakdown": [
-      {
-       "label": "Brahmin",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Brahmin",
-       "ref": "5EACE5",
-       "source_type": "placement",
-       "coords": [
-        -4654.9,
-        3483.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Fort Atlas",
-     "count": 1,
-     "sources": {
-      "placement": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "605F16"
-     ],
-     "coords": [
-      84147.2,
-      72581.3
-     ],
-     "breakdown": [
-      {
-       "label": "Minos",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Minos",
-       "ref": "605F16",
-       "source_type": "placement",
-       "coords": [
-        84147.2,
-        72581.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
      "marker": "Foundation",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "placement": 2
+      "placement": 1
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-foundation-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
-      "4253AB",
-      "6058CB"
+      "4253AB"
      ],
      "coords": [
-      33945.3,
-      -100022.8
+      33945.3359375,
+      -100022.828125
      ],
      "breakdown": [
       {
        "label": "Brahmin",
-       "count": 1,
-       "source_type": "placement"
-      },
-      {
-       "label": "Minos",
        "count": 1,
        "source_type": "placement"
       }
@@ -6050,24 +6974,12 @@
        "ref": "4253AB",
        "source_type": "placement",
        "coords": [
-        33945.3,
-        -100022.8
+        33945.3359375,
+        -100022.828125
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Minos",
-       "ref": "6058CB",
-       "source_type": "placement",
-       "coords": [
-        32509.2,
-        -102764.1
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the fast travel point, run straight until you get to the cart filled with barrels on your right. Turn left, follow the path past the swing, and keep walking North off the cliff. At the corner of the fence and the monorail, turn right and the Brahmin will be on the corner. Note: This brahmin might be dead when you arrive as there is an assault random spawn location nearby.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-foundation-brahmin.avif"
       }
      ]
     },
@@ -6077,7 +6989,7 @@
      "sources": {
       "placement": 4
      },
-     "image_top": "",
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-middle-mountain-pitstop-map.avif",
      "directions": "",
      "image_bottom": "",
      "refs": [
@@ -6087,8 +6999,8 @@
       "693D9A"
      ],
      "coords": [
-      46209.4,
-      -38050.8
+      46209.38671875,
+      -38050.796875
      ],
      "breakdown": [
       {
@@ -6118,48 +7030,150 @@
        "ref": "693D96",
        "source_type": "placement",
        "coords": [
-        46402.0,
-        -37697.1
+        46402.04296875,
+        -37697.05859375
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-middle-mountain-pitstop-brahmin.avif"
       },
       {
        "label": "Shock & Awe",
        "ref": "693D97",
        "source_type": "placement",
        "coords": [
-        46209.4,
-        -38050.8
+        46209.38671875,
+        -38050.796875
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-middle-mountain-pitstop-brahmin.avif"
       },
       {
        "label": "Vikki & Vance",
        "ref": "693D98",
        "source_type": "placement",
        "coords": [
-        46472.4,
-        -37937.7
+        46472.3515625,
+        -37937.671875
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-middle-mountain-pitstop-brahmin.avif"
       },
       {
        "label": "Hocus & Pocus",
        "ref": "693D9A",
        "source_type": "placement",
        "coords": [
-        46023.2,
-        -37890.7
+        46023.18359375,
+        -37890.67578125
        ],
        "image_top": "",
-       "directions": "",
-       "image_bottom": ""
+       "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-middle-mountain-pitstop-brahmin.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Pleasant Valley Station",
+     "count": 3,
+     "sources": {
+      "placement": 3
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-pleasant-valley-station-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "43CC56",
+      "43CC57",
+      "43CC58"
+     ],
+     "coords": [
+      64686.45703125,
+      5651.01220703125
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin",
+       "count": 3,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin #1",
+       "ref": "43CC56",
+       "source_type": "placement",
+       "coords": [
+        64686.45703125,
+        5651.01220703125
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point at Pleasant Valley Station, turn and face SE. Keep walking forward, across the road, until you get to the edge of the water, then turn and face East. Keep walking East until you see a second body of water on your right. The Brahmin will be on the closest edge of that lake.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-pleasant-valley-station-brahmin.avif"
+      },
+      {
+       "label": "Brahmin #2",
+       "ref": "43CC57",
+       "source_type": "placement",
+       "coords": [
+        64349.76953125,
+        5494.35400390625
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point at Pleasant Valley Station, turn and face SE. Keep walking forward, across the road, until you get to the edge of the water, then turn and face East. Keep walking East until you see a second body of water on your right. The Brahmin will be on the closest edge of that lake.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-pleasant-valley-station-brahmin.avif"
+      },
+      {
+       "label": "Brahmin #3",
+       "ref": "43CC58",
+       "source_type": "placement",
+       "coords": [
+        64105.75390625,
+        5606.02734375
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point at Pleasant Valley Station, turn and face SE. Keep walking forward, across the road, until you get to the edge of the water, then turn and face East. Keep walking East until you see a second body of water on your right. The Brahmin will be on the closest edge of that lake.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-pleasant-valley-station-brahmin.avif"
+      }
+     ]
+    },
+    {
+     "marker": "The Rose Room",
+     "count": 1,
+     "sources": {
+      "placement": 1
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-the-rose-room-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6A5913"
+     ],
+     "coords": [
+      27641.001953125,
+      100565.0078125
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin",
+       "count": 1,
+       "source_type": "placement"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin",
+       "ref": "6A5913",
+       "source_type": "placement",
+       "coords": [
+        27641.001953125,
+        100565.0078125
+       ],
+       "image_top": "",
+       "directions": "On the right-hand side of the mansion.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-meat/brahmin/savage-divide-the-rose-room-brahmin.avif"
       }
      ]
     },
@@ -6167,7 +7181,7 @@
      "marker": "Monongah",
      "count": 1,
      "sources": {
-      "placement": 1
+      "corpse": 1
      },
      "image_top": "",
      "directions": "",
@@ -6176,24 +7190,24 @@
       "3C7124"
      ],
      "coords": [
-      57974.5,
-      84595.2
+      57974.4609375,
+      84595.25
      ],
      "breakdown": [
       {
-       "label": "Pack Brahmin",
+       "label": "Brahmin Corpse",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "corpse"
       }
      ],
      "spawns": [
       {
-       "label": "Pack Brahmin",
+       "label": "Brahmin Corpse",
        "ref": "3C7124",
-       "source_type": "placement",
+       "source_type": "corpse",
        "coords": [
-        57974.5,
-        84595.2
+        57974.4609375,
+        84595.25
        ],
        "image_top": "",
        "directions": "",
@@ -6214,8 +7228,8 @@
       "44D49F"
      ],
      "coords": [
-      38647.7,
-      67488.5
+      38647.6640625,
+      67488.515625
      ],
      "breakdown": [
       {
@@ -6230,148 +7244,8 @@
        "ref": "44D49F",
        "source_type": "placement",
        "coords": [
-        38647.7,
-        67488.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Pleasant Valley Station",
-     "count": 3,
-     "sources": {
-      "placement": 3
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "43CC56",
-      "43CC57",
-      "43CC58"
-     ],
-     "coords": [
-      64686.5,
-      5651.0
-     ],
-     "breakdown": [
-      {
-       "label": "Brahmin",
-       "count": 3,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Brahmin #1",
-       "ref": "43CC56",
-       "source_type": "placement",
-       "coords": [
-        64686.5,
-        5651.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #2",
-       "ref": "43CC57",
-       "source_type": "placement",
-       "coords": [
-        64349.8,
-        5494.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "Brahmin #3",
-       "ref": "43CC58",
-       "source_type": "placement",
-       "coords": [
-        64105.8,
-        5606.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "The Rose Room",
-     "count": 1,
-     "sources": {
-      "placement": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "6A5913"
-     ],
-     "coords": [
-      27641.0,
-      100565.0
-     ],
-     "breakdown": [
-      {
-       "label": "Brahmin",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Brahmin",
-       "ref": "6A5913",
-       "source_type": "placement",
-       "coords": [
-        27641.0,
-        100565.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "The Whitespring Resort",
-     "count": 1,
-     "sources": {
-      "placement": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "65B0EA"
-     ],
-     "coords": [
-      6940.1,
-      -49738.7
-     ],
-     "breakdown": [
-      {
-       "label": "Minos",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Minos",
-       "ref": "65B0EA",
-       "source_type": "placement",
-       "coords": [
-        6940.1,
-        -49738.7
+        38647.6640625,
+        67488.515625
        ],
        "image_top": "",
        "directions": "",
@@ -6385,10 +7259,86 @@
    "region": "Skyline Valley",
    "locations": [
     {
+     "marker": "Big Meadows Gas Well",
+     "count": 1,
+     "sources": {
+      "corpse": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8A866A"
+     ],
+     "coords": [
+      -8514.0087890625,
+      -239768.515625
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin Corpse",
+       "count": 1,
+       "source_type": "corpse"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin Corpse",
+       "ref": "8A866A",
+       "source_type": "corpse",
+       "coords": [
+        -8514.0087890625,
+        -239768.515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Skyline Blockade",
+     "count": 1,
+     "sources": {
+      "corpse": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8A863E"
+     ],
+     "coords": [
+      -4505.27783203125,
+      -239712.9375
+     ],
+     "breakdown": [
+      {
+       "label": "Brahmin Corpse",
+       "count": 1,
+       "source_type": "corpse"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Brahmin Corpse",
+       "ref": "8A863E",
+       "source_type": "corpse",
+       "coords": [
+        -4505.27783203125,
+        -239712.9375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
      "marker": "Stony Man Lookout",
      "count": 1,
      "sources": {
-      "placement": 1
+      "corpse": 1
      },
      "image_top": "",
      "directions": "",
@@ -6397,24 +7347,24 @@
       "76B16D"
      ],
      "coords": [
-      59367.8,
-      -228021.8
+      59367.84765625,
+      -228021.828125
      ],
      "breakdown": [
       {
-       "label": "Pack Brahmin",
+       "label": "Brahmin Corpse",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "corpse"
       }
      ],
      "spawns": [
       {
-       "label": "Pack Brahmin",
+       "label": "Brahmin Corpse",
        "ref": "76B16D",
-       "source_type": "placement",
+       "source_type": "corpse",
        "coords": [
-        59367.8,
-        -228021.8
+        59367.84765625,
+        -228021.828125
        ],
        "image_top": "",
        "directions": "",
@@ -6434,53 +7384,60 @@
   },
   {
    "region": "Toxic Valley",
-   "locations": [
-    {
-     "marker": "The Crater",
-     "count": 1,
-     "sources": {
-      "placement": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "605F1A"
-     ],
-     "coords": [
-      22256.0,
-      198897.4
-     ],
-     "breakdown": [
-      {
-       "label": "Minos",
-       "count": 1,
-       "source_type": "placement"
-      }
-     ],
-     "spawns": [
-      {
-       "label": "Minos",
-       "ref": "605F1A",
-       "source_type": "placement",
-       "coords": [
-        22256.0,
-        198897.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    }
-   ]
+   "locations": []
   }
  ],
+ "fixed_counts": [
+  {
+   "source_type": "placement",
+   "count": 34,
+   "label": "live Brahmin"
+  },
+  {
+   "source_type": "corpse",
+   "count": 8,
+   "label": "dead Brahmin (meat only, no milk)"
+  }
+ ],
+ "fixed_note": [
+  "Chally can be milked but he drops \"Chally's Milk\" which is a stand-alone strength food buff and can not be used in other recipes.",
+  "The four Brahmin at Middle Mountain Pitstop can't be milked while the Safe and Sound event is running."
+ ],
  "chance_spawns": {
-  "regions": [],
-  "total_markers": 0,
-  "total": 0,
-  "no_maps": true
+  "regions": [
+   {
+    "region": "Savage Divide",
+    "markers": [
+     {
+      "name": "Fort Atlas",
+      "placements": 1
+     },
+     {
+      "name": "Foundation",
+      "placements": 1
+     },
+     {
+      "name": "The Whitespring Resort",
+      "placements": 1
+     }
+    ],
+    "placements": 3
+   },
+   {
+    "region": "Toxic Valley",
+    "markers": [
+     {
+      "name": "The Crater",
+      "placements": 1
+     }
+    ],
+    "placements": 1
+   }
+  ],
+  "total_markers": 4,
+  "total": 4,
+  "no_maps": true,
+  "lead": "Minos, the brahmin that follows Minerva, can also be milked. He is only at these places while Minerva is there."
  },
  "breakdown_lead": "Spawns here:",
  "treasure_maps": {

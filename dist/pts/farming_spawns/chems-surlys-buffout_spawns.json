@@ -159,20 +159,20 @@
     },
     {
      "name": "Chance Addiction Buffout",
-     "display": "25% chance to catch a disease",
+     "display": "25% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 25.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+720 GHL_SURV_Chem_Effect",
+     "display": "+720 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 720.0,
      "unit": "flat",
      "scales": true,
@@ -274,5 +274,11 @@
   "maps": []
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/surly-s-buffout/",
- "full_map": "/wp-content/uploads/guide-images/farming-chems/surly-s-buffout/chems-surlys-buffout.jpg"
+ "full_map": "/wp-content/uploads/guide-images/farming-chems/surly-s-buffout/chems-surlys-buffout.jpg",
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg"
 }

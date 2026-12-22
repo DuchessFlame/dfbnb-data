@@ -159,13 +159,13 @@
     },
     {
      "name": "Chance Addiction Buffout",
-     "display": "25% chance to catch a disease",
+     "display": "25% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 25.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     }
    ]
@@ -263,5 +263,11 @@
   "maps": []
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/buffed-out-buffout/",
- "full_map": "/wp-content/uploads/guide-images/farming-chems/buffed-out-buffout/chems-buffed-out-buffout.jpg"
+ "full_map": "/wp-content/uploads/guide-images/farming-chems/buffed-out-buffout/chems-buffed-out-buffout.jpg",
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg"
 }

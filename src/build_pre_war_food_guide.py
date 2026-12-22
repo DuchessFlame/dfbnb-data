@@ -77,6 +77,7 @@ Hand-authored photos / directions are kept across rebuilds by food + ref.
 
   python src/build_pre_war_food_guide.py            # live
   python src/build_pre_war_food_guide.py --pts      # PTS
+  python src/build_pre_war_food_guide.py --only perfectly-preserved-pie   # one page
 
 A full run resolves ~40 foods through rng76 and takes about half an hour. To do a
 local run in chunks (each chunk under a time limit):
@@ -126,7 +127,15 @@ PAGE_URL = "/bnb/farming/non-perishable/{slug}/{slug}-guide/"
 MANIFEST = "pre_war_food_pages.json"
 # Fallback only — used if the CHAL export carries no "Pre-war Food" keyword test.
 FALLBACK_KEYWORD = "MealTypePackaged"
-FIXED_TYPES = ("direct", "static")
+FIXED_TYPES = ("direct", "static", "machine")
+# Machine pages only: interiors whose own name would not tell a reader where to go.
+# (Other foods keep the old names, their saved photos are filed under them.)
+MARKER_RENAMES = {
+    "Enclave Research Facility": "Transmission Station 1AT-U03 (Enclave Research Facility)",
+    "Highway Town Interior": "Highway Town",
+    "Mezzanine Level": "Top of the World (Mezzanine Level)",
+    "Atrium Upper Level": "Dark Hollow Manor (Vault 63 > Atrium Upper Level)",
+}
 # Bump when item_doc() changes, so a saved --state file is not reused.
 # 3 (11 Oct 2026): the state holds item_doc() WITHOUT used_for / farming_tips.
 STATE_VERSION = 3
@@ -433,7 +442,190 @@ def load_keep(paths):
     return out
 
 
+# ── Machines that hand a food out (Port-A-Diner -> Perfectly Preserved Pie) ──
+# An activator whose script holds the food as a property. Placed in the world it is
+# a fixed spot (spawn-guide 9k: the machine is always there, the food is a roll);
+# never placed, it is a C.A.M.P. item (West Virginia Slot Machine, jackpot prize).
+def dispensers(tsv, fids):
+    """[{fid, edid, name, prop, luck, placed}] — read off the ACTI export."""
+    path = tsv_source.newest(os.path.join(tsv, "ACTI_Export_*_ACTI.tsv"), required=False)
+    refs = tsv_source.newest(os.path.join(tsv, "ACTI_Export_*_Refs.tsv"), required=False)
+    if not path or not refs:
+        return []
+    want = re.compile(r"::(\w+)=(?:%s):" % "|".join(fids))
+    out = []
+    for r in B._read_tsv(path):
+        m = want.search(r.get("VMAD_Scripts") or "")
+        if m and (r.get("ACTI_FULL") or "").strip():
+            out.append({"fid": r["ACTI_FormID"].upper(), "edid": r.get("ACTI_EDID") or "",
+                        "name": r["ACTI_FULL"].strip(), "prop": m.group(1),
+                        "luck": ":Luck:AVIF" in r["VMAD_Scripts"], "placed": False})
+    by_fid = {d["fid"]: d for d in out}
+    if by_fid:
+        with open(refs, encoding="utf-8", errors="replace") as fh:
+            for line in fh:                       # thousands of columns wide: no DictReader
+                d = by_fid.get(line[:8].upper())
+                if d:
+                    d["placed"] = "REFR" in line
+    return out
+
+
+# The West Virginia Slot Machine's script lists nine results: 0 = loss, 1-2 = win,
+# 3-8 = jackpot (three of a kind). The game's three-reel odds table has the same nine
+# steps, each a running total, and the script says the result index matches the
+# server's thresholds. So jackpot = 1 - the step before the first jackpot result.
+SLOT_CURVE, FIRST_JACKPOT = "XPD_AC_SlotChances_ThreeTumbler", 3
+
+
+def slot_jackpot(tsv):
+    path = tsv_source.newest(os.path.join(tsv, "CURV_Export_*_POINTS.tsv"), required=False)
+    pts = {}
+    for r in (B._read_tsv(path) if path else []):
+        if r.get("EDID") == SLOT_CURVE:
+            pts[int(float(r["X"]))] = float(r["Y"])
+    return 1 - pts[FIRST_JACKPOT - 1] if len(pts) == 9 else None
+
+
+# Machines in cells Mappalachia leaves out, once Duchess confirms players can get
+# there. No coordinates on purpose: there is no map picture to draw them on.
+EXTRA_MACHINES = os.path.join(REPO, "data", "farming_spawns", "machines_not_in_mappalachia.tsv")
+
+
+def extra_machines(bases, seen):
+    if not os.path.exists(EXTRA_MACHINES):
+        return {}
+    with open(EXTRA_MACHINES, encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh, delimiter="\t") if r["base"].upper() in bases]
+    return {int(r["ref"], 16): (None, None, r["region"], r["marker"], "machine")
+            for r in rows if int(r["ref"], 16) not in seen}
+
+
+# Fallout 4's Port-A-Diner formula (fallout.wiki / Fallout Wiki): percent =
+# (Luck x 4 + failed tries) / 20. The Fallout 76 roll runs on Bethesda's servers —
+# the client script is a stub that only carries Luck and the pie — so the page says
+# the numbers are Fallout 4's. Checked 22 Dec 2026: no GMST/GLOB/CURV/exe setting.
+def luck_pct(luck, failed):
+    return min(100.0, (luck * 4 + failed) / 20.0)
+
+
+def tries_for(luck, chance):
+    miss, n = 1.0, 0
+    while 1 - miss < chance:
+        miss *= 1 - luck_pct(luck, n) / 100
+        n += 1
+    return n
+
+
+def luck_tip(machine, food):
+    pct = lambda v: f"{v:.2f}".rstrip("0").rstrip(".") + "%"
+    return collections.OrderedDict([
+        ("heading", f"Luck and the {machine}"),
+        ("text", f"The {machine} uses your Luck when it tries to grab the {food}. How much each "
+                 "point helps is worked out on Bethesda's servers, so the Fallout 76 numbers are "
+                 "not in the game files. The table uses the Fallout 4 formula, which the Fallout "
+                 "Wiki also lists for Fallout 76: (Luck x 4 + failed tries) / 20. Treat it as a "
+                 "guide, not a confirmed Fallout 76 rate."),
+        ("table", collections.OrderedDict([
+            ("title", "Chance of a pie by Luck (1 to 100)" if "Pie" in food
+                      else f"Chance of a {food} by Luck (1 to 100)"),
+            ("note", "Fallout 4 formula, not confirmed for Fallout 76. The chance goes up a little "
+                     "with every failed try. The last column is how many tries it takes to have an "
+                     "even (50%) chance of having had one by then."),
+            ("heads", ["Luck", "First try", "After 10 failed tries", "After 50 failed tries",
+                       "Tries for a 50% chance"]),
+            ("rows", [[str(n), pct(luck_pct(n, 0)), pct(luck_pct(n, 10)), pct(luck_pct(n, 50)),
+                       str(tries_for(n, 0.5))] for n in range(1, 101)]),
+        ])),
+    ])
+
+
+def add_machines(doc, food, regions, ctx):
+    """Counts, notes and the Luck table for a page whose food comes out of a machine."""
+    disp = dispensers(ctx["tsv"], food["form_ids"])
+    spots = [(reg, loc, sp) for reg in regions for loc in reg["locations"] for sp in loc["spawns"]]
+    mach = [s for s in spots if s[2]["source_type"] == "machine"]
+    camp = [d for d in disp if not d["placed"]]
+    if camp and isinstance(doc.get("drop_rates"), dict):
+        jp = slot_jackpot(ctx["tsv"])
+        odds = (f"Going by the game's odds table for three-reel slot machines, a jackpot is a "
+                f"{B._fmt_rate(jp)} chance per spin." if jp else
+                "The chance of a jackpot is not in the game files.")
+        doc["drop_rates"]["resource_generators"] = {"note": " ".join(
+            f"The {d['name']} C.A.M.P. item gives a {food['name']} as its jackpot prize. "
+            f"{odds}" if "jackpot" in d["prop"].lower()
+            else f"The {d['name']} C.A.M.P. item can give a {food['name']}." for d in camp)}
+    if not mach:
+        return
+    name = next(d["name"] for d in disp if d["placed"])
+    loose = [s for s in spots if s[2]["source_type"] != "machine"]
+    doc["breakdown_lead"] = "Spawns here:"
+    doc["fixed_counts"] = [{"count": len(mach), "label": f"{name}s"}]
+    if loose:
+        doc["fixed_counts"].append({"count": len(loose), "label":
+                                    f"{food['name']} you can pick up"})
+        part = sorted({s[2]["chance"] for s in loose if s[2].get("chance", 1) < 0.9999})
+        if part:
+            doc["drop_rates"]["world_spawns"] = {
+                "rate": part[0], "rate_display": B._fmt_rate(part[0]), "marker_label": food["name"],
+                "banner_label": f"{food['name']} you can pick up"}
+    luck = any(d["placed"] and d["luck"] for d in disp)
+    doc["fixed_note"] = [f"The {name} is always there, but getting a {food['name']} out of it is a "
+                         "roll." + (" The chance goes up with your Luck: see the table in Farming "
+                                    "Tips and Tricks." if luck else "")]
+    ft = doc.get("farming_tips")
+    if ft:
+        where = " and ".join(sorted({s[1]["marker"] for s in loose}))
+        ft["spawn_note"] = (f"Most {food['name']} locations are {name}s. Activate the machine and it "
+                            f"tries to grab the {food['name']} for you." +
+                            (f" The only one lying in the world is at {where}." if loose else ""))
+        if luck:
+            ft["tips"] = [luck_tip(name, food["name"])]
+
+
+def interior_maps(page, slug, base, prev):
+    """Cards for the interior maps drawn by render_pre_war_food_maps.py. CI has no
+    Guides folder, so it keeps the last build's list."""
+    root = os.environ.get("GUIDES_ROOT") or ""
+    path = os.path.join(root, ".Farming - Non Perishable", page, "04 Interior Maps",
+                        "interior_cells.csv")
+    if not root or not os.path.exists(path):
+        return prev or []
+    out = []
+    with open(path, encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("file"):
+                n = int(r.get("total_spawns") or 0)
+                nm = MARKER_RENAMES.get(r["display_name"], r["display_name"])
+                out.append({"name": nm, "url": base + r["file"],
+                            "desc": f"{n} spawn{'' if n == 1 else 's'} inside ({r['region']})"})
+    return sorted(out, key=lambda m: m["name"].lower())
+
+
 # ── Fixed spawns, one food at a time ────────────────────────────────────────
+def label_machine_spots(item, loc, machine, src, ctx):
+    """Labels + breakdown for one marker on a page with machines. A loose spawn keeps
+    its list's own chance (rng76), so a 50% spot never reads as 100%."""
+    kinds = collections.OrderedDict()
+    for sp in loc["spawns"]:
+        kinds.setdefault(sp["source_type"] == "machine", []).append(sp)
+    loc["breakdown"] = []
+    for is_machine, sps in kinds.items():
+        name = machine if is_machine else item["name"]
+        for i, sp in enumerate(sps, 1):
+            sp["label"] = f"{name} #{i}" if len(sps) > 1 else name
+        key = ""
+        if not is_machine:
+            key = "static"
+            for sp in sps:
+                lst = [L for L in src["lvli_closure"]
+                       if any(rf[-6:].upper() == sp["ref"] and s == "REFR"
+                              for rf, _e, s in ctx["tables"]["lvli_refs"].get(L, ()))]
+                p = ctx["rates"].appearance(lst[:1], set(item["form_ids"])) if lst else 1
+                if p < 0.9999:
+                    sp["chance"], key = round(p, 6), "world_spawns"
+        loc["breakdown"].append({"label": name, "count": len(sps), "rate_key": key, "note": ""})
+
+
 def fixed_spawns(item, ctx, keep):
     """(regions, total) — only the points that can ONLY ever be this food."""
     recs = [{"formid": f, "sig": "ALCH", "edid": e, "world_source_type": "static"}
@@ -447,13 +639,23 @@ def fixed_spawns(item, ctx, keep):
         # REFRs of the food itself, or of a leveled list dedicated to it
         "direct_refrs": {k: v for k, v in src["direct_refrs"].items() if v.get("dedicated")},
     }
+    machines = [d for d in dispensers(ctx["tsv"], item["form_ids"]) if d["placed"]]
+    for d in machines:
+        only["placed_bases"][d["fid"]] = {"sig": "ACTI", "edid": d["edid"],
+                                          "source_type": "machine", "via": "script"}
     seen, _n = ebuild.resolve_placements(only, ctx["geo"], ctx["cur"], ctx["cache"], ctx["db_ok"])
-    seen = {k: v for k, v in seen.items() if v[4] in FIXED_TYPES}
+    seen.update(extra_machines({d["fid"] for d in machines}, seen))
+    names = MARKER_RENAMES if machines else {}
+    seen = {k: v[:3] + (names.get(v[3], v[3]),) + v[4:]
+            for k, v in seen.items() if v[4] in FIXED_TYPES}
     route = route_order.load(f"{SLUG}:{item['key']}")
     regions, _st, unresolved, _total, placements = ebuild.group_regions(
         seen, ALL_REGIONS, keep, route=route)
     for reg in regions:
         for loc in reg["locations"]:
+            if machines:                       # machines and loose food named apart
+                label_machine_spots(item, loc, machines[0]["name"], src, ctx)
+                continue
             n = len(loc["spawns"])
             for i, sp in enumerate(loc["spawns"], 1):
                 sp["label"] = f"{item['name']} #{i}" if n > 1 else item["name"]
@@ -752,7 +954,7 @@ def _rejoin_producers(s, fids, ctx, page_name):
                 row["name"] = page_name.get(row.get("form_id"), row.get("name"))
 
 
-def build(ctx, state_path=None, budget=None):
+def build(ctx, state_path=None, budget=None, only=None):
     """`state_path` + `budget` (seconds) let a slow local run be done in chunks:
     each food's source sections are saved to the state file as they finish, and a
     run that hits the budget stops and exits 3 so it can simply be run again. CI
@@ -762,6 +964,10 @@ def build(ctx, state_path=None, budget=None):
     items = discover_items(ctx["tsv"])
     page_urls = own_pages()
     pages, skipped = page_groups(items, page_urls)
+    if only:                                   # --only <page slug>: one page, the rest left alone
+        pages = [p for p in pages if p[0] == only]
+        if not pages:
+            sys.exit(f"[{SLUG}] no page called {only}")
     old_paths = [os.path.join(out_dir, f"{slug}_spawns.json") for slug, _n, _f in pages]
     # pages merged away (or removed) since the last build still hold any photos
     # and directions for their food — read them after the live pages
@@ -829,6 +1035,7 @@ def build(ctx, state_path=None, budget=None):
                     doc[k] = v
             doc["regions"] = regions
             doc["total"] = n
+            add_machines(doc, it, regions, ctx)
         else:
             doc["blurb"] = _covers_blurb(name, foods)
             subs, fixed = [], []
@@ -862,6 +1069,21 @@ def build(ctx, state_path=None, budget=None):
         doc["own_map_renderer"] = "render_pre_war_food_maps.py"
         doc["chance_spawns"] = chance_spawns(foods, mixed)
         path = os.path.join(out_dir, f"{slug}_spawns.json")
+        if doc.get("fixed_counts"):            # machine pages use the Maps root expand
+            doc["maps_expand"] = True
+            try:
+                prev_ints = json.load(open(path, encoding="utf-8")).get("interior_maps")
+            except Exception:
+                prev_ints = []
+            doc["interior_maps"] = interior_maps(name, slug, base, prev_ints)
+            # An indoor spot shows its interior map in the Map location slot (as the
+            # NPC spawn pages do). A photo Duchess has added there always wins.
+            ints = {m["name"]: m["url"] for m in doc["interior_maps"]}
+            for reg in doc["regions"]:
+                for loc in reg["locations"]:
+                    top = loc.get("image_top") or ""
+                    if not top or top.endswith("-cell-map.jpg"):
+                        loc["image_top"] = ints.get(loc["marker"], "")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)
         manifest.append(collections.OrderedDict([
@@ -872,6 +1094,11 @@ def build(ctx, state_path=None, budget=None):
                 ("map_base", food_folder(base, foods, it))])
                 for it in foods])]))
 
+    if only:
+        old = json.load(open(os.path.join(out_dir, MANIFEST), encoding="utf-8"),
+                        object_pairs_hook=collections.OrderedDict)
+        meta, new = old["_meta"], {p["slug"]: p for p in manifest}
+        manifest = [new.get(p["slug"], p) for p in old["pages"]]
     with open(os.path.join(out_dir, MANIFEST), "w", encoding="utf-8") as fh:
         json.dump({"_meta": meta, "chance_map_base": CHANCE_MAP_BASE, "pages": manifest},
                   fh, ensure_ascii=False, indent=1)
@@ -936,7 +1163,8 @@ def main(argv=None):
     state_path = _arg(argv, "--state")
     budget = _arg(argv, "--budget-seconds")
     ctx = load_ctx("--pts" in argv)
-    done = build(ctx, state_path, float(budget) if budget else None)
+    done = build(ctx, state_path, float(budget) if budget else None,
+                 _arg(argv, "--only"))
     if ctx["db_ok"]:
         ebuild.save_cache(ctx["cache"], GEO_CACHE)
         print(f"[{SLUG}] geo cache saved ({len(ctx['cache'])} placements) for DB-free CI rebuilds.")

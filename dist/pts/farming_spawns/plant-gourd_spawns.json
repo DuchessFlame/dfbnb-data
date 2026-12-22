@@ -1,0 +1,1769 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/gourd.json + dist/build_menu_items.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-gourd",
+ "name": "Gourd",
+ "form_id": "000EF24D",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Vegetable",
+    "Gourd",
+    "Can spoil"
+   ],
+   "weight": 2.0,
+   "value": 6,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Gourd is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (360/6 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 360.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [],
+  "recipes": [
+   {
+    "name": "Cranberry Relish",
+    "form_id": "003D5F32",
+    "recipe_edid": "co_meal_CranberryTastyRelish",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Gourd",
+      "qty": 2,
+      "url": "/bnb/farming/plants/gourd/",
+      "is_main": true
+     },
+     {
+      "name": "Cranberries",
+      "qty": 2,
+      "url": "/bnb/farming/plants/cranberries/"
+     },
+     {
+      "name": "Sugar",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify XP Bonus",
+      "display": "+10 Fortify XP Bonus",
+      "duration": "1 hour",
+      "label": "XP Bonus",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Restore Action Points",
+      "display": "+8 Action Points",
+      "duration": "25s",
+      "label": "Restore Action Points",
+      "value": 8.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Cranberry Relish",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Cop a Squatter",
+      "rate_display": "0.4167%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: AWOL Armaments",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Census Violence",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Distant Thunder",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Monster Mash",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Surface to Air",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.026%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Gourd Soup",
+    "form_id": "00294518",
+    "recipe_edid": "co_meal_GourdVegetableCookedSoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Gourd",
+      "qty": 1,
+      "url": "/bnb/farming/plants/gourd/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 12 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 12.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Perception",
+      "display": "+2 Fortify Perception",
+      "duration": "30 min",
+      "label": "Perception",
+      "value": 2.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Swamp Tofu Soup",
+    "form_id": "003D5F35",
+    "recipe_edid": "co_meal_SwampPlantTastyTofuSoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Gourd",
+      "qty": 2,
+      "url": "/bnb/farming/plants/gourd/",
+      "is_main": true
+     },
+     {
+      "name": "Salt",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Swamp Plant",
+      "qty": 2,
+      "url": "/bnb/farming/plants/strangler-pod/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Heal Rate",
+      "display": "Fortify Heal Rate",
+      "duration": "1 hour",
+      "label": "Heal Rate",
+      "value": 0.25,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Swamp Tofu Soup",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "One of Us",
+      "rate_display": "2.2727%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Idle Explosives",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Play Time",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Queen of the Hunt",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Waste Not",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Irrational Fear",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "All That Glitters",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Secrets Revealed",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0284%",
+      "kind": "container"
+     }
+    ]
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 2.0,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 1.1
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.2
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.2,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 1.6
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 1.2
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.8
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.2
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Planting Gourd at your C.A.M.P.",
+    "text": "It's one for one: every Gourd you pick in the wild can become 1 plant at home.",
+    "list": [
+     "Pick up Gourd once, anywhere in the world. That unlocks the plant for good. There is no plan to buy or find.",
+     "Collect 1 Gourd for every plant you want.",
+     "Open the build menu in your C.A.M.P. and go to Resources, then Food.",
+     "Each plant uses up 1 Gourd and 2 Fertilizer. So 10 plants need 10 Gourd and 20 Fertilizer.",
+     "Plant before you eat, cook or sell your last Gourd. It spoils over time, and spoiled food can't be planted.",
+     "What you get per pick: 1 (before any boosts).",
+     "Growing back: one crop every 3.6 min. All your crops share that timer, so more plants give you more to pick at once, not faster growing.",
+     "A Turbo-Fert Fertilizer grenade regrows planted crops you've picked straight away. It doesn't work on wild ones."
+    ],
+    "links": [
+     {
+      "name": "C.A.M.P. Food page",
+      "url": "/df/camp/food/"
+     }
+    ],
+    "links_lead": "For every crop's cost and grow-back time, see the"
+   },
+   {
+    "heading": "Other crops you can plant",
+    "text": "",
+    "links": [
+     {
+      "name": "Carrot",
+      "url": "/bnb/farming/plants/carrot/carrot-guide/"
+     },
+     {
+      "name": "Corn",
+      "url": "/bnb/farming/plants/corn/corn-guide/"
+     },
+     {
+      "name": "Melon",
+      "url": "/bnb/farming/plants/melon/melon-guide/"
+     },
+     {
+      "name": "Mutfruit",
+      "url": "/bnb/farming/plants/mutfruit/mutfruit-guide/"
+     },
+     {
+      "name": "Prickeye",
+      "url": "/bnb/farming/plants/prickeye/prickeye-guide/"
+     },
+     {
+      "name": "Razorgrain",
+      "url": "/bnb/farming/plants/razorgrain/razorgrain-guide/"
+     },
+     {
+      "name": "Tato",
+      "url": "/bnb/farming/plants/tato/tato-guide/"
+     },
+     {
+      "name": "Wild Blackberry",
+      "url": "/bnb/farming/plants/blackberries/blackberries-guide/"
+     }
+    ],
+    "links_lead": "These work the same way:"
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Cobby Collectron Station",
+     "edid": "SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot",
+     "obtain": "Purchase with tickets from the Blood x Rust Scoreboard (Season 23)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Gourd",
+       "form_id": "000EF24D",
+       "rate": 0.079361,
+       "rate_display": "7.9361%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Forever Farm Agri-Bot Collectron Station",
+     "edid": "SCORE_S28_ENTM_CAMP_Utility_Collectron_Farmworker",
+     "obtain": "Purchase with tickets from the Dead or Alive Scoreboard (Season 28)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Gourd",
+       "form_id": "000EF24D",
+       "rate": 0.012273,
+       "rate_display": "1.2273%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Communist Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_Communist",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "4 min 48 sec",
+     "items": [
+      {
+       "name": "Gourd",
+       "form_id": "000EF24D",
+       "rate": 0.007826,
+       "rate_display": "0.7826%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Feast Side Table",
+     "edid": "ATX_ENTM_CAMP_Collector_FeastSideTable",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Gourd",
+       "form_id": "000EF24D",
+       "rate": 0.020833,
+       "rate_display": "2.0833%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [
+    {
+     "name": "Metal Box",
+     "rate": 0.487091064453125,
+     "rate_display": "48.7091%"
+    }
+   ]
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "11.7188%"
+   ],
+   "rate_display": "11.7188%",
+   "rate_value": 0.117188,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "11.7188%"
+   ],
+   "rate_display": "11.7188%",
+   "rate_value": 0.117188,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "005895F4",
+   "edid": "W05_Wayward_002P_LL_AnchorFarm_Reward",
+   "name": "Wayward 002P Anchor Farm Reward",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the Wayward 002P Anchor Farm Reward reward pool per event/activity payout.",
+   "rate_value": 0.125,
+   "rate_display": "12.5%",
+   "rate_lines": [
+    "12.5%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Gourd Location Guide",
+ "blurb": "Where Gourd grows in Fallout 76 — 22 guaranteed spawn points.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/gourd/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/gourd/gourd.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Raleigh Clay's Bunker (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/gourd/the-mire-raleigh-clay-s-bunker-cell-map.jpg",
+   "desc": "5 spawns inside"
+  },
+  {
+   "name": "Arktos Pharma Biome Lab (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/gourd/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "2 spawns inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "Highway Town",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "843576"
+     ],
+     "coords": [
+      -232905.28125,
+      99101.953125
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd",
+       "ref": "843576",
+       "source_type": "static",
+       "coords": [
+        -232905.28125,
+        99101.953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Arktos Pharma Biome Lab",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "45D407",
+      "45F3D7"
+     ],
+     "coords": [
+      -5649.17919921875,
+      -1238.27307128906
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd #1",
+       "ref": "45D407",
+       "source_type": "static",
+       "coords": [
+        -5649.17919921875,
+        -1238.27307128906
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #2",
+       "ref": "45F3D7",
+       "source_type": "static",
+       "coords": [
+        -1440.3466796875,
+        481.807739257812
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Hornwright Summer Villa",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "318BE2"
+     ],
+     "coords": [
+      -47927.30859375,
+      -57707.48828125
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd",
+       "ref": "318BE2",
+       "source_type": "static",
+       "coords": [
+        -47927.30859375,
+        -57707.48828125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Lewis & Sons Farming Supply",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5C44BC"
+     ],
+     "coords": [
+      -176032.515625,
+      -41409.81640625
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd",
+       "ref": "5C44BC",
+       "source_type": "static",
+       "coords": [
+        -176032.515625,
+        -41409.81640625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Grindstone Arch",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6E498F"
+     ],
+     "coords": [
+      -45241.40234375,
+      -215474.140625
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd",
+       "ref": "6E498F",
+       "source_type": "static",
+       "coords": [
+        -45241.40234375,
+        -215474.140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Blakes Offering",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3A5762",
+      "3A5763",
+      "3A5764"
+     ],
+     "coords": [
+      201586.03125,
+      -46176.01171875
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd #1",
+       "ref": "3A5762",
+       "source_type": "static",
+       "coords": [
+        201586.03125,
+        -46176.01171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #2",
+       "ref": "3A5763",
+       "source_type": "static",
+       "coords": [
+        201537.359375,
+        -46111.09765625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #3",
+       "ref": "3A5764",
+       "source_type": "static",
+       "coords": [
+        201515.34375,
+        -46046.35546875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "KMAX Transmission",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3A56D2",
+      "3A56D3",
+      "3A56D4"
+     ],
+     "coords": [
+      193852.375,
+      -40181.640625
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd #1",
+       "ref": "3A56D2",
+       "source_type": "static",
+       "coords": [
+        193852.375,
+        -40181.640625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #2",
+       "ref": "3A56D3",
+       "source_type": "static",
+       "coords": [
+        193821.921875,
+        -40228.98828125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #3",
+       "ref": "3A56D4",
+       "source_type": "static",
+       "coords": [
+        193904.5,
+        -40174.40234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Raleigh Clay's Bunker",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2A7AC7",
+      "2A7AC8",
+      "2A7AC9",
+      "2A7ACA",
+      "2A7ACD"
+     ],
+     "coords": [
+      -1226.7890625,
+      2066.32080078125
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd #1",
+       "ref": "2A7AC7",
+       "source_type": "static",
+       "coords": [
+        -1226.7890625,
+        2066.32080078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #2",
+       "ref": "2A7AC8",
+       "source_type": "static",
+       "coords": [
+        -1226.15307617188,
+        1868.51196289062
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #3",
+       "ref": "2A7AC9",
+       "source_type": "static",
+       "coords": [
+        -822.402221679688,
+        1131.84997558594
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #4",
+       "ref": "2A7ACA",
+       "source_type": "static",
+       "coords": [
+        -822.402221679688,
+        1492.29992675781
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #5",
+       "ref": "2A7ACD",
+       "source_type": "static",
+       "coords": [
+        -1439.14428710938,
+        1960.62145996094
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "RobCo Research Center",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3A5769",
+      "3A576A",
+      "3A5778",
+      "3A5779",
+      "3A577A"
+     ],
+     "coords": [
+      203573.0625,
+      -52257.69140625
+     ],
+     "breakdown": [
+      {
+       "label": "Gourd",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Gourd #1",
+       "ref": "3A5769",
+       "source_type": "static",
+       "coords": [
+        203573.0625,
+        -52257.69140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #2",
+       "ref": "3A576A",
+       "source_type": "static",
+       "coords": [
+        203600.78125,
+        -52302.375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #3",
+       "ref": "3A5778",
+       "source_type": "static",
+       "coords": [
+        193246.0625,
+        -55704.40625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #4",
+       "ref": "3A5779",
+       "source_type": "static",
+       "coords": [
+        193169.328125,
+        -55735.33984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Gourd #5",
+       "ref": "3A577A",
+       "source_type": "static",
+       "coords": [
+        193139.453125,
+        -55794.90234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

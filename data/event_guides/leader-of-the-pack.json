@@ -1,0 +1,92 @@
+{
+  "quest": "00095360",
+  "category": "activities",
+  "boss": {
+    "npc": "FFZ11_LvlAlphaWolf",
+    "alias": "AlphaWolf",
+    "name": "Alpha Wolf",
+    "noun": "Wolf"
+  },
+  "lateStage": 500,
+  "intro": [
+    "Leader of the Pack is a hunt around Tyler County Fairgrounds in the Forest. Three packs of Wolves are roaming the area, each with its own leader. Kill all three leaders to draw out the Alpha Wolf, then kill that too."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss}"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Before the boss",
+      "Three pack leaders to kill, in any order"
+    ],
+    [
+      "Late joining",
+      "Closes during the Alpha Wolf fight"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from any of the packs"
+    ],
+    [
+      "The event fails if",
+      "The Alpha Wolf is still alive at the end"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Kill the Three Pack Leaders",
+      "objectives": [
+        10,
+        20,
+        30
+      ],
+      "body": [
+        "Each pack has its own marker. You can do them in any order, and with a team it is quicker to split up and take one each.",
+        "Each leader has a few ordinary Wolves with it. Only the leader has to die for the objective to tick off."
+      ],
+      "images": [
+        [
+          "step-1-pack-leader.avif",
+          "A pack leader with its Wolves."
+        ]
+      ],
+      "kicker": "Kill the First, Second and Third Wolf Pack Leaders"
+    },
+    {
+      "title": "Kill the Alpha Wolf",
+      "objectives": [
+        40
+      ],
+      "body": [
+        "When the third leader dies, the Alpha Wolf appears and gets its own marker. Head straight for it: the event timer is still the same one you started with."
+      ],
+      "images": [
+        [
+          "step-2-alpha-wolf.avif",
+          "The Alpha Wolf."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The activity completes when the Alpha Wolf dies, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-3-reward.avif",
+          "The Alpha Wolf after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "ab44d7e0bbc4"
+}

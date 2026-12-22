@@ -139,6 +139,9 @@ def split(doc, ok_refs, drop_nests=False, moved=None):
     for region in doc.get("regions", []) or []:
         kept_locs = []
         for loc in region.get("locations", []) or []:
+            if loc.get("spawns_compacted"):      # blank slots stripped on purpose
+                kept_locs.append(loc)
+                continue
             spawns = loc.get("spawns") or []
             kept = []
             for s in spawns:

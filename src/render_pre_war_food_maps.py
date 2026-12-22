@@ -89,12 +89,15 @@ def food_points(regions, geo, R):
                 pts.append({"ref": ref, "space": space, "x": x, "y": y,
                             "region": reg.get("region", ""), "marker": loc.get("marker", ""),
                             "label": sp.get("label", ""),
-                            # one legend row per food, labelled "Fixed spawn"
-                            "source_type": "static"})
+                            # one legend row per food, labelled "Fixed spawn"; a
+                            # Port-A-Diner gets its own row and colour
+                            "source_type": "machine" if sp.get("source_type") == "machine"
+                                           else "static"})
     return pts
 
 
 def render_food(name, key, root, regions, geo, spaces, boxes, R):
+    R._PAGE["slug"] = key          # per-page legend names (PAGE_TYPE_LABELS)
     pts = food_points(regions, geo, R)
     ext = [p for p in pts if p["space"] == R.APPALACHIA_SPACE]
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])

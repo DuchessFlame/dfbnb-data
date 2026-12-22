@@ -23,7 +23,8 @@ Page rules (Duchess, 11 Oct 2026 - see claude/camp-build-menu-handoff.md):
     + any producer whose output is Dirty / Boiled / Purified Water or Toxic Goo
       -> water as well (it stays on producers if it is in Producers too)
     Resources > Collectors only (extractors, deposits) -> no page
-    no path at all             -> producers (natural page)
+    no path at all             -> producers (natural page), unless it is not a
+                                  real item (_not_an_item) -> no page
   build_menu_items.json ("build-menu" mode, build_build_menu_items_json.py)
     each Build Menu section the item is in -> that page (Services, Water,
     Producers, Food, Player Buffs, Instruments), plus the producers water rule
@@ -87,7 +88,16 @@ def _buff_pages(item):
     return ["player-buffs"]
 
 
+def _not_an_item(item):
+    """A bare game record, not something a player builds (Duchess, 22 Dec 2026):
+    no store record, and no Build Menu spot or no container of its own. That is
+    the unreleased test pets' gifts, Adhesive, Ashforge, Junk Resource, Water..."""
+    return not item.get("entmFormId") and not (item.get("buildMenu") and item.get("contFormId"))
+
+
 def _producer_pages(item):
+    if _not_an_item(item):
+        return []
     subs = _subs(item)
     pages = []
     if "producers" in subs or not subs:

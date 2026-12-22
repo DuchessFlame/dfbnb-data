@@ -46,9 +46,25 @@ DRINK_ALCH = {
     "nuka-cola-wild":       ["0011329B"],
     "nuka-cola-twist":      ["00660864"],
     "nukashine":            ["0047BC14", "0047BC08"],           # fresh + vintage
-    "nuka-cola-vaccinated": [],                                  # quest activator, not placed
+    # Vaccinated / My Blood's In It / Scorched: real drinks (quest recipes + Mystery Crate
+    # loot), never placed in the world.
+    "nuka-cola-vaccinated": ["005939C9", "005939C8", "005939CA"],
     "sunset-sarsaparilla":  ["00832CA7", "00837E07", "00837E08"],
 }
+
+
+# The empty bottle (MISC NukaColaEmpty). LPI_Drink_NukaCola_Quantum hands out a Quantum
+# or an empty bottle and nothing else, so its 96 spots are Quantum spots, not shared
+# ones: the empty bottle counts as "nothing there" in the fixed-spawn test. The plain
+# LPI_Drink_NukaCola list also rolls Nuka-Cherry, so it stays shared.
+EMPTY_BOTTLE = "0004835A"
+
+
+def dedicated_to(fids, tables):
+    """Leveled lists that can only hand out these drinks (or an empty bottle)."""
+    seeds = {f.upper() for f in fids}
+    closure = esources._closure(seeds, tables["c2p"])
+    return esources.dedicated_lists(seeds | {EMPTY_BOTTLE}, closure, tables["p2c"]) - seeds
 
 
 # A variant's doc/page slug DROPS the "nuka-cola-" prefix on flavours —
@@ -159,7 +175,8 @@ def build_variant(v, tbls, geo, cur, cache, db_ok, generated, appearance_fn=None
     item_records = [{"formid": f, "sig": "ALCH"} for f in drink_alch(slug)]
     src = esources.get_sources(item_records, tbls, nuka_classify,
                                extra_closure_seeds=extra,
-                               placed_sigs=esources.PLACED_SIGS_DEFAULT)
+                               placed_sigs=esources.PLACED_SIGS_DEFAULT,
+                               dedication_seeds={f.upper() for f in drink_alch(slug)} | set(extra) | {EMPTY_BOTTLE})
     seen, lists_n = ebuild.resolve_placements(src, geo, cur, cache, db_ok)
     regions_out, src_totals, unresolved, total, placements = ebuild.group_regions(
         seen, ALL_REGIONS, keep)

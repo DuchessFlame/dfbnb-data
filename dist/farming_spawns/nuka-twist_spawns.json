@@ -1,0 +1,420 @@
+{
+ "_meta": {
+  "generated": "2026-12-21",
+  "source": "dist/nuka_cola_spawns_twist.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
+ },
+ "set": "nuka-cola",
+ "slug": "nuka-twist",
+ "name": "Nuka-Cola Twist",
+ "form_id": "00660864",
+ "used_for": {
+  "consumption": {
+   "object_type": "Drink",
+   "keywords": [
+    "Drink",
+    "Soda"
+   ],
+   "weight": 1.0,
+   "value": 10,
+   "addiction": null,
+   "herbivore": false,
+   "carnivore": false,
+   "note": "Nuka-Cola Twist is a drink consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Restore Health",
+     "display": "Restores 40 Health",
+     "duration": "10s",
+     "label": "Restores Health",
+     "value": 40.0,
+     "unit": "health",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Restore Action Points",
+     "display": "+2 Action Points",
+     "duration": "5s",
+     "label": "Restore Action Points",
+     "value": 2.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Nuka Cola Twist",
+     "display": "+1 Nuka Cola Twist",
+     "duration": "5 min",
+     "label": "Nuka Cola Twist",
+     "value": 1.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Quench Thirst",
+     "display": "Quenches thirst (540/9 min)",
+     "duration": null,
+     "label": "Quenches Thirst",
+     "value": 540.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "name": "Drink Nuka-Twist",
+    "edid": "SCORE_Challenge_Daily_Consume_NukaColaTwist",
+    "page": "daily",
+    "type": "Daily",
+    "required": 2
+   },
+   {
+    "name": "Drink Nuka-Twist",
+    "edid": "SCORE_Challenge_Weekly_Consume_NukaColaTwist",
+    "page": "weekly",
+    "type": "Weekly",
+    "required": 5
+   },
+   {
+    "name": "Nuka-Connoisseur - Drink Nuka-Twist",
+    "edid": "ATX_DE2022_NukaWorld_Challenge_Event_Consume_NukaCola_SUB_Twist",
+    "page": "season:nuka-world",
+    "type": "Mini Season",
+    "required": 10
+   }
+  ],
+  "recipes": []
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Quantum Collectron Station",
+     "edid": "SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum",
+     "obtain": "Claim from the Nuka-World Scoreboard (Season 11)",
+     "interval": "7 min 12 sec",
+     "items": [
+      {
+       "name": "Nuka-Cola Twist",
+       "form_id": "00660864",
+       "rate": 0.0931,
+       "rate_display": "9.31%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Mystery Machine",
+     "edid": "ATX_LL_NukaColaMysteryMachine",
+     "obtain": "",
+     "interval": "",
+     "items": [
+      {
+       "name": "Nuka-Cola Twist",
+       "form_id": "00660864",
+       "rate": 0.405,
+       "rate_display": "40.5%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": []
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Nuka-Cola Vending Machine",
+   "marker": "Nuka-World on Tour",
+   "region": "Ash Heap",
+   "count": 1,
+   "rate": 0.33,
+   "rate_display": "33%",
+   "rate_lines": [
+    "33%"
+   ]
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "0065E293",
+   "edid": "E09D_GWWS_LL_QuestReward",
+   "name": "Event: Most Wanted",
+   "type": "Public Event",
+   "note": "Chance the item is in the Event: Most Wanted reward pool per event/activity payout.",
+   "rate_value": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "list_id": "00665762",
+   "edid": "E09A_Launcher_QuestReward_LL",
+   "name": "Event: Seismic Activity",
+   "type": "Public Event",
+   "note": "Chance the item is in the Event: Seismic Activity reward pool per event/activity payout.",
+   "rate_value": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "list_id": "00647B22",
+   "edid": "E09B_Wheel_LL_QuestReward",
+   "name": "Event: Spin The Wheel",
+   "type": "Public Event",
+   "note": "Chance the item is in the Event: Spin The Wheel reward pool per event/activity payout.",
+   "rate_value": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "list_id": "006772EB",
+   "edid": "E09C_LL_LoveTunnel_QuestReward",
+   "name": "Event: Tunnel Of Love",
+   "type": "Public Event",
+   "note": "Chance the item is in the Event: Tunnel Of Love reward pool per event/activity payout.",
+   "rate_value": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "farming_tips": {
+  "spoils": false,
+  "spoil_duration_hours": null,
+  "base_weight": 1.0,
+  "object_type": "Drink",
+  "yield_perk": null,
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.55
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.1
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.1,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.8
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.6
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.1
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": false,
+  "perk_cards": {
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   }
+  },
+  "spawn_note": "Nuka-Cola Twist has no fixed spawns in the world. The sections below show where it comes from.",
+  "extra_perks": [
+   {
+    "name": "Cola Nut",
+    "special": "Endurance",
+    "min_level": 14,
+    "ranks": 2,
+    "text": "makes the good effects of Nuka-Cola Twist 2 times as strong at rank 1 and 3 times at rank 2."
+   }
+  ],
+  "tips": [
+   {
+    "heading": "Leo Petrov (C.A.M.P. ally)",
+    "text": "Leo Petrov takes Nuka-Cola Twist. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+    "links": [
+     {
+      "name": "C.A.M.P. allies page",
+      "url": "/bnb/camp-items/allies/"
+     }
+    ],
+    "links_lead": "Every buff he can give is on the"
+   }
+  ]
+ },
+ "page_title": "Nuka Cola Twist Locations",
+ "blurb": "",
+ "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-twist/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": []
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0
+ },
+ "vendor_guides": [
+  {
+   "name": "Nuka-World on Tour - Nuka-Cola Vending Machines",
+   "directions": "From the spawn location, turn West and head toward the large red bottle behind Wild West Showdown (Cappy's Nuka-Cade).\n\nFollow the path to Pete Myers on the picnic bench on your left. Turn SW to find the Mixer Machines at the end of the path.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/nuka-world-on-tour-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/nuka-world-on-tour-vending-machines.avif"
+  }
+ ],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-twist/nuka-cola-twist-bottle-credit-duchessflame.avif",
+   "caption": "Nuka-Cola Twist bottle",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/season_images/season-11/score_s11_utility_nukacolamysterymachine.avif",
+   "caption": "Nuka-Cola Mystery Machine",
+   "credit": "Image credit: Bethesda"
+  }
+ ]
+}

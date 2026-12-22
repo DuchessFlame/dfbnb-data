@@ -1,0 +1,126 @@
+{
+  "quest": "00733DB5",
+  "category": "public-events",
+  "boss": {
+    "npc": "Storm_E01_BossHermitCrab"
+  },
+  "lateStage": null,
+  "intro": [
+    "Dangerous Pastimes is a three-part event at Thunder Mountain Substation TM-03 in Skyline Valley. Some settlers want to harvest lightning. Find the parts for their Lightning Harvester, charge it by killing the Lost, then destroy the Thunder Crab that the storm brings in. Each part has its own timer, and missing any of them ends the event."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss}"
+    ],
+    [
+      "Time limit",
+      "{obj:60} to kill the boss"
+    ],
+    [
+      "Find the parts within",
+      "{obj:30}"
+    ],
+    [
+      "Late joining",
+      "Open the whole event"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "Charge the harvester within",
+      "{obj:50}"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Speak Into the Intercom",
+      "objectives": [
+        10,
+        20
+      ],
+      "body": [
+        "Go to the substation and use the intercom. You have {obj:10} to do it, or the event ends.",
+        "A scan for the parts then runs for {obj:20}. Use it to spread out around the substation."
+      ],
+      "images": [
+        [
+          "step-1-intercom.avif",
+          "The intercom at the substation."
+        ]
+      ]
+    },
+    {
+      "title": "Find and Install the Harvester Parts",
+      "objectives": [
+        30
+      ],
+      "body": [
+        "Search the metal boxes around the substation for Harvester Parts, then install them on the Lightning Harvester. You need {count:30} parts in {obj:30}. Lost attack while you search, so it helps to have someone cover the machine.",
+        "Don't hold on to your parts for too long. Only the ones installed count."
+      ],
+      "images": [
+        [
+          "step-2-parts-box.avif",
+          "One of the metal boxes that hold Harvester Parts."
+        ],
+        [
+          "step-2-lightning-harvester.avif",
+          "The Lightning Harvester."
+        ]
+      ]
+    },
+    {
+      "title": "Charge the Lightning Harvester",
+      "objectives": [
+        50
+      ],
+      "body": [
+        "The harvester takes {obj:40} to start up. After that, kill the Lost to fill the charge bar before {obj:50} is up. Over the whole event you can meet:",
+        {
+          "enemies": []
+        },
+        "Kill the Charged Lost Champions when they show up, because they fill the bar faster. Watch for lightning strikes on the ground."
+      ],
+      "images": [
+        [
+          "step-3-charging.avif",
+          "Fighting the Lost to charge the harvester."
+        ]
+      ]
+    },
+    {
+      "title": "Destroy the Thunder Crab",
+      "objectives": [
+        60
+      ],
+      "body": [
+        "The Thunder Crab arrives when the harvester is charged, and you have {obj:60} to kill it. It does radiation damage up close, so range is safer."
+      ],
+      "images": [
+        [
+          "step-4-thunder-crab.avif",
+          "The Thunder Crab."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The event completes when the Thunder Crab dies, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-5-reward.avif",
+          "The Thunder Crab after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "3370d4ae64a7"
+}

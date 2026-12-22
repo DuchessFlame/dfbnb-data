@@ -1,0 +1,3709 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/corn.json + dist/build_menu_items.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-corn",
+ "name": "Corn",
+ "form_id": "000330F8",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Vegetable",
+    "Corn",
+    "Can spoil"
+   ],
+   "weight": 0.5,
+   "value": 6,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Corn is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (360/6 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 360.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "type": "Daily",
+    "name": "Harvest Corn, Razorgrain, or a Tato Plant",
+    "required": 12,
+    "edid": "SCORE_Challenge_Daily_Gather_Crops",
+    "page": "daily"
+   }
+  ],
+  "recipes": [
+   {
+    "name": "Corn Pone",
+    "form_id": "003CD0E7",
+    "recipe_edid": "co_meal_CornPone_RSVP02",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Sugar",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Mirelurk Egg",
+      "qty": 2,
+      "url": "/bnb/farming/eggs/mirelurk/mirelurk-guide/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Fortify Charisma",
+      "display": "+2 Fortify Charisma",
+      "duration": "30 min",
+      "label": "Charisma",
+      "value": 2.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Delbert's Corn Pone",
+    "plan_unlocks": [
+     "Found at a fixed spawn point: Tyler County Fairgrounds"
+    ]
+   },
+   {
+    "name": "Corn Soup",
+    "form_id": "00294510",
+    "recipe_edid": "co_meal_CornVegetableCookedSoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 1,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 12 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 12.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "+AP Regen",
+      "display": "+3 Action Point regen",
+      "duration": "30 min",
+      "label": "+AP Regen",
+      "value": 3.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Fermentable Beer",
+    "form_id": "0046F4F5",
+    "recipe_edid": "co_Brewing_Beer",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 1,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Bourbon",
+    "form_id": "0046F4F0",
+    "recipe_edid": "co_Brewing_Bourbon",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 3,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Liquid Courage",
+    "form_id": "0057AE04",
+    "recipe_edid": "co_Brewing_LiquidCourage",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 3,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/"
+     },
+     {
+      "name": "Wendigo Colossus Vocal Sac",
+      "qty": 1
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Recipe: Liquid Courage",
+    "plan_routes": [
+     {
+      "route": "Daily Ops - Elder rank (cleared in 8:00 or less)",
+      "rate_display": "1.3302%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily Ops - Paladin rank (cleared in 12:00 or less)",
+      "rate_display": "0.1737%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily Ops - Knight rank (cleared in 16:00 or less)",
+      "rate_display": "0.0579%",
+      "kind": "event"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Mire Magic Moonshine",
+    "form_id": "00655D12",
+    "recipe_edid": "E08A_co_Gulpershine",
+    "category": "Alcohol",
+    "workbench": "Other",
+    "output_qty": 1,
+    "item_qty": 5,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 5,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 5,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 5,
+      "url": "/bnb/farming/plants/razorgrain/"
+     },
+     {
+      "name": "Acidic Gulper Venom",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Fermentable Nukashine",
+    "form_id": "0047BC13",
+    "recipe_edid": "co_Brewing_NukaShine",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 5,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 3,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 5,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 5,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Nuka-Cola Quantum",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 5,
+      "url": "/bnb/farming/plants/razorgrain/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: P01A_Nukashine"
+   },
+   {
+    "name": "Fermentable Rad Ant Lager",
+    "form_id": "003EC3E5",
+    "recipe_edid": "co_Brewing_RadAntLager",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 2,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 1,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Ant Meat",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Whiskey",
+    "form_id": "0046F4F3",
+    "recipe_edid": "co_Brewing_Whiskey",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 3,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Nuka-Cola My Blood's In It",
+    "form_id": "005939C8",
+    "recipe_edid": "W05_MQ_101P_NukaColaBlood_Recipe",
+    "category": "Nuka_Cola",
+    "workbench": "Chemistry Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Glass",
+      "qty": 1,
+      "url": "/df/farming/junk/glass/"
+     },
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Mutfruit",
+      "qty": 1,
+      "url": "/bnb/farming/plants/mutfruit/"
+     },
+     {
+      "name": "Purified Water",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     },
+     {
+      "name": "Blood Pack",
+      "qty": 1,
+      "url": "/bnb/farming/chems/blood-pack/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 40 Health",
+      "duration": "2s",
+      "label": "Restores Health",
+      "value": 40.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Scorched Repellent",
+      "display": "+1 Scorched Repellent",
+      "duration": "10 min",
+      "label": "Scorched Repellent",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: W05_MQ_101P"
+   },
+   {
+    "name": "Nuka-Cola Scorched",
+    "form_id": "005939CA",
+    "recipe_edid": "W05_MQ_101P_NukaColaScorched_Recipe",
+    "category": "Nuka_Cola",
+    "workbench": "Chemistry Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Glass",
+      "qty": 1,
+      "url": "/df/farming/junk/glass/"
+     },
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Mutfruit",
+      "qty": 1,
+      "url": "/bnb/farming/plants/mutfruit/"
+     },
+     {
+      "name": "Purified Water",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     },
+     {
+      "name": "Blood Pack",
+      "qty": 1,
+      "url": "/bnb/farming/chems/blood-pack/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 40 Health",
+      "duration": "2s",
+      "label": "Restores Health",
+      "value": 40.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Scorched Repellent",
+      "display": "+1 Scorched Repellent",
+      "duration": "10 min",
+      "label": "Scorched Repellent",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: W05_MQ_101P"
+   },
+   {
+    "name": "Nuka-Cola Vaccinated",
+    "form_id": "005939C9",
+    "recipe_edid": "W05_MQ_101P_NukaColaVaccinated_Recipe",
+    "category": "Nuka_Cola",
+    "workbench": "Chemistry Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Glass",
+      "qty": 1,
+      "url": "/df/farming/junk/glass/"
+     },
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Mutfruit",
+      "qty": 1,
+      "url": "/bnb/farming/plants/mutfruit/"
+     },
+     {
+      "name": "Purified Water",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     },
+     {
+      "name": "Blood Pack",
+      "qty": 1,
+      "url": "/bnb/farming/chems/blood-pack/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 40 Health",
+      "duration": "20s",
+      "label": "Restores Health",
+      "value": 40.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Scorched Repellent",
+      "display": "+1 Scorched Repellent",
+      "duration": "10 min",
+      "label": "Scorched Repellent",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: W05_MQ_101P"
+   },
+   {
+    "name": "Squirrel On A Stick",
+    "form_id": "000366BB",
+    "recipe_edid": "co_meal_SquirrelMeatTasty",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Squirrel Bits",
+      "qty": 2
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Sugar",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Agility",
+      "display": "+3 Fortify Agility",
+      "duration": "1 hour",
+      "label": "Agility",
+      "value": 3.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Squirrel On A Stick",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "6.6667%",
+      "kind": "quest"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Maul (C.A.M.P. ally vendor)",
+      "rate_display": "0.9524%",
+      "kind": "vendor"
+     },
+     {
+      "route": "A Matter of Matter",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Ecological Balance",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Strange Brew",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Dirty Laundry",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Insurrection",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Welcoming Committee",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "When the Rust Settles",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Back on the Beat",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Collision Course",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Death Blossoms",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Fertile Soil",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Leader of the Pack",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Project Beanstalk",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chasing A Lead",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Secrets to the Grave",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0586%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Vegetable Starch",
+    "form_id": "",
+    "recipe_edid": "co_meal_VegetableStarch",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "",
+    "ingredients": [
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/",
+      "is_main": true
+     },
+     {
+      "name": "Mutfruit",
+      "qty": 2,
+      "url": "/bnb/farming/plants/mutfruit/"
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/"
+     },
+     {
+      "name": "Purified Water",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     }
+    ],
+    "effects": [],
+    "how_to_obtain": "Known by default."
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.5,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.28
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.05
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.05,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.3
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.05
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Planting Corn at your C.A.M.P.",
+    "text": "It's one for one: every Corn you pick in the wild can become 1 plant at home.",
+    "list": [
+     "Pick up Corn once, anywhere in the world. That unlocks the plant for good. There is no plan to buy or find.",
+     "Collect 1 Corn for every plant you want.",
+     "Open the build menu in your C.A.M.P. and go to Resources, then Food.",
+     "Each plant uses up 1 Corn and 2 Fertilizer. So 10 plants need 10 Corn and 20 Fertilizer.",
+     "Plant before you eat, cook or sell your last Corn. It spoils over time, and spoiled food can't be planted.",
+     "What you get per pick: 1 (before any boosts).",
+     "Growing back: one crop every 3.6 min. All your crops share that timer, so more plants give you more to pick at once, not faster growing.",
+     "A Turbo-Fert Fertilizer grenade regrows planted crops you've picked straight away. It doesn't work on wild ones."
+    ],
+    "links": [
+     {
+      "name": "C.A.M.P. Food page",
+      "url": "/df/camp/food/"
+     }
+    ],
+    "links_lead": "For every crop's cost and grow-back time, see the"
+   },
+   {
+    "heading": "Other crops you can plant",
+    "text": "",
+    "links": [
+     {
+      "name": "Carrot",
+      "url": "/bnb/farming/plants/carrot/carrot-guide/"
+     },
+     {
+      "name": "Gourd",
+      "url": "/bnb/farming/plants/gourd/gourd-guide/"
+     },
+     {
+      "name": "Melon",
+      "url": "/bnb/farming/plants/melon/melon-guide/"
+     },
+     {
+      "name": "Mutfruit",
+      "url": "/bnb/farming/plants/mutfruit/mutfruit-guide/"
+     },
+     {
+      "name": "Prickeye",
+      "url": "/bnb/farming/plants/prickeye/prickeye-guide/"
+     },
+     {
+      "name": "Razorgrain",
+      "url": "/bnb/farming/plants/razorgrain/razorgrain-guide/"
+     },
+     {
+      "name": "Tato",
+      "url": "/bnb/farming/plants/tato/tato-guide/"
+     },
+     {
+      "name": "Wild Blackberry",
+      "url": "/bnb/farming/plants/blackberries/blackberries-guide/"
+     }
+    ],
+    "links_lead": "These work the same way:"
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Biv Bev Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_BivBev",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Corn",
+       "form_id": "000330F8",
+       "rate": 0.111111,
+       "rate_display": "11.1111%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Communist Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_Communist",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "4 min 48 sec",
+     "items": [
+      {
+       "name": "Corn",
+       "form_id": "000330F8",
+       "rate": 0.007826,
+       "rate_display": "0.7826%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Cobby Collectron Station",
+     "edid": "SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot",
+     "obtain": "Purchase with tickets from the Blood x Rust Scoreboard (Season 23)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Corn",
+       "form_id": "000330F8",
+       "rate": 0.000722,
+       "rate_display": "0.0722%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Feast Side Table",
+     "edid": "ATX_ENTM_CAMP_Collector_FeastSideTable",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Corn",
+       "form_id": "000330F8",
+       "rate": 0.020833,
+       "rate_display": "2.0833%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [
+    {
+     "name": "Metal Box",
+     "rate": 0.487091064453125,
+     "rate_display": "48.7091%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Sunny's Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Marcia's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Margie's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Chem Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Duffle Bag",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.01666666666666672,
+     "rate_display": "1.6667%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.009000000000000008,
+     "rate_display": "0.9%"
+    }
+   ]
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Duchess",
+   "marker": "The Wayward",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "22.9745%"
+   ],
+   "rate_display": "22.9745%",
+   "rate_value": 0.229745,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Chad",
+   "marker": "Camden Park",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Lewisburg Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Welch Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Pete Rutledge",
+   "marker": "City Hall",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Fast Nicky",
+   "marker": "Quentino's Night Club",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Carmen",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "May",
+   "marker": "Highway Town Interior",
+   "region": "Burning Springs",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hocking Hills Vendor Bot",
+   "marker": "Hocking Hills Train Station",
+   "region": "Burning Springs",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Phoenix",
+   "marker": "Watoga Shopping Plaza",
+   "region": "Cranberry Bog",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Watoga Vendor Bot",
+   "marker": "Watoga Station",
+   "region": "Cranberry Bog",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Mack",
+   "marker": "Charleston Fire Department",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Charleston Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Bob",
+   "marker": "Flatwoods",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Morgantown Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sutton Station",
+   "region": "Forest",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sunny",
+   "marker": "Foundation",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Grahm",
+   "marker": "Monongah Power Plant",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Pleasant Valley Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "R&G Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sunnytop Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Brotherhood Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Free States Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Responders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Shopping Mall Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "The Whitespring Station Vendor",
+   "marker": "Whitespring Station",
+   "region": "Savage Divide",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%",
+    "8.3333%"
+   ],
+   "rate_display": "15.9722% / 8.3333%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Murry",
+   "marker": "",
+   "region": "Skyline Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Wallace",
+   "marker": "Berkeley Springs Station",
+   "region": "The Mire",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckham",
+   "marker": "Raleigh Clay's Bunker",
+   "region": "The Mire",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Greg",
+   "marker": "Grafton",
+   "region": "Toxic Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Grafton Station",
+   "region": "Toxic Valley",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Molly",
+   "marker": "The Crater",
+   "region": "Toxic Valley",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "A.T.H.E.N.A.",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Astronaut Emerson Vendor",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckett",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Daphne",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hunter",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sam Nguyen",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Scavenger Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 6
+  },
+  {
+   "name": "Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Traveling Merchant",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vera Thornberg",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Xerxo",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Marie",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "8.3333%"
+   ],
+   "rate_display": "8.3333%",
+   "rate_value": 0.083333,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "0076DA80",
+   "edid": "MN2_LL_QuestReward",
+   "name": "Event: Mischief Night",
+   "type": "Public Event",
+   "note": "Chance the item is in the Event: Mischief Night reward pool per event/activity payout.",
+   "rate_value": 0.186963,
+   "rate_display": "18.6963%",
+   "rate_lines": [
+    "18.6963%"
+   ]
+  },
+  {
+   "list_id": "0072BC1D",
+   "edid": "NPE_ABetterTomorrow_LL_Quest_Reward",
+   "name": "Daily: A Better Tomorrow",
+   "type": "Daily",
+   "note": "Chance the item is in the Daily: A Better Tomorrow reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005480BD",
+   "edid": "W05_MQ_002P_Radical_LL_Quest_Reward",
+   "name": "Hunter for Hire",
+   "type": "Primary",
+   "note": "Chance the item is in the Hunter for Hire reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "007AAC04",
+   "edid": "GHL00_LeapOfFaith_LL_Quest_Reward",
+   "name": "Leap of Faith",
+   "type": "Primary",
+   "note": "Chance the item is in the Leap of Faith reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "0053B002",
+   "edid": "W05_Wayward_001P_LL_Quest_Reward",
+   "name": "Wayward Souls",
+   "type": "Primary",
+   "note": "Chance the item is in the Wayward Souls reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005895F4",
+   "edid": "W05_Wayward_002P_LL_AnchorFarm_Reward",
+   "name": "Wayward 002P Anchor Farm Reward",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the Wayward 002P Anchor Farm Reward reward pool per event/activity payout.",
+   "rate_value": 0.125,
+   "rate_display": "12.5%",
+   "rate_lines": [
+    "12.5%"
+   ]
+  },
+  {
+   "list_id": "005FF9CA",
+   "edid": "BS02_MQ01_Penance_LL_Quest_Rewards",
+   "name": "A Knight's Penance",
+   "type": "Primary",
+   "note": "Chance the item is in the A Knight's Penance reward pool per event/activity payout.",
+   "rate_value": 0.045,
+   "rate_display": "4.5%",
+   "rate_lines": [
+    "4.5%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Corn Location Guide",
+ "blurb": "Where Corn grows in Fallout 76 — 368 guaranteed spawn points.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/corn/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/corn/corn.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Vault 94 (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/corn/the-mire-vault-94-cell-map.jpg",
+   "desc": "21 spawns inside"
+  },
+  {
+   "name": "Arktos Pharma Biome Lab (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/corn/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Raleigh Clay's Bunker (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/corn/the-mire-raleigh-clay-s-bunker-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/corn/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Pitt - Industrial (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/corn/the-pitt-the-pitt-industrial-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "Highway Town",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "831485",
+      "84377A",
+      "84896C"
+     ],
+     "coords": [
+      -231897.5625,
+      98884.671875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Highway Town Interior",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "831161"
+     ],
+     "coords": [
+      -2396.08715820313,
+      13852.6826171875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": [
+    {
+     "marker": "The General's Steakhouse",
+     "count": 15,
+     "sources": {
+      "static": 15
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "093D6C",
+      "0B361A",
+      "25650E",
+      "39A3D2",
+      "39A3D6",
+      "39A3DA",
+      "39A3DE",
+      "39A3E2",
+      "39A3E6",
+      "39A3EA",
+      "39A3EE",
+      "39A3F2",
+      "39A3F6",
+      "39A3FA",
+      "39A3FE"
+     ],
+     "coords": [
+      178288.28125,
+      -59404.43359375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 15,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Aaronholt Homestead",
+     "count": 14,
+     "sources": {
+      "static": 14
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "0B3652",
+      "110FED",
+      "120400",
+      "1240F6",
+      "126106",
+      "27BAA0",
+      "27BAA1",
+      "27BAA3",
+      "27BAA4",
+      "27BAA5",
+      "27BAA6",
+      "27BAA8",
+      "27BAAB",
+      "27BAAC"
+     ],
+     "coords": [
+      -124083.390625,
+      175519.40625
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 14,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Arktos Pharma Biome Lab",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "45D437",
+      "45D438",
+      "45D439"
+     ],
+     "coords": [
+      -4955.57373046875,
+      -492.527038574219
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Big Al's Tattoo Parlor",
+     "count": 10,
+     "sources": {
+      "static": 10
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "47CC61",
+      "47CC62",
+      "47CC63",
+      "47CC64",
+      "47CC65",
+      "47CC66",
+      "47CC67",
+      "47CC68",
+      "47CC69",
+      "47CC6A"
+     ],
+     "coords": [
+      -16307.8935546875,
+      70612.375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 10,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Groves Family Cabin",
+     "count": 10,
+     "sources": {
+      "static": 10
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "0B361E",
+      "0F8EC7",
+      "10994C",
+      "123A27",
+      "125EE5",
+      "12633E",
+      "39A3C2",
+      "39A3C6",
+      "39A3CA",
+      "39A3CE"
+     ],
+     "coords": [
+      -145410.71875,
+      193843.9375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 10,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Hornwright Summer Villa",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "318BE1",
+      "318BE6",
+      "318BE7"
+     ],
+     "coords": [
+      -47868.19140625,
+      -57937.2890625
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Lewis & Sons Farming Supply",
+     "count": 7,
+     "sources": {
+      "static": 7
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2C0554",
+      "5C44BB",
+      "5C44DC",
+      "5C44DD",
+      "5C44E1",
+      "5C44E2",
+      "5C45A5"
+     ],
+     "coords": [
+      -175603.234375,
+      -41096.2578125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 7,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Morgantown Airport",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "33B0E8",
+      "33B0E9",
+      "33B0EA",
+      "33B0EB",
+      "33B0F5"
+     ],
+     "coords": [
+      -22962.119140625,
+      108036.953125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Silva Homestead",
+     "count": 75,
+     "sources": {
+      "static": 75
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "093D6A",
+      "09568E",
+      "098AC5",
+      "0A3743",
+      "0A3B44",
+      "0C3F30",
+      "0EF284",
+      "0F8EC9",
+      "10B9E9",
+      "10C923",
+      "10C925",
+      "10E3FA",
+      "110D01",
+      "1203FE",
+      "12377D",
+      "12399A",
+      "123A29",
+      "123A30",
+      "123AEC",
+      "125A5C",
+      "125C93",
+      "125CA3",
+      "12633C",
+      "126345",
+      "29BD56",
+      "29BD59",
+      "29BD6E",
+      "29BD7A",
+      "29BD89",
+      "29BD92",
+      "29BD9E",
+      "29BDA4",
+      "29BDA7",
+      "29BE43",
+      "29BE46",
+      "29BE47",
+      "340433",
+      "34045B",
+      "34045F",
+      "340465",
+      "3404BC",
+      "3404BE",
+      "3404C3",
+      "3404C7",
+      "341C27",
+      "39A1EE",
+      "39A1F6",
+      "39A206",
+      "39A212",
+      "39A216",
+      "39A22E",
+      "39A23A",
+      "39A272",
+      "39A296",
+      "39A29A",
+      "39A2B2",
+      "39A2CE",
+      "39A2D6",
+      "39A2E6",
+      "39A2EE",
+      "39A2FE",
+      "39A31E",
+      "39A322",
+      "39A32E",
+      "39A332",
+      "39A336",
+      "39A33A",
+      "39A356",
+      "39A362",
+      "39A392",
+      "39A396",
+      "39A39E",
+      "39A3A2",
+      "39A3AE",
+      "39A3B6"
+     ],
+     "coords": [
+      -155546.3125,
+      -4857.208984375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 75,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "The Wayward",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "418088",
+      "41808F",
+      "41811F",
+      "418122",
+      "418124"
+     ],
+     "coords": [
+      -82100.3125,
+      46679.5859375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Tyler County Dirt Track",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39A24E",
+      "39A252",
+      "39A256",
+      "39A25A"
+     ],
+     "coords": [
+      -164375.5,
+      137141.21875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Vault 51",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "11D205",
+      "39A3BE"
+     ],
+     "coords": [
+      -144284.375,
+      194459.71875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "WV Lumber Co.",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3D84B1",
+      "3D84B2",
+      "3D84B3",
+      "4272CF",
+      "4290F0"
+     ],
+     "coords": [
+      -161347.9375,
+      196194.796875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Ammo Dump",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "322A14",
+      "322A15",
+      "322A17",
+      "322A18",
+      "322A19",
+      "39A236"
+     ],
+     "coords": [
+      91929.578125,
+      100150.3984375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Dent & Sons Construction",
+     "count": 7,
+     "sources": {
+      "static": 7
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "109C5B",
+      "115F3D",
+      "39715C",
+      "39715D",
+      "39715F",
+      "397160",
+      "397161"
+     ],
+     "coords": [
+      -11204.4111328125,
+      -166377.40625
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 7,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "East Mountain Lookout",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3873AA",
+      "3873AB"
+     ],
+     "coords": [
+      117424.15625,
+      -59735.35546875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Fissure Site",
+     "count": 57,
+     "sources": {
+      "static": 57
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "032DC8",
+      "035669",
+      "035685",
+      "0357A7",
+      "03609A",
+      "038E83",
+      "03B010",
+      "03B179",
+      "03BDA4",
+      "03C7F7",
+      "03C8A0",
+      "03E075",
+      "03E6D0",
+      "03F4BA",
+      "03F8DA",
+      "09579F",
+      "0971C3",
+      "09A424",
+      "09BD16",
+      "0A3741",
+      "0F8ECB",
+      "10A5B3",
+      "111FEA",
+      "112041",
+      "1124A6",
+      "113143",
+      "114028",
+      "1183B2",
+      "1183B6",
+      "1183BD",
+      "11888B",
+      "11888D",
+      "11C513",
+      "11C515",
+      "11D203",
+      "120402",
+      "12343B",
+      "1236C3",
+      "123767",
+      "123769",
+      "12376E",
+      "12377F",
+      "123998",
+      "123A2B",
+      "123A2E",
+      "123AE8",
+      "123AEF",
+      "123E9F",
+      "1240F8",
+      "125EE7",
+      "125EEE",
+      "125EF0",
+      "125EF7",
+      "125F07",
+      "125F09",
+      "126324",
+      "1275C8"
+     ],
+     "coords": [
+      107469.5546875,
+      130145.59375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 57,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Foundation",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "549E8A",
+      "549E8B",
+      "549E8C",
+      "549E8D",
+      "549E8E"
+     ],
+     "coords": [
+      35198.37890625,
+      -104935.453125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Gulper Lagoon",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "51B90C",
+      "51B90D"
+     ],
+     "coords": [
+      139236.984375,
+      111290.8828125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Hornwright Estate",
+     "count": 14,
+     "sources": {
+      "static": 14
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "0A3B46",
+      "0EF280",
+      "109C5D",
+      "10A8BF",
+      "11D201",
+      "125AF3",
+      "359060",
+      "359080",
+      "39A1D6",
+      "39A1DA",
+      "39A1DE",
+      "39A1E2",
+      "39A1E6",
+      "39A1EA"
+     ],
+     "coords": [
+      -43331.08203125,
+      -156340.0
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 14,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Uncanny Caverns",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "0DE966",
+      "10A5F8",
+      "349C23",
+      "39A3BA"
+     ],
+     "coords": [
+      -42558.28125,
+      -98932.3203125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Camp Liberty",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6EF9BC",
+      "6EF9D8",
+      "6EF9DB",
+      "74EA86"
+     ],
+     "coords": [
+      60368.0,
+      -252176.0
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Grindstone Arch",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "73B4A2"
+     ],
+     "coords": [
+      -45120.13671875,
+      -214916.375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Moorman's Run Outpost",
+     "count": 13,
+     "sources": {
+      "static": 13
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8AAB23",
+      "8AAB25",
+      "8AAB26",
+      "8AAB27",
+      "8AAB28",
+      "8AAB29",
+      "8AAB2A",
+      "8AAB2B",
+      "8AAB2D",
+      "8AAB2E",
+      "8AAB2F",
+      "8CD4B8",
+      "8CD4B9"
+     ],
+     "coords": [
+      80935.6875,
+      -254870.71875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 13,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Naked Creek",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "7876AE"
+     ],
+     "coords": [
+      -23831.54296875,
+      -244418.453125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Old Crimora Mines",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8AD6B4",
+      "8AD6B5"
+     ],
+     "coords": [
+      -38198.95703125,
+      -247324.546875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Old Rag Lookout",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6E6798",
+      "6E6799",
+      "6E679A"
+     ],
+     "coords": [
+      21284.59765625,
+      -232725.734375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Berkeley Springs West",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "0957A1",
+      "353B37",
+      "353B3A",
+      "353B3B",
+      "39A232"
+     ],
+     "coords": [
+      125569.46875,
+      21162.8828125
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Raleigh Clay's Bunker",
+     "count": 12,
+     "sources": {
+      "static": 12
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2A7A90",
+      "380683",
+      "55BEEB",
+      "55BEEC",
+      "55BEED",
+      "55BEEE",
+      "55BEEF",
+      "55BEF0",
+      "55BEF1",
+      "55BEF2",
+      "55BEF3",
+      "55BEF4"
+     ],
+     "coords": [
+      198462.515625,
+      43303.09375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 12,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Vault 94",
+     "count": 21,
+     "sources": {
+      "static": 21
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5BC5FB",
+      "5BC5FC",
+      "5BDEE0",
+      "5BE100",
+      "5BE101",
+      "5C0327",
+      "5C03EA",
+      "5C0433",
+      "5C0434",
+      "5C0710",
+      "5C1AA2",
+      "5C1AA3",
+      "5C1AA5",
+      "5C1AA6",
+      "5C26AD",
+      "5C26AE",
+      "5C26AF",
+      "5C26B2",
+      "5C26B3",
+      "5C26B6",
+      "5C26B7"
+     ],
+     "coords": [
+      -10861.689453125,
+      -3074.4208984375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 21,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": [
+    {
+     "marker": "The Pitt - Industrial",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "65752C"
+     ],
+     "coords": [
+      -2784.00366210938,
+      287.990783691406
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": [
+    {
+     "marker": "Becker Farm",
+     "count": 21,
+     "sources": {
+      "static": 21
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "109C5F",
+      "111811",
+      "35D111",
+      "35D113",
+      "35D115",
+      "35D117",
+      "39A23E",
+      "39A242",
+      "39A246",
+      "39A24A",
+      "3DB283",
+      "3DB291",
+      "3DB293",
+      "3DDEF8",
+      "3DDEF9",
+      "3DDEFA",
+      "3DDEFB",
+      "3DDF9A",
+      "3DDF9B",
+      "3DDF9C",
+      "3DDF9D"
+     ],
+     "coords": [
+      -69032.2890625,
+      146197.5625
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 21,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Cobbleton Farm",
+     "count": 12,
+     "sources": {
+      "static": 12
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "09568C",
+      "09A422",
+      "0B3650",
+      "112043",
+      "123991",
+      "123AF9",
+      "126329",
+      "39A282",
+      "39A286",
+      "39A28A",
+      "39A28E",
+      "39A292"
+     ],
+     "coords": [
+      -91490.21875,
+      162363.15625
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 12,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Graninger Farm",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3DB295",
+      "3DB2A3",
+      "3DB2A5",
+      "3DDF16",
+      "3DDFB7"
+     ],
+     "coords": [
+      9090.4775390625,
+      173973.984375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Philippi Battlefield Cemetery",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3A6F89",
+      "3A6F91"
+     ],
+     "coords": [
+      41328.1953125,
+      175346.1875
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Smith Farm",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "031211",
+      "3DB261",
+      "3DB277"
+     ],
+     "coords": [
+      -31968.62109375,
+      150529.5
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "The Crater",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3F8357",
+      "3F8358",
+      "3F8359"
+     ],
+     "coords": [
+      24486.14453125,
+      196471.4375
+     ],
+     "breakdown": [
+      {
+       "label": "Corn",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 345,
   "source_totals": {
-   "direct": 60,
+   "direct": 50,
    "static": 2,
    "vendor": 9
   },
@@ -590,20 +590,20 @@
     },
     {
      "name": "Chance Addiction Mentats",
-     "display": "25% chance to catch a disease",
+     "display": "25% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 25.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+240 GHL_SURV_Chem_Effect",
+     "display": "+240 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 240.0,
      "unit": "flat",
      "scales": true,
@@ -683,9 +683,9 @@
     "effects": [
      {
       "name": "Detect Life: Apply Client Effect",
-      "display": "+1 Detect Life: Apply Client Effect",
+      "display": "+1 Detect Life",
       "duration": "5 min",
-      "label": "Detect Life: Apply Client Effect",
+      "label": "Detect Life",
       "value": 1.0,
       "unit": "flat",
       "scales": true,
@@ -716,20 +716,20 @@
      },
      {
       "name": "Chance Addiction Mentats",
-      "display": "25% chance to catch a disease",
+      "display": "25% chance of addiction",
       "duration": null,
-      "label": "Disease Chance",
+      "label": "Addiction Chance",
       "value": 25.0,
       "unit": "percent",
       "scales": false,
-      "zeroed": true,
+      "zeroed": false,
       "sign": false
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+240 GHL_SURV_Chem_Effect",
+      "display": "+240 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 240.0,
       "unit": "flat",
       "scales": true,
@@ -1190,20 +1190,20 @@
      },
      {
       "name": "Chance Addiction Mentats",
-      "display": "25% chance to catch a disease",
+      "display": "25% chance of addiction",
       "duration": null,
-      "label": "Disease Chance",
+      "label": "Addiction Chance",
       "value": 25.0,
       "unit": "percent",
       "scales": false,
-      "zeroed": true,
+      "zeroed": false,
       "sign": false
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+240 GHL_SURV_Chem_Effect",
+      "display": "+240 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 240.0,
       "unit": "flat",
       "scales": true,
@@ -1453,7 +1453,7 @@
       "name": "+10% VATS Accuracy",
       "display": "+10 +10% VATS Accuracy",
       "duration": "5 min",
-      "label": "+10% VATS Accuracy",
+      "label": "VATS Accuracy",
       "value": 10.0,
       "unit": "flat",
       "scales": true,
@@ -1473,20 +1473,20 @@
      },
      {
       "name": "Chance Addiction Mentats",
-      "display": "25% chance to catch a disease",
+      "display": "25% chance of addiction",
       "duration": null,
-      "label": "Disease Chance",
+      "label": "Addiction Chance",
       "value": 25.0,
       "unit": "percent",
       "scales": false,
-      "zeroed": true,
+      "zeroed": false,
       "sign": false
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+240 GHL_SURV_Chem_Effect",
+      "display": "+240 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 240.0,
       "unit": "flat",
       "scales": true,
@@ -1750,20 +1750,20 @@
       },
       {
        "name": "Chance Addiction Mentats",
-       "display": "25% chance to catch a disease",
+       "display": "25% chance of addiction",
        "duration": null,
-       "label": "Disease Chance",
+       "label": "Addiction Chance",
        "value": 25.0,
        "unit": "percent",
        "scales": false,
-       "zeroed": true,
+       "zeroed": false,
        "sign": false
       },
       {
        "name": "GHL_SURV_Chem_Effect",
-       "display": "+240 GHL_SURV_Chem_Effect",
+       "display": "+240 Feral Meter (ghouls)",
        "duration": null,
-       "label": "GHL_SURV_Chem_Effect",
+       "label": "Feral Meter (ghouls)",
        "value": 240.0,
        "unit": "flat",
        "scales": true,
@@ -2234,7 +2234,14 @@
  ],
  "additional_expands": null,
  "info_notes": null,
- "gallery": null,
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/plan-checklist/recipes/mentats.avif",
+   "caption": "Mentats",
+   "credit": "Image credit: Bethesda",
+   "fit": "contain"
+  }
+ ],
  "random_encounters": null,
  "events_activities": [
   {
@@ -2793,16 +2800,61 @@
  "regions": [
   {
    "region": "Ash Heap",
-   "locations": []
+   "locations": [
+    {
+     "marker": "Van Lowe Taxidermy",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "46839E",
+      "469570",
+      "473BB2",
+      "473BCB",
+      "473BCF",
+      "473BD9",
+      "473BDA",
+      "473C18",
+      "473C21",
+      "477FEB",
+      "478C41",
+      "478D77",
+      "47B74C",
+      "47B74E"
+     ],
+     "coords": [
+      1530.0,
+      342.6
+     ],
+     "spawns": [
+      {
+       "label": "",
+       "ref": "469570",
+       "source_type": "direct",
+       "coords": [
+        1409.3,
+        861.2
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "region": "Forest",
    "locations": [
     {
      "marker": "Charleston Capitol Building",
-     "count": 4,
+     "count": 2,
      "sources": {
-      "direct": 4
+      "direct": 2
      },
      "image_top": "",
      "directions": "",
@@ -2878,7 +2930,6 @@
       "63357B",
       "63357F",
       "63358F",
-      "6721B4",
       "6721E1",
       "6721E3",
       "6721E4",
@@ -2923,7 +2974,6 @@
       "673B18",
       "673B26",
       "673B27",
-      "673C43",
       "673E8F",
       "673E90",
       "673EBE",
@@ -2966,30 +3016,6 @@
       {
        "label": "",
        "ref": "55398B",
-       "source_type": "direct",
-       "coords": [
-        -1903.4,
-        -319.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "6721B4",
-       "source_type": "direct",
-       "coords": [
-        -2593.7,
-        589.8
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "673C43",
        "source_type": "direct",
        "coords": [
         -1903.4,
@@ -3253,50 +3279,6 @@
        "coords": [
         -148917.4,
         143471.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Van Lowe Taxidermy",
-     "count": 1,
-     "sources": {
-      "direct": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "46839E",
-      "469570",
-      "473BB2",
-      "473BCB",
-      "473BCF",
-      "473BD9",
-      "473BDA",
-      "473C18",
-      "473C21",
-      "477FEB",
-      "478C41",
-      "478D77",
-      "47B74C",
-      "47B74E"
-     ],
-     "coords": [
-      1530.0,
-      342.6
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "469570",
-       "source_type": "direct",
-       "coords": [
-        1409.3,
-        861.2
        ],
        "image_top": "",
        "directions": "",
@@ -5349,9 +5331,9 @@
    "locations": [
     {
      "marker": "Aquarium of the Atlantic",
-     "count": 6,
+     "count": 3,
      "sources": {
-      "direct": 6
+      "direct": 3
      },
      "image_top": "",
      "directions": "",
@@ -5400,10 +5382,7 @@
       "741E3D",
       "741E45",
       "742B25",
-      "743A95",
-      "743AAE",
-      "743AAF",
-      "743AB0"
+      "743A95"
      ],
      "coords": [
       2853.6,
@@ -5445,50 +5424,14 @@
        "image_top": "",
        "directions": "",
        "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "743AAE",
-       "source_type": "direct",
-       "coords": [
-        1119.7,
-        116.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "743AAF",
-       "source_type": "direct",
-       "coords": [
-        1129.0,
-        81.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "743AB0",
-       "source_type": "direct",
-       "coords": [
-        1114.2,
-        80.7
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
       }
      ]
     },
     {
      "marker": "Community Center",
-     "count": 10,
+     "count": 5,
      "sources": {
-      "direct": 10
+      "direct": 5
      },
      "image_top": "",
      "directions": "",
@@ -5597,12 +5540,7 @@
       "77C41C",
       "77C6AE",
       "77C6CC",
-      "77C6D7",
-      "77C6DC",
-      "77C6ED",
-      "77C6F4",
-      "77C706",
-      "77C729"
+      "77C6D7"
      ],
      "coords": [
       809.4,
@@ -5664,66 +5602,6 @@
        "coords": [
         3069.1,
         1806.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C6DC",
-       "source_type": "direct",
-       "coords": [
-        541.8,
-        6100.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C6ED",
-       "source_type": "direct",
-       "coords": [
-        391.7,
-        437.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C6F4",
-       "source_type": "direct",
-       "coords": [
-        1192.1,
-        1960.1
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C706",
-       "source_type": "direct",
-       "coords": [
-        3069.1,
-        1806.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C729",
-       "source_type": "direct",
-       "coords": [
-        -1157.1,
-        2477.8
        ],
        "image_top": "",
        "directions": "",
@@ -6258,18 +6136,13 @@
      },
      {
       "name": "Garrahan Mining HQ",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "33FC3F",
        "33FC42",
        "34237A",
        "3AE113",
-       "3AE129",
-       "66FCC8",
-       "66FD81",
-       "66FD82",
-       "671AA4",
-       "671AB5"
+       "3AE129"
       ]
      },
      {
@@ -6464,7 +6337,7 @@
       ]
      }
     ],
-    "placements": 120
+    "placements": 115
    },
    {
     "region": "Forest",
@@ -6490,16 +6363,12 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "45D7C8",
        "45F503",
        "45F522",
-       "47D13F",
-       "619ED1",
-       "61A774",
-       "61A9A1",
-       "61A9B6"
+       "47D13F"
       ]
      },
      {
@@ -6555,14 +6424,11 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "550290",
        "5506DF",
-       "551CB0",
-       "672216",
-       "6737C3",
-       "673BF1"
+       "551CB0"
       ]
      },
      {
@@ -6771,7 +6637,7 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 14,
+      "placements": 7,
       "refs": [
        "31E592",
        "31E593",
@@ -6779,14 +6645,7 @@
        "31E595",
        "3B4227",
        "3B4228",
-       "3B422C",
-       "676DFB",
-       "676DFF",
-       "676E00",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "3B422C"
       ]
      },
      {
@@ -7133,7 +6992,7 @@
       ]
      }
     ],
-    "placements": 255
+    "placements": 241
    },
    {
     "region": "Toxic Valley",
@@ -7827,17 +7686,14 @@
      },
      {
       "name": "Uncanny Caverns",
-      "placements": 9,
+      "placements": 6,
       "refs": [
        "336BB0",
        "336BCF",
        "336BD1",
        "336BDC",
        "369717",
-       "369718",
-       "615043",
-       "615056",
-       "615057"
+       "369718"
       ]
      },
      {
@@ -7930,7 +7786,7 @@
       ]
      }
     ],
-    "placements": 254
+    "placements": 251
    },
    {
     "region": "Skyline Valley",
@@ -8287,7 +8143,7 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 26,
+      "placements": 13,
       "refs": [
        "3652AC",
        "3652AF",
@@ -8301,20 +8157,7 @@
        "3665A4",
        "3665AC",
        "3665B6",
-       "3BE703",
-       "610F31",
-       "610F37",
-       "610F3F",
-       "610F49",
-       "610F4C",
-       "610F5E",
-       "610F62",
-       "610F66",
-       "610F6E",
-       "610F77",
-       "610F78",
-       "610F83",
-       "6111F3"
+       "3BE703"
       ]
      },
      {
@@ -8373,7 +8216,7 @@
       ]
      }
     ],
-    "placements": 179
+    "placements": 166
    },
    {
     "region": "The Mire",
@@ -8850,24 +8693,19 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
       "name": "Community Center",
-      "placements": 2,
+      "placements": 1,
       "refs": [
-       "755F47",
-       "77C6D8"
+       "755F47"
       ]
      },
      {
@@ -8893,7 +8731,7 @@
       ]
      }
     ],
-    "placements": 20
+    "placements": 15
    },
    {
     "region": "The Pitt",
@@ -8915,20 +8753,14 @@
      },
      {
       "name": "The Foundry",
-      "placements": 12,
+      "placements": 6,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "655CE7",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738662",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -8960,11 +8792,11 @@
       ]
      }
     ],
-    "placements": 37
+    "placements": 31
    }
   ],
   "total_markers": 280,
-  "total": 1116,
+  "total": 1070,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/mentats/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/mentats/",
@@ -9024,5 +8856,88 @@
    }
   ]
  },
- "total": 71
+ "total": 35,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Aquarium of the Atlantic (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/atlantic-city-aquarium-of-the-atlantic-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Charleston Capitol Building (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/forest-charleston-capitol-building-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Community Center (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/atlantic-city-community-center-cell-map.jpg",
+   "desc": "5 spawns inside"
+  },
+  {
+   "name": "Ella Ames' Bunker (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/the-mire-ella-ames-bunker-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "RobCo Auto-Cache #001 (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/forest-robco-auto-cache-001-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Boardwalk (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/atlantic-city-the-boardwalk-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "The Brown House (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/skyline-valley-the-brown-house-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "The Neapolitan Casino (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/atlantic-city-the-neapolitan-casino-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "The Pitt - Trench (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/the-pitt-the-pitt-trench-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Van Lowe Taxidermy (Ash Heap)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/ash-heap-van-lowe-taxidermy-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault 79 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/savage-divide-vault-79-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Vault-Tec University (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/forest-vault-tec-university-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "West Tek Research Center (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/savage-divide-west-tek-research-center-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Whitespring Mall (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/savage-divide-whitespring-mall-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Whitespring Refuge (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/mentats/savage-divide-whitespring-refuge-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

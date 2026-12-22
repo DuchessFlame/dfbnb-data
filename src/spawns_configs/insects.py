@@ -58,7 +58,17 @@ INSECTS = [
     {"slug": "fog-crawler", "name": "Fog Crawler", "lld": r"^LLD_Creature_FogCrawler",
      "tokens": ["fogcrawler", "fog crawler"], "mappalachia": ["Fog Crawler"]},
     {"slug": "rad-ant", "name": "Rad Ant", "lld": r"^LLD_Creature_RadAnt",
-     "tokens": ["radant", "rad ant"], "mappalachia": ["Rad Ant"]},
+     "tokens": ["radant", "rad ant"], "mappalachia": ["Rad Ant"],
+     # Read each placed ant's own state (Van Lowe Taxidermy's one starts dead), show
+     # one label for fixed spots, and list the random encounters whose quest carries a
+     # Rad Ant ("Ants" alone is too short a word to match on).
+     "check_enabled": True, "plain_fixed": True, "encounter_refs": True,
+     # Filed under the names Duchess's directions use.
+     "marker_refs": {"6F5727": "South River Bridge", "6F5728": "South River Bridge",
+                     "417FCB": "Gauley Mine (RobCo Auto-Cache)",
+                     "417FCC": "Gauley Mine (RobCo Auto-Cache)",
+                     "53B6BE": "Gauley Mine (RobCo Auto-Cache)",
+                     "5DC99F": "Transmission Station 1AT-U03 (Enclave Research Facility)"}},
     {"slug": "radroach", "name": "Radroach", "lld": r"^LLD_Creature_Radroach",
      "tokens": ["radroach"], "mappalachia": ["Radroach"]},
     {"slug": "radscorpion", "name": "Radscorpion", "lld": r"^LLD_Creature_Radscorpion",
@@ -68,6 +78,12 @@ INSECTS = [
 ]
 
 URL_OF = lambda slug: f"{URL_BASE}{slug}/{slug}-location-guide/"
+
+# Insect pages drawn by the farming guide renderer (the Deathclaw Egg layout) from
+# dist/farming_spawns/insect-<slug>_spawns.json (src/build_insect_guide_docs.py). The
+# rest stay on df-bnb-farming-meat.js until they are moved over. Keep in sync with
+# INSECT_GUIDE_PAGES in df-bnb-guide.js and df-bnb-farming-non-perishable-guide.js.
+GUIDE_PAGES = ["rad-ant"]
 
 
 def run(argv=None):

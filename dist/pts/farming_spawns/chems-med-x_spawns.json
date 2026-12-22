@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 350,
   "source_totals": {
-   "direct": 58,
+   "direct": 56,
    "static": 3,
    "vendor": 9
   },
@@ -611,7 +611,7 @@
      "name": "MedX: Fortify Damage Resistance",
      "display": "+125 MedX: Fortify Damage Resistance",
      "duration": "5 min",
-     "label": "MedX: Fortify Damage Resistance",
+     "label": "Damage Resistance",
      "value": 125.0,
      "unit": "flat",
      "scales": true,
@@ -642,20 +642,20 @@
     },
     {
      "name": "Chance Addiction Med-X",
-     "display": "25% chance to catch a disease",
+     "display": "25% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 25.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+480 GHL_SURV_Chem_Effect",
+     "display": "+480 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 480.0,
      "unit": "flat",
      "scales": true,
@@ -782,20 +782,20 @@
      },
      {
       "name": "Chance Addiction Psycho",
-      "display": "25% chance to catch a disease",
+      "display": "25% chance of addiction",
       "duration": null,
-      "label": "Disease Chance",
+      "label": "Addiction Chance",
       "value": 25.0,
       "unit": "percent",
       "scales": false,
-      "zeroed": true,
+      "zeroed": false,
       "sign": false
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+1080 GHL_SURV_Chem_Effect",
+      "display": "+1080 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 1080.0,
       "unit": "flat",
       "scales": true,
@@ -5573,9 +5573,9 @@
    "locations": [
     {
      "marker": "Community Center",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -5687,7 +5687,6 @@
       "77C256",
       "77C41C",
       "77C6AE",
-      "77C6BF",
       "77C6CC",
       "77C6D7"
      ],
@@ -5707,18 +5706,6 @@
        "image_top": "",
        "directions": "",
        "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C6BF",
-       "source_type": "direct",
-       "coords": [
-        1639.2,
-        1428.1
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
       }
      ]
     }
@@ -5729,9 +5716,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -5827,7 +5814,6 @@
       "738419",
       "738441",
       "7385D1",
-      "7385ED",
       "73860E",
       "738615",
       "73868B",
@@ -5858,18 +5844,6 @@
       {
        "label": "",
        "ref": "6558D0",
-       "source_type": "direct",
-       "coords": [
-        4913.1,
-        8096.8
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7385ED",
        "source_type": "direct",
        "coords": [
         4913.1,
@@ -6038,18 +6012,13 @@
      },
      {
       "name": "Garrahan Mining HQ",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "33FC3F",
        "33FC42",
        "34237A",
        "3AE113",
-       "3AE129",
-       "66FCC8",
-       "66FD81",
-       "66FD82",
-       "671AA4",
-       "671AB5"
+       "3AE129"
       ]
      },
      {
@@ -6244,7 +6213,7 @@
       ]
      }
     ],
-    "placements": 120
+    "placements": 115
    },
    {
     "region": "Forest",
@@ -6270,16 +6239,12 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "45D7C8",
        "45F503",
        "45F522",
-       "47D13F",
-       "619ED1",
-       "61A774",
-       "61A9A1",
-       "61A9B6"
+       "47D13F"
       ]
      },
      {
@@ -6335,14 +6300,11 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "550290",
        "5506DF",
-       "551CB0",
-       "672216",
-       "6737C3",
-       "673BF1"
+       "551CB0"
       ]
      },
      {
@@ -6551,7 +6513,7 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 14,
+      "placements": 7,
       "refs": [
        "31E592",
        "31E593",
@@ -6559,14 +6521,7 @@
        "31E595",
        "3B4227",
        "3B4228",
-       "3B422C",
-       "676DFB",
-       "676DFF",
-       "676E00",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "3B422C"
       ]
      },
      {
@@ -6913,7 +6868,7 @@
       ]
      }
     ],
-    "placements": 255
+    "placements": 241
    },
    {
     "region": "Toxic Valley",
@@ -7607,17 +7562,14 @@
      },
      {
       "name": "Uncanny Caverns",
-      "placements": 9,
+      "placements": 6,
       "refs": [
        "336BB0",
        "336BCF",
        "336BD1",
        "336BDC",
        "369717",
-       "369718",
-       "615043",
-       "615056",
-       "615057"
+       "369718"
       ]
      },
      {
@@ -7710,7 +7662,7 @@
       ]
      }
     ],
-    "placements": 254
+    "placements": 251
    },
    {
     "region": "Skyline Valley",
@@ -8067,7 +8019,7 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 26,
+      "placements": 13,
       "refs": [
        "3652AC",
        "3652AF",
@@ -8081,20 +8033,7 @@
        "3665A4",
        "3665AC",
        "3665B6",
-       "3BE703",
-       "610F31",
-       "610F37",
-       "610F3F",
-       "610F49",
-       "610F4C",
-       "610F5E",
-       "610F62",
-       "610F66",
-       "610F6E",
-       "610F77",
-       "610F78",
-       "610F83",
-       "6111F3"
+       "3BE703"
       ]
      },
      {
@@ -8153,7 +8092,7 @@
       ]
      }
     ],
-    "placements": 179
+    "placements": 166
    },
    {
     "region": "The Mire",
@@ -8630,24 +8569,19 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
       "name": "Community Center",
-      "placements": 2,
+      "placements": 1,
       "refs": [
-       "755F47",
-       "77C6D8"
+       "755F47"
       ]
      },
      {
@@ -8673,7 +8607,7 @@
       ]
      }
     ],
-    "placements": 20
+    "placements": 15
    },
    {
     "region": "The Pitt",
@@ -8695,20 +8629,14 @@
      },
      {
       "name": "The Foundry",
-      "placements": 12,
+      "placements": 6,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "655CE7",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738662",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -8740,11 +8668,11 @@
       ]
      }
     ],
-    "placements": 37
+    "placements": 31
    }
   ],
   "total_markers": 280,
-  "total": 1116,
+  "total": 1070,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/med-x/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/med-x/",
@@ -8804,5 +8732,103 @@
    }
   ]
  },
- "total": 70
+ "total": 46,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Big Bend Tunnels (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/cranberry-bog-big-bend-tunnels-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Community Center (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/atlantic-city-community-center-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Ella Ames' Bunker (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/the-mire-ella-ames-bunker-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Emmett Mountain Disposal Site (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/savage-divide-emmett-mountain-disposal-site-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Emmett Mountain Disposal Site (Savage Divide) - map 2",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/savage-divide-emmett-mountain-disposal-site-2-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Fort Defiance (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/cranberry-bog-fort-defiance-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Shenandoah Visitor Center (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/skyline-valley-shenandoah-visitor-center-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Spruce Knob Boat Rental (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/savage-divide-spruce-knob-boat-rental-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Burrows (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/the-mire-the-burrows-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Deep (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/forest-the-deep-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Nukashine (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/forest-the-nukashine-cell-map.jpg",
+   "desc": "4 spawns inside"
+  },
+  {
+   "name": "Vault 63 Organics Sector (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/skyline-valley-vault-63-organics-sector-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Vault 96 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/savage-divide-vault-96-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault-Tec University (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/forest-vault-tec-university-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Whitespring Mall (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/savage-divide-whitespring-mall-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Whitespring Refuge (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/med-x/savage-divide-whitespring-refuge-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

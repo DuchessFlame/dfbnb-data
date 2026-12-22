@@ -1,0 +1,99 @@
+{
+  "quest": "003E271D",
+  "category": "public-events",
+  "crasherPronoun": "She",
+  "boss": {
+    "npc": "CB15_ScorchBeastQueen",
+    "type": "Scorchbeast Queen"
+  },
+  "lateStage": 900,
+  "intro": [
+    "Scorched Earth is a boss fight at Fissure Site Prime in Cranberry Bog. A nuke on the fissure brings out the Scorchbeast Queen. Kill her before the timer runs out, while Scorched creatures of all kinds pour in around you."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (3★ legendary)"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Other enemies",
+      "Keep coming until she dies"
+    ],
+    [
+      "Late joining",
+      "Open until the timer runs out"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "How it starts",
+      "A nuke on Fissure Site Prime"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Launch a Nuke at Fissure Site Prime",
+      "objectives": [
+        10
+      ],
+      "body": [
+        "The event starts when a nuke lands on Fissure Site Prime. Drop it so the fissure is inside the circle but as much of the fighting area as possible stays outside, so not everyone needs a hazmat suit or power armour."
+      ],
+      "images": [
+        [
+          "step-1-fissure-site-prime.avif",
+          "Fissure Site Prime after the nuke."
+        ]
+      ]
+    },
+    {
+      "title": "Kill the Scorchbeast Queen",
+      "objectives": [
+        100
+      ],
+      "body": [
+        "The Queen flies for a lot of the fight. Shoot her from range while she is up, and pile on the damage whenever she lands. She has far more health than anything around her, so everyone who can should be shooting her.",
+        "Other enemies attack from every side the whole time. Any of these can turn up:",
+        {
+          "enemies": []
+        }
+      ],
+      "images": [
+        [
+          "step-2-scorchbeast-queen.avif",
+          "The Scorchbeast Queen over the fissure."
+        ],
+        [
+          "step-2-scorched-creatures.avif",
+          "Scorched creatures around the fissure."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The event completes when the Queen dies, and everyone taking part gets the event reward. Loot her body before you leave. It can land a fair way from where you were fighting.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-3-queen-dead.avif",
+          "The Scorchbeast Queen after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "5692d501981f",
+  "challengeEnemies": [
+    "LvlScorchedMelee"
+  ],
+  "challengeNote": "Challenges for other creatures can count here too, depending on which Scorched creatures turn up."
+}

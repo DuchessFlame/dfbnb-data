@@ -91,6 +91,18 @@ COVERED_FILES = ("buff-stations.json", "resource_producers.json", "collectrons.j
                  "workshop_producers.json", "weather_stations.json", "repair-bots.json",
                  "allies.json", "pets.json", "cryos.json", "fridges.json", "dispensers.json")
 OUT_NAME = "build_menu_items.json"
+# "How to Unlock" guide pages (Dec 2026): Build Menu section -> page key.
+# unlock_items() sorts every object there into base game / skin / own item.
+UNLOCK_SECTIONS = {
+    "Power_Generators": "unlock-generators",
+    "Resources_Water":  "unlock-water-purifiers",
+}
+# "HasLearnedRecipe(... [COBJ:x] ...) = 1" in a list entry or a recipe condition,
+# and the same for "only in a Shelter".
+LEARN_LVLI = re.compile(r"HasLearnedRecipe\(.*?\[COBJ:([0-9A-Fa-f]{8})\].*?\)\s*\S+\s+1\.0")
+LEARN_COBJ = re.compile(r"\|1\.0+\|HasLearnedRecipe\|[^;]*?\[COBJ:([0-9A-Fa-f]{8})\]")
+SHELTER_LVLI = re.compile(r"HasKeyword\(.*?Keyword_ShelterWorkshop.*?\)\s*\S+\s+1\.0")
+SHELTER_COBJ = re.compile(r"\|1\.0+\|HasKeyword\|[^;]*?Keyword_ShelterWorkshop")
 IMG_BASE = "/wp-content/uploads/guide-images/camp-items/{}"
 DEAD = re.compile(r"^(zzz|del_|cut_|test|qa_|debug)|duplicate\d*$|_takenfromatx$", re.I)
 FID_RE = re.compile(r"\b([0-9A-Fa-f]{8})\b")
@@ -134,8 +146,15 @@ class Data:
                 out += sorted(cndf.get(c.upper(), ()))
             return out
         self.cobj_entm = collections.defaultdict(list)
+        self.learn_how, self.cobj_learn = {}, {}
+        self.entry_learn, self.shelter_only = collections.defaultdict(list), set()
         for r in rows(newest("COBJ2_Export_*.tsv", ch)):
-            self.cobj_entm[fid(r.get("COBJ_FormID"))] += entms(r.get("Conditions"))
+            cf, cond = fid(r.get("COBJ_FormID")), r.get("Conditions") or ""
+            self.cobj_entm[cf] += entms(cond)
+            self.learn_how[cf] = (r.get("LRNM_LearnMethod") or "").strip()
+            self.cobj_learn[cf] = [x.upper() for x in LEARN_COBJ.findall(cond)]
+            if SHELTER_COBJ.search(cond):
+                self.shelter_only.add(cf)
         self.kids = collections.defaultdict(list)
         self.entry_entm = collections.defaultdict(list)
         for r in rows(newest("LVLI_Export_*_LVLI_Entries.tsv", ch)):
@@ -146,6 +165,10 @@ class Data:
             for k, v in r.items():
                 if k and k.startswith("Cond") and v and ("ENTM:" in v or "CNDF:" in v):
                     self.entry_entm[c] += entms(v)
+                if k and k.startswith("Cond") and v and "HasLearnedRecipe" in v:
+                    self.entry_learn[c] += [x.upper() for x in LEARN_LVLI.findall(v)]
+                if k and k.startswith("Cond") and v and SHELTER_LVLI.search(v):
+                    self.shelter_only.add(c)
         self.entm = {fid(r["FormID"]): r for r in rows(newest("ENTM_Export_*.tsv", ch))}
         # placed objects: FormID -> (sig, row) with a uniform view
         self.obj = {}
@@ -456,7 +479,8 @@ def make_item(D, page, recipe, obj_fid, entm_fid):
     # Server folder per page: Producers + Water -> resource-generators, Services ->
     # utility-services (Kat's FileZilla folders, 17 Dec 2026).
     folder = {"producers": "resource-generators", "water": "resource-generators",
-              "services": "utility-services"}.get(page, page)
+              "services": "utility-services", "unlock-generators": "generators",
+              "unlock-water-purifiers": "water"}.get(page, page)
     # Mystery machines (pay caps, get one random item) have their own page and
     # picture folder (Duchess, 20 Dec 2026). The script property says what one is.
     mystery = isinstance(vmad_props(o["vmad"]).get("pColaDispensed"), tuple)
@@ -608,8 +632,7 @@ def food_items(D, recipes):
         if shared:
             it["outputRows"] += [f"Grows Back: One crop every {_minutes(hours)}",
                                  f"Per Hour: About {round(1 / hours)}, shared by all your crops"]
-            it["outputNotes"] = ["Every crop in the Food tab runs off the same timer. Planting more gives you more "
-                                 "to pick at once. It doesn't make them grow back faster."]
+            it["outputNotes"] = []      # how the shared timer works is in the page's intro card
         else:
             it["outputRows"] += [f"Grows Back: Every {_minutes(hours)}", f"Per Hour: {1 / hours:g}"]
             it["outputNotes"] = ["This pot has its own timer. It doesn't share one with your crops."]
@@ -618,7 +641,8 @@ def food_items(D, recipes):
         works = {"backwoodsman_4": "bwn4", "gamma_tea": "gamma_tea", "turbo_fert": "turbo",
                  "green_thumb": "green_thumb", "tune_up": "green_thumb", "verdant": "verdant"}
         it["harvestBoosts"] = [{"name": c["name"], "type": c["type"], "effect": c["effect"],
-                                "works": all(x[works[c["key"]]] for x in b)} for c in cat]
+                                "works": all(x[works[c["key"]]] for x in b), "stacks": c["stacks"]}
+                               for c in cat]
         on = {c["name"] for c in it["harvestBoosts"] if c["works"]}
         adds = sum(n in on for n in ("Backwoodsman 4", "Gamma Green Tea", "Verdant Season"))
         mult = 1
@@ -640,6 +664,10 @@ def food_items(D, recipes):
             # camp-items/food/ (local: .CAMP Items\\Food).
             it["imageUrl"] = plan_img.get(recipe) or (
                 IMG_BASE.format("food") + "/" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".avif")
+        # A crop you can build in more than one shape: corn.avif, corn-2.avif ...
+        # in the order the build menu holds them (src/render_game_model.py renders).
+        if len(objs) > 1 and "/camp-items/food/" in it["imageUrl"]:
+            it["imageVariants"] = [it["imageUrl"][:-5] + f"-{n}.avif" for n in range(2, len(objs) + 1)]
         url = next((pages[n] for n in (name, name.replace(" Plant", ""), picked,
                                        picked.replace("Wild ", "")) if n in pages), "")
         if url:
@@ -650,6 +678,194 @@ def food_items(D, recipes):
             if f != objs[0]) + (f"\nRESO EDID: {reso.get('EDID')}\nRESO FormID: {fid(reso.get('FormID'))}")
         out.append(it)
     return out
+
+
+# ---------------------------------------------------------------- how to unlock
+AWARDED = re.compile(r'Awarded on completion of "([^"]+?)\.?"', re.I)
+
+
+def _plan_name(D, recipe):
+    g = fid((D.cobj.get(recipe) or {}).get("GNAM_FormID"))
+    return (C.parse_book_for_plan(D.book.get(g), D.glob_index).get("planName") or "") if g in D.book else ""
+
+
+def _plans_needed(D, recipes):
+    """Plan names for the recipes a condition asks for (any ONE is enough).
+    A recipe everybody knows from the start (Medium Generator) asks for nothing."""
+    names = [_plan_name(D, r) for r in recipes]
+    return [] if not all(names) else list(dict.fromkeys(names))
+
+
+def _set_route(it, label, lines, tradeable=False):
+    """Fill one How to Obtain row and clear the generic Atom Shop guess."""
+    routes = it["obtainRoutes"]
+    r = next((x for x in routes if x["route"] == label), None)
+    if r is None:
+        r = {"route": label}
+        routes.insert(0, r)
+    r.update(route=label, populated=True, lines=lines, tradeable=tradeable, dropRate="N/A")
+
+
+def _challenge_lines(D, chal):
+    """A recipe learned from a challenge: what to do, from the CHAL record."""
+    rec = {fid(r.get("FormID")): r for r in rows(newest("CHAL_Export_*.tsv", D.ch))}
+    r = rec.get(chal)
+    if not r:
+        return ["Reward for completing a challenge."]
+
+    def say(x):
+        what = re.sub(r"^Complete\s+", "", C.clean_str(x.get("FULL") or ""))
+        return f"Complete {x.get('TNAM')} {what}"
+    out = [f"{say(r)} ({C.clean_str(r.get('ENAM') or '')} {C.clean_str(r.get('CNAM') or '').lower()} challenge)."]
+    before = rec.get(fid((re.search(r"\[CHAL:([0-9A-F]{8})\]", r.get("ANAM") or "") or [""])[0]))
+    if before:
+        out.append(f"Requires: {say(before)} first")
+    return out
+
+
+def _quest_steps(D, name):
+    """A reward quest's objectives, in order, as numbered lines."""
+    out = []
+    for r in rows(newest("QUST2_Export_*_RewardQuests.tsv", D.ch)):
+        v = list(r.values())
+        if len(v) > 5 and (v[2] or "").strip() == name and v[3] == "Objective" and (v[5] or "").strip():
+            out.append(f"{len(out) + 1}. {v[5].strip()}")
+    return out
+
+
+def unlock_items(D, items):
+    """The two How to Unlock pages. Every object in UNLOCK_SECTIONS gets
+        unlock = {page, kind, skinOf, needs, power, radiates, shelterOnly}
+    kind, straight from how the game's build lists are put together:
+      base  no entitlement: the in-game object (known from the start, a plan, a
+            challenge, or a quest that hands out the entitlement)
+      skin  entitlement variant on the SAME recipe as a base object, so the
+            recipe has to be learned first. `needs` = the plans that do it.
+      own   entitlement object with a recipe of its own.
+    Objects other builders cover still get a row here (pages = this page only)."""
+    have = {i.get(k): i for i in items for k in ("contFormId", "actiFormId", "furnFormId") if i.get(k)}
+    for cat in D.menu:
+        for sub in cat.get("SubCategories") or []:
+            sedid = sub["CategoryKeyword"]["FormEditorID"]
+            page = next((p for k, p in UNLOCK_SECTIONS.items() if sedid.endswith(k)), None)
+            for rec in (sub.get("Recipes") or []) if page else []:
+                recipe = "%08X" % int(rec["FormID"])
+                cobj = D.cobj.get(recipe, {})
+                if DEAD.search(cobj.get("COBJ_EDID") or ""):
+                    continue
+                objs = [o for o in leaves(D, fid(cobj.get("CNAM_FormID")), set())
+                        if o in D.obj and not DEAD.search(D.obj[o]["edid"])]
+                got = []
+                for of in objs:
+                    ents = D.entry_entm.get(of) or D.cobj_entm.get(recipe) or []
+                    ents = [x for x in ents if x in D.entm and not DEAD.search(D.entm[x].get("EDID") or "")]
+                    it = have.get(of) or make_item(D, page, recipe, of, ents[0] if ents else "")
+                    if it and (page != "unlock-water-purifiers" or it["bucket"] == "Purified Water"):
+                        got.append((of, ents[0] if ents else "", it))
+                base = next((o for o, e, _ in got if not e), "")
+                how = D.learn_how.get(recipe, "").lower()
+                for of, ent, it in got:
+                    p = D.obj[of]["props"]
+                    asked = D.entry_learn.get(of) or D.cobj_learn.get(recipe) or []
+                    if asked:
+                        needs = _plans_needed(D, asked)
+                    else:
+                        needs = [_plan_name(D, recipe)] if "plan" in how and _plan_name(D, recipe) else []
+                    won = AWARDED.search((D.entm.get(ent) or {}).get("DESC") or "")
+                    kind = "base" if not ent or won else ("skin" if base else "own")
+                    it["unlock"] = {"page": page, "kind": kind, "needs": needs,
+                                    "skinOf": D.obj[base]["full"] if kind == "skin" else "",
+                                    "power": p.get("PowerGenerated"),
+                                    "radiates": bool(p.get("PowerRadiation")),
+                                    "shelterOnly": of in D.shelter_only or recipe in D.shelter_only}
+                    if ent and not C.clean_str(D.entm[ent].get("KEYWORDS") or "") \
+                            and "KEYWORDS" in D.entm[ent]:
+                        it["status"] = "unreleased"     # no store category yet
+                    if p.get("PowerGenerated"):
+                        it["outputRows"] = [f"Power Made: {p['PowerGenerated']:g}"]
+                        if p.get("PowerRadiation"):
+                            it["outputRows"].append("Radiates Power: Yes, no wires needed nearby")
+                        if it["unlock"]["shelterOnly"]:
+                            it["outputRows"].append("Where: Shelters only")
+                    if kind == "base":
+                        if won:
+                            it["obtainRoutes"] = C.build_obtain_routes({"method": "default"}, {})
+                            _set_route(it, "Quests", [f"Reward for completing the quest {won.group(1)}."]
+                                       + _quest_steps(D, won.group(1)))
+                            it["howToObtain"]["display"] = f"Reward for completing {won.group(1)}."
+                        elif "challenge" in how:
+                            _set_route(it, "Challenges", _challenge_lines(D, fid(cobj.get("GNAM_FormID"))))
+                        elif not needs:
+                            _set_route(it, "Unlocked by Default",
+                                       ["Every character can build this from the start. There is no plan to learn."], None)
+                        if needs:
+                            it["planName"] = it["planName"] or needs[0]
+                            if it["howToObtain"].get("method") == "default":
+                                it["howToObtain"]["display"] = needs[0]
+                        if not it.get("imageUrl"):
+                            it["imageUrl"] = (IMG_BASE.format("generators" if page == "unlock-generators" else "water")
+                                              + "/" + D.obj[of]["edid"].lower() + ".avif")
+                    if not needs:
+                        it["noPlan"] = True
+                    if it not in items:
+                        items.append(it)
+    return items
+
+
+def unlock_finish(D, items):
+    """After the plan sources are in: where each store item comes from, the
+    place names of the Overseer's Caches, and each source's drop conditions."""
+    import camp_plan_routes
+    idx = camp_plan_routes.index(D.dist)
+    place = {}
+    for r in rows(newest("CONT_Placements_*.tsv", D.ch)):
+        n = C.clean_str(r.get("LocationName") or r.get("CellName") or "")
+        if n:
+            place.setdefault(fid(r.get("BaseFormID")), n)
+    for it in items:
+        u = it.get("unlock")
+        if not u:
+            continue
+        for c in it.get("craftingRequirements") or []:      # "Plastic_scrap" -> "Plastic"
+            c["name"] = re.sub(r"_scrap$", "", c.get("name") or "", flags=re.I)
+        by = {r["route"]: r for r in it["obtainRoutes"] if r.get("populated")}
+        src = []
+        if "Scoreboard" in by:
+            src.append(f"Season {it['seasonNumber']} Scoreboard" if it.get("seasonNumber") else "Scoreboard")
+        if "Limited Time Bundle" in by:
+            src.append("Limited Time Bundle")
+        if "Atom Shop" in by:
+            src.append("Atom Shop (Fallout 1st)" if "Fallout 1st" in " ".join(by["Atom Shop"]["lines"]) else "Atom Shop")
+        u["from"] = " or ".join(src)
+        if u["kind"] != "base":
+            continue
+        plan = idx.plan_for(it) or {}
+        for row in plan.get("obtain_ledger") or []:
+            r = by.get(row.get("label"))
+            if not r:
+                continue
+            for i in row.get("routes") or []:
+                pr = plan["obtain_routes"][i]
+                spot = next((place[c] for c in pr.get("conts") or [] if c in place), "")
+                if spot:
+                    r["lines"] = [ln.replace(f"Source: {pr['route']} -", f"Source: {pr['route']} at {spot} -")
+                                  for ln in r["lines"]]
+                # Gold Bullion: who, how much, and which of Minerva's lists.
+                vd = pr.get("vendor_detail") or {}
+                if vd.get("cost"):
+                    r["lines"] = [ln for ln in r["lines"] if not ln.startswith(f"Source: {pr['route']}")]
+                    r["lines"] += [f"Vendor: {vd['vendor']}" + (f" ({vd['location']})" if vd.get("location") else ""),
+                                   f"Cost: {int(vd['cost']):,} {vd.get('currency') or 'Gold Bullion'}"]
+                    if vd.get("reputation"):
+                        r["lines"].append(f"Reputation: {vd['reputation']}")
+                    if vd.get("stock"):
+                        r["lines"].append(f"Availability: {vd['stock']}")
+                    r["dropRate"] = "N/A"
+                for c in pr.get("conditions") or []:
+                    note = f"Note: {str(c).rstrip('.')}"
+                    if note not in r["lines"]:
+                        r["lines"].append(note)
+    return items
 
 
 # Store unlocks: the item lands on the account, it can't be traded.
@@ -748,8 +964,14 @@ def build(ch):
             continue
         keys |= {k, nk}
         kept.append(i)
-    items = kept
+    items = unlock_items(D, kept)
     camp_build_menu.annotate(items, "build-menu", D.tsv)
+    for i in items:
+        if i.get("unlock"):
+            # An object another builder covers is on that builder's pages already.
+            if any(i.get(k) in D.covered for k in ("formId", "contFormId", "actiFormId") if i.get(k)):
+                i["pages"] = []
+            i["pages"] = i["pages"] + [i["unlock"]["page"]]
     items = [i for i in items if i.get("pages")]
     items.sort(key=lambda i: i["displayName"].lower())
     # Generative Gold Bullion route (src/gold_vendor.py, Duchess 17 Dec 2026).
@@ -762,6 +984,7 @@ def build(ch):
     # Plan-checklist sources + Limited Time Bundles (camp_plan_routes.py).
     import camp_plan_routes
     camp_plan_routes.enrich(items, D.dist, "build-menu")
+    unlock_finish(D, items)
     set_tradeable(items)
     out = {"generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "type": "build_menu_items", "count": len(items), "items": items}

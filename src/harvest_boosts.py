@@ -121,6 +121,10 @@ class Boosts:
             self.misc[fid(r["FormID"])] = self.by_edid[r["EDID"]] = r["FULL"].strip()
         self.lists = collections.defaultdict(list)
         self.list_edid = {}
+        # Use All lists roll every entry, so their extras come on top of each other.
+        self.use_all = {fid(r["LVLI_FormID"]) for r in cols(new("LVLI_Export_*_LVLI_List.tsv"),
+                                                            ["LVLI_FormID", "LVLF_Flags"])
+                        if r["LVLF_Flags"][2:3] == "1"}
         want = ["LVLI_FormID", "LVLI_EDID", "LVLO_Reference", "LVIV_Quantity"] + [f"Cond{i}" for i in range(1, 9)]
         for r in cols(new("LVLI_Export_*_LVLI_Entries.tsv"), want):
             if not animals and "Flora" not in r["LVLI_EDID"] and "SSE_Resources" not in r["LVLI_EDID"]:
@@ -168,6 +172,19 @@ class Boosts:
         self.bwn4_chance = float(self.globs[G_BWN4])
         self.verdant_chance = float(self.globs[G_VERDANT])
         self.minutes = round(float(self.globs.get("Magazine_BuffDurationGlobal") or 1800) / 60)
+
+    def stacks(self, key):
+        """Does it work at the same time as the other boosts? Perks: yes unless
+        the entry point switches off for another perk. List extras: yes when
+        every list that has one is a Use All list. Turbo-Fert only regrows the
+        plant, so the next pick gets every other boost."""
+        if key in self.perk:
+            return "HasPerk(" not in self.perk[key]["cond"]
+        need = {"backwoodsman_4": FX_BWN4, "verdant": G_VERDANT}.get(key)
+        if not need:
+            return True
+        have = {lid for lid, es in self.lists.items() if any(need in e[3] for e in es)}
+        return bool(have) and have <= self.use_all
 
     # ---------------------------------------------------------------- plants
     def item_name(self, f):
@@ -379,7 +396,7 @@ def _match(links, names):
 def catalogue(b):
     """What each boost does, with its numbers from the files."""
     p, n = b.perk, lambda v: int(v) if float(v).is_integer() else v
-    return {
+    out = {
         "plants": [
             {"key": "backwoodsman_4", "name": "Backwoodsman 4", "type": "Magazine",
              "effect": f"{n(b.bwn4_chance)}% chance to pick one extra",
@@ -408,6 +425,9 @@ def catalogue(b):
              "chance": n(p["bwn1"]["chance"]), "amount": n(p["bwn1"]["amount"]), "minutes": b.minutes},
         ],
     }
+    for c in out["plants"]:
+        c["stacks"] = b.stacks(c["key"])
+    return out
 
 
 def self_check(plants, nuked, meat):

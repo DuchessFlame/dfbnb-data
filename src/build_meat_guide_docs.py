@@ -64,6 +64,14 @@ OUT_DIR = os.path.join(DIST, "farming_spawns")
 PTS_OUT_DIR = os.path.join(DIST, "pts", "farming_spawns")
 MAP_ROOT = "/wp-content/uploads/guide-images/farming-meat/"
 
+# Families this builder makes guide docs for. Insects (Dec 2026) are the same
+# creature-seeded docs as meat; src/build_insect_guide_docs.py passes ctx["family"].
+FAMILIES = {
+    "meat": {"prefix": "meat-", "map_root": MAP_ROOT, "src": "dist/meat/"},
+    "insects": {"prefix": "insect-", "src": "dist/insects/",
+                "map_root": "/wp-content/uploads/guide-images/farming-insects/"},
+}
+
 ALL_REGIONS = ["Ash Heap", "Atlantic City", "Burning Springs", "Cranberry Bog",
                "Forest", "Savage Divide", "Skyline Valley", "The Mire",
                "The Pitt", "Toxic Valley"]
@@ -88,6 +96,96 @@ def _alch_keywords(formid):
         if (r.get("ALCH_FormID") or "").strip().upper() == fid:
             return r.get("Keywords_Flat") or ""
     return ""
+
+
+def _alch_name(formid):
+    path = B._resolve_alch(TSV, effects=False)
+    for r in B._read_tsv(path) if path else []:
+        if (r.get("ALCH_FormID") or "").strip().upper() == formid.upper():
+            return r.get("FULL") or ""
+    return ""
+
+
+def milking_tip(creature):
+    """The Milking block of Farming Tips, read from the milking script's own values
+    (tsv/MILKING_Export_*, tools/esm_brahmin_milking_extract.py) and its two chance
+    curves (CURV POINTS export). Charisma picks the chance; nothing here is typed."""
+    import csv
+    import tsv_source
+    path = tsv_source.newest("MILKING_Export_*.tsv", required=False)
+    pts = tsv_source.newest("CURV_Export_*_POINTS.tsv", required=False)
+    if not path or not pts:
+        print("  [warn] milking: no MILKING / CURV points export - block left off")
+        return None
+    with open(path, encoding="utf-8", newline="") as f:
+        p = {r["Property"]: r for r in csv.DictReader(f, delimiter="\t")}
+    want = {p["MilkLargeChanceCurve"]["Ref_FormID"]: "large",
+            p["MilkSmallChanceCurve"]["Ref_FormID"]: "small"}
+    curve = {"large": {}, "small": {}}
+    with open(pts, encoding="utf-8", errors="replace", newline="") as f:
+        for r in csv.reader(f, delimiter="\t"):
+            if r and r[0] in want:
+                curve[want[r[0]]][int(float(r[2]))] = float(r[3])
+    if not curve["large"] or not curve["small"]:
+        raise ValueError("milking chance curves are missing from " + os.path.basename(pts))
+    num = lambda k: int(float(p[k]["Value"]))
+    large = f"{num('MilkLargeQuantityMin')}–{num('MilkLargeQuantityMax')}"
+    small = f"{num('MilkSmallQuantityMin')}–{num('MilkSmallQuantityMax')}"
+    lo, hi = num("MilkingDisabledTimeMin") // 60, num("MilkingDisabledTimeMax") // 60
+    xs = sorted(set(curve["large"]) & set(curve["small"]))
+    # The curves stop at 15 Charisma and hold their last value up to the game's own
+    # Charisma cap (fAVDCharismaMax), so that whole stretch is one row.
+    cap = None
+    gm = tsv_source.newest("GMST_Export_*.tsv", required=False)
+    if gm:
+        with open(gm, encoding="utf-8", errors="replace", newline="") as f:
+            for r in csv.reader(f, delimiter="\t"):
+                if "fAVDCharismaMax" in r:
+                    cap = next((int(float(v)) for v in r[r.index("fAVDCharismaMax") + 1:]
+                                if re.fullmatch(r"\d+(\.\d+)?", v.strip())), None)
+    last = f"{xs[-1]} to {cap}" if cap and cap > xs[-1] else f"{xs[-1]} or more"
+    return {"heading": "Milking",
+            "text": (f"Walk up to a live {creature} and choose Milk. The higher your Charisma, "
+                     f"the better your chance of a big milking. If a milking fails, the "
+                     f"{creature} kicks you and you get nothing. Each {creature} can be milked "
+                     f"again after {lo} to {hi} minutes, and that wait is shared by everyone "
+                     f"on the server."),
+            "table": {"title": "Milk by Charisma",
+                      "note": f"The chance stops going up at {xs[-1]} Charisma.",
+                      "heads": ["Charisma", f"Chance of {large} milk", f"Chance of {small} milk"],
+                      "rows": [[last if x == xs[-1] else str(x),
+                                f"{curve['large'][x]:g}%", f"{curve['small'][x]:g}%"]
+                               for x in xs]}}
+
+
+def named_challenges(edids):
+    """Lifetime and Pioneer Scouts challenges listed by EDID in the extras file (they
+    carry no item FormID to match on); name, type and count come from CHAL + GLOB."""
+    import csv
+    import tsv_source
+    if not edids:
+        return []
+    csv.field_size_limit(10 ** 9)
+    path = tsv_source.newest("CHAL_Export_*.tsv", required=False)
+    rows = {}
+    if path:
+        with open(path, encoding="utf-8", errors="replace", newline="") as f:
+            rows = {r["EDID"]: r for r in csv.DictReader(f, delimiter="\t") if r["EDID"] in edids}
+    out = []
+    for e in edids:
+        r = rows.get(e)
+        if not r:
+            print(f"  [warn] challenge {e} is no longer in the CHAL export")
+            continue
+        need = int(float(r.get("TNAM") or 0))
+        m = re.search(r"Challenge_Global_0*(\d+)", "\t".join(v for v in r.values() if isinstance(v, str)))
+        if not need and m:
+            need = int(m.group(1))
+        badge = re.search(r"_Badge_(Tadpole|Possum)_([A-Za-z]+)_Sub_", e)
+        out.append({"name": r["FULL"], "edid": e, "page": "",
+                    "type": f"{badge.group(1)} badge: {badge.group(2)}" if badge else r.get("CNAM") or "",
+                    "required": need or ""})
+    return out
 
 
 def farming_tips(cons, formid, creature):
@@ -324,7 +422,9 @@ def convert_regions(meat_doc, keep, keep_markers, creature, route=None):
                 new[key] = _slot(loc, km, key)
             new["refs"] = loc.get("refs") or [s.get("ref") for s in spawns if s.get("ref")]
             new["coords"] = loc.get("coords")
-            new["breakdown"] = [{"label": v, "count": n, "source_type": "placement"}
+            types = {_spawn_label(sp, creature): sp.get("source_type") or "placement"
+                     for sp in spawns}
+            new["breakdown"] = [{"label": v, "count": n, "source_type": types[v]}
                                 for v, n in variants.items()] or \
                                [{"label": creature, "count": new["count"],
                                  "source_type": "placement"}]
@@ -334,6 +434,34 @@ def convert_regions(meat_doc, keep, keep_markers, creature, route=None):
             locs.append(new)
         out.append({"region": name, "locations": locs})
     return out
+
+
+def apply_spawn_text(regions, text, base):
+    """Duchess's directions and photos from the extras file (`spawn_text`), so the page
+    can be rebuilt from scratch. {marker: {map, photo, directions, spawns: {ref: {...}}}};
+    a marker's photo and directions go on every spawn there, a `spawns` entry wins."""
+    if not text:
+        return
+    url = lambda f: f if not f or f.startswith("/") else base + f
+    used = set()
+    for r in regions:
+        for loc in r["locations"]:
+            t = text.get(loc["marker"])
+            if not t:
+                continue
+            used.add(loc["marker"])
+            if t.get("map"):
+                loc["image_top"] = url(t["map"])
+            if t.get("getting_there"):      # the walk to the place, once at the top
+                loc["directions"] = t["getting_there"]
+            for sp in loc["spawns"]:
+                s = dict(t, **(t.get("spawns") or {}).get(sp["ref"], {}))
+                if s.get("directions"):
+                    sp["directions"] = s["directions"]
+                if s.get("photo"):
+                    sp["image_bottom"] = url(s["photo"])
+    for m in sorted(set(text) - used):
+        print(f"  [warn] spawn_text marker not on the page any more: {m}")
 
 
 def convert_chance(meat_doc):
@@ -507,16 +635,23 @@ def build_one(meat_path, ctx):
     md = json.load(open(meat_path, encoding="utf-8"))
     slug = md.get("slug") or os.path.basename(meat_path)[:-5]
     creature = md.get("name") or slug
+    family = ctx.get("family", "meat")
+    fam = FAMILIES[family]
     meats = [m for m in (md.get("meat_items") or []) if m.get("form_id")]
     if not meats:
         print(f"  [skip] {slug}: no meat item")
         return None
     main = _main_meat(meats, creature)
+    ex = ctx.get("extras", {}).get(slug) or {}
+    # Items the creature gives without being killed (Brahmin Milk). They join every
+    # section that works per item; only the death lists don't know them.
+    given = [{"name": _alch_name(f), "form_id": f} for f in ex.get("extra_items") or []]
+    meats = meats + given
     multi = len(meats) > 1
     formid = main["form_id"].upper()
     item = main.get("name") or f"{creature} Meat"
     targets = {m["form_id"].upper() for m in meats}
-    out_path = os.path.join(OUT_DIR, f"meat-{slug}_spawns.json")
+    out_path = os.path.join(OUT_DIR, f"{fam['prefix']}{slug}_spawns.json")
     keep, keep_markers = _existing_slots(out_path)
 
     # Used For. A creature can drop several items (Scorchbeast: Brain, Heart,
@@ -531,6 +666,10 @@ def build_one(meat_path, ctx):
             c = cons if m is main else B.build_consumption(m["form_id"].upper(), TSV, m["name"])
             per_item.append({"name": m["name"], "form_id": m["form_id"].upper(),
                              "consumption": c})
+    # Shown under When Consumed only (Spoiled Brahmin Milk).
+    for f in ex.get("also_consumed") or []:
+        n = _alch_name(f)
+        per_item.append({"name": n, "form_id": f, "consumption": B.build_consumption(f, TSV, n)})
     challenges = list(md.get("used_for") or [])
     have = {c.get("edid") for c in challenges}
     for m in meats:
@@ -538,6 +677,8 @@ def build_one(meat_path, ctx):
             if c.get("edid") not in have:
                 challenges.append(c)
                 have.add(c.get("edid"))
+    extra_ch = [c for c in named_challenges(ex.get("challenge_edids")) if c["edid"] not in have]
+    challenges += extra_ch
     used_for = collections.OrderedDict([
         ("consumption", cons),
         ("modifiers", ctx["modifiers"]),
@@ -549,6 +690,14 @@ def build_one(meat_path, ctx):
     if multi:
         used_for["items"] = per_item
         used_for["subject"] = subject
+    # Duchess's own wording for a recipe learned from a quest line (extras
+    # `recipe_obtain` = {recipe EDID: text}); the export only names the quest's EDID.
+    for r in used_for["recipes"]:
+        t = (ex.get("recipe_obtain") or {}).get(r.get("recipe_edid") or "")
+        if t:
+            r["how_to_obtain"] = t
+    if extra_ch:
+        used_for["challenges_heading"] = "Challenges"
     if cons is not None:
         cons["_name"] = subject
         cons["_plural"] = multi
@@ -559,16 +708,32 @@ def build_one(meat_path, ctx):
     if tips is not None and multi:
         tips["subject"] = subject
         # Weights per item, only when they differ (all five Scorchbeast parts are 2).
-        ws = [(p["name"], (p["consumption"] or {}).get("weight")) for p in per_item]
+        ws = [(p["name"], (p["consumption"] or {}).get("weight"))
+              for p in per_item[:len(meats)]]
         if len({w for _, w in ws if w is not None}) > 1:
             tips["item_weights"] = [
                 {"name": n, "base_weight": w, "thru_hiker": [r2(w * 0.55), r2(w * 0.10)],
                  "grocers": r2(w * 0.10)} for n, w in ws if w is not None]
         # Items that do not spoil, when the page mixes both kinds.
-        no_spoil = [p["name"] for p in per_item
+        no_spoil = [p["name"] for p in per_item[:len(meats)]
                     if "ObjectTypeNonPerishable" in _alch_keywords(p["form_id"])]
         if no_spoil and len(no_spoil) < len(per_item):
             tips["no_spoil_items"] = no_spoil
+
+    if tips is not None and given:
+        # Butcher's Bounty only works on what is looted off the body.
+        tips["yield_subject"] = item
+        tips["spawn_note"] = (f"{item} comes from killing {creature} and looting the body. "
+                              f"{given[0]['name']} comes from milking a live {creature}, so "
+                              f"milk it first.")
+        if ex.get("milking"):
+            tip = milking_tip(creature)
+            if tip:
+                tips["tips"] = [tip]
+
+    # Page-specific tips written by Duchess (extras `tips`), e.g. the Rad Ant Lager spot.
+    if tips is not None and ex.get("tips"):
+        tips["tips"] = (tips.get("tips") or []) + ex["tips"]
 
     # Closure (vendors, containers, events, treasure maps)
     src = sources.get_sources([{"formid": m["form_id"], "sig": "ALCH"} for m in meats],
@@ -578,21 +743,20 @@ def build_one(meat_path, ctx):
 
     doc = collections.OrderedDict()
     doc["_meta"] = {"generated": (md.get("_meta") or {}).get("generated"),
-                    "source": "dist/meat/" + slug + ".json + farming pipeline "
+                    "source": fam["src"] + slug + ".json + farming pipeline "
                               "(src/build_meat_guide_docs.py)"}
-    doc["set"] = "meat"
-    doc["slug"] = "meat-" + slug
-    doc["name"] = item
+    doc["set"] = family
+    doc["slug"] = fam["prefix"] + slug
+    doc["name"] = subject if given else item
     doc["page_title"] = f"{creature} Location Guide"
-    doc["blurb"] = md.get("blurb", "")
+    doc["blurb"] = ex.get("blurb") or md.get("blurb", "")
     # Map download links (Sept 2026). Every meat guide gets its map folder and its
     # 4K full-map path. The page itself HEAD-checks each map and only shows the
     # link once the file is on the server, so these can be stamped before the
     # maps are uploaded — no dead links, and nothing to switch on by hand.
-    doc["map_base"] = MAP_ROOT + slug + "/"
+    doc["map_base"] = fam["map_root"] + slug + "/"
     doc["map_ext"] = ".jpg"
     doc["full_map"] = doc["map_base"] + slug + ".jpg"
-    ex = ctx.get("extras", {}).get(slug) or {}
     if ex.get("map_ext"):
         doc["map_ext"] = ex["map_ext"]
     if ex.get("full_map"):
@@ -646,8 +810,17 @@ def build_one(meat_path, ctx):
         event_note=lambda e: ("only during " + event_of(e, ctx["quests"]))
         if event_of(e, ctx["quests"]) else "")
     own = CI.own_items(ctx["inv"], slug, md.get("meat_items"))
+    creature_rows = CI.build_creatures(ctx["inv"], own)
+    # Every Rad Ant record is named for its caste (Glowing Ant, Soldier Ant ...), so a
+    # lone column took the shortest one. With one death list it is simply the creature.
+    cols = doc["inventory"].get("columns") or []
+    if family == "insects" and len(cols) == 1 and cols[0] != creature:
+        for r in creature_rows:
+            if r.get("creature") == cols[0]:
+                r["creature"] = creature
+        doc["inventory"]["columns"] = [creature]
     doc["drop_rates"] = collections.OrderedDict([
-        ("creatures", {"note": "", "rows": CI.build_creatures(ctx["inv"], own),
+        ("creatures", {"note": "", "rows": creature_rows,
                        "items": flat_drops(drops, ctx["quests"])}),
         ("collectrons", None),
         ("resource_generators", None),
@@ -697,14 +870,16 @@ def build_one(meat_path, ctx):
         for e in evs:
             f = ex["event_images"].get(e.get("edid") or "")
             if f:
-                e["image"] = doc["map_base"] + f
+                # A shared event picture is a full path, the page's own a file name.
+                e["image"] = f if f.startswith("/") else doc["map_base"] + f
 
     doc["random_encounters"] = list(md.get("random_encounters") or [])
     B._patch_random_encounters(doc)
 
     from spawns_engine import route_order
     doc["regions"] = convert_regions(md, keep, keep_markers, creature,
-                                     route_order.load("meat-" + slug))
+                                     route_order.load(fam["prefix"] + slug))
+    apply_spawn_text(doc["regions"], ex.get("spawn_text"), doc["map_base"])
     # Fixed Spawn Locations count list + note (Duchess, 31 Oct 2026): "There are
     # {N} Fissure Sites, {N} Nests, {N} Scorchbeast Corpses" as a list at the top of
     # Fixed Spawn Locations, and the author note under it (it used to sit in the
@@ -720,7 +895,15 @@ def build_one(meat_path, ctx):
             f"{creature}s can spawn at {n} location{'' if n == 1 else 's'} that share a "
             f"spawn pool with other creatures, so a {creature} is not guaranteed there. "
             f"They are listed by name only.")
+        if ex.get("chance_lead"):
+            doc["chance_spawns"]["lead"] = ex["chance_lead"]
     doc["breakdown_lead"] = "Spawns here:"
+    # Interior cell maps for the Maps expand: read from the map folder on Duchess's PC,
+    # carried forward from the last build when there is none (CI).
+    if family == "insects":
+        ints = _interior_maps(creature, slug, doc["map_base"], out_path)
+        if ints:
+            doc["interior_maps"] = ints
     B._patch_treasure_maps(doc, ctx["rates"], targets, DIST)
     doc.setdefault("treasure_maps", {"maps": []})
 
@@ -731,11 +914,22 @@ def build_one(meat_path, ctx):
     open(os.path.join(PTS_OUT_DIR, os.path.basename(out_path)), "w",
          encoding="utf-8").write(txt)
     n_fixed = sum(l["count"] for r in doc["regions"] for l in r["locations"])
-    print(f"  meat-{slug:<20} fixed:{n_fixed:>4}  recipes:{len(used_for['recipes']):>2}"
+    print(f"  {fam['prefix']}{slug:<20} fixed:{n_fixed:>4}  recipes:{len(used_for['recipes']):>2}"
           f"  challenges:{len(challenges):>2}  vendors:{len(doc['vendor_list']):>2}"
           f"  events:{len(evs):>2}  containers:{len(doc['drop_rates']['containers']['types']) if isinstance(doc['drop_rates'].get('containers'), dict) else 0:>2}"
           f"  maps:{len(doc['treasure_maps']['maps']):>2}")
     return out_path
+
+
+def _interior_maps(creature, slug, map_base, out_path):
+    import render_all_maps as RA
+    cat = os.path.join(RA.GUIDES_ROOT, ".Farming - Insects")
+    if os.path.isdir(cat):
+        from finish_chem_maps import interior_maps
+        return interior_maps(RA.item_folder(cat, creature, slug), map_base)
+    if os.path.exists(out_path):
+        return json.load(open(out_path, encoding="utf-8")).get("interior_maps") or []
+    return []
 
 
 def load_ctx():

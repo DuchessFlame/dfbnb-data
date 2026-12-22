@@ -1,0 +1,685 @@
+{
+ "_meta": {
+  "generated": "2026-12-21",
+  "source": "dist/nuka_cola_spawns_sunset-sarsaparilla.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
+ },
+ "set": "nuka-cola",
+ "slug": "nuka-sunset-sarsaparilla",
+ "name": "Sunset Sarsaparilla",
+ "items": [
+  {
+   "name": "Sunset Sarsaparilla",
+   "form_id": "00832CA7"
+  },
+  {
+   "name": "Irradiated Sunset Sarsaparilla",
+   "form_id": "00837E07"
+  },
+  {
+   "name": "Star Size Sunset Sarsaparilla",
+   "form_id": "00837E08"
+  }
+ ],
+ "sub_items": [
+  {
+   "name": "Sunset Sarsaparilla",
+   "form_id": "00832CA7",
+   "used_for": {
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Sarsaparilla"
+     ],
+     "weight": 1.0,
+     "value": 15,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Sunset Sarsaparilla is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "10s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Fortify Ballistic Damage",
+       "display": "+5 Fortify Ballistic Damage",
+       "duration": "5 min",
+       "label": "Ballistic Damage",
+       "value": 5.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": true
+      },
+      {
+       "name": "Quench Thirst",
+       "display": "Quenches thirst (540/9 min)",
+       "duration": null,
+       "label": "Quenches Thirst",
+       "value": 540.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      }
+     ]
+    },
+    "modifiers": {
+     "mutation": {
+      "carnivore": {
+       "name": "Carnivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      },
+      "herbivore": {
+       "name": "Herbivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      }
+     },
+     "glowing_gut": [
+      {
+       "rank": "R1",
+       "name": "Glowing Gut",
+       "x": 2.0
+      },
+      {
+       "rank": "R2",
+       "name": "Glowing Gut",
+       "x": 3.0
+      },
+      {
+       "rank": "R3",
+       "name": "Glowing Gut",
+       "x": 4.0
+      }
+     ],
+     "sin_label": "Strange in Numbers",
+     "sin_abbr": "SIN"
+    },
+    "challenges": [],
+    "recipes": []
+   },
+   "drop_rates": {
+    "creatures": null,
+    "collectrons": null,
+    "resource_generators": {
+     "entries": [
+      {
+       "name": "Sunset Sarsaparilla Vending Machine",
+       "edid": "SCORE_S22_LL_SarsaparillaMachine_drinks",
+       "obtain": "",
+       "interval": "",
+       "items": [
+        {
+         "name": "Sunset Sarsaparilla",
+         "form_id": "00832CA7",
+         "rate": 0.475,
+         "rate_display": "47.5%",
+         "rate_source": "computed"
+        }
+       ]
+      }
+     ]
+    },
+    "containers": {
+     "types": []
+    }
+   },
+   "vendor_list": [],
+   "events_activities": [],
+   "treasure_maps": {
+    "maps": []
+   },
+   "farming_tips": {
+    "spoils": false,
+    "spoil_duration_hours": null,
+    "base_weight": 1.0,
+    "object_type": "Drink",
+    "yield_perk": null,
+    "weight_perk": "thru_hiker",
+    "weight_perk_ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "weight": 0.55
+     },
+     {
+      "rank": 2,
+      "reduction": "90%",
+      "weight": 0.1
+     }
+    ],
+    "backpack_mod": "grocers",
+    "backpack_weight": 0.1,
+    "armour_mod": "thru_hikers",
+    "armour_mod_per_piece": 0.2,
+    "armour_mod_weights": [
+     {
+      "pieces": 1,
+      "reduction": "20%",
+      "weight": 0.8
+     },
+     {
+      "pieces": 2,
+      "reduction": "40%",
+      "weight": 0.6
+     },
+     {
+      "pieces": 3,
+      "reduction": "60%",
+      "weight": 0.4
+     },
+     {
+      "pieces": 4,
+      "reduction": "80%",
+      "weight": 0.2
+     },
+     {
+      "pieces": 5,
+      "reduction": "90% cap",
+      "weight": 0.1
+     }
+    ],
+    "magazines_affect_yield": false,
+    "good_with_salt": false,
+    "perk_cards": {
+     "thru_hiker": {
+      "name": "Thru-Hiker",
+      "special": "Endurance",
+      "min_level": 7,
+      "rank_count": 2,
+      "ranks": [
+       {
+        "rank": 1,
+        "desc": "Food and drink weights are reduced by 45%.",
+        "percent": "45%"
+       },
+       {
+        "rank": 2,
+        "desc": "Food and drink weights are reduced by 90%.",
+        "percent": "90%"
+       }
+      ]
+     }
+    },
+    "spawn_note": "Sunset Sarsaparilla has no fixed spawns in the world. The sections below show where it comes from."
+   }
+  },
+  {
+   "name": "Irradiated Sunset Sarsaparilla",
+   "form_id": "00837E07",
+   "used_for": {
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Sarsaparilla"
+     ],
+     "weight": 1.0,
+     "value": 15,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Irradiated Sunset Sarsaparilla is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "10s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Fortify Ballistic Damage",
+       "display": "+5 Fortify Ballistic Damage",
+       "duration": "5 min",
+       "label": "Ballistic Damage",
+       "value": 5.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": true
+      },
+      {
+       "name": "Quench Thirst",
+       "display": "Quenches thirst (540/9 min)",
+       "duration": null,
+       "label": "Quenches Thirst",
+       "value": 540.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Rads",
+       "display": "+10 Rads",
+       "duration": null,
+       "label": "Rads",
+       "value": 10.0,
+       "unit": "rads",
+       "scales": false,
+       "zeroed": true,
+       "sign": true
+      }
+     ]
+    },
+    "modifiers": {
+     "mutation": {
+      "carnivore": {
+       "name": "Carnivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      },
+      "herbivore": {
+       "name": "Herbivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      }
+     },
+     "glowing_gut": [
+      {
+       "rank": "R1",
+       "name": "Glowing Gut",
+       "x": 2.0
+      },
+      {
+       "rank": "R2",
+       "name": "Glowing Gut",
+       "x": 3.0
+      },
+      {
+       "rank": "R3",
+       "name": "Glowing Gut",
+       "x": 4.0
+      }
+     ],
+     "sin_label": "Strange in Numbers",
+     "sin_abbr": "SIN"
+    },
+    "challenges": [],
+    "recipes": []
+   },
+   "drop_rates": {
+    "creatures": null,
+    "collectrons": null,
+    "resource_generators": {
+     "entries": [
+      {
+       "name": "Sunset Sarsaparilla Vending Machine",
+       "edid": "SCORE_S22_LL_SarsaparillaMachine_drinks",
+       "obtain": "",
+       "interval": "",
+       "items": [
+        {
+         "name": "Irradiated Sunset Sarsaparilla",
+         "form_id": "00837E07",
+         "rate": 0.475,
+         "rate_display": "47.5%",
+         "rate_source": "computed"
+        }
+       ]
+      }
+     ]
+    },
+    "containers": {
+     "types": []
+    }
+   },
+   "vendor_list": [],
+   "events_activities": [],
+   "treasure_maps": {
+    "maps": []
+   },
+   "farming_tips": {
+    "spoils": false,
+    "spoil_duration_hours": null,
+    "base_weight": 1.0,
+    "object_type": "Drink",
+    "yield_perk": null,
+    "weight_perk": "thru_hiker",
+    "weight_perk_ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "weight": 0.55
+     },
+     {
+      "rank": 2,
+      "reduction": "90%",
+      "weight": 0.1
+     }
+    ],
+    "backpack_mod": "grocers",
+    "backpack_weight": 0.1,
+    "armour_mod": "thru_hikers",
+    "armour_mod_per_piece": 0.2,
+    "armour_mod_weights": [
+     {
+      "pieces": 1,
+      "reduction": "20%",
+      "weight": 0.8
+     },
+     {
+      "pieces": 2,
+      "reduction": "40%",
+      "weight": 0.6
+     },
+     {
+      "pieces": 3,
+      "reduction": "60%",
+      "weight": 0.4
+     },
+     {
+      "pieces": 4,
+      "reduction": "80%",
+      "weight": 0.2
+     },
+     {
+      "pieces": 5,
+      "reduction": "90% cap",
+      "weight": 0.1
+     }
+    ],
+    "magazines_affect_yield": false,
+    "good_with_salt": false,
+    "perk_cards": {
+     "thru_hiker": {
+      "name": "Thru-Hiker",
+      "special": "Endurance",
+      "min_level": 7,
+      "rank_count": 2,
+      "ranks": [
+       {
+        "rank": 1,
+        "desc": "Food and drink weights are reduced by 45%.",
+        "percent": "45%"
+       },
+       {
+        "rank": 2,
+        "desc": "Food and drink weights are reduced by 90%.",
+        "percent": "90%"
+       }
+      ]
+     }
+    },
+    "spawn_note": "Irradiated Sunset Sarsaparilla has no fixed spawns in the world. The sections below show where it comes from."
+   }
+  },
+  {
+   "name": "Star Size Sunset Sarsaparilla",
+   "form_id": "00837E08",
+   "used_for": {
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Sarsaparilla"
+     ],
+     "weight": 1.0,
+     "value": 15,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Star Size Sunset Sarsaparilla is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 200 Health",
+       "duration": "10s",
+       "label": "Restores Health",
+       "value": 200.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Fortify Ballistic Damage",
+       "display": "+10 Fortify Ballistic Damage",
+       "duration": "10 min",
+       "label": "Ballistic Damage",
+       "value": 10.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": true
+      },
+      {
+       "name": "Quench Thirst",
+       "display": "Quenches thirst (540/9 min)",
+       "duration": null,
+       "label": "Quenches Thirst",
+       "value": 540.0,
+       "unit": "seconds",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      }
+     ]
+    },
+    "modifiers": {
+     "mutation": {
+      "carnivore": {
+       "name": "Carnivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      },
+      "herbivore": {
+       "name": "Herbivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      }
+     },
+     "glowing_gut": [
+      {
+       "rank": "R1",
+       "name": "Glowing Gut",
+       "x": 2.0
+      },
+      {
+       "rank": "R2",
+       "name": "Glowing Gut",
+       "x": 3.0
+      },
+      {
+       "rank": "R3",
+       "name": "Glowing Gut",
+       "x": 4.0
+      }
+     ],
+     "sin_label": "Strange in Numbers",
+     "sin_abbr": "SIN"
+    },
+    "challenges": [],
+    "recipes": []
+   },
+   "drop_rates": {
+    "creatures": null,
+    "collectrons": null,
+    "resource_generators": {
+     "entries": [
+      {
+       "name": "Sunset Sarsaparilla Vending Machine",
+       "edid": "SCORE_S22_LL_SarsaparillaMachine_drinks",
+       "obtain": "",
+       "interval": "",
+       "items": [
+        {
+         "name": "Star Size Sunset Sarsaparilla",
+         "form_id": "00837E08",
+         "rate": 0.05,
+         "rate_display": "5%",
+         "rate_source": "computed"
+        }
+       ]
+      }
+     ]
+    },
+    "containers": {
+     "types": []
+    }
+   },
+   "vendor_list": [],
+   "events_activities": [],
+   "treasure_maps": {
+    "maps": []
+   },
+   "farming_tips": {
+    "spoils": false,
+    "spoil_duration_hours": null,
+    "base_weight": 1.0,
+    "object_type": "Drink",
+    "yield_perk": null,
+    "weight_perk": "thru_hiker",
+    "weight_perk_ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "weight": 0.55
+     },
+     {
+      "rank": 2,
+      "reduction": "90%",
+      "weight": 0.1
+     }
+    ],
+    "backpack_mod": "grocers",
+    "backpack_weight": 0.1,
+    "armour_mod": "thru_hikers",
+    "armour_mod_per_piece": 0.2,
+    "armour_mod_weights": [
+     {
+      "pieces": 1,
+      "reduction": "20%",
+      "weight": 0.8
+     },
+     {
+      "pieces": 2,
+      "reduction": "40%",
+      "weight": 0.6
+     },
+     {
+      "pieces": 3,
+      "reduction": "60%",
+      "weight": 0.4
+     },
+     {
+      "pieces": 4,
+      "reduction": "80%",
+      "weight": 0.2
+     },
+     {
+      "pieces": 5,
+      "reduction": "90% cap",
+      "weight": 0.1
+     }
+    ],
+    "magazines_affect_yield": false,
+    "good_with_salt": false,
+    "perk_cards": {
+     "thru_hiker": {
+      "name": "Thru-Hiker",
+      "special": "Endurance",
+      "min_level": 7,
+      "rank_count": 2,
+      "ranks": [
+       {
+        "rank": 1,
+        "desc": "Food and drink weights are reduced by 45%.",
+        "percent": "45%"
+       },
+       {
+        "rank": 2,
+        "desc": "Food and drink weights are reduced by 90%.",
+        "percent": "90%"
+       }
+      ]
+     }
+    },
+    "spawn_note": "Star Size Sunset Sarsaparilla has no fixed spawns in the world. The sections below show where it comes from."
+   }
+  }
+ ],
+ "page_title": "Sunset Sarsaparilla Locations",
+ "blurb": "",
+ "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/sunset-sarsaparilla/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": []
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0
+ },
+ "vendor_guides": [],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/season_images/season-22/score_s22_utility_sarsaparillamachine.avif",
+   "caption": "Sunset Sarsaparilla Vending Machine",
+   "credit": "Image credit: Bethesda"
+  }
+ ]
+}

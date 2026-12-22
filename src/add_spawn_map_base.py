@@ -31,6 +31,7 @@ when that folder IS on this machine the upload sheet lists the local file too.
 NPC score-challenge pages (npc-*) are skipped — finish_npc_spawn_maps.py owns them.
 Cryptid pages (cryptid-*) are skipped too — build_cryptid_guide_docs.py stamps their
 map_base (guide-images/cryptids/<slug>/), map_regions and full_map itself.
+Nuka-Cola pages (nuka-*) likewise — build_nuka_cola_guide_docs.py.
 
 Usage:
     python src/add_spawn_map_base.py            # all families
@@ -103,7 +104,7 @@ def render_job(family, slug):
     if family == "meat":
         return None
     if family == "farming_spawns":
-        if slug.startswith(("npc-", "cryptid-")):
+        if (slug.startswith(("npc-", "cryptid-", "nuka-", "insect-")) and not slug.endswith("-candy")):
             return None
         if slug.startswith("meat-"):
             return ("meat", slug[len("meat-"):])
@@ -210,7 +211,7 @@ def main():
                 print(f"  !! {path}: {e}", file=sys.stderr)
                 continue
 
-            if family == "farming_spawns" and slug.startswith(("npc-", "cryptid-")):
+            if family == "farming_spawns" and (slug.startswith(("npc-", "cryptid-", "nuka-", "insect-")) and not slug.endswith("-candy")):
                 continue
             # Multi-item pages with one map set per item (Pre-War Food) carry their
             # own map_base / full_map per item in fixed_items[] — a page-level

@@ -39,7 +39,7 @@ duplicate of the file beside it and was dropped Sept 2026.
 
 Sources (--source): the family whose doc + geo cache to read.
   farming   dist/farming_spawns/<slug>_spawns.json    regions[]
-  nuka      dist/nuka_cola_spawns_<slug>.json         regions[]
+  nuka      dist/farming_spawns/nuka-<slug>_spawns.json  regions[]
   chainsaw  dist/chainsaws/<slug>.json                regions[]
   meat      dist/meat/<slug>.json                     fixed_spawns.regions[]
   plants    dist/plants/<slug>.json                   fixed_spawns.regions[]
@@ -167,6 +167,11 @@ PAGE_TYPE_LABELS = {
     "scorchbeast": {"ambush": "Fissure Site",
                     "queen": "Scorchbeast Queen (Fissure Site Prime)",
                     "corpse": "Scorchbeast Corpse"},
+    "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
+    "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
+    "fossilised-scorched": {"static": "Petrified Corpse"},
+    "perfectly-preserved-pie": {"machine": "Port-A-Diner",
+                                "static": "Perfectly Preserved Pie to pick up"},
 }
 _PAGE = {"slug": ""}   # set by render_set so the legend can use PAGE_TYPE_LABELS
 
@@ -380,7 +385,9 @@ SOURCES = {
         os.path.join(REPO, "dist", "farming_spawns", f"{slug}_spawns.json"),
         os.path.join(REPO, "data", "farming_spawns", f"geo_cache_{_slug_us(slug)}.json")),
     "nuka":     lambda slug: (
-        os.path.join(REPO, "dist", f"nuka_cola_spawns_{slug}.json"),
+        # The guide page doc (build_nuka_cola_guide_docs.py), not the raw placement doc:
+        # it holds only the real fixed spawns, under the region / marker the page shows.
+        os.path.join(REPO, "dist", "farming_spawns", f"nuka-{slug}_spawns.json"),
         os.path.join(REPO, "data", "nuka_cola_spawns", "geo_cache.json")),
     "chainsaw": lambda slug: (
         os.path.join(REPO, "dist", "chainsaws", f"{slug}.json"),
@@ -901,10 +908,16 @@ def render_interiors(pts, spaces, out_dir, slug, item_name):
 
     os.makedirs(out_dir, exist_ok=True)
     made, csv_rows = [], []
+    used_names = {}      # file name -> how many cells already use it
     for space_id, ipts in sorted(interiors.items(), key=lambda kv: -len(kv[1])):
         sp = spaces.get(space_id)
         if not sp:
             csv_rows.append([space_id, "(unknown space)", "", len(ipts), 0, "no Space row"])
+            continue
+        # The new-character rooms are copies of one place: one map is enough.
+        if sp["name"] == "Vault 76" and "vault-76" in used_names:
+            csv_rows.append([sp["edid"], sp["name"], ipts[0]["region"], len(ipts), 0,
+                             "same room as the Vault 76 map"])
             continue
         bg = os.path.join(MAPPALACHIA, "img", "cell", f"{sp['edid']}.jpg")
         if not os.path.exists(bg):
@@ -937,6 +950,12 @@ def render_interiors(pts, spaces, out_dir, slug, item_name):
         # so the folder holds ONE copy (31 Oct 2026; Radstag/Deathclaw Egg were
         # renamed by hand before). interior_cells.csv's `file` column records it.
         fname = f"{_region_slug(ipts[0]['region'])}-{_region_slug(sp['name'])}-cell-map.jpg"
+        # Two different cells can share a display name (Emmett Mountain Disposal
+        # Site); the second one used to overwrite the first one's map.
+        used_names[_region_slug(sp["name"])] = 1
+        used_names[fname] = used_names.get(fname, 0) + 1
+        if used_names[fname] > 1:
+            fname = fname.replace("-cell-map.jpg", f"-{used_names[fname]}-cell-map.jpg")
         path = os.path.join(out_dir, fname)
         if INTERIOR_SIZE != S:
             img = img.resize((INTERIOR_SIZE, INTERIOR_SIZE), Image.LANCZOS)

@@ -1,0 +1,114 @@
+{
+  "quest": "0010E200",
+  "category": "activities",
+  "boss": {
+    "npc": "TW003_LvlSupermutantBoss",
+    "alias": "TempMadDogMalone",
+    "name": "Mad Dog Malone",
+    "noun": "Super Mutant"
+  },
+  "lateStage": 200,
+  "intro": [
+    "Manhunt is a boss fight at Grafton Dam in the Toxic Valley. The warden of Eastern Regional Penitentiary wants an escaped Super Mutant, Mad Dog Malone, back in custody. Fight your way through his guards, take him down, and wait for the marshal to collect him."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (Super Mutant)"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Guards",
+      "Super Mutants, all round the dam"
+    ],
+    [
+      "Late joining",
+      "Closes once Mad Dog Malone goes down"
+    ],
+    [
+      "Where",
+      "Grafton Dam"
+    ],
+    [
+      "Optional at the end",
+      "Wait for the marshal"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Get Into Grafton Dam",
+      "kicker": "",
+      "body": [
+        "Head to Grafton Dam. Mad Dog Malone holds one spot inside, and his guards are spread around him:",
+        {
+          "enemies": []
+        },
+        "Some of the guards are legendary, so check what they drop on your way through."
+      ],
+      "images": [
+        [
+          "step-1-grafton-dam.avif",
+          "Grafton Dam."
+        ],
+        [
+          "step-1-super-mutant-guards.avif",
+          "Mad Dog Malone's guards."
+        ]
+      ]
+    },
+    {
+      "title": "Take Down Mad Dog Malone",
+      "objectives": [
+        100
+      ],
+      "body": [
+        "Mad Dog Malone uses a Minigun and throws grenades, so stay close to cover. He doesn't die when his health runs out. He drops to his knees and stays down, and that is what the event needs."
+      ],
+      "images": [
+        [
+          "step-2-mad-dog-malone.avif",
+          "Mad Dog Malone at Grafton Dam."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "Once Mad Dog Malone is down and the marshal has him, the activity is complete and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-3-mad-dog-subdued.avif",
+          "Mad Dog Malone after he goes down."
+        ]
+      ]
+    },
+    {
+      "title": "Wait for the Marshal",
+      "tag": "Optional",
+      "objectives": [
+        200
+      ],
+      "body": [
+        "After Mad Dog Malone goes down, a marshal comes to take him into custody. You don't have to do anything, but stay nearby if you want to see it."
+      ],
+      "images": [
+        [
+          "optional-marshal.avif",
+          "The marshal arriving to collect Mad Dog Malone."
+        ]
+      ],
+      "kicker": "Wait for the marshal"
+    }
+  ],
+  "checked": "913f38fa3e16",
+  "friendly": [
+    "TW003_LvlMrGutsy"
+  ]
+}

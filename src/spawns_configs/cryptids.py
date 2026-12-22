@@ -885,15 +885,29 @@ def load_random_encounters():
     return d
 
 
+def _encounter_quests(pg):
+    """EDIDs of the RE quests that reference one of the page's NPCs (NPC_Export
+    _Refs), for creatures whose encounter names don't carry a matchable word
+    ("Ants v Settlers"). Opt-in: `encounter_refs`."""
+    by_race, by_fid, parents, tmpl, refs, quests = _evq_tables()
+    out = set()
+    for rc in pg.get("races", []):
+        for r in by_race.get(rc, []):
+            out |= {red for red, sig in refs.get(r["formid"], ())
+                    if sig == "QUST" and not _CUT_RE.search(red)}
+    return out
+
+
 def random_encounters(pg):
     d = load_random_encounters()
     toks = _page_tokens(pg)
+    by_ref = _encounter_quests(pg) if pg.get("encounter_refs") else set()
     out, seen = [], set()
     for page in (d.get("pages") or {}).values():
         for it in page.get("encounters") or []:
             hay = " ".join(str(it.get(k, "")) for k in
                            ("name", "game_name", "edid", "description")).lower()
-            if not any(t in hay for t in toks):
+            if not any(t in hay for t in toks) and it.get("edid") not in by_ref:
                 continue
             key = it.get("form_id") or it.get("edid")
             if key in seen:
@@ -1402,8 +1416,11 @@ def flag_enable_parents(cache):
         rec.pop("enable_parent", None)
         rec.pop("linked_ambush", None)
         rec.pop("initially_disabled", None)
+        rec.pop("starts_dead", None)
         if not hit:
             continue
+        if hit[1].flags & 0x200:        # ACHR "starts dead": a corpse, not a live one
+            rec["starts_dead"] = True
         # Flagged "initially disabled" (0x800) with no enable parent: off until a
         # quest or script turns it on (Vault 79 heist Wendigos, the Atlantic City
         # expedition Jersey Devil) - never a fixed spawn (30 Nov 2026).
@@ -1434,6 +1451,35 @@ def flag_enable_parents(cache):
 
 
 AMBUSH_ROUTES_PATH = os.path.join(REPO, "data", "cryptid_ambush_routes.json")
+
+
+def apply_placement_state(pg, seen_slug, cache):
+    """`check_enabled` pages (Brahmin): read each placed creature's own state from
+    the ESM flags cached by flag_enable_parents, instead of trusting that a placed
+    record is a live, always-there creature.
+      off with nothing to switch it on -> dropped (event-only, e.g. Beasts of Burden)
+      off until something enables it   -> a chance spawn (Minos, only with Minerva)
+      starts dead                      -> 'corpse'
+    `marker_refs` {ref hex: marker name} files a spawn under the marker its written
+    directions start from when a different marker happens to be nearer."""
+    named = {int(k, 16): v for k, v in (pg.get("marker_refs") or {}).items()}
+    for inst in list(seen_slug):
+        rec = cache.get(f"{pg['slug']}:{inst}") or {}
+        x, y, region, marker, stype = seen_slug[inst]
+        if named.get(int(inst)):
+            marker = named[int(inst)]
+        if pg.get("check_enabled") and stype == "placement":
+            if rec.get("initially_disabled") and not rec.get("enable_parent"):
+                seen_slug.pop(inst)
+                continue
+            if rec.get("enable_parent") and not rec.get("on_at_start"):
+                if rec.get("starts_dead"):      # set dressing for a quest or event scene
+                    seen_slug.pop(inst)
+                    continue
+                rec["switched"] = True
+            elif rec.get("starts_dead"):
+                stype = "corpse"
+        seen_slug[inst] = (x, y, region, marker, stype)
 
 
 def load_ambush_routes():
@@ -1510,7 +1556,7 @@ def tier_spawns(seen_slug, cache, slug, page_name, promote_unique=False,
         # `spawn` rows are a DIFFERENT thing and stay weighted: those come from
         # Mappalachia's NPC table, where one point carries a pool that really can roll
         # several species. Only their weight decides.
-        if promote_placements and stype == "placement":
+        if promote_placements and stype == "placement" and not rec.get("switched"):
             is_guaranteed = True
         # A placed leveled creature that can only be this cryptid, and that nothing
         # else switches on, is a fixed spawn (cryptid run only).
@@ -1668,7 +1714,19 @@ def compute_bundle(pg, geo_cache_path, keep=None, ctx=None, promote_placements=N
               if isinstance(v, dict) and v.get("page") not in valid]:
         cache.pop(k, None)
 
+    had = {k: dict(v) for k, v in cache.items() if isinstance(v, dict)}
     seen = resolve_fixed_spawns([pg], {pg["slug"]: npcs}, geo, cur, cache, db_ok)
+    if pg.get("check_enabled") and db_ok:
+        # Resolving rewrites the cache rows; carry the last ESM flags over in case the
+        # game folder isn't connected, then refresh them when it is.
+        for k, v in cache.items():
+            for f in ("starts_dead", "initially_disabled", "enable_parent",
+                      "on_at_start", "enable_kind"):
+                if had.get(k, {}).get(f) and f not in v:
+                    v[f] = had[k][f]
+        flag_enable_parents(cache)
+    if pg.get("check_enabled") or pg.get("marker_refs"):
+        apply_placement_state(pg, seen[pg["slug"]], cache)
     # Tier: Fixed Spawn Locations = GUARANTEED only; Chance to Spawn = weighted rest.
     if promote_placements is None:
         promote_placements = pg.get("promote_placements", False)
@@ -1676,6 +1734,11 @@ def compute_bundle(pg, geo_cache_path, keep=None, ctx=None, promote_placements=N
         seen[pg["slug"]], cache, pg["slug"], pg["name"],
         promote_unique=pg.get("promote_unique_placements", False),
         promote_placements=promote_placements)
+    if pg.get("plain_fixed"):
+        # A spawn point whose pool only makes this creature is a plain fixed spawn:
+        # two labels for the same thing confused players (Duchess, 30 Nov 2026).
+        guaranteed = {i: (t[:4] + ("placement",) if t[4] == "spawn" else t)
+                      for i, t in guaranteed.items()}
     regions_out, src_totals, unresolved, total, placements = ebuild.group_regions(
         guaranteed, ALL_REGIONS, keep or {})
     # A dense page renders one marker-level slot per marker, so the blank per-spawn

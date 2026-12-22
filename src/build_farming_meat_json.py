@@ -56,6 +56,13 @@ def main(argv=None):
         build_meat_guide_docs.main(slugs)
     except Exception as e:
         print(f"[meat] [warn] meat guide docs not rebuilt: {e}")
+    # Insect guide pages are the same kind of doc; refresh them on a full run.
+    if not slugs:
+        try:
+            import build_insect_guide_docs
+            build_insect_guide_docs.main([])
+        except Exception as e:
+            print(f"[insects] [warn] insect guide docs not rebuilt: {e}")
     if "--pts" in argv:
         _mirror_to_pts()
 

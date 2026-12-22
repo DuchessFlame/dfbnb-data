@@ -1,0 +1,126 @@
+{
+  "quest": "00454CB6",
+  "category": "public-events",
+  "crasherPronoun": "It",
+  "boss": {
+    "npc": "E01B_Encryptid_LvlAssaultronSheepsquatch",
+    "type": "Assaultron",
+    "noun": "robot",
+    "name": "Imposter Sheepsquatch"
+  },
+  "lateStage": null,
+  "intro": [
+    "Encryptid is a boss fight at the Pylon Ambush Site in the Ash Heap. Use a keycard to recall the Imposter Sheepsquatch, a stealthed robot that can't be hurt until three players hook themselves up to the pylons. Keep those three alive and destroy it before the timer runs out."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (Assaultron)"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Use the keycard within",
+      "{obj:5}"
+    ],
+    [
+      "Late joining",
+      "Open the whole event"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "To make it vulnerable",
+      "All three pylons active at once"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Recall the Robot",
+      "objectives": [
+        5
+      ],
+      "body": [
+        "Someone needs an Assaultron Recall Keycard. Use it on the terminal at the site. You have {obj:5}, and if nobody uses a keycard the event ends.",
+        "The keycard is used up each time, so agree on who is using theirs."
+      ],
+      "images": [
+        [
+          "step-1-terminal.avif",
+          "The terminal that takes the recall keycard."
+        ]
+      ]
+    },
+    {
+      "title": "Hold Out While It Approaches",
+      "objectives": [
+        10,
+        20
+      ],
+      "body": [
+        "The robot arrives after {obj:10}, and the pylons need another {obj:20} before you can use them. It is in stealth and can't be damaged yet, so stay alive and deal with the other robots:",
+        {
+          "enemies": []
+        },
+        "These keep coming for the whole event."
+      ],
+      "images": [
+        [
+          "step-2-robots.avif",
+          "Robots attacking the pylon site."
+        ]
+      ]
+    },
+    {
+      "title": "Activate All Three Pylons",
+      "objectives": [
+        25
+      ],
+      "body": [
+        "Three different players each use one pylon. That turns off the robot's stealth and shield. Whoever uses a pylon becomes its conduit and takes damage the whole time, so it should be someone with good healing.",
+        "If a conduit dies or moves off, that pylon switches off and the robot can't be hurt again until somebody takes over."
+      ],
+      "images": [
+        [
+          "step-3-pylon.avif",
+          "One of the three pylons."
+        ]
+      ]
+    },
+    {
+      "title": "Destroy the Imposter Sheepsquatch",
+      "objectives": [
+        30
+      ],
+      "body": [
+        "With all three pylons active, everyone else puts all their damage into the robot. Stay near the pylon players and heal them."
+      ],
+      "images": [
+        [
+          "step-4-imposter-sheepsquatch.avif",
+          "The Imposter Sheepsquatch with its stealth off."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The event completes when the Imposter Sheepsquatch is destroyed, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-5-reward.avif",
+          "The Imposter Sheepsquatch after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "b27a06411389"
+}

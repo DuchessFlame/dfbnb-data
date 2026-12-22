@@ -52,6 +52,9 @@ def collapse(doc):
     for region in doc.get("regions", []):
         kept_locs = []
         for loc in region.get("locations", []):
+            if loc.get("spawns_compacted"):      # blank slots stripped on purpose
+                kept_locs.append(loc)
+                continue
             spawns = loc.get("spawns") or []
             kept = [s for s in spawns if s.get("source_type") not in drop_types]
             for s in spawns:

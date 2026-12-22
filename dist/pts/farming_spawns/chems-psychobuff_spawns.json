@@ -631,20 +631,20 @@
     },
     {
      "name": "Chance Addiction Psycho",
-     "display": "35% chance to catch a disease",
+     "display": "35% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 35.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+1440 GHL_SURV_Chem_Effect",
+     "display": "+1440 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 1440.0,
      "unit": "flat",
      "scales": true,
@@ -2480,12 +2480,10 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "45D7C8",
-       "47D13F",
-       "619ED1",
-       "61A774"
+       "47D13F"
       ]
      },
      {
@@ -2536,12 +2534,10 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "550290",
-       "5506DF",
-       "6737C3",
-       "673BF1"
+       "5506DF"
       ]
      },
      {
@@ -2702,16 +2698,12 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "31E592",
        "31E593",
        "31E594",
-       "31E595",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "31E595"
       ]
      },
      {
@@ -3026,7 +3018,7 @@
       ]
      }
     ],
-    "placements": 179
+    "placements": 171
    },
    {
     "region": "Toxic Valley",
@@ -3968,14 +3960,11 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "3652BE",
        "3665A4",
-       "3665AC",
-       "610F3F",
-       "610F62",
-       "610F66"
+       "3665AC"
       ]
      },
      {
@@ -4022,7 +4011,7 @@
       ]
      }
     ],
-    "placements": 127
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -4437,16 +4426,12 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
@@ -4463,7 +4448,7 @@
       ]
      }
     ],
-    "placements": 15
+    "placements": 11
    },
    {
     "region": "The Pitt",
@@ -4485,18 +4470,13 @@
      },
      {
       "name": "The Foundry",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -4528,11 +4508,11 @@
       ]
      }
     ],
-    "placements": 35
+    "placements": 30
    }
   ],
   "total_markers": 248,
-  "total": 810,
+  "total": 790,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/psychobuff/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/psychobuff/",
@@ -5510,5 +5490,11 @@
    }
   ]
  },
- "total": 9
+ "total": 8,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg"
 }

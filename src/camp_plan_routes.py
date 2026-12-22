@@ -176,7 +176,7 @@ class _Index:
                                    "Can be purchased with certain bundles from the Atom Shop.")
         for r in rows:
             if not r.get("isBundle") and _fid(r.get("formId")):
-                out[_fid(r.get("formId"))] = "Purchase from the Atom Shop."
+                out[_fid(r.get("formId"))] = "Can be purchased with certain bundles from the Atom Shop."
         return out
 
     @staticmethod

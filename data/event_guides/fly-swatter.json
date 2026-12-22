@@ -1,0 +1,91 @@
+{
+  "quest": "00029183",
+  "category": "activities",
+  "boss": {
+    "npc": "FFZ16_Swatter_Vertbird",
+    "alias": "Vertibird",
+    "noun": "Vertibot",
+    "type": "Vertibot"
+  },
+  "lateStage": 400,
+  "intro": [
+    "Fly Swatter is a boss fight against one flying target in the Ash Heap. A damaged Survey Vertibot is circling, and you need to shoot it down before it leaves. Bring a gun with good range, because it stays in the air for the whole event."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (flying robot)"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Ground enemies",
+      "Turn up as its health drops"
+    ],
+    [
+      "Late joining",
+      "Closes once it is down to 25% health"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "The event fails if",
+      "The Vertibot gets away"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Find the Vertibot",
+      "kicker": "",
+      "body": [
+        "The event runs at one of three places in the Ash Heap. Go to the marker and look up: the Survey Vertibot circles the area.",
+        "Ranged weapons only. Melee builds should bring a gun, or keep the ground clear for everyone else in Step 2."
+      ],
+      "images": [
+        [
+          "step-1-survey-vertibot.avif",
+          "The Survey Vertibot circling overhead."
+        ]
+      ]
+    },
+    {
+      "title": "Shoot It Down",
+      "objectives": [
+        10
+      ],
+      "body": [
+        "Keep firing at the Vertibot. Its health shows in the objective list. A new group of enemies arrives on the ground each time it drops past 75%, 50% and 25% health. Which enemies you get depends on the run:",
+        {
+          "enemies": []
+        },
+        "You don't need to clear the ground to finish the event. Only the Vertibot counts."
+      ],
+      "images": [
+        [
+          "step-2-ground-enemies.avif",
+          "Enemies arriving while the Vertibot circles."
+        ]
+      ]
+    },
+    {
+      "title": "Loot the Wreck and Collect Your Reward",
+      "body": [
+        "When the Vertibot is destroyed the activity completes, and everyone taking part gets the event reward. Find where it crashed and loot it.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-3-wreck.avif",
+          "The wreck of the Survey Vertibot."
+        ]
+      ]
+    }
+  ],
+  "checked": "0c2b43ceb4cd"
+}

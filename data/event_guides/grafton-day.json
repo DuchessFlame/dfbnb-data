@@ -1,0 +1,96 @@
+{
+  "quest": "0025C0F4",
+  "category": "activities",
+  "enemyNames": {
+    "Lvl_WaveEncounter_RobotRanged": "Robots",
+    "Lvl_WaveEncounter_RobotMelee": "Robots"
+  },
+  "boss": {
+    "npc": "LvlGrafton",
+    "alias": "GraftonMonster",
+    "name": "Grafton Monster"
+  },
+  "lateStage": 50,
+  "intro": [
+    "Grafton Day is a boss fight in the town of Grafton in the Toxic Valley. The mayor's robots are putting on a parade, and the star of it is the Grafton Monster. Follow it through the streets, or skip straight to the fight, and kill it before the timer runs out."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss}"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Starts the fight",
+      "Shooting it, or letting it notice you"
+    ],
+    [
+      "Late joining",
+      "Closes partway through the event"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "Won't start while",
+      "Protest March is running"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Find the Parade",
+      "objectives": [
+        100
+      ],
+      "body": [
+        "The Grafton Monster walks a set route through Grafton with a group of robots around it. The marker leads you to it.",
+        "You don't have to watch the parade. Nothing extra happens if you let it finish, so start the fight whenever your team is there."
+      ],
+      "images": [
+        [
+          "step-1-parade.avif",
+          "The Grafton Monster and its robots on parade."
+        ]
+      ]
+    },
+    {
+      "title": "Kill the Grafton Monster",
+      "objectives": [
+        200
+      ],
+      "body": [
+        "The parade turns into a fight as soon as the Grafton Monster notices you or somebody hits it. The robots protect it, so they attack you too:",
+        {
+          "enemies": []
+        },
+        "Only the Grafton Monster has to die. The robots don't count towards the event, so clear them only if they are causing trouble."
+      ],
+      "images": [
+        [
+          "step-2-grafton-monster.avif",
+          "The Grafton Monster fighting back."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The activity completes when the Grafton Monster dies, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-3-reward.avif",
+          "The Grafton Monster after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "6f6f668886e3"
+}

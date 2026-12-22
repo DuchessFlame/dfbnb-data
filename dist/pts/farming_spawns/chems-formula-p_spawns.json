@@ -147,20 +147,20 @@
     },
     {
      "name": "Chance Addiction Calmex",
-     "display": "35% chance to catch a disease",
+     "display": "35% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 35.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+720 GHL_SURV_Chem_Effect",
+     "display": "+720 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 720.0,
      "unit": "flat",
      "scales": true,
@@ -283,20 +283,20 @@
       },
       {
        "name": "Chance Addiction Calmex",
-       "display": "35% chance to catch a disease",
+       "display": "35% chance of addiction",
        "duration": null,
-       "label": "Disease Chance",
+       "label": "Addiction Chance",
        "value": 35.0,
        "unit": "percent",
        "scales": false,
-       "zeroed": true,
+       "zeroed": false,
        "sign": false
       },
       {
        "name": "GHL_SURV_Chem_Effect",
-       "display": "+720 GHL_SURV_Chem_Effect",
+       "display": "+720 Feral Meter (ghouls)",
        "duration": null,
-       "label": "GHL_SURV_Chem_Effect",
+       "label": "Feral Meter (ghouls)",
        "value": 720.0,
        "unit": "flat",
        "scales": true,
@@ -403,5 +403,23 @@
   "maps": []
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/formula-p/",
- "full_map": "/wp-content/uploads/guide-images/farming-chems/formula-p/chems-formula-p.jpg"
+ "full_map": "/wp-content/uploads/guide-images/farming-chems/formula-p/chems-formula-p.jpg",
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-chems/formula-p/formula-p-credit-duchessflame.avif",
+   "caption": "Formula P",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-chems/formula-p/formula-p-recipe-credit-duchessflame.avif",
+   "caption": "Recipe: Formula P",
+   "credit": "Image credit: DuchessFlame"
+  }
+ ]
 }

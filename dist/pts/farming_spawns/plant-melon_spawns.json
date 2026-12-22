@@ -1,0 +1,1747 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/melon.json + dist/build_menu_items.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-melon",
+ "name": "Melon",
+ "form_id": "000FAFEB",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Fruit",
+    "Melon",
+    "Can spoil"
+   ],
+   "weight": 2.0,
+   "value": 6,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Melon is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (720/12 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 720.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Quench Thirst",
+     "display": "Quenches thirst (540/9 min)",
+     "duration": null,
+     "label": "Quenches Thirst",
+     "value": 540.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [],
+  "recipes": [
+   {
+    "name": "Carnival Pie",
+    "form_id": "0066D3F2",
+    "recipe_edid": "co_meal_NWOT_CarnivalPie",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Melon",
+      "qty": 2,
+      "url": "/bnb/farming/plants/melon/",
+      "is_main": true
+     },
+     {
+      "name": "Sugar",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Mirelurk Egg",
+      "qty": 2,
+      "url": "/bnb/farming/eggs/mirelurk/mirelurk-guide/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Health",
+      "display": "+40 Fortify Health",
+      "duration": "1 hour",
+      "label": "Health",
+      "value": 40.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Carnival Pie",
+    "plan_routes": [
+     {
+      "route": "Event: Tunnel Of Love",
+      "rate_display": "1.8519%",
+      "kind": "event"
+     }
+    ]
+   },
+   {
+    "name": "Melon Juice",
+    "form_id": "00294525",
+    "recipe_edid": "co_meal_MelonFruitCookedJuice",
+    "category": "Drink",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Melon",
+      "qty": 1,
+      "url": "/bnb/farming/plants/melon/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 10 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 10.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Heal Rate",
+      "display": "Fortify Heal Rate",
+      "duration": "30 min",
+      "label": "Heal Rate",
+      "value": 0.075,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 2.0,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 1.1
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.2
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.2,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 1.6
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 1.2
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.8
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.2
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Planting Melon at your C.A.M.P.",
+    "text": "It's one for one: every Melon you pick in the wild can become 1 plant at home.",
+    "list": [
+     "Pick up Melon once, anywhere in the world. That unlocks the plant for good. There is no plan to buy or find.",
+     "Collect 1 Melon for every plant you want.",
+     "Open the build menu in your C.A.M.P. and go to Resources, then Food.",
+     "Each plant uses up 1 Melon and 2 Fertilizer. So 10 plants need 10 Melon and 20 Fertilizer.",
+     "Plant before you eat, cook or sell your last Melon. It spoils over time, and spoiled food can't be planted.",
+     "What you get per pick: 1 (before any boosts).",
+     "Growing back: one crop every 3.6 min. All your crops share that timer, so more plants give you more to pick at once, not faster growing.",
+     "A Turbo-Fert Fertilizer grenade regrows planted crops you've picked straight away. It doesn't work on wild ones."
+    ],
+    "links": [
+     {
+      "name": "C.A.M.P. Food page",
+      "url": "/df/camp/food/"
+     }
+    ],
+    "links_lead": "For every crop's cost and grow-back time, see the"
+   },
+   {
+    "heading": "Other crops you can plant",
+    "text": "",
+    "links": [
+     {
+      "name": "Carrot",
+      "url": "/bnb/farming/plants/carrot/carrot-guide/"
+     },
+     {
+      "name": "Corn",
+      "url": "/bnb/farming/plants/corn/corn-guide/"
+     },
+     {
+      "name": "Gourd",
+      "url": "/bnb/farming/plants/gourd/gourd-guide/"
+     },
+     {
+      "name": "Mutfruit",
+      "url": "/bnb/farming/plants/mutfruit/mutfruit-guide/"
+     },
+     {
+      "name": "Prickeye",
+      "url": "/bnb/farming/plants/prickeye/prickeye-guide/"
+     },
+     {
+      "name": "Razorgrain",
+      "url": "/bnb/farming/plants/razorgrain/razorgrain-guide/"
+     },
+     {
+      "name": "Tato",
+      "url": "/bnb/farming/plants/tato/tato-guide/"
+     },
+     {
+      "name": "Wild Blackberry",
+      "url": "/bnb/farming/plants/blackberries/blackberries-guide/"
+     }
+    ],
+    "links_lead": "These work the same way:"
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Cobby Collectron Station",
+     "edid": "SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot",
+     "obtain": "Purchase with tickets from the Blood x Rust Scoreboard (Season 23)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Melon",
+       "form_id": "000FAFEB",
+       "rate": 0.053569,
+       "rate_display": "5.3569%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": null,
+  "containers": {
+   "types": [
+    {
+     "name": "Metal Box",
+     "rate": 0.487091064453125,
+     "rate_display": "48.7091%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Sunny's Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Marcia's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Margie's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Chem Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Duffle Bag",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.01666666666666672,
+     "rate_display": "1.6667%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.009000000000000008,
+     "rate_display": "0.9%"
+    }
+   ]
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Mr Waiter",
+   "marker": "Whitespring Refuge",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "36%"
+   ],
+   "rate_display": "36%",
+   "rate_value": 0.36,
+   "count": 1
+  },
+  {
+   "name": "Ms Waitress",
+   "marker": "Whitespring Refuge",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "36%"
+   ],
+   "rate_display": "36%",
+   "rate_value": 0.36,
+   "count": 1
+  },
+  {
+   "name": "Duchess",
+   "marker": "The Wayward",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "22.9745%"
+   ],
+   "rate_display": "22.9745%",
+   "rate_value": 0.229745,
+   "count": 1
+  },
+  {
+   "name": "Joey Bello",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "21.5335%"
+   ],
+   "rate_display": "21.5335%",
+   "rate_value": 0.215335,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Chad",
+   "marker": "Camden Park",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Lewisburg Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Welch Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Pete Rutledge",
+   "marker": "City Hall",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Fast Nicky",
+   "marker": "Quentino's Night Club",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Carmen",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "May",
+   "marker": "Highway Town Interior",
+   "region": "Burning Springs",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hocking Hills Vendor Bot",
+   "marker": "Hocking Hills Train Station",
+   "region": "Burning Springs",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Phoenix",
+   "marker": "Watoga Shopping Plaza",
+   "region": "Cranberry Bog",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Watoga Vendor Bot",
+   "marker": "Watoga Station",
+   "region": "Cranberry Bog",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Mack",
+   "marker": "Charleston Fire Department",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Charleston Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Bob",
+   "marker": "Flatwoods",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Morgantown Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sutton Station",
+   "region": "Forest",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sunny",
+   "marker": "Foundation",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Grahm",
+   "marker": "Monongah Power Plant",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Pleasant Valley Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "R&G Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sunnytop Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Brotherhood Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Free States Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Responders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Shopping Mall Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "The Whitespring Station Vendor",
+   "marker": "Whitespring Station",
+   "region": "Savage Divide",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%",
+    "8.3333%"
+   ],
+   "rate_display": "15.9722% / 8.3333%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Murry",
+   "marker": "",
+   "region": "Skyline Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Wallace",
+   "marker": "Berkeley Springs Station",
+   "region": "The Mire",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckham",
+   "marker": "Raleigh Clay's Bunker",
+   "region": "The Mire",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Greg",
+   "marker": "Grafton",
+   "region": "Toxic Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Grafton Station",
+   "region": "Toxic Valley",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Molly",
+   "marker": "The Crater",
+   "region": "Toxic Valley",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "A.T.H.E.N.A.",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Astronaut Emerson Vendor",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckett",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Daphne",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hunter",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Marshal Canton",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sam Nguyen",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Scavenger Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 6
+  },
+  {
+   "name": "Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Traveling Merchant",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vera Thornberg",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Xerxo",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Marie",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "8.3333%"
+   ],
+   "rate_display": "8.3333%",
+   "rate_value": 0.083333,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "0072BC1D",
+   "edid": "NPE_ABetterTomorrow_LL_Quest_Reward",
+   "name": "Daily: A Better Tomorrow",
+   "type": "Daily",
+   "note": "Chance the item is in the Daily: A Better Tomorrow reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "0094F835",
+   "edid": "HIDE_LL_QuestRewards_Medium",
+   "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005480BD",
+   "edid": "W05_MQ_002P_Radical_LL_Quest_Reward",
+   "name": "Hunter for Hire",
+   "type": "Primary",
+   "note": "Chance the item is in the Hunter for Hire reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "007AAC04",
+   "edid": "GHL00_LeapOfFaith_LL_Quest_Reward",
+   "name": "Leap of Faith",
+   "type": "Primary",
+   "note": "Chance the item is in the Leap of Faith reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "0053B002",
+   "edid": "W05_Wayward_001P_LL_Quest_Reward",
+   "name": "Wayward Souls",
+   "type": "Primary",
+   "note": "Chance the item is in the Wayward Souls reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005895F4",
+   "edid": "W05_Wayward_002P_LL_AnchorFarm_Reward",
+   "name": "Wayward 002P Anchor Farm Reward",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the Wayward 002P Anchor Farm Reward reward pool per event/activity payout.",
+   "rate_value": 0.125,
+   "rate_display": "12.5%",
+   "rate_lines": [
+    "12.5%"
+   ]
+  },
+  {
+   "list_id": "00975278",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Easy",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Easy",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Easy reward pool per event/activity payout.",
+   "rate_value": 0.083333,
+   "rate_display": "8.3333%",
+   "rate_lines": [
+    "8.3333%"
+   ]
+  },
+  {
+   "list_id": "00976551",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Hard",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Hard",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Hard reward pool per event/activity payout.",
+   "rate_value": 0.083333,
+   "rate_display": "8.3333%",
+   "rate_lines": [
+    "8.3333%"
+   ]
+  },
+  {
+   "list_id": "0097655A",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Marked",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Marked",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Marked reward pool per event/activity payout.",
+   "rate_value": 0.083333,
+   "rate_display": "8.3333%",
+   "rate_lines": [
+    "8.3333%"
+   ]
+  },
+  {
+   "list_id": "0097655B",
+   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Medium",
+   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Medium",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Medium reward pool per event/activity payout.",
+   "rate_value": 0.083333,
+   "rate_display": "8.3333%",
+   "rate_lines": [
+    "8.3333%"
+   ]
+  },
+  {
+   "list_id": "0094F836",
+   "edid": "HIDE_LL_QuestRewards_Easy",
+   "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
+   "type": "15",
+   "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
+   "rate_value": 0.083333,
+   "rate_display": "8.3333%",
+   "rate_lines": [
+    "8.3333%"
+   ]
+  },
+  {
+   "list_id": "0033B090",
+   "edid": "LL_Snacks_RE_ScenePS02",
+   "name": "Story time with Miss Nanny",
+   "type": "Miscellaneous",
+   "note": "Chance the item is in the Story time with Miss Nanny reward pool per event/activity payout.",
+   "rate_value": 0.055556,
+   "rate_display": "5.5556%",
+   "rate_lines": [
+    "5.5556%"
+   ]
+  },
+  {
+   "list_id": "005FF9CA",
+   "edid": "BS02_MQ01_Penance_LL_Quest_Rewards",
+   "name": "A Knight's Penance",
+   "type": "Primary",
+   "note": "Chance the item is in the A Knight's Penance reward pool per event/activity payout.",
+   "rate_value": 0.045,
+   "rate_display": "4.5%",
+   "rate_lines": [
+    "4.5%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Melon Location Guide",
+ "blurb": "Where Melon grows in Fallout 76 — 13 guaranteed spawn points.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/melon/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/melon/melon.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Arktos Pharma Biome Lab (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/melon/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "4 spawns inside"
+  },
+  {
+   "name": "Vault 94 (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/melon/the-mire-vault-94-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "Highway Town",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "83148D",
+      "83148F",
+      "848961"
+     ],
+     "coords": [
+      -231823.421875,
+      99321.140625
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon #1",
+       "ref": "83148D",
+       "source_type": "static",
+       "coords": [
+        -231823.421875,
+        99321.140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Melon #2",
+       "ref": "83148F",
+       "source_type": "static",
+       "coords": [
+        -231963.828125,
+        99321.140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Melon #3",
+       "ref": "848961",
+       "source_type": "static",
+       "coords": [
+        -233105.75,
+        99447.84375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Arktos Pharma Biome Lab",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "45D405",
+      "45D40D",
+      "45F3D8",
+      "45F3FA"
+     ],
+     "coords": [
+      -5529.1982421875,
+      -1284.57629394531
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon #1",
+       "ref": "45D405",
+       "source_type": "static",
+       "coords": [
+        -5529.1982421875,
+        -1284.57629394531
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Melon #2",
+       "ref": "45D40D",
+       "source_type": "static",
+       "coords": [
+        -5589.48828125,
+        -1361.52014160156
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Melon #3",
+       "ref": "45F3D8",
+       "source_type": "static",
+       "coords": [
+        -1440.68432617188,
+        252.787460327148
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Melon #4",
+       "ref": "45F3FA",
+       "source_type": "static",
+       "coords": [
+        -2637.2802734375,
+        774.435485839844
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Lewis & Sons Farming Supply",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2C0553"
+     ],
+     "coords": [
+      -175574.984375,
+      -41490.2890625
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon",
+       "ref": "2C0553",
+       "source_type": "static",
+       "coords": [
+        -175574.984375,
+        -41490.2890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "East Mountain Lookout",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3873D2"
+     ],
+     "coords": [
+      117369.140625,
+      -59735.13671875
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon",
+       "ref": "3873D2",
+       "source_type": "static",
+       "coords": [
+        117369.140625,
+        -59735.13671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Old Danielson Cabin",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "7AEE40"
+     ],
+     "coords": [
+      164491.546875,
+      216073.296875
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon",
+       "ref": "7AEE40",
+       "source_type": "static",
+       "coords": [
+        164491.546875,
+        216073.296875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Moorman's Run Outpost",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8AAB44",
+      "8AAB45"
+     ],
+     "coords": [
+      80506.65625,
+      -255876.515625
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon #1",
+       "ref": "8AAB44",
+       "source_type": "static",
+       "coords": [
+        80506.65625,
+        -255876.515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Melon #2",
+       "ref": "8AAB45",
+       "source_type": "static",
+       "coords": [
+        80506.65625,
+        -256052.78125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Vault 94",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5C1939"
+     ],
+     "coords": [
+      -9016.552734375,
+      -332.48388671875
+     ],
+     "breakdown": [
+      {
+       "label": "Melon",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Melon",
+       "ref": "5C1939",
+       "source_type": "static",
+       "coords": [
+        -9016.552734375,
+        -332.48388671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

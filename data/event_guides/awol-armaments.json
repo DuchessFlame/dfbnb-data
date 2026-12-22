@@ -1,0 +1,128 @@
+{
+  "quest": "0052BDF7",
+  "category": "activities",
+  "enemyNames": {
+    "CBZ13_Lvl_WaveEncounter_RobotMelee": "Protectron",
+    "CBZ13_Lvl_WaveEncounter_RobotRanged": "Protectron"
+  },
+  "boss": {
+    "npc": "CBZ13_LvlSentryBot",
+    "alias": "FinalBossRefCollection",
+    "name": "Annihilator Sentry Bot Mk. II",
+    "noun": "robot"
+  },
+  "lateStage": 500,
+  "intro": [
+    "AWOL Armaments is a three-wave defence at the RobCo Research Center in Cranberry Bog. A Sergeant Gutsy needs help recalling military robots that have gone AWOL. Set off the recall beacon and destroy the robots that come back. A Sentry Bot closes each wave, and the last one is the boss."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss}"
+    ],
+    [
+      "Waves",
+      "3, each closed by a Sentry Bot"
+    ],
+    [
+      "How it starts",
+      "Use the recall beacon"
+    ],
+    [
+      "Late joining",
+      "Closes once wave 3 starts"
+    ],
+    [
+      "Where",
+      "RobCo Research Center"
+    ],
+    [
+      "Final boss",
+      "Always legendary, and arrives alone"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Talk to Sergeant Gutsy",
+      "kicker": "Report to Sergeant Gutsy",
+      "body": [
+        "Find Sergeant Gutsy at the RobCo Research Center and hear what he has to say. He tells you about the missing robots and points you to the beacon."
+      ],
+      "images": [
+        [
+          "step-1-sergeant-gutsy.avif",
+          "Sergeant Gutsy at the RobCo Research Center."
+        ]
+      ]
+    },
+    {
+      "title": "Set Off the Recall Beacon",
+      "objectives": [
+        100
+      ],
+      "body": [
+        "The recall beacon is in the back of the truck. Use it and the first wave is on its way. Sergeant Gutsy powers down, so you are on your own from here."
+      ],
+      "images": [
+        [
+          "step-2-recall-beacon.avif",
+          "The recall beacon in the back of the truck."
+        ]
+      ]
+    },
+    {
+      "title": "Destroy Waves 1 and 2",
+      "objectives": [
+        300,
+        400
+      ],
+      "body": [
+        "The robots run to the beacon, so hold the area around the truck. Both waves can include:",
+        {
+          "enemies": []
+        },
+        "A Sentry Bot turns up at the end of each wave, with other robots still around it."
+      ],
+      "images": [
+        [
+          "step-3-robot-wave.avif",
+          "A wave of robots attacking the beacon."
+        ]
+      ]
+    },
+    {
+      "title": "Destroy Wave 3 and the Final Boss",
+      "objectives": [
+        500
+      ],
+      "body": [
+        "Clear the third wave and the {boss} arrives. It is always legendary and comes with no other robots, so save your ammo for its fusion cores."
+      ],
+      "images": [
+        [
+          "step-4-final-sentry-bot.avif",
+          "The final Sentry Bot."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "Destroying the last Sentry Bot completes the activity, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-5-reward.avif",
+          "The final Sentry Bot after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "c5fd35f280fd",
+  "friendly": [
+    "CBZ13_Gutsy"
+  ]
+}

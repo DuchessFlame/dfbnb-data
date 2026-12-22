@@ -1,0 +1,6793 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/tato.json + dist/build_menu_items.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-tato",
+ "name": "Tato",
+ "form_id": "0009DCC4",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Vegetable",
+    "Fruit",
+    "Tato",
+    "Can spoil"
+   ],
+   "weight": 0.5,
+   "value": 7,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Tato is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (360/6 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 360.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "type": "Daily",
+    "name": "Harvest Corn, Razorgrain, or a Tato Plant",
+    "required": 12,
+    "edid": "SCORE_Challenge_Daily_Gather_Crops",
+    "page": "daily"
+   }
+  ],
+  "recipes": [
+   {
+    "name": "Appalachili",
+    "form_id": "003DB3E7",
+    "recipe_edid": "co_meal_Appalachili_RSVP02",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Brahmin Meat",
+      "qty": 1
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Silt Bean",
+      "qty": 1,
+      "url": "/bnb/farming/plants/silt-bean/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 30 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 30.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Luck",
+      "display": "+2 Fortify Luck",
+      "duration": "30 min",
+      "label": "Luck",
+      "value": 2.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Delbert's Appalachili",
+    "plan_unlocks": [
+     "Found at a fixed spawn point: Flatwoods Tavern"
+    ]
+   },
+   {
+    "name": "Chally's Feed",
+    "form_id": "00552758",
+    "recipe_edid": "co_meal_E02A_Meat_ChallysFeed",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 3,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/"
+     },
+     {
+      "name": "Carrot",
+      "qty": 2,
+      "url": "/bnb/farming/plants/carrot/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Luck",
+      "display": "+1 Fortify Luck",
+      "duration": "30 min",
+      "label": "Luck",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Chally's Feed",
+    "plan_routes": [
+     {
+      "route": "Grahm (Travelling Workshops vendor)",
+      "rate_display": "100%",
+      "kind": "vendor"
+     }
+    ]
+   },
+   {
+    "name": "Cramburger",
+    "form_id": "003E9FA6",
+    "recipe_edid": "co_meal_Cramburger_RSVP02",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Cram",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/cram/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Mirelurk Egg",
+      "qty": 2,
+      "url": "/bnb/farming/eggs/mirelurk/mirelurk-guide/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Carry Weight",
+      "display": "+20 Fortify Carry Weight",
+      "duration": "30 min",
+      "label": "Carry Weight",
+      "value": 20.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+10 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 10.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Delbert's Bunless Cramburger",
+    "plan_unlocks": [
+     "Found at a fixed spawn point: Generals Steakhouse"
+    ]
+   },
+   {
+    "name": "Fish and Tatos",
+    "form_id": "007AED80",
+    "recipe_edid": "co_meal_Fishing_FishandTatos",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Cooking Oil",
+      "qty": 1
+     },
+     {
+      "name": "Tato",
+      "qty": 1,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Razorgrain Flour",
+      "qty": 1
+     },
+     {
+      "name": "Fish Bits",
+      "qty": 3
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 20 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 20.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify XP Bonus",
+      "display": "+5 Fortify XP Bonus",
+      "duration": "30 min",
+      "label": "XP Bonus",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Fish and Tatos",
+    "plan_routes": [
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "7.6923%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Infused Bloodleaf Tea",
+    "form_id": "003C60F1",
+    "recipe_edid": "co_meal_BloodLeafHerbTastyTea",
+    "category": "Drink",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Bloodleaf",
+      "qty": 2,
+      "url": "/bnb/farming/plants/bloodleaf/"
+     },
+     {
+      "name": "Ginseng Root",
+      "qty": 1,
+      "url": "/bnb/farming/plants/ginseng-root/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Disease Resistance",
+      "display": "+20 Disease Resistance",
+      "duration": "1 hour",
+      "label": "Disease Resistance",
+      "value": 20.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (900/15 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 900.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+1 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 1.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Infused Blood Leaf Tea",
+    "plan_routes": [
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "39.8564%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "17.6025%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "17.6025%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.1467%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "4.9573%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "4.9573%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "4.4615%",
+      "kind": "vendor"
+     },
+     {
+      "route": "One of Us",
+      "rate_display": "2.2727%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.2393%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.9915%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily: Idle Explosives",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Play Time",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Queen of the Hunt",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Waste Not",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.1338%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Irrational Fear",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "All That Glitters",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0568%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Secrets Revealed",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0568%",
+      "kind": "quest"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0284%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Mirelurk Softshell Cake",
+    "form_id": "003C60DD",
+    "recipe_edid": "co_meal_MirelurkSoftshellMeatTasty",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Softshell Mirelurk Meat",
+      "qty": 2
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Spices",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Agility",
+      "display": "+3 Fortify Agility",
+      "duration": "1 hour",
+      "label": "Agility",
+      "value": 3.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Mirelurk Softshell Cake",
+    "plan_routes": [
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "39.8564%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.1467%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "6.6667%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "4.9573%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "4.9573%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "4.4615%",
+      "kind": "vendor"
+     },
+     {
+      "route": "One of Us",
+      "rate_display": "2.2727%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.2393%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.9915%",
+      "kind": "event"
+     },
+     {
+      "route": "Maul (C.A.M.P. ally vendor)",
+      "rate_display": "0.9524%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Idle Explosives",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Play Time",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Queen of the Hunt",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Waste Not",
+      "rate_display": "0.4545%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Daily: Cop a Squatter",
+      "rate_display": "0.4167%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.1338%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: AWOL Armaments",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Census Violence",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Distant Thunder",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Irrational Fear",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Monster Mash",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Surface to Air",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "All That Glitters",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1089%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Secrets Revealed",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1089%",
+      "kind": "quest"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0545%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Prickeye Salad",
+    "form_id": "008468C6",
+    "recipe_edid": "Burn_CO_Food_SlipperCactusVeg_2",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Salt",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Prickeye",
+      "qty": 4,
+      "url": "/bnb/farming/plants/prickeye/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Fortify Damage Resist",
+      "display": "+10 Fortify Damage Resist",
+      "duration": "1 hour",
+      "label": "Damage Resist",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+10 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 10.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Radstag Stew",
+    "form_id": "0004696A",
+    "recipe_edid": "co_meal_RadStagMeatTastyStew",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Radstag Meat",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Spices",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Energy Resist",
+      "display": "+35 Fortify Energy Resist",
+      "duration": "1 hour",
+      "label": "Energy Resist",
+      "value": 35.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Radstag Stew",
+    "plan_routes": [
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "100%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "39.8564%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.1467%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "4.9573%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "4.9573%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "4.4615%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.2393%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.9915%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily: Big Game Hunter",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Buried with Honor",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Pass the Buck",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Target Rich Environment",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Vital Equipment",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: Jail Break",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Swarm of Suitors",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Prickett's Fort Confederate Assault",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Prickett's Fort Union Defense",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.1338%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Grafton Day",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Manhunt",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Patrol Duty",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Protest March",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cheating Death",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Fun and Games",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0347%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "River Salad",
+    "form_id": "008EFCA7",
+    "recipe_edid": "co_meal_Fishing_FallSalad",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Tato",
+      "qty": 1,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Carrot",
+      "qty": 2,
+      "url": "/bnb/farming/plants/carrot/"
+     },
+     {
+      "name": "Pepper",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Fall Sour Eelgrass",
+      "qty": 1
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 20 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 20.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Poison Resist",
+      "display": "+100 Fortify Poison Resist",
+      "duration": "1 hour",
+      "label": "Poison Resist",
+      "value": 100.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Fishing recipe."
+   },
+   {
+    "name": "Silt Bean Puree",
+    "form_id": "003C60E9",
+    "recipe_edid": "co_meal_SiltBeanVegetableTastySoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Spices",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Silt Bean",
+      "qty": 2,
+      "url": "/bnb/farming/plants/silt-bean/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Damage Resist",
+      "display": "+15 Fortify Damage Resist",
+      "duration": "1 hour",
+      "label": "Damage Resist",
+      "value": 15.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Silt Bean Puree",
+    "plan_routes": [
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "39.8564%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.1467%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "4.9573%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "4.9573%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "4.4615%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.2393%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.9915%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily: Someone To Talk To",
+      "rate_display": "0.7143%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.1338%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Riding Shotgun",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "All That Glitters",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Buried Treasure",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Radiation Rumble",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Secrets Revealed",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0446%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Stingwing Stew",
+    "form_id": "003D7497",
+    "recipe_edid": "co_meal_StingwingMeatTastyStew",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Stingwing Meat",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Spices",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Perception",
+      "display": "+3 Fortify Perception",
+      "duration": "1 hour",
+      "label": "Perception",
+      "value": 3.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Tasty Stingwing Stew",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Big Game Hunter",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Buried with Honor",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Pass the Buck",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Target Rich Environment",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Vital Equipment",
+      "rate_display": "0.5556%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: Jail Break",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Swarm of Suitors",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Prickett's Fort Confederate Assault",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Prickett's Fort Union Defense",
+      "rate_display": "0.5556%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Grafton Day",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Manhunt",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Patrol Duty",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Protest March",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cheating Death",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Fun and Games",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0694%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0694%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0347%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Sweet Tato Stew",
+    "form_id": "003C60E3",
+    "recipe_edid": "co_meal_TatoVegetableTastyStew",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Mutfruit",
+      "qty": 2,
+      "url": "/bnb/farming/plants/mutfruit/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Sugar",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Heal Rate",
+      "display": "Fortify Heal Rate",
+      "duration": "1 hour",
+      "label": "Heal Rate",
+      "value": 0.25,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Sweet Tato Stew",
+    "plan_routes": [
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "39.8564%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.1467%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "4.9573%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "4.9573%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "4.4615%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.2393%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.9915%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.4457%",
+      "kind": "container"
+     },
+     {
+      "route": "A Matter of Matter",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Ecological Balance",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Strange Brew",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Dirty Laundry",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Insurrection",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Welcoming Committee",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "When the Rust Settles",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.2231%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.1338%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Back on the Beat",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Collision Course",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Death Blossoms",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Fertile Soil",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Leader of the Pack",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Project Beanstalk",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chasing A Lead",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Secrets to the Grave",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0586%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Tasty Radscorpion Egg Omelette",
+    "form_id": "001F1208",
+    "recipe_edid": "co_meal_RadscorpionEggTasty",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Radscorpion Egg",
+      "qty": 2,
+      "url": "/bnb/farming/eggs/radscorpion/radscorpion-guide/"
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Pepper",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Cure All Addictions",
+      "display": "+1 Cure All Addictions",
+      "duration": null,
+      "label": "Cure All Addictions",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Rads",
+      "display": "+1 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 1.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Tasty Radscorpion Egg Omelette",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "6.6667%",
+      "kind": "quest"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Personal Matters",
+      "rate_display": "3.125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Maul (C.A.M.P. ally vendor)",
+      "rate_display": "0.9524%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Someone To Talk To",
+      "rate_display": "0.7143%",
+      "kind": "quest"
+     },
+     {
+      "route": "Earth Mover",
+      "rate_display": "0.625%",
+      "kind": "quest"
+     },
+     {
+      "route": "Event: A Mine of Her Own",
+      "rate_display": "0.625%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Breach and Clear",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Fly Swatter",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Riding Shotgun",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "All That Glitters",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Buried Treasure",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Mistaken Identity",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Radiation Rumble",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1674%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Secrets Revealed",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Masked Truth",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1674%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0837%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Tasty Squirrel Stew",
+    "form_id": "00036927",
+    "recipe_edid": "co_meal_SquirrelMeatTastyStew",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Squirrel Bits",
+      "qty": 2
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Salt",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify XP Bonus",
+      "display": "+10 Fortify XP Bonus",
+      "duration": "1 hour",
+      "label": "XP Bonus",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Tasty Squirrel Stew",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "A Matter of Matter",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Ecological Balance",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Strange Brew",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Dirty Laundry",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Insurrection",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Welcoming Committee",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "When the Rust Settles",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Back on the Beat",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Collision Course",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Death Blossoms",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Fertile Soil",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Leader of the Pack",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Project Beanstalk",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chasing A Lead",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Secrets to the Grave",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0586%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Tato Juice",
+    "form_id": "0029452C",
+    "recipe_edid": "co_meal_TatoFruitCookedJuice",
+    "category": "Drink",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Tato",
+      "qty": 1,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 10 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 10.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Action Points",
+      "display": "+10 Action Points",
+      "duration": "30 min",
+      "label": "Action Points",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Tato Salad",
+    "form_id": "005527BE",
+    "recipe_edid": "co_meal_TatoSaladCooked",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Tato",
+      "qty": 1,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Sugar",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 1
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Health",
+      "display": "+30 Fortify Health",
+      "duration": "30 min",
+      "label": "Health",
+      "value": 30.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Tato Salad",
+    "plan_routes": [
+     {
+      "route": "Event: Grahm's Meat-Cook (best)",
+      "rate_display": "4.25%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Grahm's Meat-Cook (good)",
+      "rate_display": "0.5%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Grahm's Meat-Cook (bad)",
+      "rate_display": "0.25%",
+      "kind": "event"
+     }
+    ]
+   },
+   {
+    "name": "Tato Salad Surprise",
+    "form_id": "00529DDD",
+    "recipe_edid": "co_meal_TatoSaladCooked_RSVP02",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Tato",
+      "qty": 1,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Thistle",
+      "qty": 1,
+      "url": "/bnb/farming/plants/thistle/"
+     },
+     {
+      "name": "Sugar",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 45 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 45.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "+AP Regen",
+      "display": "+5 Action Point regen",
+      "duration": "30 min",
+      "label": "+AP Regen",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1080/18 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1080.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Delbert's Tato Salad Surprise",
+    "plan_unlocks": [
+     "Found at a fixed spawn point: Silva Homestead"
+    ]
+   },
+   {
+    "name": "Vegetable Medley Soup",
+    "form_id": "0004A3B9",
+    "recipe_edid": "co_meal_VegetableSoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Carrot",
+      "qty": 2,
+      "url": "/bnb/farming/plants/carrot/"
+     },
+     {
+      "name": "Salt",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Disease Resistance",
+      "display": "+20 Disease Resistance",
+      "duration": "1 hour",
+      "label": "Disease Resistance",
+      "value": 20.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Vegetable Starch",
+    "form_id": "",
+    "recipe_edid": "co_meal_VegetableStarch",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "",
+    "ingredients": [
+     {
+      "name": "Corn",
+      "qty": 2,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Mutfruit",
+      "qty": 2,
+      "url": "/bnb/farming/plants/mutfruit/"
+     },
+     {
+      "name": "Tato",
+      "qty": 2,
+      "url": "/bnb/farming/plants/tato/",
+      "is_main": true
+     },
+     {
+      "name": "Purified Water",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     }
+    ],
+    "effects": [],
+    "how_to_obtain": "Known by default."
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.5,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.28
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.05
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.05,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.3
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.05
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Planting Tato at your C.A.M.P.",
+    "text": "It's one for one: every Tato you pick in the wild can become 1 plant at home.",
+    "list": [
+     "Pick up Tato once, anywhere in the world. That unlocks the plant for good. There is no plan to buy or find.",
+     "Collect 1 Tato for every plant you want.",
+     "Open the build menu in your C.A.M.P. and go to Resources, then Food. It's listed as Tato Plant.",
+     "Each plant uses up 1 Tato and 2 Fertilizer. So 10 plants need 10 Tato and 20 Fertilizer.",
+     "Plant before you eat, cook or sell your last Tato. It spoils over time, and spoiled food can't be planted.",
+     "What you get per pick: 1 (before any boosts).",
+     "Growing back: one crop every 3.6 min. All your crops share that timer, so more plants give you more to pick at once, not faster growing.",
+     "A Turbo-Fert Fertilizer grenade regrows planted crops you've picked straight away. It doesn't work on wild ones."
+    ],
+    "links": [
+     {
+      "name": "C.A.M.P. Food page",
+      "url": "/df/camp/food/"
+     }
+    ],
+    "links_lead": "For every crop's cost and grow-back time, see the"
+   },
+   {
+    "heading": "Other crops you can plant",
+    "text": "",
+    "links": [
+     {
+      "name": "Carrot",
+      "url": "/bnb/farming/plants/carrot/carrot-guide/"
+     },
+     {
+      "name": "Corn",
+      "url": "/bnb/farming/plants/corn/corn-guide/"
+     },
+     {
+      "name": "Gourd",
+      "url": "/bnb/farming/plants/gourd/gourd-guide/"
+     },
+     {
+      "name": "Melon",
+      "url": "/bnb/farming/plants/melon/melon-guide/"
+     },
+     {
+      "name": "Mutfruit",
+      "url": "/bnb/farming/plants/mutfruit/mutfruit-guide/"
+     },
+     {
+      "name": "Prickeye",
+      "url": "/bnb/farming/plants/prickeye/prickeye-guide/"
+     },
+     {
+      "name": "Razorgrain",
+      "url": "/bnb/farming/plants/razorgrain/razorgrain-guide/"
+     },
+     {
+      "name": "Wild Blackberry",
+      "url": "/bnb/farming/plants/blackberries/blackberries-guide/"
+     }
+    ],
+    "links_lead": "These work the same way:"
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Mr. Farmhand Collectron Station",
+     "edid": "SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand",
+     "obtain": "Purchase with tickets from the Appalachia Under Siege Scoreboard (Season 25)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Tato",
+       "form_id": "0009DCC4",
+       "rate": 0.062199,
+       "rate_display": "6.2199%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Cobby Collectron Station",
+     "edid": "SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot",
+     "obtain": "Purchase with tickets from the Blood x Rust Scoreboard (Season 23)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Tato",
+       "form_id": "0009DCC4",
+       "rate": 0.008839,
+       "rate_display": "0.8839%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Communist Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_Communist",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "4 min 48 sec",
+     "items": [
+      {
+       "name": "Tato",
+       "form_id": "0009DCC4",
+       "rate": 0.007826,
+       "rate_display": "0.7826%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Feast Side Table",
+     "edid": "ATX_ENTM_CAMP_Collector_FeastSideTable",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Tato",
+       "form_id": "0009DCC4",
+       "rate": 0.020833,
+       "rate_display": "2.0833%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [
+    {
+     "name": "Metal Box",
+     "rate": 0.487091064453125,
+     "rate_display": "48.7091%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Sunny's Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Marcia's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Margie's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Chem Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Duffle Bag",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.01666666666666672,
+     "rate_display": "1.6667%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.009000000000000008,
+     "rate_display": "0.9%"
+    }
+   ]
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Joey Bello",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "100%",
+    "21.5335%"
+   ],
+   "rate_display": "100% / 21.5335%",
+   "rate_value": 1.0,
+   "count": 1
+  },
+  {
+   "name": "Duchess",
+   "marker": "The Wayward",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "22.9745%"
+   ],
+   "rate_display": "22.9745%",
+   "rate_value": 0.229745,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Chad",
+   "marker": "Camden Park",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Lewisburg Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Welch Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Pete Rutledge",
+   "marker": "City Hall",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Fast Nicky",
+   "marker": "Quentino's Night Club",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Carmen",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "May",
+   "marker": "Highway Town Interior",
+   "region": "Burning Springs",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hocking Hills Vendor Bot",
+   "marker": "Hocking Hills Train Station",
+   "region": "Burning Springs",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Phoenix",
+   "marker": "Watoga Shopping Plaza",
+   "region": "Cranberry Bog",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Watoga Vendor Bot",
+   "marker": "Watoga Station",
+   "region": "Cranberry Bog",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Mack",
+   "marker": "Charleston Fire Department",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Charleston Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Bob",
+   "marker": "Flatwoods",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Morgantown Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sutton Station",
+   "region": "Forest",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sunny",
+   "marker": "Foundation",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Grahm",
+   "marker": "Monongah Power Plant",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Pleasant Valley Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "R&G Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sunnytop Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Brotherhood Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Free States Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Responders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Shopping Mall Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "The Whitespring Station Vendor",
+   "marker": "Whitespring Station",
+   "region": "Savage Divide",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%",
+    "8.3333%"
+   ],
+   "rate_display": "15.9722% / 8.3333%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Murry",
+   "marker": "",
+   "region": "Skyline Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Wallace",
+   "marker": "Berkeley Springs Station",
+   "region": "The Mire",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckham",
+   "marker": "Raleigh Clay's Bunker",
+   "region": "The Mire",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Greg",
+   "marker": "Grafton",
+   "region": "Toxic Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Grafton Station",
+   "region": "Toxic Valley",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Molly",
+   "marker": "The Crater",
+   "region": "Toxic Valley",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "A.T.H.E.N.A.",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Astronaut Emerson Vendor",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckett",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Daphne",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hunter",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sam Nguyen",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Scavenger Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 6
+  },
+  {
+   "name": "Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Traveling Merchant",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vera Thornberg",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Xerxo",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Marie",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "8.3333%"
+   ],
+   "rate_display": "8.3333%",
+   "rate_value": 0.083333,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "0072BC1D",
+   "edid": "NPE_ABetterTomorrow_LL_Quest_Reward",
+   "name": "Daily: A Better Tomorrow",
+   "type": "Daily",
+   "note": "Chance the item is in the Daily: A Better Tomorrow reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005480BD",
+   "edid": "W05_MQ_002P_Radical_LL_Quest_Reward",
+   "name": "Hunter for Hire",
+   "type": "Primary",
+   "note": "Chance the item is in the Hunter for Hire reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "007AAC04",
+   "edid": "GHL00_LeapOfFaith_LL_Quest_Reward",
+   "name": "Leap of Faith",
+   "type": "Primary",
+   "note": "Chance the item is in the Leap of Faith reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "0053B002",
+   "edid": "W05_Wayward_001P_LL_Quest_Reward",
+   "name": "Wayward Souls",
+   "type": "Primary",
+   "note": "Chance the item is in the Wayward Souls reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005895F4",
+   "edid": "W05_Wayward_002P_LL_AnchorFarm_Reward",
+   "name": "Wayward 002P Anchor Farm Reward",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the Wayward 002P Anchor Farm Reward reward pool per event/activity payout.",
+   "rate_value": 0.125,
+   "rate_display": "12.5%",
+   "rate_lines": [
+    "12.5%"
+   ]
+  },
+  {
+   "list_id": "005FF9CA",
+   "edid": "BS02_MQ01_Penance_LL_Quest_Rewards",
+   "name": "A Knight's Penance",
+   "type": "Primary",
+   "note": "Chance the item is in the A Knight's Penance reward pool per event/activity payout.",
+   "rate_value": 0.045,
+   "rate_display": "4.5%",
+   "rate_lines": [
+    "4.5%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Tato Location Guide",
+ "blurb": "Where Tato grows in Fallout 76 — 270 guaranteed spawn points.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/tato/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/tato/tato.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "West Tek Research Center (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/tato/savage-divide-west-tek-research-center-cell-map.jpg",
+   "desc": "13 spawns inside"
+  },
+  {
+   "name": "The Pitt - Industrial (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/tato/the-pitt-the-pitt-industrial-cell-map.jpg",
+   "desc": "4 spawns inside"
+  },
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/tato/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "Highway Town",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "843628",
+      "84362B",
+      "84377B"
+     ],
+     "coords": [
+      -231666.3125,
+      99666.4609375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Highway Town Interior",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "83115F"
+     ],
+     "coords": [
+      -2401.76782226562,
+      13808.9140625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": [
+    {
+     "marker": "The General's Steakhouse",
+     "count": 16,
+     "sources": {
+      "static": 16
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AD0E",
+      "39AD12",
+      "39AD16",
+      "39AD1A",
+      "39AD1E",
+      "39AD22",
+      "39AD26",
+      "39AD2A",
+      "4F79CA",
+      "502905",
+      "502906",
+      "507527",
+      "507528",
+      "5079AB",
+      "509A64",
+      "509CE4"
+     ],
+     "coords": [
+      178694.75,
+      -58861.1015625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 16,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Aaronholt Homestead",
+     "count": 13,
+     "sources": {
+      "static": 13
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AC8A",
+      "39ACD2",
+      "39ACD6",
+      "39ACDA",
+      "39ACDE",
+      "39ACE2",
+      "39ACE6",
+      "39AD06",
+      "502909",
+      "507526",
+      "5079A6",
+      "5079A7",
+      "509A65"
+     ],
+     "coords": [
+      -112939.46875,
+      167749.703125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 13,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Anchor Farm",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "53C464",
+      "53C465",
+      "53C466",
+      "53C467"
+     ],
+     "coords": [
+      -118950.2578125,
+      120935.4375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Billings Homestead",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39ACB6"
+     ],
+     "coords": [
+      -174643.84375,
+      -14648.251953125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Bolton Greens",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39ACBE",
+      "39ACC2",
+      "39ACC6",
+      "507529",
+      "5079AA",
+      "509A69"
+     ],
+     "coords": [
+      11259.7578125,
+      72557.40625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Darling Sister's Lab",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39ACCA",
+      "39ACCE"
+     ],
+     "coords": [
+      -156774.65625,
+      154219.796875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Flatwoods",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "1522F0",
+      "1522F1",
+      "152306",
+      "152307",
+      "15276B",
+      "15276C"
+     ],
+     "coords": [
+      -108097.6484375,
+      13349.8720703125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Horizon's Rest",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "4EC715",
+      "4EC716",
+      "4EC717"
+     ],
+     "coords": [
+      -21345.376953125,
+      29885.53515625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Kanawha County Cemetery",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "4F79CD"
+     ],
+     "coords": [
+      -174001.640625,
+      -30371.966796875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Lewis & Sons Farming Supply",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2C0555",
+      "5C44DE",
+      "5C44DF",
+      "5C44E0"
+     ],
+     "coords": [
+      -175678.484375,
+      -41377.33984375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Mama Dolce's Food Processing",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "4E33BF"
+     ],
+     "coords": [
+      -10078.90625,
+      90280.390625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Moonshiner's Shack",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AC86",
+      "39ACB2",
+      "50CA2F"
+     ],
+     "coords": [
+      -95973.140625,
+      82457.6484375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Morgantown",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "4E33C0",
+      "4E33C1"
+     ],
+     "coords": [
+      -10038.609375,
+      90382.421875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Morgantown Airport",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "33B0F0",
+      "33B0F1",
+      "33B0F2",
+      "33B0F3",
+      "33B0F4"
+     ],
+     "coords": [
+      -22698.798828125,
+      107228.9765625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Organ Cave West",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39ACBA"
+     ],
+     "coords": [
+      -133424.828125,
+      95131.2265625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Settler's Ridge",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6F6BA6"
+     ],
+     "coords": [
+      -112032.0,
+      108024.0
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Silva Homestead",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3404EB"
+     ],
+     "coords": [
+      -163008.359375,
+      -1112.93212890625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Tyler County Dirt Track",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AD46",
+      "39AD4A",
+      "39AD4E",
+      "502908",
+      "509A66"
+     ],
+     "coords": [
+      -163360.65625,
+      137824.1875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "WV Lumber Co.",
+     "count": 9,
+     "sources": {
+      "static": 9
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3D84AB",
+      "3D84AC",
+      "3D84AD",
+      "3D84AE",
+      "3D84AF",
+      "3D84B0",
+      "4272D0",
+      "4272D1",
+      "42A5A9"
+     ],
+     "coords": [
+      -161077.234375,
+      195950.265625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 9,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Dent & Sons Construction",
+     "count": 9,
+     "sources": {
+      "static": 9
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AC8E",
+      "39AC92",
+      "39AC96",
+      "39AC9A",
+      "39AC9E",
+      "39ACA2",
+      "39ACA6",
+      "39ACAA",
+      "39ACAE"
+     ],
+     "coords": [
+      -10818.8935546875,
+      -168243.390625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 9,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "East Mountain Lookout",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "386348",
+      "3C1A16",
+      "3C1A17"
+     ],
+     "coords": [
+      117114.8828125,
+      -59993.82421875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Fort Atlas",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AD36",
+      "39AD3A",
+      "39AD3E",
+      "509CE3"
+     ],
+     "coords": [
+      76854.75,
+      64985.75390625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Foundation",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "549E92",
+      "549E93",
+      "549E94",
+      "549E95",
+      "549E96"
+     ],
+     "coords": [
+      35184.015625,
+      -104656.09375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Hornwright Estate",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AC7E",
+      "39AC82",
+      "50290A",
+      "5079A8"
+     ],
+     "coords": [
+      -42854.42578125,
+      -157154.375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Palace of the Winding Path",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39ACF2",
+      "39ACF6",
+      "39ACFA",
+      "39ACFE",
+      "39AD02"
+     ],
+     "coords": [
+      59526.546875,
+      174575.609375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "R & G Processing Services",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "1805B5",
+      "1805D0"
+     ],
+     "coords": [
+      -823.655456542969,
+      -127934.453125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Sugar Grove",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AD42",
+      "509A68"
+     ],
+     "coords": [
+      107477.4375,
+      -13955.9453125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Wendigo Cave",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39AD52",
+      "39AD56",
+      "39AD5A",
+      "502907",
+      "50752A"
+     ],
+     "coords": [
+      92178.7265625,
+      33047.125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "West Tek Research Center",
+     "count": 16,
+     "sources": {
+      "static": 16
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "156DAA",
+      "156E7E",
+      "156E7F",
+      "156E82",
+      "156E88",
+      "156E8B",
+      "28E447",
+      "28E448",
+      "28E449",
+      "28E44A",
+      "28E44B",
+      "28E44C",
+      "28E44D",
+      "39AD2E",
+      "39AD32",
+      "5079A9"
+     ],
+     "coords": [
+      9070.4716796875,
+      2578.02172851562
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 16,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Big Meadows Gas Well",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78C8CD",
+      "78CCA5"
+     ],
+     "coords": [
+      -16639.8828125,
+      -247819.875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Camp Liberty",
+     "count": 8,
+     "sources": {
+      "static": 8
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6EF9BB",
+      "6EF9D7",
+      "6EF9DA",
+      "74E863",
+      "74E864",
+      "74E866",
+      "74EA85",
+      "78CAF6"
+     ],
+     "coords": [
+      60376.0,
+      -252368.0
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 8,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Grindstone Arch",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6E498A",
+      "73B4AA",
+      "78CCCC"
+     ],
+     "coords": [
+      -45122.94921875,
+      -215155.65625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Milepost Zero",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78C8BE",
+      "78C8D5"
+     ],
+     "coords": [
+      7036.9814453125,
+      -256632.734375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Moorman's Run Outpost",
+     "count": 13,
+     "sources": {
+      "static": 13
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CAC3",
+      "78CAC5",
+      "78CC3C",
+      "78CC59",
+      "78CC5A",
+      "792229",
+      "8A8EB4",
+      "8A8EB5",
+      "8AAB33",
+      "8AAB34",
+      "8AAB35",
+      "8AAB36",
+      "8AAB37"
+     ],
+     "coords": [
+      81621.578125,
+      -254623.03125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 13,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Naked Creek",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78C1C3",
+      "78CCC1"
+     ],
+     "coords": [
+      -29075.67578125,
+      -242380.90625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Old Crimora Mines",
+     "count": 7,
+     "sources": {
+      "static": 7
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78C17E",
+      "78C180",
+      "78C18B",
+      "78C195",
+      "78C1B7",
+      "78C1C8",
+      "78C8B0"
+     ],
+     "coords": [
+      -63885.96484375,
+      -262679.5
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 7,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Old Rag Lookout",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6E679B",
+      "6E679C",
+      "6E679D"
+     ],
+     "coords": [
+      21237.65234375,
+      -232770.15625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Rapidan Camp",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CCA3"
+     ],
+     "coords": [
+      -11040.015625,
+      -230815.09375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Research Site Bavaria",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CC45",
+      "78CC47",
+      "78CC4A",
+      "78CC68",
+      "78CC76"
+     ],
+     "coords": [
+      87119.390625,
+      -233813.640625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Research Site Saxony",
+     "count": 8,
+     "sources": {
+      "static": 8
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78C1A9",
+      "78C1AE",
+      "78C1AF",
+      "78C1B1",
+      "78C8AE",
+      "78CCEA",
+      "78CCEF",
+      "78CCF0"
+     ],
+     "coords": [
+      -64604.80078125,
+      -245466.84375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 8,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Riprap Overlook",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CAC9"
+     ],
+     "coords": [
+      76121.8515625,
+      -265587.84375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Shining Creek Cavern",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CC7E",
+      "78CC90"
+     ],
+     "coords": [
+      80945.4765625,
+      -213162.25
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Skyline Blockade",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78C899"
+     ],
+     "coords": [
+      9472.8447265625,
+      -238183.125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Slumber Mill Motel",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CAD4",
+      "78CAD8"
+     ],
+     "coords": [
+      31283.78515625,
+      -254222.265625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "South River Bridge",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CAF1",
+      "78CAF9",
+      "78CAFA"
+     ],
+     "coords": [
+      50087.390625,
+      -242188.953125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Stony Man Lookout",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "787636",
+      "78CC25",
+      "78CC2C",
+      "78CC35",
+      "78CC3B",
+      "78CC9E"
+     ],
+     "coords": [
+      58192.328125,
+      -229651.765625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "White Rock Falls",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "78CC1F"
+     ],
+     "coords": [
+      61555.4375,
+      -237274.125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Berkeley Springs",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "1336A0",
+      "1336A1",
+      "133ADB"
+     ],
+     "coords": [
+      134162.421875,
+      27094.537109375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Raleigh Clay's Bunker",
+     "count": 9,
+     "sources": {
+      "static": 9
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "55BEF6",
+      "55BEF7",
+      "55BEF8",
+      "55BEF9",
+      "55BEFA",
+      "55BEFB",
+      "55BEFC",
+      "55BEFD",
+      "55BEFE"
+     ],
+     "coords": [
+      198302.296875,
+      43464.4296875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 9,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Toxic Larry's Meat 'n Go",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "130EF5",
+      "130EF6",
+      "130F52"
+     ],
+     "coords": [
+      121422.046875,
+      35018.88671875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": [
+    {
+     "marker": "The Pitt - Industrial",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "65752B",
+      "65752D",
+      "6650B9",
+      "6679D5"
+     ],
+     "coords": [
+      -2624.00366210938,
+      287.99072265625
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": [
+    {
+     "marker": "Becker Farm",
+     "count": 11,
+     "sources": {
+      "static": 11
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "39ACEE",
+      "3DB287",
+      "3DB28B",
+      "3DB28F",
+      "3DDEFC",
+      "3DDEFD",
+      "3DDF9E",
+      "3DDF9F",
+      "50752B",
+      "509A67",
+      "509CE6"
+     ],
+     "coords": [
+      -80697.65625,
+      148658.046875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 11,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Cobbleton Farm",
+     "count": 7,
+     "sources": {
+      "static": 7
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2FCFBF",
+      "2FCFC0",
+      "2FCFC1",
+      "2FCFC2",
+      "2FCFDC",
+      "2FCFDD",
+      "2FCFDE"
+     ],
+     "coords": [
+      -91078.40625,
+      161866.234375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 7,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Grafton Dam",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3C7FE6"
+     ],
+     "coords": [
+      -1988.36352539062,
+      119919.8984375
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Graninger Farm",
+     "count": 7,
+     "sources": {
+      "static": 7
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3DB299",
+      "3DB29D",
+      "3DB2A1",
+      "3DDF1A",
+      "3DDFBB",
+      "4E012C",
+      "4E012D"
+     ],
+     "coords": [
+      8755.9697265625,
+      174997.421875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 7,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "Smith Farm",
+     "count": 9,
+     "sources": {
+      "static": 9
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3DB27C",
+      "3DB27F",
+      "3DB281",
+      "3DDEFE",
+      "3DDFA0",
+      "43E4CA",
+      "43E4CB",
+      "43E4CC",
+      "43E4CD"
+     ],
+     "coords": [
+      -31865.90625,
+      154217.171875
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 9,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    },
+    {
+     "marker": "The Crater",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3F835B",
+      "3F835C",
+      "3F835D"
+     ],
+     "coords": [
+      26922.025390625,
+      195582.53125
+     ],
+     "breakdown": [
+      {
+       "label": "Tato",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

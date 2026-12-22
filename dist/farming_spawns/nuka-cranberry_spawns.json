@@ -1,0 +1,1308 @@
+{
+ "_meta": {
+  "generated": "2026-12-21",
+  "source": "dist/nuka_cola_spawns_cranberry.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
+ },
+ "set": "nuka-cola",
+ "slug": "nuka-cranberry",
+ "name": "Nuka-Cola Cranberry",
+ "form_id": "00598DCD",
+ "used_for": {
+  "consumption": {
+   "object_type": "Drink",
+   "keywords": [
+    "Drink",
+    "Soda"
+   ],
+   "weight": 1.0,
+   "value": 10,
+   "addiction": null,
+   "herbivore": false,
+   "carnivore": false,
+   "note": "Nuka-Cola Cranberry is a drink consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Restore Health",
+     "display": "Restores 40 Health",
+     "duration": "10s",
+     "label": "Restores Health",
+     "value": 40.0,
+     "unit": "health",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Fortify XP Bonus",
+     "display": "+2 Fortify XP Bonus",
+     "duration": "30 min",
+     "label": "XP Bonus",
+     "value": 2.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Quench Thirst",
+     "display": "Quenches thirst (540/9 min)",
+     "duration": null,
+     "label": "Quenches Thirst",
+     "value": 540.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "name": "Collect a Nuka-Cola Cranberry",
+    "edid": "SCORE_Challenge_Daily_Collect_NukaColaCranberry",
+    "page": "daily",
+    "type": "Daily",
+    "required": 2
+   },
+   {
+    "name": "Drink Nuka-Cola Cranberry",
+    "edid": "SCORE_Challenge_Daily_Consume_NukaColaCranberry",
+    "page": "daily",
+    "type": "Daily",
+    "required": 2
+   },
+   {
+    "name": "Drink Nuka-Cola Cranberry",
+    "edid": "SCORE_Challenge_Weekly_Consume_NukaColaCranberry",
+    "page": "weekly",
+    "type": "Weekly",
+    "required": 5
+   },
+   {
+    "name": "Nuka-Connoisseur - Drink Nuka-Cola Cranberry",
+    "edid": "ATX_DE2022_NukaWorld_Challenge_Event_Consume_NukaCola_SUB_Cranberry",
+    "page": "season:nuka-world",
+    "type": "Mini Season",
+    "required": 10
+   }
+  ],
+  "recipes": []
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Collectron Station",
+     "edid": "SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola",
+     "obtain": "Claim from the Armor Ace and the Power Patrol in Cold Steel Scoreboard (Season 4)",
+     "interval": "7 min 12 sec",
+     "items": [
+      {
+       "name": "Nuka-Cola Cranberry",
+       "form_id": "00598DCD",
+       "rate": 0.095,
+       "rate_display": "9.5%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Mystery Machine",
+     "edid": "ATX_LL_NukaColaMysteryMachine",
+     "obtain": "",
+     "interval": "",
+     "items": [
+      {
+       "name": "Nuka-Cola Cranberry",
+       "form_id": "00598DCD",
+       "rate": 0.015,
+       "rate_display": "1.5%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": []
+  },
+  "world_spawns": {
+   "rate": 0.5,
+   "rate_display": "50%",
+   "marker_label": "Nuka-Cola Cranberry",
+   "banner_label": "Nuka-Cola Cranberry"
+  }
+ },
+ "vendor_list": [],
+ "events_activities": [],
+ "treasure_maps": {
+  "maps": []
+ },
+ "farming_tips": {
+  "spoils": false,
+  "spoil_duration_hours": null,
+  "base_weight": 1.0,
+  "object_type": "Drink",
+  "yield_perk": null,
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.55
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.1
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.1,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.8
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.6
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.1
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": false,
+  "perk_cards": {
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   }
+  },
+  "extra_perks": [
+   {
+    "name": "Cola Nut",
+    "special": "Endurance",
+    "min_level": 14,
+    "ranks": 2,
+    "text": "makes the good effects of Nuka-Cola Cranberry 2 times as strong at rank 1 and 3 times at rank 2."
+   }
+  ],
+  "tips": [
+   {
+    "heading": "Leo Petrov (C.A.M.P. ally)",
+    "text": "Leo Petrov takes Nuka-Cola Cranberry. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+    "links": [
+     {
+      "name": "C.A.M.P. allies page",
+      "url": "/bnb/camp-items/allies/"
+     }
+    ],
+    "links_lead": "Every buff he can give is on the"
+   }
+  ]
+ },
+ "page_title": "Nuka Cola Cranberry Locations",
+ "blurb": "",
+ "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Belching Betty",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/ash-heap-belching-betty-cell-map.jpg",
+   "desc": "1 spawn inside (Ash Heap)"
+  },
+  {
+   "name": "Kanawha Nuka-Cola Plant",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/forest-kanawha-nuka-cola-plant-cell-map.jpg",
+   "desc": "2 spawns inside (Forest)"
+  },
+  {
+   "name": "Vault 63 Entrance",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/ash-heap-vault-63-entrance-cell-map.jpg",
+   "desc": "1 spawn inside (Ash Heap)"
+  },
+  {
+   "name": "Watoga Underground",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/cranberry-bog-watoga-underground-cell-map.jpg",
+   "desc": "3 spawns inside (Cranberry Bog)"
+  }
+ ],
+ "full_map": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/cranberry.jpg",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": [
+    {
+     "marker": "Hornwright Estate",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59AD07"
+     ],
+     "coords": [
+      -53890.125,
+      -162184.28125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59AD07",
+       "source_type": "direct",
+       "coords": [
+        -53890.125,
+        -162184.28125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn and face south. Run forward until you reach a road. Turn east and walk forward until you see a house on your right. Head over to the house and look around until you find the greenhouse. Inside the greenhouse, on the left-hand side near the door, the Nuka-Cola Cranberry is on the bottom shelf of the metal table next to three bags of cement.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/ash-heap-hornwright-estate-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Vault 63 Entrance",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "772759"
+     ],
+     "coords": [
+      5532.3623046875,
+      920.174743652344
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "772759",
+       "source_type": "direct",
+       "coords": [
+        5532.3623046875,
+        920.174743652344
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, face south and enter the vault. Continue walking south and stop at the top of the stairs. Look up at the ceiling and slowly continue moving south until you see a hole in the ceiling. Turn east, still looking up, and walk forward a few steps until you see a second, larger hole in the ceiling. Jump up through that second hole to reach the second floor.\n\nFace northwest — the Nuka-Cola Cranberry will be on top of the filing cabinet closest to the wall on the right.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/ash-heap-vault-63-entrance-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "The Sludge Works",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59ACDF"
+     ],
+     "coords": [
+      -105881.765625,
+      -142104.609375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59ACDF",
+       "source_type": "direct",
+       "coords": [
+        -105881.765625,
+        -142104.609375
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, face east and run forward. Enter through the main entrance and turn right. Follow the path around until you reach the red BBQ. Turn south and jump up onto the platform. Continue straight and go up the stairs. Follow the platform around— the Nuka Cranberry is inside the fridge on your left.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/ash-heap-the-sludge-works-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Belching Betty",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59A5AA"
+     ],
+     "coords": [
+      -492.444854736328,
+      8272.7080078125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59A5AA",
+       "source_type": "direct",
+       "coords": [
+        -492.444854736328,
+        8272.7080078125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, run up the hill and enter the Belching Betty mine. Follow the train tracks until you reach the metal wire wall. Turn right and use the terminal on the wall to open the door.\n\nFace north and enter through the now-open door on your left. Follow the path down until you reach another set of train tracks.\n\nFace north again and walk forward until you see a building on your left.\n\nEnter the first building via the stairs and walk straight ahead. Between the two buildings, there’s a set of stairs going up.\n\nFollow those stairs to the second floor and turn left. Enter the building, then turn left again. The Nuka Cranberry will spawn on the second black console.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/ash-heap-belching-betty-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "The Chop Shop",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "83250B"
+     ],
+     "coords": [
+      -216246.703125,
+      76016.2734375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "83250B",
+       "source_type": "direct",
+       "coords": [
+        -216246.703125,
+        76016.2734375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": [
+    {
+     "marker": "Watoga Underground",
+     "count": 3,
+     "sources": {
+      "direct": 3
+     },
+     "image_top": "",
+     "directions": "You can only access this location if you have started Beckett's questline Thicker Than Water.",
+     "image_bottom": "",
+     "refs": [
+      "59A5AB",
+      "59A5AC",
+      "59A5AD"
+     ],
+     "coords": [
+      5686.1396484375,
+      1179.67053222656
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 3,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry #1",
+       "ref": "59A5AB",
+       "source_type": "direct",
+       "coords": [
+        5686.1396484375,
+        1179.67053222656
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, run straight ahead and enter the doors to the Watoga Underground.\n\nFace south and head down the first escalator, then turn right. Follow the path around and down the second set of escalators. At the bottom, turn left and continue to the end of the hallway.\n\nTurn right and go through the white double doors. Stop in the doorway and look north—you’ll see a brown metal door directly ahead. Cross the room and open that door.\n\nInside, check the white metal counter along the western wall. That’s where the Nuka-Cola Cranberry can spawn.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/cranberry-bog-watoga-underground-1-item.avif"
+      },
+      {
+       "label": "Nuka-Cola Cranberry #2",
+       "ref": "59A5AC",
+       "source_type": "direct",
+       "coords": [
+        3268.30834960937,
+        11445.35546875
+       ],
+       "image_top": "",
+       "directions": "From the previous Nuka-Cola Cranberry spawn location, exit the room.\n\nTurn west and follow the path around. When you reach the blue car, turn left, open the double doors, and turn right.\n\nWalk forward and either take the stairs or jump down into the lower level. Face east and walk to the end of the room.\n\nTurn right, go through the double doors, head down the stairs, and follow the platform to the end. Turn right again and walk toward the terminal and consoles in the center of the room.\n\nStand at the terminal and face east. Walk forward through the double doors and head over to the next set of terminals. Use the terminal, select \"Garage Door Control\", then \"Open Door\".\n\nTurn to the orange track on your right and follow it north.\n\nAt the red car, turn left and go through the short tunnel to reach the other set of tracks. Keep heading north and go down the stairs at the end.\n\nEliminate the Blood Eagles and robots. Face north and jump onto the pipes. Take the stairs up to your right and open the blue double doors.\n\nKill more Blood Eagles and robots, then head to the open garage door in the northwest corner. Walk through and continue north until you hit a wall. Clear out more enemies, then look for the northwest corner of the room.\n\nFind the doorway marked \"Repair Bays M–R\" and go through. Stop at the end of the red ute (pickup truck).\n\nUse the nearby door on your right to loop around and stand in front of the red ute.\n\nContinue west and enter the blue metal office on your right. Unlock the level 0 terminal and select \"Remote Door Control\", then \"Open Door\".\n\nNow head across to the opposite blue metal office (to the south) and go through the newly opened door behind the desk.\n\nFollow the tunnel around, head up the stairs, and continue along the shelves. The Nuka-Cola Cranberry will spawn on the second-last rack near the end.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/cranberry-bog-watoga-underground-2-item.avif"
+      },
+      {
+       "label": "Nuka-Cola Cranberry #3",
+       "ref": "59A5AD",
+       "source_type": "direct",
+       "coords": [
+        -7375.59130859375,
+        7005.57666015625
+       ],
+       "image_top": "",
+       "directions": "From the previous spawn location, face west and follow the room to the end. Head down the stairs.\n\nFace north and exit through the blue metal office into the main corridor. Face west, run forward, and drop down to the lower level.\n\nTurn to face north—you’ll see a doorway between a red car and a light blue car. Walk through it and turn west. Follow the path to the end and go up onto the platform on your left. Enter the doorway marked Silo 4.\n\nFollow the only available path around until you reach the center of the car storage silo. Walk around the circular room until you find the stairs, then climb them all the way to the top.\n\nAt the top, face south and walk to the dead end. On your left will be a blue door—open and enter it.\n\nContinue up the next path until you reach another blue door. Go through, follow the path around, and open the brown double doors on the western wall.\n\nYou may need to clear enemies in the room first. Then, return to the doorway and face west. Walk straight forward, past both escalators, and continue until you reach the canvas and metal spikes at the far end of the room (on the ground floor).\n\nFace north—you should be standing in a doorway. The Nuka-Cola Cranberry will spawn on the bench in front of you, next to the pillar on the counter.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/cranberry-bog-watoga-underground-3-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Kanawha Nuka-Cola Plant",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "You will need lockpick perk cards for a Level 3 Lock and a jetpack to access these spawns.\n\nThere are two Firecap spawns behind the second bus stop.",
+     "image_bottom": "",
+     "refs": [
+      "59A5AF",
+      "59A5AE"
+     ],
+     "coords": [
+      -2058.88500976562,
+      454.432159423828
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 2,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry #1",
+       "ref": "59A5AF",
+       "source_type": "direct",
+       "coords": [
+        -2058.88500976562,
+        454.432159423828
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, face north and follow the road until you reach the bus stops on the right-hand side. Between the two bus stops is a path — turn and follow it, stopping at the top of the stairs. Turn southeast and run over to the loading dock, then stand on top of the blue truck.\n\nFace south, and you’ll see a set of stairs at the back of the loading dock. Run over and go up the stairs. Continue following the stairs up — there’s only one way to go — until you reach the roof.\n\nAt the top, turn east and you’ll see another set of stairs ahead. Go up those stairs and head toward the cream and orange trailer. Next to the trailer on the left is a black roof access door. Unlock the door and enter the Kanawha Nuka-Cola Plant.\n\nOnce inside, turn south and walk forward until you reach the wall. Then face north and look down — the Nuka-Cola Cranberry will be on the ground at your feet next to the white console.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/forest-kanawha-nuka-cola-plant-1-item.avif"
+      },
+      {
+       "label": "Nuka-Cola Cranberry #2",
+       "ref": "59A5AE",
+       "source_type": "direct",
+       "coords": [
+        2324.57250976562,
+        909.362670898438
+       ],
+       "image_top": "",
+       "directions": "From the spawn point above, turn northwest, walk over to the door, and drop down to the ground. Face southeast and you’ll see a doorway next to the conveyor belt. Walk through the door and follow the corridor to the end.\n\nFace east and look up — on your left, you’ll see a set of stairs leading up to a platform. Follow the stairs to the top and stop in the doorway. Turn left and follow the path around, walking past the Nuka-Cola machine. Stop at the third door on your left.\n\nOpen the door and enter the room. Once inside, look to the far right corner — there’s another door. Head over to it; you’ll need a Level 1 Lockpick to unlock it. Once opened, the Nuka-Cola Cranberry will be on the left metal shelf in the middle of the room, next to a Nuka-Cola Quantum and some boiled water.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/forest-kanawha-nuka-cola-plant-2-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "The Kill Box",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59A654"
+     ],
+     "coords": [
+      -60472.41015625,
+      -55914.20703125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59A654",
+       "source_type": "direct",
+       "coords": [
+        -60472.41015625,
+        -55914.20703125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, face east and run toward the building. Staying on the left-hand side, use the green canvas and rubble to climb and jump up to the balcony in front of you.\n\nFollow the balcony around until you reach the large hole in the wall at the corner of the building. Enter the room through the hole and face south, walking toward the brown mattresses on the ground. At the mattresses, turn and face north — you’ll see the Nuka-Cola Cranberry on the wooden crates to your right.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/forest-the-kill-box-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Point Pleasant",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59A5F0",
+      "59A610"
+     ],
+     "coords": [
+      -174522.4375,
+      70397.21875
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 2,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry #1",
+       "ref": "59A5F0",
+       "source_type": "direct",
+       "coords": [
+        -174522.4375,
+        70397.21875
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, follow the road straight and cross the bridge until you reach a ute/pickup truck with sandbags in the back. Jump over the truck and follow the road as it curves to the right. Continue walking up the road until you see two Nuka-Cola machines on your right at the bus stop. The Nuka Cranberry will spawn inside the Nuka-Cola machine on the left.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/forest-point-pleasant-1-item.avif"
+      },
+      {
+       "label": "Nuka-Cola Cranberry #2",
+       "ref": "59A610",
+       "source_type": "direct",
+       "coords": [
+        -176282.9375,
+        76084.3203125
+       ],
+       "image_top": "",
+       "directions": "From the bus stop, face north and follow the road until you see a tree trunk ramp leading up to the building on your left.\n\nUse the ramp to climb onto the roof of the building.\n\nFace north again and jump or jetpack over to the next building.\n\nContinue forward and follow the path along the roof.\n\nCross the bridge and stop when you reach the second wooden railing on your left. Face north and look down — the Nuka Cranberry will spawn beneath the platform you’re standing on.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/forest-point-pleasant-2-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Sacrament",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59ACC5"
+     ],
+     "coords": [
+      80068.765625,
+      176827.28125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59ACC5",
+       "source_type": "direct",
+       "coords": [
+        80068.765625,
+        176827.28125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, run over to the Sacrament map marker and jump over the wall. Face north and look down — there will be a yellow wooden crate on your left. The Nuka-Cola Cranberry will spawn inside the yellow crate.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-sacrament-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Ammo Dump",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59C248"
+     ],
+     "coords": [
+      91157.9765625,
+      100187.1953125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59C248",
+       "source_type": "direct",
+       "coords": [
+        91157.9765625,
+        100187.1953125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, run toward the Ammo Dump map marker. Jump over the picnic table and stop at the yellow Power Armor station. Face north and run to the metal trailer at the end of the path. The Nuka-Cola Cranberry will spawn inside, on the desk on the left-hand side of the trailer.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-ammo-dump-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "New Appalachian Central Trainyard",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B965",
+      "59B9A0"
+     ],
+     "coords": [
+      21958.533203125,
+      -21522.9609375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 2,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry #1",
+       "ref": "59B965",
+       "source_type": "direct",
+       "coords": [
+        21958.533203125,
+        -21522.9609375
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, run forward, veer slightly right, and continue past the buildings on your left until you reach the front of the brick building. Stop at the red Nuka-Cola machine and turn so your back is facing it.\n\nRun straight ahead, jump over the stone wall, and continue up the hill. Stop at the pile of rocks on your right — you’ll see a blue lunch pail and an NPC nearby. The Nuka-Cola Cranberry will spawn on the rock next to the blue lunch pail.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-new-appalachian-central-trainyard-1-item.avif"
+      },
+      {
+       "label": "Nuka-Cola Cranberry #2",
+       "ref": "59B9A0",
+       "source_type": "direct",
+       "coords": [
+        3894.0390625,
+        -24891.703125
+       ],
+       "image_top": "",
+       "directions": "From the blue lunch pail, face west and run forward. Continue heading west, jumping over buildings and trains, and carriages until you reach the bottom of the cliff on the other side of the building. At the base of the cliff, turn southwest and follow the road uphill until you reach the hunter’s camp.\n\nThere is a silt bean plant on the right-hand side of the tent, along with some aster. The Nuka-Cola Cranberry is inside the tent on the green table.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-new-appalachian-central-trainyard-2-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Whitespring Station",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B954"
+     ],
+     "coords": [
+      20659.90625,
+      -39647.890625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59B954",
+       "source_type": "direct",
+       "coords": [
+        20659.90625,
+        -39647.890625
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn around and face north. Follow the train tracks until you reach the train carriage. Enter the carriage and face north. Walk to the end — the Nuka-Cola Cranberry will be on your left, on the bottom shelf of the metal cart.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-whitespring-station-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Investigator's Cabin",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B908"
+     ],
+     "coords": [
+      63796.28515625,
+      -68086.4609375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59B908",
+       "source_type": "direct",
+       "coords": [
+        63796.28515625,
+        -68086.4609375
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, run toward the cabin and clear out any wolves. Continue east along the road until you reach a building with a green roof. Enter the building and check inside the Nuka-Cola machine on the west wall.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-investigators-cabin-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "South Mountain Lookout",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59AD6F"
+     ],
+     "coords": [
+      70486.2109375,
+      -128660.53125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59AD6F",
+       "source_type": "direct",
+       "coords": [
+        70486.2109375,
+        -128660.53125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn and face east. Run forward and jump down the cliffs until you reach the very bottom. At the base, turn and face southeast — you’ll see a tall metal tower in front of you. Run over to the tower; the Nuka-Cola Cranberry will spawn underneath it, on the rock next to the orange explosives box.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-south-mountain-lookout-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Spruce Knob Channels",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59ACD1"
+     ],
+     "coords": [
+      30707.36328125,
+      -127509.3203125
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59ACD1",
+       "source_type": "direct",
+       "coords": [
+        30707.36328125,
+        -127509.3203125
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn east and run forward through the water until you reach a cabin with an NPC. The Nuka-Cola Cranberry will spawn inside the cabin, on the bench near the front door.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-spruce-knob-channels-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Bastion Park",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59AD31"
+     ],
+     "coords": [
+      -27181.111328125,
+      -121848.1875
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59AD31",
+       "source_type": "direct",
+       "coords": [
+        -27181.111328125,
+        -121848.1875
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, face south — you’ll see a large metal power pylon on your right. Run over to the pylon and stop in the middle. Face south again, and you should see two yellow dots on your HUD. Run toward the yellow dots and stop when you reach the hunter’s camp. The Nuka-Cola Cranberry will spawn on a wooden crate next to the green tent on the left.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-bastion-park-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Monongah Power Substation MZ-03",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59AD25"
+     ],
+     "coords": [
+      -27800.70703125,
+      -141337.734375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59AD25",
+       "source_type": "direct",
+       "coords": [
+        -27800.70703125,
+        -141337.734375
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn and face east. Follow the broken road east until you reach the end. At the T-junction, continue straight until you reach the bottom of the cliff. Turn right and follow the base of the cliff — the Nuka-Cola Cranberry will be on the rock above the NPC.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-monongah-power-substation-mz-03-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Scenic Overlook",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59ACE0"
+     ],
+     "coords": [
+      -8117.13134765625,
+      -137749.90625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59ACE0",
+       "source_type": "direct",
+       "coords": [
+        -8117.13134765625,
+        -137749.90625
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, face west and run forward until you reach the right-hand side platform with the two picnic tables. Stand on the grey chair between the tables and face north-northeast. Run forward until you see some cabins on your left. Turn left and head toward the cabins.\n\nEnter the first cabin on the left — the Nuka-Cola Cranberry will spawn in the crate on the floor near the box of Sugar Bombs and other Nuka-Cola bottles.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-scenic-overlook-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Dent & Sons Construction",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59AD00"
+     ],
+     "coords": [
+      -48264.19140625,
+      -176634.375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59AD00",
+       "source_type": "direct",
+       "coords": [
+        -48264.19140625,
+        -176634.375
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, turn north and run straight until you reach the base of the cliff face. Turn right and follow along the bottom of the cliff. After a short distance, you’ll find a way up.\n\nTurn left and walk along the top of the cliff face. You’ll pass two random spawn encounter points — keep going, it’s a long walk. Continue along the edge of the cliff until you see a yellow dot on your HUD. Follow the dot until you reach the NPC.\n\nFrom there, turn and face northwest and run to the top of the hill. At the top, face southwest and walk forward. Keep going until you see another yellow dot on your HUD. Head toward it — you’ll find an NPC next to a pile of rocks. The Nuka-Cola Cranberry will spawn on the rocks next to a blue lunch pail.\n\nI prefer not to use NPCs as landmarks since their deaths can cause the yellow dot on your HUD to disappear. Unfortunately, for this location, there aren’t any other reliable landmarks.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/savage-divide-dent-and-sons-construction-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Moth-Home",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59ACDD"
+     ],
+     "coords": [
+      151326.421875,
+      -32120.650390625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59ACDD",
+       "source_type": "direct",
+       "coords": [
+        151326.421875,
+        -32120.650390625
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, run straight, veer slightly right, and enter through the rock doorway. Turn southeast and run forward, jumping up until you’re standing on the edge of the fence. Turn northeast and walk forward — the Nuka Cranberry should be in front of you on the bureau.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/the-mire-moth-home-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": [
+    {
+     "marker": "Clancy Manor",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59ACDE"
+     ],
+     "coords": [
+      -91717.53125,
+      183225.796875
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Cranberry",
+       "ref": "59ACDE",
+       "source_type": "direct",
+       "coords": [
+        -91717.53125,
+        183225.796875
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in location, face northwest and walk forward until you reach the road. Continue straight until you’re standing in front of the manor. Jump onto the roof of the patio and face north. Go up the stairs in front of you — the Nuka-Cola Cranberry will spawn on your left at the top of the stairs.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/toxic-valley-clancy-manor-item.avif"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fixed_note": [
+  "With thanks to RevivalDan, NerdItBabe, and Trashy."
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0
+ },
+ "vendor_guides": [],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-cranberry/nuka-cola-cranberry-bottle-credit-duchessflame.avif",
+   "caption": "Nuka-Cola Cranberry bottle",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/season_images/season-11/score_s11_utility_nukacolamysterymachine.avif",
+   "caption": "Nuka-Cola Mystery Machine",
+   "credit": "Image credit: Bethesda"
+  }
+ ]
+}

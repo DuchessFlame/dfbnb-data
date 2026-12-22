@@ -653,7 +653,7 @@ def resolve_obtain(entm_edid, book_data):
         "vendor": book_data.get("vendor"), "tradeable": book_data.get("tradeable"),
         "planName": book_data.get("planName"), "display": "", "badge": "default"}
     if "atx_f1_" in edid_l or "_f1_entm_" in edid_l:
-        result.update(method="f1", badge="f1", display="Free to claim from the Atom Shop for Fallout 1st members.")
+        result.update(method="f1", badge="f1", display="Free for Fallout 1st members from the Atom Shop.")
         return result
     if "community" in edid_l:
         result.update(method="community", display="Awarded through a Bethesda community event or promotion.")
@@ -677,7 +677,7 @@ def resolve_obtain(entm_edid, book_data):
                 display=result["scoreboardLine"])
         return result
     if (entm_edid or "").upper().startswith("ATX_"):
-        result.update(method="atom", badge="atom", display="Purchase from the Atom Shop.")
+        result.update(method="atom", badge="atom", display="Can be purchased with certain bundles from the Atom Shop.")
         return result
     result.update(method="default", display="Available in the base game.")
     return result

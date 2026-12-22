@@ -34,6 +34,7 @@ import argparse
 import csv
 import json
 import sys
+from html import escape
 from pathlib import Path
 
 
@@ -767,6 +768,53 @@ ABOUT_FAQ = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Real Life Recipes (/bnb/buffs-n-brew/real-life-recipes/<slug>/)
+# One page per recipe. The recipes live in src/about/recipes.json - add a new
+# one there and it gets a page here (plus its guide_index.tsv / nav.json rows
+# and a credit in GUIDE_META_OVERRIDES in df-bnb-guide.js).
+# ---------------------------------------------------------------------------
+RECIPE_IMG_BASE = "/wp-content/uploads/guide-images/buffs-n-brew/real-life-recipes/"
+
+
+def recipe_blocks_html(blocks: list) -> str:
+    out = []
+    for block in blocks:
+        for kind, val in block.items():
+            if kind in ("p", "h3"):
+                out.append(f"<{kind}>{escape(val, quote=False)}</{kind}>")
+            elif kind in ("ul", "ol"):
+                items = "".join(f"<li>{escape(v, quote=False)}</li>" for v in val)
+                out.append(f"<{kind}>{items}</{kind}>")
+            else:
+                raise ValueError(f"recipes.json: unknown block type {kind!r}")
+    return "".join(out)
+
+
+def load_recipes(path: Path) -> dict:
+    """recipes.json -> {slug: written-guide page}. {} if the file is missing."""
+    if not path.exists():
+        return {}
+    pages = {}
+    for r in json.loads(path.read_text(encoding="utf-8")):
+        lead = "".join(f"<p>{escape(p, quote=False)}</p>" for p in r.get("intro", []))
+        if r.get("image"):
+            lead += (
+                f'<figure class="ab-guide-fig"><img src="{RECIPE_IMG_BASE}{escape(r["image"])}" '
+                f'alt="{escape(r["alt"])}" width="{r["imageSize"][0]}" height="{r["imageSize"][1]}" '
+                'decoding="async"></figure>'
+            )
+        pages[r["slug"]] = {
+            "title": r["title"],
+            "subtitle": r["subtitle"],
+            "sections": [{"title": "", "html": lead}] + [
+                {"title": s["title"], "html": recipe_blocks_html(s["blocks"])}
+                for s in r["sections"]
+            ],
+        }
+    return pages
+
+
 def read_tsv_column(path: Path, column: str) -> list[str]:
     """Read a single column out of a TSV, stripping blanks. Returns [] if the
     file doesn't exist — pages without a TSV yet get an empty list."""
@@ -815,6 +863,12 @@ def build(src_dir: Path) -> dict:
     # Buffs n Brew pages (/bnb/buffs-n-brew/<slug>/) - written guides (Kat 14 Nov 2026).
     about["place-an-order"] = PLACE_AN_ORDER
     about["about-faq"] = ABOUT_FAQ
+
+    # Real Life Recipes - one written guide per recipe (22 Dec 2026).
+    for slug, page in load_recipes(src_dir / "recipes.json").items():
+        if slug in about:
+            raise ValueError(f"recipes.json: slug {slug!r} is already used")
+        about[slug] = page
 
     # Other /about/ pages — placeholder until content is added.
     # Each is keyed by URL slug; the JS module dispatches by slug.

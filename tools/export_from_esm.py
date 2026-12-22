@@ -53,6 +53,9 @@ straight from the game files, so these no longer need xEdit:
             the XP a collectable gives when picked up; no .pas)
     LVLI    LVLI_Export_<Month>_<Year>_LVLI_List/_Entries/_Refs/_Math.tsv  (ExportLVLIToCSV.pas;
             _Math carries EntryChanceNoneCurveTable, the per-entry LVOT rng76 reads)
+    QUSTEV  QUST2_Export_<Month>_<Year>_EventRules.tsv  (event timers, objective
+            countdowns, designer stage notes, start conditions - event guides)
+    LVLOCNT LVLOCNT_Export_<Month>_<Year>.tsv  (counts of old-format leveled list entries)
     QUST2   QUST2_Export_<Month>_<Year>_Quests/_Stages/_Objectives/_Aliases/_ItemAliases
             (the other five files of ExportQUST2ToTSV.pas)
     ALLYDLG ALLYDLG_Export_<Month>_<Year>_Quests/_Topics/_Lines/_Scenes
@@ -4620,6 +4623,82 @@ def exp_qust2_rq(esm):
     return {"_RewardQuests": out}
 
 
+# ------------------------------------------------------------- QUST2 _EventRules --
+def exp_qust_events(esm):
+    """Event rules the other QUST2 files don't carry, for quests whose name
+    starts with an event prefix (Event: / Activity: / ...):
+        Timer      QTLM  the event timer (Value = seconds)
+        ObjTimer   QOTM  an objective's own countdown (Index = objective,
+                         Value = seconds, SetsStage = SNAM, the stage it sets)
+        StageNote  NAM2  the designer's own name for a stage (Index = stage)
+        Start      CTDA  what has to be true for the event to start
+    Read by src/build_event_guides_json.py (the step-by-step event guides;
+    Duchess, 22 Dec 2026)."""
+    out = ["QuestFormID\tQuestEDID\tQuestName\tKind\tIndex\tText\tGlobFormID\tGlobEDID\tValue\tSetsStage"]
+
+    def glob(raw):
+        fid = _u32(raw) or 0
+        g = esm.get(fid) if fid and esm.exists(fid) else None
+        f = g.first("FLTV") if g else None
+        if not g or not f or len(f) < 4:
+            return None
+        return "%08X\t%s\t%g" % (fid, cc(g.edid), struct.unpack_from("<f", f)[0])
+
+    for r in R.xedit_order(esm, "QUST"):
+        full = esm.lstring(r.first("FULL"))
+        if not any(full.startswith(p) for p, _k in _Q2_PREFIXES):
+            continue
+        head = "%08X\t%s\t%s" % (r.fid, cc(r.edid), cc(full))
+        tree = _qust_tree(r)
+        for k, v in tree["head"]:
+            if k == "QTLM":
+                g = glob(v)
+                if g:
+                    out.append("%s\tTimer\t\t\t%s\t" % (head, g))
+        ctx = C.Ctx(esm, r)
+        for i, (v, c1, c2) in enumerate(C.conditions(r, ("INDX", "QOBJ", "ANAM"))):
+            out.append("%s\tStart\t%d\t%s\t\t\t\t" % (head, i, cc(C.pas_cond(ctx, v, c1, c2, clean=cc))))
+        for st in tree["stages"]:
+            idx = struct.unpack_from("<H", st["INDX"])[0]
+            seen = set()
+            for lg in st["logs"]:
+                for k, v in lg["subs"]:
+                    t = cc(_str(v)).strip() if k == "NAM2" else ""
+                    if t and t not in seen:
+                        seen.add(t)
+                        out.append("%s\tStageNote\t%d\t%s\t\t\t\t" % (head, idx, t))
+        for ob in tree["objs"]:
+            idx = struct.unpack_from("<H", ob["QOBJ"])[0]
+            g, stage = None, ""
+            for k, v in ob["subs"]:
+                if k == "QOTM":
+                    g = glob(v)
+                elif k == "SNAM" and len(v) >= 2:
+                    n = struct.unpack_from("<H", v)[0]
+                    stage = "" if n == 0xFFFF else str(n)
+            if g:
+                out.append("%s\tObjTimer\t%d\t\t%s\t%s" % (head, idx, g, stage))
+    return {"_EventRules": out}
+
+
+# ------------------------------------------------------------- LVLO legacy counts --
+def exp_lvlocnt(esm):
+    """Old-format leveled list entries: a 12-byte LVLO (u16 level, u16, u32
+    reference, u16 count, u16) carries its own level and count and has no LVIV,
+    so LVLI_Export _Entries shows a blank quantity (LL_Aluminum_Scrap_1_3 really
+    holds 1 / 2 / 3). One row per such entry, in list order.
+    Read by src/build_event_guides_json.py (boss inventories; Duchess, 22 Dec 2026)."""
+    out = ["LVLI_FormID\tLVLI_EDID\tRef_FormID\tRef_EDID\tLevel\tCount"]
+    for r in R.xedit_order(esm, "LVLI"):
+        for v in r.all("LVLO"):
+            if len(v) != 12:
+                continue
+            lvl, _a, ref, cnt, _b = struct.unpack("<HHIHH", v)
+            if ref and esm.exists(ref):
+                out.append("%08X\t%s\t%08X\t%s\t%d\t%d" % (r.fid, cc(r.edid), ref, cc(esm.edid_of(ref)), lvl, cnt))
+    return out
+
+
 # ------------------------------------------------------------- NPCDLG --
 def exp_npcdlg(esm):
     """NPC Lore & Dialogue pages: full dialogue + scene menus for the quests in
@@ -6290,7 +6369,9 @@ EXPORTS = {
     "REFRLVLI": (["LVLI"], "REFRLVLI_Placements", exp_refrlvli),
     "QUST2RQ": (["QUST"], "QUST2_Export", exp_qust2_rq),
     "QUSTSP": (["QUST", "GLOB"], "QUST2_Export", exp_qust_sp),
+    "QUSTEV": (["QUST", "GLOB"], "QUST2_Export", exp_qust_events),
     "MISCSP": (["MISC", "GLOB"], "MISCSP_Export", exp_misc_sp),
+    "LVLOCNT": (["LVLI"], "LVLOCNT_Export", exp_lvlocnt),
     "LVLI": (["LVLI", "GLOB"], "LVLI_Export", exp_lvli),
     "QUST2": (["QUST"], "QUST2_Export", exp_qust2),
     "ALLYDLG": (["QUST"], "ALLYDLG_Export", exp_allydlg),

@@ -1,0 +1,179 @@
+{
+  "quest": "0065E071",
+  "category": "public-events",
+  "crasherPronoun": "It",
+  "crasherWhen": "the town is safe",
+  "boss": {
+    "npc": "E09D_EncSentryBot",
+    "alias": "Wave_Sentry",
+    "noun": "robot",
+    "extra": [
+      [
+        "Event buff",
+        "+{spell:E09D_AbDamageResist:0} Damage, Energy, Fire, Cryo and Poison Resistance, and +{spell:E09D_AbDamageResist:5}% damage during the event"
+      ]
+    ]
+  },
+  "lateStage": null,
+  "intro": [
+    "Most Wanted is a Wild West show at Nuka-World on Tour in the Ash Heap. You play the outlaws: rob the cutouts and safes, load the Buckaroos into the Getaway Wagon, then keep the wagon in one piece until the show ends. The Sheriff Bot turns up at high noon."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss}"
+    ],
+    [
+      "Time limit",
+      "{obj:30} to rob the town, then {obj:80} to defend"
+    ],
+    [
+      "Buckaroos needed",
+      "{num:ScoreTarget} in the Getaway Wagon"
+    ],
+    [
+      "Late joining",
+      "Open the whole event"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the town"
+    ],
+    [
+      "The event fails if",
+      "The Getaway Wagon is destroyed"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Talk to Gunther",
+      "objectives": [
+        10
+      ],
+      "body": [
+        "Gunther sits under the small shelter outside the Wild West Showdown at Nuka-World on Tour. Speak to him and choose to start the event. If nobody does within {obj:10}, the event ends."
+      ],
+      "images": [
+        [
+          "step-1-gunther.avif",
+          "Gunther, outside the Wild West Showdown."
+        ]
+      ]
+    },
+    {
+      "title": "Get Into Town",
+      "objectives": [
+        20
+      ],
+      "body": [
+        "You have {obj:20} to walk into the town before the robbery starts. Use it to find the Getaway Wagon in the main street, because everything you steal has to go there."
+      ],
+      "images": [
+        [
+          "step-2-getaway-wagon.avif",
+          "The Getaway Wagon in the main street."
+        ]
+      ]
+    },
+    {
+      "title": "Rob the Town",
+      "objectives": [
+        30,
+        40
+      ],
+      "body": [
+        "Take Buckaroos from the townsfolk cutouts and the safes, then deposit them in the Getaway Wagon. Only what is in the wagon counts. The team needs {num:ScoreTarget} within {obj:30}, and the event moves on as soon as you reach it.",
+        {
+          "list": [
+            "**Townsfolk cutouts:** {worth:E09D_LocRef_Dollars_05} Buckaroos each, {spots:E09D_LocRef_Dollars_05} around town",
+            "**Small safes:** {worth:E09D_LocRef_Dollars_10} each, {spots:E09D_LocRef_Dollars_10} around town",
+            "**Medium safes:** {worth:E09D_LocRef_Dollars_15} each, {spots:E09D_LocRef_Dollars_15} around town",
+            "**Large floor safes:** {worth:E09D_LocRef_Dollars_20} each, {spots:E09D_LocRef_Dollars_20} around town",
+            "**Bottle and Cappy:** {note:240} each",
+            "**Gold Varmint:** {note:190} for destroying one"
+          ]
+        },
+        "Cutouts and safes fill up again after a short wait, so you can go back to them.",
+        "About a minute in, Gunther announces that a pair of desperadoes are hiding in town. That is Bottle and Cappy, two small cutouts that giggle when you are close. Pick them up and take them to the wagon. Our [Bottle and Cappy Locations](/df/public-events/most-wanted/bottle-and-cappy-locations/) page shows every place they can be.",
+        "The Gold Varmint runs around town at the same time and ignores you. It is tough, so shoot it together. Its Buckaroos go straight onto the score.",
+        "The lawmen robots try to stop you the whole time:",
+        {
+          "enemies": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "images": [
+        [
+          "step-3-cutout-and-safe.avif",
+          "A wall safe and a townsfolk cutout."
+        ],
+        [
+          "step-3-gold-varmint.avif",
+          "The Gold Varmint."
+        ]
+      ]
+    },
+    {
+      "title": "Defend the Getaway Wagon",
+      "objectives": [
+        80
+      ],
+      "body": [
+        "Once the score is met, the safes and cutouts shut off and the robots go for the wagon. Stay close to it and hold them off for {obj:80}. Gunther calls out when the wagon is down to 75%, 50% and 25%.",
+        {
+          "enemies": [
+            6,
+            7,
+            8
+          ]
+        },
+        "Then the bell tolls for high noon. The mine doors open, there is an explosion, and the Sheriff Bot comes out. Destroy it and the event finishes early. If you can't, keeping the wagon alive until the timer ends works too."
+      ],
+      "images": [
+        [
+          "step-4-defend-the-wagon.avif",
+          "Depositing Buckaroos in the Getaway Wagon."
+        ],
+        [
+          "step-4-sheriff-bot.avif",
+          "The Sheriff Bot at high noon."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The event completes when the Sheriff Bot is destroyed or the timer ends with the wagon still standing, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-5-reward.avif",
+          "The Wild West Showdown after the event."
+        ]
+      ]
+    },
+    {
+      "tag": "If it goes wrong",
+      "title": "When the Score Falls Short",
+      "body": [
+        "If the wagon holds fewer than {num:ScoreTarget} Buckaroos when the {obj:30} are up, the event fails and there is no defence round. Deposit often, and don't hold a big haul until the last seconds: robots hitting you can interrupt the deposit."
+      ],
+      "images": [
+        [
+          "if-it-goes-wrong-score.avif",
+          "The Buckaroo score in the objective list."
+        ]
+      ]
+    }
+  ],
+  "checked": "c30d4ac017eb"
+}

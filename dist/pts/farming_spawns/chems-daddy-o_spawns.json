@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 244,
   "source_totals": {
-   "direct": 17,
+   "direct": 16,
    "vendor": 5
   },
   "unresolved": {}
@@ -348,7 +348,7 @@
      "name": "DaddyO: Fortify Intelligence",
      "display": "+3 DaddyO: Fortify Intelligence",
      "duration": "10 min",
-     "label": "DaddyO: Fortify Intelligence",
+     "label": "Intelligence",
      "value": 3.0,
      "unit": "flat",
      "scales": true,
@@ -359,7 +359,7 @@
      "name": "DaddyO: Fortify Perception",
      "display": "+3 DaddyO: Fortify Perception",
      "duration": "10 min",
-     "label": "DaddyO: Fortify Perception",
+     "label": "Perception",
      "value": 3.0,
      "unit": "flat",
      "scales": true,
@@ -370,7 +370,7 @@
      "name": "DaddyO: Reduce Charisma",
      "display": "+2 DaddyO: Reduce Charisma",
      "duration": "10 min",
-     "label": "DaddyO: Reduce Charisma",
+     "label": "Reduce Charisma",
      "value": 2.0,
      "unit": "flat",
      "scales": true,
@@ -390,20 +390,20 @@
     },
     {
      "name": "Chance Addiction DaddyO",
-     "display": "35% chance to catch a disease",
+     "display": "35% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 35.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+720 GHL_SURV_Chem_Effect",
+     "display": "+720 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 720.0,
      "unit": "flat",
      "scales": true,
@@ -1968,9 +1968,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -2007,7 +2007,6 @@
       "7387F5",
       "738872",
       "738ECC",
-      "7390AB",
       "7393B7",
       "7393FC"
      ],
@@ -2019,18 +2018,6 @@
       {
        "label": "",
        "ref": "66577B",
-       "source_type": "direct",
-       "coords": [
-        2624.1,
-        9814.9
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7390AB",
        "source_type": "direct",
        "coords": [
         2624.1,
@@ -2355,12 +2342,10 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "45D7C8",
-       "47D13F",
-       "619ED1",
-       "61A774"
+       "47D13F"
       ]
      },
      {
@@ -2411,12 +2396,10 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "550290",
-       "5506DF",
-       "6737C3",
-       "673BF1"
+       "5506DF"
       ]
      },
      {
@@ -2577,16 +2560,12 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "31E592",
        "31E593",
        "31E594",
-       "31E595",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "31E595"
       ]
      },
      {
@@ -2900,7 +2879,7 @@
       ]
      }
     ],
-    "placements": 178
+    "placements": 170
    },
    {
     "region": "Toxic Valley",
@@ -3842,14 +3821,11 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "3652BE",
        "3665A4",
-       "3665AC",
-       "610F3F",
-       "610F62",
-       "610F66"
+       "3665AC"
       ]
      },
      {
@@ -3896,7 +3872,7 @@
       ]
      }
     ],
-    "placements": 127
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -4311,16 +4287,12 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
@@ -4337,7 +4309,7 @@
       ]
      }
     ],
-    "placements": 15
+    "placements": 11
    },
    {
     "region": "The Pitt",
@@ -4359,18 +4331,13 @@
      },
      {
       "name": "The Foundry",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -4402,11 +4369,11 @@
       ]
      }
     ],
-    "placements": 35
+    "placements": 30
    }
   ],
   "total_markers": 248,
-  "total": 809,
+  "total": 789,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/daddy-o/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/daddy-o/",
@@ -5214,5 +5181,33 @@
    }
   ]
  },
- "total": 22
+ "total": 18,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Neapolitan Casino (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/atlantic-city-the-neapolitan-casino-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault 79 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/savage-divide-vault-79-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

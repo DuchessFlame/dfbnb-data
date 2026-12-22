@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 338,
   "source_totals": {
-   "direct": 84,
+   "direct": 79,
    "vendor": 9
   },
   "unresolved": {}
@@ -611,20 +611,20 @@
     },
     {
      "name": "Chance Addiction Buffout",
-     "display": "25% chance to catch a disease",
+     "display": "25% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 25.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+720 GHL_SURV_Chem_Effect",
+     "display": "+720 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 720.0,
      "unit": "flat",
      "scales": true,
@@ -2577,9 +2577,9 @@
     },
     {
      "marker": "Morgantown High School",
-     "count": 6,
+     "count": 3,
      "sources": {
-      "direct": 6
+      "direct": 3
      },
      "image_top": "",
      "directions": "",
@@ -2695,8 +2695,6 @@
       "675C7A",
       "675CDA",
       "675D06",
-      "675D0C",
-      "675D0F",
       "675D75",
       "675E5A",
       "675E5B",
@@ -2769,7 +2767,6 @@
       "676F25",
       "67704F",
       "677098",
-      "67709A",
       "677AD5",
       "6D959B"
      ],
@@ -2805,42 +2802,6 @@
       {
        "label": "",
        "ref": "2C3D9A",
-       "source_type": "direct",
-       "coords": [
-        2123.6,
-        -3425.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "675D0C",
-       "source_type": "direct",
-       "coords": [
-        542.6,
-        -4032.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "675D0F",
-       "source_type": "direct",
-       "coords": [
-        545.5,
-        -4034.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "67709A",
        "source_type": "direct",
        "coords": [
         2123.6,
@@ -6876,9 +6837,9 @@
    "locations": [
     {
      "marker": "Community Center",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -6982,7 +6943,6 @@
       "77C256",
       "77C41C",
       "77C6AE",
-      "77C6C1",
       "77C6CC",
       "77C6D7"
      ],
@@ -6994,18 +6954,6 @@
       {
        "label": "",
        "ref": "755F62",
-       "source_type": "direct",
-       "coords": [
-        1527.5,
-        1384.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "77C6C1",
        "source_type": "direct",
        "coords": [
         1527.5,
@@ -7168,9 +7116,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -7276,7 +7224,6 @@
       "738D09",
       "738EB1",
       "738ECC",
-      "7390A9",
       "7394C6"
      ],
      "coords": [
@@ -7287,18 +7234,6 @@
       {
        "label": "",
        "ref": "66577D",
-       "source_type": "direct",
-       "coords": [
-        2617.7,
-        9835.1
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7390A9",
        "source_type": "direct",
        "coords": [
         2617.7,
@@ -7686,18 +7621,13 @@
      },
      {
       "name": "Garrahan Mining HQ",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "33FC3F",
        "33FC42",
        "34237A",
        "3AE113",
-       "3AE129",
-       "66FCC8",
-       "66FD81",
-       "66FD82",
-       "671AA4",
-       "671AB5"
+       "3AE129"
       ]
      },
      {
@@ -7892,7 +7822,7 @@
       ]
      }
     ],
-    "placements": 120
+    "placements": 115
    },
    {
     "region": "Forest",
@@ -7918,16 +7848,12 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "45D7C8",
        "45F503",
        "45F522",
-       "47D13F",
-       "619ED1",
-       "61A774",
-       "61A9A1",
-       "61A9B6"
+       "47D13F"
       ]
      },
      {
@@ -7983,14 +7909,11 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "550290",
        "5506DF",
-       "551CB0",
-       "672216",
-       "6737C3",
-       "673BF1"
+       "551CB0"
       ]
      },
      {
@@ -8199,7 +8122,7 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 14,
+      "placements": 7,
       "refs": [
        "31E592",
        "31E593",
@@ -8207,14 +8130,7 @@
        "31E595",
        "3B4227",
        "3B4228",
-       "3B422C",
-       "676DFB",
-       "676DFF",
-       "676E00",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "3B422C"
       ]
      },
      {
@@ -8561,7 +8477,7 @@
       ]
      }
     ],
-    "placements": 255
+    "placements": 241
    },
    {
     "region": "Toxic Valley",
@@ -9255,17 +9171,14 @@
      },
      {
       "name": "Uncanny Caverns",
-      "placements": 9,
+      "placements": 6,
       "refs": [
        "336BB0",
        "336BCF",
        "336BD1",
        "336BDC",
        "369717",
-       "369718",
-       "615043",
-       "615056",
-       "615057"
+       "369718"
       ]
      },
      {
@@ -9358,7 +9271,7 @@
       ]
      }
     ],
-    "placements": 254
+    "placements": 251
    },
    {
     "region": "Skyline Valley",
@@ -9715,7 +9628,7 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 26,
+      "placements": 13,
       "refs": [
        "3652AC",
        "3652AF",
@@ -9729,20 +9642,7 @@
        "3665A4",
        "3665AC",
        "3665B6",
-       "3BE703",
-       "610F31",
-       "610F37",
-       "610F3F",
-       "610F49",
-       "610F4C",
-       "610F5E",
-       "610F62",
-       "610F66",
-       "610F6E",
-       "610F77",
-       "610F78",
-       "610F83",
-       "6111F3"
+       "3BE703"
       ]
      },
      {
@@ -9801,7 +9701,7 @@
       ]
      }
     ],
-    "placements": 179
+    "placements": 166
    },
    {
     "region": "The Mire",
@@ -10278,24 +10178,19 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
       "name": "Community Center",
-      "placements": 2,
+      "placements": 1,
       "refs": [
-       "755F47",
-       "77C6D8"
+       "755F47"
       ]
      },
      {
@@ -10321,7 +10216,7 @@
       ]
      }
     ],
-    "placements": 20
+    "placements": 15
    },
    {
     "region": "The Pitt",
@@ -10343,20 +10238,14 @@
      },
      {
       "name": "The Foundry",
-      "placements": 12,
+      "placements": 6,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "655CE7",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738662",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -10388,11 +10277,11 @@
       ]
      }
     ],
-    "placements": 37
+    "placements": 31
    }
   ],
   "total_markers": 280,
-  "total": 1116,
+  "total": 1070,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/buffout/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/buffout/",
@@ -10452,5 +10341,138 @@
    }
   ]
  },
- "total": 93
+ "total": 53,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "AVR Medical Center (Ash Heap)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/ash-heap-avr-medical-center-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Community Center (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/atlantic-city-community-center-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Eastern Regional Penitentiary (Toxic Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/toxic-valley-eastern-regional-penitentiary-cell-map.jpg",
+   "desc": "4 spawns inside"
+  },
+  {
+   "name": "Gauley Mine (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/forest-gauley-mine-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "High Knob Fire Tower (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/skyline-valley-high-knob-fire-tower-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Lucky Hole Mine (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/savage-divide-lucky-hole-mine-cell-map.jpg",
+   "desc": "4 spawns inside"
+  },
+  {
+   "name": "Missile Silo Alpha (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/savage-divide-missile-silo-alpha-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Missile Silo Bravo (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/savage-divide-missile-silo-bravo-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Missile Silo Charlie (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/cranberry-bog-missile-silo-charlie-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Monongah Mine (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/savage-divide-monongah-mine-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Morgantown High School (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/forest-morgantown-high-school-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Shenandoah Visitor Center (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/skyline-valley-shenandoah-visitor-center-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Surly's Shack (Toxic Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/toxic-valley-surly-s-shack-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Burrows (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/the-mire-the-burrows-cell-map.jpg",
+   "desc": "5 spawns inside"
+  },
+  {
+   "name": "The Deep (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/forest-the-deep-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Neapolitan Casino (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/atlantic-city-the-neapolitan-casino-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "The Pitt - Trench (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/the-pitt-the-pitt-trench-cell-map.jpg",
+   "desc": "9 spawns inside"
+  },
+  {
+   "name": "Vault 63 Entrance (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/skyline-valley-vault-63-entrance-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault 63 Organics Sector (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/skyline-valley-vault-63-organics-sector-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault 79 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/savage-divide-vault-79-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Vault 94 (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/the-mire-vault-94-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Vault 96 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/savage-divide-vault-96-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Watoga Civic Center (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/cranberry-bog-watoga-civic-center-cell-map.jpg",
+   "desc": "5 spawns inside"
+  },
+  {
+   "name": "Watoga Raider Arena (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/buffout/cranberry-bog-watoga-raider-arena-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 324,
   "source_totals": {
-   "direct": 20,
+   "direct": 19,
    "quest-reward": 35,
    "vendor": 9
   },
@@ -569,9 +569,9 @@
    "effects": [
     {
      "name": "Detect Life: Apply Client Effect",
-     "display": "+1 Detect Life: Apply Client Effect",
+     "display": "+1 Detect Life",
      "duration": "5 min",
-     "label": "Detect Life: Apply Client Effect",
+     "label": "Detect Life",
      "value": 1.0,
      "unit": "flat",
      "scales": true,
@@ -602,20 +602,20 @@
     },
     {
      "name": "Chance Addiction Mentats",
-     "display": "25% chance to catch a disease",
+     "display": "25% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 25.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+240 GHL_SURV_Chem_Effect",
+     "display": "+240 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 240.0,
      "unit": "flat",
      "scales": true,
@@ -694,9 +694,9 @@
      "effects": [
       {
        "name": "Detect Life: Apply Client Effect",
-       "display": "+1 Detect Life: Apply Client Effect",
+       "display": "+1 Detect Life",
        "duration": "5 min",
-       "label": "Detect Life: Apply Client Effect",
+       "label": "Detect Life",
        "value": 1.0,
        "unit": "flat",
        "scales": true,
@@ -727,20 +727,20 @@
       },
       {
        "name": "Chance Addiction Mentats",
-       "display": "25% chance to catch a disease",
+       "display": "25% chance of addiction",
        "duration": null,
-       "label": "Disease Chance",
+       "label": "Addiction Chance",
        "value": 25.0,
        "unit": "percent",
        "scales": false,
-       "zeroed": true,
+       "zeroed": false,
        "sign": false
       },
       {
        "name": "GHL_SURV_Chem_Effect",
-       "display": "+240 GHL_SURV_Chem_Effect",
+       "display": "+240 Feral Meter (ghouls)",
        "duration": null,
-       "label": "GHL_SURV_Chem_Effect",
+       "label": "Feral Meter (ghouls)",
        "value": 240.0,
        "unit": "flat",
        "scales": true,
@@ -1009,7 +1009,13 @@
  ],
  "additional_expands": null,
  "info_notes": null,
- "gallery": null,
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/berry-mentats-recipe-card-credit-duchessflame.avif",
+   "caption": "Berry Mentats recipe card",
+   "credit": "Image credit: DuchessFlame"
+  }
+ ],
  "random_encounters": null,
  "events_activities": [
   {
@@ -5037,9 +5043,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -5135,7 +5141,6 @@
       "738419",
       "738441",
       "7385D1",
-      "7385EC",
       "73860E",
       "738615",
       "73868B",
@@ -5166,18 +5171,6 @@
       {
        "label": "",
        "ref": "6558D1",
-       "source_type": "direct",
-       "coords": [
-        4912.6,
-        8126.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7385EC",
        "source_type": "direct",
        "coords": [
         4912.6,
@@ -5346,18 +5339,13 @@
      },
      {
       "name": "Garrahan Mining HQ",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "33FC3F",
        "33FC42",
        "34237A",
        "3AE113",
-       "3AE129",
-       "66FCC8",
-       "66FD81",
-       "66FD82",
-       "671AA4",
-       "671AB5"
+       "3AE129"
       ]
      },
      {
@@ -5552,7 +5540,7 @@
       ]
      }
     ],
-    "placements": 120
+    "placements": 115
    },
    {
     "region": "Forest",
@@ -5578,16 +5566,12 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "45D7C8",
        "45F503",
        "45F522",
-       "47D13F",
-       "619ED1",
-       "61A774",
-       "61A9A1",
-       "61A9B6"
+       "47D13F"
       ]
      },
      {
@@ -5643,14 +5627,11 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "550290",
        "5506DF",
-       "551CB0",
-       "672216",
-       "6737C3",
-       "673BF1"
+       "551CB0"
       ]
      },
      {
@@ -5859,7 +5840,7 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 14,
+      "placements": 7,
       "refs": [
        "31E592",
        "31E593",
@@ -5867,14 +5848,7 @@
        "31E595",
        "3B4227",
        "3B4228",
-       "3B422C",
-       "676DFB",
-       "676DFF",
-       "676E00",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "3B422C"
       ]
      },
      {
@@ -6221,7 +6195,7 @@
       ]
      }
     ],
-    "placements": 255
+    "placements": 241
    },
    {
     "region": "Toxic Valley",
@@ -6915,17 +6889,14 @@
      },
      {
       "name": "Uncanny Caverns",
-      "placements": 9,
+      "placements": 6,
       "refs": [
        "336BB0",
        "336BCF",
        "336BD1",
        "336BDC",
        "369717",
-       "369718",
-       "615043",
-       "615056",
-       "615057"
+       "369718"
       ]
      },
      {
@@ -7018,7 +6989,7 @@
       ]
      }
     ],
-    "placements": 254
+    "placements": 251
    },
    {
     "region": "Skyline Valley",
@@ -7375,7 +7346,7 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 26,
+      "placements": 13,
       "refs": [
        "3652AC",
        "3652AF",
@@ -7389,20 +7360,7 @@
        "3665A4",
        "3665AC",
        "3665B6",
-       "3BE703",
-       "610F31",
-       "610F37",
-       "610F3F",
-       "610F49",
-       "610F4C",
-       "610F5E",
-       "610F62",
-       "610F66",
-       "610F6E",
-       "610F77",
-       "610F78",
-       "610F83",
-       "6111F3"
+       "3BE703"
       ]
      },
      {
@@ -7461,7 +7419,7 @@
       ]
      }
     ],
-    "placements": 179
+    "placements": 166
    },
    {
     "region": "The Mire",
@@ -7938,24 +7896,19 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
       "name": "Community Center",
-      "placements": 2,
+      "placements": 1,
       "refs": [
-       "755F47",
-       "77C6D8"
+       "755F47"
       ]
      },
      {
@@ -7981,7 +7934,7 @@
       ]
      }
     ],
-    "placements": 20
+    "placements": 15
    },
    {
     "region": "The Pitt",
@@ -8003,20 +7956,14 @@
      },
      {
       "name": "The Foundry",
-      "placements": 12,
+      "placements": 6,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "655CE7",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738662",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -8048,11 +7995,11 @@
       ]
      }
     ],
-    "placements": 37
+    "placements": 31
    }
   ],
   "total_markers": 280,
-  "total": 1116,
+  "total": 1070,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/",
@@ -8860,5 +8807,63 @@
    }
   ]
  },
- "total": 64
+ "total": 51,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Dark Hollow Manor (Vault 63 > Atrium Upper Level) (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/skyline-valley-dark-hollow-manor-vault-63-atrium-upper-level-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Emmett Mountain Disposal Site (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/savage-divide-emmett-mountain-disposal-site-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Emmett Mountain Disposal Site (Savage Divide) - map 2",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/savage-divide-emmett-mountain-disposal-site-2-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "2 spawns inside"
+  },
+  {
+   "name": "Mezzanine Level (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/savage-divide-mezzanine-level-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Missile Silo Alpha (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/savage-divide-missile-silo-alpha-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Missile Silo Bravo (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/savage-divide-missile-silo-bravo-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Missile Silo Charlie (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/cranberry-bog-missile-silo-charlie-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Whitespring Mall (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/berry-mentats/savage-divide-whitespring-mall-cell-map.jpg",
+   "desc": "5 spawns inside"
+  }
+ ]
 }

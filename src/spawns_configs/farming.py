@@ -192,6 +192,42 @@ def _attach_breakdowns(cfg, tbls, seen, regions_out):
                     sp["note"] = nest_note
 
 
+AUTHORED_PATH = os.path.join(REPO, "data", "junk_spawns", "authored.json")
+
+
+def _apply_authored(slug, regions_out):
+    """Marker directions / photos from data/junk_spawns/authored.json, for a slot the
+    previous build did not already fill. {slug: {marker: {image_top, directions, image_bottom}}}"""
+    try:
+        with open(AUTHORED_PATH, encoding="utf-8") as fh:
+            table = json.load(fh).get(slug) or {}
+    except FileNotFoundError:
+        return
+    left = set(table)
+    for reg in regions_out:
+        for loc in reg["locations"]:
+            slots = table.get(loc["marker"])
+            if not slots:
+                continue
+            left.discard(loc["marker"])
+            for k, v in slots.items():
+                if v and not loc.get(k):
+                    loc[k] = v
+    if left:
+        print(f"  [WARN] {slug}: authored markers not on the page: {sorted(left)}")
+
+
+def _counts_by_item(cfg, tbls, seen):
+    """[{count, label}] per item of a multi-item set, fixed spawns only."""
+    _world, static_item = _origin_maps(cfg, tbls)
+    n = {}
+    for inst, v in seen.items():
+        if v[4] == "direct" and v[2] in ALL_REGIONS and inst in static_item:
+            n[static_item[inst]] = n.get(static_item[inst], 0) + 1
+    return [{"count": n[r["full"]], "label": r["full"] + ("" if n[r["full"]] == 1 else "s")}
+            for r in cfg["items"] if n.get(r["full"])]
+
+
 def _farming_tips(cfg, channel):
     """cfg["farming_tips"] with a `perk_cards` block resolved from game data.
 
@@ -259,6 +295,11 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
                                extra_world_bases=cfg.get("extra_world_bases"),
                                placed_sigs=esources.PLACED_SIGS_FLORA,
                                place_item_bases=cfg.get("place_item_bases", False))
+    if cfg.get("fixed_only"):
+        # Junk items: a beer bottle can roll in thousands of containers and bodies.
+        # Those are the Containers / Creatures rate lists; only the direct and chance
+        # points are places, so nothing else is resolved (or cached).
+        src["placed_bases"] = {}
     seen, lists_n = ebuild.resolve_placements(src, geo, cur, cache, db_ok)
     _drop_excluded(cfg, tbls, seen)
     # Marker + per-spawn order follow the written guide's walking route where
@@ -269,7 +310,15 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
         seen, ALL_REGIONS, keep, route=route)
     # Shared-loot-pool points held back by group_regions — names only (see group_chance).
     chance_spawns = ebuild.group_chance(seen, ALL_REGIONS)
+    _apply_authored(cfg["slug"], regions_out)
     _attach_breakdowns(cfg, tbls, seen, regions_out)
+    if cfg.get("junk"):
+        # Several items on one page: keep each item's slots together, in number order.
+        for reg in regions_out:
+            for loc in reg["locations"]:
+                loc["spawns"].sort(key=lambda s: (s["label"].rpartition(" #")[0] or s["label"],
+                                                  int(s["label"].rpartition(" #")[2])
+                                                  if " #" in s["label"] else 0))
 
     # Marker renames (display-only) — applied after breakdowns, which key on the
     # original Mappalachia marker name via `seen`. Re-sort each region so the
@@ -279,7 +328,8 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
             for loc in reg["locations"]:
                 if loc["marker"] in renames:
                     loc["marker"] = renames[loc["marker"]]
-            reg["locations"].sort(key=lambda l: l["marker"].lower())
+            if not route["markers"].get(reg["region"]):      # a walked route keeps its order
+                reg["locations"].sort(key=lambda l: l["marker"].lower())
 
     # Events & Activities — event/activity reward ROOTS in the closure (§9k):
     # keyword pass + QUEST reward registry, with nested loot-bag sub-lists
@@ -317,9 +367,14 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
     # Per-page display knobs (Sugar Bombs): which source types are fixed spawns,
     # and region page as pinned root. (Walking-route order lives in
     # data/spawn_route_order.tsv.)
-    for k in ("fixed_sources", "region_root"):
+    for k in ("fixed_sources", "region_root", "maps_expand"):
         if cfg.get(k):
             doc[k] = cfg[k]
+    if cfg.get("count_by_item"):
+        doc["fixed_counts"] = _counts_by_item(cfg, tbls, seen)
+    if cfg.get("compact_dense") and placements > ebuild.DENSE_PAGE:
+        # Over 250 spawns: one photo / directions slot per location, not per spawn.
+        ebuild.compact_spawns(regions_out)
     # Region-map link fields (map_base / map_ext / map_regions / full_map). They are
     # set in the item's config, or stamped later by add_spawn_map_base.py. Either way
     # a rebuild must carry them over — they used to be dropped here on every patch
@@ -329,7 +384,7 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
         prev_top = json.load(open(path, encoding="utf-8"))
     except Exception:
         pass
-    for k in ("map_base", "map_ext", "map_regions", "full_map"):
+    for k in ("map_base", "map_ext", "map_regions", "full_map", "interior_maps"):
         v = cfg.get(k, prev_top.get(k))
         if v:
             doc[k] = v
@@ -416,7 +471,7 @@ def main(argv=None):
             # them off this list is what wiped all 22 NPC spawn page docs.
             meat_docs += [n for n in os.listdir(os.path.normpath(dist_dir))
                           if n.endswith("_spawns.json")
-                          and n.startswith(("npc-", "cryptid-"))]
+                          and n.startswith(("npc-", "cryptid-", "nuka-", "insect-"))]
         prune_outputs(os.path.normpath(dist_dir),
                       [c["slug"] + "_spawns" for c in ALL_SETS],
                       tag="[farming_spawns]", also_keep=tuple(meat_docs))

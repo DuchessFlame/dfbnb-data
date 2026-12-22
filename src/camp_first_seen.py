@@ -8,6 +8,12 @@ holds its ENTM / COBJ record: the Legacy ESM Archive Steam builds (2020-04 ..
 older month is "first seen by" that build, not the exact patch. The page shows the NEW pill for 31 days
 after the 1st of the "added" month, same rule as the pennant / plan pages.
 
+An item's OWN store record (ENTM) decides whenever it has one. A recipe (COBJ)
+is only used when it has none, because one recipe is often shared by several
+skins: the Season 27 Vault-Tec Plasma Core Recharger uses the Season 19
+recharger's recipe (22 Dec 2026). Producers with neither fall back to their
+resource record (RESO, monthly exports only).
+
 stamp(items, dist_dir) runs from camp_plan_routes.enrich(), which every CAMP
 builder calls just before it writes its page.
 """
@@ -35,7 +41,8 @@ def _index(tsv_dir):
     if tsv_dir in _CACHE:
         return _CACHE[tsv_dir]
     first, by_cnam, oldest = {}, {}, {}
-    for typ, pat in (("ENTM", "ENTM_Export_*.tsv"), ("COBJ", "COBJ_Export_*.tsv")):
+    for typ, pat in (("ENTM", "ENTM_Export_*.tsv"), ("COBJ", "COBJ_Export_*.tsv"),
+                     ("RESO", "RESO_Export_*.tsv")):
         files = []
         for p in glob.glob(os.path.join(tsv_dir, pat)):
             mo = _month(p)
@@ -70,7 +77,7 @@ def _index(tsv_dir):
                 if k.startswith("#"):
                     if k == "# oldest" and ym[:4].isdigit():
                         lo = int(ym[:4]) * 12 + int(ym[5:7]) - 1
-                        oldest = {t: lo for t in ("ENTM", "COBJ")}
+                        oldest.update({t: lo for t in ("ENTM", "COBJ")})
                     continue
                 if not ym[:4].isdigit():
                     continue
@@ -101,9 +108,13 @@ def stamp(items, dist_dir=None):
     for it in items or []:
         if not isinstance(it, dict):
             continue
-        keys = [it.get("entmFormId"), it.get("cobjFormId"), it.get("formId")]
-        keys += _NOTE_RE.findall(str(it.get("technicalNotes") or ""))
-        hits = [first[k.upper()] for k in keys if k and k.upper() in first]
+        own = str(it.get("entmFormId") or "").upper()
+        if own in first:
+            hits = [first[own]]
+        else:
+            keys = [it.get("cobjFormId"), it.get("formId")]
+            keys += _NOTE_RE.findall(str(it.get("technicalNotes") or ""))
+            hits = [first[k.upper()] for k in keys if k and k.upper() in first]
         if not hits and it.get("formId") and it["formId"].upper() in by_cnam:
             hits = [by_cnam[it["formId"].upper()]]
         if not hits:

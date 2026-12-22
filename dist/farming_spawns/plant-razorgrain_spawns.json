@@ -1,0 +1,5853 @@
+{
+ "_meta": {
+  "generated": "2026-12-22",
+  "source": "dist/plants/razorgrain.json + dist/build_menu_items.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-razorgrain",
+ "name": "Razorgrain",
+ "form_id": "000E0043",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Vegetable",
+    "Razorgrain",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 5,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Razorgrain is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (240/4 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 240.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "type": "Daily",
+    "name": "Harvest Corn, Razorgrain, or a Tato Plant",
+    "required": 12,
+    "edid": "SCORE_Challenge_Daily_Gather_Crops",
+    "page": "daily"
+   }
+  ],
+  "recipes": [
+   {
+    "name": "Blackberry Honey Crisp",
+    "form_id": "003D5F3E",
+    "recipe_edid": "co_meal_BlackberryHoneyCrispGourmet",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wild Blackberry",
+      "qty": 3
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Purified Water",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 2,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Royal Jelly",
+      "qty": 3,
+      "url": "/bnb/farming/non-perishable/royal-jelly/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 90 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 90.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Restore Action Points",
+      "display": "+12 Action Points",
+      "duration": "25s",
+      "label": "Restore Action Points",
+      "value": 12.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "+AP Regen",
+      "display": "+5 Action Point regen",
+      "duration": "1 hour 30 min",
+      "label": "+AP Regen",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Blackberry Honey Crisp",
+    "plan_routes": [
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "70.8643%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "14.2857%",
+      "kind": "event"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.2857%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "2.8571%",
+      "kind": "event"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "2.8571%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "2.8571%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1.4286%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Someone To Talk To",
+      "rate_display": "0.7143%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1428%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1428%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1428%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Riding Shotgun",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "All That Glitters",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Buried Treasure",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Event: Radiation Rumble",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0893%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Secrets Revealed",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0893%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0446%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.0429%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Chally's Feed",
+    "form_id": "00552758",
+    "recipe_edid": "co_meal_E02A_Meat_ChallysFeed",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Tato",
+      "qty": 3,
+      "url": "/bnb/farming/plants/tato/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Carrot",
+      "qty": 2,
+      "url": "/bnb/farming/plants/carrot/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Luck",
+      "display": "+1 Fortify Luck",
+      "duration": "30 min",
+      "label": "Luck",
+      "value": 1.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Chally's Feed",
+    "plan_routes": [
+     {
+      "route": "Grahm (Travelling Workshops vendor)",
+      "rate_display": "100%",
+      "kind": "vendor"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Ballistic Bock",
+    "form_id": "00469842",
+    "recipe_edid": "co_Brewing_BallisticBock",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 1,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Gunpowder",
+      "qty": 1,
+      "url": "/df/farming/junk/gunpowder/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Beer",
+    "form_id": "0046F4F5",
+    "recipe_edid": "co_Brewing_Beer",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 1,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Blackwater Brew",
+    "form_id": "0046F4F4",
+    "recipe_edid": "co_Brewing_BlackwaterBrew",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Blight",
+      "qty": 1,
+      "url": "/bnb/farming/plants/blight/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Blackwater Brew",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "6.25%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Bourbon",
+    "form_id": "0046F4F0",
+    "recipe_edid": "co_Brewing_Bourbon",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 3,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable High Voltage Hefe",
+    "form_id": "003EC3ED",
+    "recipe_edid": "co_Brewing_HighVoltageHefe",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 1,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "AmmoFusionCell",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Hoppy Hunter IPA",
+    "form_id": "0045412F",
+    "recipe_edid": "co_Brewing_HoppyHunter",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 1,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Brain Fungus",
+      "qty": 1,
+      "url": "/bnb/farming/plants/brain-fungus/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Liquid Courage",
+    "form_id": "0057AE04",
+    "recipe_edid": "co_Brewing_LiquidCourage",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 3,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Wendigo Colossus Vocal Sac",
+      "qty": 1
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Recipe: Liquid Courage",
+    "plan_routes": [
+     {
+      "route": "Daily Ops - Elder rank (cleared in 8:00 or less)",
+      "rate_display": "1.3302%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily Ops - Paladin rank (cleared in 12:00 or less)",
+      "rate_display": "0.1737%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily Ops - Knight rank (cleared in 16:00 or less)",
+      "rate_display": "0.0579%",
+      "kind": "event"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Mire Magic Moonshine",
+    "form_id": "00655D12",
+    "recipe_edid": "E08A_co_Gulpershine",
+    "category": "Alcohol",
+    "workbench": "Other",
+    "output_qty": 1,
+    "item_qty": 5,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 5,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 5,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 5,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Acidic Gulper Venom",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Fermentable New River Red Ale",
+    "form_id": "0046F4F1",
+    "recipe_edid": "co_Brewing_NewRiverRedAle",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Bloodleaf",
+      "qty": 1,
+      "url": "/bnb/farming/plants/bloodleaf/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: New River Red Ale",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "6.25%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Nukashine",
+    "form_id": "0047BC13",
+    "recipe_edid": "co_Brewing_NukaShine",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 5,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Nuclear Material",
+      "qty": 3,
+      "url": "/df/farming/junk/nuclear-material/"
+     },
+     {
+      "name": "Wood",
+      "qty": 5,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 5,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Nuka-Cola Quantum",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 5,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: P01A_Nukashine"
+   },
+   {
+    "name": "Fermentable Oak Holler Lager",
+    "form_id": "0046F4F7",
+    "recipe_edid": "co_Brewing_OakHollerLager",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Thistle",
+      "qty": 1,
+      "url": "/bnb/farming/plants/thistle/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Oak Holler Lager",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "6.25%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Old Possum",
+    "form_id": "0046F4F8",
+    "recipe_edid": "co_Brewing_OldPossum",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Aster",
+      "qty": 1,
+      "url": "/bnb/farming/plants/aster/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Old Possum",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "6.25%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Pickaxe Pilsner",
+    "form_id": "0046F4F9",
+    "recipe_edid": "co_Brewing_PickAxePilsner",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Glowing Fungus",
+      "qty": 1,
+      "url": "/bnb/farming/plants/glowing-fungus/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Pickaxe Pilsner",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "6.25%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Vodka",
+    "form_id": "0046F4EF",
+    "recipe_edid": "co_Brewing_Vodka",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Glowing Resin",
+      "qty": 3,
+      "url": "/bnb/farming/plants/glowing-resin/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fermentable Whiskey",
+    "form_id": "0046F4F3",
+    "recipe_edid": "co_Brewing_Whiskey",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Corn",
+      "qty": 3,
+      "url": "/bnb/farming/plants/corn/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 3,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+30 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 30.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Quest: D01A_Brewing_MasterQuest"
+   },
+   {
+    "name": "Fried Radtoad Legs",
+    "form_id": "003D7499",
+    "recipe_edid": "co_meal_RadToadLegTasty",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 2,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Pepper",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Radtoad Leg",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Carry Weight",
+      "display": "+20 Fortify Carry Weight",
+      "duration": "1 hour",
+      "label": "Carry Weight",
+      "value": 20.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Fried Radtoad Legs",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Thrill of the Grill",
+      "rate_display": "6.6667%",
+      "kind": "quest"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Maul (C.A.M.P. ally vendor)",
+      "rate_display": "0.9524%",
+      "kind": "vendor"
+     },
+     {
+      "route": "A Matter of Matter",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Ecological Balance",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Strange Brew",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Dirty Laundry",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Insurrection",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Welcoming Committee",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "When the Rust Settles",
+      "rate_display": "0.3125%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Always Vigilant",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Back on the Beat",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Collision Course",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Death Blossoms",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Fertile Soil",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Leader of the Pack",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Project Beanstalk",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chasing A Lead",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Division of Wealth",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "From Russia With Lev",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1172%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer, Overseen",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Strange Bedfellows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Secrets to the Grave",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1172%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0586%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Mud Cookie",
+    "form_id": "00529DDF",
+    "recipe_edid": "co_meal_MudCookie_RSVP02",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 2,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Mirelurk Egg",
+      "qty": 1,
+      "url": "/bnb/farming/eggs/mirelurk/mirelurk-guide/"
+     },
+     {
+      "name": "Blackwater Brew",
+      "qty": 1
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Restore Action Points",
+      "display": "+12 Action Points",
+      "duration": "15s",
+      "label": "Restore Action Points",
+      "value": 12.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Delbert's Mud Cookie",
+    "plan_unlocks": [
+     "Found at a fixed spawn point: Aaronholt Homestead"
+    ]
+   },
+   {
+    "name": "Pepperoni Roll",
+    "form_id": "0058F9E1",
+    "recipe_edid": "co_meal_PepperoniRollTasty",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Carnivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 2,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     },
+     {
+      "name": "Gulper Innards",
+      "qty": 2
+     },
+     {
+      "name": "Pepper",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Brahmin Milk",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 20 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 20.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Carry Weight",
+      "display": "+30 Fortify Carry Weight",
+      "duration": "1 hour",
+      "label": "Carry Weight",
+      "value": 30.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Pepperoni Roll",
+    "plan_routes": [
+     {
+      "route": "Molly (Neighborly, Raiders vendor)",
+      "rate_display": "100%",
+      "kind": "vendor"
+     }
+    ]
+   },
+   {
+    "name": "Razorgrain Flour",
+    "form_id": "00478DEC",
+    "recipe_edid": "co_meal_Razorgrain_Flour",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 4,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Concrete",
+      "qty": 1,
+      "url": "/df/farming/junk/concrete/"
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 4,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Action Points",
+      "display": "+4 Action Points",
+      "duration": "15s",
+      "label": "Restore Action Points",
+      "value": 4.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (90/1.5 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 90.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Razorgrain Soup",
+    "form_id": "0029451B",
+    "recipe_edid": "co_meal_RazorgrainVegetableCookedSoup",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Razorgrain",
+      "qty": 1,
+      "url": "/bnb/farming/plants/razorgrain/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 30 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 30.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Disease Resistance",
+      "display": "+10 Disease Resistance",
+      "duration": "30 min",
+      "label": "Disease Resistance",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (540/9 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 540.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "Planting Razorgrain at your C.A.M.P.",
+    "text": "It's one for one: every Razorgrain you pick in the wild can become 1 plant at home.",
+    "list": [
+     "Pick up Razorgrain once, anywhere in the world. That unlocks the plant for good. There is no plan to buy or find.",
+     "Collect 1 Razorgrain for every plant you want.",
+     "Open the build menu in your C.A.M.P. and go to Resources, then Food.",
+     "Each plant uses up 1 Razorgrain and 2 Fertilizer. So 10 plants need 10 Razorgrain and 20 Fertilizer.",
+     "Plant before you eat, cook or sell your last Razorgrain. It spoils over time, and spoiled food can't be planted.",
+     "What you get per pick: 1 (before any boosts).",
+     "Growing back: one crop every 3.6 min. All your crops share that timer, so more plants give you more to pick at once, not faster growing.",
+     "A Turbo-Fert Fertilizer grenade regrows planted crops you've picked straight away. It doesn't work on wild ones."
+    ],
+    "links": [
+     {
+      "name": "C.A.M.P. Food page",
+      "url": "/df/camp/food/"
+     }
+    ],
+    "links_lead": "For every crop's cost and grow-back time, see the"
+   },
+   {
+    "heading": "Other crops you can plant",
+    "text": "",
+    "links": [
+     {
+      "name": "Carrot",
+      "url": "/bnb/farming/plants/carrot/carrot-guide/"
+     },
+     {
+      "name": "Corn",
+      "url": "/bnb/farming/plants/corn/corn-guide/"
+     },
+     {
+      "name": "Gourd",
+      "url": "/bnb/farming/plants/gourd/gourd-guide/"
+     },
+     {
+      "name": "Melon",
+      "url": "/bnb/farming/plants/melon/melon-guide/"
+     },
+     {
+      "name": "Mutfruit",
+      "url": "/bnb/farming/plants/mutfruit/mutfruit-guide/"
+     },
+     {
+      "name": "Prickeye",
+      "url": "/bnb/farming/plants/prickeye/prickeye-guide/"
+     },
+     {
+      "name": "Tato",
+      "url": "/bnb/farming/plants/tato/tato-guide/"
+     },
+     {
+      "name": "Wild Blackberry",
+      "url": "/bnb/farming/plants/blackberries/blackberries-guide/"
+     }
+    ],
+    "links_lead": "These work the same way:"
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Biv Bev Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_BivBev",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Razorgrain",
+       "form_id": "000E0043",
+       "rate": 0.111111,
+       "rate_display": "11.1111%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Mr. Farmhand Collectron Station",
+     "edid": "SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand",
+     "obtain": "Purchase with tickets from the Appalachia Under Siege Scoreboard (Season 25)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Razorgrain",
+       "form_id": "000E0043",
+       "rate": 0.075393,
+       "rate_display": "7.5393%",
+       "rate_source": "computed"
+      }
+     ]
+    },
+    {
+     "name": "Communist Collectron Station",
+     "edid": "ATX_ENTM_CAMP_Utility_Collectron_Communist",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "4 min 48 sec",
+     "items": [
+      {
+       "name": "Razorgrain",
+       "form_id": "000E0043",
+       "rate": 0.007826,
+       "rate_display": "0.7826%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Feast Side Table",
+     "edid": "ATX_ENTM_CAMP_Collector_FeastSideTable",
+     "obtain": "Purchase from the Atom Shop.",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Razorgrain",
+       "form_id": "000E0043",
+       "rate": 0.020833,
+       "rate_display": "2.0833%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [
+    {
+     "name": "Metal Box",
+     "rate": 0.487091064453125,
+     "rate_display": "48.7091%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Sunny's Lunch Pail",
+     "rate": 0.08797500000000003,
+     "rate_display": "8.7975%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Marcia's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Margie's Backpack",
+     "rate": 0.08333333333333333,
+     "rate_display": "8.3333%"
+    },
+    {
+     "name": "Chem Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Cooler",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Duffle Bag",
+     "rate": 0.04500000000000004,
+     "rate_display": "4.5%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.01666666666666672,
+     "rate_display": "1.6667%"
+    },
+    {
+     "name": "Refrigerator",
+     "rate": 0.009000000000000008,
+     "rate_display": "0.9%"
+    }
+   ]
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Duchess",
+   "marker": "The Wayward",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "22.9745%"
+   ],
+   "rate_display": "22.9745%",
+   "rate_value": 0.229745,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Chad",
+   "marker": "Camden Park",
+   "region": "Ash Heap",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Lewisburg Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Welch Station",
+   "region": "Ash Heap",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Pete Rutledge",
+   "marker": "City Hall",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Fast Nicky",
+   "marker": "Quentino's Night Club",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Carmen",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "May",
+   "marker": "Highway Town Interior",
+   "region": "Burning Springs",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hocking Hills Vendor Bot",
+   "marker": "Hocking Hills Train Station",
+   "region": "Burning Springs",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Phoenix",
+   "marker": "Watoga Shopping Plaza",
+   "region": "Cranberry Bog",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Watoga Vendor Bot",
+   "marker": "Watoga Station",
+   "region": "Cranberry Bog",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Mack",
+   "marker": "Charleston Fire Department",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Charleston Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Bob",
+   "marker": "Flatwoods",
+   "region": "Forest",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Morgantown Station",
+   "region": "Forest",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sutton Station",
+   "region": "Forest",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sunny",
+   "marker": "Foundation",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Grahm",
+   "marker": "Monongah Power Plant",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Resin",
+   "marker": "Pleasant Valley Ski Resort",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Pleasant Valley Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "R&G Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Raider",
+   "marker": "Sunnytop Station",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Brotherhood Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Free States Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Raiders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%",
+    "11.7188%"
+   ],
+   "rate_display": "15.9722% / 11.7188%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Responders Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Shopping Mall Vendor",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "The Whitespring Station Vendor",
+   "marker": "Whitespring Station",
+   "region": "Savage Divide",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%",
+    "8.3333%"
+   ],
+   "rate_display": "15.9722% / 8.3333%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Murry",
+   "marker": "",
+   "region": "Skyline Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Wallace",
+   "marker": "Berkeley Springs Station",
+   "region": "The Mire",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckham",
+   "marker": "Raleigh Clay's Bunker",
+   "region": "The Mire",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Greg",
+   "marker": "Grafton",
+   "region": "Toxic Valley",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "Grafton Station",
+   "region": "Toxic Valley",
+   "vendor_type": "Train station vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Molly",
+   "marker": "The Crater",
+   "region": "Toxic Valley",
+   "vendor_type": "Raider vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "A.T.H.E.N.A.",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Astronaut Emerson Vendor",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Beckett",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Daphne",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Hunter",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Sam Nguyen",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Scavenger Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 6
+  },
+  {
+   "name": "Trader",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Traveling Merchant",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vendor Bot Responder",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Vera Thornberg",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Xerxo",
+   "marker": "",
+   "region": "",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "15.9722%"
+   ],
+   "rate_display": "15.9722%",
+   "rate_value": 0.159722,
+   "count": 1
+  },
+  {
+   "name": "Marie",
+   "marker": "Whitespring Mall",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "8.3333%"
+   ],
+   "rate_display": "8.3333%",
+   "rate_value": 0.083333,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "0072BC1D",
+   "edid": "NPE_ABetterTomorrow_LL_Quest_Reward",
+   "name": "Daily: A Better Tomorrow",
+   "type": "Daily",
+   "note": "Chance the item is in the Daily: A Better Tomorrow reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005480BD",
+   "edid": "W05_MQ_002P_Radical_LL_Quest_Reward",
+   "name": "Hunter for Hire",
+   "type": "Primary",
+   "note": "Chance the item is in the Hunter for Hire reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "007AAC04",
+   "edid": "GHL00_LeapOfFaith_LL_Quest_Reward",
+   "name": "Leap of Faith",
+   "type": "Primary",
+   "note": "Chance the item is in the Leap of Faith reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "0053B002",
+   "edid": "W05_Wayward_001P_LL_Quest_Reward",
+   "name": "Wayward Souls",
+   "type": "Primary",
+   "note": "Chance the item is in the Wayward Souls reward pool per event/activity payout.",
+   "rate_value": 0.159722,
+   "rate_display": "15.9722%",
+   "rate_lines": [
+    "15.9722%"
+   ]
+  },
+  {
+   "list_id": "005895F4",
+   "edid": "W05_Wayward_002P_LL_AnchorFarm_Reward",
+   "name": "Wayward 002P Anchor Farm Reward",
+   "type": "Event / Activity",
+   "note": "Chance the item is in the Wayward 002P Anchor Farm Reward reward pool per event/activity payout.",
+   "rate_value": 0.125,
+   "rate_display": "12.5%",
+   "rate_lines": [
+    "12.5%"
+   ]
+  },
+  {
+   "list_id": "005FF9CA",
+   "edid": "BS02_MQ01_Penance_LL_Quest_Rewards",
+   "name": "A Knight's Penance",
+   "type": "Primary",
+   "note": "Chance the item is in the A Knight's Penance reward pool per event/activity payout.",
+   "rate_value": 0.045,
+   "rate_display": "4.5%",
+   "rate_lines": [
+    "4.5%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Razorgrain Location Guide",
+ "blurb": "Where Razorgrain grows in Fallout 76 — 177 guaranteed spawn points.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/razorgrain/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/razorgrain/razorgrain.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Vault 94 (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/razorgrain/the-mire-vault-94-cell-map.jpg",
+   "desc": "5 spawns inside"
+  },
+  {
+   "name": "Arktos Pharma Biome Lab (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/razorgrain/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "West Tek Research Center (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/razorgrain/savage-divide-west-tek-research-center-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Vault 96 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/razorgrain/savage-divide-vault-96-cell-map.jpg",
+   "desc": "2 spawns inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Aaronholt Homestead",
+     "count": 15,
+     "sources": {
+      "static": 15
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "00D1B7",
+      "018433",
+      "018759",
+      "01A1F3",
+      "524FAE",
+      "524FB2",
+      "525FE6",
+      "526C26",
+      "529935",
+      "529937",
+      "52D07B",
+      "52F556",
+      "52F558",
+      "52FD63",
+      "52FD65"
+     ],
+     "coords": [
+      -117246.15625,
+      169712.3125
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 15,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "00D1B7",
+       "source_type": "static",
+       "coords": [
+        -117246.15625,
+        169712.3125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "018433",
+       "source_type": "static",
+       "coords": [
+        -118845.2109375,
+        168195.65625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "018759",
+       "source_type": "static",
+       "coords": [
+        -116661.875,
+        167495.25
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "01A1F3",
+       "source_type": "static",
+       "coords": [
+        -116829.9609375,
+        169193.125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #5",
+       "ref": "524FAE",
+       "source_type": "static",
+       "coords": [
+        -116150.4140625,
+        167812.375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #6",
+       "ref": "524FB2",
+       "source_type": "static",
+       "coords": [
+        -118215.0703125,
+        167056.734375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #7",
+       "ref": "525FE6",
+       "source_type": "static",
+       "coords": [
+        -116029.3125,
+        168778.53125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #8",
+       "ref": "526C26",
+       "source_type": "static",
+       "coords": [
+        -116559.90625,
+        170148.78125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #9",
+       "ref": "529935",
+       "source_type": "static",
+       "coords": [
+        -117128.015625,
+        169977.453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #10",
+       "ref": "529937",
+       "source_type": "static",
+       "coords": [
+        -118497.796875,
+        168278.265625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #11",
+       "ref": "52D07B",
+       "source_type": "static",
+       "coords": [
+        -117741.4375,
+        167428.125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #12",
+       "ref": "52F556",
+       "source_type": "static",
+       "coords": [
+        -116052.2421875,
+        169654.390625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #13",
+       "ref": "52F558",
+       "source_type": "static",
+       "coords": [
+        -117246.15625,
+        168203.1875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #14",
+       "ref": "52FD63",
+       "source_type": "static",
+       "coords": [
+        -116308.21875,
+        170900.953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #15",
+       "ref": "52FD65",
+       "source_type": "static",
+       "coords": [
+        -117990.578125,
+        170175.890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Anchor Farm",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "53C46D",
+      "53C46E",
+      "53C46F",
+      "53C47A"
+     ],
+     "coords": [
+      -118591.9765625,
+      120654.4140625
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "53C46D",
+       "source_type": "static",
+       "coords": [
+        -118591.9765625,
+        120654.4140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "53C46E",
+       "source_type": "static",
+       "coords": [
+        -118612.390625,
+        120771.40625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "53C46F",
+       "source_type": "static",
+       "coords": [
+        -118615.4921875,
+        120901.421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "53C47A",
+       "source_type": "static",
+       "coords": [
+        -118621.5078125,
+        120997.234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Arktos Pharma Biome Lab",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "45D40F",
+      "45D43D",
+      "45D43E"
+     ],
+     "coords": [
+      -5652.46630859375,
+      -1310.14965820312
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "45D40F",
+       "source_type": "static",
+       "coords": [
+        -5652.46630859375,
+        -1310.14965820312
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "45D43D",
+       "source_type": "static",
+       "coords": [
+        -4724.21142578125,
+        -327.392578125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "45D43E",
+       "source_type": "static",
+       "coords": [
+        -4836.47265625,
+        -329.672546386719
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Big Al's Tattoo Parlor",
+     "count": 10,
+     "sources": {
+      "static": 10
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "47CC57",
+      "47CC58",
+      "47CC59",
+      "47CC5A",
+      "47CC5B",
+      "47CC5C",
+      "47CC5D",
+      "47CC5E",
+      "47CC5F",
+      "47CC60"
+     ],
+     "coords": [
+      -15858.873046875,
+      69953.6640625
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 10,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "47CC57",
+       "source_type": "static",
+       "coords": [
+        -15858.873046875,
+        69953.6640625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "47CC58",
+       "source_type": "static",
+       "coords": [
+        -15344.7021484375,
+        70235.5625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "47CC59",
+       "source_type": "static",
+       "coords": [
+        -14132.67578125,
+        69999.203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "47CC5A",
+       "source_type": "static",
+       "coords": [
+        -14750.1005859375,
+        70028.2265625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #5",
+       "ref": "47CC5B",
+       "source_type": "static",
+       "coords": [
+        -14334.3583984375,
+        69572.703125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #6",
+       "ref": "47CC5C",
+       "source_type": "static",
+       "coords": [
+        -13673.3154296875,
+        69648.0390625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #7",
+       "ref": "47CC5D",
+       "source_type": "static",
+       "coords": [
+        -13434.068359375,
+        69288.53125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #8",
+       "ref": "47CC5E",
+       "source_type": "static",
+       "coords": [
+        -13197.39453125,
+        69935.6875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #9",
+       "ref": "47CC5F",
+       "source_type": "static",
+       "coords": [
+        -16333.8701171875,
+        70187.3046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #10",
+       "ref": "47CC60",
+       "source_type": "static",
+       "coords": [
+        -16552.607421875,
+        69941.625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Billings Homestead",
+     "count": 110,
+     "sources": {
+      "static": 110
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "0020B0",
+      "0020B2",
+      "0020B4",
+      "00878B",
+      "00878D",
+      "00A92B",
+      "00A92D",
+      "00D1B5",
+      "018435",
+      "018437",
+      "0185F6",
+      "0185F8",
+      "018755",
+      "018757",
+      "019E02",
+      "019E04",
+      "01A1F1",
+      "01A1F5",
+      "29BDC0",
+      "29BDC3",
+      "29BDC6",
+      "29BDC9",
+      "29BDCB",
+      "29BDCE",
+      "29BDD1",
+      "29BDD4",
+      "29BDD7",
+      "29BDDA",
+      "29BDDD",
+      "29BDE0",
+      "29BDE3",
+      "29BDE6",
+      "29BDE9",
+      "29BDEC",
+      "29BDEF",
+      "29BDF2",
+      "29BDF5",
+      "29BDF8",
+      "29BDFB",
+      "29BDFE",
+      "29BE01",
+      "29BE04",
+      "29BE07",
+      "29BE0A",
+      "29BE0D",
+      "29BE10",
+      "29BE12",
+      "29BE13",
+      "29BE14",
+      "29BE15",
+      "29BE16",
+      "29BE17",
+      "29BE18",
+      "29BE19",
+      "29BE1A",
+      "29BE1B",
+      "29BE1C",
+      "29BE1D",
+      "29BE1E",
+      "29BE1F",
+      "29BE20",
+      "29BE21",
+      "29BE22",
+      "29BE23",
+      "51FE0A",
+      "51FE0C",
+      "520649",
+      "52064B",
+      "52064D",
+      "5223A7",
+      "5223A9",
+      "522949",
+      "52294B",
+      "52294D",
+      "522A0E",
+      "522A10",
+      "522A12",
+      "52467C",
+      "52467E",
+      "524FB0",
+      "525FE8",
+      "525FEA",
+      "526C28",
+      "526C2A",
+      "528368",
+      "52836A",
+      "52836C",
+      "528A50",
+      "528A52",
+      "528A54",
+      "52990F",
+      "529911",
+      "529913",
+      "52992A",
+      "52992C",
+      "52992E",
+      "529933",
+      "52993C",
+      "52993E",
+      "529940",
+      "52D031",
+      "52D07D",
+      "52DB6D",
+      "52DB6F",
+      "52FD67",
+      "52FED1",
+      "52FED3",
+      "52FED5",
+      "535C0C",
+      "535C0E"
+     ],
+     "coords": [
+      -167522.484375,
+      -10589.44140625
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 110,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "0020B0",
+       "source_type": "static",
+       "coords": [
+        -167522.484375,
+        -10589.44140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "0020B2",
+       "source_type": "static",
+       "coords": [
+        -167048.859375,
+        -9101.0078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "0020B4",
+       "source_type": "static",
+       "coords": [
+        -167023.3125,
+        -8818.08203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "00878B",
+       "source_type": "static",
+       "coords": [
+        -167636.140625,
+        -11428.236328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #5",
+       "ref": "00878D",
+       "source_type": "static",
+       "coords": [
+        -167289.1875,
+        -8325.9375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #6",
+       "ref": "00A92B",
+       "source_type": "static",
+       "coords": [
+        -167482.671875,
+        -9038.162109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #7",
+       "ref": "00A92D",
+       "source_type": "static",
+       "coords": [
+        -168098.59375,
+        -9265.451171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #8",
+       "ref": "00D1B5",
+       "source_type": "static",
+       "coords": [
+        -167414.03125,
+        -11235.146484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #9",
+       "ref": "018435",
+       "source_type": "static",
+       "coords": [
+        -167014.359375,
+        -10098.630859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #10",
+       "ref": "018437",
+       "source_type": "static",
+       "coords": [
+        -167556.5,
+        -9764.748046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #11",
+       "ref": "0185F6",
+       "source_type": "static",
+       "coords": [
+        -166745.078125,
+        -8913.8984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #12",
+       "ref": "0185F8",
+       "source_type": "static",
+       "coords": [
+        -167238.875,
+        -8780.125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #13",
+       "ref": "018755",
+       "source_type": "static",
+       "coords": [
+        -166725.265625,
+        -10307.669921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #14",
+       "ref": "018757",
+       "source_type": "static",
+       "coords": [
+        -167646.265625,
+        -11071.607421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #15",
+       "ref": "019E02",
+       "source_type": "static",
+       "coords": [
+        -167598.359375,
+        -10418.18359375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #16",
+       "ref": "019E04",
+       "source_type": "static",
+       "coords": [
+        -167939.546875,
+        -9028.7890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #17",
+       "ref": "01A1F1",
+       "source_type": "static",
+       "coords": [
+        -167143.546875,
+        -10234.26171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #18",
+       "ref": "01A1F5",
+       "source_type": "static",
+       "coords": [
+        -167830.578125,
+        -11064.0146484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #19",
+       "ref": "29BDC0",
+       "source_type": "static",
+       "coords": [
+        -166890.40625,
+        -8552.330078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #20",
+       "ref": "29BDC3",
+       "source_type": "static",
+       "coords": [
+        -167369.484375,
+        -8900.689453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #21",
+       "ref": "29BDC6",
+       "source_type": "static",
+       "coords": [
+        -167184.125,
+        -8488.30859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #22",
+       "ref": "29BDC9",
+       "source_type": "static",
+       "coords": [
+        -167602.984375,
+        -8600.515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #23",
+       "ref": "29BDCB",
+       "source_type": "static",
+       "coords": [
+        -166624.53125,
+        -9044.47265625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #24",
+       "ref": "29BDCE",
+       "source_type": "static",
+       "coords": [
+        -167103.609375,
+        -9392.833984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #25",
+       "ref": "29BDD1",
+       "source_type": "static",
+       "coords": [
+        -166918.25,
+        -8980.451171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #26",
+       "ref": "29BDD4",
+       "source_type": "static",
+       "coords": [
+        -167337.109375,
+        -9092.66015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #27",
+       "ref": "29BDD7",
+       "source_type": "static",
+       "coords": [
+        -167759.171875,
+        -9403.9921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #28",
+       "ref": "29BDDA",
+       "source_type": "static",
+       "coords": [
+        -168042.015625,
+        -8883.53515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #29",
+       "ref": "29BDDD",
+       "source_type": "static",
+       "coords": [
+        -167657.375,
+        -9121.12890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #30",
+       "ref": "29BDE0",
+       "source_type": "static",
+       "coords": [
+        -167713.953125,
+        -8691.216796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #31",
+       "ref": "29BDE3",
+       "source_type": "static",
+       "coords": [
+        -167212.71875,
+        -9999.484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #32",
+       "ref": "29BDE6",
+       "source_type": "static",
+       "coords": [
+        -167717.90625,
+        -9690.150390625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #33",
+       "ref": "29BDE9",
+       "source_type": "static",
+       "coords": [
+        -167265.984375,
+        -9703.619140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #34",
+       "ref": "29BDEC",
+       "source_type": "static",
+       "coords": [
+        -167529.921875,
+        -9359.587890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #35",
+       "ref": "29BDEF",
+       "source_type": "static",
+       "coords": [
+        -166799.765625,
+        -10469.0
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #36",
+       "ref": "29BDF2",
+       "source_type": "static",
+       "coords": [
+        -167304.953125,
+        -10159.666015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #37",
+       "ref": "29BDF5",
+       "source_type": "static",
+       "coords": [
+        -166853.03125,
+        -10173.1328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #38",
+       "ref": "29BDF8",
+       "source_type": "static",
+       "coords": [
+        -168206.0625,
+        -10674.0087890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #39",
+       "ref": "29BDFB",
+       "source_type": "static",
+       "coords": [
+        -167174.03125,
+        -10361.669921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #40",
+       "ref": "29BDFE",
+       "source_type": "static",
+       "coords": [
+        -167653.171875,
+        -10710.01171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #41",
+       "ref": "29BE01",
+       "source_type": "static",
+       "coords": [
+        -167467.78125,
+        -10297.65625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #42",
+       "ref": "29BE04",
+       "source_type": "static",
+       "coords": [
+        -167886.625,
+        -10409.83984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #43",
+       "ref": "29BE07",
+       "source_type": "static",
+       "coords": [
+        -167809.484375,
+        -11467.373046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #44",
+       "ref": "29BE0A",
+       "source_type": "static",
+       "coords": [
+        -167871.609375,
+        -10878.236328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #45",
+       "ref": "29BE0D",
+       "source_type": "static",
+       "coords": [
+        -167607.203125,
+        -11244.96484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #46",
+       "ref": "29BE10",
+       "source_type": "static",
+       "coords": [
+        -167494.90625,
+        -10826.125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #47",
+       "ref": "29BE12",
+       "source_type": "static",
+       "coords": [
+        -168177.78125,
+        -9242.82421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #48",
+       "ref": "29BE13",
+       "source_type": "static",
+       "coords": [
+        -168070.3125,
+        -9169.2841796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #49",
+       "ref": "29BE14",
+       "source_type": "static",
+       "coords": [
+        -168488.890625,
+        -10809.7763671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #50",
+       "ref": "29BE15",
+       "source_type": "static",
+       "coords": [
+        -168296.5625,
+        -10651.3818359375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #51",
+       "ref": "29BE16",
+       "source_type": "static",
+       "coords": [
+        -168381.40625,
+        -10985.1376953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #52",
+       "ref": "29BE17",
+       "source_type": "static",
+       "coords": [
+        -167719.578125,
+        -9780.220703125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #53",
+       "ref": "29BE18",
+       "source_type": "static",
+       "coords": [
+        -167793.109375,
+        -9797.19140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #54",
+       "ref": "29BE19",
+       "source_type": "static",
+       "coords": [
+        -167955.484375,
+        -10731.0146484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #55",
+       "ref": "29BE1A",
+       "source_type": "static",
+       "coords": [
+        -168058.96875,
+        -10956.8505859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #56",
+       "ref": "29BE1B",
+       "source_type": "static",
+       "coords": [
+        -168030.6875,
+        -10838.0556640625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #57",
+       "ref": "29BE1C",
+       "source_type": "static",
+       "coords": [
+        -167351.0,
+        -10913.91015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #58",
+       "ref": "29BE1D",
+       "source_type": "static",
+       "coords": [
+        -167243.59375,
+        -10971.9755859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #59",
+       "ref": "29BE1E",
+       "source_type": "static",
+       "coords": [
+        -167159.65625,
+        -11072.322265625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #60",
+       "ref": "29BE1F",
+       "source_type": "static",
+       "coords": [
+        -167323.578125,
+        -11115.2333984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #61",
+       "ref": "29BE20",
+       "source_type": "static",
+       "coords": [
+        -168086.40625,
+        -10144.5859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #62",
+       "ref": "29BE21",
+       "source_type": "static",
+       "coords": [
+        -167979.0,
+        -10202.6513671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #63",
+       "ref": "29BE22",
+       "source_type": "static",
+       "coords": [
+        -167895.0625,
+        -10302.998046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #64",
+       "ref": "29BE23",
+       "source_type": "static",
+       "coords": [
+        -168058.984375,
+        -10345.9091796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #65",
+       "ref": "51FE0A",
+       "source_type": "static",
+       "coords": [
+        -167721.0,
+        -10288.64453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #66",
+       "ref": "51FE0C",
+       "source_type": "static",
+       "coords": [
+        -166882.40625,
+        -8776.0390625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #67",
+       "ref": "520649",
+       "source_type": "static",
+       "coords": [
+        -167173.53125,
+        -8969.044921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #68",
+       "ref": "52064B",
+       "source_type": "static",
+       "coords": [
+        -167889.921875,
+        -8807.3359375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #69",
+       "ref": "52064D",
+       "source_type": "static",
+       "coords": [
+        -166940.1875,
+        -9932.916015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #70",
+       "ref": "5223A7",
+       "source_type": "static",
+       "coords": [
+        -167781.78125,
+        -11256.66015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #71",
+       "ref": "5223A9",
+       "source_type": "static",
+       "coords": [
+        -167357.53125,
+        -9848.0986328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #72",
+       "ref": "522949",
+       "source_type": "static",
+       "coords": [
+        -167746.5,
+        -10571.564453125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #73",
+       "ref": "52294B",
+       "source_type": "static",
+       "coords": [
+        -167464.90625,
+        -8759.853515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #74",
+       "ref": "52294D",
+       "source_type": "static",
+       "coords": [
+        -167701.921875,
+        -10866.080078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #75",
+       "ref": "522A0E",
+       "source_type": "static",
+       "coords": [
+        -167801.203125,
+        -9940.892578125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #76",
+       "ref": "522A10",
+       "source_type": "static",
+       "coords": [
+        -166944.578125,
+        -10317.61328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #77",
+       "ref": "522A12",
+       "source_type": "static",
+       "coords": [
+        -167148.28125,
+        -8283.896484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #78",
+       "ref": "52467C",
+       "source_type": "static",
+       "coords": [
+        -167612.75,
+        -8869.515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #79",
+       "ref": "52467E",
+       "source_type": "static",
+       "coords": [
+        -168748.0,
+        -9600.4296875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #80",
+       "ref": "524FB0",
+       "source_type": "static",
+       "coords": [
+        -167353.140625,
+        -9463.40234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #81",
+       "ref": "525FE8",
+       "source_type": "static",
+       "coords": [
+        -167809.484375,
+        -9197.376953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #82",
+       "ref": "525FEA",
+       "source_type": "static",
+       "coords": [
+        -167624.28125,
+        -9548.123046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #83",
+       "ref": "526C28",
+       "source_type": "static",
+       "coords": [
+        -167448.03125,
+        -11375.4501953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #84",
+       "ref": "526C2A",
+       "source_type": "static",
+       "coords": [
+        -168572.328125,
+        -9963.982421875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #85",
+       "ref": "528368",
+       "source_type": "static",
+       "coords": [
+        -167439.40625,
+        -8476.90234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #86",
+       "ref": "52836A",
+       "source_type": "static",
+       "coords": [
+        -168421.84375,
+        -9376.3291015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #87",
+       "ref": "52836C",
+       "source_type": "static",
+       "coords": [
+        -168191.328125,
+        -9713.70703125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #88",
+       "ref": "528A50",
+       "source_type": "static",
+       "coords": [
+        -167977.546875,
+        -9565.98828125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #89",
+       "ref": "528A52",
+       "source_type": "static",
+       "coords": [
+        -167459.390625,
+        -9183.33984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #90",
+       "ref": "528A54",
+       "source_type": "static",
+       "coords": [
+        -167199.03125,
+        -9251.998046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #91",
+       "ref": "52990F",
+       "source_type": "static",
+       "coords": [
+        -168401.90625,
+        -10361.623046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #92",
+       "ref": "529911",
+       "source_type": "static",
+       "coords": [
+        -167372.34375,
+        -10438.49609375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #93",
+       "ref": "529913",
+       "source_type": "static",
+       "coords": [
+        -167469.640625,
+        -11026.8330078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #94",
+       "ref": "52992A",
+       "source_type": "static",
+       "coords": [
+        -168341.8125,
+        -10832.40234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #95",
+       "ref": "52992C",
+       "source_type": "static",
+       "coords": [
+        -168077.484375,
+        -9919.2919921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #96",
+       "ref": "52992E",
+       "source_type": "static",
+       "coords": [
+        -167088.6875,
+        -8629.158203125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #97",
+       "ref": "529933",
+       "source_type": "static",
+       "coords": [
+        -166822.8125,
+        -9121.30078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #98",
+       "ref": "52993C",
+       "source_type": "static",
+       "coords": [
+        -167431.921875,
+        -10093.234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #99",
+       "ref": "52993E",
+       "source_type": "static",
+       "coords": [
+        -167063.40625,
+        -9658.51171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #100",
+       "ref": "529940",
+       "source_type": "static",
+       "coords": [
+        -166650.453125,
+        -10128.025390625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #101",
+       "ref": "52D031",
+       "source_type": "static",
+       "coords": [
+        -166743.234375,
+        -10013.91015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #102",
+       "ref": "52D07D",
+       "source_type": "static",
+       "coords": [
+        -166973.0,
+        -9272.267578125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #103",
+       "ref": "52DB6D",
+       "source_type": "static",
+       "coords": [
+        -167427.3125,
+        -9629.1171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #104",
+       "ref": "52DB6F",
+       "source_type": "static",
+       "coords": [
+        -167572.859375,
+        -10135.28125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #105",
+       "ref": "52FD67",
+       "source_type": "static",
+       "coords": [
+        -167314.734375,
+        -8608.86328125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #106",
+       "ref": "52FED1",
+       "source_type": "static",
+       "coords": [
+        -167156.1875,
+        -9544.396484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #107",
+       "ref": "52FED3",
+       "source_type": "static",
+       "coords": [
+        -167294.578125,
+        -10231.09765625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #108",
+       "ref": "52FED5",
+       "source_type": "static",
+       "coords": [
+        -167613.984375,
+        -9301.515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #109",
+       "ref": "535C0C",
+       "source_type": "static",
+       "coords": [
+        -167759.84375,
+        -8975.921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #110",
+       "ref": "535C0E",
+       "source_type": "static",
+       "coords": [
+        -167138.21875,
+        -9838.154296875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Groves Family Cabin",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "300734",
+      "300736"
+     ],
+     "coords": [
+      -144075.5,
+      193664.171875
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "300734",
+       "source_type": "static",
+       "coords": [
+        -144075.5,
+        193664.171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "300736",
+       "source_type": "static",
+       "coords": [
+        -144871.671875,
+        192852.046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Morgantown Airport",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "33B0EC",
+      "33B0ED",
+      "33B0EE",
+      "33B0EF"
+     ],
+     "coords": [
+      -23222.251953125,
+      107383.15625
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "33B0EC",
+       "source_type": "static",
+       "coords": [
+        -23222.251953125,
+        107383.15625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "33B0ED",
+       "source_type": "static",
+       "coords": [
+        -23264.619140625,
+        107436.2578125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "33B0EE",
+       "source_type": "static",
+       "coords": [
+        -23316.298828125,
+        107467.9140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "33B0EF",
+       "source_type": "static",
+       "coords": [
+        -23164.857421875,
+        107350.6953125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Morgantown Station",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "529AC8",
+      "52D079",
+      "52DB6B"
+     ],
+     "coords": [
+      -25209.82421875,
+      97893.3125
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "529AC8",
+       "source_type": "static",
+       "coords": [
+        -25209.82421875,
+        97893.3125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "52D079",
+       "source_type": "static",
+       "coords": [
+        -24773.966796875,
+        96438.9375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "52DB6B",
+       "source_type": "static",
+       "coords": [
+        -25295.09375,
+        96520.609375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Portside Pub",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "00A929",
+      "5223A5",
+      "52467A",
+      "52D033",
+      "52F554",
+      "535C0A"
+     ],
+     "coords": [
+      -24007.693359375,
+      94275.859375
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "00A929",
+       "source_type": "static",
+       "coords": [
+        -24007.693359375,
+        94275.859375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "5223A5",
+       "source_type": "static",
+       "coords": [
+        -24008.591796875,
+        94438.6484375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "52467A",
+       "source_type": "static",
+       "coords": [
+        -22781.474609375,
+        94807.0546875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "52D033",
+       "source_type": "static",
+       "coords": [
+        -23637.822265625,
+        93246.90625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #5",
+       "ref": "52F554",
+       "source_type": "static",
+       "coords": [
+        -23957.60546875,
+        93037.0
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #6",
+       "ref": "535C0A",
+       "source_type": "static",
+       "coords": [
+        -23629.53125,
+        92941.3671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Vault 51",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "300735"
+     ],
+     "coords": [
+      -144090.3125,
+      194437.046875
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain",
+       "ref": "300735",
+       "source_type": "static",
+       "coords": [
+        -144090.3125,
+        194437.046875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Vault 96",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5E019F",
+      "5E01A0"
+     ],
+     "coords": [
+      15971.7021484375,
+      -623.547790527344
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "5E019F",
+       "source_type": "static",
+       "coords": [
+        15971.7021484375,
+        -623.547790527344
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "5E01A0",
+       "source_type": "static",
+       "coords": [
+        16012.60546875,
+        -521.898376464844
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "West Tek Research Center",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "28E443",
+      "28E444",
+      "28E445"
+     ],
+     "coords": [
+      8422.8037109375,
+      3794.3974609375
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "28E443",
+       "source_type": "static",
+       "coords": [
+        8422.8037109375,
+        3794.3974609375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "28E444",
+       "source_type": "static",
+       "coords": [
+        8713.61328125,
+        3937.20141601562
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "28E445",
+       "source_type": "static",
+       "coords": [
+        8625.0986328125,
+        3811.884765625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Moorman's Run Outpost",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8AAB38",
+      "8AAB39",
+      "8AAB3A",
+      "8AAB3B",
+      "8AAB3C",
+      "8AAB3D"
+     ],
+     "coords": [
+      80349.0703125,
+      -254861.90625
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "8AAB38",
+       "source_type": "static",
+       "coords": [
+        80349.0703125,
+        -254861.90625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "8AAB39",
+       "source_type": "static",
+       "coords": [
+        80328.453125,
+        -255176.796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "8AAB3A",
+       "source_type": "static",
+       "coords": [
+        80436.3671875,
+        -255225.140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "8AAB3B",
+       "source_type": "static",
+       "coords": [
+        80496.6875,
+        -254861.90625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #5",
+       "ref": "8AAB3C",
+       "source_type": "static",
+       "coords": [
+        80637.765625,
+        -254827.234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #6",
+       "ref": "8AAB3D",
+       "source_type": "static",
+       "coords": [
+        80313.6484375,
+        -255019.9375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Vault 94",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5BE563",
+      "5BE564",
+      "5C03E7",
+      "5C03E8",
+      "5C073C"
+     ],
+     "coords": [
+      -13176.9931640625,
+      -257.171600341797
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "5BE563",
+       "source_type": "static",
+       "coords": [
+        -13176.9931640625,
+        -257.171600341797
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "5BE564",
+       "source_type": "static",
+       "coords": [
+        -13136.4775390625,
+        -276.647216796875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "5C03E7",
+       "source_type": "static",
+       "coords": [
+        -14800.3115234375,
+        -2686.93994140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #4",
+       "ref": "5C03E8",
+       "source_type": "static",
+       "coords": [
+        -14717.501953125,
+        -3141.38452148438
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #5",
+       "ref": "5C073C",
+       "source_type": "static",
+       "coords": [
+        -16583.63671875,
+        -1802.41430664062
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": [
+    {
+     "marker": "Cobbleton Farm",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2FCFBD",
+      "2FCFBE",
+      "2FCFC3"
+     ],
+     "coords": [
+      -91060.9921875,
+      162182.078125
+     ],
+     "breakdown": [
+      {
+       "label": "Razorgrain",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Razorgrain #1",
+       "ref": "2FCFBD",
+       "source_type": "static",
+       "coords": [
+        -91060.9921875,
+        162182.078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #2",
+       "ref": "2FCFBE",
+       "source_type": "static",
+       "coords": [
+        -91179.5625,
+        161995.671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Razorgrain #3",
+       "ref": "2FCFC3",
+       "source_type": "static",
+       "coords": [
+        -91300.9921875,
+        161799.890625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ }
+}

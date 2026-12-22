@@ -300,6 +300,8 @@ def _effect_display(name: str, magnitude: Optional[float],
 
     if low in ("rads", "rad") or low.startswith("rad "):
         return f"+{mi} Rads" if mi else "Rads"
+    if "chance addiction" in low:          # was read as a disease chance until 22 Dec 2026
+        return f"{mi}% chance of addiction" if mi is not None else "Chance of addiction"
     if "disease chance" in low or low.startswith("chance"):
         return f"{mi}% chance to catch a disease" if mi is not None else "Chance to catch a disease"
     if "disease resist" in low or "disease resistance" in low:
@@ -316,6 +318,10 @@ def _effect_display(name: str, magnitude: Optional[float],
         # Food heals per SECOND over its duration — show the TOTAL restored.
         total = _fmt_amount((mag or 0) * duration) if (mag and duration) else _fmt_amount(mag)
         return f"Restores {total} Health" if total else "Restores Health"
+    if "remove radiation" in low:
+        # Food / drink that takes Rads away works per SECOND too - show the TOTAL.
+        total = _fmt_amount((mag or 0) * duration) if (mag and duration) else _fmt_amount(mag)
+        return f"Removes {total} Rads" if total else "Removes Rads"
     if "ap regen" in low or "action point regen" in low:
         return f"+{mi} Action Point regen" if mi else "+AP Regen"
     if "action point" in low or low.startswith("fortify action"):
@@ -333,13 +339,38 @@ def _effect_display(name: str, magnitude: Optional[float],
     # sentence beats "+4 Water Breathing".
     if dnam and "<" not in dnam and (dnam.rstrip().endswith(".") or re.search(r"\d", dnam)):
         return dnam.strip()
+    n = _EFFECT_NAMES.get(low, n)          # never show a raw EditorID
     if mi:
         return f"+{mi} {n}"
     return n
 
 
+# Effects that only drive the game's own scripts or menus. They do nothing a player
+# can read, so they never reach a page.
+_HIDDEN_EFFECTS = {"apply effect script", "ui text dummy", "cure all addictions obsolete"}
+# Effects whose game name is a raw EditorID.
+_EFFECT_NAMES = {
+    "ghl_surv_chem_effect": "Feral Meter (ghouls)",
+    "ghl_surv_addferal_potion_effect": "Adds Feral (ghouls)",
+    "detect life: apply client effect": "Detect Life",
+}
+
+
+def _effect_label(name: str) -> str:
+    """Reader-facing effect name: 'XCell: Fortify Strength' -> 'Strength',
+    '+10% VATS Accuracy' -> 'VATS Accuracy' (the number has its own column)."""
+    n = (name or "").strip()
+    if n.lower() in _EFFECT_NAMES:
+        return _EFFECT_NAMES[n.lower()]
+    n = re.sub(r"^[A-Za-z][\w-]*:\s+(?=(?:Fortify|Reduce|Extra)\b)", "", n)
+    n = re.sub(r"^\+\d+%\s+", "", n)
+    return re.sub(r"^fortify\s+", "", n, flags=re.I)
+
+
 def _sort_effects(effects: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Timed buffs first, plain instant effects next, Rads last."""
+    effects = [e for e in effects
+               if (e.get("name") or "").strip().lower() not in _HIDDEN_EFFECTS]
     def key(e):
         is_rad = "rad" in (e.get("name") or "").lower()
         if is_rad:
@@ -520,11 +551,14 @@ def _effect_fields(name: str, magnitude: Optional[float],
     n = (name or "").strip()
     low = n.lower()
     mag = _resolve_mag(magnitude, mag_glob, globs)
-    label = re.sub(r"^fortify\s+", "", n, flags=re.I)
+    label = _effect_label(n)
 
     if low in ("rads", "rad") or low.startswith("rad "):
         return {"label": "Rads", "value": mag, "unit": "rads",
                 "scales": False, "zeroed": True, "sign": True}
+    if "chance addiction" in low:
+        return {"label": "Addiction Chance", "value": mag, "unit": "percent",
+                "scales": False, "zeroed": False, "sign": False}
     if "disease chance" in low or low.startswith("chance"):
         return {"label": "Disease Chance", "value": mag, "unit": "percent",
                 "scales": False, "zeroed": True, "sign": False}
@@ -543,6 +577,10 @@ def _effect_fields(name: str, magnitude: Optional[float],
     if "restore health" in low or low == "restore health":
         total = (mag or 0) * duration if (mag and duration) else mag
         return {"label": "Restores Health", "value": total, "unit": "health",
+                "scales": True, "zeroed": False, "sign": False}
+    if "remove radiation" in low:
+        total = (mag or 0) * duration if (mag and duration) else mag
+        return {"label": "Removes Rads", "value": total, "unit": "flat",
                 "scales": True, "zeroed": False, "sign": False}
     return {"label": label, "value": mag, "unit": "flat",
             "scales": True, "zeroed": False, "sign": True}
@@ -1996,6 +2034,108 @@ def _patch_random_encounters(doc: Dict[str, Any]) -> None:
             r["type_url"] = url
 
 
+# ── Farming - Junk (junk_spawns_config) ──────────────────────────────────────
+def _scrap_yield(formid: str, data_dir: str) -> str:
+    """'2 Ceramic, 1 Asbestos' — MISC MCQP (component:size) x CMPO CVPA (size -> count)."""
+    csv.field_size_limit(10 ** 9)
+    misc, cmpo = _newest(data_dir, "MISC_Export_*.tsv"), _newest(data_dir, "CMPO_Export_*.tsv")
+    if not misc or not cmpo:
+        return ""
+    mcqp = ""
+    with open(misc, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        rd = csv.reader(fh, delimiter="\t")
+        head = next(rd)
+        if "MCQP" not in head:
+            return ""
+        col = head.index("MCQP")
+        for row in rd:
+            if row and row[0].upper() == formid.upper():
+                mcqp = row[col] if col < len(row) else ""
+                break
+    comps = {r["CMPO_EDID"]: r for r in _read_tsv(cmpo)}
+    out = []
+    for part in filter(None, mcqp.split("|")):
+        comp, _, size = part.partition(":")
+        sizes = dict(p.split(":")[:2] for p in (comps.get(comp, {}).get("CVPA") or "").split("|") if ":" in p)
+        if comp in comps and size in sizes:
+            out.append(f"{sizes[size]} {comps[comp]['FULL']}")
+    return ", ".join(out)
+
+
+def _build_junk_used_for(cfg: Dict[str, Any], dist_dir: str, data_dir: str) -> Dict[str, Any]:
+    """Used For on a junk page: what it scraps into + every challenge naming ANY of the
+    page's items. recipes None = the renderer leaves the cooking block off."""
+    items = cfg["items"]
+    yields = [(i["full"], _scrap_yield(i["formid"], data_dir)) for i in items]
+    if len(items) == 1:
+        lead = f"Scraps into {yields[0][1]}." if yields[0][1] else ""
+    else:
+        lead = " ".join(f"{n} scraps into {y}." for n, y in yields if y)
+    chals: Dict[str, Dict[str, Any]] = {}
+    for i in items:
+        for ch in build_challenges(i["formid"], dist_dir):
+            if ch.get("page") == "cut" or re.match(r"(?i)(cut|zzz|del)_", ch.get("edid") or ""):
+                continue
+            chals.setdefault(ch.get("edid") or ch["name"], ch)
+    rank = {"Daily": 0, "Weekly": 1}
+    rows = sorted(chals.values(), key=lambda c: (rank.get(c["type"], 2), c["required"] or 0))
+    return {"lead": lead, "challenges": rows, "recipes": None,
+            "challenge_notes": cfg.get("challenge_notes") or []}
+
+
+# Safes and coolers also run this list. Every entry needs an ACTIVE "Collect ..."
+# challenge for that item, so its loot is only there while you have the challenge.
+# rng76 counts it as always on (same treatment as build_nuka_cola_guide_docs).
+JUNK_CHALLENGE_LIST = "RA_SCORE_LLS_Loot_ContextualJunk"
+
+
+def _junk_sections(doc: Dict[str, Any], cfg: Dict[str, Any], closure, targets: set,
+                   rates: "VendorRates", cont_names: Dict[str, str], tables: Any) -> None:
+    """Junk pages, after the shared patches: challenge-only containers split out,
+    events re-rated without the challenge-only list, and plain names everywhere."""
+    from junk_spawns_config import EVENT_NAMES
+    tsv_dir = os.path.join(REPO, "tsv")
+    lid = rates.edid2fid.get(JUNK_CHALLENGE_LIST)
+    table, cache = rates.lvli.entries_by_list, rates.res._cache
+    saved = table.get(lid)
+    everything = list((doc["drop_rates"].get("containers") or {}).get("types") or [])
+    try:
+        if saved is not None:
+            table[lid] = []
+        cache.clear()
+        _patch_containers(doc, closure, targets, rates, cont_names or {}, tables,
+                          placed_bases=live_cont_bases(tsv_dir), corpse_bodies=True, npc_dir=tsv_dir)
+        _patch_creatures(doc, cfg, closure, targets, rates, tables, tsv_dir)
+        _patch_events_activities(doc, rates, targets, closure_lists=closure, tables=tables)
+    finally:
+        if saved is not None:
+            table[lid] = saved
+        cache.clear()
+    node = doc["drop_rates"]["containers"]
+    have = {(t["name"], t["rate_display"]) for t in node["types"]}
+    extra = [t for t in everything if (t["name"], t["rate_display"]) not in have]
+    if extra:
+        node["challenge_types"] = extra
+        node["challenge_lead"] = ("While you have an active daily or weekly \u201cCollect a "
+                                  f"{cfg['name']}\u201d challenge, these also have a chance:")
+    for it in (doc["drop_rates"].get("creatures") or {}).get("items") or []:
+        if re.search(r"^only during [A-Z][a-z]+(?:[A-Z][a-z]+)+$", it.get("note") or ""):
+            it["note"] = "only in one quest or event"
+    out, seen = [], set()
+    for r in doc.get("events_activities") or []:
+        name, typ = r["name"], r["type"]
+        if r.get("edid") in EVENT_NAMES:
+            if EVENT_NAMES[r["edid"]] is None:
+                continue
+            name, typ = EVENT_NAMES[r["edid"]]
+        key = (name, r.get("rate_display"))
+        if key not in seen:
+            seen.add(key)
+            out.append(dict(r, name=name, type=typ,
+                            note=(r.get("note") or "").replace(r["name"], name)))
+    doc["events_activities"] = out
+
+
 # ── Assemble + inject ────────────────────────────────────────────────────────
 def build_used_for(cfg: Dict[str, Any], dist_dir: str, data_dir: str,
                    recipe_guide: Dict[str, Any], bench_cat: Dict[str, str]) -> Dict[str, Any]:
@@ -2004,6 +2144,8 @@ def build_used_for(cfg: Dict[str, Any], dist_dir: str, data_dir: str,
     edid = (items[0].get("edid") if items else "") or ""
     name = cfg["name"]
     guide_urls = _load_guide_urls()
+    if cfg.get("junk"):
+        return _build_junk_used_for(cfg, dist_dir, data_dir)
     return {
         "consumption": build_consumption(formid, data_dir, name),
         "modifiers": build_modifiers(data_dir),
@@ -2359,6 +2501,8 @@ def inject(slug: str, used_for: Dict[str, Any], cfg: Dict[str, Any], dist_dir: s
                       npc_dir=os.path.join(REPO, "tsv"))
     _patch_creatures(doc, cfg, closure_lists, _target_fids(cfg), rates, tables,
                      os.path.join(REPO, "tsv"))
+    if cfg.get("junk") and rates and tables and closure_lists:
+        _junk_sections(doc, cfg, closure_lists, _target_fids(cfg), rates, cont_names or {}, tables)
     # Random-encounter TYPE -> that type's guide page (guide-index driven).
     _patch_random_encounters(doc)
     _patch_farming_tips(doc)

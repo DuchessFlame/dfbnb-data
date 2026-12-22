@@ -2106,6 +2106,10 @@ except ImportError:  # pragma: no cover - chems module optional
     CHEM_SETS = []
 ALL_SETS = ALL_SETS + list(CHEM_SETS)
 
+# ── DF Farming - Junk (Pre-War Money, Beer Bottle, Teapot) ─────────────────────
+from junk_spawns_config import JUNK_SETS  # noqa: E402
+ALL_SETS = ALL_SETS + list(JUNK_SETS)
+
 # Slug → config dict, for --item <slug> lookup in the build script.
 SETS_BY_SLUG = {s["slug"]: s for s in ALL_SETS}
 

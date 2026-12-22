@@ -220,6 +220,8 @@ def image_base(doc, slug, name="", category=None):
     if category is None:
         if slug.startswith("chems-"):
             category = "farming-chems"
+        elif slug.startswith("junk-"):
+            category = "farming-junk"
         elif slug in _EGG_SLUGS:
             category = "farming-eggs"
         elif slug.startswith("nuka") or slug in ("sunset-sarsaparilla", "nukashine"):

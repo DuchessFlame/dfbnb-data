@@ -1,0 +1,111 @@
+{
+  "quest": "00304A39",
+  "category": "activities",
+  "blurb": "Use the lure to trap a Scorchbeast on the ground and defeat it!",
+  "boss": {
+    "npc": "FSS01_ScorchBeast",
+    "alias": "Scorchbeast",
+    "legendary": {
+      "is": true,
+      "stars": 3
+    }
+  },
+  "lateStage": 600,
+  "intro": [
+    "It's a Trap is a boss fight at one of the Free States Scorchbeast traps in the east of the map. Set off the lure, wait for the Scorchbeast to come in, then kill it while the trap holds it on the ground. When the trap runs out of power, the Scorchbeast can fly again and the event is over."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (3★ legendary)"
+    ],
+    [
+      "Time limit",
+      "{timer} from setting off the lure, then the event fails"
+    ],
+    [
+      "Set off the lure within",
+      "{obj:200}, or the event fails"
+    ],
+    [
+      "Late joining",
+      "Closes once the Scorchbeast is down to 30% health"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "The event fails if",
+      "The trap runs out of power first"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Set Off the Lure",
+      "objectives": [
+        200
+      ],
+      "body": [
+        "Go to the trap marked on your map and use the lure. You have {obj:200} to do it, and if nobody does, the event ends there.",
+        "Before you press it, make sure your team is ready. The event timer starts the moment the lure goes off, and enemies come to the noise."
+      ],
+      "images": [
+        [
+          "step-1-lure.avif",
+          "The lure at the Scorchbeast trap."
+        ]
+      ]
+    },
+    {
+      "title": "Get Ready for the Scorchbeast",
+      "objectives": [
+        300
+      ],
+      "body": [
+        "You have {obj:300} before the Scorchbeast lands. Scorched also start attacking the trap, so expect a crowd around you for the whole fight:",
+        {
+          "enemies": []
+        }
+      ],
+      "images": [
+        [
+          "step-2-scorchbeast-landing.avif",
+          "The Scorchbeast coming in to land."
+        ]
+      ]
+    },
+    {
+      "title": "Kill the Scorchbeast on the Ground",
+      "objectives": [
+        400
+      ],
+      "body": [
+        "Once it lands, the trap keeps the Scorchbeast on the ground, so melee weapons work just as well as guns here. Put your damage into the Scorchbeast and only clear the Scorched when they get in your way, because more keep coming until it dies.",
+        "Late joining shuts off when it drops to 30% health."
+      ],
+      "images": [
+        [
+          "step-3-scorchbeast-trapped.avif",
+          "The Scorchbeast held on the ground by the trap."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "Killing the Scorchbeast completes the activity, the Scorched stop coming, and everyone taking part gets the event reward. Loot the Scorchbeast before you leave.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-4-scorchbeast-dead.avif",
+          "The Scorchbeast after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "a7686671106a"
+}

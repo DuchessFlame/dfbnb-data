@@ -1,0 +1,177 @@
+{
+  "quest": "00331AB2",
+  "category": "activities",
+  "name": "Battle Bots",
+  "alsoFight": [
+    "LvlMrGutsy"
+  ],
+  "boss": {
+    "npc": "MTR10SentryBot01",
+    "alias": "Robot01",
+    "noun": "robot",
+    "type": "Sentry Bot",
+    "legendary": {
+      "is": true,
+      "stars": 3,
+      "hideStars": true
+    },
+    "extra": [
+      [
+        "Event buff",
+        "+99 Damage Resistance during the event"
+      ]
+    ]
+  },
+  "lateStage": 160,
+  "intro": [
+    "Battle Bots is a short activity at Mount Blair Trainyard in the Ash Heap. A Hornwright Mining Company security robot is on patrol there. Damage it and it runs back to its bunker for repairs; follow it, take two keycards off a pair of Mr. Gutsys, open both keycard readers together, and hit the master shutdown to finish the event and loot the bunker."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (Sentry Bot)"
+    ],
+    [
+      "Time limit",
+      "{timer}, then the event fails"
+    ],
+    [
+      "Keycard reader window",
+      "{prop:MTR10_KeypadTimer}"
+    ],
+    [
+      "Late joining",
+      "Closes once the bunker opens"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "Won't start while",
+      "Lode Baring is running"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Find and Fight the Security Robot",
+      "objectives": [
+        10
+      ],
+      "body": [
+        "The event starts when you walk into range of the patrolling {boss} just north of the Mount Blair Trainyard. The event timer starts at the same moment.",
+        "Your job here is to damage it. You don't need to kill it: once it has taken enough damage it switches to retreat mode and heads home."
+      ],
+      "images": [
+        [
+          "step-1-security-robot.avif",
+          "The {boss} on patrol near Mount Blair Trainyard."
+        ]
+      ]
+    },
+    {
+      "title": "Follow It Back to the Bunker",
+      "objectives": [
+        20
+      ],
+      "body": [
+        "When the robot breaks off, it travels to its bunker about 40 metres north of where the event started. Stay with it and keep the pressure on. The bunker opens as soon as you get there, whether the robot reaches its door first or you walk into the bunker's trigger area."
+      ],
+      "images": [
+        [
+          "step-2-robot-retreating.avif",
+          "The robot heading back to its bunker."
+        ],
+        [
+          "step-2-bunker-door.avif",
+          "The Hornwright bunker door."
+        ]
+      ]
+    },
+    {
+      "title": "Kill It Before It Gets Home",
+      "tag": "Optional",
+      "body": [
+        "If your team out-damages the robot and destroys it before it finishes retreating, the event skips the chase. The journal tells you to head for the bunker it came from, and the bunker opens just the same. Everything from Step 3 on carries on as normal."
+      ],
+      "images": [
+        [
+          "optional-robot-destroyed-early.avif",
+          "The robot destroyed before it reached the bunker."
+        ]
+      ]
+    },
+    {
+      "title": "Take the Two Bunker Keycards",
+      "kicker": "Retrieve Bunker Keycard Alpha and Keycard Beta",
+      "body": [
+        "Once the bunker is open, two Mr. Gutsys spawn and make their way to the area, one carrying each card: Hornwright Bunker Card Alpha and Hornwright Bunker Card Beta. Kill both and pick up the cards. If the Security Robot is still standing, it now turns and fights you at the bunker too.",
+        "This is also the point where late joining shuts off. Anyone who isn't in the event by now can't join this run."
+      ],
+      "images": [
+        [
+          "step-3-mr-gutsy-alpha.avif",
+          "Mr. Gutsy carrying Bunker Card Alpha."
+        ],
+        [
+          "step-3-mr-gutsy-beta.avif",
+          "Mr. Gutsy carrying Bunker Card Beta."
+        ]
+      ]
+    },
+    {
+      "title": "Use Both Keycard Readers Together",
+      "kicker": "Activate Access Keypad Alpha and Access Keypad Beta",
+      "body": [
+        "Inside the bunker are two Keycard Readers, one on each side. Use one, and a {prop:MTR10_KeypadTimer} countdown starts for the other (\"Activate the Other Keypad\"). If the second reader isn't used inside that window, you'll need to use both again.",
+        {
+          "list": [
+            "**With a team:** put one player on each reader and use them on a count.",
+            "**Solo:** the readers are only about 7 metres apart, so use one and run straight across. A movement speed buff or sprinting helps."
+          ]
+        }
+      ],
+      "images": [
+        [
+          "step-4-keycard-reader-alpha.avif",
+          "Keycard Reader Alpha."
+        ],
+        [
+          "step-4-keycard-reader-beta.avif",
+          "Keycard Reader Beta."
+        ]
+      ]
+    },
+    {
+      "title": "Hit the Master Shutdown",
+      "objectives": [
+        190
+      ],
+      "body": [
+        "With both readers active, the Master Shutdown Button between them lights up. Press it to shut the {boss} down for good. Do it quickly: the event timer is still running."
+      ],
+      "images": [
+        [
+          "step-5-master-shutdown.avif",
+          "The Master Shutdown Button."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward and Loot the Bunker",
+      "body": [
+        "Pressing the shutdown completes the activity, and everyone taking part gets the event reward. The bunker also has three cabinets to loot before you leave.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-6-bunker-cabinets.avif",
+          "The three loot cabinets inside the bunker."
+        ]
+      ]
+    }
+  ],
+  "checked": "a9c1a582c514"
+}

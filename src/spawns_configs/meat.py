@@ -59,7 +59,12 @@ MEAT = [
     {"slug": "angler", "name": "Angler", "lld": r"^LLD_Creature_Angler",
      "tokens": ["angler"], "mappalachia": ["Angler"]},
     {"slug": "brahmin", "name": "Brahmin", "lld": r"^LLD_Creature_Brahmin",
-     "tokens": ["brahmin"], "mappalachia": []},
+     "tokens": ["brahmin"], "mappalachia": [],
+     # Moon_Ambush_* is the Beasts of Burden event's pack brahmin, not an ambush point.
+     "ambush_exclude": ["moon_ambush"], "check_enabled": True,
+     # Duchess's directions to these start at Green Country Lodge; Flatwoods is nearer.
+     "marker_refs": {r: "Green Country Lodge" for r in
+                     ("3DB3DF", "3DB3E5", "3DB3E0", "3DB3DB", "3DB3DC", "3DB3DD", "3DB3DE")}},
     {"slug": "cat", "name": "Cat", "lld": r"^LLD_Creature_Cat(?![A-Za-z])",
      "tokens": ["cat"], "ambush_tokens": ["cat"], "ambush_exclude": ["fabricat"],
      "mappalachia": ["Cat"], "promote_unique_placements": True},

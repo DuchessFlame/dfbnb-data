@@ -78,6 +78,8 @@ def category_folder(source, slug):
         return ".Farming - Nuka Cola"
     if slug.startswith("chems-"):
         return ".Farming - Chems"
+    if slug.startswith("junk-"):
+        return ".Farming - Junk"
     if slug in EGG_SLUGS:
         return ".Farming - Eggs"
     return ".Farming - Non Perishable"
@@ -116,8 +118,11 @@ def discover():
     dist = os.path.join(REPO, "dist")
     jobs = []
 
-    def add(source, path, slug):
-        if slug in SKIP_SLUGS:
+    def add(source, path, slug, title_name=False):
+        # plant-<x> pages (build_plant_combo_guides.py) use the maps of dist/plants/<x>,
+        # so drawing them again would make a second folder under Non Perishable.
+        if slug in SKIP_SLUGS or (source == "farming" and slug.startswith(("plant-", "nuka-"))
+                                  and not slug.endswith("-candy")):
             return
         try:
             doc = json.load(open(path, encoding="utf-8"))
@@ -133,7 +138,9 @@ def discover():
         placements = sum(len(l.get("spawns") or []) or l.get("count", 0)
                          for r in regions for l in (r.get("locations") or []))
         jobs.append({"slug": slug, "source": source,
-                     "name": doc.get("name") or slug, "placements": placements})
+                     "name": (re.sub(r" Locations$", "", doc.get("page_title") or "")
+                              if title_name else doc.get("name")) or slug,
+                     "placements": placements})
 
     d = os.path.join(dist, "farming_spawns")
     for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
@@ -146,10 +153,13 @@ def discover():
             if fn.endswith(".json"):
                 add(source, os.path.join(d, fn), fn[:-len(".json")])
 
-    for fn in sorted(os.listdir(dist)):
-        if fn.startswith("nuka_cola_spawns_") and fn.endswith(".json"):
-            add("nuka", os.path.join(dist, fn),
-                fn[len("nuka_cola_spawns_"):-len(".json")])
+    d = os.path.join(dist, "farming_spawns")
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if fn.startswith("nuka-") and fn.endswith("_spawns.json") and "-candy_" not in fn:
+            # The in-game name (Nuka-Cherry) is not the folder name (Nuka Cola Cherry);
+            # the page title is.
+            add("nuka", os.path.join(d, fn), fn[len("nuka-"):-len("_spawns.json")],
+                title_name=True)
 
     return jobs
 

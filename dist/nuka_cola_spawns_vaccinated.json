@@ -3,7 +3,7 @@
   "generated": "2026-12-21",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "source_formids": [],
-  "lists_in_closure": 0,
+  "lists_in_closure": 7,
   "source_totals": {},
   "unresolved": {}
  },
@@ -58,10 +58,164 @@
   "total_markers": 0,
   "total": 0
  },
- "used_for": {},
- "farming_tips": {},
+ "used_for": {
+  "consumption": {
+   "object_type": "Drink",
+   "keywords": [
+    "Drink",
+    "Soda"
+   ],
+   "weight": 0.15,
+   "value": 10,
+   "addiction": null,
+   "herbivore": false,
+   "carnivore": false,
+   "note": "Nuka Cola Vaccinated is a drink consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Restore Health",
+     "display": "Restores 40 Health",
+     "duration": "20s",
+     "label": "Restores Health",
+     "value": 40.0,
+     "unit": "health",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Restore Health",
+     "display": "Restores 40 Health",
+     "duration": "2s",
+     "label": "Restores Health",
+     "value": 40.0,
+     "unit": "health",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Scorched Repellent",
+     "display": "+1 Scorched Repellent",
+     "duration": "10 min",
+     "label": "Scorched Repellent",
+     "value": 1.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  }
+ },
+ "farming_tips": {
+  "spoils": false,
+  "spoil_duration_hours": null,
+  "base_weight": 0.15,
+  "object_type": "Drink",
+  "yield_perk": null,
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.08
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.01
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.01,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.12
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.09
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.06
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.03
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.01
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": false,
+  "perk_cards": {
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   }
+  }
+ },
  "events_activities": [],
- "special_sources": {},
- "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-vaccinated/",
- "full_map": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-vaccinated/vaccinated.jpg"
+ "special_sources": {}
 }

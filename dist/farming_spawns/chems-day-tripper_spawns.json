@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 232,
   "source_totals": {
-   "direct": 52,
+   "direct": 50,
    "quest-reward": 35,
    "vendor": 5
   },
@@ -349,7 +349,7 @@
      "name": "Daytripper: Fortify Luck",
      "display": "+3 Daytripper: Fortify Luck",
      "duration": "10 min",
-     "label": "Daytripper: Fortify Luck",
+     "label": "Luck",
      "value": 3.0,
      "unit": "flat",
      "scales": true,
@@ -360,7 +360,7 @@
      "name": "Daytripper: Fortify Charisma",
      "display": "+3 Daytripper: Fortify Charisma",
      "duration": "10 min",
-     "label": "Daytripper: Fortify Charisma",
+     "label": "Charisma",
      "value": 3.0,
      "unit": "flat",
      "scales": true,
@@ -371,7 +371,7 @@
      "name": "Daytripper: Reduce Strength",
      "display": "+2 Daytripper: Reduce Strength",
      "duration": "10 min",
-     "label": "Daytripper: Reduce Strength",
+     "label": "Reduce Strength",
      "value": 2.0,
      "unit": "flat",
      "scales": true,
@@ -380,13 +380,13 @@
     },
     {
      "name": "Chance Addiction Daytripper",
-     "display": "35% chance to catch a disease",
+     "display": "35% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 35.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
@@ -402,9 +402,9 @@
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+720 GHL_SURV_Chem_Effect",
+     "display": "+720 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 720.0,
      "unit": "flat",
      "scales": true,
@@ -1446,6 +1446,54 @@
      ]
     },
     {
+     "marker": "Enclave Research Facility",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5E4D8A",
+      "5E531B",
+      "5E7042",
+      "5E7955",
+      "5E8822",
+      "5E8828",
+      "5E883E",
+      "5E883F",
+      "5E8840",
+      "5E884E",
+      "5E886D",
+      "5EBECD",
+      "5EBEF6",
+      "5EBF86",
+      "5EF061",
+      "5EF1F2",
+      "5EF26F",
+      "5EF270"
+     ],
+     "coords": [
+      -935.8,
+      8795.3
+     ],
+     "spawns": [
+      {
+       "label": "",
+       "ref": "5EF26F",
+       "source_type": "direct",
+       "coords": [
+        7393.5,
+        1515.1
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
      "marker": "Gauley Mine Exit",
      "count": 1,
      "sources": {
@@ -2164,54 +2212,6 @@
        "coords": [
         33260.1,
         -47051.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Enclave Research Facility",
-     "count": 1,
-     "sources": {
-      "direct": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "5E4D8A",
-      "5E531B",
-      "5E7042",
-      "5E7955",
-      "5E8822",
-      "5E8828",
-      "5E883E",
-      "5E883F",
-      "5E8840",
-      "5E884E",
-      "5E886D",
-      "5EBECD",
-      "5EBEF6",
-      "5EBF86",
-      "5EF061",
-      "5EF1F2",
-      "5EF26F",
-      "5EF270"
-     ],
-     "coords": [
-      -935.8,
-      8795.3
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "5EF26F",
-       "source_type": "direct",
-       "coords": [
-        7393.5,
-        1515.1
        ],
        "image_top": "",
        "directions": "",
@@ -3573,9 +3573,9 @@
    "locations": [
     {
      "marker": "Aquarium of the Atlantic",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -3595,8 +3595,7 @@
       "741598",
       "741683",
       "741ABD",
-      "743A94",
-      "743AAD"
+      "743A94"
      ],
      "coords": [
       -3302.1,
@@ -3606,18 +3605,6 @@
       {
        "label": "",
        "ref": "6EF6AC",
-       "source_type": "direct",
-       "coords": [
-        1137.1,
-        75.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "743AAD",
        "source_type": "direct",
        "coords": [
         1137.1,
@@ -3780,9 +3767,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -3819,7 +3806,6 @@
       "7387F5",
       "738872",
       "738ECC",
-      "7390AA",
       "7393B7",
       "7393FC"
      ],
@@ -3831,18 +3817,6 @@
       {
        "label": "",
        "ref": "66577C",
-       "source_type": "direct",
-       "coords": [
-        2607.4,
-        9811.8
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7390AA",
        "source_type": "direct",
        "coords": [
         2607.4,
@@ -4312,12 +4286,10 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "45D7C8",
-       "47D13F",
-       "619ED1",
-       "61A774"
+       "47D13F"
       ]
      },
      {
@@ -4368,12 +4340,10 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "550290",
-       "5506DF",
-       "6737C3",
-       "673BF1"
+       "5506DF"
       ]
      },
      {
@@ -4534,16 +4504,12 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "31E592",
        "31E593",
        "31E594",
-       "31E595",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "31E595"
       ]
      },
      {
@@ -4857,7 +4823,7 @@
       ]
      }
     ],
-    "placements": 178
+    "placements": 170
    },
    {
     "region": "Toxic Valley",
@@ -5799,14 +5765,11 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "3652BE",
        "3665A4",
-       "3665AC",
-       "610F3F",
-       "610F62",
-       "610F66"
+       "3665AC"
       ]
      },
      {
@@ -5853,7 +5816,7 @@
       ]
      }
     ],
-    "placements": 127
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -6268,16 +6231,12 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
@@ -6294,7 +6253,7 @@
       ]
      }
     ],
-    "placements": 15
+    "placements": 11
    },
    {
     "region": "The Pitt",
@@ -6316,18 +6275,13 @@
      },
      {
       "name": "The Foundry",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -6359,11 +6313,11 @@
       ]
      }
     ],
-    "placements": 35
+    "placements": 30
    }
   ],
   "total_markers": 248,
-  "total": 809,
+  "total": 789,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/day-tripper/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/day-tripper/",
@@ -7171,5 +7125,63 @@
    }
   ]
  },
- "total": 92
+ "total": 59,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Aquarium of the Atlantic (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/atlantic-city-aquarium-of-the-atlantic-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "High Knob Fire Tower (Skyline Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/skyline-valley-high-knob-fire-tower-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "Monongah Power Plant (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/savage-divide-monongah-power-plant-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Boardwalk (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/atlantic-city-the-boardwalk-cell-map.jpg",
+   "desc": "9 spawns inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Pitt - Industrial (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/the-pitt-the-pitt-industrial-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "The Pitt - Trench (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/the-pitt-the-pitt-trench-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Transmission Station 1AT-U03 (Enclave Research Facility) (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/forest-transmission-station-1at-u03-enclave-research-facility-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Whitespring Mall (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/day-tripper/savage-divide-whitespring-mall-cell-map.jpg",
+   "desc": "7 spawns inside"
+  }
+ ]
 }

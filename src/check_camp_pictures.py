@@ -66,11 +66,13 @@ LOCAL = {
     "collectrons": r".CAMP Items\Collectrons",
     "dispensers": r".CAMP Items\Dispensers",
     "food": r".CAMP Items\Food",
+    "generators": r".CAMP Items\Generators",
     "fridges-and-cryos": r".CAMP Items\Fridges and Cryos",
     "mystery-machines": r".CAMP Items\Mystery Machines",
     "repair-bots": r".CAMP Items\Repair Bots",
     "resource-generators": r".CAMP Items\Resource Generator",
     "utility-services": r".CAMP Items\Services",
+    "water": r".CAMP Items\Water",
     "weather-stations": r".CAMP Items\Weather Stations",
 }
 

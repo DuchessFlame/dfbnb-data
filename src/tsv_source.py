@@ -503,8 +503,10 @@ def _code_lines(lines):
         except (tokenize.TokenError, IndentationError, SyntaxError):
             out = set(range(1, len(lines) + 1))
         _CODE_LINES.clear()
-        _CODE_LINES[key] = out
-    return _CODE_LINES[key]
+        # Keep the list itself too: without it Python can free it and give the next
+        # file's list the same id(), so that file was judged on this one's lines (22 Dec 2026).
+        _CODE_LINES[key] = (lines, out)
+    return _CODE_LINES[key][1]
 
 
 _MTIME_KEY = re.compile(r"key\s*=\s*(?:lambda\s+\w+\s*:\s*)?(?:\(?[^)]*,\s*)?os\.path\.getmtime")

@@ -4,7 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 231,
   "source_totals": {
-   "direct": 13,
+   "direct": 12,
    "quest-reward": 35,
    "vendor": 5
   },
@@ -349,7 +349,7 @@
      "name": "Fury: Reduce Perception",
      "display": "+5 Fury: Reduce Perception",
      "duration": "3 min",
-     "label": "Fury: Reduce Perception",
+     "label": "Reduce Perception",
      "value": 5.0,
      "unit": "flat",
      "scales": true,
@@ -360,7 +360,7 @@
      "name": "Fury: Fortify Damage Resistance",
      "display": "+25 Fury: Fortify Damage Resistance",
      "duration": "3 min",
-     "label": "Fury: Fortify Damage Resistance",
+     "label": "Damage Resistance",
      "value": 25.0,
      "unit": "flat",
      "scales": true,
@@ -402,20 +402,20 @@
     },
     {
      "name": "Chance Addiction Fury",
-     "display": "35% chance to catch a disease",
+     "display": "35% chance of addiction",
      "duration": null,
-     "label": "Disease Chance",
+     "label": "Addiction Chance",
      "value": 35.0,
      "unit": "percent",
      "scales": false,
-     "zeroed": true,
+     "zeroed": false,
      "sign": false
     },
     {
      "name": "GHL_SURV_Chem_Effect",
-     "display": "+1440 GHL_SURV_Chem_Effect",
+     "display": "+1440 Feral Meter (ghouls)",
      "duration": null,
-     "label": "GHL_SURV_Chem_Effect",
+     "label": "Feral Meter (ghouls)",
      "value": 1440.0,
      "unit": "flat",
      "scales": true,
@@ -3250,9 +3250,9 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
@@ -3289,7 +3289,6 @@
       "7387F5",
       "738872",
       "738ECC",
-      "7390C3",
       "7393B7",
       "7393FC"
      ],
@@ -3301,18 +3300,6 @@
       {
        "label": "",
        "ref": "66584B",
-       "source_type": "direct",
-       "coords": [
-        2172.9,
-        5482.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7390C3",
        "source_type": "direct",
        "coords": [
         2172.9,
@@ -3637,12 +3624,10 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "45D7C8",
-       "47D13F",
-       "619ED1",
-       "61A774"
+       "47D13F"
       ]
      },
      {
@@ -3693,12 +3678,10 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "550290",
-       "5506DF",
-       "6737C3",
-       "673BF1"
+       "5506DF"
       ]
      },
      {
@@ -3859,16 +3842,12 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "31E592",
        "31E593",
        "31E594",
-       "31E595",
-       "677044",
-       "677045",
-       "677046",
-       "677047"
+       "31E595"
       ]
      },
      {
@@ -4182,7 +4161,7 @@
       ]
      }
     ],
-    "placements": 178
+    "placements": 170
    },
    {
     "region": "Toxic Valley",
@@ -5117,14 +5096,11 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 6,
+      "placements": 3,
       "refs": [
        "3652BE",
        "3665A4",
-       "3665AC",
-       "610F3F",
-       "610F62",
-       "610F66"
+       "3665AC"
       ]
      },
      {
@@ -5171,7 +5147,7 @@
       ]
      }
     ],
-    "placements": 127
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -5586,16 +5562,12 @@
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 8,
+      "placements": 4,
       "refs": [
        "6EC669",
        "6EC66A",
        "6EC66B",
-       "6EC66F",
-       "741A77",
-       "741A7B",
-       "741A7C",
-       "741A7D"
+       "6EC66F"
       ]
      },
      {
@@ -5612,7 +5584,7 @@
       ]
      }
     ],
-    "placements": 15
+    "placements": 11
    },
    {
     "region": "The Pitt",
@@ -5634,18 +5606,13 @@
      },
      {
       "name": "The Foundry",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "647BAC",
        "6553C7",
        "6553D4",
        "6611ED",
-       "66584C",
-       "7372BA",
-       "7383AC",
-       "7383B8",
-       "738E6C",
-       "7390C2"
+       "66584C"
       ]
      },
      {
@@ -5677,11 +5644,11 @@
       ]
      }
     ],
-    "placements": 35
+    "placements": 30
    }
   ],
   "total_markers": 247,
-  "total": 808,
+  "total": 788,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/fury/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-chems/fury/",
@@ -6489,5 +6456,23 @@
    }
   ]
  },
- "total": 53
+ "total": 49,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/fury/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/fury/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

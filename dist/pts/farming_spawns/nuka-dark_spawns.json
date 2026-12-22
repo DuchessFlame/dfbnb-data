@@ -1,0 +1,908 @@
+{
+ "_meta": {
+  "generated": "2026-12-21",
+  "source": "dist/nuka_cola_spawns_dark.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
+ },
+ "set": "nuka-cola",
+ "slug": "nuka-dark",
+ "name": "Nuka-Cola Dark",
+ "form_id": "00113294",
+ "used_for": {
+  "consumption": {
+   "object_type": "Drink",
+   "keywords": [
+    "Drink",
+    "Alcohol",
+    "Soda"
+   ],
+   "weight": 1.0,
+   "value": 30,
+   "addiction": "Alcohol Addiction",
+   "herbivore": false,
+   "carnivore": false,
+   "note": "Nuka-Cola Dark is a drink consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Fortify Strength",
+     "display": "+1 Fortify Strength",
+     "duration": "3 min",
+     "label": "Strength",
+     "value": 1.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Fortify Endurance",
+     "display": "+1 Fortify Endurance",
+     "duration": "3 min",
+     "label": "Endurance",
+     "value": 1.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Reduce Perception",
+     "display": "+1 Reduce Perception",
+     "duration": "3 min",
+     "label": "Perception",
+     "value": -1.0,
+     "unit": "flat",
+     "scales": true,
+     "zeroed": false,
+     "sign": true
+    },
+    {
+     "name": "Quench Thirst",
+     "display": "Quenches thirst (540/9 min)",
+     "duration": null,
+     "label": "Quenches Thirst",
+     "value": 540.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Chance Addiction Alcohol",
+     "display": "15% chance of addiction",
+     "duration": null,
+     "label": "Addiction Chance",
+     "value": 15.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": false,
+     "sign": false
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "name": "Collect a Nuka-Cola Dark",
+    "edid": "SCORE_Challenge_Daily_Collect_NukaColaDark",
+    "page": "daily",
+    "type": "Daily",
+    "required": 2
+   },
+   {
+    "name": "Craft a Nuka-Cola Dark",
+    "edid": "SCORE_Challenge_Daily_Craft_NukaColaDark_Brewing",
+    "page": "daily",
+    "type": "Daily",
+    "required": 1
+   },
+   {
+    "name": "Drink Nuka-Cola Dark",
+    "edid": "SCORE_Challenge_Daily_Consume_NukaColaDark",
+    "page": "daily",
+    "type": "Daily",
+    "required": 2
+   },
+   {
+    "name": "Drink Nuka-Cola Dark",
+    "edid": "SCORE_Challenge_Weekly_Consume_NukaColaDark",
+    "page": "weekly",
+    "type": "Weekly",
+    "required": 5
+   },
+   {
+    "name": "Nuka-Connoisseur - Drink Nuka-Cola Dark",
+    "edid": "ATX_DE2022_NukaWorld_Challenge_Event_Consume_NukaCola_SUB_Dark",
+    "page": "season:nuka-world",
+    "type": "Mini Season",
+    "required": 10
+   },
+   {
+    "name": "Acquire Nuka-Cola flavors: Nuka-Cola Dark",
+    "edid": "Challenge_Lifetime_Quest_P01C_Tadpole_Badge_Possum_Collector_Sub_AcquireNukaColaNukaColaDark",
+    "page": "scouts-possum",
+    "type": "Lifetime",
+    "required": 1
+   },
+   {
+    "name": "Consume Nuka-Cola Dark",
+    "edid": "CUT_Challenge_Weekly_Consume_Alcohol_Sub_NukaColaDark_Low_Brewing",
+    "page": "cut",
+    "type": "Weekly",
+    "required": 1
+   }
+  ],
+  "recipes": [],
+  "obtain": {
+   "recipes": [
+    {
+     "name": "Fermentable Nuka-Cola Dark",
+     "form_id": "003F3053",
+     "recipe_edid": "co_Brewing_NukaDark",
+     "category": "Food",
+     "workbench": "Brewing Station",
+     "output_qty": 1,
+     "ingredients": [
+      {
+       "name": "Wood",
+       "qty": 3,
+       "url": "/df/farming/junk/wood/"
+      },
+      {
+       "name": "Boiled Water",
+       "qty": 3
+      },
+      {
+       "name": "Nuka-Cola",
+       "qty": 3
+      },
+      {
+       "name": "Snaptail Reed",
+       "qty": 3,
+       "url": "/bnb/farming/plants/snaptail-reed/"
+      }
+     ],
+     "effects": [
+      {
+       "name": "Disease Chance",
+       "display": "9% chance to catch a disease",
+       "duration": null,
+       "label": "Disease Chance",
+       "value": 9.0,
+       "unit": "percent",
+       "scales": false,
+       "zeroed": true,
+       "sign": false
+      }
+     ],
+     "how_to_obtain": "Recipe: Nuka-Cola Dark",
+     "plan_routes": [
+      {
+       "route": "Leo Petrov (C.A.M.P. ally vendor)",
+       "rate_display": "12.1094%",
+       "kind": "vendor"
+      },
+      {
+       "route": "Repeatable: Tipsy Taste-Test - Event",
+       "rate_display": "6.25%",
+       "kind": "quest"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": null,
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Mystery Machine",
+     "edid": "ATX_LL_NukaColaMysteryMachine",
+     "obtain": "",
+     "interval": "",
+     "items": [
+      {
+       "name": "Nuka-Cola Dark",
+       "form_id": "00113294",
+       "rate": 0.015,
+       "rate_display": "1.5%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "containers": {
+   "types": [],
+   "challenge_types": [
+    {
+     "name": "Cooler",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Mayor's Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Pre-War Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Security Office Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Super Duper Mart Safe",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Underdweller Dropbox",
+     "rate": 0.33516736400849934,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Safe",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
+    },
+    {
+     "name": "Vault Trunk",
+     "rate": 0.3351673640084992,
+     "rate_display": "33.5167%"
+    }
+   ],
+   "challenge_lead": "While you have an active daily or weekly “Collect Nuka-Cola” challenge that counts this drink, these also have a chance:"
+  },
+  "world_spawns": {
+   "rate": 0.5,
+   "rate_display": "50%",
+   "marker_label": "Nuka-Cola Dark",
+   "banner_label": "Nuka-Cola Dark"
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Nuka-Cola Vending Machine",
+   "marker": "Nuka-World on Tour",
+   "region": "Ash Heap",
+   "count": 1,
+   "rate": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "name": "Nuka-Cola Vending Machine",
+   "marker": "Showman's Pier",
+   "region": "Atlantic City",
+   "count": 1,
+   "rate": 1.0,
+   "rate_display": "100%",
+   "rate_lines": [
+    "100%"
+   ]
+  },
+  {
+   "name": "Bubbles",
+   "marker": "Whitespring Refuge",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "100%"
+   ],
+   "rate_display": "100%",
+   "rate_value": 1.0,
+   "count": 1
+  }
+ ],
+ "events_activities": [],
+ "treasure_maps": {
+  "maps": []
+ },
+ "farming_tips": {
+  "spoils": false,
+  "spoil_duration_hours": null,
+  "base_weight": 1.0,
+  "object_type": "Drink",
+  "yield_perk": null,
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.55
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.1
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.1,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.8
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.6
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.4
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.1
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": false,
+  "perk_cards": {
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   }
+  },
+  "extra_perks": [
+   {
+    "name": "Cola Nut",
+    "special": "Endurance",
+    "min_level": 14,
+    "ranks": 2,
+    "text": "makes the good effects of Nuka-Cola Dark 2 times as strong at rank 1 and 3 times at rank 2. It also stacks with Party Boy / Party Girl: rank 2 of both makes them 6 times as strong."
+   }
+  ],
+  "tips": [
+   {
+    "heading": "Leo Petrov (C.A.M.P. ally)",
+    "text": "Leo Petrov takes Nuka-Cola Dark. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+    "links": [
+     {
+      "name": "C.A.M.P. allies page",
+      "url": "/bnb/camp-items/allies/"
+     }
+    ],
+    "links_lead": "Every buff he can give is on the"
+   },
+   {
+    "heading": "Brewing",
+    "text": "Fermentable Nuka-Cola Dark ages into Nuka-Cola Dark. It takes 60 minutes in your stash or 30 minutes in the fermenter. Super Duper does not work when you craft it."
+   }
+  ]
+ },
+ "page_title": "Nuka Cola Dark Locations",
+ "blurb": "",
+ "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Eta Psi House",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/forest-eta-psi-house-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Highway Town Interior",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside (Burning Springs)"
+  },
+  {
+   "name": "Showman's Pier",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/atlantic-city-showman-s-pier-cell-map.jpg",
+   "desc": "7 spawns inside (Atlantic City)"
+  },
+  {
+   "name": "The Brown House",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/skyline-valley-the-brown-house-cell-map.jpg",
+   "desc": "1 spawn inside (Skyline Valley)"
+  },
+  {
+   "name": "Whitespring Refuge",
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/savage-divide-whitespring-refuge-cell-map.jpg",
+   "desc": "7 spawns inside (Savage Divide)"
+  }
+ ],
+ "full_map": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/dark.jpg",
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": [
+    {
+     "marker": "Showman's Pier",
+     "count": 7,
+     "sources": {
+      "direct": 7
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/atlantic-city-showmans-pier-map.avif",
+     "directions": "To access Showman’s Pier, follow the task and map markers for the second part of the Atlantic City: The Show Must Go On questline. After March 26, 2024, you can fast travel directly to Atlantic City without going through the Expo.\n\nOnce inside Showman’s Pier, walk forward through the two sets of red double doors. Stop at the stairs in front of you, then walk left, circling around the stairs and the wall.\n\nContinue until you reach the stage with the piano, then turn west to face the Soda Pop Bar. Nuka-Cola Dark spawns can be found on the shelves next to the broken vendor machine.",
+     "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/atlantic-city-showmans-pier-item.avif",
+     "refs": [
+      "6CCBAC",
+      "6CCBAD",
+      "6CCBAE",
+      "6CCBB0",
+      "6CCBB2",
+      "6CCBB3",
+      "6CCBB7"
+     ],
+     "coords": [
+      490.646545410156,
+      1688.37683105469
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 7,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Burning Springs",
+   "locations": [
+    {
+     "marker": "Highway Town Interior",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8310D0"
+     ],
+     "coords": [
+      -3264.47729492188,
+      13215.9365234375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "8310D0",
+       "source_type": "direct",
+       "coords": [
+        -3264.47729492188,
+        13215.9365234375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Eta Psi House",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "47F35C"
+     ],
+     "coords": [
+      157.474746704102,
+      1765.95776367187
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "47F35C",
+       "source_type": "direct",
+       "coords": [
+        157.474746704102,
+        1765.95776367187
+       ],
+       "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/forest-eta-psi-house-map.avif",
+       "directions": "From the spawn location, head South along the road and up the hill past the Ghoul spawns. Look for a building with a blue door on the right. Enter and stay on the ground floor. Check the \"Employees Only\" room on the SE wall for a possible spawn.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/forest-eta-psi-house-item.avif"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Investigator's Cabin",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "59B90A"
+     ],
+     "coords": [
+      63794.2421875,
+      -68078.90625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "59B90A",
+       "source_type": "direct",
+       "coords": [
+        63794.2421875,
+        -68078.90625
+       ],
+       "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/savage-divide-investigators-cabin-map.avif",
+       "directions": "From the fast travel point, run toward the cabin and clear any wolves. Continue East along the road to a building with a green roof. Enter and check the Nuka Cola machine on the West wall for a possible spawn.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/savage-divide-investigators-cabin-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Whitespring Refuge",
+     "count": 7,
+     "sources": {
+      "direct": 7
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-map.avif",
+     "directions": "Fast travel to The Whitespring Resort and select Whitespring Refuge.\n\nVeer right, ascend the stairs, and proceed to the Common Room. Enter Giuseppe’s Curios room.",
+     "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-soda-fountain.avif",
+     "refs": [
+      "626FDE",
+      "626FDF",
+      "626FE0",
+      "626FE1",
+      "626FE2",
+      "626FE3",
+      "626FE4"
+     ],
+     "coords": [
+      -6261.04052734375,
+      9284.9951171875
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 7,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [],
+     "spawns_compacted": true
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "The Brown House",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6F5143"
+     ],
+     "coords": [
+      1815.75805664062,
+      -484.686920166016
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "6F5143",
+       "source_type": "direct",
+       "coords": [
+        1815.75805664062,
+        -484.686920166016
+       ],
+       "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/skyline-valley-the-brown-house-map.avif",
+       "directions": "From the spawn-in location, face East and run forward.\n\nJump over the police car and the fence, continue running straight through the car park, and jump over the next fence—but stop before jumping over the third wall.\n\nFace North and walk straight until you reach the end of the stone wall. Face East, and you’ll see a wooden building on your left. Walk over and enter the building.\n\nFrom the door, turn left and walk over to the door on the West wall. Enter the room and walk over to the door in the corner on the West wall.\n\nGo down the stairs and open the blue doors. The Nuka-Cola Dark will spawn on top of the metal shelf in the SE corner of the room.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/skyline-valley-the-brown-house-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Slumber Mill Motel",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6F9B6B"
+     ],
+     "coords": [
+      21642.146484375,
+      -242961.359375
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "6F9B6B",
+       "source_type": "direct",
+       "coords": [
+        21642.146484375,
+        -242961.359375
+       ],
+       "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/skyline-valley-slumber-mill-motel-map.avif",
+       "directions": "From the spawn in location, follow the road East until you get to the bus. Turn left into the Red Rocket and Diner Car Park. Face North, and you will see the Nuka Cola Vending Machine against the wall of the Red Rocket, next to the large red fuel tank.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/skyline-valley-slumber-mill-motel-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Camp Liberty",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "752D6F"
+     ],
+     "coords": [
+      61560.19140625,
+      -255350.890625
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "752D6F",
+       "source_type": "direct",
+       "coords": [
+        61560.19140625,
+        -255350.890625
+       ],
+       "image_top": "",
+       "directions": "From the spawn in location, face East and follow the road towards the camp. Stop when you get to the Welcome Totem Pole and turn right. Follow the path South until you get to the campfire at the end. The Nuka-Cola Dark bottle will spawn on the table, to the left of the campfire.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/skyline-valley-camp-liberty-item.avif"
+      }
+     ]
+    },
+    {
+     "marker": "Old Rag Lookout",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8A6383"
+     ],
+     "coords": [
+      22777.86328125,
+      -232852.296875
+     ],
+     "breakdown": [
+      {
+       "label": "Nuka-Cola Dark",
+       "count": 1,
+       "source_type": "direct",
+       "rate_key": "world_spawns"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Nuka-Cola Dark",
+       "ref": "8A6383",
+       "source_type": "direct",
+       "coords": [
+        22777.86328125,
+        -232852.296875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0
+ },
+ "vendor_guides": [
+  {
+   "name": "Nuka-World on Tour - Nuka-Cola Vending Machines",
+   "directions": "From the spawn location, turn West and head toward the large red bottle behind Wild West Showdown (Cappy's Nuka-Cade).\n\nFollow the path to Pete Myers on the picnic bench on your left. Turn SW to find the Mixer Machines at the end of the path.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/nuka-world-on-tour-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/nuka-world-on-tour-vending-machines.avif"
+  },
+  {
+   "name": "Whitespring Refuge - Bubbles",
+   "directions": "Fast travel to The Whitespring Resort and select Whitespring Refuge.\n\nVeer right, ascend the stairs, and proceed to the Common Room. Enter Giuseppe’s Curios room.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/whitespring-refuge-bubbles.avif"
+  },
+  {
+   "name": "Showman's Pier - Nuka-Cola Vending Machine",
+   "directions": "Open Expeditions and select \"The Most Sensational Game\" or Showmen’s Pier.\n\nFollow the task markers to the Arcade. Inside, ascend the stairs to find the Mixer Machine near the door.",
+   "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/atlantic-city-showmans-pier-map.avif",
+   "image_bottom": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola/showmans-pier-vending-machine.avif"
+  }
+ ],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/nuka-cola-dark-banner-credit-garlic-wizard.avif",
+   "caption": "Nuka-Cola Dark",
+   "credit": "Image credit: Garlic Wizard on Discord"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/biv-credit-duchessflame.avif",
+   "caption": "Biv",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/leo-petrov-credit-duchessflame.avif",
+   "caption": "Leo Petrov",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/season_images/season-11/score_s11_utility_nukacolamysterymachine.avif",
+   "caption": "Nuka-Cola Mystery Machine",
+   "credit": "Image credit: Bethesda"
+  }
+ ]
+}

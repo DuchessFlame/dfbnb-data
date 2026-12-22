@@ -1,0 +1,157 @@
+{
+  "quest": "0068F383",
+  "category": "public-events",
+  "enemyNames": {
+    "MOON_Ambush_LvlCultistShotgun": "Cultist",
+    "MOON_Ambush_LvlCultistPistol": "Cultist",
+    "MOON_Ambush_LvlCultistMelee": "Cultist",
+    "MOON_Ambush_LvlCultistRanged": "Cultist"
+  },
+  "boss": {
+    "npc": "MOON_Ambush_LvlOgua",
+    "name": "Ogua",
+    "legendary": {
+      "is": true,
+      "stars": 3
+    }
+  },
+  "lateStage": null,
+  "intro": [
+    "Beasts of Burden is a raid on a cultist camp at Sacramental Glade in Cranberry Bog. Luca wants his stolen cargo back. Blow open the shacks, load his Brahmin with the cargo, then kill the Ogua that turns up at the end."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss} (3★ legendary)"
+    ],
+    [
+      "Time limit",
+      "{obj:100} to kill the boss"
+    ],
+    [
+      "Place the explosives within",
+      "{obj:40}"
+    ],
+    [
+      "Late joining",
+      "Open the whole event"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "Load the cargo within",
+      "{obj:80}"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Talk to Luca",
+      "objectives": [
+        20,
+        25
+      ],
+      "body": [
+        "Find Luca and talk to him. You have {obj:20}, and the event ends if nobody does. He then explains the plan."
+      ],
+      "images": [
+        [
+          "step-1-luca.avif",
+          "Luca and his Brahmin."
+        ]
+      ]
+    },
+    {
+      "title": "Head to the Camp",
+      "objectives": [
+        30
+      ],
+      "body": [
+        "You have {obj:30} to walk to the camp. If you are late it doesn't matter, the event moves on by itself."
+      ],
+      "images": [
+        [
+          "step-2-cultist-camp.avif",
+          "The cultist camp at Sacramental Glade."
+        ]
+      ]
+    },
+    {
+      "title": "Blow Open the Shacks",
+      "objectives": [
+        35,
+        40,
+        50
+      ],
+      "body": [
+        "Cultist Sanctifiers carry Luca's Explosives. They wear raider power armour, so they are easy to spot. Kill them, loot the explosives, and place one on each shack door within {obj:40}. The enemies in the camp are:",
+        {
+          "enemies": []
+        },
+        "When the last one is placed, get clear. You have {obj:50} before they go off."
+      ],
+      "images": [
+        [
+          "step-3-sanctifier.avif",
+          "A Cultist Sanctifier carrying explosives."
+        ],
+        [
+          "step-3-shack-door.avif",
+          "Placing explosives on a shack door."
+        ]
+      ]
+    },
+    {
+      "title": "Load Up the Brahmin",
+      "objectives": [
+        70,
+        80
+      ],
+      "body": [
+        "With the doors gone, take the Cargo from the crates inside the shacks and load it on the Brahmin. You can only load one at a time, so everyone should be running cargo. You have {obj:80}, and cultists keep attacking."
+      ],
+      "images": [
+        [
+          "step-4-cargo-crate.avif",
+          "A cargo crate inside a shack."
+        ],
+        [
+          "step-4-brahmin.avif",
+          "Loading cargo on the Brahmin."
+        ]
+      ]
+    },
+    {
+      "title": "Kill the Ogua",
+      "objectives": [
+        100
+      ],
+      "body": [
+        "The Ogua arrives once the cargo is loaded, and you have {obj:100} to kill it. When it curls up it can't be hurt, so stop shooting and save your ammo until it opens up again."
+      ],
+      "images": [
+        [
+          "step-5-ogua.avif",
+          "The Ogua."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The event completes when the Ogua dies, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-6-reward.avif",
+          "The Ogua after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "4e09c8834a93"
+}

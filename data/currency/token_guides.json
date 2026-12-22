@@ -1,0 +1,407 @@
+{
+ "_readme": "Guide text for the hand-in currency pages (src/token_guides.py). Numbers come from the game files through {placeholders}; never type one the files hold. No bold in the middle of a sentence.",
+ "_list_counts_readme": "Old-layout lists whose quantities are blank in the LVLI export (the count sits inside LVLO). Read from SeventySix.esm on 22 Dec 2026, in entry order. Bethesda moves a list to the new layout when it edits it, and then the export has the numbers and this is ignored.",
+ "_list_counts": {
+  "00067385": [3, 4, 5, 6, 7],
+  "00067387": [3, 4, 5, 6, 7],
+  "0006738A": [4, 5, 6, 7, 8],
+  "00111FE7": [4, 5, 6, 7, 8],
+  "0018ABE6": [3, 4, 5, 6, 7],
+  "000AE86D": [5, 1, 1, 1, 1, 1, 1, 1, 1]
+ },
+ "guide-pleasant-valley-claim-tickets": {
+  "name": "Pleasant Valley Claim Tickets",
+  "title": "Currency - Pleasant Valley Claim Tickets Guide & Reward Checklist",
+  "subtitle": "Where to find Pleasant Valley Claim Tickets, where to hand them in, and every reward the Bellhop can give you.",
+  "route": "Claim Ticket",
+  "checklist_sentence": "Everything the Bellhop can give you for a claim ticket. Each drop rate is the chance of getting at least one from a single ticket. The number in brackets is how many you can get from one ticket.",
+  "qty_sections": ["Valuables"],
+  "pools": [
+   {
+    "type": "script",
+    "quest": "Dialogue_MTNL01_ProtectronBellhop",
+    "prop": "LL_MTNL01_ClaimTicketRewards",
+    "label": "Bellhop, Pleasant Valley Ski Resort"
+   }
+  ],
+  "enemy_list": "004E6D76",
+  "enemy_lists": {
+   "00087927": "Feral Ghouls",
+   "0016CBC5": "Scorched",
+   "004EE6C8": "Scorched",
+   "0059B557": "Festive Scorched",
+   "008B2319": "Scorched in Infestations"
+  },
+  "names": {
+   "001C7A69": "Fancy Single Action Revolver",
+   "0012DBB3": "Fancy Pump Action Shotgun"
+  },
+  "images": {
+   "001C7A69": "plan-checklist/weapons/fancy-single-action-revlover-paint.avif",
+   "0012DBB3": "plan-checklist/weapons/fancy-pump-action-shotgun-paint.avif",
+   "000360CF": "plan-checklist/weapons/ski-sword.avif"
+  },
+  "notes": {
+   "000360CF": "The Ski Sword and the Skiing Outfit Hat Clean always come together.",
+   "0029997A": "The Ski Sword and the Skiing Outfit Hat Clean always come together."
+  },
+  "image_dims": {
+   "claim-ticket-on-scorched": [
+    1486,
+    1072
+   ],
+   "bellhop": [
+    1920,
+    1080
+   ],
+   "stairs-near-trading-post": [
+    1920,
+    1080
+   ],
+   "pleasant-valley-ski-resort-map": [
+    1920,
+    1080
+   ]
+  },
+  "sections": [
+   {
+    "title": "Finding Them",
+    "item_image": "claim-ticket-on-scorched",
+    "html": "<p>Pleasant Valley Claim Tickets are a random drop from Feral Ghouls and Scorched.</p><p>The chance per kill is:</p>{enemies}<p>They only start dropping once you have finished Key To the Past.</p><ul><li><strong>Trading.</strong> You can drop them, trade them and sell them in your player vendor. The game's own vendors won't buy them.</li><li><strong>Weight.</strong> They weigh nothing, so save up as many as you like.</li></ul>"
+   },
+   {
+    "title": "How to Unlock Them",
+    "html": "<p>Finish the quest Key To the Past. Rose gives it to you at the Top of the World, and it's part of the main questline.</p><p>The same quest opens the way to the Bellhop, who is behind a laser grid until then.</p>"
+   },
+   {
+    "title": "Handing In Claim Tickets to the Bellhop",
+    "html": "<h4>Step 1 &ndash; Go to the Pleasant Valley Ski Resort</h4><p>It's in the Savage Divide, right next to the Top of the World.</p>{img:pleasant-valley-ski-resort-map}<h4>Step 2 &ndash; Take the stairs down</h4><p>Inside, head down to the basement. The stairs are by the Trading Post sign.</p>{img:stairs-near-trading-post}<h4>Step 3 &ndash; Talk to the Bellhop</h4><p>The Bellhop is a Protectron. Hand over a claim ticket and you get your rewards straight away.</p>{img:bellhop}"
+   },
+   {
+    "title": "Rewards",
+    "html": "<p>Every ticket gives you:</p><ul><li>Pre-War Money</li><li>One piece of apparel, or the Ski Sword with its matching hat. There are nine to pick from, {rate:004E6022:000FD9A8} each.</li><li>One small valuable, such as a Silver Locket or a Fancy Hairbrush. There are nine to pick from, {rate:000AE86D:00059B34} each.</li></ul><p>On top of that, each ticket has:</p><ul><li>{rate:004E6024:00060E7C} chance of a Gold Pocket Watch, counting both ways it can drop</li><li>{rate:004E6022:001C7A69} chance of the Fancy Single Action Revolver</li><li>{rate:004E6022:0012DBB3} chance of the Fancy Pump Action Shotgun</li></ul>"
+   },
+   {
+    "title": "FAQ and Important Info",
+    "faq": [
+     {
+      "q": "Why am I not getting any claim tickets?",
+      "a": "They only drop after you have finished Key To the Past. After that, each kill on the list above has its own small chance."
+     },
+     {
+      "q": "Can I buy claim tickets from other players?",
+      "a": "Yes. They can be traded and sold in player vendors."
+     },
+     {
+      "q": "Are these the same as Claim Tokens?",
+      "a": "No. Claim Tokens come from the Lode Baring event in the Ash Heap and go in the Hornwright terminals. See the <a href=\"/df/currency/guide-claim-tokens/\">Claim Tokens guide</a>."
+     }
+    ]
+   }
+  ]
+ },
+ "guide-technical-data": {
+  "name": "Technical Data",
+  "title": "Currency - Technical Data Guide & Reward Checklist",
+  "quest": "BoSZ01",
+  "subtitle": "Where to find Technical Data, where to hand it in, and every reward the Brotherhood of Steel gives you for it.",
+  "route": "Quests",
+  "checklist_sentence": "Everything Forbidden Knowledge can give you for handing in Technical Data. Each drop rate is the chance from a single hand-in. The number in brackets is how many you can get from one hand-in.",
+  "qty_sections": ["Food & Chems", "Ammo"],
+  "pools": [
+   {
+    "type": "gmrw",
+    "gmrw": "QuestReward_BoSZ01_Stage300_01",
+    "label": "Forbidden Knowledge - 1 Technical Data"
+   },
+   {
+    "type": "gmrw",
+    "gmrw": "QuestReward_BoSZ01_Stage310_01",
+    "label": "Forbidden Knowledge - 2 or more Technical Data"
+   }
+  ],
+  "images": {
+   "00023736": "plan-checklist/recipes/stimpak.avif",
+   "00117DF9": "plan-checklist/recipes/super-stimpak.avif",
+   "00023742": "plan-checklist/recipes/radaway.avif",
+   "0003377B": "plan-checklist/recipes/mentats.avif"
+  },
+  "sections": [
+   {
+    "title": "Finding Them",
+    "html": "<p>Technical Data is random loot in containers all over Appalachia.</p>{containers}<ul><li><strong>Trading.</strong> Technical Data can't be traded or sold to other players.</li><li><strong>Weight.</strong> It weighs nothing, and you can keep spares in your stash.</li></ul>"
+   },
+   {
+    "title": "How to Start Forbidden Knowledge",
+    "html": "<p>You need to have finished the Brotherhood of Steel quest Defiance Has Fallen first.</p><p>After that, picking up a piece of Technical Data starts Forbidden Knowledge, with the objective <em>Find a place to secure the Technical Data</em>. You can repeat it every time you find more.</p>"
+   },
+   {
+    "title": "Handing In Technical Data",
+    "html": "<p>There are two places to hand it in. The rewards are the same at both.</p><h4>Option 1 &ndash; Scribe Valdez at Fort Atlas</h4><p>Talk to her and hand over the Technical Data.</p><p class=\"cg-or\"><strong>OR</strong></p><h4>Option 2 &ndash; Camp Venture</h4><p>Put it in the Brotherhood cache on the wall in the basement. If the quest marker isn't showing, read the notice about dangerous tech on the camp's Control Terminal.</p>"
+   },
+   {
+    "title": "Quest Rewards",
+    "html": "<p>The rewards depend on whether you're carrying one piece or more than one:</p><ul><li><strong>1 Technical Data</strong> &ndash; {caps:QuestReward_BoSZ01_Stage300_01} caps, {xp:QuestReward_BoSZ01_Stage300_01} base XP and one roll of the reward list.</li><li><strong>2 or more</strong> &ndash; {caps:QuestReward_BoSZ01_Stage310_01} caps, {xp:QuestReward_BoSZ01_Stage310_01} base XP, one roll of the same reward list and a {glob:00432F30} chance of a legendary item.</li></ul><p>You only get one set of rewards per hand-in, however many you're carrying. Put the rest in your stash first. Handing in one at a time gets you the most rolls, and handing in two gets you the legendary chance.</p><p>One roll gives you ammo and aid, plus a chance at Brotherhood apparel, T-60 paint plans and Plan: Shielded Lining BoS Underarmor.</p>"
+   },
+   {
+    "title": "FAQ and Important Info",
+    "faq": [
+     {
+      "q": "Should I hand them all in at once?",
+      "a": "No. Ten pieces in one go pays the same as two. Keep the extras in your stash and go back with one or two at a time."
+     },
+     {
+      "q": "Can I give spare Technical Data to a friend?",
+      "a": "No. It can't be traded."
+     },
+     {
+      "q": "What happens if I drop it?",
+      "a": "Forbidden Knowledge ends when you have none left on you. It starts again when you pick up another piece."
+     }
+    ]
+   }
+  ]
+ },
+ "guide-mr-fuzzy-tokens": {
+  "name": "Mr. Fuzzy Tokens",
+  "title": "Currency - Mr. Fuzzy Tokens Guide & Reward Checklist",
+  "subtitle": "How to earn Mr. Fuzzy Tokens at Camden Park, where to spend them, and every prize you can get.",
+  "route": "Prize Terminal",
+  "checklist_sentence": "Every prize in Mr. Fuzzy's Prize O' Rama. Each drop rate is the chance from buying that prize once. The number in brackets is how many you get.",
+  "qty_sections": ["Food & Chems", "Ammo"],
+  "pools": [
+   {
+    "type": "terminal",
+    "term": "00324E11",
+    "label": "{prize} - {cost} Mr. Fuzzy Tokens",
+    "prizes": {
+     "Cotton Candy Bites": [
+      "00113377"
+     ],
+     "Gumdrops": [
+      "0034ADA4"
+     ],
+     "Mr. Fuzzy Pencil": [
+      "004E20A9"
+     ],
+     "10 Paddle Ball Ammo": [
+      "001129D0"
+     ],
+     "Mr. Fuzzy Mining Helmet": [
+      "0034ADA1"
+     ],
+     "Jumbo Mr. Fuzzy Plush": [
+      "003DC575",
+      "003DC577",
+      "003DC576",
+      "003DC574"
+     ],
+     "Camden Whacker": [
+      "0050E3F7"
+     ],
+     "Paddle Ball": [
+      "001129CD"
+     ],
+     "Super Comic Book": [
+      "0034ADA8"
+     ],
+     "Mr. Fuzzy Costume": [
+      "0009D22F"
+     ],
+     "Mr. Fuzzy Head": [
+      "0012879A"
+     ]
+    }
+   }
+  ],
+  "prize_text": {
+   "Mr. Fuzzy Pencil": "One of 3 pencils",
+   "Mr. Fuzzy Mining Helmet": "One of 3 colours",
+   "Jumbo Mr. Fuzzy Plush": "One of 4 plushies",
+   "Super Comic Book": "One random comic or magazine",
+   "10 Paddle Ball Ammo": "Paddle Ball String",
+   "Mr. Fuzzy Costume": "Soiled Mr. Fuzzy Mascot Suit",
+   "Mr. Fuzzy Head": "Soiled Mr. Fuzzy Mascot Head",
+   "Cotton Candy Bites": "Cotton Candy Bites",
+   "Gumdrops": "Gum Drops",
+   "Camden Whacker": "Camden Whacker",
+   "Paddle Ball": "Paddle Ball"
+  },
+  "names": {
+   "0011475B": "Camden Whacker"
+  },
+  "section_of": {},
+  "variants": {
+   "0034ADA1": [
+    {
+     "id": "red",
+     "name": "Mr. Fuzzy Mining Helmet (Red)",
+     "image": "mr-fuzzy-mining-helmet-red"
+    },
+    {
+     "id": "teal",
+     "name": "Mr. Fuzzy Mining Helmet (Turquoise)",
+     "image": "mr-fuzzy-mining-helmet-turquoise"
+    },
+    {
+     "id": "yellow",
+     "name": "Mr. Fuzzy Mining Helmet (Yellow)",
+     "image": "mr-fuzzy-mining-helmet-yellow"
+    }
+   ]
+  },
+  "images": {
+   "0011475B": "plan-checklist/weapons/camden-whacker.avif",
+   "001129CD": "plan-checklist/weapons/paddle-ball.avif",
+   "00113377": "cotton-candy-bites",
+   "0034ADA4": "gum-drops",
+   "001129D0": "paddle-ball-string",
+   "0034ADA0": "mr-fuzzy-pencil",
+   "0036B415": "yellow-mr-fuzzy-pencil",
+   "0036B418": "spooky-mr-fuzzy-pencil",
+   "003DC575": "jumbo-checker-tie-mr-fuzzy",
+   "003DC577": "jumbo-gold-tie-mr-fuzzy",
+   "003DC576": "jumbo-silver-tie-mr-fuzzy",
+   "003DC574": "jumbo-candy-fan-mr-fuzzy",
+   "0009D22F": "soiled-mr-fuzzy-mascot-suit",
+   "0012879A": "soiled-mr-fuzzy-mascot-head"
+  },
+  "notes": {
+   "003DC575": "You can't display this one in your C.A.M.P.",
+   "003DC577": "You can't display this one in your C.A.M.P.",
+   "003DC576": "You can't display this one in your C.A.M.P.",
+   "003DC574": "You can't display this one in your C.A.M.P.",
+   "001129D0": "You get 10 each time."
+  },
+  "image_dims": {
+   "camden-park-company-store": [
+    1920,
+    1080
+   ],
+   "camden-park-prize-o-rama-terminals": [
+    1920,
+    1200
+   ]
+  },
+  "sections": [
+   {
+    "title": "Earning Tokens",
+    "html": "<p>Mr. Fuzzy Tokens come from three daily quests at Camden Park in the Ash Heap:</p><ul><li><strong>Dross Toss</strong> &ndash; {tokens:QuestReward_MTR04_Dross_Stage1000_01} tokens, depending on how well you score</li><li><strong>Lucky Mucker</strong> &ndash; {tokens:QuestReward_MTR04_Lucky_Stage1000_01} tokens</li><li><strong>The Chow Line</strong> &ndash; {tokens:QuestReward_MTR04_Chow_Stage1000_01} tokens</li></ul><p>You need to win to get tokens. If the timer runs out, you get none.</p><p>You can hold up to {max} tokens at once. They're in the Pip-Boy under <strong>Stat &rsaquo; Collections</strong>, with your other currencies.</p>"
+   },
+   {
+    "title": "Playing the Games",
+    "html": "<h4>Dross Toss</h4><p>Listen to Zach, then grab the dross to start the timer. Toss it through the hanging tires.</p><h4>Lucky Mucker</h4><p>Listen to Zeke, then grab a coal bucket to start the timer. Put coal in the carts around the park and get back to Zeke.</p><h4>The Chow Line</h4><p>Listen to Zoe, then grab a paper towel to start the timer. Eat the spoiled hotdogs before it runs out.</p>"
+   },
+   {
+    "title": "Spending Tokens",
+    "html": "<p>Go to the Company Store at Camden Park and use either of the Mr. Fuzzy's Prize O' Rama terminals. The terminal only lists prizes you have enough tokens for.</p>{img:camden-park-company-store}{prize_table}"
+   },
+   {
+    "title": "FAQ and Important Info",
+    "faq": [
+     {
+      "q": "Why can't I see the prize I want?",
+      "a": "The terminal hides anything you can't afford yet. Earn more tokens and it shows up."
+     },
+     {
+      "q": "Can I pick which comic, plushie, pencil or helmet colour I get?",
+      "a": "No. Each one is a random pick every time you buy it."
+     },
+     {
+      "q": "Does Mistaken Identity give tokens?",
+      "a": "No. It's the other daily at Camden Park, and it pays Pre-War Money, ammo and aid instead."
+     },
+     {
+      "q": "Is the costume the clean Mr. Fuzzy suit?",
+      "a": "No. The terminal gives you the Soiled Mr. Fuzzy Mascot Suit and the Soiled Mr. Fuzzy Mascot Head. The clean set is a different item."
+     }
+    ]
+   }
+  ]
+ },
+ "guide-claim-tokens": {
+  "name": "Claim Tokens",
+  "title": "Currency - Claim Tokens Guide & Reward Checklist",
+  "quest": "MTR08_Lode",
+  "subtitle": "How to earn Claim Tokens from Lode Baring, where to spend them, and everything the four hauls can give you.",
+  "route": "Prize Terminal",
+  "legendary_list": "0086A8BC",
+  "checklist_sentence": "Everything the Hornwright claim token terminals can give you. Each drop rate is the chance of getting at least one from buying that haul once. The number in brackets is how many you can get from one haul. For ammo that is with a weapon equipped that uses it, and ammo and chem amounts rarer than 1 in 1,000 are left out.",
+  "qty_sections": ["Food & Chems", "Ammo", "Scrap"],
+  "qty_common": ["Food & Chems", "Ammo"],
+  "pools": [
+   {
+    "type": "terminal",
+    "term": "0004C6E5",
+    "label": "{prize} - {cost} Claim Tokens",
+    "prizes": {
+     "Standard Haul": [
+      "00190365"
+     ],
+     "Rich Haul": [
+      "0019036A"
+     ],
+     "Exceptional Haul": [
+      "00190372"
+     ],
+     "Jackpot Haul!": [
+      "00190373"
+     ]
+    }
+   }
+  ],
+  "prize_text": {
+   "Standard Haul": "Concrete, lead and steel scrap, with a chance of ammo and chems",
+   "Rich Haul": "More scrap types, with a better chance of ammo",
+   "Exceptional Haul": "Lots of scrap, with a good chance of ammo and chems",
+   "Jackpot Haul!": "Trail Warden, one C.A.M.P. plan, ammo, chems and the most scrap"
+  },
+  "names": {
+   "000536C4": "Trail Warden"
+  },
+  "images": {
+   "000536C4": "plan-checklist/body-armour/trail-warden.avif",
+   "00023736": "plan-checklist/recipes/stimpak.avif",
+   "00117DF9": "plan-checklist/recipes/super-stimpak.avif",
+   "00023742": "plan-checklist/recipes/radaway.avif",
+   "0003377B": "plan-checklist/recipes/mentats.avif"
+  },
+  "image_dims": {
+   "hornwright-claim-token-terminals": [
+    1920,
+    1200
+   ]
+  },
+  "sections": [
+   {
+    "title": "Earning Tokens",
+    "html": "<p>Claim Tokens come from the Lode Baring event in the Ash Heap:</p><ul><li><strong>Out in time</strong> &ndash; {tokens:QuestReward_MTR08_Lode_Stage100_01:most} tokens if you escape before the mine collapses</li><li><strong>Still inside</strong> &ndash; {tokens:QuestReward_MTR08_Lode_Stage100_01:least} tokens if you're in the mine when the event ends</li><li><strong>Auto-Miners</strong> &ndash; repair the three Auto-Miners and keep them running during the event to earn more</li></ul><ul><li><strong>Trading.</strong> You can drop them, trade them and sell them in your player vendor. The game's own vendors won't buy them.</li><li><strong>Weight.</strong> They weigh nothing.</li></ul>"
+   },
+   {
+    "title": "Spending Tokens",
+    "html": "<p>Use a Hornwright claim token terminal at either mine in the Ash Heap:</p>{places}{img:hornwright-claim-token-terminals}<p>Pick one of the four hauls:</p>{haul_table}<p>Rich and Exceptional are the best value if you only want legendary items. Save for the Jackpot if you want Trail Warden or the plans, because no other haul has them.</p>"
+   },
+   {
+    "title": "FAQ and Important Info",
+    "faq": [
+     {
+      "q": "Which haul has the plans?",
+      "a": "Only the Jackpot Haul. It always gives you one C.A.M.P. plan, picked at random."
+     },
+     {
+      "q": "Can I get Trail Warden from the cheaper hauls?",
+      "a": "No. It's only in the Jackpot Haul, and you get it every time."
+     },
+     {
+      "q": "Why do I get different ammo each time?",
+      "a": "The ammo matches the weapon you have equipped when you buy the haul, so equip the one you want ammo for first."
+     },
+     {
+      "q": "Are these the same as Pleasant Valley Claim Tickets?",
+      "a": "No. Those go to the Bellhop at the Pleasant Valley Ski Resort. See the <a href=\"/df/currency/guide-pleasant-valley-claim-tickets/\">Pleasant Valley Claim Tickets guide</a>."
+     }
+    ]
+   }
+  ]
+ }
+}

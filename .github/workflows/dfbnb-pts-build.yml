@@ -1502,6 +1502,13 @@ jobs:
       - name: Build Storage Boxes JSON
         run: python src/build_storage_boxes_json.py
 
+      # --- CAMP REFERENCE (/df/camp/resources-by-type/, /df/camp/lifetime-build-challenges/) ---
+      # Every junk type and the CAMP items that make it, and which Build Menu tabs count
+      # for the lifetime build challenges. Reads the producers, collectrons and build menu
+      # JSONs built above, so it must stay after them.
+      - name: Build CAMP Reference JSON
+        run: python src/build_camp_reference_json.py
+
       # --- WATER PURIFIERS + WORKSHOP GUIDE (/df/camp/how-water-purifiers-work/, /df/camp/workshop-guide/) ---
       # Purifier ratings / storage, the water cycle, the CAMP's ratings and every public
       # workshop's ratings, buildings, enemies and events. Needs the WorkshopRatings export

@@ -3,7 +3,8 @@
 
 Generates the JSON consumed by df-bnb-legendary-crafting-planner.js.
 Reads shard-crafting and random-roll COBJ recipes, resolves ingredient
-quantities via CURV_POINTS, and looks up display names from OMOD/ALCH/MISC.
+quantities via CURV_POINTS, and reads every ingredient's name and
+shopping-list group from its own record (CMPO/ALCH/MISC/FLST).
 
 Usage (local):   python src/build_legendary_crafting_planner_json.py
 Usage (CI):      python src/build_legendary_crafting_planner_json.py --tsv-dir tsv --out-dir dist
@@ -94,46 +95,41 @@ def resolve_qty(base_qty, curve_name, curves):
 
 # ── Ingredient Name Resolution ────────────────────────────────────────────────
 
-# Hardcoded names for c_* component EDIDs and other items whose TSV EDID
-# differs from the FVPA ingredient EDID.  Updated when new ingredients appear.
-_KNOWN_NAMES = {
-    # Components (c_* prefix)
-    "c_Acid":                "Acid",
-    "c_AntiBallisticFiber":  "Ballistic Fiber",
-    "c_Asbestos":            "Asbestos",
-    "c_BlackTitanium":       "Black Titanium",
-    "c_BlackTitanium_scrap": "Black Titanium Scrap",
-    "c_Circuitry":           "Circuitry",
-    "c_Cloth":               "Cloth",
-    "c_Concrete":            "Concrete",
-    "c_Cork":                "Cork",
-    "c_Crystal_scrap":       "Crystal",
-    "c_FiberOptics":         "Fiber Optics",
-    "c_Fiberglass":          "Fiberglass",
-    "c_Glass":               "Glass",
-    "c_Gunpowder":           "Gunpowder",
-    "c_Lead":                "Lead",
-    "c_Leather":             "Leather",
-    "c_LegendaryModule":     "Legendary Module",
-    "c_NuclearMaterial":      "Nuclear Material",
-    "c_NukeFlora_Blue":      "Cobalt Flux",
-    "c_NukeFlora_Orange":    "Fluorescent Flux",
-    "c_NukeFlora_Purple":    "Violet Flux",
-    "c_NukeFlora_Red":       "Crimson Flux",
-    "c_Oil":                 "Oil",
-    "c_Plastic":             "Plastic",
-    "c_Rubber":              "Rubber",
-    "c_Rubber_scrap":        "Rubber",
-    "c_Springs":             "Springs",
-    "c_Steel":               "Steel",
-    "c_Steel_Vault94_scrap": "Vault 94 Steel",
-    "c_Ultracite":           "Ultracite",
-    # Ammo
-    "AmmoCannonBall":        "Cannonball",
-    "AmmoFusionCore":        "Fusion Core",
-    # Legendary tokens (used in attach recipes, but included for completeness)
-    "LegendaryTokens":       "Legendary Scrip",
-}
+# 22 Dec 2026: nothing is typed in by hand any more. Every ingredient's name AND
+# its shopping-list group come from its own game record, so a new ingredient in a
+# patch lands in the right place without touching this file or the page JS.
+#   CMPO  crafting components (c_Steel, flux, modules)
+#   ALCH  chems, serums, bobbleheads, food, drink - sorted by keyword
+#   MISC  loose items (creature parts, scrap)
+#   FLST  form list entries: carries signature + name for every other record type
+#         (ammo, repair kits) that has no export of its own
+
+G_MODULE = "Legendary Modules"
+G_FLUX = "Flux"
+G_BOBBLE = "Bobbleheads"
+G_CHEM = "Aid & Chems"
+G_FOOD = "Food & Drink"
+G_AMMO = "Ammo"
+G_MISC = "Creature Parts & Misc"
+G_JUNK = "Junk & Components"
+GROUP_ORDER = [G_MODULE, G_FLUX, G_BOBBLE, G_CHEM, G_FOOD, G_AMMO, G_MISC, G_JUNK]
+
+
+def _alch_group(keywords):
+    """Shopping-list group for an ALCH record, from its keywords.
+    Serums are chems (Duchess, 22 Dec 2026)."""
+    kw = keywords or ""
+    if "BobbleheadKeyword" in kw:
+        return G_BOBBLE
+    if "ObjectTypeSerum" in kw or "ObjectTypeChem" in kw or "ChemType" in kw:
+        return G_CHEM
+    if "ObjectTypeFood" in kw or "ObjectTypeDrink" in kw:
+        return G_FOOD
+    return G_CHEM
+
+
+# Record type -> group, for records only known through a form list.
+_SIG_GROUP = {"AMMO": G_AMMO, "ALCH": G_CHEM, "UTIL": G_MISC, "MISC": G_MISC}
 
 
 def _humanize_edid(edid):
@@ -146,32 +142,42 @@ def _humanize_edid(edid):
     return name.strip()
 
 
-def build_name_lookup(alch_rows, misc_rows, ammo_rows):
-    """Merge ALCH, MISC, and AMMO TSV EDID→FULL maps with hardcoded names."""
-    lookup = dict(_KNOWN_NAMES)
-    for r in misc_rows:
-        edid = pick(r, "EDID")
-        full = pick(r, "FULL")
+def build_ingredient_lookup(cmpo_rows, alch_rows, misc_rows, flst_rows):
+    """{EDID: (display name, group)} from the game records. First source wins."""
+    lookup = {}
+    scrap = set()
+    for r in cmpo_rows:
+        edid, full = pick(r, "CMPO_EDID"), pick(r, "FULL")
+        scrap.add(pick(r, "ScrapItem_EDID"))
         if edid and full:
-            lookup.setdefault(edid, full)
+            group = (G_MODULE if edid == "c_LegendaryModule"
+                     else G_FLUX if edid.startswith("c_NukeFlora_")
+                     else G_JUNK)
+            lookup.setdefault(edid, (full, group))
     for r in alch_rows:
-        edid = pick(r, "ALCH_EDID")
-        full = pick(r, "FULL")
+        edid, full = pick(r, "ALCH_EDID"), pick(r, "FULL")
         if edid and full:
-            lookup.setdefault(edid, full)
-    for r in ammo_rows:
-        edid = pick(r, "EDID", "AMMO_EDID")
-        full = pick(r, "FULL")
+            lookup.setdefault(edid, (full, _alch_group(pick(r, "Keywords_Flat"))))
+    for r in misc_rows:
+        edid, full = pick(r, "EDID"), pick(r, "FULL")
         if edid and full:
-            lookup.setdefault(edid, full)
+            lookup.setdefault(edid, (full, G_JUNK if edid in scrap else G_MISC))
+    for r in flst_rows:
+        edid, full = pick(r, "Entry_EDID"), pick(r, "Entry_FULL")
+        if edid and full:
+            lookup.setdefault(edid, (full, _SIG_GROUP.get(pick(r, "Entry_Sig"), G_MISC)))
     return lookup
 
 
-def resolve_name(edid, lookup):
-    """Return the display name for an ingredient EDID."""
+_UNRESOLVED = set()
+
+
+def resolve_ingredient(edid, lookup):
+    """(name, group) for an ingredient EDID; reported at the end if unknown."""
     if edid in lookup:
         return lookup[edid]
-    return _humanize_edid(edid)
+    _UNRESOLVED.add(edid)
+    return _humanize_edid(edid), G_MISC
 
 
 # ── Shard & Random-Roll Parsing ───────────────────────────────────────────────
@@ -266,12 +272,13 @@ def _parse_fvpa(fvpa_str, curves, name_lookup):
         raw_qty = safe_int(fields[1], 1)
         curve = fields[2].strip() if len(fields) > 2 else ""
         resolved_qty = resolve_qty(raw_qty, curve, curves) if curve else raw_qty
-        ing_name = resolve_name(ing_edid, name_lookup)
+        ing_name, ing_group = resolve_ingredient(ing_edid, name_lookup)
         ingredients.append({
             "edid": ing_edid,
             "qty": resolved_qty,
             "curve": curve,
             "name": ing_name,
+            "group": ing_group,
         })
     return ingredients
 
@@ -289,19 +296,22 @@ def main():
     omod_path = newest("OMOD_Export_*.tsv")
     alch_path = newest("ALCH_Export_*.tsv")
     misc_path = newest("MISC_Export_*.tsv")
-    ammo_path = newest("AMMO_Export_*.tsv")
+    cmpo_path = newest("CMPO_Export_*.tsv")
+    flst_path = newest("FLST_Export_*_Entries.tsv")
 
     for label, p in [
         ("COBJ", cobj_path), ("CURV_PTS", curv_path), ("OMOD", omod_path),
-        ("ALCH", alch_path), ("MISC", misc_path), ("AMMO", ammo_path),
+        ("ALCH", alch_path), ("MISC", misc_path), ("CMPO", cmpo_path),
+        ("FLST", flst_path),
     ]:
         print(f"  {label:12s} {p or '(not found)'}")
 
     # --- Load TSVs ---
     cobj_rows  = read_tsv(cobj_path)
     curves     = build_curve_lookup(read_tsv(curv_path))
-    name_lookup = build_name_lookup(
-        read_tsv(alch_path), read_tsv(misc_path), read_tsv(ammo_path)
+    name_lookup = build_ingredient_lookup(
+        read_tsv(cmpo_path), read_tsv(alch_path), read_tsv(misc_path),
+        read_tsv(flst_path)
     )
 
     # OMOD EDID → FULL lookup for effect-name fallback
@@ -384,6 +394,11 @@ def main():
     # Unique category list
     categories = sorted({item["category"] for item in items})
 
+    used_groups = {g["group"] for it in items for g in it["ingredients"]}
+    if _UNRESOLVED:
+        print("::warning::Legendary Crafting Planner: no game record found for "
+              + ", ".join(sorted(_UNRESOLVED)))
+
     # --- Write JSON ---
     source_file = os.path.basename(cobj_path)
     output = {
@@ -397,6 +412,7 @@ def main():
             "totalItems": len(items),
         },
         "categories": categories,
+        "ingredientGroups": [g for g in GROUP_ORDER if g in used_groups],
         "items": items,
     }
 

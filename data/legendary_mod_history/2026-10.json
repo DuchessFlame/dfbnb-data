@@ -7727,5 +7727,11323 @@
 15
 ]
 ]
+},
+"fx": {
+"0080F549": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +100% Damage bonus (all damage)",
+"+1 Enable Kill Streak"
+],
+"sig": [
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_Adrenal",
+"",
+""
+]
+]
+},
+"0080F54D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Up to +100 Damage Resistance",
+"Up to +100 Energy Resistance",
+"+1 Enable Kill Streak"
+],
+"sig": [
+[
+"effect",
+"DamageResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Adrenal",
+"",
+""
+],
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"EnergyResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Adrenal",
+"",
+""
+]
+]
+},
+"0080F54E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Up to +100 Damage Resistance",
+"Up to +100 Energy Resistance",
+"+1 Enable Kill Streak"
+],
+"sig": [
+[
+"effect",
+"DamageResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Adrenal",
+"",
+""
+],
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"EnergyResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Adrenal",
+"",
+""
+]
+]
+},
+"005281B4": {
+"to": [
+"Weapons"
+],
+"text": [
+"Your target's damage resistance: -1% per armour penetration (ignores target armour)",
+"+50 Armour penetration (ignores target armour)"
+],
+"sig": [
+[
+"av",
+"ArmorPenetration [AVIF:00097341]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"ModArmorPenetrationPerk",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply 1 + Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"ModArmorPenetrationPerk [PERK:001F4166]",
+""
+]
+]
+},
+"00606B71": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +50% Damage based on Caps you have",
+"Up to +50% Damage bonus (all damage)"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageViaCaps",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageViaCaps",
+"",
+""
+]
+]
+},
+"0060893C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Up to +10 Damage Reflection"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Aristocrats [AVIF:008A9FD8]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"ReflectDamage",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Aristocrat01",
+"",
+""
+]
+]
+},
+"0060893D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Up to +10 Damage Reflection"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Aristocrats [AVIF:008A9FD8]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"ReflectDamage",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Aristocrat01",
+"",
+""
+]
+]
+},
+"004F5770": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Humans"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsHumans [AVIF:0018EEF2]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsPlayers [CURV:004E7243]",
+"",
+""
+]
+]
+},
+"004F6D78": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromHumans [AVIF:001F1DF2]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGPlayers",
+"Legendary_Armor_Assassins [PERK:0079BDC0]",
+""
+]
+]
+},
+"00606259": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromHumans [AVIF:001F1DF2]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGPlayers",
+"Legendary_Armor_Assassins [PERK:0079BDC0]",
+""
+]
+]
+},
+"00521915": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [],
+"sig": [
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"1.0",
+"",
+"",
+""
+]
+]
+},
+"0060625F": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [],
+"sig": [
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"1.0",
+"",
+"",
+""
+]
+]
+},
+"004F6AA7": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +50% Damage bonus (all damage)"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageUnarmored",
+"",
+""
+]
+]
+},
+"004F6AA0": {
+"to": [
+"Weapons"
+],
+"text": [
+"Damage Increases up to +130% as Health Decreases",
+"Up to +130% Damage bonus (all damage)"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageInverseHealth",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageInverseHealth",
+"",
+""
+]
+]
+},
+"00521914": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -10% at best",
+"Damage you take from weapons: -19% at best",
+"Damage you take from weapons: -27.1% at best",
+"Damage you take from weapons: -34.4% at best",
+"Damage you take from weapons: -41% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Bolstering [AVIF:008A9FD9]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering01",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering02",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering03",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering04",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering05",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+]
+]
+},
+"00606257": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -10% at best",
+"Damage you take from weapons: -19% at best",
+"Damage you take from weapons: -27.1% at best",
+"Damage you take from weapons: -34.4% at best",
+"Damage you take from weapons: -41% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Bolstering [AVIF:008A9FD9]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering01",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering02",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering03",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering04",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Bolstering05",
+"Legendary_Armor_Bolstering [PERK:008A9FEE]",
+""
+]
+]
+},
+"00524146": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Makes you invisible",
+"+20 Chameleon"
+],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"ChameleonArmorStealthIconPerk [PERK:008571A4]",
+""
+],
+[
+"av",
+"LGND_Chameleon [AVIF:006C1373]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"Invisibility",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"ChameleonArmorStealthIconPerk",
+""
+]
+]
+},
+"00606268": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Makes you invisible",
+"+20 Chameleon"
+],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"ChameleonArmorStealthIconPerk [PERK:008571A4]",
+""
+],
+[
+"av",
+"LGND_Chameleon [AVIF:006C1373]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"Invisibility",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"ChameleonArmorStealthIconPerk",
+""
+]
+]
+},
+"00524147": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Cloaked (invisible) per second for 2 seconds"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_CloakOnMeleePerk [PERK:006134EF]",
+"Legendary_CloakOnMelee"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_CloakOnMeleePerk",
+""
+]
+]
+},
+"00606269": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Cloaked (invisible) per second for 2 seconds"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_CloakOnMeleePerk [PERK:006134EF]",
+"Legendary_CloakOnMelee"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_CloakOnMeleePerk",
+""
+]
+]
+},
+"004F6AA1": {
+"to": [
+"Weapons"
+],
+"text": [
+"Your damage bonus (adds to your other % damage bonuses): +50%",
+"+50% Execute Damage"
+],
+"sig": [
+[
+"av",
+"LGND_ExecuteDmg [AVIF:00527F83]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_Execute [CURV:004E7247]",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryExecutePerk [PERK:004F6AA6]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryExecutePerk",
+""
+]
+]
+},
+"001F81EB": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Insects",
+"+50% Damage to Mirelurks"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsBugs [AVIF:004F5775]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsBugs [CURV:004E7241]",
+"",
+""
+],
+[
+"av",
+"STAT_DmgVsMirelurks [AVIF:0018EEEC]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsBugs [CURV:004E7241]",
+"",
+""
+]
+]
+},
+"004F6D7C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromMirelurksAndInsects [AVIF:001F81E5]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGBugs",
+"Legendary_Armor_Exterminators [PERK:0079BDC6]",
+""
+]
+]
+},
+"00606266": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromMirelurksAndInsects [AVIF:001F81E5]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGBugs",
+"Legendary_Armor_Exterminators [PERK:0079BDC6]",
+""
+]
+]
+},
+"0083DA74": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+218 GHL SURV Feral"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"BOUNTY_Legendary_Weapon_IncreaseFeralPerk [PERK:0083FE74]",
+"BOUNTY_LegendaryFeralSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"BOUNTY_Legendary_Weapon_IncreaseFeralPerk",
+""
+]
+]
+},
+"004F577D": {
+"to": [
+"Weapons"
+],
+"text": [
+"Damage on Consecutive Hits: +1% per furious stack",
+"Max Consecutive Hits Allowed: +9"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_DmgConsecutiveHits [PERK:006C3175]",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Value",
+"9.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_DmgConsecutiveHits [PERK:006C3175]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_DmgConsecutiveHits",
+""
+]
+]
+},
+"004F5779": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Ghouls"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsGhouls [AVIF:0018EEEE]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsGhouls [CURV:004E7242]",
+"",
+""
+]
+]
+},
+"004F6D7E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromGhouls [AVIF:001F1DF0]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGGhouls",
+"Legendary_Armor_GhoulSlayers [PERK:0079BDC4]",
+""
+]
+]
+},
+"0060625E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromGhouls [AVIF:001F1DF0]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGGhouls",
+"Legendary_Armor_GhoulSlayers [PERK:0079BDC4]",
+""
+]
+]
+},
+"006069F2": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +40% Damage bonus (all damage)",
+"Damage Increases up to +40% as you Fill Your Hunger and Thirst Meters",
+"Damage Increases up to +40% as you Fill Your Hunger and Thirst Meters. Human mod only"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_Gourmand",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_Gourmand",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_Gourmand",
+"",
+""
+]
+]
+},
+"00529A14": {
+"to": [
+"Armour"
+],
+"text": [
+"Damage you take from weapons: -10% at best",
+"Damage you take from weapons: -19% at best",
+"Damage you take from weapons: -27.1% at best",
+"Damage you take from weapons: -34.4% at best",
+"Damage you take from weapons: -41% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Heavyweight [AVIF:008B0256]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Heavyweight",
+"Legendary_Armor_Heavyweight [PERK:008AA917]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Heavyweight2",
+"Legendary_Armor_Heavyweight [PERK:008AA917]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Heavyweight3",
+"Legendary_Armor_Heavyweight [PERK:008AA917]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Heavyweight4",
+"Legendary_Armor_Heavyweight [PERK:008AA917]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Heavyweight5",
+"Legendary_Armor_Heavyweight [PERK:008AA917]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_Heavyweight",
+""
+]
+]
+},
+"004F577A": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Animals"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsAnimals [AVIF:0018EEEB]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsAnimals [CURV:004E7240]",
+"",
+""
+]
+]
+},
+"004F6D7D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromAnimals [AVIF:001F1DEC]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGAnimals",
+"Legendary_Armor_Hunters [PERK:0079B8C6]",
+""
+]
+]
+},
+"00606274": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromAnimals [AVIF:001F1DEC]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGAnimals",
+"Legendary_Armor_Hunters [PERK:0079B8C6]",
+""
+]
+]
+},
+"004F6AA5": {
+"to": [
+"Weapons"
+],
+"text": [
+"Your damage bonus (adds to your other % damage bonuses): +50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Add Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_DamageFirstBlood [PERK:006C316E]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_DamageFirstBlood",
+""
+]
+]
+},
+"00606B73": {
+"to": [
+"Weapons"
+],
+"text": [
+"Damage Increases up to +100% as Health Increases",
+"Up to +100% Damage bonus (all damage)"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageViaHealth",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageViaHealth",
+"",
+""
+]
+]
+},
+"004F6AAB": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +100% Damage bonus (all damage)",
+"Damage Increases per Addiction up to +100%"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageAddiction",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DamageAddiction",
+"",
+""
+]
+]
+},
+"00529A0F": {
+"to": [
+"Armour"
+],
+"text": [
+"How long effects you use last: -60 per life saver",
+"+1 Life Saver"
+],
+"sig": [
+[
+"av",
+"LifeSaver [AVIF:0083E75C]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-60.000000",
+"",
+"",
+"",
+"",
+"",
+"LifeSaverPerk [PERK:0083E761]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LifeSaverPerk",
+""
+]
+]
+},
+"0083DA71": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +40% Damage bonus (all damage)",
+"Damage Increases up to +40% as you Fill Your Feral Meter",
+"Increases Damage +40% as you Fill Your Feral Meter"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"BOUNTY_CT_Legendary_Weapon_Lucid",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"BOUNTY_CT_Legendary_Weapon_Lucid",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"BOUNTY_CT_Legendary_Weapon_Lucid",
+"",
+""
+]
+]
+},
+"0083DA67": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -6% at best",
+"Damage you take from weapons: -11.6% at best",
+"Damage you take from weapons: -16.9% at best",
+"Damage you take from weapons: -21.9% at best",
+"Damage you take from weapons: -26.6% at best",
+"Increases Damage Reduction up to +6% as you Fill Your Feral Meter"
+],
+"sig": [
+[
+"counter",
+"BOUNTY_LGND_Armor_Lucid [AVIF:0083F130]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Lucid_Desc",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Lucid_Desc",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid01",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid02",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid03",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid04",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid05",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"BOUNTY_Legendary_Armor_LucidPerk",
+""
+]
+]
+},
+"0083E316": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -6% at best",
+"Damage you take from weapons: -11.6% at best",
+"Damage you take from weapons: -16.9% at best",
+"Damage you take from weapons: -21.9% at best",
+"Damage you take from weapons: -26.6% at best",
+"Increases Damage Reduction up to +6% as you Fill Your Feral Meter"
+],
+"sig": [
+[
+"counter",
+"BOUNTY_LGND_Armor_Lucid [AVIF:0083F130]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Lucid_Desc",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Lucid_Desc",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid01",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid02",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid03",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid04",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Lucid05",
+"BOUNTY_Legendary_Armor_LucidPerk [PERK:0083F141]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"BOUNTY_Legendary_Armor_LucidPerk",
+""
+]
+]
+},
+"0075EAC6": {
+"to": [
+"Weapons"
+],
+"text": [
+"Attacks will Heal Friendly Targets by 5% Health",
+"Medic"
+],
+"sig": [
+[
+"av",
+"LGND_Medic [AVIF:0090371F]",
+"",
+"ADD",
+"5.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_MedicPerk [PERK:0077B580]",
+"PerkMedicSpell"
+]
+]
+},
+"004F577B": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Super Mutants"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsSuperMutants [AVIF:0018EEED]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsSuperMutants [CURV:004E7246]",
+"",
+""
+]
+]
+},
+"004F6D80": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromSupermutants [AVIF:001F1DF6]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGSuperMutants",
+"Legendary_Armor_MutantSlayers [PERK:0079BDC3]",
+""
+]
+]
+},
+"00606265": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromSupermutants [AVIF:001F1DF6]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGSuperMutants",
+"Legendary_Armor_MutantSlayers [PERK:0079BDC3]",
+""
+]
+]
+},
+"005299F5": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +50% Damage bonus (all damage)",
+"Damage Increases up to +50% as you gain Mutations"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DmgWithMutation",
+"",
+""
+],
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_DmgWithMutation",
+"",
+""
+]
+]
+},
+"00529A0C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -5% at best",
+"Damage you take from weapons: -9.7% at best",
+"Damage you take from weapons: -14.3% at best",
+"Damage you take from weapons: -18.5% at best",
+"Damage you take from weapons: -22.6% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Mutants [AVIF:008A9FDC]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant2",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant3",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant4",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant5",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+]
+]
+},
+"00606253": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -5% at best",
+"Damage you take from weapons: -9.7% at best",
+"Damage you take from weapons: -14.3% at best",
+"Damage you take from weapons: -18.5% at best",
+"Damage you take from weapons: -22.6% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Mutants [AVIF:008A9FDC]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant2",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant3",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant4",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Mutant5",
+"Legendary_Armor_ResistancesMutation_Perk [PERK:008A7E79]",
+""
+]
+]
+},
+"004F6AAE": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50 Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"50.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00524143": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+4 Perception",
+"+4 Agility",
+"+4 PER and AGI while Cloaked"
+],
+"sig": [
+[
+"av",
+"LGND_ResistancesNight [AVIF:006C1372]",
+"",
+"ADD",
+"4.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"Agility",
+"",
+"",
+"",
+"",
+"",
+"4.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Perception",
+"",
+"",
+"",
+"",
+"",
+"4.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0060625B": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+4 Perception",
+"+4 Agility",
+"+4 PER and AGI while Cloaked"
+],
+"sig": [
+[
+"av",
+"LGND_ResistancesNight [AVIF:006C1372]",
+"",
+"ADD",
+"4.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"Agility",
+"",
+"",
+"",
+"",
+"",
+"4.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Perception",
+"",
+"",
+"",
+"",
+"",
+"4.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00606C84": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Increases Max Health up to +40 as you Fill Your Hunger and Thirst Meters",
+"Up to +40 Health"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Overeater",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Overeater",
+"",
+""
+],
+[
+"effect",
+"HealthBonus",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Overeater",
+"",
+""
+],
+[
+"effect",
+"LGND_Armor_Overeater",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00606DE3": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Increases Max Health up to +40 as you Fill Your Hunger and Thirst Meters",
+"Up to +40 Health"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Overeater",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Overeater",
+"",
+""
+],
+[
+"effect",
+"HealthBonus",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_Overeater",
+"",
+""
+],
+[
+"effect",
+"LGND_Armor_Overeater",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"004F6AB1": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+300% magazine size",
+"Ammo / fusion core life: +3"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Add Value",
+"3.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_AmmoCapacityx4Perk [PERK:0072F409]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"Legendary_AmmoCapacityx4Perk",
+""
+],
+[
+"stat",
+"",
+"AmmoCapacity",
+"MUL+ADD",
+"3.000000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00529A09": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+0.5 Heal Rate"
+],
+"sig": [
+[
+"av",
+"HealRate [AVIF:000002D7]",
+"",
+"ADD",
+"0.5",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_HealthRegen [CURV:004E7231]",
+"",
+""
+]
+]
+},
+"0060625D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+0.5 Heal Rate"
+],
+"sig": [
+[
+"av",
+"HealRate [AVIF:000002D7]",
+"",
+"ADD",
+"0.5",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_HealthRegen [CURV:004E7231]",
+"",
+""
+]
+]
+},
+"0083DA73": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+100 Damage to Distant Targets"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgVsFar",
+"",
+"",
+"",
+"",
+"",
+"100.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"100.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"004F6D77": {
+"to": [
+"Weapons"
+],
+"text": [
+"+100% Sneak Attack Damage"
+],
+"sig": [
+[
+"av",
+"STAT_SneakAttackBonus [AVIF:006E1052]",
+"",
+"ADD",
+"100.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"005281B8": {
+"to": [
+"Weapons"
+],
+"text": [
+"Reduce Damage Output"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"LegendaryDebuffDamagePerk [PERK:005281BD]",
+"Legendary_DebuffDamageSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryDebuffDamagePerk",
+""
+]
+]
+},
+"004F577C": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Robots"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsRobots [AVIF:0018EEEF]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsRobots [CURV:004E7244]",
+"",
+""
+]
+]
+},
+"004F6D7F": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromRobots [AVIF:001F81E6]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGRobots",
+"Legendary_Armor_Troubleshooters [PERK:0079BDC1]",
+""
+]
+]
+},
+"00606275": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromRobots [AVIF:001F81E6]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGRobots",
+"Legendary_Armor_Troubleshooters [PERK:0079BDC1]",
+""
+]
+]
+},
+"004F6D76": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+50% spread (min)",
+"+50% spread (max)",
+"+25% recoil (max)",
+"+25% recoil (min)",
+"+1 projectiles per shot",
+"+75% damage"
+],
+"sig": [
+[
+"stat",
+"",
+"AimModelMaxConeDegrees",
+"MUL+ADD",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelMinConeDegrees",
+"MUL+ADD",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelRecoilMaxDegPerShot",
+"MUL+ADD",
+"0.250000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelRecoilMinDegPerShot",
+"MUL+ADD",
+"0.250000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"DamageBonusMult",
+"ADD",
+"0.750000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"NumProjectiles",
+"ADD",
+"1",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052414A": {
+"to": [
+"Armour"
+],
+"text": [
+"Gain up to +3 to All S.P.E.C.I.A.L. Stats (except END) when Health is Low",
+"Up to +3 Luck",
+"Up to +3 Agility",
+"Up to +3 Intelligence",
+"Up to +3 Strength",
+"Up to +3 Perception",
+"Up to +3 Charisma"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+],
+[
+"effect",
+"Agility",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+],
+[
+"effect",
+"Charisma",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+],
+[
+"effect",
+"Intelligence",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+],
+[
+"effect",
+"Luck",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+],
+[
+"effect",
+"Perception",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+],
+[
+"effect",
+"Strength",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Armor_LowHealthIncreasesStats",
+"",
+""
+]
+]
+},
+"00527F84": {
+"to": [
+"Weapons"
+],
+"text": [
+"+1 Health per second for 2 seconds"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"LegendaryVampirePerk [PERK:00527F88]",
+"Legendary_VampireRegen"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryVampirePerk",
+""
+]
+]
+},
+"00529A05": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -6% at best",
+"Damage you take from weapons: -11.6% at best",
+"Damage you take from weapons: -16.9% at best",
+"Damage you take from weapons: -21.9% at best",
+"Damage you take from weapons: -26.6% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Vanguards [AVIF:008A9FDA]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard01",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard02",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard03",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard04",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard05",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+]
+]
+},
+"00606276": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -6% at best",
+"Damage you take from weapons: -11.6% at best",
+"Damage you take from weapons: -16.9% at best",
+"Damage you take from weapons: -21.9% at best",
+"Damage you take from weapons: -26.6% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Vanguards [AVIF:008A9FDA]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard01",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard02",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard03",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard04",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Vanguard05",
+"Legendary_Armor_Vanguard [PERK:008A9FED]",
+""
+]
+]
+},
+"004ED02B": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Damage to Scorched"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsScorched [AVIF:00058D36]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DMGvsScorched [CURV:004E7245]",
+"",
+""
+]
+]
+},
+"004EE548": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromScorched [AVIF:004EE54A]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGScorched",
+"Legendary_Armor_Zealots [PERK:0079BDC2]",
+""
+]
+]
+},
+"0060626D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -55.63% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_DmgFromScorched [AVIF:004EE54A]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_LessDMGScorched",
+"Legendary_Armor_Zealots [PERK:0079BDC2]",
+""
+]
+]
+},
+"004F6D85": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Agility"
+],
+"sig": [
+[
+"av",
+"Agility [AVIF:000002C7]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606263": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Agility"
+],
+"sig": [
+[
+"av",
+"Agility [AVIF:000002C7]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00527F72": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+25 Environmental Disease Resistance"
+],
+"sig": [
+[
+"av",
+"SURV_DiseaseChanceMult_EnvironmentalHazard [AVIF:001091E2]",
+"",
+"ADD",
+"25.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0060626A": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+25 Environmental Disease Resistance"
+],
+"sig": [
+[
+"av",
+"SURV_DiseaseChanceMult_EnvironmentalHazard [AVIF:001091E2]",
+"",
+"ADD",
+"25.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"005299F9": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+50% Bash Damage"
+],
+"sig": [
+[
+"av",
+"STAT_DmgBash [AVIF:006C2221]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"004F6D83": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Charisma"
+],
+"sig": [
+[
+"av",
+"Charisma [AVIF:000002C5]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606261": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Charisma"
+],
+"sig": [
+[
+"av",
+"Charisma [AVIF:000002C5]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"004ED02C": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% Limb Damage"
+],
+"sig": [
+[
+"av",
+"STAT_DmgLimbs [AVIF:001EF5D9]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Weapon_DmgLimbs [CURV:004E7248]",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryCommonWeaponPerk",
+""
+]
+]
+},
+"00606B6F": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Cryo Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtCryo \"\"Cryo Damage\"\" [DMGT:00060A83]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606B70": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Cryo Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtCryo \"\"Cryo Damage\"\" [DMGT:00060A83]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00849312": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+25 Cryo Resistance",
+"+25 Poison Resistance",
+"+25 Energy Resistance",
+"+25 Fire Resistance",
+"+25 Radiation Resistance"
+],
+"sig": [
+[
+"effect",
+"EnergyResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FireResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FrostResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"PoisonResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"RadResistExposure",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"008493E7": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+25 Cryo Resistance",
+"+25 Poison Resistance",
+"+25 Energy Resistance",
+"+25 Fire Resistance",
+"+25 Radiation Resistance"
+],
+"sig": [
+[
+"effect",
+"EnergyResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FireResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FrostResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"PoisonResist",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"RadResistExposure",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"004F6D82": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Endurance"
+],
+"sig": [
+[
+"av",
+"Endurance [AVIF:000002C4]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606260": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Endurance"
+],
+"sig": [
+[
+"av",
+"Endurance [AVIF:000002C4]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"004F5771": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"Projectiles Explode for +20% Weapon Damage"
+],
+"sig": [
+[
+"av",
+"LGND_ExplosivePayload [AVIF:007A6C35]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00849315": {
+"to": [
+"Armour"
+],
+"text": [
+"+1 Enable Kill Streak"
+],
+"sig": [
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"STAT_LimbDamageResistance",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"006069A6": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Strength of effects you use: -10%",
+"Strength of effects you use: -20%",
+"Strength of effects you use: -30%",
+"Strength of effects you use: -40%",
+"Strength of effects you use: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.600000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.700000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.900000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Glutton_Perk",
+""
+]
+]
+},
+"006069A7": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Strength of effects you use: -10%",
+"Strength of effects you use: -20%",
+"Strength of effects you use: -30%",
+"Strength of effects you use: -40%",
+"Strength of effects you use: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.600000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.700000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.900000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Glutton_Perk [PERK:006069A8]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Glutton_Perk",
+""
+]
+]
+},
+"00609E4E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from explosions: -7%",
+"Damage you take from explosions: -14%",
+"Damage you take from explosions: -20%",
+"Damage you take from explosions: -25%",
+"Damage you take from explosions: -30%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.700000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.750000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.860000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.930000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+]
+]
+},
+"00609E50": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from explosions: -7%",
+"Damage you take from explosions: -14%",
+"Damage you take from explosions: -20%",
+"Damage you take from explosions: -25%",
+"Damage you take from explosions: -30%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.700000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.750000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.860000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.930000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryReduceExplosionDamagePerk [PERK:00609E51]",
+""
+]
+]
+},
+"00527F6F": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Radiation Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtRadiationExposure \"\"Radiation Damage\"\" [DMGT:00060A85]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606264": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Radiation Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtRadiationExposure \"\"Radiation Damage\"\" [DMGT:00060A85]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"001A7BE2": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+40% Power Attack Damage"
+],
+"sig": [
+[
+"av",
+"STAT_DmgPowerAttack [AVIF:006C1FA9]",
+"",
+"ADD",
+"40.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052414E": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+25 Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00606B72": {
+"to": [
+"Weapons"
+],
+"text": [
+"Replenish 15 Action Points with Each Kill",
+"Restore Action Points"
+],
+"sig": [
+[
+"av",
+"LGND_APOnKill [AVIF:00903120]",
+"",
+"ADD",
+"15.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"LegendaryAPViaKillPerk [PERK:00606B75]",
+"LegendaryAPViaKillSpell"
+]
+]
+},
+"004F6D84": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Intelligence"
+],
+"sig": [
+[
+"av",
+"Intelligence [AVIF:000002C6]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606256": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Intelligence"
+],
+"sig": [
+[
+"av",
+"Intelligence [AVIF:000002C6]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"006069EC": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"Your damage bonus (adds to your other % damage bonuses): +100%",
+"Is Next Clip Last Shot: +1"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Add Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_LastShot_Perk [PERK:006069ED]",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_LastShot_Roll_Perk [PERK:0077176B]",
+"",
+"[GLOB:006C20BB]"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"100.0",
+"0.0",
+"",
+"Legendary_LastShot_Perk",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"100.0",
+"0.0",
+"",
+"Legendary_LastShot_Roll_Perk",
+""
+]
+]
+},
+"004F6D86": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Luck"
+],
+"sig": [
+[
+"av",
+"Luck [AVIF:000002C8]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606255": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Luck"
+],
+"sig": [
+[
+"av",
+"Luck [AVIF:000002C8]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00850F7D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Enable Kill Streak",
+"+0.3 Health",
+"+0.6 Health",
+"+0.9 Health",
+"+1.2 Health",
+"+1.5 Health",
+"+1.8 Health",
+"+2.1 Health",
+"+2.4 Health",
+"+2.7 Health",
+"+3 Health"
+],
+"sig": [
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"0.3",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"0.6",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"0.9",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.2",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.5",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.8",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"2.1",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"2.4",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"2.7",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"3.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00850F7B": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Enable Kill Streak",
+"+0.3 Health",
+"+0.6 Health",
+"+0.9 Health",
+"+1.2 Health",
+"+1.5 Health",
+"+1.8 Health",
+"+2.1 Health",
+"+2.4 Health",
+"+2.7 Health",
+"+3 Health"
+],
+"sig": [
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"0.3",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"0.6",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"0.9",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.2",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.5",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.8",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"2.1",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"2.4",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"2.7",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"3.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"004F6D81": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Perception"
+],
+"sig": [
+[
+"av",
+"Perception [AVIF:000002C3]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606258": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Perception"
+],
+"sig": [
+[
+"av",
+"Perception [AVIF:000002C3]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0083DA6F": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"Pick-Pocket"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"BOUNTY_Legendary_Weapon_PickPocketPerk [PERK:0083F142]",
+"BOUNTY_LegendaryPickPocketSpell",
+"50.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"BOUNTY_Legendary_Weapon_PickPocketPerk",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"50.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00527F6E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Poison Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtPoison \"\"Poison Damage\"\" [DMGT:00060A84]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606267": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Poison Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtPoison \"\"Poison Damage\"\" [DMGT:00060A84]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00527F75": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Action Point regen"
+],
+"sig": [
+[
+"av",
+"ActionPointsRate [AVIF:000002D8]",
+"",
+"ADD",
+"5.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0060626E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Action Point regen"
+],
+"sig": [
+[
+"av",
+"ActionPointsRate [AVIF:000002D8]",
+"",
+"ADD",
+"5.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606B39": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Fire Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtFire \"\"Fire Damage\"\" [DMGT:00060A82]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606B3A": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+50 Fire Resistance"
+],
+"sig": [
+[
+"stat",
+"",
+"Damage Type Value",
+"ADD",
+"",
+"dtFire \"\"Fire Damage\"\" [DMGT:00060A82]",
+"50.000000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052414F": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+25% attack speed"
+],
+"sig": [
+[
+"stat",
+"",
+"Speed",
+"MUL+ADD",
+"0.000000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"001A7BDA": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+40% attack speed"
+],
+"sig": [
+[
+"stat",
+"",
+"Speed",
+"MUL+ADD",
+"0.000000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"001A7C39": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+50 Blocked Damage Reflection"
+],
+"sig": [
+[
+"av",
+"ReflectBlockedDamage [AVIF:008A9A3F]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00850F7C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Enable Kill Streak",
+"+0.3 Action Points",
+"+0.6 Action Points",
+"+0.9 Action Points",
+"+1.2 Action Points",
+"+1.5 Action Points",
+"+1.8 Action Points",
+"+2.1 Action Points",
+"+2.4 Action Points",
+"+2.7 Action Points",
+"+3 Action Points"
+],
+"sig": [
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"0.3",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"0.6",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"0.9",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"1.2",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"1.5",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"1.8",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.1",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.4",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.7",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"3.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00850F7A": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Enable Kill Streak",
+"+0.3 Action Points",
+"+0.6 Action Points",
+"+0.9 Action Points",
+"+1.2 Action Points",
+"+1.5 Action Points",
+"+1.8 Action Points",
+"+2.1 Action Points",
+"+2.4 Action Points",
+"+2.7 Action Points",
+"+3 Action Points"
+],
+"sig": [
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"0.3",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"0.6",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"0.9",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"1.2",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"1.5",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"1.8",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.1",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.4",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.7",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"3.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00606C8D": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+25% Melee Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgMelee",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"004EE54E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Strength"
+],
+"sig": [
+[
+"av",
+"Strength [AVIF:000002C2]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606254": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+2 Strength"
+],
+"sig": [
+[
+"av",
+"Strength [AVIF:000002C2]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00524153": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+50% Chance to Hit a Target in V.A.T.S."
+],
+"sig": [
+[
+"av",
+"STAT_VATSAccuracy [AVIF:006C2035]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052414B": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50% critical damage"
+],
+"sig": [
+[
+"stat",
+"",
+"CriticalDamageMult",
+"ADD",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00527F79": {
+"to": [
+"Armour"
+],
+"text": [
+"-0.5 Fall Damage"
+],
+"sig": [
+[
+"av",
+"FallingDamageMod [AVIF:000BA43D]",
+"",
+"ADD",
+"-0.5",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0083DA62": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+20 Action Points"
+],
+"sig": [
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0083E319": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+20 Action Points"
+],
+"sig": [
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0052BDBC": {
+"to": [
+"Armour"
+],
+"text": [
+"+15% Limb Damage Resistance"
+],
+"sig": [
+[
+"av",
+"STAT_LimbDamageResistance [AVIF:000BA43E]",
+"",
+"ADD",
+"15.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"005299FB": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Agility"
+],
+"sig": [
+[
+"av",
+"Agility [AVIF:000002C7]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00527F78": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Item weight: -1% per weapon weight reduction",
+"Weapon Weights Reduced by 20"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightWeaponsValue [AVIF:0052BDB3]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightWeaponsPerkDUPLICATE000 [PERK:006A4272]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_WeightWeaponsPerkDUPLICATE000",
+""
+]
+]
+},
+"0060626B": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Item weight: -1% per weapon weight reduction",
+"Weapon Weights Reduced by 20"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightWeaponsValue [AVIF:0052BDB3]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightWeaponsPerkDUPLICATE000 [PERK:006A4272]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_WeightWeaponsPerkDUPLICATE000",
+""
+]
+]
+},
+"0083DA6B": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+1 Enable Kill Streak"
+],
+"sig": [
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Strength",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0052BDB4": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Ammo Weight Reduced by 20",
+"Item weight: -1% per ammo weight reduction"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightAmmoValue [AVIF:0052BD98]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightAmmoPerkDUPLICATE000 [PERK:006A4271]",
+""
+]
+]
+},
+"00606270": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Ammo Weight Reduced by 20",
+"Item weight: -1% per ammo weight reduction"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightAmmoValue [AVIF:0052BD98]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightAmmoPerkDUPLICATE000 [PERK:006A4271]",
+""
+]
+]
+},
+"005253FB": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+15 More Damage Blocked",
+"Percent Blocked: +1% per more damage blocked"
+],
+"sig": [
+[
+"av",
+"LGND_DmgFromBlocking [AVIF:005253FC]",
+"",
+"ADD",
+"15.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_LessDamageBlock [PERK:008A7F29]",
+""
+]
+]
+},
+"00608371": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 19 to 115 Fire Damage per second for 3 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_BurningCount [AVIF:0073E432]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"3.0",
+"CT_Legendary_Armor_BurningDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BurningPerk [PERK:00608379]",
+"Legendary_Burning_FireSpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_BurningPerk",
+""
+]
+]
+},
+"00608376": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 19 to 115 Fire Damage per second for 3 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_BurningCount [AVIF:0073E432]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"3.0",
+"CT_Legendary_Armor_BurningDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BurningPerk [PERK:00608379]",
+"Legendary_Burning_FireSpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_BurningPerk",
+""
+]
+]
+},
+"00527F77": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -40.951% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Cavalier [AVIF:008A9FD7]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Cavalier",
+"Legendary_Armor_LessDamageSprinting [PERK:008A148D]",
+""
+]
+]
+},
+"0060625C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -40.951% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Cavalier [AVIF:008A9FD7]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Cavalier",
+"Legendary_Armor_LessDamageSprinting [PERK:008A148D]",
+""
+]
+]
+},
+"0079AD67": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Charisma"
+],
+"sig": [
+[
+"av",
+"Charisma [AVIF:000002C5]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"001A7BD3": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+40 Chance to Automatically Block Attacks"
+],
+"sig": [
+[
+"av",
+"LGND_AutoBlockChance [AVIF:001A7C41]",
+"",
+"ADD",
+"40.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00527F76": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Chance to Automatically Block Attacks"
+],
+"sig": [
+[
+"av",
+"LGND_AutoBlockChance [AVIF:001A7C41]",
+"",
+"ADD",
+"5.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606252": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Chance to Automatically Block Attacks"
+],
+"sig": [
+[
+"av",
+"LGND_AutoBlockChance [AVIF:001A7C41]",
+"",
+"ADD",
+"5.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606B6D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+100 Radiation Damage Recovery"
+],
+"sig": [
+[
+"av",
+"RadsRate [AVIF:000002DB]",
+"",
+"ADD",
+"100.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_RadsRegen [CURV:00606B60]",
+"",
+""
+]
+]
+},
+"00606B6E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+100 Radiation Damage Recovery"
+],
+"sig": [
+[
+"av",
+"RadsRate [AVIF:000002DB]",
+"",
+"ADD",
+"100.0",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_RadsRegen [CURV:00606B60]",
+"",
+""
+]
+]
+},
+"00527F7A": {
+"to": [
+"Armour"
+],
+"text": [
+"+3 Health"
+],
+"sig": [
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"3.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00609C46": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Strength of effects you use: +5%",
+"Strength of effects you use: +10%",
+"Strength of effects you use: +15%",
+"Strength of effects you use: +20%",
+"Strength of effects you use: +25%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.050000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.100000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.150000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.200000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.250000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryIncreaseHealingPerk",
+""
+]
+]
+},
+"00609C45": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Strength of effects you use: +5%",
+"Strength of effects you use: +10%",
+"Strength of effects you use: +15%",
+"Strength of effects you use: +20%",
+"Strength of effects you use: +25%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.050000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.100000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.150000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.200000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"1.250000",
+"",
+"",
+"",
+"",
+"",
+"LegendaryIncreaseHealingPerk [PERK:00609C49]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryIncreaseHealingPerk",
+""
+]
+]
+},
+"0037F7D9": {
+"to": [
+"Weapons"
+],
+"text": [
+"How fast it wears down: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Durability_Weapons [PERK:00606A1A]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Durability_Weapons",
+""
+]
+]
+},
+"0052BDBA": {
+"to": [
+"Armour"
+],
+"text": [
+"How fast it wears down: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Durability_Armor [PERK:008571E3]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Durability_Armor",
+""
+]
+]
+},
+"0060625A": {
+"to": [
+"Power Armour"
+],
+"text": [
+"How fast it wears down: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Durability_PowerArmor [PERK:0061236D]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Durability_PowerArmor",
+""
+]
+]
+},
+"00608373": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 18 to 105 Energy Damage per second for 3 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_ElectrifiedCount [AVIF:0073E430]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"3.0",
+"CT_Legendary_Armor_ElectrifiedDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_ElectrifiedPerk [PERK:0060837B]",
+"Legendary_Electrified_EnergySpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_ElectrifiedPerk",
+""
+]
+]
+},
+"00608374": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 18 to 105 Energy Damage per second for 3 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_ElectrifiedCount [AVIF:0073E430]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"3.0",
+"CT_Legendary_Armor_ElectrifiedDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_ElectrifiedPerk [PERK:0060837B]",
+"Legendary_Electrified_EnergySpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_ElectrifiedPerk",
+""
+]
+]
+},
+"005299FD": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Endurance"
+],
+"sig": [
+[
+"av",
+"Endurance [AVIF:000002C4]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00608372": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 12 to 72 Cryo Damage per second for 4 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_FrozenCount [AVIF:0073E433]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"4.0",
+"CT_Legendary_Armor_FrozenDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_FrozenPerk [PERK:0060837A]",
+"Legendary_Frozen_FrostSpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_FrozenPerk",
+""
+]
+]
+},
+"00608377": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 12 to 72 Cryo Damage per second for 4 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_FrozenCount [AVIF:0073E433]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"4.0",
+"CT_Legendary_Armor_FrozenDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_FrozenPerk [PERK:0060837A]",
+"Legendary_Frozen_FrostSpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_FrozenPerk",
+""
+]
+]
+},
+"00609E4F": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+1 Cloaked (invisible) per second for 2 seconds"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"LegendaryCloakOnHitPerk [PERK:00609E52]",
+"Legendary_CloakOnHit",
+"[GLOB:006C1FA5]"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"LegendaryCloakOnHitPerk",
+""
+]
+]
+},
+"0083DA6A": {
+"to": [
+"Weapons"
+],
+"text": [
+"+20 Rads"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"BOUNTY_Legendary_Weapon_GlowingPerk [PERK:0083FE73]",
+"BOUNTY_LegendaryGlowingWeaponSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"BOUNTY_Legendary_Weapon_GlowingPerk",
+""
+]
+]
+},
+"0083DA63": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+20 Health"
+],
+"sig": [
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0083E318": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+20 Health"
+],
+"sig": [
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0079AD68": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Intelligence"
+],
+"sig": [
+[
+"av",
+"Intelligence [AVIF:000002C6]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00524152": {
+"to": [
+"Weapons"
+],
+"text": [
+"-90% weight"
+],
+"sig": [
+[
+"stat",
+"",
+"WeightMult",
+"ADD",
+"-0.900000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0079AD69": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Luck"
+],
+"sig": [
+[
+"av",
+"Luck [AVIF:000002C8]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052414C": {
+"to": [
+"Weapons"
+],
+"text": [
+"+15 critical meter fill"
+],
+"sig": [
+[
+"stat",
+"",
+"CriticalChargeBonus",
+"ADD",
+"15.000000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"004ED02E": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+100 Faster Movement Speed While Aiming"
+],
+"sig": [
+[
+"av",
+"STAT_SpeedMultWhileAiming [AVIF:006C1F57]",
+"",
+"ADD",
+"100.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"SpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0052BDB6": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Item weight: -1% per junk weight reduction",
+"Junk Item Weights Reduced by 20"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightJunkValue [AVIF:0052BD93]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightJunkPerk [PERK:006873DF]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_WeightJunkPerk",
+""
+]
+]
+},
+"0060626C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Item weight: -1% per junk weight reduction",
+"Junk Item Weights Reduced by 20"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightJunkValue [AVIF:0052BD93]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightJunkPerk [PERK:006873DF]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_WeightJunkPerk",
+""
+]
+]
+},
+"005299FA": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Perception"
+],
+"sig": [
+[
+"av",
+"Perception [AVIF:000002C3]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0083DA60": {
+"to": [
+"Armour"
+],
+"text": [
+"+2% Evade Chance"
+],
+"sig": [
+[
+"av",
+"STAT_EvadeChance [AVIF:007ACB02]",
+"",
+"ADD",
+"2.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"004F5777": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+500 Damage Resistance",
+"+500 Energy Resistance",
+"+500 Fire Resistance",
+"+500 Poison Resistance",
+"+500 Cryo Resistance",
+"+500 Radiation Resistance"
+],
+"sig": [
+[
+"effect",
+"DamageResist",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"EnergyResist",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FireResist",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FrostResist",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"PoisonResist",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"RadResistExposure",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"500.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00527F7B": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1% Lockpicking Skill",
+"+1% Hacking Skill"
+],
+"sig": [
+[
+"av",
+"STAT_HackingTier [AVIF:00356A14]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"av",
+"STAT_LockpickingTier [AVIF:0032CB37]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00606273": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1% Lockpicking Skill",
+"+1% Hacking Skill"
+],
+"sig": [
+[
+"av",
+"STAT_HackingTier [AVIF:00356A14]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"av",
+"STAT_LockpickingTier [AVIF:0032CB37]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052BDB7": {
+"to": [
+"Armour"
+],
+"text": [
+"+25% Reduce Detection Chance",
+"+25% Less Noise While Sneaking"
+],
+"sig": [
+[
+"av",
+"STAT_Sneak [AVIF:0008D1BF]",
+"",
+"ADD",
+"25.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"av",
+"STAT_SneakSound [AVIF:002ED843]",
+"",
+"ADD",
+"25.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"004EE54C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -23% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Sentinel [AVIF:008A9FDB]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Sentinel",
+"Legendary_Armor_LessDamageStandStill [PERK:008A148E]",
+""
+]
+]
+},
+"00606277": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Damage you take from weapons: -23% at best"
+],
+"sig": [
+[
+"counter",
+"LGND_EquippedArmorCount_Sentinel [AVIF:008A9FDB]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"",
+"",
+"",
+"",
+"",
+"CT_Legendary_Armor_Sentinel",
+"Legendary_Armor_LessDamageStandStill [PERK:008A148E]",
+""
+]
+]
+},
+"004F5772": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+50 Damage Resistance"
+],
+"sig": [
+[
+"effect",
+"DamageResist",
+"",
+"",
+"",
+"",
+"",
+"50.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"50.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"005299FC": {
+"to": [
+"Weapons"
+],
+"text": [
+"+3 Strength"
+],
+"sig": [
+[
+"av",
+"Strength [AVIF:000002C2]",
+"",
+"ADD",
+"3.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00524150": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+15% reload speed"
+],
+"sig": [
+[
+"stat",
+"",
+"ReloadSpeed",
+"MUL+ADD",
+"0.150000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"0052BDB5": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Item weight: -1% per food/drink/chem weight reduction",
+"Food, Drink, and Chem Weights Reduced by 20"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightFoodDrinkChemsValue [AVIF:0052BD96]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightFoodDrinkChemsPerkDUPLICATE000 [PERK:006A4270]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_WeightFoodDrinkChemsPerkDUPLICATE000",
+""
+]
+]
+},
+"0060626F": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Item weight: -1% per food/drink/chem weight reduction",
+"Food, Drink, and Chem Weights Reduced by 20"
+],
+"sig": [
+[
+"av",
+"Legendary_Armor_WeightFoodDrinkChemsValue [AVIF:0052BD96]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"-0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_WeightFoodDrinkChemsPerkDUPLICATE000 [PERK:006A4270]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_WeightFoodDrinkChemsPerkDUPLICATE000",
+""
+]
+]
+},
+"00608370": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 12 to 70 Poison Damage per second for 7 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_ToxicCount [AVIF:0073E431]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"7.0",
+"CT_Legendary_Armor_ToxicDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_ToxicPerk [PERK:00608378]",
+"Legendary_Toxic_PoisonSpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_ToxicPerk",
+""
+]
+]
+},
+"00608375": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"5% Chance to deal 12 to 70 Poison Damage per second for 7 seconds to Melee Attackers"
+],
+"sig": [
+[
+"counter",
+"Legendary_Armor_ToxicCount [AVIF:0073E431]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"7.0",
+"CT_Legendary_Armor_ToxicDmg",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_ToxicPerk [PERK:00608378]",
+"Legendary_Toxic_PoisonSpell",
+"5.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_ToxicPerk",
+""
+]
+]
+},
+"00524154": {
+"to": [
+"Weapons"
+],
+"text": [
+"-35% AP cost"
+],
+"sig": [
+[
+"stat",
+"",
+"AttackActionPointCost",
+"MUL+ADD",
+"-0.350000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"007ACE4F": {
+"to": [
+"Power Armour"
+],
+"text": [],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"100.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"DamageResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"EnergyResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FireResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"FrostResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"PoisonResist",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00792A28": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Instant Reload Clip On Bash: 1"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"15.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"30.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"45.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"60.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"75.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"5.0",
+"",
+"Legendary_Armor_BattleLoadersPerk",
+""
+]
+]
+},
+"007A74C2": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Instant Reload Clip On Bash: 1"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"15.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"30.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"45.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"60.000000"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"1.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_BattleLoadersPerk [PERK:0079B522]",
+"",
+"75.000000"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"5.0",
+"",
+"Legendary_Armor_BattleLoadersPerk",
+""
+]
+]
+},
+"00792A2A": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"5.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"007A74CD": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"5.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0079298C": {
+"to": [
+"Weapons"
+],
+"text": [
+"+25 Damage per Crippled Limb Your Target Has"
+],
+"sig": [
+[
+"av",
+"STAT_DmgPerCrippled [AVIF:00805AA9]",
+"",
+"ADD",
+"25.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00885C6A": {
+"to": [
+"Melee weapons"
+],
+"text": [],
+"sig": []
+},
+"00792A2B": {
+"to": [
+"Power Armour"
+],
+"text": [
+"Enemies Hit by Pain Train Bleed for 0 to 200 Damage over 5 Seconds",
+"+1 Pain Train",
+"+1 Pain Train Bleed"
+],
+"sig": [
+[
+"av",
+"PainTrain [AVIF:008450E8]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"av",
+"PainTrainBleed [AVIF:008450E7]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"PainTrainBleedBonus",
+"",
+""
+]
+]
+},
+"00792982": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"Power Attack Action Points: 0",
+"VATS Attack Action Points: 0"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Set Value",
+"0.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_ComboBreakerPerk [PERK:0079A3CA]",
+"",
+"[GLOB:0079A3C8]"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"0.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_ComboBreakerPerk [PERK:0079A3CA]",
+"",
+"[GLOB:0079A3C8]"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"0.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_ComboBreakerPerk [PERK:0079A3CA]",
+"",
+"[GLOB:007AD489]"
+],
+[
+"perk",
+"",
+"",
+"Set Value",
+"0.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_ComboBreakerPerk [PERK:0079A3CA]",
+"",
+"[GLOB:007AD489]"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_ComboBreakerPerk",
+""
+]
+]
+},
+"007ACB0B": {
+"to": [
+"Weapons"
+],
+"text": [],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"Legendary_Weapon_Conductors [PERK:007ACB0C]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_Conductors",
+""
+]
+]
+},
+"0079297C": {
+"to": [
+"Ranged weapons"
+],
+"text": [],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell [PERK:007AC46A]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell [PERK:007AC46A]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell [PERK:007AC46A]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell [PERK:007AC46A]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell [PERK:007AC46A]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_ElectriciansPerkSpell",
+""
+]
+]
+},
+"007ACBF5": {
+"to": [
+"Weapons"
+],
+"text": [
+"+10 Damage",
+"+20 Damage",
+"+30 Damage",
+"+40 Damage",
+"+50 Damage"
+],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"10.0",
+"",
+"",
+"Legendary_Weapon_EncirclersPerk [PERK:007ACBF7]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"",
+"",
+"Legendary_Weapon_EncirclersPerk [PERK:007ACBF7]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"30.0",
+"",
+"",
+"Legendary_Weapon_EncirclersPerk [PERK:007ACBF7]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"40.0",
+"",
+"",
+"Legendary_Weapon_EncirclersPerk [PERK:007ACBF7]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"50.0",
+"",
+"",
+"Legendary_Weapon_EncirclersPerk [PERK:007ACBF7]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_EncirclersPerk",
+""
+]
+]
+},
+"007ACBF4": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+12.5% Melee Damage",
+"+25% Melee Damage",
+"+37.5% Melee Damage",
+"+50% Melee Damage"
+],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"12.5",
+"",
+"",
+"Legendary_Weapon_FencersPerk [PERK:007ACBF6]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"25.0",
+"",
+"",
+"Legendary_Weapon_FencersPerk [PERK:007ACBF6]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"37.5",
+"",
+"",
+"Legendary_Weapon_FencersPerk [PERK:007ACBF6]",
+""
+],
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"50.0",
+"",
+"",
+"Legendary_Weapon_FencersPerk [PERK:007ACBF6]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_FencersPerk",
+""
+]
+]
+},
+"00792983": {
+"to": [
+"Weapons"
+],
+"text": [
+"Apply Legendary Weapon Fracturers Effect"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_FracturersPerk [PERK:00795778]",
+"Legendary_Weapon_FracturersExplosionSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_FracturersPerk",
+""
+]
+]
+},
+"0085B99B": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+30 Carry weight"
+],
+"sig": [
+[
+"effect",
+"CarryWeight",
+"",
+"",
+"",
+"",
+"",
+"30.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0085B99C": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+30 Carry weight"
+],
+"sig": [
+[
+"effect",
+"CarryWeight",
+"",
+"",
+"",
+"",
+"",
+"30.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00792985": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"+20% Cryo damage"
+],
+"sig": [
+[
+"stat",
+"",
+"DamageTypeValues",
+"MUL+ADD",
+"",
+"dtCryo \"\"Cryo Damage\"\" [DMGT:00060A83]",
+"0.200000",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00792A2D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"VATS Critical Cost: -10%",
+"VATS Critical Cost: -20%",
+"VATS Critical Cost: -30%",
+"VATS Critical Cost: -40%",
+"VATS Critical Cost: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.600000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.700000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.900000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_LimitBreakPerk",
+""
+]
+]
+},
+"007A74C6": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"VATS Critical Cost: -10%",
+"VATS Critical Cost: -20%",
+"VATS Critical Cost: -30%",
+"VATS Critical Cost: -40%",
+"VATS Critical Cost: -50%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.500000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.600000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.700000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.900000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_LimitBreakPerk [PERK:007A8395]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_LimitBreakPerk",
+""
+]
+]
+},
+"008B4C3F": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+40 Damage to Distant Targets"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgVsFar",
+"",
+"",
+"",
+"",
+"",
+"40.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"40.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00792A2E": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Poison Nearby Targets",
+"+10 Poison Damage per Second to Nearby Targets"
+],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"15.0",
+"",
+"",
+"Legendary_Armor_MiasmaPerk [PERK:0079B57A]",
+""
+],
+[
+"av",
+"AcidCloak [AVIF:0085B609]",
+"",
+"ADD",
+"10.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_MiasmaPerk",
+""
+]
+]
+},
+"007A74C4": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Poison Nearby Targets",
+"+10 Poison Damage per Second to Nearby Targets"
+],
+"sig": [
+[
+"ability",
+"",
+"",
+"",
+"",
+"",
+"",
+"15.0",
+"",
+"",
+"Legendary_Armor_MiasmaPerk [PERK:0079B57A]",
+""
+],
+[
+"av",
+"AcidCloak [AVIF:0085B609]",
+"",
+"ADD",
+"10.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_MiasmaPerk",
+""
+]
+]
+},
+"007ACA07": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"+20% Damage to Weak Point"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsWeakSpot [AVIF:007C92C5]",
+"",
+"ADD",
+"20.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00792979": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +60% Damage bonus (all damage)"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"CT_Legendary_Weapon_Polished_DMG",
+"",
+""
+]
+]
+},
+"007ACB3E": {
+"to": [
+"Melee weapons"
+],
+"text": [
+"Damage on Consecutive Hits: +1% per legendary pounders consecutive hits",
+"Max Consecutive Hits Allowed: +10"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Add Actor Value Mult",
+"0.010000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_PoundersPerk [PERK:007ACB3F]",
+""
+],
+[
+"perk",
+"",
+"",
+"Add Value",
+"10.000000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Weapon_PoundersPerk [PERK:007ACB3F]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Weapon_PoundersPerk",
+""
+]
+]
+},
+"00792A29": {
+"to": [
+"Power Armour"
+],
+"text": [
+"+5 Faster Movement Speed",
+"+5 Sprinting Speed"
+],
+"sig": [
+[
+"effect",
+"SpeedMult",
+"",
+"",
+"",
+"",
+"",
+"5.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"SprintSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"5.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0079297F": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50 Damage to Burning Targets"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsBurning [AVIF:0083F35B]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00792A33": {
+"to": [
+"Power Armour"
+],
+"text": [
+"+2 Action Points",
+"+2 Rads"
+],
+"sig": [
+[
+"effect",
+"ActionPoints",
+"",
+"",
+"",
+"",
+"",
+"2.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"Rads",
+"",
+"",
+"",
+"",
+"",
+"2.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0085B997": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Damage bonus (all damage) per second for 10 seconds; +10 Damage bonus (all damage) per second for 10 seconds; +15 Damage bonus (all damage) per second for 10 seconds; +20 Damage bonus (all damage) per second for 10 seconds; +25 Damage bonus (all damage) per second for 10 seconds"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"HTO_Legendary_Armor_RagingPerk [PERK:0085B9A0]",
+"HTO_Legendary_Armor_RagingSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"HTO_Legendary_Armor_RagingPerk",
+""
+]
+]
+},
+"0085B999": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Damage bonus (all damage) per second for 10 seconds; +10 Damage bonus (all damage) per second for 10 seconds; +15 Damage bonus (all damage) per second for 10 seconds; +20 Damage bonus (all damage) per second for 10 seconds; +25 Damage bonus (all damage) per second for 10 seconds"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"HTO_Legendary_Armor_RagingPerk [PERK:0085B9A0]",
+"HTO_Legendary_Armor_RagingSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"HTO_Legendary_Armor_RagingPerk",
+""
+]
+]
+},
+"00792A34": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"5.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"007A74CE": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+5 Damage"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"5.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00792A35": {
+"to": [
+"Power Armour"
+],
+"text": [
+"+10 Damage Reflection; +20 Damage Reflection; +30 Damage Reflection; +40 Damage Reflection; +50 Damage Reflection",
+"Apply Legendary Power Armor Reflective VFX Effect",
+"Apply Legendary Power Armor Reflective Recieve Effect"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ReflectivePerk [PERK:0079B98D]",
+"Legendary_PowerArmor_ReflectiveRecieveSpell"
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ReflectivePerk [PERK:0079B98D]",
+"Legendary_PowerArmor_ReflectiveReflectSpell"
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ReflectivePerk [PERK:0079B98D]",
+"Legendary_PowerArmor_ReflectiveVFXSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_PowerArmor_ReflectivePerk",
+""
+]
+]
+},
+"007ACD6E": {
+"to": [
+"Power Armour"
+],
+"text": [],
+"sig": [
+[
+"counter",
+"LGND_RejuvenatorTier [AVIF:008469C2]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"00792A36": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+20% Less Sprint AP Cost"
+],
+"sig": [
+[
+"effect",
+"STAT_SprintAPCost",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"007A74CB": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+20% Less Sprint AP Cost"
+],
+"sig": [
+[
+"effect",
+"STAT_SprintAPCost",
+"",
+"",
+"",
+"",
+"",
+"20.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0085B996": {
+"to": [
+"Weapons"
+],
+"text": [
+"+216 SURV Hunger; +108 SURV Thirst; +216 GHL SURV Feral"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"HTO_LegendaryEffect_SatiatedPerk [PERK:0085B99E]",
+"HTO_Legendary_Weapon_SatiatedSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"HTO_LegendaryEffect_SatiatedPerk",
+""
+]
+]
+},
+"00792984": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Health"
+],
+"sig": [
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"007A74D0": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+1 Health"
+],
+"sig": [
+[
+"effect",
+"Health",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"00792A3A": {
+"to": [
+"Power Armour"
+],
+"text": [
+"VATS Attack Action Points: -5%",
+"VATS Attack Action Points: -10%",
+"VATS Attack Action Points: -15%",
+"VATS Attack Action Points: -20%",
+"VATS Attack Action Points: -25%"
+],
+"sig": [
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.750000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ScannersPerk [PERK:007A7412]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ScannersPerk [PERK:007A7412]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.850000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ScannersPerk [PERK:007A7412]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.900000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ScannersPerk [PERK:007A7412]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.950000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_ScannersPerk [PERK:007A7412]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_PowerArmor_ScannersPerk",
+""
+]
+]
+},
+"008E076E": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50 Damage to Bleeding Targets"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsBleeding [AVIF:00837DFC]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"007AC88D": {
+"to": [
+"Ranged weapons"
+],
+"text": [
+"-40% spread (max)",
+"+40% aim model recoil diminish sights mult",
+"-40% recoil (max)",
+"-40% recoil (min)",
+"+40% aim model base stability"
+],
+"sig": [
+[
+"stat",
+"",
+"AimModelBaseStability",
+"MUL+ADD",
+"0.400000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelMaxConeDegrees",
+"MUL+ADD",
+"-0.400000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelMaxConeDegrees",
+"MUL+ADD",
+"-0.400000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelRecoilDiminishSightsMult",
+"MUL+ADD",
+"0.400000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelRecoilMaxDegPerShot",
+"MUL+ADD",
+"-0.400000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"stat",
+"",
+"AimModelRecoilMinDegPerShot",
+"MUL+ADD",
+"-0.400000",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+},
+"007ACEB2": {
+"to": [
+"Power Armour"
+],
+"text": [
+"How fast it wears down: -25%",
+"How fast it wears down: -20%",
+"How fast it wears down: -15%",
+"How fast it wears down: -10%",
+"How fast it wears down: -5%"
+],
+"sig": [
+[
+"effect",
+"",
+"",
+"",
+"",
+"",
+"",
+"100.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.750000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_StalwartsPlayerPerk [PERK:007BC544]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.800000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_StalwartsPlayerPerk [PERK:007BC544]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.850000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_StalwartsPlayerPerk [PERK:007BC544]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.900000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_StalwartsPlayerPerk [PERK:007BC544]",
+""
+],
+[
+"perk",
+"",
+"",
+"Multiply Value",
+"0.950000",
+"",
+"",
+"",
+"",
+"",
+"Legendary_PowerArmor_StalwartsPlayerPerk [PERK:007BC544]",
+""
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_PowerArmor_StalwartsPlayerPerk",
+""
+]
+]
+},
+"00792A39": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Apply Legendary Armor Tanky's Damage Effect"
+],
+"sig": [
+[
+"counter",
+"Legendary_Tankys_PowerArmorCount [AVIF:007B956A]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_TankyAddPerk [PERK:0079B220]",
+"Legendary_Armor_TankyDebuffSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_TankyAddPerk",
+""
+]
+]
+},
+"007A74C7": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"Apply Legendary Armor Tanky's Damage Effect"
+],
+"sig": [
+[
+"counter",
+"Legendary_Tankys_PowerArmorCount [AVIF:007B956A]",
+"",
+"ADD",
+"1.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"perk",
+"",
+"",
+"Select Spell",
+"",
+"",
+"",
+"",
+"",
+"",
+"Legendary_Armor_TankyAddPerk [PERK:0079B220]",
+"Legendary_Armor_TankyDebuffSpell"
+],
+[
+"script",
+"",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"",
+"Legendary_Armor_TankyAddPerk",
+""
+]
+]
+},
+"0085B998": {
+"to": [
+"Weapons"
+],
+"text": [
+"Up to +120% Damage bonus (all damage)"
+],
+"sig": [
+[
+"effect",
+"STAT_DmgAll",
+"",
+"",
+"",
+"",
+"",
+"0.0",
+"0.0",
+"HTO_CT_Legendary_Weapon_Tarnished_DMG",
+"",
+""
+]
+]
+},
+"00863AA2": {
+"to": [
+"Weapons"
+],
+"text": [
+"+1 Enable Kill Streak",
+"+0.03 weapon Speed Mult",
+"+0.06 weapon Speed Mult",
+"+0.09 weapon Speed Mult",
+"+0.12 weapon Speed Mult",
+"+0.15 weapon Speed Mult",
+"+0.18 weapon Speed Mult",
+"+0.21 weapon Speed Mult",
+"+0.24 weapon Speed Mult",
+"+0.27 weapon Speed Mult",
+"+0.3 weapon Speed Mult",
+"+0.03 Reload Speed",
+"+0.06 Reload Speed",
+"+0.09 Reload Speed",
+"+0.12 Reload Speed",
+"+0.15 Reload Speed",
+"+0.18 Reload Speed",
+"+0.21 Reload Speed",
+"+0.24 Reload Speed",
+"+0.27 Reload Speed",
+"+0.3 Reload Speed"
+],
+"sig": [
+[
+"effect",
+"EnableKillStreak",
+"",
+"",
+"",
+"",
+"",
+"1.0",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.03",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.06",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.09",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.12",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.15",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.18",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.21",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.24",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.27",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"WeapReloadSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.3",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.03",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.06",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.09",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.12",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.15",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.18",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.21",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.24",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.27",
+"0.0",
+"",
+"",
+""
+],
+[
+"effect",
+"weaponSpeedMult",
+"",
+"",
+"",
+"",
+"",
+"0.3",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0085B99A": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+10% Chance to Hit a Target in V.A.T.S."
+],
+"sig": [
+[
+"effect",
+"STAT_VATSAccuracy",
+"",
+"",
+"",
+"",
+"",
+"10.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0085B99D": {
+"to": [
+"Armour",
+"Power Armour"
+],
+"text": [
+"+10% Chance to Hit a Target in V.A.T.S."
+],
+"sig": [
+[
+"effect",
+"STAT_VATSAccuracy",
+"",
+"",
+"",
+"",
+"",
+"10.0",
+"0.0",
+"",
+"",
+""
+]
+]
+},
+"0079297A": {
+"to": [
+"Weapons"
+],
+"text": [
+"+50 Damage to Poisoned Targets"
+],
+"sig": [
+[
+"av",
+"STAT_DmgVsPoisoned [AVIF:0083F35C]",
+"",
+"ADD",
+"50.0",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+}
 }
 }

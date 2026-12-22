@@ -782,12 +782,12 @@
   ],
   "1|Bloodied": [
    {
-    "text": "The lower your Health, the more damage you do, up to +130% at 5% Health or less. No bonus at full Health."
+    "text": "The lower your Health, the more damage you do, up to +130% at 20% Health or less. No bonus at full Health."
    }
   ],
   "1|Bolstering": [
    {
-    "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 15% Health or below. Pieces stack (about 41% less with all 5 pieces)."
+    "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 20% Health or below. Pieces stack (about 41% less with all 5 pieces)."
    }
   ],
   "1|Chameleon": [
@@ -859,7 +859,13 @@
   ],
   "1|Heavyweight": [
    {
-    "text": "The heavier your load, the less damage you take: up to 10% less for each piece worn, at its best at 150% of your carry weight. Pieces stack (about 41% less with all 5 pieces)."
+    "text": "The heavier your load, the less damage you take: up to 10% less for each piece worn, at its best at 150% of your carry weight. Pieces stack (about 41% less with all 5 pieces).",
+    "evidence": {
+     "numbers": [
+      150
+     ],
+     "source": "curve CT_Legendary_Armor_Heavyweight ends at 1.5 = 150% of your carry weight"
+    }
    }
   ],
   "1|Hunter's": [
@@ -1069,6 +1075,16 @@
   ],
   "2|Cryologist's": [
    {
+    "to": [
+     "Weapons"
+    ],
+    "text": "+30% Cryo damage."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
     "text": "+50 Cryo Resistance."
    }
   ],
@@ -1089,7 +1105,13 @@
   ],
   "2|Fierce": [
    {
-    "text": "While on a kill streak, +1% Limb Damage Resistance for each kill, up to +10% at 10 kills."
+    "text": "While on a kill streak, +1% Limb Damage Resistance for each kill, up to +10% at 10 kills.",
+    "evidence": {
+     "numbers": [
+      10
+     ],
+     "source": "Fierce adds the Kill Streak value itself (ENCH 0084B150 reads Kill Streak), and a kill streak tops out at 10 in the kill streak curves (Adrenal)."
+    }
    }
   ],
   "2|Glutton": [
@@ -1104,6 +1126,16 @@
   ],
   "2|HazMat": [
    {
+    "to": [
+     "Weapons"
+    ],
+    "text": "+30% Radiation damage."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
     "text": "+50 Radiation Resistance."
    }
   ],
@@ -1154,6 +1186,16 @@
   ],
   "2|Poisoner's": [
    {
+    "to": [
+     "Weapons"
+    ],
+    "text": "+30% Poison damage."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
     "text": "+50 Poison Resistance."
    }
   ],
@@ -1164,6 +1206,16 @@
   ],
   "2|Pyro-Technician's": [
    {
+    "to": [
+     "Weapons"
+    ],
+    "text": "+30% Fire damage."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
     "text": "+50 Fire Resistance."
    }
   ],
@@ -1172,7 +1224,7 @@
     "to": [
      "Ranged weapons"
     ],
-    "text": "+25% attack speed."
+    "text": "+25% attack speed. Charging weapons also charge 25% faster."
    },
    {
     "to": [
@@ -1253,7 +1305,17 @@
   ],
   "3|Burning": [
    {
-    "text": "5% chance to set melee attackers on fire for 3 seconds. The Fire damage per second goes up with each piece worn:\n1 piece = 19\n2 pieces = 38\n3 pieces = 56\n4 pieces = 77\n5 pieces = 96\n6 pieces (power armour) = 115\nIt doesn't work on players."
+    "to": [
+     "Weapons"
+    ],
+    "text": "Adds Fire damage over 7 seconds to your hits. The more matching Burning armour you wear, the higher it goes (see Values)."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
+    "text": "30% chance to set melee attackers on fire for 3 seconds. The Fire damage per second goes up with each piece worn (see Values). It doesn't work on players."
    }
   ],
   "3|Cavalier's": [
@@ -1313,7 +1375,7 @@
   ],
   "3|Electrified": [
    {
-    "text": "5% chance to shock melee attackers for 3 seconds. The Energy damage per second goes up with each piece worn:\n1 piece = 18\n2 pieces = 35\n3 pieces = 53\n4 pieces = 70\n5 pieces = 88\n6 pieces (power armour) = 105\nIt doesn't work on players."
+    "text": "30% chance to shock melee attackers for 3 seconds. The Energy damage per second goes up with each piece worn (see Values). It doesn't work on players."
    }
   ],
   "3|Endurance": [
@@ -1323,7 +1385,17 @@
   ],
   "3|Frozen": [
    {
-    "text": "5% chance to freeze melee attackers for 4 seconds. The Cryo damage per second goes up with each piece worn:\n1 piece = 12\n2 pieces = 24\n3 pieces = 36\n4 pieces = 48\n5 pieces = 60\n6 pieces (power armour) = 72\nIt doesn't work on players."
+    "to": [
+     "Weapons"
+    ],
+    "text": "Adds Cryo damage over 7 seconds to your hits. The more matching Frozen armour you wear, the higher it goes (see Values)."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
+    "text": "30% chance to freeze melee attackers for 4 seconds. The Cryo damage per second goes up with each piece worn (see Values). It doesn't work on players."
    }
   ],
   "3|Ghost's": [
@@ -1423,7 +1495,17 @@
   ],
   "3|Toxic": [
    {
-    "text": "5% chance to poison melee attackers for 7 seconds. The Poison damage per second goes up with each piece worn:\n1 piece = 12\n2 pieces = 23\n3 pieces = 35\n4 pieces = 47\n5 pieces = 58\n6 pieces (power armour) = 70\nIt doesn't work on players."
+    "to": [
+     "Weapons"
+    ],
+    "text": "Adds Poison damage over 7 seconds to your hits. The more matching Toxic armour you wear, the higher it goes (see Values)."
+   },
+   {
+    "to": [
+     "Armour",
+     "Power Armour"
+    ],
+    "text": "30% chance to poison melee attackers for 7 seconds. The Poison damage per second goes up with each piece worn (see Values). It doesn't work on players."
    }
   ],
   "3|V.A.T.S. Optimized": [
@@ -1716,6 +1798,73 @@
   "Overeater's|1|2026-03": "Reworked: now up to +40 Max Health as you fill your Hunger and Thirst, instead of damage reduction",
   "Blocker|3|2023-07": "Game files changed so blocking added 15% to the damage you took instead of cutting it (the value flipped sign but the perk did not)",
   "Blocker|3|2025-07": "Fixed: blocking cuts the damage you take by 15% again",
-  "Nocturnal|1|2020-04": "Weapons: -35% damage in the day and +25% / +40% / +50% at night, more the later it gets"
+  "Nocturnal|1|2020-04": "Weapons: -35% damage in the day and +25% / +40% / +50% at night, more the later it gets",
+  "Bloodied|1|2026-12": "Full +130% damage bonus now at 20% Health or less, instead of 5%",
+  "Bolstering|1|2026-12": "Now at its best at 20% Health or below, instead of 15%",
+  "Burning|3|2026-12": [
+   "Can now go on weapons as well as armour",
+   "Armour chance raised from 5% to 30%"
+  ],
+  "Frozen|3|2026-12": [
+   "Can now go on weapons as well as armour",
+   "Armour chance raised from 5% to 30%"
+  ],
+  "Toxic|3|2026-12": [
+   "Can now go on weapons as well as armour",
+   "Armour chance raised from 5% to 30%"
+  ],
+  "Electrified|3|2026-12": "Chance raised from 5% to 30%",
+  "Cryologist's|2|2026-12": "Weapon version added: +30% Cryo damage",
+  "Pyro-Technician's|2|2026-12": "Weapon version added: +30% Fire damage",
+  "Poisoner's|2|2026-12": "Weapon version added: +30% Poison damage",
+  "HazMat|2|2026-12": "Weapon version added: +30% Radiation damage",
+  "Rapid|2|2026-12": "Also shortens the charge time on charging weapons",
+  "Icemen's|4|2026-12": "Reworked: now +50% damage to freezing targets, instead of +20% Cryo damage. Goes on any weapon, not just melee"
+ },
+ "valueLabels": {
+  "1|Adrenal|A": "Damage and Energy Resistance",
+  "1|Unyielding": "Each S.P.E.C.I.A.L. except Endurance (per piece)",
+  "1|Overeater's": "Max Health",
+  "2|Elementalist": "Each elemental and Energy Resistance",
+  "2|Fierce": "Limb Damage Resistance",
+  "3|Barbarian": "Strength",
+  "2|Glutton": "Hunger and Thirst growth",
+  "2|Hardy": "Explosion damage you take",
+  "3|Doctor's": "Stimpak, RadAway and Rad-X strength",
+  "2|Pain Killer": "Health regained over time",
+  "2|Rushing": "Action Points regained over time",
+  "3|Sentinel's": "Damage you take while standing still",
+  "3|Cavalier's": "Damage you take while sprinting",
+  "4|Battle-Loader's": "Chance to reload instantly",
+  "4|Bruiser's": "Melee damage",
+  "4|Ranger's": "Ranged damage",
+  "4|Raging": "Damage for 10 seconds",
+  "4|Reflective": "Damage sent back",
+  "4|Runner's": "Sprint Action Point cost",
+  "4|Propelling": "Movement and sprint speed",
+  "4|Radioactive-Powered": "Action Point regeneration",
+  "4|Sawbones": "Health per second",
+  "4|Tanky's": "Damage Resistance for 10 seconds",
+  "4|Limit-Breaking": "Critical hit cost",
+  "4|Scanner's": "V.A.T.S. Action Point cost",
+  "4|Stalwart's": "How fast power armour breaks",
+  "4|Thrill-Seeker's": "Reload and melee attack speed",
+  "4|Charged": "Extra damage",
+  "3|Active": "Max Action Points",
+  "3|Healthy": "Max Health",
+  "3|Burning|W": "Fire damage over 7 seconds",
+  "3|Burning|A": "Fire damage per second",
+  "3|Frozen|W": "Cryo damage over 7 seconds",
+  "3|Frozen|A": "Cryo damage per second",
+  "3|Toxic|W": "Poison damage over 7 seconds",
+  "3|Toxic|A": "Poison damage per second",
+  "3|Electrified|A": "Energy damage per second",
+  "1|Assassin's|A": "Damage you take from humans",
+  "1|Hunter's|A": "Damage you take from animals",
+  "1|Exterminator's|A": "Damage you take from insects and mirelurks",
+  "1|Ghoul Slayer's|A": "Damage you take from ghouls",
+  "1|Mutant Slayer's|A": "Damage you take from super mutants",
+  "1|Troubleshooter's|A": "Damage you take from robots",
+  "1|Zealot's|A": "Damage you take from scorched"
  }
 }

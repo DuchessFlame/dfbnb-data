@@ -1,0 +1,878 @@
+{
+ "_meta": {
+  "generated": "2026-12-21",
+  "source": "dist/nuka_cola_spawns_vaccinated.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
+ },
+ "set": "nuka-cola",
+ "slug": "nuka-vaccinated",
+ "name": "Nuka-Cola Vaccinated",
+ "items": [
+  {
+   "name": "Nuka-Cola Vaccinated",
+   "form_id": "005939C9"
+  },
+  {
+   "name": "Nuka-Cola My Blood's In It",
+   "form_id": "005939C8"
+  },
+  {
+   "name": "Nuka-Cola Scorched",
+   "form_id": "005939CA"
+  }
+ ],
+ "sub_items": [
+  {
+   "name": "Nuka-Cola Vaccinated",
+   "form_id": "005939C9",
+   "used_for": {
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Soda"
+     ],
+     "weight": 0.15,
+     "value": 10,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Nuka-Cola Vaccinated is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "20s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "2s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Scorched Repellent",
+       "display": "+1 Scorched Repellent",
+       "duration": "10 min",
+       "label": "Scorched Repellent",
+       "value": 1.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": true
+      }
+     ]
+    },
+    "modifiers": {
+     "mutation": {
+      "carnivore": {
+       "name": "Carnivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      },
+      "herbivore": {
+       "name": "Herbivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      }
+     },
+     "glowing_gut": [
+      {
+       "rank": "R1",
+       "name": "Glowing Gut",
+       "x": 2.0
+      },
+      {
+       "rank": "R2",
+       "name": "Glowing Gut",
+       "x": 3.0
+      },
+      {
+       "rank": "R3",
+       "name": "Glowing Gut",
+       "x": 4.0
+      }
+     ],
+     "sin_label": "Strange in Numbers",
+     "sin_abbr": "SIN"
+    },
+    "challenges": [],
+    "recipes": [],
+    "obtain": {
+     "recipes": [
+      {
+       "name": "Nuka-Cola Vaccinated",
+       "form_id": "005939C9",
+       "recipe_edid": "W05_MQ_101P_NukaColaVaccinated_Recipe",
+       "category": "Nuka_Cola",
+       "workbench": "Chemistry Station",
+       "output_qty": 1,
+       "ingredients": [
+        {
+         "name": "Glass",
+         "qty": 1,
+         "url": "/df/farming/junk/glass/"
+        },
+        {
+         "name": "Corn",
+         "qty": 2,
+         "url": "/bnb/farming/plants/corn/"
+        },
+        {
+         "name": "Mutfruit",
+         "qty": 1,
+         "url": "/bnb/farming/plants/mutfruit/"
+        },
+        {
+         "name": "Purified Water",
+         "qty": 1,
+         "url": "/bnb/farming/non-perishable/purified-water/"
+        },
+        {
+         "name": "Blood Pack",
+         "qty": 1,
+         "url": "/bnb/farming/chems/blood-pack/"
+        }
+       ],
+       "effects": [
+        {
+         "name": "Restore Health",
+         "display": "Restores 40 Health",
+         "duration": "20s",
+         "label": "Restores Health",
+         "value": 40.0,
+         "unit": "health",
+         "scales": true,
+         "zeroed": false,
+         "sign": false
+        },
+        {
+         "name": "Scorched Repellent",
+         "display": "+1 Scorched Repellent",
+         "duration": "10 min",
+         "label": "Scorched Repellent",
+         "value": 1.0,
+         "unit": "flat",
+         "scales": true,
+         "zeroed": false,
+         "sign": true
+        }
+       ],
+       "how_to_obtain": "Quest: The New Arrivals"
+      }
+     ]
+    }
+   },
+   "drop_rates": {
+    "creatures": null,
+    "collectrons": null,
+    "resource_generators": null,
+    "containers": {
+     "types": []
+    }
+   },
+   "vendor_list": [],
+   "events_activities": [],
+   "treasure_maps": {
+    "maps": []
+   },
+   "farming_tips": {
+    "spoils": false,
+    "spoil_duration_hours": null,
+    "base_weight": 0.15,
+    "object_type": "Drink",
+    "yield_perk": null,
+    "weight_perk": "thru_hiker",
+    "weight_perk_ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "weight": 0.08
+     },
+     {
+      "rank": 2,
+      "reduction": "90%",
+      "weight": 0.01
+     }
+    ],
+    "backpack_mod": "grocers",
+    "backpack_weight": 0.01,
+    "armour_mod": "thru_hikers",
+    "armour_mod_per_piece": 0.2,
+    "armour_mod_weights": [
+     {
+      "pieces": 1,
+      "reduction": "20%",
+      "weight": 0.12
+     },
+     {
+      "pieces": 2,
+      "reduction": "40%",
+      "weight": 0.09
+     },
+     {
+      "pieces": 3,
+      "reduction": "60%",
+      "weight": 0.06
+     },
+     {
+      "pieces": 4,
+      "reduction": "80%",
+      "weight": 0.03
+     },
+     {
+      "pieces": 5,
+      "reduction": "90% cap",
+      "weight": 0.01
+     }
+    ],
+    "magazines_affect_yield": false,
+    "good_with_salt": false,
+    "perk_cards": {
+     "thru_hiker": {
+      "name": "Thru-Hiker",
+      "special": "Endurance",
+      "min_level": 7,
+      "rank_count": 2,
+      "ranks": [
+       {
+        "rank": 1,
+        "desc": "Food and drink weights are reduced by 45%.",
+        "percent": "45%"
+       },
+       {
+        "rank": 2,
+        "desc": "Food and drink weights are reduced by 90%.",
+        "percent": "90%"
+       }
+      ]
+     }
+    },
+    "spawn_note": "Nuka-Cola Vaccinated has no fixed spawns in the world. The sections below show where it comes from.",
+    "extra_perks": [
+     {
+      "name": "Cola Nut",
+      "special": "Endurance",
+      "min_level": 14,
+      "ranks": 2,
+      "text": "makes the good effects of Nuka-Cola Vaccinated 2 times as strong at rank 1 and 3 times at rank 2."
+     }
+    ],
+    "tips": [
+     {
+      "heading": "Leo Petrov (C.A.M.P. ally)",
+      "text": "Leo Petrov takes Nuka-Cola Vaccinated. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+      "links": [
+       {
+        "name": "C.A.M.P. allies page",
+        "url": "/bnb/camp-items/allies/"
+       }
+      ],
+      "links_lead": "Every buff he can give is on the"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Nuka-Cola My Blood's In It",
+   "form_id": "005939C8",
+   "used_for": {
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Soda"
+     ],
+     "weight": 0.15,
+     "value": 10,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Nuka-Cola My Blood's In It is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "2s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "20s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Scorched Repellent",
+       "display": "+1 Scorched Repellent",
+       "duration": "10 min",
+       "label": "Scorched Repellent",
+       "value": 1.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": true
+      }
+     ]
+    },
+    "modifiers": {
+     "mutation": {
+      "carnivore": {
+       "name": "Carnivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      },
+      "herbivore": {
+       "name": "Herbivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      }
+     },
+     "glowing_gut": [
+      {
+       "rank": "R1",
+       "name": "Glowing Gut",
+       "x": 2.0
+      },
+      {
+       "rank": "R2",
+       "name": "Glowing Gut",
+       "x": 3.0
+      },
+      {
+       "rank": "R3",
+       "name": "Glowing Gut",
+       "x": 4.0
+      }
+     ],
+     "sin_label": "Strange in Numbers",
+     "sin_abbr": "SIN"
+    },
+    "challenges": [],
+    "recipes": [],
+    "obtain": {
+     "recipes": [
+      {
+       "name": "Nuka-Cola My Blood's In It",
+       "form_id": "005939C8",
+       "recipe_edid": "W05_MQ_101P_NukaColaBlood_Recipe",
+       "category": "Nuka_Cola",
+       "workbench": "Chemistry Station",
+       "output_qty": 1,
+       "ingredients": [
+        {
+         "name": "Glass",
+         "qty": 1,
+         "url": "/df/farming/junk/glass/"
+        },
+        {
+         "name": "Corn",
+         "qty": 2,
+         "url": "/bnb/farming/plants/corn/"
+        },
+        {
+         "name": "Mutfruit",
+         "qty": 1,
+         "url": "/bnb/farming/plants/mutfruit/"
+        },
+        {
+         "name": "Purified Water",
+         "qty": 1,
+         "url": "/bnb/farming/non-perishable/purified-water/"
+        },
+        {
+         "name": "Blood Pack",
+         "qty": 1,
+         "url": "/bnb/farming/chems/blood-pack/"
+        }
+       ],
+       "effects": [
+        {
+         "name": "Restore Health",
+         "display": "Restores 40 Health",
+         "duration": "2s",
+         "label": "Restores Health",
+         "value": 40.0,
+         "unit": "health",
+         "scales": true,
+         "zeroed": false,
+         "sign": false
+        },
+        {
+         "name": "Scorched Repellent",
+         "display": "+1 Scorched Repellent",
+         "duration": "10 min",
+         "label": "Scorched Repellent",
+         "value": 1.0,
+         "unit": "flat",
+         "scales": true,
+         "zeroed": false,
+         "sign": true
+        }
+       ],
+       "how_to_obtain": "Quest: The New Arrivals"
+      }
+     ]
+    }
+   },
+   "drop_rates": {
+    "creatures": null,
+    "collectrons": null,
+    "resource_generators": null,
+    "containers": {
+     "types": []
+    }
+   },
+   "vendor_list": [],
+   "events_activities": [],
+   "treasure_maps": {
+    "maps": []
+   },
+   "farming_tips": {
+    "spoils": false,
+    "spoil_duration_hours": null,
+    "base_weight": 0.15,
+    "object_type": "Drink",
+    "yield_perk": null,
+    "weight_perk": "thru_hiker",
+    "weight_perk_ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "weight": 0.08
+     },
+     {
+      "rank": 2,
+      "reduction": "90%",
+      "weight": 0.01
+     }
+    ],
+    "backpack_mod": "grocers",
+    "backpack_weight": 0.01,
+    "armour_mod": "thru_hikers",
+    "armour_mod_per_piece": 0.2,
+    "armour_mod_weights": [
+     {
+      "pieces": 1,
+      "reduction": "20%",
+      "weight": 0.12
+     },
+     {
+      "pieces": 2,
+      "reduction": "40%",
+      "weight": 0.09
+     },
+     {
+      "pieces": 3,
+      "reduction": "60%",
+      "weight": 0.06
+     },
+     {
+      "pieces": 4,
+      "reduction": "80%",
+      "weight": 0.03
+     },
+     {
+      "pieces": 5,
+      "reduction": "90% cap",
+      "weight": 0.01
+     }
+    ],
+    "magazines_affect_yield": false,
+    "good_with_salt": false,
+    "perk_cards": {
+     "thru_hiker": {
+      "name": "Thru-Hiker",
+      "special": "Endurance",
+      "min_level": 7,
+      "rank_count": 2,
+      "ranks": [
+       {
+        "rank": 1,
+        "desc": "Food and drink weights are reduced by 45%.",
+        "percent": "45%"
+       },
+       {
+        "rank": 2,
+        "desc": "Food and drink weights are reduced by 90%.",
+        "percent": "90%"
+       }
+      ]
+     }
+    },
+    "spawn_note": "Nuka-Cola My Blood's In It has no fixed spawns in the world. The sections below show where it comes from.",
+    "extra_perks": [
+     {
+      "name": "Cola Nut",
+      "special": "Endurance",
+      "min_level": 14,
+      "ranks": 2,
+      "text": "makes the good effects of Nuka-Cola My Blood's In It 2 times as strong at rank 1 and 3 times at rank 2."
+     }
+    ],
+    "tips": [
+     {
+      "heading": "Leo Petrov (C.A.M.P. ally)",
+      "text": "Leo Petrov takes Nuka-Cola My Blood's In It. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+      "links": [
+       {
+        "name": "C.A.M.P. allies page",
+        "url": "/bnb/camp-items/allies/"
+       }
+      ],
+      "links_lead": "Every buff he can give is on the"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Nuka-Cola Scorched",
+   "form_id": "005939CA",
+   "used_for": {
+    "consumption": {
+     "object_type": "Drink",
+     "keywords": [
+      "Drink",
+      "Soda"
+     ],
+     "weight": 0.15,
+     "value": 10,
+     "addiction": null,
+     "herbivore": false,
+     "carnivore": false,
+     "note": "Nuka-Cola Scorched is a drink consumable. It grants no timed stat buff on its own.",
+     "effects": [
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "2s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Restore Health",
+       "display": "Restores 40 Health",
+       "duration": "20s",
+       "label": "Restores Health",
+       "value": 40.0,
+       "unit": "health",
+       "scales": true,
+       "zeroed": false,
+       "sign": false
+      },
+      {
+       "name": "Scorched Repellent",
+       "display": "+1 Scorched Repellent",
+       "duration": "10 min",
+       "label": "Scorched Repellent",
+       "value": 1.0,
+       "unit": "flat",
+       "scales": true,
+       "zeroed": false,
+       "sign": true
+      }
+     ]
+    },
+    "modifiers": {
+     "mutation": {
+      "carnivore": {
+       "name": "Carnivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      },
+      "herbivore": {
+       "name": "Herbivore",
+       "x": 2.0,
+       "sin": 2.5,
+       "safe": true
+      }
+     },
+     "glowing_gut": [
+      {
+       "rank": "R1",
+       "name": "Glowing Gut",
+       "x": 2.0
+      },
+      {
+       "rank": "R2",
+       "name": "Glowing Gut",
+       "x": 3.0
+      },
+      {
+       "rank": "R3",
+       "name": "Glowing Gut",
+       "x": 4.0
+      }
+     ],
+     "sin_label": "Strange in Numbers",
+     "sin_abbr": "SIN"
+    },
+    "challenges": [],
+    "recipes": [],
+    "obtain": {
+     "recipes": [
+      {
+       "name": "Nuka-Cola Scorched",
+       "form_id": "005939CA",
+       "recipe_edid": "W05_MQ_101P_NukaColaScorched_Recipe",
+       "category": "Nuka_Cola",
+       "workbench": "Chemistry Station",
+       "output_qty": 1,
+       "ingredients": [
+        {
+         "name": "Glass",
+         "qty": 1,
+         "url": "/df/farming/junk/glass/"
+        },
+        {
+         "name": "Corn",
+         "qty": 2,
+         "url": "/bnb/farming/plants/corn/"
+        },
+        {
+         "name": "Mutfruit",
+         "qty": 1,
+         "url": "/bnb/farming/plants/mutfruit/"
+        },
+        {
+         "name": "Purified Water",
+         "qty": 1,
+         "url": "/bnb/farming/non-perishable/purified-water/"
+        },
+        {
+         "name": "Blood Pack",
+         "qty": 1,
+         "url": "/bnb/farming/chems/blood-pack/"
+        }
+       ],
+       "effects": [
+        {
+         "name": "Restore Health",
+         "display": "Restores 40 Health",
+         "duration": "2s",
+         "label": "Restores Health",
+         "value": 40.0,
+         "unit": "health",
+         "scales": true,
+         "zeroed": false,
+         "sign": false
+        },
+        {
+         "name": "Scorched Repellent",
+         "display": "+1 Scorched Repellent",
+         "duration": "10 min",
+         "label": "Scorched Repellent",
+         "value": 1.0,
+         "unit": "flat",
+         "scales": true,
+         "zeroed": false,
+         "sign": true
+        }
+       ],
+       "how_to_obtain": "Quest: The New Arrivals"
+      }
+     ]
+    }
+   },
+   "drop_rates": {
+    "creatures": null,
+    "collectrons": null,
+    "resource_generators": null,
+    "containers": {
+     "types": []
+    }
+   },
+   "vendor_list": [],
+   "events_activities": [],
+   "treasure_maps": {
+    "maps": []
+   },
+   "farming_tips": {
+    "spoils": false,
+    "spoil_duration_hours": null,
+    "base_weight": 0.15,
+    "object_type": "Drink",
+    "yield_perk": null,
+    "weight_perk": "thru_hiker",
+    "weight_perk_ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "weight": 0.08
+     },
+     {
+      "rank": 2,
+      "reduction": "90%",
+      "weight": 0.01
+     }
+    ],
+    "backpack_mod": "grocers",
+    "backpack_weight": 0.01,
+    "armour_mod": "thru_hikers",
+    "armour_mod_per_piece": 0.2,
+    "armour_mod_weights": [
+     {
+      "pieces": 1,
+      "reduction": "20%",
+      "weight": 0.12
+     },
+     {
+      "pieces": 2,
+      "reduction": "40%",
+      "weight": 0.09
+     },
+     {
+      "pieces": 3,
+      "reduction": "60%",
+      "weight": 0.06
+     },
+     {
+      "pieces": 4,
+      "reduction": "80%",
+      "weight": 0.03
+     },
+     {
+      "pieces": 5,
+      "reduction": "90% cap",
+      "weight": 0.01
+     }
+    ],
+    "magazines_affect_yield": false,
+    "good_with_salt": false,
+    "perk_cards": {
+     "thru_hiker": {
+      "name": "Thru-Hiker",
+      "special": "Endurance",
+      "min_level": 7,
+      "rank_count": 2,
+      "ranks": [
+       {
+        "rank": 1,
+        "desc": "Food and drink weights are reduced by 45%.",
+        "percent": "45%"
+       },
+       {
+        "rank": 2,
+        "desc": "Food and drink weights are reduced by 90%.",
+        "percent": "90%"
+       }
+      ]
+     }
+    },
+    "spawn_note": "Nuka-Cola Scorched has no fixed spawns in the world. The sections below show where it comes from.",
+    "extra_perks": [
+     {
+      "name": "Cola Nut",
+      "special": "Endurance",
+      "min_level": 14,
+      "ranks": 2,
+      "text": "makes the good effects of Nuka-Cola Scorched 2 times as strong at rank 1 and 3 times at rank 2."
+     }
+    ],
+    "tips": [
+     {
+      "heading": "Leo Petrov (C.A.M.P. ally)",
+      "text": "Leo Petrov takes Nuka-Cola Scorched. Give him 1 and he gives you one Nuka-Inspiration buff, picked at random, for 1 hour.",
+      "links": [
+       {
+        "name": "C.A.M.P. allies page",
+        "url": "/bnb/camp-items/allies/"
+       }
+      ],
+      "links_lead": "Every buff he can give is on the"
+     }
+    ]
+   }
+  }
+ ],
+ "page_title": "Nuka Cola Vaccinated Locations",
+ "blurb": "",
+ "map_base": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-vaccinated/",
+ "map_ext": ".jpg",
+ "maps_expand": true,
+ "interior_maps": [],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": []
+  },
+  {
+   "region": "Forest",
+   "locations": []
+  },
+  {
+   "region": "Savage Divide",
+   "locations": []
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": []
+  },
+  {
+   "region": "The Mire",
+   "locations": []
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0
+ },
+ "vendor_guides": [],
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-vaccinated/nuka-cola-my-bloods-in-it-banner-credit-garlic-wizard.avif",
+   "caption": "Nuka-Cola My Blood's In It",
+   "credit": "Image credit: Garlic Wizard on Discord"
+  }
+ ]
+}

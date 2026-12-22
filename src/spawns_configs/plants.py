@@ -458,6 +458,17 @@ def build_plant(pg, flor, geo, cur, db_ok, cache_path, generated):
         # Leveled-placed flora. Must run alongside the static pass, not instead of
         # it: a plant like Corn has BOTH directly placed stalks and UseLPI ones.
         _lpi_pass(flora, slug, cur, geo, cache, seen, LPI_INDEX)
+        # One place, one count: an instanced "Dungeon" copy of an interior only
+        # counts beyond its main cell (spawns_engine.instances). The dropped points
+        # leave the cache too, so a CI cache-only rebuild gives the same count.
+        before = set(seen[slug])
+        C._drop_instance_twins(seen, cache, geo)
+        dropped = before - set(seen[slug])
+        for inst in dropped:
+            cache.pop(f"{slug}:{inst}", None)
+        if dropped:
+            print(f"[instances] {slug}: {len(dropped)} placement(s) in instanced Dungeon "
+                  f"copies counted once with their main cell")
     else:
         cache = ebuild.load_cache(cache_path)
         # prune cache to this plant (page-scoped keys)

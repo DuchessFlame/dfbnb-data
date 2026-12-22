@@ -62,12 +62,15 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import tsv_source  # noqa: E402
+import legendary_mod_values  # noqa: E402
+import legendary_mod_effects as mod_effects  # noqa: E402
 
 csv.field_size_limit(min(sys.maxsize, 2 ** 31 - 1))
 TAG = "[legendary_mod_index]"
@@ -169,7 +172,7 @@ def numfmt(v):
 NUM_RE = re.compile(r"(?<![A-Za-z\d])\d+(?:,\d{3})*(?:\.\d+)?")
 
 
-def number_pool(item):
+def number_pool(item, percents=False):
     """Every number a description may use: numbers in the game's own text, effect
     magnitudes / durations, curve inputs (x, and x as a percent when it is a fraction)
     and curve outputs (y; a multiplier curve between 0 and 1 also gives y as a percent
@@ -208,20 +211,24 @@ def number_pool(item):
             c = o.get("curve") or {}
             for p in c.get("points") or []:
                 x, y = f(p.get("x")), f(p.get("y"))
-                if x is not None:
+                if x is not None and not (percents and not c.get("inputIsPercent")):
                     put(x, *([x * 100] if 0 < abs(x) <= 2 else []))
                 if y is not None:
                     put(y, *([y * 100, (1 - y) * 100] if 0 < y <= 1 else []))
-    for i in range(0, 11):            # piece / tier / kill counts
-        pool.add(float(i))
     return pool
 
 
-def check_numbers(text, pool):
+def check_numbers(text, pool, pct_pool=None):
     bad = []
-    for m in NUM_RE.findall(text):
+    for hit in NUM_RE.finditer(text):
+        m = hit.group(0)
         v = float(m.replace(",", ""))
-        if not any(abs(v - p) < 1e-6 for p in pool):
+        # 0-10 as a plain count (pieces, tiers, kills) is always fine; "5%" must be in the
+        # files (22 Dec 2026: "at 5% Health" on Bloodied slipped through after it became 20%)
+        if v <= 10 and v.is_integer() and text[hit.end():hit.end() + 1] != "%":
+            continue
+        use = pct_pool if pct_pool is not None and text[hit.end():hit.end() + 1] == "%" else pool
+        if not any(abs(v - p) < 1e-6 for p in use):
             bad.append(m)
     return bad
 
@@ -401,6 +408,8 @@ def curve_changed(a, b):
 
 def ev_text(ev):
     kind = ev[0]
+    if kind == "fx":
+        return ev[1]
     if kind == "prop":
         _, pn, tgt, a, b = ev
         if pn in PROP_WORDS:
@@ -419,6 +428,10 @@ def ev_text(ev):
         ma, mb = max((abs(y) for _x, y in a), default=0), max((abs(y) for _x, y in b), default=0)
         if ma != mb:
             return f"Top value changed from {numfmt(ma)} to {numfmt(mb)}"
+        # same top value, reached at a different point (health %, etc.)
+        ea, eb = ([x for x, y in c if abs(y) == ma] for c in (a, b))
+        if ea and eb and max(ea) != max(eb) and 0 < max(ea) < 1 and 0 < max(eb) < 1:
+            return f"Now at its best at {numfmt(round(max(eb) * 100, 1))}%, instead of {numfmt(round(max(ea) * 100, 1))}%"
         return "Values changed"
     return ""
 
@@ -446,6 +459,7 @@ def build_history(mods, cache, users, live, wording, first_seen, channel, live_l
             for k in users.get(path, ()):
                 curve_ev[(k, "live")].append(("curve", path, newest["curves"][path], lcur[path]))
 
+    with_fx = [b for b in cache if b.get("fx")]
     for m in mods:
         key = f"{m['name']}|{m['star']}"
         fids = m["_fids"]
@@ -485,6 +499,22 @@ def build_history(mods, cache, users, live, wording, first_seen, channel, live_l
             if f in newest["omods"] and f in lp:
                 live_evs += prop_events(newest["omods"][f]["props"], lp[f], with_mags=False)
         live_evs += events.pop("live", [])
+        # whole effects (perk chances, new weapon / armour versions, swapped effects): when
+        # they show the change, they replace the bare property and top value lines
+        fx_ev = [(with_fx[i]["build"], mod_effects.changes(with_fx[i - 1]["fx"], with_fx[i]["fx"], fids))
+                 for i in range(1, len(with_fx))]
+        if with_fx and with_fx[-1] is newest:
+            fx_ev.append(("live", mod_effects.changes(newest["fx"], live.get("fx") or {}, fids)))
+        for b, texts in fx_ev:
+            if not texts:
+                continue
+            evs = [("fx", t) for t in texts]
+            keep = [e for e in (live_evs if b == "live" else events.get(b, []))
+                    if e[0] == "curve" and not ev_text(e).startswith("Top value")]
+            if b == "live":
+                live_evs = evs + keep
+            else:
+                events[b] = evs + keep
         # a "change" in the build the mod first appears in (or earlier, on a shared curve) is not history
         if first:
             for b in list(events):
@@ -570,6 +600,95 @@ def live_label_for(fs, sig, live_label):
 # ---------------------------------------------------------------------------
 # Main build
 # ---------------------------------------------------------------------------
+def committed_json(rel):
+    """A dist file as it is on disk, or as last committed when this run cleared dist/
+    (the PTS workflow starts from an empty dist/)."""
+    d = jload(os.path.join(REPO, rel))
+    if d:
+        return d
+    try:
+        r = subprocess.run(["git", "-C", REPO, "show", "HEAD:" + rel.replace(os.sep, "/")],
+                           capture_output=True, text=True, encoding="utf-8", timeout=120)
+        if r.returncode == 0 and r.stdout.strip():
+            return json.loads(r.stdout)
+    except Exception:
+        pass
+    return None
+
+
+def omod_text(tsv_dir, live_dir, fids):
+    """FULL / DESC for a few OMODs from the newest OMOD export (cut mods have no star-page entry)."""
+    c = [x for x in glob.glob(os.path.join(tsv_dir, "OMOD_Export_*.tsv")) if "Properties" not in x]
+    if not c:
+        c = [x for x in glob.glob(os.path.join(live_dir, "OMOD_Export_*.tsv")) if "Properties" not in x]
+    if not c:
+        return {}
+    p = max(c, key=tsv_source.export_key)
+    want, out = {f.upper() for f in fids if f}, {}
+    with open(p, encoding="utf-8-sig", errors="replace", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            fid = (r.get("OMOD_FormID") or "").upper()
+            if fid in want:
+                out[fid] = {"full": (r.get("FULL") or "").strip(), "desc": (r.get("DESC") or "").strip()}
+    return out
+
+
+CUT_TYPES = {"Weapon": "Weapons", "Armor": "Armour", "PowerArmor": "Power Armour",
+             "Ranged": "Ranged weapons", "Melee": "Melee weapons"}
+
+
+def removed_and_cut(mods, channel, dist, tsv_dir, live_tsv, live_label):
+    """Mods that have left the game, for the 'Removed and cut content' section at the
+    bottom of the page (Duchess, 22 Dec 2026).
+      removed - was in the previous live build (or, on the PTS, is on live) and is gone now
+      cut     - the site-wide cut test marks its records cut (dist/cut_legendary_mods.json,
+                written by build_legendary_mods_json.py earlier in the same run)
+    The list carries forward build to build, so a mod stays here after it disappears
+    from the files. A mod that comes back drops off by itself."""
+    ref = committed_json(os.path.join("dist", "legendary_mod_index.json")) or {}   # live: the previous build; PTS: live now
+    ref_mods = ref.get("mods") or []
+    carried = [dict(r) for r in (ref.get("removed") or [])]
+    if channel == "live" and ref.get("channel") == "pts":
+        ref_mods, carried = [], []             # never compare live with a PTS file
+
+    def key(m):
+        return (m["star"], m["name"].lower())
+
+    now = {key(m) for m in mods}
+    cutd = jload(os.path.join(dist, "cut_legendary_mods.json"), {}) or {}
+    cut_keys = {key(c): c for c in cutd.get("items", [])}
+    out = {key(r): r for r in carried if key(r) not in now}
+    gone_in = "PTS" if channel == "pts" else live_label
+    for m in ref_mods:
+        k = key(m)
+        if k in now or k in out:
+            continue
+        r = dict(m)
+        r["status"] = "cut" if k in cut_keys else "removed"
+        r["removedIn"] = gone_in
+        r["history"] = list(m.get("history") or []) + [{
+            "b": "live", "when": gone_in,
+            "what": ("Marked as cut content in the game files" if r["status"] == "cut"
+                     else "Removed from the game")}]
+        out[k] = r
+    # cut in the files but never on this page (no mod box anyone could get)
+    missing = [c for k, c in cut_keys.items() if k not in now and k not in out]
+    text = omod_text(tsv_dir, live_tsv, [c.get("formid") for c in missing])
+    for c in missing:
+        t = text.get((c.get("formid") or "").upper(), {})
+        slug = re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-")
+        out[key(c)] = {"id": f"{c['star']}-{slug}", "name": c["name"], "star": c["star"],
+                       "applies": [CUT_TYPES.get(x, x) for x in (c.get("types") or [])],
+                       "desc": [{"to": [], "text": t.get("desc") or "No description in the game files"}],
+                       "status": "cut", "removedIn": None, "neverReleased": True,
+                       "history": [{"b": "live", "when": "Game files",
+                                    "what": "Found in the game files as cut content - never released"}]}
+    for k, r in out.items():
+        if k in cut_keys:
+            r["status"] = "cut"
+    return sorted(out.values(), key=lambda m: (m["star"], re.sub(r"[^a-z0-9]", "", m["name"].lower())))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--pts", action="store_true", help="read tsv/pts + dist/pts, write dist/pts")
@@ -623,6 +742,7 @@ def main():
         key = f"{it['star']}|{it['name']}"
         # What it does
         pool = number_pool(it)
+        pct_pool = number_pool(it, percents=True)
         desc = []
         src = "game"
         if key in descs:
@@ -634,11 +754,12 @@ def main():
             for v in variants:
                 # numbers read straight from the ESM (records the exports don't carry, e.g. an
                 # actor value's default) are listed with their source in "evidence"
-                vpool = set(pool)
+                vpool, vpct = set(pool), set(pct_pool)
                 for e in v:
                     for n in (e.get("evidence") or {}).get("numbers", []):
                         vpool.add(round(float(n), 3))
-                b = [n for e in v for n in check_numbers(e["text"], vpool)]
+                        vpct.add(round(float(n), 3))
+                b = [n for e in v for n in check_numbers(e["text"], vpool, vpct)]
                 if not b:
                     desc = [{"to": e.get("to", []), "text": e["text"]} for e in v]
                     src = "written"
@@ -650,6 +771,14 @@ def main():
             desc = [{"to": g["appliesTo"], "text": g.get("headline") or it.get("headline", "")} for g in it["outputs"]]
             if key not in descs:
                 warnings.append(f"{key}: no written wording yet - showing the game text")
+        if src == "written":
+            said = {t for d in desc for t in d["to"]}
+            miss = [t for g in it["outputs"] for t in g["appliesTo"] if said and t not in said]
+            if len(it["outputs"]) > 1 and not said and len({g.get("headline") for g in it["outputs"]}) > 1 \
+                    and any("eapon" in t for t in it["appliesTo"]) and any("rmour" in t for t in it["appliesTo"]):
+                miss = it["appliesTo"]
+            if miss:
+                warnings.append(f"{key}: the wording doesn't say what it does on {', '.join(dict.fromkeys(miss))}")
         # crafting / attach
         cr = it.get("crafting") or {}
         box = cr.get("box") or {}
@@ -688,6 +817,7 @@ def main():
         mods.append({
             "id": it["id"], "name": it["name"], "star": it["star"], "applies": it["appliesTo"],
             "desc": desc, "descSource": src,
+            "values": legendary_mod_values.tables(it, desc if src == "written" else None, wording.get("valueLabels", {})),
             "abbr": {"codes": ab.get("codes", []), "note": ab.get("note", "")},
             "creatures": cre, "creatureNotes": cnotes,
             "craft": {"bench": box.get("workbench", ""), "comps": comps},
@@ -713,6 +843,7 @@ def main():
     # the game's Startup.ba2 every live patch (extract_curvetables.py).
     lcurves = live_curves()
     live_key = live_date.strftime("%Y-%m")
+    fx = mod_effects.facts(star_items)
     if channel == "live" and lp and live_key > cache[-1]["build"]:
         names = {}
         for it in star_items:
@@ -723,13 +854,13 @@ def main():
                 "hasProps": True, "hasCurves": bool(lcurves),
                 "omods": {f: {"edid": "", "name": names.get(f, ""), "desc": "",
                               "props": sorted(lp.get(f, []), key=lambda x: json.dumps(x))} for f in sorted(all_fids)},
-                "curves": dict(sorted(lcurves.items()))}
+                "curves": dict(sorted(lcurves.items())), "fx": fx}
         with open(os.path.join(HIST_DIR, f"{live_key}.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(snap, f, ensure_ascii=False, indent=0)
         log(f"saved History snapshot data/legendary_mod_history/{live_key}.json")
         cache.append(snap)
     first_seen = jload(FIRST_SEEN, {}) or {}
-    unmatched = build_history(mods, cache, users, {"props": lp, "curves": lcurves}, wording,
+    unmatched = build_history(mods, cache, users, {"props": lp, "curves": lcurves, "fx": fx}, wording,
                               first_seen, channel, live_label)
     for u in unmatched:
         warnings.append(f"history wording '{u}' matched no mod/build")
@@ -737,6 +868,7 @@ def main():
     for m in mods:
         m.pop("_fids", None)
     mods.sort(key=lambda m: (re.sub(r"[^a-z0-9]", "", m["name"].lower()), m["star"]))
+    removed = removed_and_cut(mods, channel, dist, tsv_dir, live_tsv, live_label)
     out = {
         "version": 1,
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -746,6 +878,7 @@ def main():
         "sources": {"kywd": kywd_file, "omodProps": os.path.basename(lp_file) if lp_file else None,
                     "curv": os.path.basename(curv) if curv else None},
         "mods": mods,
+        "removed": removed,
     }
     os.makedirs(dist, exist_ok=True)
     op = os.path.join(dist, "legendary_mod_index.json")
@@ -758,6 +891,7 @@ def main():
             f.write("\n")
     written = sum(1 for m in mods if m["descSource"] == "written")
     log(f"{channel}: {len(mods)} mods ({written} with written wording) -> {os.path.relpath(op, REPO)}")
+    log("removed / cut section: " + (", ".join(f"{r['name']} {r['star']} star ({r['status']})" for r in removed) or "none"))
     for w in warnings:
         log("WARN", w)
 

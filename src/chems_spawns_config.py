@@ -5129,3 +5129,71 @@ CHEM_SETS = [
         },
     },
 ]
+
+
+# ── Settings every chem page shares (Duchess, 22 Dec 2026) ───────────────────
+# FIXED spawns only: a spot that can only ever hold this chem ("direct" = its own
+# dedicated list, "static" = the item placed by hand). Shared loot-pool spots go in
+# Chance to Spawn Locations. Treasure-map dig mounds ("quest-reward") and vendor
+# chests used to count as fixed spawns here; they have their own expands.
+_CHEM_IMG = "/wp-content/uploads/guide-images/farming-chems/"
+_ITEM_ART = "/wp-content/uploads/guide-images/plan-checklist/recipes/"   # already hosted
+_BY_DUCHESS = "Image credit: DuchessFlame"
+_BY_BETHESDA = "Image credit: Bethesda"
+
+
+def _shot(folder, file, caption):
+    return {"url": _CHEM_IMG + folder + "/" + file, "caption": caption, "credit": _BY_DUCHESS}
+
+
+def _art(file, caption):
+    return {"url": _ITEM_ART + file, "caption": caption, "credit": _BY_BETHESDA, "fit": "contain"}
+
+
+CHEM_GALLERY = {
+    "chems-antibiotics": [_art("antibiotics.avif", "Antibiotics")],
+    "chems-berry-mentats": [
+        _shot("berry-mentats", "berry-mentats-recipe-card-credit-duchessflame.avif", "Berry Mentats recipe card")],
+    "chems-bufftats": [_art("bufftats.avif", "Bufftats")],
+    "chems-disease-cure": [
+        _shot("disease-cure", "disease-cure-recipe-card-credit-duchessflame.avif", "Disease Cure recipe card"),
+        _art("disease-cure.avif", "Disease Cure")],
+    "chems-formula-p": [
+        _shot("formula-p", "formula-p-credit-duchessflame.avif", "Formula P"),
+        _shot("formula-p", "formula-p-recipe-credit-duchessflame.avif", "Recipe: Formula P")],
+    "chems-glowing-blood-pack": [_art("glowing-blood-pack.avif", "Glowing Blood Pack")],
+    "chems-healing-salve": [
+        _shot("healing-salve", "healing-salve-recipe-card-credit-duchessflame.avif", "Healing Salve recipe card"),
+        _art("healing-salve.avif", "Healing Salve")],
+    "chems-mentats": [_art("mentats.avif", "Mentats")],
+    "chems-psycho": [_art("psycho.avif", "Psycho")],
+    "chems-rad-x-diluted": [_art("diluted-rad-x.avif", "Rad-X: Diluted")],
+    "chems-radaway": [_art("radaway.avif", "RadAway")],
+    "chems-radshield": [_art("radshield.avif", "RadShield")],
+    "chems-skeeto-spit": [_art("skeeto-spit.avif", "Skeeto Spit")],
+    "chems-stimpak": [_art("stimpak.avif", "Stimpak")],
+    "chems-stimpak-diffuser": [_art("stimpak-diffuser.avif", "Stimpak Diffuser")],
+    "chems-stimpak-diluted": [
+        _shot("stimpak-diluted", "stimpak-diluted-credit-duchessflame.avif", "Stimpak: Diluted")],
+    "chems-stimpak-super": [_art("super-stimpak.avif", "Stimpak: Super")],
+    "chems-the-fix": [_shot("the-fix", "the-fix-credit-duchessflame.avif", "The Fix")],
+    "chems-trench-med": [
+        _shot("trench-med", "trench-med-supply-crate-%d-credit-duchessflame.avif" % n,
+              "Trench Med in a supply crate (The Pitt: From Ashes to Fire)") for n in (1, 2, 3)],
+}
+# One shared pair of pictures for all the serum pages.
+_SERUM_SHOTS = [
+    _shot("serums", "modus-serums-credit-duchessflame.avif", "Serums for sale from MODUS"),
+    _shot("serums", "modus-serum-recipes-credit-duchessflame.avif", "Serum recipes for sale from MODUS")]
+
+for _cfg in CHEM_SETS:
+    _cfg["fixed_sources"] = ["direct", "static"]
+    _cfg["maps_expand"] = True
+    _cfg["map_ext"] = ".jpg"
+    _pics = list(CHEM_GALLERY.get(_cfg["slug"], ()))
+    if _cfg["slug"].endswith("-serum"):
+        if _cfg["slug"] == "chems-adrenal-reaction-serum":
+            _pics.append(_art("adrenal-reaction-serum.avif", "Adrenal Reaction Serum"))
+        _pics += _SERUM_SHOTS
+    if _pics and not _cfg.get("gallery"):
+        _cfg["gallery"] = _pics

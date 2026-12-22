@@ -428,8 +428,8 @@ def collect(nif):
             return
         if t in SHAPES:
             sh = nif.shape(i)
-            if not sh or (sh["flags"] & 1):
-                return
+            if not sh or (sh["flags"] & 1) or "editormarker" in (sh.get("name") or "").lower():
+                return                           # EditorMarker: only drawn in the Creation Kit
             S = nif.skin_matrices(sh["skin"], node_world) if sh["weights"] is not None else None
             if S is not None and int(sh["bones"].max()) < len(S):
                 ph = np.c_[sh["pos"], np.ones(len(sh["pos"]))]

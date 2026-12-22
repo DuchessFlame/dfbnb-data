@@ -4,8 +4,7 @@
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 18,
   "source_totals": {
-   "container": 1,
-   "direct": 21,
+   "direct": 20,
    "static": 1,
    "vendor": 2
   },
@@ -481,7 +480,19 @@
  ],
  "additional_expands": null,
  "info_notes": null,
- "gallery": null,
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-chems/healing-salve/healing-salve-recipe-card-credit-duchessflame.avif",
+   "caption": "Healing Salve recipe card",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/plan-checklist/recipes/healing-salve.avif",
+   "caption": "Healing Salve",
+   "credit": "Image credit: Bethesda",
+   "fit": "contain"
+  }
+ ],
  "random_encounters": null,
  "events_activities": [
   {
@@ -1107,16 +1118,15 @@
    "locations": [
     {
      "marker": "The Foundry",
-     "count": 2,
+     "count": 1,
      "sources": {
-      "direct": 2
+      "direct": 1
      },
      "image_top": "",
      "directions": "",
      "image_bottom": "",
      "refs": [
-      "655CD3",
-      "738674"
+      "655CD3"
      ],
      "coords": [
       3732.6,
@@ -1126,18 +1136,6 @@
       {
        "label": "",
        "ref": "655CD3",
-       "source_type": "direct",
-       "coords": [
-        3732.6,
-        4515.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "738674",
        "source_type": "direct",
        "coords": [
         3732.6,
@@ -1162,5 +1160,28 @@
  "treasure_maps": {
   "maps": []
  },
- "total": 24
+ "total": 13,
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
+ "map_ext": ".jpg",
+ "interior_maps": [
+  {
+   "name": "Carleton Mine (Toxic Valley)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/healing-salve/toxic-valley-carleton-mine-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/healing-salve/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Thunder Mountain Power (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/healing-salve/the-mire-thunder-mountain-power-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

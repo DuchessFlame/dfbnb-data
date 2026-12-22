@@ -1,0 +1,124 @@
+{
+  "quest": "0063461B",
+  "category": "public-events",
+  "crasherPronoun": "It",
+  "boss": {
+    "npc": "E09A_EncUltraciteAbomination",
+    "noun": "Titan",
+    "name": "Ultracite Titan"
+  },
+  "lateStage": null,
+  "intro": [
+    "Seismic Activity is a four-round boss fight at Nuka-World on Tour in the Ash Heap. After a nuke hits Abandoned Mine Shaft 2, clear the Ultracite crystals off the Nuka Launcher Coaster, then fight the Ultracite Titan as it digs in and out of the ground."
+  ],
+  "tiles": [
+    [
+      "Boss",
+      "{boss}"
+    ],
+    [
+      "Time limit",
+      "{obj:20} for each of the 4 rounds"
+    ],
+    [
+      "Clear the crystals within",
+      "{obj:10}"
+    ],
+    [
+      "Late joining",
+      "Open the whole event"
+    ],
+    [
+      "Join radius",
+      "About {radius} m from the start marker"
+    ],
+    [
+      "How it starts",
+      "A nuke on Abandoned Mine Shaft 2"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Launch a Nuke at the Mine Shaft",
+      "body": [
+        "The event starts when a nuke covers Abandoned Mine Shaft 2, next to Nuka-World on Tour. Wear a hazmat suit or power armour."
+      ],
+      "images": [
+        [
+          "step-1-nuke-zone.avif",
+          "The nuke zone at Nuka-World on Tour."
+        ]
+      ]
+    },
+    {
+      "title": "Clear the Crystals",
+      "objectives": [
+        10
+      ],
+      "body": [
+        "Ultracite crystals have grown over the roller coaster. Break all of them within {obj:10}. Only melee weapons work on them, so bring one even if you play a gun build. The objective shows how many are left."
+      ],
+      "images": [
+        [
+          "step-2-coaster-crystals.avif",
+          "Ultracite crystals on the roller coaster."
+        ]
+      ]
+    },
+    {
+      "title": "Fight the Titan, Rounds 1 to 3",
+      "objectives": [
+        20,
+        30
+      ],
+      "body": [
+        "The Titan bursts out of the ground. In each round a ring of crystals protects it: break those with melee first, then shoot the Titan. You have {obj:20} per round, and you need to do real damage every round, not only the last one.",
+        "At the end of a round it digs back underground and comes up somewhere else. These attack along the way:",
+        {
+          "enemies": []
+        }
+      ],
+      "images": [
+        [
+          "step-3-ultracite-titan.avif",
+          "The Ultracite Titan."
+        ],
+        [
+          "step-3-crystal-ring.avif",
+          "The crystals that protect the Titan."
+        ]
+      ]
+    },
+    {
+      "title": "Finish the Titan in Round 4",
+      "objectives": [
+        60
+      ],
+      "body": [
+        "The fourth round is the last one. Break the crystals and use everything you have left, because the event fails if the Titan is still alive when this timer ends."
+      ],
+      "images": [
+        [
+          "step-4-final-round.avif",
+          "The final round against the Titan."
+        ]
+      ]
+    },
+    {
+      "title": "Collect Your Reward",
+      "body": [
+        "The event completes when the Titan dies, and everyone taking part gets the event reward.",
+        {
+          "rewards": true
+        }
+      ],
+      "images": [
+        [
+          "step-5-reward.avif",
+          "The Ultracite Titan after the fight."
+        ]
+      ]
+    }
+  ],
+  "checked": "42ba6c7f7ee2"
+}
