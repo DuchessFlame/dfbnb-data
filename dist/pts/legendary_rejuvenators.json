@@ -1,0 +1,496 @@
+{
+ "version": 1,
+ "generated": "2026-12-22",
+ "channel": "pts",
+ "mod": {
+  "name": "Rejuvenator's",
+  "star": 4,
+  "appliesTo": [
+   "Power Armour"
+  ],
+  "gameText": "Gain Health and Action Point Regeneration as You Fill Your Hunger and Thirst Meters"
+ },
+ "hunger": {
+  "levels": [
+   {
+    "name": "Fully Fed",
+    "from": 80,
+    "to": 100,
+    "rads": 100,
+    "id": 0
+   },
+   {
+    "name": "Well Fed",
+    "from": 60,
+    "to": 80,
+    "id": 1
+   },
+   {
+    "name": "Fed",
+    "from": 40,
+    "to": 60,
+    "id": 2
+   },
+   {
+    "name": "Partially Fed",
+    "from": 20,
+    "to": 40,
+    "id": 3
+   }
+  ],
+  "bonus": [
+   {
+    "stat": "Strength",
+    "unit": "",
+    "level": 0,
+    "rank": 2,
+    "value": 4
+   },
+   {
+    "stat": "Strength",
+    "unit": "",
+    "level": 0,
+    "rank": 1,
+    "value": 2
+   },
+   {
+    "stat": "Strength",
+    "unit": "",
+    "level": 0,
+    "rank": 0,
+    "value": 1
+   },
+   {
+    "stat": "Max Health",
+    "unit": "",
+    "level": 0,
+    "rank": 2,
+    "value": 60
+   },
+   {
+    "stat": "Max Health",
+    "unit": "",
+    "level": 0,
+    "rank": 1,
+    "value": 45
+   },
+   {
+    "stat": "Max Health",
+    "unit": "",
+    "level": 0,
+    "rank": 0,
+    "value": 35
+   },
+   {
+    "stat": "Max Health",
+    "unit": "",
+    "level": 1,
+    "rank": null,
+    "value": 25
+   },
+   {
+    "stat": "Max Health",
+    "unit": "",
+    "level": 2,
+    "rank": null,
+    "value": 15
+   },
+   {
+    "stat": "Max Health",
+    "unit": "",
+    "level": 3,
+    "rank": null,
+    "value": 15
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 0,
+    "rank": 2,
+    "value": 45
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 0,
+    "rank": 1,
+    "value": 40
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 0,
+    "rank": 0,
+    "value": 35
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 1,
+    "rank": null,
+    "value": 25
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 2,
+    "rank": null,
+    "value": 15
+   }
+  ],
+  "regen": [
+   {
+    "level": 0,
+    "rank": 2,
+    "perPieces": [
+     6,
+     12,
+     18,
+     24,
+     30
+    ]
+   },
+   {
+    "level": 0,
+    "rank": 1,
+    "perPieces": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ]
+   },
+   {
+    "level": 0,
+    "rank": 0,
+    "perPieces": [
+     3,
+     6,
+     9,
+     12,
+     15
+    ]
+   },
+   {
+    "level": 1,
+    "rank": null,
+    "perPieces": [
+     2,
+     4,
+     6,
+     8,
+     10
+    ]
+   },
+   {
+    "level": 2,
+    "rank": null,
+    "perPieces": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "level": 3,
+    "rank": null,
+    "perPieces": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "thirst": {
+  "levels": [
+   {
+    "name": "Fully Hydrated",
+    "from": 80,
+    "to": 100,
+    "rads": 100,
+    "id": 0
+   },
+   {
+    "name": "Well Hydrated",
+    "from": 60,
+    "to": 80,
+    "id": 1
+   },
+   {
+    "name": "Hydrated",
+    "from": 40,
+    "to": 60,
+    "id": 2
+   },
+   {
+    "name": "Partially Hydrated",
+    "from": 20,
+    "to": 40,
+    "id": 3
+   }
+  ],
+  "bonus": [
+   {
+    "stat": "Endurance",
+    "unit": "",
+    "level": 0,
+    "rank": 2,
+    "value": 4
+   },
+   {
+    "stat": "Endurance",
+    "unit": "",
+    "level": 0,
+    "rank": 1,
+    "value": 2
+   },
+   {
+    "stat": "Endurance",
+    "unit": "",
+    "level": 0,
+    "rank": 0,
+    "value": 1
+   },
+   {
+    "stat": "Action Point regeneration",
+    "unit": "%",
+    "level": 0,
+    "rank": 2,
+    "value": 60
+   },
+   {
+    "stat": "Action Point regeneration",
+    "unit": "%",
+    "level": 0,
+    "rank": 1,
+    "value": 45
+   },
+   {
+    "stat": "Action Point regeneration",
+    "unit": "%",
+    "level": 0,
+    "rank": 0,
+    "value": 35
+   },
+   {
+    "stat": "Action Point regeneration",
+    "unit": "%",
+    "level": 1,
+    "rank": null,
+    "value": 25
+   },
+   {
+    "stat": "Action Point regeneration",
+    "unit": "%",
+    "level": 2,
+    "rank": null,
+    "value": 15
+   },
+   {
+    "stat": "Action Point regeneration",
+    "unit": "%",
+    "level": 3,
+    "rank": null,
+    "value": 15
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 0,
+    "rank": 2,
+    "value": 45
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 0,
+    "rank": 1,
+    "value": 40
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 0,
+    "rank": 0,
+    "value": 35
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 1,
+    "rank": null,
+    "value": 25
+   },
+   {
+    "stat": "Disease Resistance",
+    "unit": "",
+    "level": 2,
+    "rank": null,
+    "value": 15
+   }
+  ],
+  "regen": [
+   {
+    "level": 0,
+    "rank": 2,
+    "perPieces": [
+     6,
+     12,
+     18,
+     24,
+     30
+    ]
+   },
+   {
+    "level": 0,
+    "rank": 1,
+    "perPieces": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ]
+   },
+   {
+    "level": 0,
+    "rank": 0,
+    "perPieces": [
+     3,
+     6,
+     9,
+     12,
+     15
+    ]
+   },
+   {
+    "level": 1,
+    "rank": null,
+    "perPieces": [
+     2,
+     4,
+     6,
+     8,
+     10
+    ]
+   },
+   {
+    "level": 2,
+    "rank": null,
+    "perPieces": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "level": 3,
+    "rank": null,
+    "perPieces": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "radsLimit": 100,
+ "worksForGhouls": false,
+ "team": false,
+ "card": {
+  "name": "Rejuvenated",
+  "special": "Endurance",
+  "minLevel": 12,
+  "ranks": 2,
+  "humanOnly": true
+ },
+ "craft": {
+  "bench": "Tinker's Workbench",
+  "comps": [
+   {
+    "name": "Stimpak Diffuser",
+    "qty": 5
+   },
+   {
+    "name": "Legendary Module",
+    "qty": 120
+   }
+  ]
+ },
+ "attach": [
+  {
+   "bench": "Power Armour Station",
+   "to": [
+    "Power Armour"
+   ],
+   "cost": [
+    {
+     "name": "Legendary Scrip",
+     "qty": 100
+    }
+   ]
+  }
+ ],
+ "attachUnique": 1000,
+ "obtain": {
+  "learn": {
+   "method": "Learned by scrapping",
+   "chance": 1.0,
+   "chanceText": "1%",
+   "glob": "Learn_Scrap_Chance_LegendaryShard_4"
+  },
+  "boxDrops": [
+   {
+    "group": "Item you open / use",
+    "source": "Gleaming Depths Reward Cache",
+    "rateText": "4.5185%",
+    "note": ""
+   },
+   {
+    "group": "Legendary enemies",
+    "source": "Any 4★ legendary enemy",
+    "rateText": "0.0625%",
+    "note": "Only 4★ legendary enemies can drop a legendary mod box. Their legendary drop is one of: armour, a melee weapon, a ranged weapon, a mod box or power armour."
+   },
+   {
+    "group": "Raids",
+    "source": "Raid: Gleaming Depths - Drill Complex",
+    "rateText": "2.8571%",
+    "note": ""
+   }
+  ],
+  "randomRoll": [
+   {
+    "item": "Power Armour",
+    "pool": "Standard",
+    "star": 4,
+    "rateText": "6.2500%"
+   }
+  ],
+  "purveyor": []
+ },
+ "history": [
+  {
+   "when": "Jan 2025",
+   "what": "Added"
+  },
+  {
+   "when": "Oct 2025",
+   "what": "Reworked: the regeneration now comes from how full your own Hunger and Thirst are, and the Rejuvenated perk raises it"
+  },
+  {
+   "when": "Oct 2025",
+   "what": "No longer an aura: it stopped healing teammates within 50ft, and stopped working for Ghouls"
+  }
+ ]
+}

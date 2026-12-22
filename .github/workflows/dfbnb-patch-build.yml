@@ -1170,6 +1170,11 @@ jobs:
       - name: Build Legendary Mod Index JSON
         run: python src/build_legendary_mod_index_json.py
 
+      # Rejuvenator's Mod Guide (BnB > Legendary Mods, 22 Dec 2026). Reads the 4 star page and the
+      # Mod Index just built -> dist/legendary_rejuvenators.json. Must run after both.
+      - name: Build Rejuvenator's Mod Guide JSON
+        run: python src/build_rejuvenators_guide_json.py
+
       # Legendary Mod Farming Tool (BnB > Legendary Mods, 30 Nov 2026). Reads the star
       # pages + uniques built above -> dist/calculators/legendary_mod_farming.json
       # (df-bnb-legendary-mod-farming.js). Must run after both.

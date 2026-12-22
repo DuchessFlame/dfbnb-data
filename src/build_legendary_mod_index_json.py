@@ -840,6 +840,7 @@ def main():
             "desc": desc, "descSource": src,
             "values": legendary_mod_values.tables(it, desc if src == "written" else None, wording.get("valueLabels", {}), gamedata),
             "abbr": {"codes": ab.get("codes", []), "note": ab.get("note", "")},
+            "guide": (wording.get("guides") or {}).get(f"{it['star']}|{it['name']}"),   # its own page, if it has one
             "creatures": cre, "creatureNotes": cnotes,
             "craft": {"bench": box.get("workbench", ""), "comps": comps},
             "attach": list(att.values()),
