@@ -70,6 +70,9 @@ def labels(im, items, isz, font, fh, focus=None):
         g = (isz if me else isz / 2)
         w = d.textlength(lab, font=font); pad = max(5, fh // 4)
         opts = [(ox - w/2, oy + g + 6), (ox - w/2, oy - g - fh - 10), (ox + isz/2 + 8, oy - fh/2), (ox - isz/2 - 8 - w, oy - fh/2)]
+        if not focus:   # region maps: try the corners too, so fewer places go unnamed (23 Dec 2026)
+            opts += [(ox + isz/2 + 4, oy - g - fh - 6), (ox - isz/2 - 4 - w, oy - g - fh - 6),
+                     (ox + isz/2 + 4, oy + g + 2), (ox - isz/2 - 4 - w, oy + g + 2)]
         if me:   # the place the map is about gets more spots to try: the corners, then one row further out
             opts += [(ox + isz/2 + 8, oy - g - fh - 10), (ox - isz/2 - 8 - w, oy - g - fh - 10),
                      (ox + isz/2 + 8, oy + g + 6), (ox - isz/2 - 8 - w, oy + g + 6),

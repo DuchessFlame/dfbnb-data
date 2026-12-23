@@ -8,6 +8,7 @@ straight from the game files, so these no longer need xEdit:
     GMST    GMST_Export_<Month>_<Year>.tsv          (ExportGMSTToTSV.pas)
     EMOT    EMOT_Export_<Month>_<Year>.tsv          (ExportEMOTToTSV.pas)
     MESG    MESG_Help_Export_<Month>_<Year>.tsv     (ExportMESGHelpToTSV.pas)
+    SETTINGS SETTINGS_Export_<Month>_<Year>.tsv     (Settings menu, from Fallout76.exe + Interface.ba2; no .pas)
     MGEFKW  MGEFKW_Export_<Month>_<Year>.tsv        (ExportMGEFKeywordsToTSV.pas)
     FLOR    FLOR_Export_<Month>_<Year>.tsv          (ExportFLORToTSV.pas)
     CMPT    CMPT_Export_<Month>_<Year>.tsv          (ExportCMPTToTSV.pas)
@@ -200,21 +201,111 @@ def exp_emot(esm):
 
 
 # ------------------------------------------------------------- MESG ------
+# The game's own Help menu lists: which topics each platform is shown.
+HELP_MANUAL_LISTS = {"HelpManualPC": "PC", "HelpManualXBox": "Console"}
+
+
 def exp_mesg_help(esm):
-    out = ["MESG_FormID\tMESG_EDID\tFULL_Name\tDESC_Description"]
+    """Every Help topic: all MESG named Help*, plus anything else in the game's two
+    Help menu lists (W05_HelpAllies, XPD_HelpStamps ... don't start with "Help").
+    HelpManual = which of those lists holds it: "PC", "Console", "PC,Console" or
+    blank (in the files, but in neither menu)."""
+    out = ["MESG_FormID\tMESG_EDID\tFULL_Name\tDESC_Description\tHelpManual"]
+    shown = {}
+    for r in esm.records["FLST"]:
+        plat = HELP_MANUAL_LISTS.get(r.edid)
+        if plat:
+            for v in r.all("LNAM"):
+                for f in struct.unpack_from("<%dI" % (len(v) // 4), v):
+                    shown.setdefault(f, set()).add(plat)
 
     def fix(s):
         return s.replace("\t", " ").replace("\r", " ").replace("\n", " ").replace('"', '""')
 
     for r in R.xedit_order(esm, "MESG"):
         ed = r.edid
-        if not ed.startswith("Help"):
+        if not ed.startswith("Help") and r.fid not in shown:
             continue
         full = fix(esm.lstring(r.first("FULL")))
         desc = fix(esm.lstring(r.first("DESC")))
         if desc.startswith("- "):
             desc = desc[2:]
-        out.append('"%08X"\t"%s"\t"%s"\t"%s"' % (r.fid, ed, full, desc))
+        plats = ",".join(p for p in ("PC", "Console") if p in shown.get(r.fid, ()))
+        out.append('"%08X"\t"%s"\t"%s"\t"%s"\t"%s"' % (r.fid, ed, full, desc, plats))
+    return out
+
+
+# ----------------------------------------------------------- SETTINGS ----
+def exp_settings(esm):
+    """The game's Settings menu (Data Mining > Settings Menu page). No .pas.
+      MENU   every piece of Settings menu text, in the order Fallout76.exe holds it
+             ($GAME ... $GraphicSettingChangedDlgMsg), worded by translate_en.txt
+      TEXT   other $ keys data/settings_menu.json asks for
+      AUDIO  the volume sliders: SNCT records flagged "Should Appear on Menu"
+      INI    exe default of each ini setting data/settings_menu.json names
+    Tabs and what consoles show are built by protected code, so they can't be read."""
+    import json as _json
+    import re as _re
+    import pex_reader as P
+    out = ["Kind\tKey\tText\tValue"]
+    words = {}
+    for arc in ("Interface", "Localization"):
+        path = os.path.join(esm.data_dir, "SeventySix - %s.ba2" % arc)
+        ba = P.Ba2(path) if os.path.isfile(path) else None
+        if ba and "interface/translate_en.txt" in ba.files:
+            for line in ba.read("interface/translate_en.txt").decode("utf-16").splitlines():
+                k, tab, v = line.partition("\t")
+                if tab:
+                    words[k] = v.replace("\t", " ").strip()
+            break
+    with open(os.path.join(os.path.dirname(os.path.abspath(esm.data_dir)), "Fallout76.exe"), "rb") as f:
+        b = f.read()
+    end = b.find(b"$GraphicSettingChangedDlgMsg\0")
+    lo = b.rfind(b"$GAME\0", 0, end) if end > 0 else -1
+    if lo < 0 or not words:
+        print("  SETTINGS: menu text not found")
+        return out
+    for m in _re.finditer(rb"[\x20-\x7e]{3,}", b[lo:end]):
+        k = m.group().decode()
+        if k.startswith("$"):
+            out.append("MENU\t%s\t%s\t" % (k, words.get(k, "")))
+    with open(os.path.join(R.REPO, "data", "settings_menu.json"), encoding="utf-8") as f:
+        cfg = _json.load(f)["settings"]
+    menu = {l.split("\t")[1] for l in out[1:]}
+    extra = {k for c in cfg for f in ("options", "messages", "descs") for k in c.get(f, [])}
+    for k in sorted(extra - menu):
+        out.append("TEXT\t%s\t%s\t" % (k, words.get(k, "")))
+    for r in R.xedit_order(esm, "SNCT"):
+        fl = r.first("FNAM")
+        if fl and _u32(fl) & 2:
+            full = esm.lstring(r.first("FULL"))
+            out.append("AUDIO\t%s\t%s\t" % (r.edid, words.get(full, full)))
+    # ini setting objects in .data: value at +8, name pointer at +0x18 (as src/exe_settings.py)
+    pe = _u32(b[0x3C:0x40])
+    n, osz = struct.unpack_from("<H", b, pe + 6)[0], struct.unpack_from("<H", b, pe + 20)[0]
+    base = struct.unpack_from("<Q", b, pe + 48)[0]
+    sec = {}
+    for i in range(n):
+        o = pe + 24 + osz + 40 * i
+        sec[b[o:o + 8].rstrip(b"\0")] = struct.unpack_from("<IIII", b, o + 8)
+    _vs, rva, rrs, rro = sec[b".rdata"]
+    _vs, _va, drs, dro = sec[b".data"]
+    want = set()
+    for c in cfg:
+        for f in ("ini", "min", "max"):
+            v = c.get(f) or []
+            want.update([v] if isinstance(v, str) else v)
+    for name in sorted(want):
+        val = ""
+        for m in _re.finditer(_re.escape(name.encode()) + b"\0", b[rro:rro + rrs]):
+            at = m.start()
+            p = b.find(struct.pack("<Q", base + rva + at), dro, dro + drs)
+            if p > 0:
+                raw = b[p - 0x10:p - 8]
+                val = (repr(round(struct.unpack("<f", raw[:4])[0], 4)) if name[0] == "f"
+                       else str(int(bool(raw[0]))) if name[0] == "b" else str(struct.unpack("<i", raw[:4])[0]))
+                break
+        out.append("INI\t%s\t\t%s" % (name, val))
     return out
 
 
@@ -6355,7 +6446,8 @@ EXPORTS = {
     # key: (record types to load, file prefix, function)
     "GMST": (["GMST"], "GMST_Export", exp_gmst),
     "EMOT": (["EMOT"], "EMOT_Export", exp_emot),
-    "MESG": (["MESG"], "MESG_Help_Export", exp_mesg_help),
+    "MESG": (["MESG", "FLST"], "MESG_Help_Export", exp_mesg_help),
+    "SETTINGS": (["SNCT"], "SETTINGS_Export", exp_settings),
     "MGEFKW": (["MGEF"], "MGEFKW_Export", exp_mgefkw),
     "FLOR": (["FLOR"], "FLOR_Export", exp_flor),
     "CMPT": (["CMPT"], "CMPT_Export", exp_cmpt),

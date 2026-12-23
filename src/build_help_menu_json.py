@@ -11,7 +11,13 @@ Output:
   dist/help_menu.json — alphabetised help menu entries for buffsnbrew.com
 
 The script is fully generative — any new Help MESG records added to the
-TSV are automatically picked up without code changes.
+TSV are automatically picked up without code changes. The newest export is
+picked by its date (tsv_source), never by file name order: "September" sorts
+after "December", which kept this page on September's text until 23 Dec 2026.
+
+Platform comes from the game's own two Help menu lists (HelpManualPC and
+HelpManualXBox), carried in the export's HelpManual column. "inMenu": false =
+the topic is in the files but neither menu shows it.
 
 Usage:
   python build_help_menu_json.py
@@ -24,7 +30,8 @@ import os
 import re
 import sys
 import argparse
-from collections import defaultdict
+
+import tsv_source
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -36,9 +43,9 @@ from collections import defaultdict
 
 def _detect_platform(edid):
     """Return ('Console', edid) or ('PC', edid) or (None, edid)."""
-    if edid.endswith("_Console") or edid.endswith("tConsole"):
+    if edid.endswith(("Console", "_Xbox", "_XBox")):
         return "Console", edid
-    if edid.endswith("_PC") or edid.endswith("tPC"):
+    if edid.endswith("PC"):
         return "PC", edid
     return None, edid
 
@@ -53,8 +60,9 @@ def build_help_menu(tsv_path):
     items = []
     raw_count = 0
 
-    with open(tsv_path, encoding="latin-1") as f:
+    with open(tsv_path, encoding="utf-8", errors="replace", newline="") as f:
         reader = csv.DictReader(f, delimiter="\t")
+        has_lists = "HelpManual" in (reader.fieldnames or [])
         for row in reader:
             form_id = row.get("MESG_FormID", "").strip().strip('"')
             edid    = row.get("MESG_EDID", "").strip().strip('"')
@@ -64,8 +72,9 @@ def build_help_menu(tsv_path):
             if not form_id or not edid:
                 continue
 
-            # Only include Help entries
-            if not edid.startswith("Help"):
+            # Help topics only: named Help*, or listed in the game's Help menu
+            shown = [p for p in (row.get("HelpManual") or "").split(",") if p]
+            if not edid.startswith("Help") and not shown:
                 continue
 
             raw_count += 1
@@ -80,7 +89,12 @@ def build_help_menu(tsv_path):
             if not name and not desc:
                 continue
 
-            platform, _ = _detect_platform(edid)
+            if has_lists and shown:
+                # in both lists = everyone sees it
+                platform = shown[0] if len(shown) == 1 else None
+            else:
+                # older export without the lists, or a topic in neither menu
+                platform, _ = _detect_platform(edid)
 
             item = {
                 "formId": form_id,
@@ -90,6 +104,8 @@ def build_help_menu(tsv_path):
             }
             if platform:
                 item["platform"] = platform
+            if has_lists and not shown:
+                item["inMenu"] = False
 
             items.append(item)
 
@@ -146,16 +162,9 @@ def main():
     )
     args = parser.parse_args()
 
-    # Resolve TSV path
-    def find_tsv(directory, keyword):
-        for fname in sorted(os.listdir(directory), reverse=True):
-            if keyword.lower() in fname.lower() and fname.endswith(".tsv"):
-                return os.path.join(directory, fname)
-        raise FileNotFoundError(
-            f'No TSV matching "{keyword}" in {directory}'
-        )
-
-    tsv_path = args.tsv or find_tsv(args.data_dir, "MESG_Help")
+    # Newest export by the date in its name
+    tsv_path = args.tsv or tsv_source.newest(
+        os.path.join(args.data_dir, "MESG_Help_Export_*.tsv"))
     print(f"MESG Help TSV: {tsv_path}")
 
     print("Building help menu data…")
@@ -169,6 +178,11 @@ def main():
 
     size_kb = os.path.getsize(args.out) / 1024
     print(f"\nSaved → {args.out}  ({size_kb:.1f} KB)")
+
+    # The Settings Menu page is built in the same step (live and PTS workflows)
+    import build_settings_menu_json
+    build_settings_menu_json.run(
+        args.data_dir, os.path.join(os.path.dirname(args.out) or ".", "settings_menu.json"))
 
 
 if __name__ == "__main__":

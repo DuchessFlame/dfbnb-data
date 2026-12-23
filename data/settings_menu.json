@@ -1,0 +1,954 @@
+{
+ "_readme": [
+  "What each Settings menu option does. Names, in-game descriptions, options, order and defaults come from the game files (tools/export_from_esm.py SETTINGS); this file only adds what the files do not say: which tab it is on, plain-English text, PC only, and when it was added.",
+  "A setting Bethesda adds later shows on the page by itself with a NEW pill, on the same tab as the setting before it. Add it here to give it an explanation (with \"added\": \"Mon YYYY\").",
+  "laterTab = the tab it moves to once the game has that tab (the PTS menu has Pets, Quests, Items and Pip-Boy tabs)."
+ ],
+ "tabs": [
+  {
+   "key": "$GAME",
+   "name": "Game"
+  },
+  {
+   "key": "$DISPLAY",
+   "name": "Display"
+  },
+  {
+   "key": "$CONTROLS",
+   "name": "Controls",
+   "note": "This tab lists your buttons and keys. On PC you can change the keyboard and mouse controls here."
+  },
+  {
+   "key": "$AUDIO",
+   "name": "Audio"
+  },
+  {
+   "key": "$BETHESDA.NET",
+   "name": "Bethesda.net"
+  },
+  {
+   "key": "$ACCESSIBILITY",
+   "name": "Accessibility",
+   "note": "Some settings from the other tabs are repeated here."
+  }
+ ],
+ "settings": [
+  {
+   "key": "$Invert Y",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Flips looking up and down, so pushing up looks down.",
+   "ini": "bInvertYValues:Controls"
+  },
+  {
+   "key": "$Invert X",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Flips looking left and right.",
+   "ini": "bInvertXValues:Controls"
+  },
+  {
+   "key": "$Look Sensitivity X",
+   "tab": "Game",
+   "type": "slider",
+   "does": "How fast the camera turns left and right. Higher turns faster."
+  },
+  {
+   "key": "$Look Sensitivity Y",
+   "tab": "Game",
+   "type": "slider",
+   "does": "How fast the camera moves up and down. Higher moves faster."
+  },
+  {
+   "key": "$ToggleAim",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "On: press aim once to aim, and again to stop. Off: hold the button down for as long as you want to aim.",
+   "ini": "bToggleAim:Controls"
+  },
+  {
+   "key": "$Vibration",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Turns controller rumble on or off. Only does something if you play with a controller.",
+   "ini": "bGamePadRumble:General"
+  },
+  {
+   "key": "$Pacifist Mode",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Opts you out of fighting other players. Very low level characters can't switch it off yet.",
+   "messages": [
+    "$CannotChangePacifistMode"
+   ]
+  },
+  {
+   "key": "$EnableQuestTrackNotification",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Shows a notification when a quest starts but isn't set as active, so you know it has been added to your list.",
+   "ini": "bEnableQuestTrackNotification",
+   "laterTab": "$QUESTS"
+  },
+  {
+   "key": "$AutoTrackMainQuests",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "New main quests are switched to active as soon as they start, so their markers show on your compass and map.",
+   "ini": "bEnableQuestAutoTrackMain",
+   "laterTab": "$QUESTS"
+  },
+  {
+   "key": "$AutoTrackSideQuests",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "New side quests are switched to active as soon as they start.",
+   "ini": "bEnableQuestAutoTrackSide",
+   "laterTab": "$QUESTS"
+  },
+  {
+   "key": "$AutoTrackMiscQuests",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "New miscellaneous quests are switched to active as soon as they start.",
+   "ini": "bEnableQuestAutoTrackMisc",
+   "laterTab": "$QUESTS"
+  },
+  {
+   "key": "$AutoTrackEventQuests",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Event quests are switched to active as soon as they start for you.",
+   "ini": "bEnableQuestAutoTrackEvent",
+   "laterTab": "$QUESTS"
+  },
+  {
+   "key": "$AutoTrackOtherQuests",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Every other kind of quest is switched to active as soon as it starts. Turn this off if dailies keep filling your screen with markers.",
+   "ini": "bEnableQuestAutoTrackOther",
+   "laterTab": "$QUESTS"
+  },
+  {
+   "key": "$RejectSharedPerks",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "On: perk cards your teammates share are ignored. Useful if a shared card doesn't suit your build.",
+   "ini": "bRejectSharedPerksEnabled"
+  },
+  {
+   "key": "$Perks_AskOpenPerkCardPacks",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Reminds you when you have Perk Card Packs you haven't opened.",
+   "ini": "bAskOpenPerkCardPacks"
+  },
+  {
+   "key": "$AskScrapLegendary",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Asks \"are you sure?\" before a legendary item is scrapped.",
+   "ini": "bAskScrapLegendary",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$AskScrapUnique",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Asks \"are you sure?\" before a unique item is scrapped.",
+   "ini": "bAskScrapUnique",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$AskScrapFavorite",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Asks \"are you sure?\" before an item on your Favorites is scrapped.",
+   "ini": "bAskScrapFavorite",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$AskScrapPremium",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Asks \"are you sure?\" before a premium item is scrapped.",
+   "ini": "bAskScrapPremium",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$AdvancedModDescriptions",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Shows the exact numbers a mod changes, instead of only the short description.",
+   "ini": "bAdvancedModDescriptions"
+  },
+  {
+   "key": "$QuickHealPriority",
+   "tab": "Game",
+   "type": "choice",
+   "does": "Picks which Stimpaks the quick heal button uses up first.",
+   "ini": "uiQuickHealPriority",
+   "options": [
+    "$QuickHealPriorityLow",
+    "$QuickHealPriorityHigh"
+   ]
+  },
+  {
+   "key": "$AimAssist",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Helps your aim stick to enemies when you play with a controller. It does nothing for a mouse.",
+   "ini": "bAimAssistEnabled:Combat"
+  },
+  {
+   "key": "$ShowGrenadeTrajectory",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Draws the path a grenade or other thrown weapon will take before you let go.",
+   "ini": "bShowGrenadeTrajectory"
+  },
+  {
+   "key": "$PingOnHoldQuickkeyDown",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Swaps what a press and a hold do on the emote button. On: hold to ping, press for the emote wheel. Off: press to ping, hold for the emote wheel.",
+   "ini": "bPingOnHold:GamePlay"
+  },
+  {
+   "key": "$BackpackVisible",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Shows or hides the backpack on your character. You keep its carry weight either way.",
+   "ini": "bShowBackpack"
+  },
+  {
+   "key": "$VATSGrenadeMineTargetMode",
+   "tab": "Game",
+   "type": "choice",
+   "does": "Chooses whether V.A.T.S. can target grenades and mines, and whose.",
+   "ini": "uVATSGrenadeMineTargetingMode:Gameplay",
+   "options": [
+    "$VATSGrenade_None",
+    "$VATSGrenade_MyOwn",
+    "$VATSGrenade_All"
+   ]
+  },
+  {
+   "key": "$ShowMuzzleFlashes",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Turns the flash at the end of a gun barrel on or off. Off makes it easier to see past fast-firing guns.",
+   "ini": "bEnableMuzzleFlashes"
+  },
+  {
+   "key": "$ShowWeaponImpactEffects",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Turns off the sparks, dust and smoke from normal hits. Explosions aren't affected.",
+   "ini": "bEnableWeaponImpactEffects"
+  },
+  {
+   "key": "$WorkshopStartInFreeCamera",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Build mode opens in Free Camera straight away, instead of from your character.",
+   "ini": "bWorkshopStartInFreeCamera:Workshop"
+  },
+  {
+   "key": "$WorkshopFreeCameraStartAtPreviousLocation",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Free Camera opens where you last left it, instead of at your character.",
+   "ini": "bWorkshopFreeCameraStartAtPreviousFreeCameraLocation:Workshop"
+  },
+  {
+   "key": "$WorkshopFreeCameraControlsUseHoldToggle",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Switches Free Camera to its other set of controller buttons, which use press and hold.",
+   "ini": "bWorkshopFreeCameraControlsHoldToggle:Workshop"
+  },
+  {
+   "key": "$WorkshopFreeCameraTranslationSpeed",
+   "tab": "Game",
+   "type": "slider",
+   "does": "How fast Free Camera flies around while you build."
+  },
+  {
+   "key": "$WorkshopFreeCameraRotationSpeed",
+   "tab": "Game",
+   "type": "slider",
+   "does": "How fast Free Camera turns while you build.",
+   "ini": "fWorkshopFreeCameraRotationSpeed:Workshop",
+   "min": "fWorkshopFreeCameraRotationSpeedMin",
+   "max": "fWorkshopFreeCameraRotationSpeedMax"
+  },
+  {
+   "key": "$ShowWorkshopWeatherOverride",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Shows the weather made by C.A.M.P. weather stations. Off: you see the normal weather for the area.",
+   "ini": "bClientShowWorkshopWeatherOverride:Workshop"
+  },
+  {
+   "key": "$ShowIntenseWeatherEffects",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Turns the intense light effects that come with some weather on or off. Try it off if flashing light bothers you.",
+   "ini": "bClientEnableIntenseLightEffects:Workshop"
+  },
+  {
+   "key": "$RemotePlayerExplosiveScale",
+   "tab": "Game",
+   "type": "slider",
+   "does": "How big other players' explosions look on your screen. Turn it down to see better at busy events.",
+   "ini": "fRemotePlayerExplosionScale",
+   "fmt": "percent"
+  },
+  {
+   "key": "$ItemLockSettingAllowConsumableUse",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Lets you eat, drink, use or learn an item even though you have locked it.",
+   "ini": "bTransferLockSettingAllowConsumableUse",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$ItemLockSettingAllowCraftingUse",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Lets crafting and repairs use up materials you have locked.",
+   "ini": "bTransferLockSettingAllowCraftingUse",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$ItemLockSettingAllowStashTransfer",
+   "tab": "Game",
+   "type": "toggle",
+   "does": "Lets you move locked items in and out of your Stash.",
+   "ini": "bItemLockSettingAllowStashTransfer",
+   "laterTab": "$ITEMS"
+  },
+  {
+   "key": "$Window_Mode",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How the game sits on your monitor.",
+   "options": [
+    "$Fullscreen",
+    "$Window_Border",
+    "$Window_Borderless"
+   ],
+   "platform": "PC"
+  },
+  {
+   "key": "$Monitor",
+   "tab": "Display",
+   "type": "choice",
+   "does": "Which monitor the game opens on, if you have more than one.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Resolution",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How many pixels the game draws. Higher is sharper but harder on your PC.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Graphic_Preset",
+   "tab": "Display",
+   "type": "choice",
+   "does": "Sets all the quality options at once. It changes to Custom when you change one of them yourself.",
+   "options": [
+    "$LOW",
+    "$MEDIUM",
+    "$HIGH",
+    "$ULTRA",
+    "$CUSTOM"
+   ],
+   "platform": "PC"
+  },
+  {
+   "key": "$TextureQuality",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How sharp surfaces look. Higher uses more graphics card memory.",
+   "platform": "PC"
+  },
+  {
+   "key": "$WaterQuality",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How detailed water and its reflections look.",
+   "platform": "PC"
+  },
+  {
+   "key": "$LightingQuality",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How detailed light and light rays look. Lowering it can help your frame rate.",
+   "platform": "PC"
+  },
+  {
+   "key": "$ShadowQuality",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How sharp shadows look. One of the first to lower if the game runs slowly.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Shadow Distance",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How far away shadows are still drawn. Lower runs faster.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Depth of Field",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How strongly things out of focus are blurred."
+  },
+  {
+   "key": "$Field of View",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How much you can see at the sides. Higher shows more, but everything looks further away.",
+   "ini": "fWorldFOVReset:Display",
+   "min": "fWorldFOVMin:Display",
+   "max": "fWorldFOVMax:Display",
+   "fmt": "degrees",
+   "skipini": true
+  },
+  {
+   "key": "$Actor Fade",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How far away you can still see people and creatures. Lower runs faster.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Item Fade",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How far away you can still see items. Lower runs faster.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Object Fade",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How far away you can still see objects in the world. Lower runs faster.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Grass Fade",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How far away grass is drawn. Lower runs faster.",
+   "platform": "PC"
+  },
+  {
+   "key": "$Crosshair",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows or hides the crosshair in the middle of the screen.",
+   "ini": "bCrosshairEnabled"
+  },
+  {
+   "key": "$General Subtitles",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Subtitles for speech happening around you.",
+   "ini": "bGeneralSubtitles:Interface"
+  },
+  {
+   "key": "$Dialogue Subtitles",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Subtitles for conversations you are having.",
+   "ini": "bDialogueSubtitles:Interface"
+  },
+  {
+   "key": "$ConversationHistorySize",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How many lines of the conversation stay on screen while you talk to someone.",
+   "ini": "fConversationHistorySizeReset:Display",
+   "min": "fConversationHistorySizeMin:Display",
+   "max": "fConversationHistorySizeMax:Display",
+   "fmt": "rows",
+   "skipini": true
+  },
+  {
+   "key": "$ShowMapRegionNames",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows the name of each region on the map.",
+   "ini": "bShowMapRegionNames"
+  },
+  {
+   "key": "$Show Floating Markers",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows quest markers floating in the world, as well as on your compass.",
+   "ini": "bShowFloatingQuestMarkers:GamePlay"
+  },
+  {
+   "key": "$Floating Quest Markers Distance",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How far away floating markers can still be seen.",
+   "ini": "fFloatingQuestMarkersDistance:GamePlay",
+   "min": "fFloatingQuestMarkersDistanceMin:Display",
+   "max": "fFloatingQuestMarkersDistanceMax:Display"
+  },
+  {
+   "key": "$Show Floating Quest Text",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows the wording next to a floating quest marker. Off leaves only the marker.",
+   "ini": "bShowFloatingQuestText:GamePlay"
+  },
+  {
+   "key": "$Show Active Effects On HUD",
+   "tab": "Display",
+   "type": "choice",
+   "does": "Chooses which effect icons show on your screen. Detrimental shows only the bad ones, such as diseases.",
+   "ini": "uHUDActiveEffectWidget:Interface",
+   "options": [
+    "$Disabled",
+    "$Detrimental",
+    "$All"
+   ]
+  },
+  {
+   "key": "$HighlightCorpses",
+   "tab": "Display",
+   "type": "choice",
+   "does": "Makes bodies you can loot stand out. Clear On Inspect stops the highlight once you look inside. Clear On Remove stops it once the body is gone.",
+   "ini": "uiShowCorpseHighlighting:Display",
+   "options": [
+    "$HighlightCorpsesDisabled",
+    "$HighlightCorpsesClearOnPeek",
+    "$HighlightCorpsesClearOnRemove"
+   ]
+  },
+  {
+   "key": "$AutoScrollPipboyItemStats",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Scrolls an item's stats in the Pip-Boy for you when they don't all fit.",
+   "ini": "bAutoScrollPipboyItemStats:Display",
+   "laterTab": "$PIPBOY"
+  },
+  {
+   "key": "$PipboyColorR",
+   "tab": "Display",
+   "type": "slider",
+   "does": "The Pip-Boy screen colour. Three sliders mix red, green and blue.",
+   "ini": [
+    "fPipboyEffectColorR:Pipboy",
+    "fPipboyEffectColorG:Pipboy",
+    "fPipboyEffectColorB:Pipboy"
+   ],
+   "fmt": "rgb",
+   "label": "Pip-Boy Color R / G / B",
+   "merge": [
+    "$PipboyColorG",
+    "$PipboyColorB"
+   ],
+   "descs": [
+    "$PipboyColorSettingTooltip"
+   ],
+   "laterTab": "$PIPBOY"
+  },
+  {
+   "key": "$QuickboyColorR",
+   "tab": "Display",
+   "type": "slider",
+   "does": "The Quick-Boy screen colour. The Quick-Boy is the flat Pip-Boy screen without the arm. Three sliders mix red, green and blue.",
+   "ini": [
+    "fQuickBoyEffectColorR:Pipboy",
+    "fQuickBoyEffectColorG:Pipboy",
+    "fQuickBoyEffectColorB:Pipboy"
+   ],
+   "fmt": "rgb",
+   "label": "Quick-Boy Color R / G / B",
+   "merge": [
+    "$QuickboyColorG",
+    "$QuickboyColorB"
+   ],
+   "laterTab": "$PIPBOY"
+  },
+  {
+   "key": "$UseLargeEasyReadText",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Makes the text bigger in the plain reading view for notes.",
+   "ini": "bUseLargeEasyReadText:Interface"
+  },
+  {
+   "key": "$EasyReadTextColorR",
+   "tab": "Display",
+   "type": "slider",
+   "does": "The text colour in the plain reading view for notes.",
+   "ini": [
+    "fEasyReadTextColorR:Interface",
+    "fEasyReadTextColorUniqueG:Interface",
+    "fEasyReadTextColorB:Interface"
+   ],
+   "fmt": "rgb",
+   "label": "Alternative Note View Color R / G / B",
+   "merge": [
+    "$EasyReadTextColorG",
+    "$EasyReadTextColorB"
+   ]
+  },
+  {
+   "key": "$EasyReadBGColorR",
+   "tab": "Display",
+   "type": "slider",
+   "does": "The background colour in the plain reading view for notes.",
+   "ini": [
+    "fEasyReadBackgroundColorR:Interface",
+    "fEasyReadBackgroundColorG:Interface",
+    "fEasyReadBackgroundColorB:Interface"
+   ],
+   "fmt": "rgb",
+   "label": "Alternative Note View Background Color R / G / B",
+   "merge": [
+    "$EasyReadBGColorG",
+    "$EasyReadBGColorB"
+   ]
+  },
+  {
+   "key": "$EnableCameraShake",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shakes the screen for explosions and other big hits. Turn it off if the shaking makes you feel sick.",
+   "ini": "bEnableCameraShake"
+  },
+  {
+   "key": "$HUD Opacity",
+   "tab": "Display",
+   "type": "slider",
+   "does": "How see-through your health, AP, compass and other on-screen info is.",
+   "ini": "fHUDOpacity",
+   "fmt": "percent"
+  },
+  {
+   "key": "$EnablePowerArmorHUD",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "On: the screen changes to the Power Armor dials when you get in. Off: you keep the normal layout.",
+   "ini": "bEnablePowerArmorHUD"
+  },
+  {
+   "key": "$Contrast",
+   "tab": "Display",
+   "type": "slider",
+   "does": "The difference between the light and dark parts of the picture. The setting is in the files, but it isn't in the menu on PC.",
+   "inMenu": false
+  },
+  {
+   "key": "$Enable Public Team Notifications",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows a message about Public Teams, such as when one is available.",
+   "ini": "bShowPublicTeamNotifications:GamePlay"
+  },
+  {
+   "key": "$Show Damage Numbers (Adventure)",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows how much damage each hit does.",
+   "ini": "bShowDamageNumbers:Adventure"
+  },
+  {
+   "key": "$Show Damage Numbers (Survival)",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "The same setting for Survival mode, which is no longer in the game.",
+   "inMenu": false
+  },
+  {
+   "key": "$ShowOtherPlayersNames",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows or hides the names above other players.",
+   "ini": "bShowOtherPlayersNames:Display"
+  },
+  {
+   "key": "$ShowOtherPlayersPings",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows or hides pings made by other players.",
+   "ini": "bShowOtherPlayersPings:Display"
+  },
+  {
+   "key": "$PetMarker",
+   "tab": "Display",
+   "type": "choice",
+   "does": "How much shows above your World Pet, from nothing up to its full nameplate.",
+   "ini": "uPetMarkerDisplayType",
+   "options": [
+    "$WorldPets_MarkerDisplay_Hidden",
+    "$WorldPets_MarkerDisplay_Icon",
+    "$WorldPets_MarkerDisplay_Partial",
+    "$WorldPets_MarkerDisplay_Complete"
+   ],
+   "added": "Dec 2026",
+   "laterTab": "$PETS"
+  },
+  {
+   "key": "$PetXPNotification",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows a message when your World Pet earns XP.",
+   "ini": "bShowPetXPNotification",
+   "added": "Dec 2026",
+   "laterTab": "$PETS"
+  },
+  {
+   "key": "$PetDamageNumber",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Shows how much damage your World Pet's hits do.",
+   "ini": "bPetDamageNumbersEnabled",
+   "added": "Dec 2026",
+   "laterTab": "$PETS"
+  },
+  {
+   "key": "$RememberLastEmoteWheelMode",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "The wheel opens on whichever side you used last, emotes or pet commands.",
+   "ini": "bRememberLastEmoteWheelMode",
+   "added": "Dec 2026",
+   "laterTab": "$PETS"
+  },
+  {
+   "key": "$WorldPets_DefaultCommand_Setting",
+   "tab": "Display",
+   "type": "choice",
+   "does": "What your World Pet does when you first bring it out, before you give it a command.",
+   "ini": "uDefaultWorldPetCommand",
+   "options": [
+    "$WorldPets_DefaultCommand_Stay",
+    "$WorldPets_DefaultCommand_Follow",
+    "$WorldPets_DefaultCommand_Defense",
+    "$WorldPets_DefaultCommand_Attack"
+   ],
+   "added": "Dec 2026",
+   "laterTab": "$PETS"
+  },
+  {
+   "key": "$WorldPets_Positioning_Setting",
+   "tab": "Display",
+   "type": "choice",
+   "does": "Where your World Pet walks compared to you while it follows.",
+   "ini": "uWorldPetPositioning",
+   "options": [
+    "$WorldPets_Positioning_FarAhead",
+    "$WorldPets_Positioning_Ahead",
+    "$WorldPets_Positioning_CloseBy",
+    "$WorldPets_Positioning_Behind",
+    "$WorldPets_Positioning_FarBehind"
+   ],
+   "added": "Dec 2026",
+   "laterTab": "$PETS"
+  },
+  {
+   "key": "$ShowInfestations",
+   "tab": "Display",
+   "type": "toggle",
+   "does": "Turns Infestation alerts on or off, along with their clouds on the map.",
+   "ini": "bShowInfestations:Display"
+  },
+  {
+   "key": "$Voice Chat Mode",
+   "tab": "Audio",
+   "type": "choice",
+   "does": "Who you can talk to with voice chat. Auto picks team or area chat for you. Area is players near you, Team is only your team, and None turns voice chat off.",
+   "options": [
+    "$Auto",
+    "$Area",
+    "$Team",
+    "$None"
+   ]
+  },
+  {
+   "key": "$Push To Talk Setting",
+   "tab": "Audio",
+   "type": "toggle",
+   "does": "On: your mic only works while you hold the talk button. Off: your mic is always open.",
+   "ini": "bVoicePushToTalkEnabled:Voice"
+  },
+  {
+   "key": "$Master",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "The volume of everything at once.",
+   "ini": "fAudioMasterVolume:AudioMenu",
+   "fmt": "percent"
+  },
+  {
+   "key": "$Chat",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "How loud voice chat is, and the computer voice used for Text To Speech and Screen Narration.",
+   "ini": "uVivoxVoiceVolume:Voice",
+   "fmt": "pct100",
+   "also": [
+    "Accessibility"
+   ]
+  },
+  {
+   "key": "AudioCategoryMUSMenu",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "Music on the main menu."
+  },
+  {
+   "key": "AudioCategoryRadioInWorld",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "Radios you come across in the world."
+  },
+  {
+   "key": "AudioCategoryVOCGeneral",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "Spoken lines from characters."
+  },
+  {
+   "key": "AudioCategoryMUS",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "Background music while you play."
+  },
+  {
+   "key": "AudioCategorySFX",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "Sound effects, such as guns and explosions."
+  },
+  {
+   "key": "AudioCategoryFSTplayer",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "Your own footsteps."
+  },
+  {
+   "key": "AudioCategoryRadio",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "The radio on your Pip-Boy."
+  },
+  {
+   "key": "AudioCategorySFX_NPCPets",
+   "tab": "Audio",
+   "type": "slider",
+   "does": "The sounds pets make.",
+   "added": "Dec 2026"
+  },
+  {
+   "key": "$Buid",
+   "tab": "Bethesda.net",
+   "type": "info",
+   "does": "Your Bethesda.net user ID. Bethesda support may ask for it."
+  },
+  {
+   "key": "$Username",
+   "tab": "Bethesda.net",
+   "type": "info",
+   "does": "The Bethesda.net account you are signed in with."
+  },
+  {
+   "key": "$SpeechToTextOption",
+   "tab": "Accessibility",
+   "type": "toggle",
+   "does": "Writes out what other players say in voice chat, in the Message Window.",
+   "ini": "bUserPrefSpeechToText:Accessibility",
+   "descs": [
+    "$SpeechToTextDesc"
+   ]
+  },
+  {
+   "key": "$MessageFadeOption",
+   "tab": "Accessibility",
+   "type": "slider",
+   "does": "How many seconds the Message Window waits before it fades.",
+   "ini": "fMessageFadeOptionSpeedReset:Accessibility",
+   "min": "fMessageFadeOptionSpeedMin:Accessibility",
+   "max": "fMessageFadeOptionSpeedMax:Accessibility",
+   "fmt": "seconds",
+   "skipini": true
+  },
+  {
+   "key": "$MessageFadeOptionAmount",
+   "tab": "Accessibility",
+   "type": "slider",
+   "does": "How see-through the Message Window is after it fades.",
+   "ini": "fMessageFadeAmountOptionReset:Accessibility",
+   "min": "fMessageFadeAmountOptionMin:Accessibility",
+   "max": "fMessageFadeAmountOptionMax:Accessibility",
+   "skipini": true
+  },
+  {
+   "key": "$TextToSpeechOption",
+   "tab": "Accessibility",
+   "type": "toggle",
+   "does": "Reads out what you type, so other players in voice chat can hear it.",
+   "ini": "bUserPrefTextToSpeech:Accessibility"
+  },
+  {
+   "key": "$TextToSpeechVoiceText",
+   "tab": "Accessibility",
+   "type": "choice",
+   "does": "Picks the voice for Text To Speech.",
+   "ini": "uiTextToSpeechVoice:Accessibility",
+   "options": [
+    "$TextToSpeechVoiceOption1",
+    "$TextToSpeechVoiceOption2"
+   ],
+   "descs": [
+    "$TextToSpeechVoiceDesc"
+   ]
+  },
+  {
+   "key": "$AltFastTravelCancel",
+   "tab": "Accessibility",
+   "type": "toggle",
+   "does": "Closes pop-up notifications, such as fast travel, with one button instead of a combination.",
+   "ini": "bAltFastTravelControl:Accessibility"
+  },
+  {
+   "key": "$ScreenNarrationOption",
+   "tab": "Accessibility",
+   "type": "toggle",
+   "does": "Reads out emotes and why a trade was turned down. It doesn't read out menus.",
+   "ini": "bScreenNarrationEnabled:Accessibility",
+   "descs": [
+    "$ScreenNarrationDesc"
+   ]
+  },
+  {
+   "key": "$ScreenNarrationVoiceText",
+   "tab": "Accessibility",
+   "type": "choice",
+   "does": "Picks the voice for Screen Narration.",
+   "ini": "uiScreenNarrationVoice:Accessibility",
+   "options": [
+    "$TextToSpeechVoiceOption1",
+    "$TextToSpeechVoiceOption2"
+   ],
+   "descs": [
+    "$ScreenNarrationVoiceDesc"
+   ]
+  }
+ ]
+}
