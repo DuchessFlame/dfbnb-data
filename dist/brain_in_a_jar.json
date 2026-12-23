@@ -4074,30 +4074,30 @@
      "desc": "Deal or take damage to build up a static charge. This will attract lightning strikes when attacking.",
      "stats": [
       [
-       "On melee hits / When you're hit",
-       "Attack speed +10% for 120 s (stacks up to 5)"
+       "Static Charge (when you hit or get hit)",
+       "Attack speed +10% per charge, up to 5 charges, lasts 120 s"
       ],
       [
-       "On melee hits / When you're hit",
-       "Attack speed +10% for 10 s"
+       "Charged Up (at 5 charges)",
+       "Attack speed +10% more for 10 s"
       ],
       [
        "While Charged Up, on melee hits",
-       "Static Damage: 60 physical damage + 911 energy damage at level 50, 15 ft area"
+       "Static Damage: 60 physical + 911 energy damage at level 50, 15 ft area"
       ]
      ],
      "with": [
       [
        "Kinetic Amplifier",
-       "On melee hits / When you're hit: Attack speed +20% for 120 s (stacks up to 2)"
+       "Static Charge (when you hit or get hit, while Harnessed): Attack speed +20% per charge, up to 2 charges, lasts 120 s"
       ],
       [
        "Kinetic Amplifier",
-       "On melee hits / When you're hit: Attack speed +20% for 10 s"
+       "Charged Up (at 2 charges, while Harnessed): Attack speed +20% more for 10 s"
       ],
       [
        "Kinetic Amplifier",
-       "While Charged Up, on melee hits: Harnessed Static Damage: 60 physical damage + 1223 energy damage at level 50, 20 ft area"
+       "While Charged Up and Harnessed, on melee hits: Harnessed Static Damage: 60 physical + 1223 energy damage at level 50, 20 ft area"
       ]
      ],
      "omods": [
@@ -4124,11 +4124,11 @@
      "desc": "Power up by blocking twice. Gain increased movement speed, damage, and resistances.",
      "stats": [
       [
-       "When Harness triggers",
+       "Ready To Harness",
        "Damage resistance +10 for 3 s"
       ],
       [
-       "When Harness triggers",
+       "Harnessed",
        "Damage resistance +50 for 20 s"
       ],
       [
@@ -4193,7 +4193,7 @@
      "with": [
       [
        "Aftershock Blade",
-       "On critical hits: Static Crusher: 60 physical damage + 911 energy damage at level 50, 15 ft area"
+       "On critical hits: Static Crusher: 60 physical + 911 energy damage at level 50, 15 ft area"
       ],
       [
        "Aftershock Blade",
@@ -4201,7 +4201,7 @@
       ],
       [
        "Overclocked Capacitor",
-       "On critical hits: Burning Crusher: 60 physical damage + 362 energy damage at level 50, 20 ft area"
+       "On critical hits: Burning Crusher: 60 physical + 362 energy damage at level 50, 20 ft area"
       ],
       [
        "Overclocked Capacitor",
@@ -4209,15 +4209,15 @@
       ],
       [
        "Static Turbine",
-       "On critical hits: Attack speed +10% for 120 s (stacks up to 5)"
+       "Static Charge (on critical hits): Attack speed +10% per charge, up to 5 charges, lasts 120 s"
       ],
       [
        "Static Turbine",
-       "On critical hits: Attack speed +10% for 10 s"
+       "Charged Up (at 5 charges): Attack speed +10% more for 10 s"
       ],
       [
        "Kinetic Amplifier",
-       "On critical hits: Explosion Crusher: 60 physical damage + 362 energy damage at level 50, 20 ft area"
+       "While Harnessed, on critical hits: Explosion Crusher: 60 physical + 362 energy damage at level 50, 20 ft area"
       ]
      ],
      "omods": [
@@ -4259,15 +4259,15 @@
      "with": [
       [
        "Kinetic Amplifier",
-       "On melee hits: Fire burn: 218 damage per second for 5 s at level 50"
+       "While Harnessed, on melee hits: Fire burn: 218 damage per second for 5 s at level 50"
       ],
       [
        "Static Turbine",
-       "On melee hits: Burning Crusher: 60 physical damage + 362 energy damage at level 50, 15 ft area"
+       "While Charged Up, on melee hits: Burning Crusher: 60 physical + 362 energy damage at level 50, 15 ft area"
       ],
       [
        "Static Turbine",
-       "On melee hits: Fire burn (from the blast): 112 damage per second for 5 s at level 50"
+       "While Charged Up, on melee hits: Fire burn (from the blast): 112 damage per second for 5 s at level 50"
       ]
      ],
      "omods": [
@@ -4321,11 +4321,11 @@
       ],
       [
        "Static Turbine",
-       "In V.A.T.S.: Static Crusher: 60 physical damage + 911 energy damage at level 50, 15 ft area"
+       "While Charged Up, in V.A.T.S.: Static Crusher: 60 physical + 911 energy damage at level 50, 15 ft area"
       ],
       [
        "Static Turbine",
-       "In V.A.T.S.: Chain Damage (from the blast): 547 damage at level 50"
+       "While Charged Up, in V.A.T.S.: Chain Damage (from the blast): 547 damage at level 50"
       ],
       [
        "Kinetic Amplifier",
@@ -4361,13 +4361,13 @@
       ],
       [
        "On melee hits",
-       "Explosion Crusher: 60 physical damage + 362 energy damage at level 50, 15 ft area"
+       "Explosion Crusher: 60 physical + 362 energy damage at level 50, 15 ft area"
       ]
      ],
      "with": [
       [
        "Overclocked Capacitor",
-       "On melee hits: Burning Crusher: 60 physical damage + 362 energy damage at level 50, 15 ft area"
+       "On melee hits: Burning Crusher: 60 physical + 362 energy damage at level 50, 15 ft area"
       ],
       [
        "Overclocked Capacitor",
@@ -4375,11 +4375,11 @@
       ],
       [
        "Static Turbine",
-       "On melee hits: Static Crusher: 60 physical damage + 911 energy damage at level 50, 15 ft area"
+       "While Charged Up, on melee hits: Static Crusher: 60 physical + 911 energy damage at level 50, 15 ft area"
       ],
       [
        "Static Turbine",
-       "On melee hits: Chain Damage (from the blast): 547 damage at level 50"
+       "While Charged Up, on melee hits: Chain Damage (from the blast): 547 damage at level 50"
       ]
      ],
      "omods": [

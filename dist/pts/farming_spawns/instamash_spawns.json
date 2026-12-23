@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "instamash",
@@ -1576,9 +1576,9 @@
     {
      "list_id": "0094F83B",
      "edid": "HIDE_LL_QuestRewards_Marked",
-     "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+     "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
      "type": "15",
-     "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+     "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
      "rate_value": 0.081597,
      "rate_display": "8.1597%",
      "rate_lines": [
@@ -1600,9 +1600,9 @@
     {
      "list_id": "0094F83C",
      "edid": "HIDE_LL_QuestRewards_Hard",
-     "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+     "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
      "type": "15",
-     "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+     "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
      "rate_value": 0.041667,
      "rate_display": "4.1667%",
      "rate_lines": [
@@ -2564,11 +2564,6 @@
        "rate_display": "8.1992%"
       },
       {
-       "name": "Safe",
-       "rate": 0.08182851092063037,
-       "rate_display": "8.1829%"
-      },
-      {
        "name": "Vault Trunk",
        "rate": 0.08182851092063037,
        "rate_display": "8.1829%"
@@ -2585,6 +2580,11 @@
       },
       {
        "name": "Pre-War Safe",
+       "rate": 0.08182851092063026,
+       "rate_display": "8.1829%"
+      },
+      {
+       "name": "Safe",
        "rate": 0.08182851092063026,
        "rate_display": "8.1829%"
       },
@@ -2632,6 +2632,11 @@
        "name": "U.S.S.A. Supply Crate",
        "rate": 0.006000000000000005,
        "rate_display": "0.6%"
+      },
+      {
+       "name": "Ash Pile",
+       "rate": 0.0020000000000000018,
+       "rate_display": "0.2%"
       },
       {
        "name": "Brotherhood Corpse",
@@ -2706,11 +2711,6 @@
       {
        "name": "Soldier Corpse",
        "rate": 0.0020000000000000018,
-       "rate_display": "0.2%"
-      },
-      {
-       "name": "Ash Pile",
-       "rate": 0.002,
        "rate_display": "0.2%"
       },
       {
@@ -3624,7 +3624,7 @@
    "form_ids": [
     "000366B9"
    ],
-   "total": 105,
+   "total": 101,
    "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/",
    "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/instamash.jpg",
    "regions": [
@@ -3647,8 +3647,8 @@
         "3EA143"
        ],
        "coords": [
-        -176445.6,
-        -84613.9
+        -176445.625,
+        -84613.890625
        ],
        "spawns": [
         {
@@ -3656,8 +3656,8 @@
          "ref": "355C97",
          "source_type": "direct",
          "coords": [
-          -178407.4,
-          -81812.5
+          -178407.390625,
+          -81812.46875
          ],
          "image_top": "",
          "directions": "",
@@ -3668,8 +3668,8 @@
          "ref": "3EA142",
          "source_type": "static",
          "coords": [
-          -176445.6,
-          -84613.9
+          -176445.625,
+          -84613.890625
          ],
          "image_top": "",
          "directions": "",
@@ -3681,7 +3681,7 @@
          "source_type": "static",
          "coords": [
           -176443.5,
-          -84614.3
+          -84614.2578125
          ],
          "image_top": "",
          "directions": "",
@@ -3710,8 +3710,8 @@
         "4F78CD"
        ],
        "coords": [
-        -146544.9,
-        -95261.9
+        -146544.90625,
+        -95261.9140625
        ],
        "spawns": [
         {
@@ -3719,8 +3719,8 @@
          "ref": "4F78CD",
          "source_type": "direct",
          "coords": [
-          -146544.9,
-          -95261.9
+          -146544.90625,
+          -95261.9140625
          ],
          "image_top": "",
          "directions": "",
@@ -3749,8 +3749,8 @@
         "312071"
        ],
        "coords": [
-        -83560.0,
-        -93373.4
+        -83559.953125,
+        -93373.4140625
        ],
        "spawns": [
         {
@@ -3758,8 +3758,8 @@
          "ref": "312071",
          "source_type": "direct",
          "coords": [
-          -83560.0,
-          -93373.4
+          -83559.953125,
+          -93373.4140625
          ],
          "image_top": "",
          "directions": "",
@@ -3788,8 +3788,8 @@
         "58B489"
        ],
        "coords": [
-        -98587.7,
-        -115761.2
+        -98587.7265625,
+        -115761.15625
        ],
        "spawns": [
         {
@@ -3797,8 +3797,8 @@
          "ref": "58B489",
          "source_type": "direct",
          "coords": [
-          -98587.7,
-          -115761.2
+          -98587.7265625,
+          -115761.15625
          ],
          "image_top": "",
          "directions": "",
@@ -3827,8 +3827,8 @@
         "30EA51"
        ],
        "coords": [
-        -153645.3,
-        -134093.2
+        -153645.328125,
+        -134093.1875
        ],
        "spawns": [
         {
@@ -3836,8 +3836,8 @@
          "ref": "30EA51",
          "source_type": "direct",
          "coords": [
-          -153645.3,
-          -134093.2
+          -153645.328125,
+          -134093.1875
          ],
          "image_top": "",
          "directions": "",
@@ -3871,8 +3871,8 @@
         "30BEA7"
        ],
        "coords": [
-        -122243.4,
-        177965.5
+        -122243.3671875,
+        177965.453125
        ],
        "spawns": [
         {
@@ -3880,8 +3880,8 @@
          "ref": "30BEA7",
          "source_type": "direct",
          "coords": [
-          -122243.4,
-          177965.5
+          -122243.3671875,
+          177965.453125
          ],
          "image_top": "",
          "directions": "",
@@ -3899,9 +3899,9 @@
       },
       {
        "marker": "Arktos Pharma Biome Lab",
-       "count": 5,
+       "count": 3,
        "sources": {
-        "direct": 5
+        "direct": 3
        },
        "image_top": "",
        "directions": "",
@@ -3909,13 +3909,11 @@
        "refs": [
         "3F4B37",
         "3FCA65",
-        "403301",
-        "61BA6E",
-        "61BCD6"
+        "403301"
        ],
        "coords": [
-        -2113.8,
-        -2491.7
+        -4232.51904296875,
+        -675.946411132813
        ],
        "spawns": [
         {
@@ -3923,8 +3921,8 @@
          "ref": "3F4B37",
          "source_type": "direct",
          "coords": [
-          -4232.5,
-          -675.9
+          -4232.51904296875,
+          -675.946411132813
          ],
          "image_top": "",
          "directions": "",
@@ -3935,8 +3933,8 @@
          "ref": "3FCA65",
          "source_type": "direct",
          "coords": [
-          -901.4,
-          -1513.7
+          -901.443908691406,
+          -1513.68041992187
          ],
          "image_top": "",
          "directions": "",
@@ -3947,32 +3945,8 @@
          "ref": "403301",
          "source_type": "direct",
          "coords": [
-          -2113.8,
-          -2491.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        },
-        {
-         "label": "InstaMash #4",
-         "ref": "61BA6E",
-         "source_type": "direct",
-         "coords": [
-          -4232.5,
-          -675.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        },
-        {
-         "label": "InstaMash #5",
-         "ref": "61BCD6",
-         "source_type": "direct",
-         "coords": [
-          -901.4,
-          -1513.7
+          -2113.81079101562,
+          -2491.71801757813
          ],
          "image_top": "",
          "directions": "",
@@ -3982,7 +3956,7 @@
        "breakdown": [
         {
          "label": "InstaMash",
-         "count": 5,
+         "count": 3,
          "rate_key": "static",
          "note": ""
         }
@@ -4001,8 +3975,8 @@
         "3C0E8F"
        ],
        "coords": [
-        -3946.4,
-        72231.2
+        -3946.43579101562,
+        72231.2421875
        ],
        "spawns": [
         {
@@ -4010,8 +3984,8 @@
          "ref": "3C0E8F",
          "source_type": "direct",
          "coords": [
-          -3946.4,
-          72231.2
+          -3946.43579101562,
+          72231.2421875
          ],
          "image_top": "",
          "directions": "",
@@ -4040,8 +4014,8 @@
         "56E6C0"
        ],
        "coords": [
-        5325.7,
-        2026.7
+        5325.71337890625,
+        2026.71496582031
        ],
        "spawns": [
         {
@@ -4049,8 +4023,8 @@
          "ref": "56E6C0",
          "source_type": "direct",
          "coords": [
-          5325.7,
-          2026.7
+          5325.71337890625,
+          2026.71496582031
          ],
          "image_top": "",
          "directions": "",
@@ -4079,8 +4053,8 @@
         "32AD2E"
        ],
        "coords": [
-        -23229.0,
-        50348.7
+        -23228.95703125,
+        50348.65625
        ],
        "spawns": [
         {
@@ -4088,8 +4062,8 @@
          "ref": "32AD2E",
          "source_type": "direct",
          "coords": [
-          -23229.0,
-          50348.7
+          -23228.95703125,
+          50348.65625
          ],
          "image_top": "",
          "directions": "",
@@ -4118,8 +4092,8 @@
         "32B385"
        ],
        "coords": [
-        -4229.7,
-        93446.6
+        -4229.734375,
+        93446.59375
        ],
        "spawns": [
         {
@@ -4127,8 +4101,8 @@
          "ref": "32B385",
          "source_type": "direct",
          "coords": [
-          -4229.7,
-          93446.6
+          -4229.734375,
+          93446.59375
          ],
          "image_top": "",
          "directions": "",
@@ -4146,9 +4120,9 @@
       },
       {
        "marker": "Morgantown High School",
-       "count": 5,
+       "count": 3,
        "sources": {
-        "direct": 5
+        "direct": 3
        },
        "image_top": "",
        "directions": "",
@@ -4156,13 +4130,11 @@
        "refs": [
         "2C3DA2",
         "2C3DA3",
-        "30B115",
-        "677095",
-        "677096"
+        "30B115"
        ],
        "coords": [
-        -1568.4,
-        100845.2
+        3058.24536132812,
+        -982.830200195313
        ],
        "spawns": [
         {
@@ -4170,8 +4142,8 @@
          "ref": "2C3DA2",
          "source_type": "direct",
          "coords": [
-          3058.2,
-          -982.8
+          3058.24536132812,
+          -982.830200195313
          ],
          "image_top": "",
          "directions": "",
@@ -4182,8 +4154,8 @@
          "ref": "2C3DA3",
          "source_type": "direct",
          "coords": [
-          3361.4,
-          -908.4
+          3361.37353515625,
+          -908.443969726563
          ],
          "image_top": "",
          "directions": "",
@@ -4194,32 +4166,8 @@
          "ref": "30B115",
          "source_type": "direct",
          "coords": [
-          -1568.4,
-          100845.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        },
-        {
-         "label": "InstaMash #4",
-         "ref": "677095",
-         "source_type": "direct",
-         "coords": [
-          3361.4,
-          -908.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        },
-        {
-         "label": "InstaMash #5",
-         "ref": "677096",
-         "source_type": "direct",
-         "coords": [
-          3058.2,
-          -982.8
+          -1568.39233398438,
+          100845.1640625
          ],
          "image_top": "",
          "directions": "",
@@ -4229,7 +4177,7 @@
        "breakdown": [
         {
          "label": "InstaMash",
-         "count": 5,
+         "count": 3,
          "rate_key": "static",
          "note": ""
         }
@@ -4248,8 +4196,8 @@
         "59A3B7"
        ],
        "coords": [
-        -44150.7,
-        -44540.7
+        -44150.66015625,
+        -44540.73828125
        ],
        "spawns": [
         {
@@ -4257,8 +4205,8 @@
          "ref": "59A3B7",
          "source_type": "direct",
          "coords": [
-          -44150.7,
-          -44540.7
+          -44150.66015625,
+          -44540.73828125
          ],
          "image_top": "",
          "directions": "",
@@ -4287,8 +4235,8 @@
         "5EE538"
        ],
        "coords": [
-        -5266.6,
-        615.8
+        -5266.6279296875,
+        615.828247070312
        ],
        "spawns": [
         {
@@ -4296,8 +4244,8 @@
          "ref": "5EE538",
          "source_type": "static",
          "coords": [
-          -5266.6,
-          615.8
+          -5266.6279296875,
+          615.828247070312
          ],
          "image_top": "",
          "directions": "",
@@ -4326,7 +4274,7 @@
         "2E878A"
        ],
        "coords": [
-        -147580.3,
+        -147580.296875,
         111382.0
        ],
        "spawns": [
@@ -4335,7 +4283,7 @@
          "ref": "2E878A",
          "source_type": "direct",
          "coords": [
-          -147580.3,
+          -147580.296875,
           111382.0
          ],
          "image_top": "",
@@ -4366,8 +4314,8 @@
         "35DB58"
        ],
        "coords": [
-        -129796.4,
-        -31638.7
+        -132445.59375,
+        -29827.697265625
        ],
        "spawns": [
         {
@@ -4375,8 +4323,8 @@
          "ref": "35D09E",
          "source_type": "direct",
          "coords": [
-          -132445.6,
-          -29827.7
+          -132445.59375,
+          -29827.697265625
          ],
          "image_top": "",
          "directions": "",
@@ -4387,8 +4335,8 @@
          "ref": "35DB58",
          "source_type": "direct",
          "coords": [
-          -129796.4,
-          -31638.7
+          -129796.4296875,
+          -31638.681640625
          ],
          "image_top": "",
          "directions": "",
@@ -4417,8 +4365,8 @@
         "553CFC"
        ],
        "coords": [
-        -75432.1,
-        114252.8
+        -75432.0703125,
+        114252.8125
        ],
        "spawns": [
         {
@@ -4426,8 +4374,8 @@
          "ref": "553CFC",
          "source_type": "direct",
          "coords": [
-          -75432.1,
-          114252.8
+          -75432.0703125,
+          114252.8125
          ],
          "image_top": "",
          "directions": "",
@@ -4456,8 +4404,8 @@
         "53B73C"
        ],
        "coords": [
-        3728.1,
-        -2499.2
+        3728.10473632812,
+        -2499.16479492187
        ],
        "spawns": [
         {
@@ -4465,8 +4413,8 @@
          "ref": "53B73C",
          "source_type": "direct",
          "coords": [
-          3728.1,
-          -2499.2
+          3728.10473632812,
+          -2499.16479492187
          ],
          "image_top": "",
          "directions": "",
@@ -4501,8 +4449,8 @@
         "3A796A"
        ],
        "coords": [
-        15258.3,
-        185511.1
+        2232.34814453125,
+        183693.8125
        ],
        "spawns": [
         {
@@ -4510,8 +4458,8 @@
          "ref": "29BADE",
          "source_type": "direct",
          "coords": [
-          2232.3,
-          183693.8
+          2232.34814453125,
+          183693.8125
          ],
          "image_top": "",
          "directions": "",
@@ -4522,8 +4470,8 @@
          "ref": "3A796A",
          "source_type": "direct",
          "coords": [
-          15258.3,
-          185511.1
+          15258.2685546875,
+          185511.109375
          ],
          "image_top": "",
          "directions": "",
@@ -4552,8 +4500,8 @@
         "52B568"
        ],
        "coords": [
-        -24023.8,
-        167544.4
+        -24023.77734375,
+        167544.375
        ],
        "spawns": [
         {
@@ -4561,8 +4509,8 @@
          "ref": "52B568",
          "source_type": "direct",
          "coords": [
-          -24023.8,
-          167544.4
+          -24023.77734375,
+          167544.375
          ],
          "image_top": "",
          "directions": "",
@@ -4591,8 +4539,8 @@
         "2AF4A5"
        ],
        "coords": [
-        -49841.9,
-        157683.7
+        -49841.9296875,
+        157683.6875
        ],
        "spawns": [
         {
@@ -4600,8 +4548,8 @@
          "ref": "2AF4A5",
          "source_type": "direct",
          "coords": [
-          -49841.9,
-          157683.7
+          -49841.9296875,
+          157683.6875
          ],
          "image_top": "",
          "directions": "",
@@ -4635,8 +4583,8 @@
         "361DE5"
        ],
        "coords": [
-        60323.7,
-        -18111.5
+        60323.6640625,
+        -18111.498046875
        ],
        "spawns": [
         {
@@ -4644,8 +4592,8 @@
          "ref": "361DE5",
          "source_type": "direct",
          "coords": [
-          60323.7,
-          -18111.5
+          60323.6640625,
+          -18111.498046875
          ],
          "image_top": "",
          "directions": "",
@@ -4674,8 +4622,8 @@
         "5A7B72"
        ],
        "coords": [
-        207.0,
-        319.3
+        206.992172241211,
+        319.322570800781
        ],
        "spawns": [
         {
@@ -4683,8 +4631,8 @@
          "ref": "5A7B72",
          "source_type": "direct",
          "coords": [
-          207.0,
-          319.3
+          206.992172241211,
+          319.322570800781
          ],
          "image_top": "",
          "directions": "",
@@ -4713,8 +4661,8 @@
         "52E780"
        ],
        "coords": [
-        89339.6,
-        -81028.4
+        89339.578125,
+        -81028.390625
        ],
        "spawns": [
         {
@@ -4722,8 +4670,8 @@
          "ref": "52E780",
          "source_type": "direct",
          "coords": [
-          89339.6,
-          -81028.4
+          89339.578125,
+          -81028.390625
          ],
          "image_top": "",
          "directions": "",
@@ -4752,8 +4700,8 @@
         "6528F4"
        ],
        "coords": [
-        68609.2,
-        -106465.5
+        68609.2109375,
+        -106465.4921875
        ],
        "spawns": [
         {
@@ -4761,8 +4709,8 @@
          "ref": "6528F4",
          "source_type": "direct",
          "coords": [
-          68609.2,
-          -106465.5
+          68609.2109375,
+          -106465.4921875
          ],
          "image_top": "",
          "directions": "",
@@ -4791,8 +4739,8 @@
         "35B3D3"
        ],
        "coords": [
-        -56223.6,
-        -147813.3
+        -56223.64453125,
+        -147813.28125
        ],
        "spawns": [
         {
@@ -4800,8 +4748,8 @@
          "ref": "35B3D3",
          "source_type": "direct",
          "coords": [
-          -56223.6,
-          -147813.3
+          -56223.64453125,
+          -147813.28125
          ],
          "image_top": "",
          "directions": "",
@@ -4831,8 +4779,8 @@
         "6431FC"
        ],
        "coords": [
-        79214.3,
-        112154.7
+        79214.3125,
+        112154.65625
        ],
        "spawns": [
         {
@@ -4840,8 +4788,8 @@
          "ref": "52DA34",
          "source_type": "direct",
          "coords": [
-          79214.3,
-          112154.7
+          79214.3125,
+          112154.65625
          ],
          "image_top": "",
          "directions": "",
@@ -4852,8 +4800,8 @@
          "ref": "6431FC",
          "source_type": "direct",
          "coords": [
-          71587.3,
-          101296.0
+          71587.328125,
+          101296.0390625
          ],
          "image_top": "",
          "directions": "",
@@ -4883,8 +4831,8 @@
         "3AA02F"
        ],
        "coords": [
-        121865.0,
-        127809.4
+        126705.21875,
+        133322.140625
        ],
        "spawns": [
         {
@@ -4892,8 +4840,8 @@
          "ref": "342E7C",
          "source_type": "direct",
          "coords": [
-          126705.2,
-          133322.1
+          126705.21875,
+          133322.140625
          ],
          "image_top": "",
          "directions": "",
@@ -4904,8 +4852,8 @@
          "ref": "3AA02F",
          "source_type": "direct",
          "coords": [
-          121865.0,
-          127809.4
+          121865.0390625,
+          127809.3671875
          ],
          "image_top": "",
          "directions": "",
@@ -4934,8 +4882,8 @@
         "339C22"
        ],
        "coords": [
-        52607.2,
-        53574.8
+        52607.21484375,
+        53574.76171875
        ],
        "spawns": [
         {
@@ -4943,8 +4891,8 @@
          "ref": "339C22",
          "source_type": "direct",
          "coords": [
-          52607.2,
-          53574.8
+          52607.21484375,
+          53574.76171875
          ],
          "image_top": "",
          "directions": "",
@@ -4976,8 +4924,8 @@
         "35001F"
        ],
        "coords": [
-        -651.8,
-        5444.0
+        125083.4375,
+        -29161.48828125
        ],
        "spawns": [
         {
@@ -4985,8 +4933,8 @@
          "ref": "203CDB",
          "source_type": "direct",
          "coords": [
-          125083.4,
-          -29161.5
+          125083.4375,
+          -29161.48828125
          ],
          "image_top": "",
          "directions": "",
@@ -4997,8 +4945,8 @@
          "ref": "203CDC",
          "source_type": "direct",
          "coords": [
-          125085.1,
-          -29163.3
+          125085.140625,
+          -29163.31640625
          ],
          "image_top": "",
          "directions": "",
@@ -5009,8 +4957,8 @@
          "ref": "34FDB7",
          "source_type": "direct",
          "coords": [
-          2510.5,
-          5165.9
+          2510.51123046875,
+          5165.93115234375
          ],
          "image_top": "",
          "directions": "",
@@ -5021,8 +4969,8 @@
          "ref": "35001F",
          "source_type": "direct",
          "coords": [
-          -651.8,
-          5444.0
+          -651.836120605469,
+          5444.02685546875
          ],
          "image_top": "",
          "directions": "",
@@ -5051,8 +4999,8 @@
         "552781"
        ],
        "coords": [
-        64692.9,
-        -145973.1
+        64692.86328125,
+        -145973.09375
        ],
        "spawns": [
         {
@@ -5060,8 +5008,8 @@
          "ref": "552781",
          "source_type": "direct",
          "coords": [
-          64692.9,
-          -145973.1
+          64692.86328125,
+          -145973.09375
          ],
          "image_top": "",
          "directions": "",
@@ -5090,8 +5038,8 @@
         "30E724"
        ],
        "coords": [
-        77020.3,
-        42518.1
+        77020.34375,
+        42518.13671875
        ],
        "spawns": [
         {
@@ -5099,8 +5047,8 @@
          "ref": "30E724",
          "source_type": "direct",
          "coords": [
-          77020.3,
-          42518.1
+          77020.34375,
+          42518.13671875
          ],
          "image_top": "",
          "directions": "",
@@ -5134,8 +5082,8 @@
         "589CC6"
        ],
        "coords": [
-        -577.7,
-        1175.3
+        -6337.0771484375,
+        4130.28271484375
        ],
        "spawns": [
         {
@@ -5143,8 +5091,8 @@
          "ref": "5404AF",
          "source_type": "direct",
          "coords": [
-          -6337.1,
-          4130.3
+          -6337.0771484375,
+          4130.28271484375
          ],
          "image_top": "",
          "directions": "",
@@ -5155,8 +5103,8 @@
          "ref": "5404B0",
          "source_type": "direct",
          "coords": [
-          -6350.8,
-          4133.5
+          -6350.78955078125,
+          4133.48974609375
          ],
          "image_top": "",
          "directions": "",
@@ -5167,8 +5115,8 @@
          "ref": "589CA9",
          "source_type": "direct",
          "coords": [
-          -577.7,
-          1175.3
+          -577.673706054687,
+          1175.27355957031
          ],
          "image_top": "",
          "directions": "",
@@ -5179,8 +5127,8 @@
          "ref": "589CC2",
          "source_type": "direct",
          "coords": [
-          -1555.6,
-          1436.2
+          -1555.61938476562,
+          1436.19299316406
          ],
          "image_top": "",
          "directions": "",
@@ -5191,8 +5139,8 @@
          "ref": "589CC3",
          "source_type": "direct",
          "coords": [
-          -1540.6,
-          1444.6
+          -1540.60424804687,
+          1444.6123046875
          ],
          "image_top": "",
          "directions": "",
@@ -5203,8 +5151,8 @@
          "ref": "589CC6",
          "source_type": "direct",
          "coords": [
-          -1526.8,
-          1414.2
+          -1526.76611328125,
+          1414.19714355469
          ],
          "image_top": "",
          "directions": "",
@@ -5238,8 +5186,8 @@
         "762DBC"
        ],
        "coords": [
-        5154.3,
-        -9904.6
+        5154.29638671875,
+        -9904.6328125
        ],
        "spawns": [
         {
@@ -5247,47 +5195,8 @@
          "ref": "762DBC",
          "source_type": "direct",
          "coords": [
-          5154.3,
-          -9904.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "static",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Hemlock Springs Dump",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "76FF46"
-       ],
-       "coords": [
-        71349.9,
-        -196422.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "76FF46",
-         "source_type": "direct",
-         "coords": [
-          71349.9,
-          -196422.5
+          5154.29638671875,
+          -9904.6328125
          ],
          "image_top": "",
          "directions": "",
@@ -5316,8 +5225,8 @@
         "734C0C"
        ],
        "coords": [
-        -20987.0,
-        -215983.8
+        -20986.9609375,
+        -215983.8125
        ],
        "spawns": [
         {
@@ -5325,8 +5234,86 @@
          "ref": "734C0C",
          "source_type": "direct",
          "coords": [
-          -20987.0,
-          -215983.8
+          -20986.9609375,
+          -215983.8125
+         ],
+         "image_top": "",
+         "directions": "",
+         "image_bottom": ""
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "static",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Mary's Rock Tunnel",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "76FF46"
+       ],
+       "coords": [
+        71377.921875,
+        -196410.21875
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "76FF46",
+         "source_type": "direct",
+         "coords": [
+          71377.921875,
+          -196410.21875
+         ],
+         "image_top": "",
+         "directions": "",
+         "image_bottom": ""
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "static",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Moorman's Run Outpost",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "8B0F2D"
+       ],
+       "coords": [
+        79439.296875,
+        -259676.09375
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "8B0F2D",
+         "source_type": "direct",
+         "coords": [
+          79439.296875,
+          -259676.09375
          ],
          "image_top": "",
          "directions": "",
@@ -5346,7 +5333,7 @@
        "marker": "Naked Creek",
        "count": 1,
        "sources": {
-        "static": 1
+        "direct": 1
        },
        "image_top": "",
        "directions": "",
@@ -5355,17 +5342,17 @@
         "745582"
        ],
        "coords": [
-        -31572.9,
-        -235290.9
+        -31572.94921875,
+        -235290.9375
        ],
        "spawns": [
         {
          "label": "InstaMash",
          "ref": "745582",
-         "source_type": "static",
+         "source_type": "direct",
          "coords": [
-          -31572.9,
-          -235290.9
+          -31572.94921875,
+          -235290.9375
          ],
          "image_top": "",
          "directions": "",
@@ -5394,8 +5381,8 @@
         "735790"
        ],
        "coords": [
-        20644.1,
-        -230803.7
+        20644.142578125,
+        -230803.671875
        ],
        "spawns": [
         {
@@ -5403,8 +5390,8 @@
          "ref": "735790",
          "source_type": "direct",
          "coords": [
-          20644.1,
-          -230803.7
+          20644.142578125,
+          -230803.671875
          ],
          "image_top": "",
          "directions": "",
@@ -5433,8 +5420,8 @@
         "6F9B76"
        ],
        "coords": [
-        22103.9,
-        -242824.3
+        22103.9296875,
+        -242824.296875
        ],
        "spawns": [
         {
@@ -5442,8 +5429,8 @@
          "ref": "6F9B76",
          "source_type": "direct",
          "coords": [
-          22103.9,
-          -242824.3
+          22103.9296875,
+          -242824.296875
          ],
          "image_top": "",
          "directions": "",
@@ -5478,8 +5465,8 @@
         "53771F"
        ],
        "coords": [
-        142901.6,
-        -100483.3
+        142028.59375,
+        -102216.90625
        ],
        "spawns": [
         {
@@ -5487,8 +5474,8 @@
          "ref": "42C136",
          "source_type": "direct",
          "coords": [
-          142028.6,
-          -102216.9
+          142028.59375,
+          -102216.90625
          ],
          "image_top": "",
          "directions": "",
@@ -5499,8 +5486,8 @@
          "ref": "53771F",
          "source_type": "direct",
          "coords": [
-          142901.6,
-          -100483.3
+          142901.625,
+          -100483.2890625
          ],
          "image_top": "",
          "directions": "",
@@ -5530,8 +5517,8 @@
         "2847A3"
        ],
        "coords": [
-        -4272.6,
-        773.0
+        -4272.5537109375,
+        773.019287109375
        ],
        "spawns": [
         {
@@ -5539,8 +5526,8 @@
          "ref": "2847A2",
          "source_type": "direct",
          "coords": [
-          -4272.6,
-          773.0
+          -4272.5537109375,
+          773.019287109375
          ],
          "image_top": "",
          "directions": "",
@@ -5551,8 +5538,8 @@
          "ref": "2847A3",
          "source_type": "direct",
          "coords": [
-          -4181.1,
-          1159.8
+          -4181.1201171875,
+          1159.845703125
          ],
          "image_top": "",
          "directions": "",
@@ -5581,8 +5568,8 @@
         "3710F1"
        ],
        "coords": [
-        202409.9,
-        -169764.0
+        202409.9375,
+        -169763.984375
        ],
        "spawns": [
         {
@@ -5590,8 +5577,8 @@
          "ref": "3710F1",
          "source_type": "direct",
          "coords": [
-          202409.9,
-          -169764.0
+          202409.9375,
+          -169763.984375
          ],
          "image_top": "",
          "directions": "",
@@ -5620,8 +5607,8 @@
         "3C43BB"
        ],
        "coords": [
-        194395.7,
-        -86592.3
+        194395.65625,
+        -86592.3046875
        ],
        "spawns": [
         {
@@ -5629,8 +5616,8 @@
          "ref": "3C43BB",
          "source_type": "direct",
          "coords": [
-          194395.7,
-          -86592.3
+          194395.65625,
+          -86592.3046875
          ],
          "image_top": "",
          "directions": "",
@@ -5659,8 +5646,8 @@
         "42C25E"
        ],
        "coords": [
-        140856.8,
-        -160372.3
+        140856.78125,
+        -160372.28125
        ],
        "spawns": [
         {
@@ -5668,8 +5655,8 @@
          "ref": "42C25E",
          "source_type": "direct",
          "coords": [
-          140856.8,
-          -160372.3
+          140856.78125,
+          -160372.28125
          ],
          "image_top": "",
          "directions": "",
@@ -5698,8 +5685,8 @@
         "286035"
        ],
        "coords": [
-        181749.6,
-        -60584.4
+        181749.609375,
+        -60584.44921875
        ],
        "spawns": [
         {
@@ -5707,8 +5694,8 @@
          "ref": "286035",
          "source_type": "direct",
          "coords": [
-          181749.6,
-          -60584.4
+          181749.609375,
+          -60584.44921875
          ],
          "image_top": "",
          "directions": "",
@@ -5737,8 +5724,8 @@
         "31AED7"
        ],
        "coords": [
-        1362.0,
-        4372.7
+        1362.04895019531,
+        4372.72998046875
        ],
        "spawns": [
         {
@@ -5746,8 +5733,8 @@
          "ref": "31AED7",
          "source_type": "direct",
          "coords": [
-          1362.0,
-          4372.7
+          1362.04895019531,
+          4372.72998046875
          ],
          "image_top": "",
          "directions": "",
@@ -5776,8 +5763,8 @@
         "5887A5"
        ],
        "coords": [
-        -6351.2,
-        7266.2
+        -6351.17041015625,
+        7266.1962890625
        ],
        "spawns": [
         {
@@ -5785,8 +5772,8 @@
          "ref": "5887A5",
          "source_type": "static",
          "coords": [
-          -6351.2,
-          7266.2
+          -6351.17041015625,
+          7266.1962890625
          ],
          "image_top": "",
          "directions": "",
@@ -5820,8 +5807,8 @@
         "5678FF"
        ],
        "coords": [
-        199212.1,
-        -35781.5
+        199212.125,
+        -35781.48046875
        ],
        "spawns": [
         {
@@ -5829,8 +5816,8 @@
          "ref": "5678FF",
          "source_type": "static",
          "coords": [
-          199212.1,
-          -35781.5
+          199212.125,
+          -35781.48046875
          ],
          "image_top": "",
          "directions": "",
@@ -5859,8 +5846,8 @@
         "55FEC8"
        ],
        "coords": [
-        129961.5,
-        35402.0
+        129961.5234375,
+        35402.046875
        ],
        "spawns": [
         {
@@ -5868,8 +5855,8 @@
          "ref": "55FEC8",
          "source_type": "direct",
          "coords": [
-          129961.5,
-          35402.0
+          129961.5234375,
+          35402.046875
          ],
          "image_top": "",
          "directions": "",
@@ -5900,8 +5887,8 @@
         "5C6208"
        ],
        "coords": [
-        119913.9,
-        6317.9
+        6183.36669921875,
+        757.577453613281
        ],
        "spawns": [
         {
@@ -5909,8 +5896,8 @@
          "ref": "5C2CBE",
          "source_type": "direct",
          "coords": [
-          6183.4,
-          757.6
+          6183.36669921875,
+          757.577453613281
          ],
          "image_top": "",
          "directions": "",
@@ -5921,8 +5908,8 @@
          "ref": "5C2DE3",
          "source_type": "direct",
          "coords": [
-          117512.5,
-          6040.4
+          117512.5234375,
+          6040.44921875
          ],
          "image_top": "",
          "directions": "",
@@ -5933,8 +5920,8 @@
          "ref": "5C6208",
          "source_type": "direct",
          "coords": [
-          119913.9,
-          6317.9
+          119913.921875,
+          6317.89453125
          ],
          "image_top": "",
          "directions": "",
@@ -5963,8 +5950,8 @@
         "7AE40E"
        ],
        "coords": [
-        215157.6,
-        -16459.5
+        215157.59375,
+        -16459.525390625
        ],
        "spawns": [
         {
@@ -5972,8 +5959,8 @@
          "ref": "7AE40E",
          "source_type": "direct",
          "coords": [
-          215157.6,
-          -16459.5
+          215157.59375,
+          -16459.525390625
          ],
          "image_top": "",
          "directions": "",
@@ -6006,8 +5993,8 @@
         "16F000"
        ],
        "coords": [
-        132968.7,
-        71619.5
+        133654.75,
+        72050.015625
        ],
        "spawns": [
         {
@@ -6015,8 +6002,8 @@
          "ref": "11209B",
          "source_type": "direct",
          "coords": [
-          133654.8,
-          72050.0
+          133654.75,
+          72050.015625
          ],
          "image_top": "",
          "directions": "",
@@ -6027,8 +6014,8 @@
          "ref": "1120D3",
          "source_type": "direct",
          "coords": [
-          133692.4,
-          71987.9
+          133692.390625,
+          71987.9453125
          ],
          "image_top": "",
          "directions": "",
@@ -6039,8 +6026,8 @@
          "ref": "125B53",
          "source_type": "direct",
          "coords": [
-          133678.5,
-          71991.6
+          133678.453125,
+          71991.59375
          ],
          "image_top": "",
          "directions": "",
@@ -6051,8 +6038,8 @@
          "ref": "125B54",
          "source_type": "direct",
          "coords": [
-          133674.3,
-          71975.8
+          133674.328125,
+          71975.8125
          ],
          "image_top": "",
          "directions": "",
@@ -6063,8 +6050,8 @@
          "ref": "16F000",
          "source_type": "direct",
          "coords": [
-          132968.7,
-          71619.5
+          132968.6875,
+          71619.453125
          ],
          "image_top": "",
          "directions": "",
@@ -6093,8 +6080,8 @@
         "0E57E2"
        ],
        "coords": [
-        137745.8,
-        2520.7
+        137745.75,
+        2520.73754882813
        ],
        "spawns": [
         {
@@ -6102,8 +6089,8 @@
          "ref": "0E57E2",
          "source_type": "direct",
          "coords": [
-          137745.8,
-          2520.7
+          137745.75,
+          2520.73754882813
          ],
          "image_top": "",
          "directions": "",
@@ -6132,8 +6119,8 @@
         "40F9B4"
        ],
        "coords": [
-        852.7,
-        487.3
+        852.694702148438,
+        487.285705566406
        ],
        "spawns": [
         {
@@ -6141,8 +6128,8 @@
          "ref": "40F9B4",
          "source_type": "direct",
          "coords": [
-          852.7,
-          487.3
+          852.694702148438,
+          487.285705566406
          ],
          "image_top": "",
          "directions": "",
@@ -6171,8 +6158,8 @@
         "5C0146"
        ],
        "coords": [
-        -12587.1,
-        -619.5
+        -12587.0869140625,
+        -619.542907714844
        ],
        "spawns": [
         {
@@ -6180,8 +6167,8 @@
          "ref": "5C0146",
          "source_type": "direct",
          "coords": [
-          -12587.1,
-          -619.5
+          -12587.0869140625,
+          -619.542907714844
          ],
          "image_top": "",
          "directions": "",
@@ -6215,8 +6202,8 @@
         "82DCC7"
        ],
        "coords": [
-        -918.7,
-        1359.6
+        -918.6728515625,
+        1359.63940429688
        ],
        "spawns": [
         {
@@ -6224,8 +6211,8 @@
          "ref": "82DCC7",
          "source_type": "direct",
          "coords": [
-          -918.7,
-          1359.6
+          -918.6728515625,
+          1359.63940429688
          ],
          "image_top": "",
          "directions": "",
@@ -6255,8 +6242,8 @@
         "850D12"
        ],
        "coords": [
-        608.0,
-        1896.1
+        607.95361328125,
+        1896.05126953125
        ],
        "spawns": [
         {
@@ -6264,8 +6251,8 @@
          "ref": "825A12",
          "source_type": "direct",
          "coords": [
-          608.0,
-          1896.1
+          607.95361328125,
+          1896.05126953125
          ],
          "image_top": "",
          "directions": "",
@@ -6276,8 +6263,8 @@
          "ref": "850D12",
          "source_type": "direct",
          "coords": [
-          410.9,
-          1876.2
+          410.888305664063,
+          1876.1748046875
          ],
          "image_top": "",
          "directions": "",
@@ -6306,8 +6293,8 @@
         "81C5CB"
        ],
        "coords": [
-        -219031.4,
-        34208.7
+        -219031.421875,
+        34208.703125
        ],
        "spawns": [
         {
@@ -6315,8 +6302,8 @@
          "ref": "81C5CB",
          "source_type": "direct",
          "coords": [
-          -219031.4,
-          34208.7
+          -219031.421875,
+          34208.703125
          ],
          "image_top": "",
          "directions": "",
@@ -6345,8 +6332,8 @@
         "847411"
        ],
        "coords": [
-        -235337.8,
-        100081.3
+        -235337.828125,
+        100081.265625
        ],
        "spawns": [
         {
@@ -6354,8 +6341,8 @@
          "ref": "847411",
          "source_type": "direct",
          "coords": [
-          -235337.8,
-          100081.3
+          -235337.828125,
+          100081.265625
          ],
          "image_top": "",
          "directions": "",
@@ -6384,8 +6371,8 @@
         "82192A"
        ],
        "coords": [
-        1356.4,
-        2589.3
+        1356.37390136719,
+        2589.28198242187
        ],
        "spawns": [
         {
@@ -6393,8 +6380,8 @@
          "ref": "82192A",
          "source_type": "direct",
          "coords": [
-          1356.4,
-          2589.3
+          1356.37390136719,
+          2589.28198242187
          ],
          "image_top": "",
          "directions": "",
@@ -6423,8 +6410,8 @@
         "82178E"
        ],
        "coords": [
-        1397.9,
-        2499.4
+        1397.94677734375,
+        2499.44458007813
        ],
        "spawns": [
         {
@@ -6432,8 +6419,8 @@
          "ref": "82178E",
          "source_type": "direct",
          "coords": [
-          1397.9,
-          2499.4
+          1397.94677734375,
+          2499.44458007813
          ],
          "image_top": "",
          "directions": "",
@@ -6462,8 +6449,8 @@
         "858E17"
        ],
        "coords": [
-        -230244.3,
-        28658.4
+        -230244.296875,
+        28658.375
        ],
        "spawns": [
         {
@@ -6471,8 +6458,8 @@
          "ref": "858E17",
          "source_type": "direct",
          "coords": [
-          -230244.3,
-          28658.4
+          -230244.296875,
+          28658.375
          ],
          "image_top": "",
          "directions": "",
@@ -6501,8 +6488,8 @@
         "851D30"
        ],
        "coords": [
-        -195774.6,
-        114009.7
+        -195774.5625,
+        114009.6875
        ],
        "spawns": [
         {
@@ -6510,8 +6497,8 @@
          "ref": "851D30",
          "source_type": "static",
          "coords": [
-          -195774.6,
-          114009.7
+          -195774.5625,
+          114009.6875
          ],
          "image_top": "",
          "directions": "",
@@ -6541,8 +6528,8 @@
         "82DF58"
        ],
        "coords": [
-        -227272.2,
-        125231.6
+        -227272.25,
+        125231.6484375
        ],
        "spawns": [
         {
@@ -6550,8 +6537,8 @@
          "ref": "82DF57",
          "source_type": "direct",
          "coords": [
-          -227272.2,
-          125231.6
+          -227272.25,
+          125231.6484375
          ],
          "image_top": "",
          "directions": "",
@@ -6562,8 +6549,8 @@
          "ref": "82DF58",
          "source_type": "direct",
          "coords": [
-          -227280.8,
-          125250.1
+          -227280.8125,
+          125250.078125
          ],
          "image_top": "",
          "directions": "",
@@ -6592,8 +6579,8 @@
         "838F06"
        ],
        "coords": [
-        2153.0,
-        2375.2
+        2152.99877929687,
+        2375.21215820313
        ],
        "spawns": [
         {
@@ -6601,8 +6588,8 @@
          "ref": "838F06",
          "source_type": "direct",
          "coords": [
-          2153.0,
-          2375.2
+          2152.99877929687,
+          2375.21215820313
          ],
          "image_top": "",
          "directions": "",
@@ -6631,8 +6618,8 @@
         "83AEC2"
        ],
        "coords": [
-        -195639.7,
-        7791.9
+        -195639.671875,
+        7791.90576171875
        ],
        "spawns": [
         {
@@ -6640,8 +6627,8 @@
          "ref": "83AEC2",
          "source_type": "direct",
          "coords": [
-          -195639.7,
-          7791.9
+          -195639.671875,
+          7791.90576171875
          ],
          "image_top": "",
          "directions": "",
@@ -6668,41 +6655,28 @@
      "locations": [
       {
        "marker": "The Foundry",
-       "count": 2,
+       "count": 1,
        "sources": {
-        "direct": 2
+        "direct": 1
        },
        "image_top": "",
        "directions": "",
        "image_bottom": "",
        "refs": [
-        "655CBF",
-        "738687"
+        "655CBF"
        ],
        "coords": [
-        3631.0,
-        4124.5
+        3630.96508789063,
+        4124.45947265625
        ],
        "spawns": [
         {
-         "label": "InstaMash #1",
+         "label": "InstaMash",
          "ref": "655CBF",
          "source_type": "direct",
          "coords": [
-          3631.0,
-          4124.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "738687",
-         "source_type": "direct",
-         "coords": [
-          3631.0,
-          4124.5
+          3630.96508789063,
+          4124.45947265625
          ],
          "image_top": "",
          "directions": "",
@@ -6712,7 +6686,7 @@
        "breakdown": [
         {
          "label": "InstaMash",
-         "count": 2,
+         "count": 1,
          "rate_key": "static",
          "note": ""
         }
@@ -6733,8 +6707,8 @@
         "66540F"
        ],
        "coords": [
-        -3725.9,
-        -1645.4
+        -1499.31005859375,
+        -1939.83654785156
        ],
        "spawns": [
         {
@@ -6742,8 +6716,8 @@
          "ref": "65EB45",
          "source_type": "direct",
          "coords": [
-          -1499.3,
-          -1939.8
+          -1499.31005859375,
+          -1939.83654785156
          ],
          "image_top": "",
          "directions": "",
@@ -6754,8 +6728,8 @@
          "ref": "66278B",
          "source_type": "direct",
          "coords": [
-          -3936.2,
-          -1400.7
+          -3936.18334960937,
+          -1400.701171875
          ],
          "image_top": "",
          "directions": "",
@@ -6766,8 +6740,8 @@
          "ref": "66540F",
          "source_type": "direct",
          "coords": [
-          -3725.9,
-          -1645.4
+          -3725.85424804687,
+          -1645.40930175781
          ],
          "image_top": "",
          "directions": "",
@@ -6797,8 +6771,8 @@
         "664FE0"
        ],
        "coords": [
-        -16282.7,
-        -10435.8
+        -12049.0703125,
+        1359.919921875
        ],
        "spawns": [
         {
@@ -6806,8 +6780,8 @@
          "ref": "662AE8",
          "source_type": "direct",
          "coords": [
-          -12049.1,
-          1359.9
+          -12049.0703125,
+          1359.919921875
          ],
          "image_top": "",
          "directions": "",
@@ -6818,8 +6792,8 @@
          "ref": "664FE0",
          "source_type": "direct",
          "coords": [
-          -16282.7,
-          -10435.8
+          -16282.6513671875,
+          -10435.8115234375
          ],
          "image_top": "",
          "directions": "",
@@ -6869,8 +6843,8 @@
         "416CBB"
        ],
        "coords": [
-        -4152.4,
-        2156.1
+        -4152.43359375,
+        2156.08374023438
        ],
        "spawns": [
         {
@@ -6878,8 +6852,8 @@
          "ref": "416CBB",
          "source_type": "direct",
          "coords": [
-          -4152.4,
-          2156.1
+          -4152.43359375,
+          2156.08374023438
          ],
          "image_top": "",
          "directions": "",
@@ -6908,8 +6882,8 @@
         "60AECB"
        ],
        "coords": [
-        2286.9,
-        191.4
+        2286.93505859375,
+        191.431503295898
        ],
        "spawns": [
         {
@@ -6917,8 +6891,8 @@
          "ref": "60AECB",
          "source_type": "direct",
          "coords": [
-          2286.9,
-          191.4
+          2286.93505859375,
+          191.431503295898
          ],
          "image_top": "",
          "directions": "",
@@ -6972,8 +6946,8 @@
         "850D1D"
        ],
        "coords": [
-        603.4,
-        1914.0
+        603.421936035156,
+        1913.97302246094
        ],
        "spawns": [
         {
@@ -6981,8 +6955,8 @@
          "ref": "850D1D",
          "source_type": "direct",
          "coords": [
-          603.4,
-          1914.0
+          603.421936035156,
+          1913.97302246094
          ],
          "image_top": "",
          "directions": "",
@@ -7011,8 +6985,8 @@
         "83EE7D"
        ],
        "coords": [
-        833.8,
-        2174.0
+        833.848571777344,
+        2174.03173828125
        ],
        "spawns": [
         {
@@ -7020,8 +6994,8 @@
          "ref": "83EE7D",
          "source_type": "direct",
          "coords": [
-          833.8,
-          2174.0
+          833.848571777344,
+          2174.03173828125
          ],
          "image_top": "",
          "directions": "",
@@ -7050,8 +7024,8 @@
         "84A801"
        ],
        "coords": [
-        1518.5,
-        2388.4
+        1518.54040527344,
+        2388.37182617187
        ],
        "spawns": [
         {
@@ -7059,8 +7033,8 @@
          "ref": "84A801",
          "source_type": "direct",
          "coords": [
-          1518.5,
-          2388.4
+          1518.54040527344,
+          2388.37182617187
          ],
          "image_top": "",
          "directions": "",
@@ -7139,8 +7113,8 @@
    {
     "name": "Mixed pre-war food spawn",
     "list_id": "00067396",
-    "total_markers": 328,
-    "total": 1666,
+    "total_markers": 330,
+    "total": 1623,
     "contents": [
      {
       "name": "InstaMash",
@@ -7262,7 +7236,7 @@
      },
      {
       "name": "Garrahan Mining HQ",
-      "placements": 13,
+      "placements": 7,
       "refs": [
        "342381",
        "342386",
@@ -7270,13 +7244,7 @@
        "342388",
        "34238A",
        "34238C",
-       "34238F",
-       "66FCB8",
-       "66FCB9",
-       "66FCBB",
-       "66FCBD",
-       "66FCBE",
-       "66FCC0"
+       "34238F"
       ]
      },
      {
@@ -7413,6 +7381,13 @@
       ]
      },
      {
+      "name": "Van Lowe Taxidermy",
+      "placements": 1,
+      "refs": [
+       "478CDB"
+      ]
+     },
+     {
       "name": "Welch",
       "placements": 12,
       "refs": [
@@ -7439,19 +7414,17 @@
       ]
      }
     ],
-    "placements": 105
+    "placements": 100
    },
    {
     "region": "Atlantic City",
     "markers": [
      {
       "name": "Aquarium of the Atlantic",
-      "placements": 4,
+      "placements": 2,
       "refs": [
        "6EC61F",
-       "6EC620",
-       "741AC5",
-       "741AC6"
+       "6EC620"
       ]
      },
      {
@@ -7463,7 +7436,7 @@
      },
      {
       "name": "Community Center",
-      "placements": 14,
+      "placements": 7,
       "refs": [
        "755F92",
        "755F93",
@@ -7471,14 +7444,7 @@
        "755F9A",
        "755FA7",
        "755FA8",
-       "755FB0",
-       "77C68C",
-       "77C691",
-       "77C692",
-       "77C69E",
-       "77C6A3",
-       "77C6A4",
-       "77C6A5"
+       "755FB0"
       ]
      },
      {
@@ -7550,7 +7516,7 @@
       ]
      }
     ],
-    "placements": 63
+    "placements": 54
    },
    {
     "region": "Burning Springs",
@@ -8129,7 +8095,7 @@
      },
      {
       "name": "Watoga High School",
-      "placements": 45,
+      "placements": 24,
       "refs": [
        "3652B2",
        "3652BD",
@@ -8154,28 +8120,7 @@
        "3BE70C",
        "4F535F",
        "518A64",
-       "518A65",
-       "610F20",
-       "610F21",
-       "610F22",
-       "610F24",
-       "610F25",
-       "610F2A",
-       "610F2D",
-       "610F30",
-       "610F33",
-       "610F36",
-       "610F38",
-       "610F3B",
-       "610F3E",
-       "610F40",
-       "610F47",
-       "610F64",
-       "610F67",
-       "610F68",
-       "610F81",
-       "6111EA",
-       "6111EB"
+       "518A65"
       ]
      },
      {
@@ -8260,7 +8205,7 @@
       ]
      }
     ],
-    "placements": 272
+    "placements": 251
    },
    {
     "region": "Forest",
@@ -8291,18 +8236,13 @@
      },
      {
       "name": "Arktos Pharma Biome Lab",
-      "placements": 10,
+      "placements": 5,
       "refs": [
        "3F4B35",
        "45B07A",
        "45D356",
        "45D357",
-       "45D35D",
-       "61A40D",
-       "61A60C",
-       "61A610",
-       "61A611",
-       "61BA70"
+       "45D35D"
       ]
      },
      {
@@ -8379,7 +8319,7 @@
      },
      {
       "name": "Charleston Capitol Building",
-      "placements": 23,
+      "placements": 18,
       "refs": [
        "52A6DA",
        "52A78A",
@@ -8398,12 +8338,7 @@
        "551C96",
        "551C97",
        "551C98",
-       "551CA7",
-       "67221F",
-       "67355B",
-       "673564",
-       "673565",
-       "6740A2"
+       "551CA7"
       ]
      },
      {
@@ -8769,7 +8704,7 @@
      },
      {
       "name": "Morgantown High School",
-      "placements": 25,
+      "placements": 16,
       "refs": [
        "342C12",
        "342C13",
@@ -8786,16 +8721,7 @@
        "529AE1",
        "529AE2",
        "529AE3",
-       "529AE4",
-       "676DF3",
-       "676DF4",
-       "676DF5",
-       "676E0A",
-       "676E0E",
-       "676E1C",
-       "677033",
-       "677037",
-       "677038"
+       "529AE4"
       ]
      },
      {
@@ -9172,13 +9098,6 @@
       ]
      },
      {
-      "name": "Van Lowe Taxidermy",
-      "placements": 1,
-      "refs": [
-       "478CDB"
-      ]
-     },
-     {
       "name": "Vault 51",
       "placements": 2,
       "refs": [
@@ -9244,7 +9163,7 @@
       ]
      }
     ],
-    "placements": 444
+    "placements": 424
    },
    {
     "region": "Savage Divide",
@@ -9894,7 +9813,7 @@
      },
      {
       "name": "Uncanny Caverns",
-      "placements": 21,
+      "placements": 17,
       "refs": [
        "336BB5",
        "336BBF",
@@ -9912,11 +9831,7 @@
        "3C4DBC",
        "3C4DBF",
        "42FEB7",
-       "42FEB8",
-       "615035",
-       "61503F",
-       "615085",
-       "615088"
+       "42FEB8"
       ]
      },
      {
@@ -10008,7 +9923,7 @@
       ]
      }
     ],
-    "placements": 320
+    "placements": 316
    },
    {
     "region": "Skyline Valley",
@@ -10072,10 +9987,12 @@
      },
      {
       "name": "Makeout Point",
-      "placements": 2,
+      "placements": 4,
       "refs": [
        "6EDECB",
-       "6F7A50"
+       "6F7A50",
+       "8A843C",
+       "8A8473"
       ]
      },
      {
@@ -10111,6 +10028,13 @@
        "7475EC",
        "747F81",
        "747F82"
+      ]
+     },
+     {
+      "name": "Riprap Overlook",
+      "placements": 1,
+      "refs": [
+       "8A7FA8"
       ]
      },
      {
@@ -10179,6 +10103,32 @@
       ]
      },
      {
+      "name": "Vault 63 Immortality Sector",
+      "placements": 20,
+      "refs": [
+       "950912",
+       "950913",
+       "950916",
+       "950917",
+       "950918",
+       "95091A",
+       "95091B",
+       "95091C",
+       "95091D",
+       "95091F",
+       "950920",
+       "950921",
+       "950922",
+       "950923",
+       "950925",
+       "950927",
+       "950928",
+       "95092A",
+       "95092B",
+       "95A733"
+      ]
+     },
+     {
       "name": "Vault 63 Organics Sector",
       "placements": 1,
       "refs": [
@@ -10186,7 +10136,7 @@
       ]
      }
     ],
-    "placements": 58
+    "placements": 81
    },
    {
     "region": "The Mire",
@@ -10561,7 +10511,7 @@
      },
      {
       "name": "The Foundry",
-      "placements": 14,
+      "placements": 7,
       "refs": [
        "655CAF",
        "655EAB",
@@ -10569,14 +10519,7 @@
        "6571E7",
        "6638F0",
        "6638F2",
-       "668D61",
-       "738697",
-       "7387A2",
-       "738873",
-       "738878",
-       "738F33",
-       "738F35",
-       "7394A1"
+       "668D61"
       ]
      },
      {
@@ -10612,7 +10555,7 @@
       ]
      }
     ],
-    "placements": 39
+    "placements": 32
    },
    {
     "region": "Toxic Valley",
@@ -10851,10 +10794,10 @@
     "placements": 98
    }
   ],
-  "total_markers": 328,
-  "total": 1666,
+  "total_markers": 330,
+  "total": 1623,
   "show_maps": true,
   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/pre-war-food/",
-  "lead": "These 328 locations have mixed pre-war food spots. Each spot gives one pre-war food, or nothing. The table shows the chance per spot that it is InstaMash or Preserved InstaMash. The locations are listed by name only — open a region map to see where they are."
+  "lead": "These 330 locations have mixed pre-war food spots. Each spot gives one pre-war food, or nothing. The table shows the chance per spot that it is InstaMash or Preserved InstaMash. The locations are listed by name only — open a region map to see where they are."
  }
 }

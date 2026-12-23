@@ -1200,6 +1200,11 @@ jobs:
       - name: Build Unique Weapons Armour JSON
         run: python src/build_unique_weapons_armour_json.py --channel live
 
+      # Abraxodyne reward checklist: tiers, notes, tapes, quest reward from the game files.
+      # Reads the Unique Weapons & Armour build, so it runs after it (24 Dec 2026).
+      - name: Build Abraxodyne Rewards JSON
+        run: python src/build_abraxodyne_rewards_json.py --data-dir tsv
+
       # --- THE SLASHER: UNIQUE REWARDS CHECKLIST (PTS) ---
       # Same step as dfbnb-patch-build.yml. tsv/ is PTS here, so dist/ IS the
       # PTS build; the relocate step moves it to dist/pts/.

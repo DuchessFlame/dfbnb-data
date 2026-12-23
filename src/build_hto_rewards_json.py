@@ -100,6 +100,76 @@ def resources_pool(formid):
     }
 
 
+LEGENDARY_TYPES = {"Weapons_Ranged": "Ranged Weapon", "Weapons_Melee": "Melee Weapon", "PowerArmor": "Power Armor", "Armor": "Armor"}
+
+
+def legendary_pool(formid, globs):
+    """Mob / support legendary drop from the game files: a pick-one list of item types, each
+    pointing at a list of stars. The star list is either weighted (LVLF bit 9: weight / total,
+    drop-rate-engine 3h) or one item behind its own GetRandomPercent. Anything else stops the
+    build, so a changed list can never print a made-up rate again."""
+    flags = {r["LVLI_FormID"]: r.get("LVLF_Flags") or "" for r in read_tsv(newest("LVLI_Export_*_LVLI_List.tsv"))}
+    entries = {}
+    for r in read_tsv(newest("LVLI_Export_*_LVLI_Entries.tsv")):
+        if r["LVLI_FormID"] in flags:
+            entries.setdefault(r["LVLI_FormID"], []).append(r)
+
+    def bit(fid, n):
+        return flags.get(fid, "")[n:n + 1] == "1"
+
+    def glob_value(text):
+        m = re.search(r"\b([0-9A-F]{8}):|\[GLOB:([0-9A-F]{8})\]", text or "")
+        return globs.get((m.group(1) or m.group(2)) if m else "", None)
+
+    types = entries.get(formid) or []
+    if not types or bit(formid, 2) or bit(formid, 6) or bit(formid, 9):
+        raise ValueError(f"legendary list {formid} is no longer a plain pick-one list")
+    items = []
+    for t in types:
+        sub = t["LVLO_Reference"].split(":")[0]
+        stars = entries.get(sub) or []
+        if bit(sub, 9):
+            w = [glob_value(e.get("LVOC_ChanceNoneCurve") or e.get("LVOG_ChanceNoneGlobal")) for e in stars]
+            if None in w or min(w) < 0 or not sum(w):
+                raise ValueError(f"legendary list {sub}: weights not readable")
+            chance = [x / sum(w) for x in w]
+        elif len(stars) == 1:
+            c = [stars[0].get(f"Cond{i}") or "" for i in range(1, 11)]
+            c = [x for x in c if "GetRandomPercent" in x]
+            m = re.search(r"\)\s+(\d{8})\s+(\S+)", c[0]) if len(c) == 1 else None
+            if c and not (m and m.group(1)[:3] == "101"):
+                raise ValueError(f"legendary list {sub}: condition not readable")
+            v = 100.0 if not c else (glob_value(c[0]) if "[GLOB:" in c[0] else float(m.group(2)))
+            if v is None or not 0 <= v <= 100:
+                raise ValueError(f"legendary list {sub}: chance not readable")
+            chance = [v / 100]
+        else:
+            raise ValueError(f"legendary list {sub} has a new shape")
+        for e, p in zip(stars, chance):
+            fid, edid, sig = e["LVLO_Reference"].split(":")[:3]
+            m = re.search(r"LegendaryItems_(Weapons_Ranged|Weapons_Melee|PowerArmor|Armor)_Rank(\d)", edid)
+            if not m:
+                raise ValueError(f"legendary list {sub}: item {edid} not known")
+            items.append({"name": f"{m.group(2)}★ Legendary {LEGENDARY_TYPES[m.group(1)]}", "formid": fid, "sig": sig,
+                          "qty": 1, "dropRate": round(p / len(types) * 100, 4), "_s": int(m.group(2))})
+    items.sort(key=lambda i: i["_s"])       # 1★ first, types in list order
+    by_star = {}
+    for i in items:
+        s = i.pop("_s")
+        by_star[s] = by_star.get(s, 0) + i["dropRate"]
+    total = round(sum(by_star.values()), 2)
+    return {
+        "label": "Legendary Items",
+        "formid": formid,
+        "blurb": ("Guaranteed" if total >= 99.99 else "Chance") + f" drop of one item · {len(items)} items · "
+                 + ", ".join(f"{s}★ {round(v, 2):g}%" for s, v in sorted(by_star.items())),
+        "dropRate": total,
+        "warningNote": TOGGLE_WARNING,
+        "items": items,
+        "mode": "pickone",
+    }
+
+
 def build_hto_rewards():
     globs = load_globs()
 
@@ -133,10 +203,6 @@ def build_hto_rewards():
     # From list-level CN on 00893F83
     stim_list_cn = 80.0
     stim_pct = round(100 - stim_list_cn, 1)  # 20%
-
-    # Mob/Support legendary ChanceNone GLOBs (3-star only, no 4-star cascade)
-    mob_leg_cn      = g("008F2B25", 80.0)   # 80 → 20% per type
-    support_leg_cn  = g("008F2B23", 90.0)   # 90 → 10% per type
 
     # ── Boss Loot Categories (13 pools, all UseAll independent) ──
 
@@ -573,36 +639,10 @@ def build_hto_rewards():
 
     mob_loot = []
 
-    # Mob Legendary — UseAll + max_count=1 (waterfall), 4 types, 3-star only
-    # ChanceNone 80 on each sub-list entry = 20% per type
+    # Mob Legendary — read from the lists (24 Dec 2026): pick one of 4 types, then the star by
+    # weight. The typed-in version read the 1★/2★/3★ weights as "chance of nothing" and went negative.
     # Toggle: 00893FA0 (entry-level) + 008F2B22 (list-level mob toggle)
-    mob_leg_pct = round(100 - mob_leg_cn, 1)  # 20%
-    mob_leg_types = [
-        ("3★ Legendary Ranged Weapon", "008F2B1C", "00417C44"),
-        ("3★ Legendary Melee Weapon",  "008F2B1A", "00417C48"),
-        ("3★ Legendary Power Armor",   "008F2B1D", "00605FC5"),
-        ("3★ Legendary Armor",         "008F2B1E", "00417C41"),
-    ]
-    cum_fail = 1.0
-    mob_leg_items = []
-    for name, fid, lgdi in mob_leg_types:
-        rate = (mob_leg_pct / 100) * cum_fail * 100
-        mob_leg_items.append({
-            "name": name, "formid": lgdi, "sig": "LGDI", "qty": 1,
-            "dropRate": round(rate, 2),
-        })
-        cum_fail *= (1 - mob_leg_pct / 100)
-    mob_leg_total = round(sum(i["dropRate"] for i in mob_leg_items), 2)
-
-    mob_loot.append({
-        "label": "Legendary Items",
-        "formid": "008F2B1B",
-        "blurb": f"Waterfall — at most one drop · {len(mob_leg_items)} items · 3★ only",
-        "dropRate": mob_leg_total,
-        "warningNote": TOGGLE_WARNING,
-        "items": mob_leg_items,
-        "mode": "waterfall"
-    })
+    mob_loot.append(legendary_pool("008F2B1B", globs))
 
     # Mob Bespoke — conditional on faction. Toggle: 00893F86 + 00893F87
     mob_loot.append({
@@ -658,36 +698,9 @@ def build_hto_rewards():
 
     support_loot = []
 
-    # Support Legendary — UseAll + max_count=1 (waterfall), 4 types, 3-star only
-    # ChanceNone 90 on each sub-list entry = 10% per type
-    # Toggle: 00893FA0 (entry-level) + 008F2B21 (list-level support toggle)
-    sup_leg_pct = round(100 - support_leg_cn, 1)  # 10%
-    sup_leg_types = [
-        ("3★ Legendary Ranged Weapon", "008F2B1F", "00417C44"),
-        ("3★ Legendary Melee Weapon",  "008F2B20", "00417C48"),
-        ("3★ Legendary Power Armor",   "008F2B19", "00605FC5"),
-        ("3★ Legendary Armor",         "008F2B17", "00417C41"),
-    ]
-    cum_fail = 1.0
-    sup_leg_items = []
-    for name, fid, lgdi in sup_leg_types:
-        rate = (sup_leg_pct / 100) * cum_fail * 100
-        sup_leg_items.append({
-            "name": name, "formid": lgdi, "sig": "LGDI", "qty": 1,
-            "dropRate": round(rate, 2),
-        })
-        cum_fail *= (1 - sup_leg_pct / 100)
-    sup_leg_total = round(sum(i["dropRate"] for i in sup_leg_items), 2)
-
-    support_loot.append({
-        "label": "Legendary Items",
-        "formid": "008F2B18",
-        "blurb": f"Waterfall — at most one drop · {len(sup_leg_items)} items · 3★ only",
-        "dropRate": sup_leg_total,
-        "warningNote": TOGGLE_WARNING,
-        "items": sup_leg_items,
-        "mode": "waterfall"
-    })
+    # Support Legendary — read from the lists (24 Dec 2026): pick one of 4 types, then that type's
+    # own GetRandomPercent. Toggle: 00893FA0 (entry-level) + 008F2B21 (list-level support toggle)
+    support_loot.append(legendary_pool("008F2B18", globs))
 
     # Support Bespoke — conditional on creature type. Toggle: 00893F86 + 00893F88
     support_loot.append({

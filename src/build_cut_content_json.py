@@ -204,8 +204,9 @@ def collectable_camp_rows(dist):
         kind = str(d.get("type") or "").replace("_", " ").title()
         for x in d.get("cutContent") or []:
             out["Collectables"].append({"name": x.get("name") or _pretty_edid(x.get("edid")),
-                                        "type": (x.get("group") or kind).rstrip("s") if kind else "",
-                                        "why": why_for(x.get("edid")), "was": [],
+                                        "type": ("Plushie" if kind == "Plushies" else
+                                                 (x.get("group") or kind).rstrip("s") if kind else ""),
+                                        "why": x.get("why") or why_for(x.get("edid")), "was": [],
                                         "id": x.get("formId") or ""})
     seen = set()
     for stem in CAMP_FILES:

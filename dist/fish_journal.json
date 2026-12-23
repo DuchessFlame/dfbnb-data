@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T14:58:03.017561Z",
+  "generated": "2026-12-23T23:14:33.791497Z",
   "source": "FISH_Export_December_2026.tsv",
   "seasonRule": {
     "rolloverDates": [
@@ -189,7 +189,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -212,7 +212,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -357,7 +357,7 @@
             {
               "name": "Fish Kabomb",
               "station": "",
-              "effect": "",
+              "effect": "+2 Rads per second for 60 min",
               "ingredients": [
                 {
                   "item": "Nuclear Waste",
@@ -380,7 +380,7 @@
             {
               "name": "Fish Sauce",
               "station": "",
-              "effect": "",
+              "effect": "+5 AP On Kill for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -531,7 +531,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -554,7 +554,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -802,7 +802,7 @@
             {
               "name": "Spicy Eelgrass Soup",
               "station": "",
-              "effect": "",
+              "effect": "+60 Health for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -829,7 +829,7 @@
             {
               "name": "River Salad",
               "station": "",
-              "effect": "",
+              "effect": "+100 Poison Resist for 60 min",
               "ingredients": [
                 {
                   "item": "Tato",
@@ -976,7 +976,7 @@
             {
               "name": "Spicy Eelgrass Soup",
               "station": "",
-              "effect": "",
+              "effect": "+60 Health for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -1003,7 +1003,7 @@
             {
               "name": "River Salad",
               "station": "",
-              "effect": "",
+              "effect": "+100 Poison Resist for 60 min",
               "ingredients": [
                 {
                   "item": "Tato",
@@ -1093,6 +1093,186 @@
           "season": "Fall",
           "hole": "The Sludge Works",
           "description": "Can only be caught at <b>The Sludge Works</b> in the Ash Heap, and only while <b>Fall</b> is in season. Once the season turns, the Sludge Eye vanishes until next fall."
+        },
+        {
+          "id": "00921E4D",
+          "edid": "SeasonalFish_Fish_LocalLegend_Fastenfisch",
+          "name": "Fastenfisch",
+          "size": "Medium",
+          "region": "The Forest",
+          "image": "/wp-content/uploads/guide-images/fishing/local-legends/fastenfisch.avif",
+          "value": 50,
+          "fishBits": 3,
+          "legendary": true,
+          "splash": "WaterSplash_ExtraLarge_Glowing",
+          "stats": {
+            "startProgress": 0.35,
+            "drawInSpeed": 0.05,
+            "escapeSpeed": 0.5,
+            "maxStamina": 10,
+            "minStamina": 7,
+            "maxJumpDelay": 2.5,
+            "minJumpDelay": 2.0,
+            "jumpSpeed": 125,
+            "maxJumpDistance": 120,
+            "minJumpDistance": 50,
+            "minInitialAngle": 75,
+            "maxInitialAngle": 150
+          },
+          "keywords": [
+            {
+              "id": "007ABE88",
+              "name": "Fishing_FishSize_Medium"
+            },
+            {
+              "id": "007ABE8A",
+              "name": "ObjectTypeFish"
+            },
+            {
+              "id": "007BC5E7",
+              "name": "Fishing_FishType_Forest"
+            },
+            {
+              "id": "00804F7E",
+              "name": "Fishing_FishType_LocalLegend"
+            },
+            {
+              "id": "008B3D61",
+              "name": "Fishing_FishType_Seasonal_Winter"
+            }
+          ],
+          "recipes": [
+            {
+              "name": "Winter Fish Steak",
+              "station": "",
+              "effect": "",
+              "ingredients": [
+                {
+                  "item": "Fastenfisch",
+                  "qty": 1
+                }
+              ]
+            },
+            {
+              "name": "Fish Kabomb",
+              "station": "",
+              "effect": "+2 Rads per second for 60 min",
+              "ingredients": [
+                {
+                  "item": "Nuclear Waste",
+                  "qty": 1
+                },
+                {
+                  "item": "Wood Scraps",
+                  "qty": 2
+                },
+                {
+                  "item": "Glowing Fungus",
+                  "qty": 2
+                },
+                {
+                  "item": "Winter Fish Steak",
+                  "qty": 1
+                }
+              ]
+            },
+            {
+              "name": "Fish Sauce",
+              "station": "",
+              "effect": "+5 AP On Kill for 60 min",
+              "ingredients": [
+                {
+                  "item": "Boiled Water",
+                  "qty": 1
+                },
+                {
+                  "item": "Salt",
+                  "qty": 1
+                },
+                {
+                  "item": "Pepper",
+                  "qty": 1
+                },
+                {
+                  "item": "Spices",
+                  "qty": 1
+                },
+                {
+                  "item": "Winter Fish Steak",
+                  "qty": 5
+                }
+              ]
+            }
+          ],
+          "challenges": {
+            "lifetime": [
+              {
+                "name": "Catch A Winter Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              },
+              {
+                "name": "Catch Winter Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              },
+              {
+                "name": "Catch Winter Seasonal Local Legend: \"Fastenfisch\"",
+                "reward": "Recipe: Fish Sauce",
+                "note": "Counts toward: Catch Fish From Every Season"
+              }
+            ],
+            "daily": [
+              {
+                "name": "Epic - Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish while Intoxicated",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Epic - Catch a Fish while not intoxicated",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish in the Forest Region",
+                "reward": "Score"
+              }
+            ],
+            "weekly": [
+              {
+                "name": "Epic - Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish",
+                "reward": "Score"
+              },
+              {
+                "name": "Catch a Fish while it is Raining",
+                "reward": "Score"
+              }
+            ]
+          },
+          "weather": [
+            "Clear",
+            "Rain",
+            "Rad Storm",
+            "Sandstorm"
+          ],
+          "bait": [
+            "Basic",
+            "Improved",
+            "Superior"
+          ],
+          "season": "Winter",
+          "hole": "Helvetia",
+          "description": "Can only be caught at <b>Helvetia</b> in the Forest, and only while <b>Winter</b> is in season. Once the season turns, the Fastenfisch vanishes until next winter."
         }
       ]
     },
@@ -1159,7 +1339,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -1167,7 +1347,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -1186,15 +1366,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -1205,7 +1385,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -1345,7 +1525,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -1353,7 +1533,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -1372,15 +1552,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -1391,7 +1571,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -1531,7 +1711,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -1539,7 +1719,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -1558,15 +1738,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -1577,7 +1757,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -1717,7 +1897,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -1725,7 +1905,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -1744,15 +1924,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -1763,7 +1943,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -1919,7 +2099,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -1942,7 +2122,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -2095,7 +2275,7 @@
             {
               "name": "Spicy Eelgrass Soup",
               "station": "",
-              "effect": "",
+              "effect": "+60 Health for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -2122,7 +2302,7 @@
             {
               "name": "River Salad",
               "station": "",
-              "effect": "",
+              "effect": "+100 Poison Resist for 60 min",
               "ingredients": [
                 {
                   "item": "Tato",
@@ -2275,7 +2455,7 @@
             {
               "name": "Fish Kabomb",
               "station": "",
-              "effect": "",
+              "effect": "+2 Rads per second for 60 min",
               "ingredients": [
                 {
                   "item": "Nuclear Waste",
@@ -2298,7 +2478,7 @@
             {
               "name": "Fish Sauce",
               "station": "",
-              "effect": "",
+              "effect": "+5 AP On Kill for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -2325,6 +2505,16 @@
           ],
           "challenges": {
             "lifetime": [
+              {
+                "name": "Catch A Winter Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              },
+              {
+                "name": "Catch Winter Seasonal Fish",
+                "reward": "—",
+                "note": "Counts toward: Catch Fish From Every Season"
+              },
               {
                 "name": "Catch Winter Seasonal Local Legend: \"Fastenfisch\"",
                 "reward": "Recipe: Fish Sauce",
@@ -2378,7 +2568,10 @@
             "Basic",
             "Improved",
             "Superior"
-          ]
+          ],
+          "season": "Winter",
+          "hole": "Helvetia",
+          "description": "Can only be caught at <b>Helvetia</b> in the Forest, and only while <b>Winter</b> is in season. Once the season turns, the Fastenfisch vanishes until next winter."
         }
       ]
     },
@@ -2449,7 +2642,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -2457,7 +2650,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -2476,15 +2669,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -2495,7 +2688,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -2639,7 +2832,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -2647,7 +2840,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -2666,15 +2859,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -2685,7 +2878,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -2829,7 +3022,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -2837,7 +3030,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -2856,15 +3049,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -2875,7 +3068,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -3024,7 +3217,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -3032,7 +3225,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -3051,15 +3244,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -3070,7 +3263,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -3219,7 +3412,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -3227,7 +3420,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -3246,15 +3439,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -3265,7 +3458,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -3409,7 +3602,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -3417,7 +3610,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -3436,15 +3629,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -3455,7 +3648,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -3599,7 +3792,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -3607,7 +3800,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -3626,15 +3819,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -3645,7 +3838,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -3794,7 +3987,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -3802,7 +3995,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -3821,15 +4014,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -3840,7 +4033,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -3995,7 +4188,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -4003,7 +4196,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -4022,15 +4215,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -4041,7 +4234,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -4181,7 +4374,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -4189,7 +4382,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -4208,15 +4401,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -4227,7 +4420,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -4367,7 +4560,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -4375,7 +4568,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -4394,15 +4587,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -4413,7 +4606,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -4553,7 +4746,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -4561,7 +4754,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -4580,15 +4773,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -4599,7 +4792,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -4739,7 +4932,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -4747,7 +4940,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -4766,15 +4959,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -4785,7 +4978,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -4925,7 +5118,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -4933,7 +5126,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -4952,15 +5145,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -4971,7 +5164,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -5111,7 +5304,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -5119,7 +5312,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -5138,15 +5331,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -5157,7 +5350,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -5297,7 +5490,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -5305,7 +5498,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -5324,15 +5517,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -5343,7 +5536,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -5483,7 +5676,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -5491,7 +5684,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -5510,15 +5703,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -5529,7 +5722,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -5669,7 +5862,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -5677,7 +5870,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -5696,15 +5889,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -5715,7 +5908,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -5855,7 +6048,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -5863,7 +6056,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -5882,15 +6075,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -5901,7 +6094,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -6041,7 +6234,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -6049,7 +6242,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -6068,15 +6261,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -6087,7 +6280,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -6324,7 +6517,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -6332,7 +6525,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -6351,15 +6544,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -6370,7 +6563,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -6515,7 +6708,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -6523,7 +6716,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -6542,15 +6735,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -6561,7 +6754,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -6706,7 +6899,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -6714,7 +6907,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -6733,15 +6926,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -6752,7 +6945,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -6897,7 +7090,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -6905,7 +7098,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -6924,15 +7117,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -6943,7 +7136,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -7083,7 +7276,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -7091,7 +7284,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -7110,15 +7303,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -7129,7 +7322,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -7274,7 +7467,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -7282,7 +7475,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -7301,15 +7494,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -7320,7 +7513,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -7465,7 +7658,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -7473,7 +7666,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -7492,15 +7685,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -7511,7 +7704,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -7651,7 +7844,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -7659,7 +7852,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -7678,15 +7871,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -7697,7 +7890,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -7837,7 +8030,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -7845,7 +8038,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -7864,15 +8057,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -7883,7 +8076,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -8023,7 +8216,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -8031,7 +8224,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -8050,15 +8243,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -8069,7 +8262,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -8209,7 +8402,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -8217,7 +8410,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -8236,15 +8429,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -8255,7 +8448,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -8400,7 +8593,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -8408,7 +8601,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -8427,15 +8620,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -8446,7 +8639,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -8586,7 +8779,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -8594,7 +8787,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -8613,15 +8806,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -8632,7 +8825,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -8772,7 +8965,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -8780,7 +8973,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -8799,15 +8992,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -8818,7 +9011,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -8958,7 +9151,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -8966,7 +9159,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -8985,15 +9178,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -9004,7 +9197,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -9152,7 +9345,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -9160,7 +9353,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -9179,15 +9372,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -9198,7 +9391,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -9342,7 +9535,7 @@
             {
               "name": "Fish Kabomb",
               "station": "",
-              "effect": "",
+              "effect": "+2 Rads per second for 60 min",
               "ingredients": [
                 {
                   "item": "Nuclear Waste",
@@ -9365,7 +9558,7 @@
             {
               "name": "Fish Sauce",
               "station": "",
-              "effect": "",
+              "effect": "+5 AP On Kill for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -9516,7 +9709,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -9539,7 +9732,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -9787,7 +9980,7 @@
             {
               "name": "Spicy Eelgrass Soup",
               "station": "",
-              "effect": "",
+              "effect": "+60 Health for 60 min",
               "ingredients": [
                 {
                   "item": "Boiled Water",
@@ -9814,7 +10007,7 @@
             {
               "name": "River Salad",
               "station": "",
-              "effect": "",
+              "effect": "+100 Poison Resist for 60 min",
               "ingredients": [
                 {
                   "item": "Tato",
@@ -9968,7 +10161,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -9976,7 +10169,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -9995,15 +10188,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -10014,7 +10207,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -10158,7 +10351,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -10166,7 +10359,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -10185,15 +10378,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -10204,7 +10397,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -10348,7 +10541,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -10356,7 +10549,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -10375,15 +10568,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -10394,7 +10587,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -10538,7 +10731,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -10546,7 +10739,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -10565,15 +10758,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -10584,7 +10777,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -10728,7 +10921,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -10736,7 +10929,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -10755,15 +10948,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -10774,7 +10967,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -10918,7 +11111,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -10926,7 +11119,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -10945,15 +11138,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -10964,7 +11157,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -11108,7 +11301,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -11116,7 +11309,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -11135,15 +11328,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -11154,7 +11347,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -11298,7 +11491,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -11306,7 +11499,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -11325,15 +11518,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -11344,7 +11537,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -11499,7 +11692,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -11507,7 +11700,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -11526,15 +11719,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -11545,7 +11738,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -11721,7 +11914,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -11729,7 +11922,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -11748,15 +11941,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -11767,7 +11960,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -11943,7 +12136,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -11951,7 +12144,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -11970,15 +12163,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -11989,7 +12182,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -12165,7 +12358,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -12173,7 +12366,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -12192,15 +12385,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -12211,7 +12404,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -12387,7 +12580,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -12395,7 +12588,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -12414,15 +12607,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -12433,7 +12626,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -12609,7 +12802,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -12617,7 +12810,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -12636,15 +12829,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -12655,7 +12848,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -12831,7 +13024,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -12839,7 +13032,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -12858,15 +13051,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -12877,7 +13070,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",
@@ -13053,7 +13246,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Cooking Oil",
@@ -13061,7 +13254,7 @@
                 },
                 {
                   "item": "Tato",
-                  "qty": 2
+                  "qty": 1
                 },
                 {
                   "item": "Razorgrain Flour",
@@ -13080,15 +13273,15 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Salt",
-                  "qty": 3
+                  "qty": 2
                 },
                 {
                   "item": "Fish Bits",
-                  "qty": 4
+                  "qty": 3
                 }
               ]
             },
@@ -13099,7 +13292,7 @@
               "ingredients": [
                 {
                   "item": "Wood",
-                  "qty": 3
+                  "qty": 1
                 },
                 {
                   "item": "Boiled Water",

@@ -183,14 +183,14 @@ class ModEffects:
             # EXPL DATA Damage is the blast's own physical damage; DAMA adds typed damage on top
             # (same engine rule as Fallout 4). 0.01 placeholders (e.g. Electrician's) are skipped.
             phys = _fl(x.get("Damage"))
-            parts = [f"{_n(phys)} physical damage"] if phys >= 1 else []
+            parts = [f"{_n(phys)} physical"] if phys >= 1 else []
             for t in x["DamageTypes_Flat"].split(" | "):
                 dt, _amt, cv = (t.split(":") + ["", "", ""])[:3]
                 v = _curve_at(self.curv.get(cv, "")) if cv else None
                 if v:
-                    parts.append(f"{round(v)} {re.sub(r'^dt', '', dt).lower()} damage")
+                    parts.append(f"{round(v)} {re.sub(r'^dt', '', dt).lower()}")
             if parts:
-                return f"{name}: {' + '.join(parts)} at level {LEVEL}" + (f", {_n(area)} ft area" if area else "")
+                return f"{name}: {' + '.join(parts)} damage at level {LEVEL}" + (f", {_n(area)} ft area" if area else "")
         if arch == "Damage" and mag > 0:
             return f"{name}: {_n(mag)} damage" + (f" per second for {_n(dur)} s" if dur > 1 else "") \
                 + (f" at level {LEVEL}" if e.get("curve") else "")
@@ -201,6 +201,19 @@ class ModEffects:
         if arch == "Cloak" and mag > 0:
             return f"Burst around you, {_n(mag)} unit radius"
         return None
+
+    def _charge_buff(self, e):
+        """In-game name of a timed buff on yourself ("Gain Static Charge", "Charged Up"), else ""."""
+        mg = self.mgef.get(e["mgef"], {})
+        if arch_of(mg) in ("Value Modifier", "Peak Value Modifier") and e["dur"] and mg.get("Delivery") == "Self":
+            return (mg.get("FULL") or "").strip()
+        return ""
+
+    def _is_run(self, fids):
+        """True when the effects are one numbered series (same EditorID, different number)."""
+        eds = [self.mgef.get(f, {}).get("EDID", "") for f in fids]
+        return len(set(eds)) > 1 and all(re.search(r"\d+$", x) for x in eds) \
+            and len({re.sub(r"\d+$", "", x) for x in eds}) == 1
 
     # -- the mod ------------------------------------------------------------
     def describe(self, own_perks, all_perks, perk_mod):
@@ -227,7 +240,7 @@ class ModEffects:
             tail = re.sub(r"^.*?_[A-Za-z]+_", "", ed)
             return next((pk for pk, st in stems.items() if len(st) >= 5 and tail.startswith(st[:5])), None)
 
-        def classify(texts, states=None):
+        def classify(texts, states=None, others=None):
             need = set()
             for t in texts:
                 for kind, fid, op, val, ed in _conds(t):
@@ -244,9 +257,14 @@ class ModEffects:
                         if all_perks.get(pk, "").startswith("zzz"):
                             return None
                         need.add(perk_mod.get(pk, ""))
+                        if kind == "MGEF" and others is not None:   # e.g. Harnessed (Kinetic Amplifier)
+                            nm = (self.mgef.get(fid, {}).get("FULL") or "").strip()
+                            if nm:
+                                others.add(nm)
             return need
 
         own, withs, seen = [], [], set()
+        blank = lambda x: re.sub(r"[\d.]+", "#", x)
         for pk in own_perks:
             for ep in self.perkep.get(pk, []):
                 need = classify([ep.get("Conditions", "")])
@@ -258,14 +276,14 @@ class ModEffects:
                 if ep.get("Function") in ("Multiply Value", "Add Value") and ep.get("Value"):
                     v = _fl(ep["Value"])
                     lab = re.sub(r"^Mod ", "", ep.get("EntryPoint", "")).replace("VATS", "V.A.T.S.")
-                    lines.append((lab, f"×{_n(v)}" if ep["Function"] == "Multiply Value" else f"{v:+g}", need))
+                    lines.append((lab, f"×{_n(v)}" if ep["Function"] == "Multiply Value" else f"{v:+g}", need, None))
                 for sp in self._spells(ep):
                     effs = [e for e0 in self._spel_effects(sp) for e in self._expand(e0)]
-                    texts = {}
+                    texts, src = {}, {}
                     for e in effs:
                         ct = [e["conds"], ep.get("Conditions", "")]
-                        st = set()
-                        n2 = classify(ct, st)
+                        st, ot = set(), set()
+                        n2 = classify(ct, st, ot)
                         if n2 is None:
                             continue
                         t = self._effect_line(e)
@@ -275,23 +293,43 @@ class ModEffects:
                                   ("Always" if ep.get("Ability_FormID") else when)))
                             if e.get("via") and w2 == "Always":
                                 w2 = f"When {e['via']} triggers"
+                            buff = self._charge_buff(e)
+                            if ot and not buff:   # charge rows say "while Harnessed" in their own label
+                                st |= ot
                             if st:
-                                w2 = "While " + " / ".join(sorted(st)) + ("" if w2 == "Always" else ", " + w2[0].lower() + w2[1:])
+                                w2 = "While " + " and ".join(sorted(st)) + ("" if w2 == "Always" else ", " + w2[0].lower() + w2[1:])
                             key = (w2, t, frozenset(need | n2))
                             texts[key] = texts.get(key, 0) + 1
-                    for (w2, t, nd), cnt in texts.items():
-                        if cnt > 1:
+                            src.setdefault(key, (buff, sorted(ot), []))[2].append(e["mgef"])
+                    # A numbered run of the same buff (..._Static01 to 05) in one spell = charges;
+                    # any other timed buff in that spell is what you get at full charge.
+                    run = next((k for k, c in texts.items() if c > 1 and src[k][0] and self._is_run(src[k][2])), None)
+                    for k, cnt in texts.items():
+                        w2, t, nd = k
+                        buff, ot, _ = src[k]
+                        tag = None
+                        if k == run:
+                            tag = (re.sub(r"^Gain ", "", buff), "", tuple(ot))
+                            t = re.sub(r" for (\S+ s)$", rf" per charge, up to {cnt} charges, lasts \1", t)
+                        elif run and buff:
+                            tag = (buff, f"at {texts[run]} charges", tuple(ot))
+                            t = re.sub(r" for (\S+ s)$", r" more for \1", t)
+                        elif buff and any(o != k and src[o][0] not in ("", buff) and blank(o[1]) == blank(t) for o in texts):
+                            # Two different buffs raising the same thing ("Ready To Harness" then
+                            # "Harnessed"): show each buff's own name, or they look like a repeat.
+                            tag = (buff, None, ())
+                        elif cnt > 1:
                             t += f" (stacks up to {cnt})"
-                        lines.append((w2, t, set(nd)))
-                for lab, t, nd in lines:
-                    key = (lab, t, tuple(sorted(nd)))
+                        lines.append((w2, t, set(nd), tag))
+                for lab, t, nd, tag in lines:
+                    key = (lab, t, tuple(sorted(nd)), tag)
                     if key in seen:
                         continue
                     seen.add(key)
                     if nd:
-                        withs.append([" or ".join(sorted(x for x in nd if x)) or "Another mod", lab, t])
+                        withs.append([" or ".join(sorted(x for x in nd if x)) or "Another mod", lab, t, tag])
                     else:
-                        own.append([lab or "Effect", t])
+                        own.append([lab or "Effect", t, tag])
         def merge(rows, li, keyf):
             """Same effect under two 'when' labels -> one line, labels joined."""
             out, idx = [], {}
@@ -305,5 +343,15 @@ class ModEffects:
                 idx[k] = len(out)
                 out.append(list(r))
             return out
-        withs = [[m, f"{lab}: {t}" if lab else t] for m, lab, t in merge(withs, 1, lambda r: (r[0], r[2]))]
-        return {"own": merge(own, 0, lambda r: r[1]), "with": withs}
+        def label(lab, tag):
+            """Charge rows are named after the buff: "Static Charge (when you hit or get hit)"."""
+            if not tag:
+                return lab
+            name, at, others = tag
+            if at is None:
+                return name
+            when = at or {"On melee hits / When you're hit": "when you hit or get hit"}.get(lab, lab[:1].lower() + lab[1:])
+            return f"{name} ({', '.join([when] + ['while ' + o for o in others])})"
+        withs = [[m, label(lab, tag), t] for m, lab, t, tag in merge(withs, 1, lambda r: (r[0], r[2], r[3]))]
+        own = [[label(lab, tag), t] for lab, t, tag in merge(own, 0, lambda r: (r[1], r[2]))]
+        return {"own": own, "with": [[m, f"{lab}: {t}" if lab else t] for m, lab, t in withs]}

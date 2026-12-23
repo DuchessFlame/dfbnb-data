@@ -3,4 +3,4 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_farming_spawns_json import main
-main(["--item", "blood-sac"] + (["--pts"] if "--pts" in sys.argv else []))
+main(["--item", "chems-blood-sac"] + (["--pts"] if "--pts" in sys.argv else []))

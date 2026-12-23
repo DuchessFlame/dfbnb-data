@@ -161,7 +161,7 @@ def _load_mgef_dnam(data_dir: str) -> Dict[str, str]:
     if data_dir in _MGEF_DNAM_CACHE:
         return _MGEF_DNAM_CACHE[data_dir]
     out: Dict[str, str] = {}
-    path = _newest_export(data_dir, "MGEF_Export_*.tsv")
+    path = _newest_export(data_dir, "MGEF_Export_*.tsv", exclude="_Explosions")
     if not path:
         path = tsv_source.newest(os.path.join(data_dir, "MGEF_Export_*.tsv"),
                                  required=False)
@@ -2625,6 +2625,10 @@ def run(slugs: List[str], dist_dir: str, data_dir: str) -> None:
             _inject_multi_item(slug, cfg, dist_dir, data_dir)
         elif cfg.get("region_index_style") == "links" and cfg.get("region_index_base"):
             _inject_region_links(slug, cfg, dist_dir)
+        if cfg.get("location_pages"):
+            import farming_location_pages
+            farming_location_pages.inject(slug, cfg, dist_dir, tables=tables,
+                                          closure=closure_lists, rates=rates)
         # Honeycomb also hosts the Honey Beast creature (it drops Honeycomb). Fold
         # the creature bundle in AFTER used_for so both survive (inject() above
         # copies unknown keys like honey_beast through). Runs in the CI --all pass.

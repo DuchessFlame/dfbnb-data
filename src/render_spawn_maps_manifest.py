@@ -22,9 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 EGGS = ["deathclaw-egg", "frog-egg", "mirelurk-egg", "mothman-egg",
         "radscorpion-egg", "radtoad-egg"]
 
-NON_PERISHABLE = ["blood-sac", "canned-meat-stew", "cream", "glowing-blood", "honey",
+NON_PERISHABLE = ["canned-meat-stew", "cream", "honey",
                   "honeycomb", "hotdog", "perfect-bubblegum", "purified-water",
-                  "royal-jelly", "salt-pepper-spices-sugar", "sugar-bombs", "tick-blood"]
+                  "royal-jelly", "salt-pepper-spices-sugar", "sugar-bombs"]
 
 NUKA = ["nuka-cola", "nuka-cola-cherry", "nuka-cola-cranberry", "nuka-cola-dark",
         "nuka-cola-grape", "nuka-cola-orange", "nuka-cola-quantum", "nuka-cola-twist",

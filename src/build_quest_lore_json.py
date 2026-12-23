@@ -185,11 +185,9 @@ class Build:
             if (r.get("LocationName") or "").strip():
                 places[(r.get("BOOK_EDID") or "").strip()] = r["LocationName"].strip()
         notes = []
-        p = None
-        for cand in sorted(Path(self.tsv).glob("BOOK_Export_*.tsv"), key=lambda x: x.stat().st_mtime, reverse=True):
-            if not cand.name.endswith("_Locations.tsv"):
-                p = str(cand)
-                break
+        # By the date in the file name, never file time: on GitHub every file has the
+        # same time, so an old BOOK export was read and Final Words went missing (24 Dec 2026).
+        p = self.newest("BOOK_Export_*.tsv")
         for r in (_rows(p) if p else []):
             edid = (r.get("EDID") or "").strip()
             if edid not in cfg["notes"]:

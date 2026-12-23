@@ -1115,7 +1115,10 @@ RADTOAD_EGG = {
 
 # ── TICK BLOOD ─────────────────────────────────────────────────────────────────
 TICK_BLOOD = {
-    "slug": "tick-blood",
+    # Farming - Chems since 24 Dec 2026 (was Non Perishable): the chems- prefix is
+    # what ties the data file to the /bnb/farming/chems/ address.
+    "slug": "chems-tick-blood",
+    "category": "chems",
     "name": "Tick Blood",
     "page_title": "Tick Blood Spawn Locations",
     "blurb": "Every known world spawn for Tick Blood, grouped by region. Directions and photos are added by hand.",
@@ -1220,7 +1223,10 @@ TICK_BLOOD = {
 # still injects a `used_for.recipes` list (what Blood Sac is used to craft) and a
 # `vendor_list` from the NPC2 vendor master.
 BLOOD_SAC = {
-    "slug": "blood-sac",
+    # Farming - Chems since 24 Dec 2026 (was Non Perishable): the chems- prefix is
+    # what ties the data file to the /bnb/farming/chems/ address.
+    "slug": "chems-blood-sac",
+    "category": "chems",
     "name": "Blood Sac",
     "page_title": "Blood Sac Spawn Locations",
     "blurb": "Every known world source for Blood Sac, grouped by region. Directions and photos are added by hand.",
@@ -1473,7 +1479,10 @@ CANNED_MEAT_STEW = {
 
 # ── GLOWING BLOOD (auto-added Aug 2026) ─────────────────────────────────
 GLOWING_BLOOD = {
-    "slug": "glowing-blood",
+    # Farming - Chems since 24 Dec 2026 (was Non Perishable): the chems- prefix is
+    # what ties the data file to the /bnb/farming/chems/ address.
+    "slug": "chems-glowing-blood",
+    "category": "chems",
     "name": "Glowing Blood",
     "page_title": "Glowing Blood Spawn Locations",
     "blurb": "Every known world spawn for Glowing Blood, grouped by region. Directions and photos are added by hand.",
@@ -1831,6 +1840,12 @@ SUGAR_BOMBS = {
     # list of links to those pages (build_farming_used_for._inject_region_links).
     "region_root": True,
     "region_index_base": "/bnb/farming/non-perishable/sugar-bombs/location-guide/",
+    # Region pages in the collectables layout (farming_location_pages.py). Stops, words
+    # and photos: data/farming_guide_extras.json. Maps go in the Maps root expand.
+    "location_pages": True,
+    "location_pages_category": "Farming - Non Perishable",
+    "maps_expand": True,
+    "map_ext": ".jpg",
     "region_index_style": "links",
     # Creatures expand: one row per creature type with its per-kill chance
     # (build_farming_used_for._patch_creatures).

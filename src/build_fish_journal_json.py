@@ -24,6 +24,8 @@ the only curated input is TEMPLATE_OVERRIDES (the specific fishing-hole name and
 flavour description, which are not present in the game data).
 """
 import csv, re, json, os, glob, datetime
+import tsv_source          # one resolver for every export selection
+import build_cobj_recipes_json as cobj_recipes   # shared FVPA + curve-table reader
 
 # Some reference columns (ALCH especially) are extremely wide.
 csv.field_size_limit(10 * 1024 * 1024)
@@ -32,10 +34,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                 # dfbnb-data/
 TSV_DIR = os.path.join(ROOT, "tsv")
 DIST = os.path.join(ROOT, "dist")
+CURVE_DIR = os.path.join(ROOT, "data", "curvetables", "json")
 
 IMG_BASE = "/wp-content/uploads/guide-images/fishing"
 
-# Confirmed server filenames (display name -> file, no extension). Extend as folders fill.
+# FALLBACK ONLY. image_for() finds a fish's picture by its own name in
+# data/server_listing.tsv, so a new fish needs no line here - only a file whose name
+# doesn't match the fish (e.g. "Golden Axolotl" for Gold Axolotl).
 IMAGE_OVERRIDES = {
     # Local Legends — display-name files (wavy willard is lower-case on the server)
     "Fastenfisch": "local-legends/fastenfisch",
@@ -94,22 +99,9 @@ IMAGE_OVERRIDES = {
     "Waterlogged Gift": "junk-and-gifts/Waterlogged Gift",
 }
 
-# Curated, non-game-data fields. The hole name and the flavour description aren't in
-# the export; everything else on the card is generated. Keyed by display name.
+# Hand-written text only. Season, fishing spot and region are NOT typed here: they are
+# read from the FishCollection lists' conditions (load_catch_rules). Keyed by display name.
 TEMPLATE_OVERRIDES = {
-    # ── Seasonal Local Legends (location-locked + season-locked) ──────────
-    "Glass Ghost": {
-        "hole": "Glassed Cavern",
-        "description": "Can only be caught at <b>Glassed Cavern</b> in the Cranberry Bog, and only "
-                       "while <b>Summer</b> is in season. Once the season turns, the Glass Ghost "
-                       "vanishes until next summer.",
-    },
-    "Sludge Eye": {
-        "hole": "The Sludge Works",
-        "description": "Can only be caught at <b>The Sludge Works</b> in the Ash Heap, and only "
-                       "while <b>Fall</b> is in season. Once the season turns, the Sludge Eye "
-                       "vanishes until next fall.",
-    },
     # Gold Axolotl (Dec 2026): Fishing_LLS_FishCollection_GoldAxolotls (0091391D) is the
     # FIRST entry of Fishing_LLS_FishCollection_Axolotls, gated by MonthlyIndex > 0 AND
     # GetRandomPercent <= Fishing_Odds_GoldAxolotl_CatchRate (0091391C, 2). Its 12 entries
@@ -118,26 +110,7 @@ TEMPLATE_OVERRIDES = {
     "Gold Axolotl": {
         "description": "A rare golden colour morph that can turn up in place of <b>any month's axolotl</b>. "
                        "Fish where the current monthly axolotl lives, with Improved or Superb bait: "
-                       "each axolotl catch has a <b>2%</b> chance to be the Gold Axolotl instead.",
-    },
-    # ── Full-time Local Legends (location-locked, year-round) ─────────────
-    # Derived from GetInCurrentLocation conditions on each entry of the
-    # Fishing_LLS_FishCollection_LocalLegends LVLI (00804F7F).
-    "Wavy Willard": {
-        "hole": "Wavy Willard's Water Park",
-        "region": "Toxic Valley",
-    },
-    "Organ Grinder": {
-        "hole": "Organ Cave",
-        "region": "The Forest",
-    },
-    "Ryl-Tkannoth, Maw-Begotten": {
-        "hole": "Big Maw",
-        "region": "The Mire",
-    },
-    "Hocking Hill Hellion": {
-        "hole": "Ash Cave",
-        "region": "Burning Springs",
+                       "each axolotl catch has a <b>{gold_chance}%</b> chance to be the Gold Axolotl instead.",
     },
 }
 
@@ -156,8 +129,8 @@ CASCADES = [
 REGION_KW = {"Forest": "The Forest", "AshHeap": "Ash Heap", "CranberryBog": "Cranberry Bog",
     "Mire": "The Mire", "ToxicValley": "Toxic Valley", "SavageDivide": "Savage Divide",
     "SkylineValley": "Skyline Valley", "BurningSprings": "Burning Springs"}
-SEASON_OF = {"Orange Overseer": "Spring", "Fernskipper": "Summer", "Glass Ghost": "Summer",
-    "Fester Koi": "Fall", "Sludge Eye": "Fall", "Bog Sucker": "Winter"}
+# LCP_Fishing_SeasonalFish_SeasonIndex value -> season (Spring = 1 ... Winter = 4).
+SEASON_BY_INDEX = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
 
 # Fish Bits yield by size (not in the export; the in-game scrap yield scales with size).
 FISHBITS_BY_SIZE = {"Small": 1, "Medium": 3, "Large": 5}
@@ -168,8 +141,8 @@ FISHBITS_BY_SIZE = {"Small": 1, "Medium": 3, "Large": 5}
 # cannot yet be read from the game files — it is pinned here. If a future COBJ
 # export adds the create count, source it from that recipe instead.
 AXOLOTL_FISHBITS = 25
-# Fishing_Odds_GoldAxolotl_CatchRate [GLOB:0091391C] (GetRandomPercent <= value).
-GOLD_AXOLOTL_CHANCE = 2
+# GetRandomPercent <= this GLOB's value; read from the GLOB export.
+GOLD_AXOLOTL_GLOB = "Fishing_Odds_GoldAxolotl_CatchRate"
 
 # Region keyword -> friendly name (same mapping as build_axolotl_guide_json.py).
 LOC_KEYWORD_MAP = {
@@ -324,7 +297,7 @@ def build_alch_index(alch_rows):
         }
     return out
 
-def build_alch_effects(rows, glob_map):
+def build_alch_effects(rows, glob_map, mgef_desc=None):
     """edid -> rendered effect string, e.g. '+4 Intelligence for 60 min'."""
     by_edid = {}
     for r in rows:
@@ -333,6 +306,7 @@ def build_alch_effects(rows, glob_map):
     for edid, effs in by_edid.items():
         parts, diet = [], None
         for r in effs:
+            if r.get("MGEF_EDID") in PLUMBING_EFFECTS: continue
             mg_name = r.get("MGEF_FULL") or r.get("MGEF_EDID") or ""
             # magnitude: literal EFIT_Magnitude, else the MAGG global tier value
             mag = _floatval(r.get("EFIT_Magnitude"))
@@ -341,17 +315,26 @@ def build_alch_effects(rows, glob_map):
             dur = _floatval(r.get("EFIT_Duration"))
             if not dur:
                 dur = glob_map.get(r.get("DURG_GLOB_EDID", ""), 0.0)
-            txt = render_effect(mg_name, mag, dur)
+            txt = render_effect(mg_name, mag, dur, (mgef_desc or {}).get(r.get("MGEF_EDID"), ""))
             if txt: parts.append(txt)
         out[edid] = parts
     return out
 
-def render_effect(mg_name, mag, dur):
+# Every food carries these: hunger/thirst, the rads from eating it, and the basic heal.
+# Matched on the exact effect EDID. It used to match words in the NAME, which also hid
+# real buffs that happen to share them (Fish Kabomb's "Radiation Damage Food").
+PLUMBING_EFFECTS = {"SURV_Food_Effect", "SURV_Drink_Effect", "DamageRadiationEating",
+                    "RestoreHealthFood"}
+
+def load_mgef_descriptions(channel):
+    """MGEF EDID -> the game's own effect description (DNAM)."""
+    path = tsv_source.newest("MGEF_Export_*.tsv", channel=channel,
+                             exclude=("_Explosions",), required=False)
+    return {r.get("EDID", ""): (r.get("DNAM_MagicItemDescription") or "").strip()
+            for r in read_rows(path)}
+
+def render_effect(mg_name, mag, dur, desc=""):
     n = mg_name or ""
-    # Skip the plumbing effects that aren't player-facing buffs.
-    if any(k in n for k in ("SURV_Food_Effect", "SURV_Drink_Effect", "Eating:", "Restore Health",
-                            "RestoreHealthFood", "Radiation Damage", "DamageRadiation")):
-        return None
     # A perk-granting buff comes as a hidden "<X> perk" record (no magnitude)
     # plus a "<X> description" record that carries the number the player sees:
     # "AP On Kill perk" + "AP On Kill description" (5) -> "+5 AP On Kill".
@@ -372,7 +355,14 @@ def render_effect(mg_name, mag, dur):
         magtxt = ("%g%%" % (mag * 100)) if mag else ""
     else:
         magtxt = ("%g" % mag) if mag else ""
-    out = (sign + magtxt + " " + label).strip()
+    # A rate ("+2 RADS per second") only makes sense in the game's own words.
+    if mag and re.search(r"(per|/) second", desc, re.I):
+        out = re.sub(r"<\+?mag>", "%g" % mag, desc, flags=re.I).rstrip(".").replace("RADS", "Rads")
+        m = re.search(r"\d+(\.\d+)?", out)
+        if m and float(m.group(0)) != abs(mag):      # typed number disagrees: trust the stat
+            out = out[:m.start()] + "%g" % abs(mag) + out[m.end():]
+    else:
+        out = (sign + magtxt + " " + label).strip()
     if dur and dur >= 1:
         mins = int(round(dur / 60.0)) if dur >= 60 else None
         out += " for " + (("%d min" % mins) if mins else ("%ds" % int(dur)))
@@ -384,15 +374,13 @@ def build_cobj_index(cobj_rows):
        by_component   : ingredient EDID  -> [recipe dicts that consume it]
     """
     recipes, by_output, by_component = [], {}, {}
+    curves = cobj_recipes.load_curve_tables(CURVE_DIR)
     for r in cobj_rows:
         comps = []
-        for chunk in (r.get("FVPA", "") or "").split("|"):
-            chunk = chunk.strip()
-            if not chunk: continue
-            bits = chunk.split(":")
-            edid = bits[0]
-            qty = bits[1] if len(bits) > 1 and bits[1] else "1"
-            comps.append({"edid": edid, "qty": _intval(qty) or 1})
+        # FVPA is EDID:number:curve. With a curve, the number is only the
+        # curve's X; the real in-game quantity is its Y (Wood 3 -> 1).
+        for edid, qty in cobj_recipes.parse_fvpa(r.get("FVPA", ""), curves).items():
+            comps.append({"edid": edid, "qty": qty})
         rec = {
             "out_edid": r.get("CNAM_EDID", ""),
             "out_name": r.get("CNAM_FULL", ""),
@@ -744,8 +732,26 @@ def splash_of(r):
 def is_legendary(r):
     return "Legendary" in (r.get("FISU", "") or "")
 
+_IMAGE_INDEX = None
+def _image_index():
+    """fish name (lower case) -> 'folder/file' for every fishing picture on the server."""
+    global _IMAGE_INDEX
+    if _IMAGE_INDEX is None:
+        _IMAGE_INDEX = {}
+        root = IMG_BASE.split("/uploads/", 1)[1] + "/"
+        path = os.path.join(ROOT, "data", "server_listing.tsv")
+        if os.path.exists(path):
+            for line in open(path, encoding="utf-8"):
+                f = line.split("\t")[0].strip()
+                rel = f[len(root):-5] if f.startswith(root) and f.endswith(".avif") else ""
+                if rel.count("/") != 1: continue          # guide pictures sit a folder deeper
+                key = rel.split("/")[1].lower()
+                m = re.match(r"axolotl_(\w+)$", key)
+                _IMAGE_INDEX.setdefault(m.group(1) + " axolotl" if m else key, rel)
+    return _IMAGE_INDEX
+
 def image_for(name):
-    rel = IMAGE_OVERRIDES.get(name)
+    rel = _image_index().get(name.lower()) or IMAGE_OVERRIDES.get(name)
     return "%s/%s.avif" % (IMG_BASE, rel) if rel else None
 
 def baits_for(cid):
@@ -911,6 +917,36 @@ def load_axolotl_rotation(directory, pts=False):
                                          "regions": rec["regions"]}
     return out
 
+def load_catch_rules(directory, pts=False):
+    """FISH FormID -> {season, hole, region} from the conditions on the live
+    FishCollection leveled lists: the SeasonIndex GLOB gives the season,
+    GetInCurrentLocation gives the one spot a Local Legend bites, and that location's
+    LocRegion keyword gives the region."""
+    lctn = tsv_source.newest("LCTN_Export_*_LCTN.tsv", channel="pts" if pts else "live", required=False) \
+        or tsv_source.newest("LCTN_Export_*_LCTN.tsv", required=False)
+    loc = {}
+    for r in read_rows(lctn):
+        reg = next((SCORE_REGION_KW[k] for k in ((r.get("KW_%d" % i) or "").split(":")[1:2] for i in range(1, 14))
+                    for k in k if k in SCORE_REGION_KW), None)
+        loc[(r.get("LCTN_FormID") or "").upper()] = (r.get("LCTN_FULL") or "", reg)
+    out = {}
+    for r in read_rows(newest_lvli_entries(directory, pts)):
+        edid = r.get("LVLI_EDID") or ""
+        if "FishCollection" not in edid or edid.lower().startswith("zzz"): continue
+        fid = (r.get("LVLO_Reference") or "").split(":")[0].upper()
+        for k, v in r.items():
+            if not k or not k.startswith("Cond") or not isinstance(v, str): continue
+            m = re.search(r"SeasonalFish_SeasonIndex.+?\)\s+\S+\s+([\d.]+)", v)
+            if m and int(float(m.group(1))) in SEASON_BY_INDEX:
+                out.setdefault(fid, {})["season"] = SEASON_BY_INDEX[int(float(m.group(1)))]
+            m = re.search(r'GetInCurrentLocation\(.+?"(.+?)" \[LCTN:([0-9A-Fa-f]{8})\]', v)
+            if m:
+                full, reg = loc.get(m.group(2).upper(), ("", None))
+                e = out.setdefault(fid, {})
+                e["hole"] = full or m.group(1)
+                if reg: e["region"] = reg
+    return out
+
 # ---------------------------------------------------------------- build
 
 def build(tsv_path, ctx, axolotl_map=None):
@@ -926,6 +962,7 @@ def build(tsv_path, ctx, axolotl_map=None):
         if nm in DROP_NAMES: continue
         cid = cascade_of(r)
         if not cid: continue
+        rule = ctx["rules"].get((r.get("FormID") or "").upper(), {})
 
         def rec(c):
             if nm in seen[c]: return None
@@ -934,15 +971,14 @@ def build(tsv_path, ctx, axolotl_map=None):
             raw_meal_fid = first_formid(r.get("FIRI", ""))
             alch = ctx["alch"].get(raw_meal_fid) if raw_meal_fid else None
             raw_meal_edid = alch["edid"] if alch else None
-            season = SEASON_OF.get(nm)
+            season = rule.get("season")
             recipes = resolve_recipes(raw_meal_edid, ctx["cobj_out"], ctx["cobj_comp"],
                                       ctx["names"], ctx["effects"])
             lifetime = resolve_challenges(alch["cndf"] if alch else [], season,
                                           ctx["chal"], ctx["cobj_out"], ctx["names"],
                                           ctx.get("rewards"))
-            # Effective region (template overrides win) for region-challenge matching.
-            _ov = TEMPLATE_OVERRIDES.get(nm)
-            eff_region = (_ov.get("region") if _ov and _ov.get("region") else region_of(r))
+            # A Local Legend's region comes from the spot it bites at.
+            eff_region = rule.get("region") or region_of(r)
             challenges = build_challenge_groups(lifetime, eff_region, ctx["score_ch"],
                                                 c not in ("junk", "gift"))
             o = {
@@ -954,7 +990,7 @@ def build(tsv_path, ctx, axolotl_map=None):
                 # size class and yield no Fish Bits. (The raw keyword is still shown
                 # in the Technical section via keywords_of.)
                 "size": (None if c in ("junk", "gift") else size_of(r)),
-                "region": region_of(r),
+                "region": eff_region,
                 "image": image_for(nm),
                 "value": (alch["value"] if alch else None),
                 "fishBits": (None if c in ("junk", "gift") else FISHBITS_BY_SIZE.get(size_of(r))),
@@ -982,7 +1018,7 @@ def build(tsv_path, ctx, axolotl_map=None):
                     # Follows the monthly rotation (see TEMPLATE_OVERRIDES note).
                     o["month"] = "Every month"
                     o["followsMonthlyAxolotl"] = True
-                    o["catchChancePercent"] = GOLD_AXOLOTL_CHANCE
+                    o["catchChancePercent"] = ctx["gold_chance"]
                 # Fixed 25 Fish Bits on fillet (not in the export; see AXOLOTL_FISHBITS).
                 o["fishBits"] = AXOLOTL_FISHBITS
             if c == "junk":
@@ -999,15 +1035,20 @@ def build(tsv_path, ctx, axolotl_map=None):
                 tier = (o.get("edid") or "")[-2:]
                 o["bait"] = {"01": ["Basic"], "02": ["Improved"], "03": ["Superior"]}.get(tier, o["bait"])
             ov = TEMPLATE_OVERRIDES.get(nm)
-            if ov:
-                if ov.get("hole"): o["hole"] = ov["hole"]
-                if ov.get("region"): o["region"] = ov["region"]
-                if ov.get("description"): o["description"] = ov["description"]
+            if rule.get("hole"): o["hole"] = rule["hole"]
+            if rule.get("hole") and season:
+                reg = eff_region if eff_region in ("Skyline Valley", "Burning Springs") \
+                    else "the " + re.sub(r"^The ", "", eff_region)
+                o["description"] = ("Can only be caught at <b>%s</b> in %s, and only while <b>%s</b> is in "
+                                    "season. Once the season turns, the %s vanishes until next %s."
+                                    % (rule["hole"], reg, season, nm, season.lower()))
+            if ov and ov.get("description"):
+                o["description"] = ov["description"].replace("{gold_chance}", "%g" % ctx["gold_chance"])
             return o
 
         m = rec(cid)
         if m: bucket[cid].append(m)
-        if nm in SEASON_OF:
+        if rule.get("season"):
             m2 = rec("season")
             if m2: bucket["season"].append(m2)
 
@@ -1024,10 +1065,10 @@ def make_ctx(directory, pts=False):
     alch_main = read_rows(newest(directory, "ALCH_Export_", pts))
     # ALCH main vs effects share the prefix; the effects file ends in _Effects.
     alch_main = [r for r in alch_main if "ALCH_FormID" in r]
-    eff_path = None
-    for p in glob.glob(os.path.join(directory, "ALCH_Export_*Effects*.tsv")):
-        if pts == ("PTS" in os.path.basename(p)):
-            eff_path = p
+    # Newest by the date in the filename (it used to be whichever glob listed last,
+    # so an old export could blank the buffs on new dishes).
+    eff_path = tsv_source.newest("ALCH_Export_*_Effects.tsv",
+                                 channel="pts" if pts else "live", required=False)
     misc = read_rows(newest(directory, "MISC_Export_", pts))
     cmpo = read_rows(newest(directory, "CMPO_Export_", pts))
     cobj = read_rows(newest(directory, "COBJ_Export_", pts))
@@ -1037,7 +1078,10 @@ def make_ctx(directory, pts=False):
     recipes, cobj_out, cobj_comp = build_cobj_index(cobj)
     return {
         "alch": build_alch_index(alch_main),
-        "effects": build_alch_effects(read_rows(eff_path), glob_map),
+        "effects": build_alch_effects(read_rows(eff_path), glob_map,
+                                      load_mgef_descriptions("pts" if pts else "live")),
+        "rules": load_catch_rules(directory, pts),
+        "gold_chance": int(glob_map.get(GOLD_AXOLOTL_GLOB) or 0),
         "names": names,
         "cobj_out": cobj_out,
         "cobj_comp": cobj_comp,
@@ -1068,7 +1112,7 @@ def main():
         pts_ctx = make_ctx(pts_dir, pts=True)
         # PTS context may be sparse; fall back to live indices where empty.
         for k in ("alch", "effects", "names", "cobj_out", "cobj_comp", "chal",
-                  "rewards", "score_ch"):
+                  "rewards", "score_ch", "rules", "gold_chance"):
             if not pts_ctx.get(k): pts_ctx[k] = live_ctx[k]
         # PTS axolotl rotation from the PTS LVLI export; fall back to live if absent.
         pts_axo = load_axolotl_rotation(pts_dir, pts=True) or live_axo

@@ -119,6 +119,8 @@ TYPE_LABELS = {
     "corpse": "Corpse",
     # DF Score Challenges - Level N Terminal Locations (build_terminal_locations.py)
     "terminal": "Terminal",
+    # Numbered-stop pages: a spawn inside a building, drawn at its door.
+    "inside": "Inside (dot is the entrance)",
 }
 TYPE_COLOURS = {
     "direct": (255, 193, 7),            # amber
@@ -148,6 +150,7 @@ TYPE_COLOURS = {
     # no other type on a creature map uses cyan, and the shape carries it anyway.
     "corpse": (0, 209, 255),            # cyan, diamond shape
     "terminal": (255, 193, 7),          # amber, the fixed-spawn colour
+    "inside": (0, 209, 255),            # cyan, diamond shape
 }
 
 # Shape per source type, so the key never leans on colour alone (colour-blind
@@ -159,6 +162,7 @@ TYPE_SHAPES = {
     "ambush": "triangle",
     "queen": "star",
     "corpse": "diamond",
+    "inside": "diamond",
 }
 
 # Per-page legend names, where the general label reads wrong for that creature.
@@ -170,6 +174,7 @@ PAGE_TYPE_LABELS = {
                     "queen": "Scorchbeast Queen (Fissure Site Prime)",
                     "corpse": "Scorchbeast Corpse"},
     "nuka-cola-machines": {"machine": "Nuka-Cola Machine"},
+    "sugar-bombs": {"direct": "Fixed spawn"},
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
     "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
     "fossilised-scorched": {"static": "Petrified Corpse"},
@@ -512,6 +517,7 @@ def load_points(slug, source):
     geo = load_geo(geo_p)
 
     pts = []
+    stop_of = {r: s for s in data.get("stops") or [] for r in s["refs"]}
     for reg in doc_regions(data):
         for loc in reg.get("locations", []):
             # A DENSE page keeps only the spawn entries that carry authored photos —
@@ -549,6 +555,10 @@ def load_points(slug, source):
                     "label": sp.get("label", ""),
                     "source_type": sp.get("source_type") or _marker_type(loc),
                 })
+                # Pages with numbered stops (farming_location_pages.py): the dot carries
+                # the page's own number, not the map's A-Z one.
+                if ref.upper() in stop_of:
+                    pts[-1]["stop"] = stop_of[ref.upper()]
     # A doc can narrow what counts as a fixed spawn (Sugar Bombs: ["direct"] — NPC
     # inventories are not places to walk to). Same rule the page uses.
     fixed = data.get("fixed_sources")
@@ -651,6 +661,67 @@ def cluster_by_marker(pts, to_px):
     for i, r in enumerate(rows, 1):
         r["n"] = i
     return rows
+
+
+def cluster_by_stop(pts, to_px, conn, spaces):
+    """Pages with numbered stops: one dot per STOP, numbered as on the page. A stop
+    inside a building goes at the door nearest its fast travel point (cyan diamond),
+    so every number in the region is on the map. No door and no marker (expeditions)
+    means no dot; the interior map covers those."""
+    marks = {l: (x, y) for x, y, l in conn.execute(
+        "SELECT x, y, label FROM MapMarker WHERE spaceFormID=?", (APPALACHIA_SPACE,))}
+
+    def door(space, ft):
+        seen, todo, found = {space}, [space], []
+        while todo and not found:
+            nxt = []
+            for s in todo:
+                for sf, x, y in conn.execute(
+                        "SELECT spaceFormID, x, y FROM Position WHERE teleportsToFormID=?", (s,)):
+                    if sf == APPALACHIA_SPACE:
+                        found.append((x, y))
+                    elif sf not in seen:
+                        seen.add(sf)
+                        nxt.append(sf)
+            todo = nxt
+        m = marks.get(ft)
+        if not m:
+            return None
+        found.sort(key=lambda p: math.hypot(p[0] - m[0], p[1] - m[1]))
+        # A "door" far from the fast travel point is a quest teleport, not the entrance.
+        return found[0] if found and math.hypot(found[0][0] - m[0], found[0][1] - m[1]) < 10000 else m
+
+    groups = OrderedDict()
+    for p in sorted((p for p in pts if p.get("stop")), key=lambda p: p["stop"]["n"]):
+        groups.setdefault(p["stop"]["n"], []).append(p)
+    rows = []
+    for n, g in groups.items():
+        inside = g[0]["space"] != APPALACHIA_SPACE
+        if inside:
+            at = door(g[0]["space"], g[0]["stop"].get("ft") or "")
+            if not at:
+                continue
+            cx, cy = at
+        else:
+            cx = sum(p["x"] for p in g) / len(g)
+            cy = sum(p["y"] for p in g) / len(g)
+        px, py = to_px(cx, cy)
+        rows.append({"n": n, "region": g[0]["region"], "marker": g[0]["stop"].get("ft") or g[0]["marker"],
+                     "source_type": "inside" if inside else g[0]["source_type"], "count": len(g),
+                     "x": cx, "y": cy, "px": px, "py": py, "refs": [p["ref"] for p in g]})
+    # Stops one after the other behind the same door share one dot: "68-72".
+    out = []
+    for r in rows:
+        q = out[-1] if out else None
+        if (q and q["source_type"] == r["source_type"] == "inside"
+                and (q["x"], q["y"]) == (r["x"], r["y"]) and q["last"] == r["n"] - 1):
+            q["n"] = f"{str(q['n']).split('-')[0]}-{r['n']}"
+            q["count"] += r["count"]
+            q["refs"] += r["refs"]
+            q["last"] = r["n"]
+        else:
+            out.append(dict(r, last=r["n"]))
+    return out
 
 
 def legend_rows(rows):
@@ -785,7 +856,9 @@ def render_exterior(bg_path, rows, title, out_plain, out_numbered):
     numbered = plain.copy()
     dn = ImageDraw.Draw(numbered)
     f = _font(56)
-    place_labels(dn, rows, f)
+    # Numbered-stop pages keep each number tight against its own dot (the default gap
+    # pushes every number out a full label width, so 53 read as the number of dot 37).
+    place_labels(dn, rows, f, gap=DOT_D * 0.75 if any("last" in r for r in rows) else None)
     for r in rows:
         draw_outlined_text(dn, r["label_xy"], str(r["n"]), f, w=3)
     os.makedirs(os.path.dirname(out_numbered), exist_ok=True)
@@ -962,6 +1035,18 @@ def render_interiors(pts, spaces, out_dir, slug, item_name):
                 draw_dot(d, px, py, fill=type_colour(p.get("source_type", "")),
                          shape=type_shape(p.get("source_type", "")))
                 drawn += 1
+        # Numbered stops: one number per stop, beside its dots.
+        nums = OrderedDict()
+        for p in ipts:
+            if p.get("stop"):
+                nums.setdefault(p["stop"]["n"], []).append(to_px(p["x"], p["y"]))
+        if nums:
+            nrows = [{"n": n, "px": sum(q[0] for q in v) / len(v), "py": sum(q[1] for q in v) / len(v)}
+                     for n, v in nums.items()]
+            nf = _font(110)
+            place_labels(d, nrows, nf, gap=DOT_D * 0.9)
+            for r in nrows:
+                draw_outlined_text(d, r["label_xy"], str(r["n"]), nf, w=5)
         tally = defaultdict(int)
         for p in ipts:
             tally[p.get("source_type", "")] += 1
@@ -1016,7 +1101,8 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
 
     ext = [p for p in pts if p["space"] == APPALACHIA_SPACE]
     to_px = projector(spaces[APPALACHIA_SPACE])
-    rows = cluster_by_marker(ext, to_px)
+    rows = (cluster_by_stop(pts, to_px, conn, spaces) if any(p.get("stop") for p in pts)
+            else cluster_by_marker(ext, to_px))
 
     os.makedirs(out_root, exist_ok=True)
     _PAGE["slug"] = slug

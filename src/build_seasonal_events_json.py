@@ -529,115 +529,25 @@ def _attach_producer_output(tree):
     print("    Tagged {} Meat Cook items with producer output".format(tagged))
 
 
-# ---------------------------------------------------------------------------
-# Weapon / weapon-mod effects (Meat Cook)
-# ---------------------------------------------------------------------------
-# Verified against xEdit TSV data (June 2026 + Dec 2025 exports) and xEdit
-# screenshots for _PARENT_mod_melee_weapon_SpikesLarge.
-#
-# Exact values confirmed:
-#   - ENCH/MGEF magnitudes (fire 22/5s, bleed 7/11s & 13/11s, poison 5/12s)
-#   - CURV damage split (Poisoned_Split3: −40% phys / +36% poison)
-#   - WEAP DNAM (base damage, speed, weight, stagger, crit multiplier)
-#   - SpikesLarge parent properties from xEdit (DamageBonusMult 0.25,
-#     ArmorPenetration 22, Durability −0.125, Weight +0.30, Value +0.35)
-#
-# Confirmed from the June 2026 OMOD_Properties re-export:
-#   - Peppered (005528E4): DamageBonusMult ADD +0.25, STAT_DmgLimbs ADD +25
-#   - Salty (005528E5): DamageBonusMult ADD +0.25, ArmorPenetration ADD +25
-#   - Electrified parent Shock_High (001793A0): AttackDamage MUL+ADD -0.40,
-#     DamageTypeValues dtEnergy MUL+ADD +0.60
-#   - Saw-Bladed (008B3A21): bleed enchantment + keyword only - no AttackDamage
-#     penalty on the mod itself (generic Bleed parent 000B974A is NOT used here)
-#   - Rusted parent (Poisoned_Split3): CURV split -40% phys / +36% poison (above)
+def _attach_weapon_mod_effects(tree, tsv_dir=None):
+    """Tag the pool's weapon mod plans, and the weapons they fit, with their stats.
 
-_WEAPON_MOD_EFFECTS = {
-    # ── Tenderizer ───────────────────────────────────────────────────────────
-    # WEAP 00553295 · BaseDmg 40 · Speed 1.0 · Weight 20 · CritMult 3×
-    # Damage curve: CT_Player_Damage_Universal_Tier37 (Lv50 = 244)
-    "Recipe_Weapon_Melee_MeatTenderizer": [
-        "2-handed melee · 40 base damage · Speed 1.0 · Weight 20",
-        "Medium stagger · 3× crit multiplier",
-    ],
-    # OMOD 005528E4 · xEdit June 2026: DamageBonusMult ADD +0.25,
-    #   STAT_DmgLimbs (Limb Damage) ADD +25, Durability -0.15, Weight +0.15
-    "recipe_mod_melee_MeatTenderizer_Peppered": [
-        "+25% bonus damage · +25 limb damage",
-        "−15% durability · +15% weight",
-    ],
-    # OMOD 005528E5 · xEdit June 2026: DamageBonusMult ADD +0.25,
-    #   ArmorPenetration ADD +25 (enchModArmorPenetration), Durability -0.15, Weight +0.15
-    "recipe_mod_melee_MeatTenderizer_Salted": [
-        "+25% bonus damage · +25 armour penetration",
-        "−15% durability · +15% weight",
-    ],
-    # OMOD 005528E3 · ENCH ench_Tenderizer_Mod_Fire (00844909)
-    # MGEF FXFireHitVisuals · Magnitude 22 · Duration 5
-    "recipe_mod_melee_MeatTenderizer_Heated": [
-        "Adds 22 fire damage over 5 sec",
-    ],
-    # Weapon drop (WEAP 00553295)
-    "MeatTenderizer": [
-        "2-handed melee · 40 base damage · Speed 1.0 · Weight 20",
-        "Medium stagger · 3× crit multiplier",
-    ],
-    # ── Hog Splitter ─────────────────────────────────────────────────────────
-    # WEAP 008B4129 · BaseDmg 25 · Speed 1.0 · Weight 10 · CritMult 4×
-    # Damage curve: CT_Player_Damage_Universal_Tier37 (same as Tenderizer)
-    # ENCH EnchWeapModBleed_HogSplitter · Bleed Mag 7 · Dur 11
-    # OnHit: Dismember only
-    "Recipe_Weapon_Melee_HogSplitter": [
-        "2-handed melee · 25 base damage · Speed 1.0 · Weight 10",
-        "Medium stagger · 4× crit multiplier",
-        "Built-in bleed: 7 damage over 11 sec",
-        "Can dismember targets",
-    ],
-    # OMOD 008B3A22 · Parent: _PARENT_mod_melee_weapon_Shock_High (001793A0)
-    # xEdit June 2026: AttackDamage MUL+ADD -0.40, DamageTypeValues dtEnergy
-    #   MUL+ADD +0.60, Durability -0.05 · ENCH EnchWeapModShock_FXOnly
-    "Recipe_Mod_Melee_HogSplitter_Electrified": [
-        "Splits base damage: −40% physical, +60% energy",
-    ],
-    # OMOD 008B3A23 · ENCH ench_Hogsplitter_Poison (008B3A2B)
-    # MGEF dtPoisonEffectChanceAlways · Magnitude 5 · Duration 12
-    # Parent: _PARENT_mod_WEAPON_GENERIC_Poisoned_Split3
-    # CURV: primary −40%, secondary (poison) +36%
-    "Recipe_Mod_Melee_HogSplitter_PoisonedRusted": [
-        "Adds 5 poison damage over 12 sec",
-        "Splits base damage: −40% physical, +36% poison",
-    ],
-    # OMOD 008B3A21 · ENCH EnchWeapModBleed_HogSplitter_AddBleed (008DA59E)
-    # MGEF modWeapSecondaryBleedEffect · Magnitude 13 · Duration 11
-    "Recipe_Mod_Melee_HogSplitter_Sawbladed": [
-        "Adds 13 bleed damage over 11 sec",
-    ],
-    # OMOD 008B3A1F · Parent: _PARENT_mod_melee_weapon_SpikesLarge
-    # From xEdit: DamageBonusMult ADD 0.25, ArmorPenetration ADD 22,
-    #             Durability MUL+ADD −0.125, Weight MUL+ADD +0.30,
-    #             Value MUL+ADD +0.35, enchModArmorPenetration
-    "Recipe_Mod_Melee_HogSplitter_Spiked": [
-        "+25% bonus damage · +22 armour penetration",
-        "−12.5% durability · +30% weight",
-    ],
-}
-
-
-def _attach_weapon_mod_effects(tree):
-    """Tag weapon and weapon-mod plan items with their gameplay effects.
-
-    Scoped to the Meat Cook unique pool — called after _attach_food_buffs.
-    Effects were extracted from ENCH / MGEF / WEAP TSV data; OMOD property
-    entries aren't available in the xEdit export so values are hard-coded.
+    All read from the game files at level 50 by src/weapon_stat_lines.py (24 Dec
+    2026). A new mod plan in the pool gets its lines with no code change.
     """
+    import weapon_stat_lines
+    sl = weapon_stat_lines.StatLines(tsv_dir or (_REPO_ROOT / "tsv"))
+    items = [it for node in tree for it in node.get("items", [])]
+    lines = sl.for_pool([(it.get("edid") or "").strip() for it in items])
     tagged = 0
-    for node in tree:
-        for item in node.get("items", []):
-            edid = (item.get("edid") or "").strip()
-            effects = _WEAPON_MOD_EFFECTS.get(edid)
-            if effects:
-                item["weaponModEffects"] = list(effects)
-                tagged += 1
+    for it in items:
+        effects = lines.get((it.get("edid") or "").strip())
+        if effects:
+            it["weaponModEffects"] = list(effects)
+            tagged += 1
     print("    Tagged {} items with weapon mod effects".format(tagged))
+    if sl.unread:
+        print("    weapon mod properties with no wording yet: {}".format(", ".join(sorted(sl.unread))))
 
 
 # ---------------------------------------------------------------------------

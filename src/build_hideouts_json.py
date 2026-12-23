@@ -42,6 +42,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import tsv_source
+import build_cobj_recipes_json as cobj_recipes   # shared FVPA + curve-table reader
 from rng76 import Rng76Data, prettify_lvli_label, parse_randompercent_multiplier
 
 csv.field_size_limit(10 ** 9)
@@ -425,15 +426,15 @@ def main():
                              "gives": [E.name(t) for t in targets], "parents": parents})
     misc = {r.get("EDID"): r.get("FULL") for r in rows("MISC_Export_*.tsv", exclude=("Refs",)) if r.get("FULL")}
     recipes = []
+    curves = cobj_recipes.load_curve_tables(os.path.join(REPO, "data", "curvetables", "json"))
     for r in rows("COBJ_Export_*.tsv"):
         if (r.get("COBJ_EDID") or "").startswith("HIDE_co_Lead_"):
             comps = []
-            for part in (r.get("FVPA") or "").split("|"):
-                bits = part.split(":")
-                if len(bits) >= 2 and bits[0]:
-                    nm = ({"Caps001": "Caps"}.get(bits[0]) or (leads.get(bits[0]) or {}).get("FULL")
-                          or misc.get(bits[0]) or E.name("", bits[0]) or bits[0])
-                    comps.append({"name": nm, "qty": int(float(bits[1] or 0))})
+            # parse_fvpa gives the real quantity (curve Y), not the raw FVPA number.
+            for ed, qty in cobj_recipes.parse_fvpa(r.get("FVPA"), curves).items():
+                nm = ({"Caps001": "Caps"}.get(ed) or (leads.get(ed) or {}).get("FULL")
+                      or misc.get(ed) or E.name("", ed) or ed)
+                comps.append({"name": nm, "qty": qty})
             recipes.append({"makes": r.get("CNAM_FULL"), "workbench": "Tinker's Workbench" if "Tinkers" in (r.get("BNAM_EDID") or "") else r.get("BNAM_EDID"),
                             "components": comps})
     recipes.sort(key=lambda r: DIFF_ORDER.index(next((k for k, v in lead_by_diff.items() if v["name"] == r["makes"]), "Marked")))

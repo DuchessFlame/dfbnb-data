@@ -1003,6 +1003,17 @@ def build_bobbleheads(alch_path, glob_rows):
     return groups, bobbleheads_cut
 
 
+# Plushies whose EditorID looks live but that never came out (EDID -> why).
+# Left off the Plushies checklist and listed on Data Mining > Cut Content.
+# To bring one back, delete its line.
+# Both (Duchess, 24 Dec 2026): never on the Season 23 scoreboard, in no C.A.M.P.
+# build list, no storefront art, and the model is still the Mothman plushie.
+_CONFIRMED_CUT_PLUSHIES = {
+    "SCORE_S23_Plushie_ArmorDeathclaw_Misc": "Never released",   # Armored Deathclaw Plushie, 0085865B
+    "SCORE_S23_Plushie_RustPlush_Misc": "Never released",        # Rust King Plushie, 00858E01
+}
+
+
 def build_plushies(kywd_refs_rows, misc_rows, seasons, gmrw_pq_map):
     """
     Build plushies list from KYWD_Refs TSV + MISC rows.
@@ -1055,7 +1066,7 @@ def build_plushies(kywd_refs_rows, misc_rows, seasons, gmrw_pq_map):
         edid = misc_data['edid']
         full = misc_data['full']
 
-        is_cut = starts_cut(edid)
+        is_cut = starts_cut(edid) or edid in _CONFIRMED_CUT_PLUSHIES
 
         # Determine how to obtain
         how = None
@@ -1113,6 +1124,10 @@ def build_plushies(kywd_refs_rows, misc_rows, seasons, gmrw_pq_map):
             "source": source,
             "isCut": is_cut
         }
+        if edid in _CONFIRMED_CUT_PLUSHIES:
+            item["how"] = "Cut content \u2013 not obtainable."
+            item["source"] = "cut"
+            item["why"] = _CONFIRMED_CUT_PLUSHIES[edid]
 
         if is_cut:
             plushies_cut.append(item)
@@ -2277,7 +2292,9 @@ def main():
     plushies_data = {
         "generatedAt": generated_at,
         "type": "plushies",
-        "items": plushies
+        "items": plushies,
+        # Only the confirmed ones: the zzz records are old copies of live plushies.
+        "cutContent": [p for p in plushies_cut if p["edid"] in _CONFIRMED_CUT_PLUSHIES]
     }
     plushies_file = outdir / "collectables_plushies.json"
     with open(plushies_file, 'w', encoding='utf-8') as f:

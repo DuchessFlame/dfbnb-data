@@ -30,11 +30,13 @@ import sys
 import glob
 from datetime import datetime, timezone
 import tsv_source          # one resolver for every export selection
+import build_cobj_recipes_json as cobj_recipes   # shared FVPA + curve-table reader
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 TSV_DIR = os.path.join(SCRIPT_DIR, "..", "tsv")
 DIST_DIR = os.path.join(SCRIPT_DIR, "..", "dist")
 DIST_FILE = os.path.join(DIST_DIR, "seasonal_fish_guide.json")
+CURVE_DIR = os.path.join(SCRIPT_DIR, "..", "data", "curvetables", "json")
 
 # Lifetime-challenge rewards (Atoms / Score) are NOT carried in the CHAL export
 # (ENAM is empty on every lifetime challenge) and the seasonal fishing challenges
@@ -362,6 +364,7 @@ def parse_cobj(cobj_rows):
                     keyed by output (that would collapse duplicates).
     """
     idx = header_index(cobj_rows)
+    curves = cobj_recipes.load_curve_tables(CURVE_DIR)
     by_output = {}
     filet_from = {}
     for row in cobj_rows[1:]:
@@ -378,15 +381,18 @@ def parse_cobj(cobj_rows):
             continue
 
         ingredients = []
-        for part in cell(row, idx.get("FVPA")).split("|"):
+        # FVPA is EDID:number:curve. With a curve, the number is only the
+        # curve's X; the real in-game quantity is its Y (Wood 3 -> 1).
+        fvpa = cell(row, idx.get("FVPA"))
+        for part in fvpa.split("|"):
             seg = part.split(":")
-            if len(seg) >= 2 and seg[0]:
-                try:
-                    qty = int(seg[1])
-                except ValueError:
-                    qty = 1
-                ingredients.append({"item": pretty_ingredient(seg[0]),
-                                    "edid": seg[0], "qty": qty})
+            if len(seg) >= 3 and seg[2].strip() and not any(
+                    c in curves for c in cobj_recipes._curv_edid_to_stems(seg[2].strip())):
+                raise RuntimeError("Curve table " + seg[2] + " (" + edid
+                                   + ") not found in data/curvetables/json")
+        for ing_edid, qty in cobj_recipes.parse_fvpa(fvpa, curves).items():
+            ingredients.append({"item": pretty_ingredient(ing_edid),
+                                "edid": ing_edid, "qty": qty})
         by_output[out_edid] = {
             "recipeEdid": edid,
             "name": cell(row, idx.get("CNAM_FULL")),

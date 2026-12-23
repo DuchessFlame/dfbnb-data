@@ -315,10 +315,12 @@ class Resolver:
         self.plan2omods = collections.defaultdict(list)   # plan EDID -> [OMOD EDID]
         self.families = {}   # tuple(segments) -> display name
         self.sources = []
+        self.kw_family = {}       # ma_ keyword only a custom mod adds -> weapon FormIDs
 
         self._load_weap()
         self._load_omod()
         self._load_cobj()
+        self._load_added_keywords()
         self._seed_families(items)
         self._order = sorted(self.families, key=len, reverse=True)
         self.also_for = {}        # row id -> extra group names (multi-weapon skins)
@@ -376,6 +378,33 @@ class Resolver:
                 "ap": (r.get("AttachPoint_EDID") or "").strip(),
                 "mnam": (r.get("MNAM_TargetKWDs") or "").strip(),
             }
+
+    def _load_added_keywords(self):
+        """ma_ keywords a weapon only gets from a custom mod in one of its presets.
+
+        The V63-Z Custom is the V63 Zweihaender (WEAP Stormcutter) with
+        mod_custom_StormSlasher fitted, and that mod adds ma_StormSlasher. Its six
+        mods target ma_StormSlasher, which sits on no WEAP record, so each became a
+        weapon of its own on the page (Duchess, 24 Dec 2026). Chain:
+        keyword <- OMOD _Properties ADD <- WEAP _ObjectTemplate include -> weapon."""
+        try:
+            props = newest("OMOD_Export_*_Properties.tsv")
+            combos = newest("WEAP_Export_*_ObjectTemplate.tsv")
+        except RuntimeError:
+            return
+        adds = collections.defaultdict(set)
+        for r in read_tsv(props):
+            if r.get("PropertyName") == "Keywords" and r.get("FunctionType") == "ADD":
+                m = re.match(r"(ma_[A-Za-z0-9_]+)", r.get("Value1") or "")
+                if m and m.group(1) not in self.kw2weap and not GENERIC_KW.search(m.group(1)) \
+                        and not BAD_EDID.search(r.get("OMOD_EDID") or ""):
+                    adds[(r.get("OMOD_FormID") or "").strip()].add(m.group(1))
+        for r in read_tsv(combos):
+            m = re.search(r"\[OMOD:([0-9A-F]{8})\]", r.get("Include_Mod") or "")
+            if not m or m.group(1) not in adds or BAD_EDID.search(r.get("WEAP_EDID") or ""):
+                continue
+            for kw in adds[m.group(1)]:
+                self.kw_family.setdefault(kw, set()).add((r.get("WEAP_FormID") or "").strip())
 
     def _load_cobj(self):
         path = newest("COBJ_Export_*.tsv")
@@ -523,6 +552,11 @@ class Resolver:
                     key = tuple(segs(kw[3:]))
                     if key in self.families:
                         family = key
+                        break
+                    fams = {self.find(self.weap[w]["edid"]) for w in self.kw_family.get(kw, ())
+                            if w in self.weap} - {None}
+                    if len(fams) == 1:          # never guess between two weapons
+                        family = fams.pop()
                         break
         if not family and item.get("shop_skin"):
             # The store name usually says the weapon: "Veinsplitter Paint
