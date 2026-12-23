@@ -477,6 +477,29 @@ KW_TO_GROUPS = _CFG["kw_to_groups"]
 EXCLUDED = set(_CFG["excluded"])
 STATUS_OVERRIDES = _CFG.get("status_overrides", {})
 
+
+def _load_atom_shop_sales():
+    """{item name, lowercased: last date seen in the Atom Shop}, from Brewmaster's
+    entitlement list. Missing file = no evidence, so the hand rows stand."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data",
+                        "brewmaster_entitlements.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rows = json.load(fh).get("items") or []
+    except (OSError, ValueError):
+        return {}
+    return {r["name"].strip().lower(): r["last_shop"]
+            for r in rows if r.get("name") and r.get("last_shop")}
+
+
+ATOM_SHOP_SALES = _load_atom_shop_sales()
+
+
+def sold_in_atom_shop(name):
+    """Date the item was last on sale, or "". "Unreleased" means no source, so a sale
+    beats a hand-typed unreleased row (Duchess, 23 Dec 2026)."""
+    return ATOM_SHOP_SALES.get((name or "").strip().lower(), "")
+
 # FURN EDID -> a wp-content URL for art the site already hosts elsewhere (Atom
 # Shop request tiles, season_images/season-N, event galleries). Used verbatim,
 # so nothing has to be re-uploaded into IMG_BASE. Lookup is case-insensitive;
@@ -1227,6 +1250,10 @@ for fid in sorted(discovered):
 
     how = spec.get("how") or auto_how(fid, furn_edid, entm, premium, season)
     status = STATUS_OVERRIDES.get(fid, "")
+    if status == "unreleased" and sold_in_atom_shop(display):
+        print(f"  [status] {display}: on sale {sold_in_atom_shop(display)} - "
+              "'unreleased' ignored, remove the row from data/camp/buff_stations.json")
+        status, how = "", ATX_HOW
     # Merged gold-vendor route: scoreboard line first, then the gold bullion
     # line (vendor, reputation rank, cost).
     if fid in GOLD_HOW:

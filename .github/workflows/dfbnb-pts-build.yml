@@ -531,12 +531,6 @@ jobs:
       - name: Build Weapon Spin Wheel JSON (PTS)
         run: python src/build_spin_wheel_json.py --pts
 
-      - name: Build Weapon Keyword Index JSON (PTS)
-        # Shares its weapon filter with the spin wheel builder above, so it
-        # runs straight after it — the two must never disagree about what
-        # counts as a player weapon.
-        run: python src/build_weapon_keywords_json.py --pts
-
       - name: Build Costume Keyword Index JSON (PTS)
         # /df/score-challenges/costume-keyword-index/ — every wearable carrying
         # ClothingTypeCostume and the challenges that ask for it. Uses the
@@ -548,12 +542,6 @@ jobs:
         # carrying MealTypePackaged or MealTypeDogfood and the challenges that
         # ask for Pre-war Food. Sibling of the costume index.
         run: python src/build_prewar_food_keywords_json.py --pts
-
-      - name: Build Challenge Keyword Finder JSON (PTS)
-        # /df/score-challenges/challenge-keyword-finder/ — Daily / Weekly
-        # challenge -> what counts toward it, in plain names, plus guide links.
-        # Reads dist/challenges/challenges.json (Build Challenges JSON, above).
-        run: python src/build_challenge_keywords_json.py --pts
 
       # --- ARMOUR DATA ---
       - name: Build Armour Data JSON
@@ -1292,6 +1280,20 @@ jobs:
           python src/build_world_pet_types_json.py \
             --tsv-dir tsv \
             --out-dir dist
+
+      # The next two run here, not beside the spin wheel, because dist/ starts empty in
+      # this build: they read unique_weapons_armour.json and world_pet_types.json (23 Dec 2026).
+      - name: Build Weapon Keyword Index JSON (PTS)
+        # Shares its weapon filter with the spin wheel builder above, so it
+        # runs straight after it — the two must never disagree about what
+        # counts as a player weapon.
+        run: python src/build_weapon_keywords_json.py --pts
+
+      - name: Build Challenge Keyword Finder JSON (PTS)
+        # /df/score-challenges/challenge-keyword-finder/ — Daily / Weekly
+        # challenge -> what counts toward it, in plain names, plus guide links.
+        # Reads dist/challenges/challenges.json (Build Challenges JSON, above).
+        run: python src/build_challenge_keywords_json.py --pts
 
       # --- WORLD PET LEVELING REWARDS (World Pets - Leveling Rewards checklist) ---
       # Outputs dist/world_pet_rewards.json for df-bnb-world-pet-rewards.js.

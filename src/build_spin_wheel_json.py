@@ -111,8 +111,18 @@ _WEAPON_TYPE_RULES = [
     ("WeaponTypeMeleeGeneral",  "Melee"),
 ]
 
+# Enemy copies of weapons and creature attacks: the game marks them "cr" anywhere in the
+# EDID (crMinigun, HIDE_crWeapBloatfly_Toxic = "Larva Spit", Bounty_crLaserGun = "Laser").
+# Taken off the wheel and the Weapon Keyword Index 23 Dec 2026 (Duchess). The three
+# Drifter weapons stay: Tempest, Splinter and Chaos Engine are uniques players get from
+# Hideouts, and these records are the only ones that carry their names. cr_alienprobe
+# (The Invader, a player unique) is lower case after "cr_", so it is not matched.
+_WEAP_ENEMY_EDID = re.compile(
+    r"(?:^|_)cr(?!Drifter(?:10mmSMG|M79|AssaultronBlade)$)[A-Z]"
+    r"|^cr_E01C_|_BotWeap")
+
 _WEAP_SKIP_EDID = [
-    re.compile(r"^cr[A-Z]"), re.compile(r"NONPLAYABLE", re.I),
+    _WEAP_ENEMY_EDID, re.compile(r"NONPLAYABLE", re.I),
     # Turrets are NPC/CAMP objects, never player-held. Match anywhere in the
     # EDID -- anchoring to ^ missed DLC04_TurretMountedLaserGunSpaceBlue, which
     # leaked "Turret Laser Gun" into the wheel.

@@ -104,7 +104,7 @@ def render_job(family, slug):
     if family == "meat":
         return None
     if family == "farming_spawns":
-        if (slug.startswith(("npc-", "cryptid-", "nuka-", "insect-")) and not slug.endswith("-candy")):
+        if (slug.startswith(("npc-", "cryptid-", "nuka-", "insect-", "level-")) and not slug.endswith("-candy")):
             return None
         if slug.startswith("meat-"):
             return ("meat", slug[len("meat-"):])
@@ -211,7 +211,8 @@ def main():
                 print(f"  !! {path}: {e}", file=sys.stderr)
                 continue
 
-            if family == "farming_spawns" and (slug.startswith(("npc-", "cryptid-", "nuka-", "insect-")) and not slug.endswith("-candy")):
+            # level-<N>-terminals: finish_terminal_maps.py owns their map keys.
+            if family == "farming_spawns" and (slug.startswith(("npc-", "cryptid-", "nuka-", "insect-", "level-")) and not slug.endswith("-candy")):
                 continue
             # Multi-item pages with one map set per item (Pre-War Food) carry their
             # own map_base / full_map per item in fixed_items[] — a page-level
@@ -223,7 +224,10 @@ def main():
             # pre-war-food folder, and Rule 1 would latch onto that path).
             if doc.get("own_map_renderer"):
                 continue
-            if family == "farming_spawns" and slug.startswith("plant-") and slug not in overrides:
+            # A page can name its own server folder (Thistle's is "thistles").
+            if family == "farming_spawns" and doc.get("server_folder"):
+                base = f"{ebuild.UPLOADS}farming-plants/{doc['server_folder']}/"
+            elif family == "farming_spawns" and slug.startswith("plant-") and slug not in overrides:
                 base = f"{ebuild.UPLOADS}farming-plants/{slug[len('plant-'):]}/"
             elif family == "farming_spawns" and slug.startswith("meat-") and slug not in overrides:
                 # Meat location guides live in the creature's farming-meat folder,

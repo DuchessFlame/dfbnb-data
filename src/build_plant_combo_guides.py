@@ -754,14 +754,86 @@ def _pct(p):
     return f"{round(p * 100, 1):g}%"
 
 
+LOOSE_DIR = os.path.join(REPO, "data", "plant_loose_spawns")
+
+
+def loose_spots(key, ex, fid, ctx):
+    """The item lying loose in the world, not on a plant (extras `loose`): every spot
+    of the placed lists that can only ever give this item (Cranberries: bowls, fridges
+    and the boat at Mac's Farm). -> (spots, chance). Needs the Mappalachia database;
+    without it the committed cache in data/plant_loose_spawns/ is used."""
+    if not ex.get("loose"):
+        return [], 1.0
+    path = os.path.join(LOOSE_DIR, key + ".json")
+    lids = [i.upper() for i in ex["loose"]["lists"]]
+    from spawns_configs import plants as P
+    if os.path.exists(P.MAPPALACHIA_DB):
+        import sqlite3
+        from spawns_engine.geo import Geo
+        geo = Geo(P.MAPPALACHIA_DB)
+        con = sqlite3.connect(f"file:{P.MAPPALACHIA_DB}?mode=ro&immutable=1", uri=True)
+        cache = {}
+        for lid in lids:
+            for inst, space, x, y in con.execute(
+                    "SELECT instanceFormID, spaceFormID, x, y FROM Position WHERE referenceFormID = ? "
+                    "ORDER BY instanceFormID", (int(lid, 16),)):
+                region, marker, _ = geo.resolve(space, x, y)
+                cache[f"{key}:{inst}"] = {"page": key, "base": int(lid, 16), "space": space,
+                                          "x": round(x, 1), "y": round(y, 1), "region": region,
+                                          "marker": marker, "source_type": "direct"}
+        con.close()
+        os.makedirs(LOOSE_DIR, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(cache, fh, ensure_ascii=False, indent=0)
+    if not os.path.exists(path):
+        print(f"::warning::[wild] {key}: no loose spot cache")
+        return [], 1.0
+    with open(path, encoding="utf-8") as fh:
+        cache = json.load(fh)
+    spots = [dict(v, ref=f"{int(k.rsplit(':', 1)[1]):06X}") for k, v in cache.items()]
+    return spots, ctx["rates"].appearance([lids[0]], {fid})
+
+
+def add_loose(regions, spots, keep):
+    by = {r["region"]: r for r in regions}
+    for s in spots:
+        reg = by.get(s["region"])
+        if reg is None:
+            print(f"::warning::[wild] loose spot {s['ref']} has no region")
+            continue
+        loc = next((l for l in reg["locations"] if l["marker"] == s["marker"]), None)
+        if loc is None:
+            loc = collections.OrderedDict([
+                ("marker", s["marker"]), ("count", 0), ("sources", {}), ("image_top", ""),
+                ("directions", ""), ("image_bottom", ""), ("refs", []),
+                ("coords", [s["x"], s["y"]]), ("breakdown", []), ("spawns", [])])
+            reg["locations"].append(loc)
+        k = keep.get(s["ref"]) or {}
+        loc["spawns"].append(collections.OrderedDict([
+            ("label", ""), ("ref", s["ref"]), ("source_type", "direct"),
+            ("coords", [s["x"], s["y"]]), ("image_top", k.get("image_top", "")),
+            ("directions", k.get("directions", "")), ("image_bottom", k.get("image_bottom", ""))]))
+        loc["refs"].append(s["ref"])
+        loc["count"] += 1
+
+
 def shape_wild(regions, ex, key, name, chances, swap, base_of):
     """Marker names, walking order, per-spot chances, directions and photos."""
     from spawns_engine import route_order
-    pics = PLANT_MAPS + key + "/"
+    pics = PLANT_MAPS + (ex.get("server_folder") or key) + "/"
+    loose_name = (ex.get("loose") or {}).get("label") or name
     by = {r["region"]: r for r in regions}
     for mv in ex.get("merge") or []:
         src = next((l for l in by[mv["from"][0]]["locations"] if l["marker"] == mv["from"][1]), None)
         dst = next((l for l in by[mv["to"][0]]["locations"] if l["marker"] == mv["to"][1]), None)
+        if src and dst and mv.get("refs"):        # only some of the spots move
+            take = set(mv["refs"])
+            for side, keep_it in ((dst, True), (src, False)):
+                side["spawns"] = ([s for s in src["spawns"] if s["ref"] in take] if keep_it else []) \
+                    + [s for s in side["spawns"] if keep_it or s["ref"] not in take]
+                side["refs"] = [s["ref"] for s in side["spawns"]]
+                side["count"] = len(side["spawns"])
+            continue
         if not src or not dst:
             print(f"::warning::[wild] {key}: can't merge {mv['from']} into {mv['to']}")
             continue
@@ -790,28 +862,35 @@ def shape_wild(regions, ex, key, name, chances, swap, base_of):
             loc["spawns"].sort(key=lambda s: (room_rank.get(room_of.get(s["ref"]), 99), order.get(s["ref"], 999)))
             loc["refs"] = [s["ref"] for s in loc["spawns"]] or loc["refs"]
             loc["count"] = len(loc["refs"])
-            loc["sources"] = {"static": loc["count"]}
+            n_loose = sum(1 for s in loc["spawns"] if s.get("source_type") == "direct")
+            loc["sources"] = {k: v for k, v in (("static", loc["count"] - n_loose), ("direct", n_loose)) if v}
             if t.get("map"):
                 loc["image_top"] = pics + t["map"]
             if t.get("getting_there"):
                 loc["directions"] = t["getting_there"]
             rates = collections.OrderedDict()
             authored, seen_num = t.get("spawns") or {}, {}
-            for i, s in enumerate(loc["spawns"], 1):
+            kind_n = collections.Counter(s.get("source_type") for s in loc["spawns"])
+            kind_i = collections.Counter()
+            for s in loc["spawns"]:
+                kind = s.get("source_type")
+                nm = loose_name if kind == "direct" else name
+                kind_i[kind] += 1
+                i = kind_i[kind]
                 seen_num[s["ref"]] = i
                 p = chances.get(base_of.get(s["ref"]), 1.0)
                 if swap and p < 1 and loc["marker"].startswith("Vault 94"):
                     p *= 1 - swap[0]
                 total += 1
                 sure += p >= 1
-                rates.setdefault((room_of.get(s["ref"]), p), []).append(s)
+                rates.setdefault((nm, kind, room_of.get(s["ref"]), p), []).append(s)
                 tally[room_of.get(s["ref"])] += 1
                 bits = [s.get("note") or "", room_of.get(s["ref"]) or "",
                         f"{_pct(p)} chance to be there" if p < 1 else ""]
                 s["note"] = ", ".join(b for b in bits if b)
                 if not s["note"]:
                     s.pop("note")
-                s["label"] = f"{name} #{i}" if loc["count"] > 1 else name
+                s["label"] = f"{nm} #{i}" if kind_n[kind] > 1 else nm
                 a = authored.get(s["ref"]) or {}
                 if a.get("directions"):
                     s["directions"] = a["directions"]
@@ -826,12 +905,14 @@ def shape_wild(regions, ex, key, name, chances, swap, base_of):
                 if len(mem) > 1:
                     nums = sorted(seen_num[s["ref"]] for s in mem)
                     head = next((s for s in mem if s["ref"] in authored), mem[0])
-                    head["label"] = f"{name} #{nums[0]} {'and' if len(nums) == 2 else 'to'} #{nums[-1]}"
+                    nm = loose_name if head.get("source_type") == "direct" else name
+                    head["label"] = f"{nm} #{nums[0]} {'and' if len(nums) == 2 else 'to'} #{nums[-1]}"
                     head["refs"] = [s["ref"] for s in mem]
                     loc["spawns"] = [s for s in loc["spawns"] if s is head or s not in mem]
-            loc["breakdown"] = [dict({"label": name + (f" ({rm})" if rm else ""), "count": len(v),
-                                      "source_type": "static"}, **({"rate_display": _pct(p)} if p < 1 else {}))
-                                for (rm, p), v in rates.items()]
+            loc["breakdown"] = [dict({"label": nm + (f" ({rm})" if rm else ""), "count": len(v),
+                                      "source_type": kind or "static"},
+                                     **({"rate_display": _pct(p)} if p < 1 else {}))
+                                for (nm, kind, rm, p), v in rates.items()]
     for where in text:
         if where not in used:
             print(f"::warning::[wild] {key}: no marker called {where} any more")
@@ -841,6 +922,11 @@ def shape_wild(regions, ex, key, name, chances, swap, base_of):
                   for rm in ex["rooms"]]
         if tally[None]:
             counts.append({"count": tally[None], "label": "in other rooms"})
+    elif ex.get("loose"):
+        n_loose = sum(l["sources"].get("direct", 0) for r in regions for l in r["locations"])
+        lo = chances.get(int(ex["loose"]["lists"][0], 16), 1.0)
+        counts = [{"count": total - n_loose, "label": ex["loose"]["plants_label"]},
+                  {"count": n_loose, "label": f"{loose_name}, each with a {_pct(lo)} chance to be there"}]
     elif sure < total:
         lo = min(p for p in chances.values())
         counts = [{"count": sure, "label": "always there"},
@@ -957,6 +1043,8 @@ def build_wild(key, ex, ctx):
 
     spot = ex.get("spot_label") or pd["name"]
     note = f"{name} comes from picking {spot}s." if spot != name and not spot.startswith(name) else None
+    if "spawn_note" in ex:                        # "" = the normal pick-up history line
+        note = ex["spawn_note"] or None
     item = item_doc({"form_id": fid, "name": name, "sig": sig}, ctx, note)
     ft = item["farming_tips"]
     if ex.get("tips"):
@@ -969,7 +1057,13 @@ def build_wild(key, ex, ctx):
 
     chances, swap = spot_chances(pd, ctx)
     regions = merge_regions([pd], keep, keep_markers, spot)
-    regions, counts = shape_wild(regions, ex, key, spot, chances, swap, _placed_bases(key))
+    base_of = _placed_bases(key)
+    loose, loose_p = loose_spots(key, ex, fid, ctx)
+    if loose:
+        add_loose(regions, loose, keep)
+        base_of.update((s["ref"], s["base"]) for s in loose)
+        chances.update((int(i, 16), loose_p) for i in ex["loose"]["lists"])
+    regions, counts = shape_wild(regions, ex, key, spot, chances, swap, base_of)
     notes = list(ex.get("fixed_note") or [])
     if swap and any(l["marker"].startswith("Vault 94") for r in regions for l in r["locations"]):
         notes.append(f"Inside Vault 94, each spot has a {_pct(swap[0])} chance to grow the nuked version "
@@ -983,7 +1077,10 @@ def build_wild(key, ex, ctx):
     doc.update(item)
     doc["page_title"] = pd.get("page_title") or f"{pd['name']} Location Guide"
     doc["blurb"] = ex.get("blurb") or pd.get("blurb") or ""
-    doc["map_base"] = PLANT_MAPS + key + "/"
+    # server_folder: only when the folder on the server isn't the slug (Thistle).
+    if ex.get("server_folder"):
+        doc["server_folder"] = ex["server_folder"]
+    doc["map_base"] = PLANT_MAPS + (ex.get("server_folder") or key) + "/"
     doc["map_ext"] = ".jpg"
     if _grows_outdoors(key):                       # indoor-only plants have no 4K world map
         doc["full_map"] = doc["map_base"] + key + ".jpg"
@@ -998,8 +1095,16 @@ def build_wild(key, ex, ctx):
     doc["regions"] = regions
     doc["chance_spawns"] = merge_chance([pd])
     if ex.get("gallery"):
-        doc["gallery"] = [{"url": doc["map_base"] + g["file"], "caption": g["caption"],
-                           "credit": g["credit"]} for g in ex["gallery"]]
+        doc["gallery"] = [dict({"url": doc["map_base"] + g["file"], "caption": g["caption"],
+                                "credit": g["credit"]}, **({"fit": g["fit"]} if g.get("fit") else {}))
+                          for g in ex["gallery"]]
+    if ex.get("server_folder"):                   # photos kept from the old plant doc
+        old, new = PLANT_MAPS + key + "/", doc["map_base"]
+        for loc in (l for r in regions for l in r["locations"]):
+            for o in [loc] + loc["spawns"]:
+                for f in ("image_top", "image_bottom"):
+                    if str(o.get(f) or "").startswith(old):
+                        o[f] = new + o[f][len(old):]
     os.makedirs(ctx["out_dir"], exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)

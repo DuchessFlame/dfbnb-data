@@ -5,11 +5,11 @@ build_challenge_keywords_json.py
 Builds the Challenge Keyword Finder for
 /df/score-challenges/challenge-keyword-finder/ (Duchess, 17 Nov 2026).
 
-Pick Daily or Weekly, pick a challenge, and the page lists what counts toward
+Pick a challenge type, pick a challenge, and the page lists what counts toward
 it in plain words — the in-game names, A-Z, no EDIDs / keywords / FormIDs.
 
 Where the names come from (game data only, never typed by hand):
-  - dist/challenges/challenges.json   the Daily + Weekly challenge list, the
+  - dist/challenges/challenges.json   the challenge list for every type in TYPES, the
                                       required count (GLOB-resolved), Epic /
                                       cut flags, the raw CHAL conditions and the
                                       site's existing guide matches (guides[]).
@@ -60,6 +60,9 @@ if HERE not in sys.path:
 import build_spin_wheel_json as spin  # noqa: E402  (shared is_cut() -- one cut rule site-wide)
 import tsv_source                     # noqa: E402
 import plan_sources                   # noqa: E402  (THE site-wide cut test: is_cut_content)
+import build_weapon_keywords_json as wki  # noqa: E402  (THE player-weapon list)
+import weapon_keyword_mods            # noqa: E402  (mods that add a WeaponType keyword)
+import challenge_required             # noqa: E402  (mini season name + year from the EDID)
 import cut_content                    # noqa: E402  (item-level cut list shared by the menu / recipe builders)
 
 ROOT = os.path.dirname(HERE)
@@ -77,7 +80,27 @@ HIDE_TSV = os.path.join(ROOT, "tsv", "challenge_finder_hide.tsv")
 COUNTER_LINES_TSV = os.path.join(ROOT, "tsv", "challenge_counter_lines.tsv")
 PET_TYPES_JSON = os.path.join(ROOT, "dist", *(["pts"] if PTS else []), "world_pet_types.json")
 
-TYPES = ["Daily", "Weekly"]
+# Dropdown name -> the challenges.json page(s) it lists, in dropdown order. "season:*"
+# is every mini season page. All types but the first two added 23 Dec 2026 (Duchess).
+# Not here: the Cut Content page.
+TYPE_PAGES = OrderedDict([
+    ("Daily", ["daily"]),
+    ("Weekly", ["weekly"]),
+    ("Mini Seasons", ["season:*", "events"]),
+    ("Bobbleheads", ["bobbleheads"]),
+    ("Burning Springs", ["springs"]),
+    ("Character", ["character"]),
+    ("Combat", ["combat"]),
+    ("Fishing", ["fishing"]),
+    ("Magazines", ["magazines"]),
+    ("Pint-Sized Phantoms", ["pint-sized-phantoms"]),
+    ("Possum Scouts", ["scouts-possum"]),
+    ("Social", ["social"]),
+    ("Survival", ["survival"]),
+    ("Tadpole Scouts", ["scouts-tadpole"]),
+    ("World", ["world"]),
+])
+TYPES = list(TYPE_PAGES)
 
 csv.field_size_limit(10**9)
 
@@ -603,6 +626,23 @@ GROUPS = OrderedDict([
     ("also", "Also needs"),
 ])
 
+MISSED = {"on": False}             # this challenge has a condition the page could not name
+MOD_LINES = {}                    # WeaponType keyword -> {"Combat Rifle: Automatic Receiver, ..."}
+UNIQUE_WEAPS = {}                 # WeaponType keyword -> {unique weapons whose effect adds it}
+
+
+def load_weapon_mods():
+    records = wki.collect_weapons()[3]
+    mods, uniques, src = weapon_keyword_mods.load(records, pts=PTS)
+    for kw, pairs in mods.items():
+        by_weapon = defaultdict(set)
+        for mod, weapon in pairs:
+            by_weapon[NAME_OVERRIDE.get(weapon.lower(), weapon)].add(mod)
+        MOD_LINES[kw] = {f"{w}: " + ", ".join(sorted(m, key=str.lower)) for w, m in by_weapon.items() if w}
+    UNIQUE_WEAPS.update(uniques)
+    SOURCES.update(src)
+
+
 UNRESOLVED = defaultdict(set)     # (function, param) -> {challenge labels}
 
 
@@ -660,7 +700,7 @@ def load_situations():
 def situation_text(c):
     op = _OPS.get(c["flags"][:3], "?")
     for fn, rx, want_op, want_v, text, guide in SITUATIONS:
-        if fn != c["func"]:
+        if not re.fullmatch(fn, c["func"]):
             continue
         if rx and not rx.search(c["param"]):
             continue
@@ -723,9 +763,16 @@ ING = {}                          # dish name -> {ingredient lines}
 def keyword_names(kw_edid, sigs):
     names = set()
     for sig, fid, edid, name in KW_REFS.get(kw_edid, []):
-        if HARVEST["on"] and (_COOKED.search(edid) or _COOKED_NAME.search(name)):
+        # (raw flux is what nuked plants give when picked, so it is never "cooked")
+        if HARVEST["on"] and not kw_edid.startswith("PlantTypeFlux") and (_COOKED.search(edid) or _COOKED_NAME.search(name)):
             continue
         if sig in sigs:
+            if sig == "WEAP" and (spin._WEAP_ENEMY_EDID.search(edid) or "turret" in edid.lower()):
+                continue                    # enemy copy / creature attack / turret gun
+            if sig == "WEAP" and name.strip().lower() in spin._WEAP_SKIP_NAMES - {"unarmed human", "unarmed power armor"}:
+                continue                    # "Assets", "Mortar" ... not weapons you can hold; bare fists do count
+            if sig == "WEAP":
+                name = spin._WEAP_NAME_REMAP.get(edid, name)   # "Tesla" -> "Tesla Rifle", as on the index
             n = clean_name(name, edid, fid, sig)
             if n:
                 names.add(n)
@@ -822,7 +869,9 @@ def resolve(c, label, used_keywords):
     """-> (group, set(names)) or None. Unresolvable conditions are recorded."""
     func, ref, runon = c["func"], c["ref"], c["runon"]
     target = runon in ("Target", "Target List")
-    miss = lambda: UNRESOLVED[(func, re.sub(r"\s+", " ", c["param"])[:120])].add(label)
+    def miss():
+        UNRESOLVED[(func, re.sub(r"\s+", " ", c["param"])[:120])].add(label)
+        MISSED["on"] = True
 
     if func in ("IsFalloutWorlds",):
         return None
@@ -835,6 +884,12 @@ def resolve(c, label, used_keywords):
             EXTRA["effect_items"] |= items
     if sit:
         return ("also", {sit})
+    if func in ("HasActiveMagicEffect", "HasMagicEffect") and ref and ref[0].startswith("SURV_Disease_Effect_"):
+        # "Acquire Disease: Blight" tests for that disease's own effect record.
+        want = re.sub(r"[^a-z]", "", ref[0][len("SURV_Disease_Effect_"):].lower())
+        m = re.search(r"Disease: (.+?)(?: \(\d+\))?$", label)
+        if m and re.sub(r"[^a-z]", "", m.group(1).lower()) == want:
+            return ("target", {m.group(1)})
     if not is_plain_true(c):
         if not is_plain_false(c):          # "not X" conditions narrow, they don't add
             miss()
@@ -851,6 +906,8 @@ def resolve(c, label, used_keywords):
         n = ref_name(ref)
         if not n:
             miss(); return None
+        if rec == "WEAP":
+            n = spin._WEAP_NAME_REMAP.get(edid, n)
         if rec == "WEAP" and not target:
             return ("weapon", {n})
         if rec == "CMPO" and SCRAPPING["on"] and SCRAPS_INTO.get(edid):
@@ -884,11 +941,11 @@ def resolve(c, label, used_keywords):
     if func in ("WornHasKeyword", "WornInOrOutOfPowerArmorHasKeyword", "CHAL_DoesTargetWeaponHaveKeyword"):
         used_keywords.add(edid)
         weap = keyword_names(edid, {"WEAP"})
-        mods = {n for n in keyword_names(edid, {"OMOD"}) if not re.search(r"TEMPLATE|PARENT|Custom Name", n, re.I)}
-        if not re.search(r"Damage$", edid):   # ma_* / WeaponType* refs on mods = mods that FIT, not mods that ADD
-            mods = set()
-        if mods:   # a weapon mod that adds the damage keyword makes any weapon it fits count
-            EXTRA["mod"] |= mods
+        # Weapons that only count with the right mod on ("Combat Rifle: Automatic
+        # Receiver, ..."), read from what each mod ADDS - weapon_keyword_mods.py.
+        if MOD_LINES.get(edid):
+            EXTRA["mod"] |= MOD_LINES[edid]
+        weap = weap | UNIQUE_WEAPS.get(edid, set())
         if weap:
             return ("weapon", weap)
         armo = keyword_names(edid, {"ARMO"})
@@ -911,6 +968,8 @@ def resolve(c, label, used_keywords):
 
     if func == "IsInList":
         names = flst_names(fid)
+        if not names and target and re.match(r"All \w", name or "") and not _EDID_LIKE.match(name):
+            names = {name}          # perk card / recipe lists: the game's own "All Agility Perk Cards"
         if not names:
             miss(); return None
         return ("target", names) if target else ("during", names)
@@ -919,7 +978,7 @@ def resolve(c, label, used_keywords):
         n = ref_name(ref)
         return ("during", {n}) if n else (miss() or None)
 
-    if func in ("GetInCurrentLocation", "GetInWorldspace", "IsInLocation"):
+    if func in ("GetInCurrentLocation", "GetInWorldspace", "IsInLocation", "GetInCell"):
         n = ref_name(ref)
         return ("where", {n}) if n else (miss() or None)
 
@@ -1062,6 +1121,10 @@ def challenge_rows(items, ctype, stats):
         req = it.get("required")
         req = str(req) if req not in (None, "") else ""
         label = f"{name} ({req})" if req else name
+        if ctype == "Mini Seasons":       # the same line runs in more than one year
+            season = challenge_required.season_label(edid)
+            if season:
+                label += f" \u00b7 {season}"
 
         used_kw = set()
         groups = defaultdict(set)
@@ -1070,6 +1133,7 @@ def challenge_rows(items, ctype, stats):
         COOKING["on"] = bool(re.match(r"(Epic - )?Cook\b", full, re.I))
         ING.clear()
         EXTRA.clear()
+        MISSED["on"] = False
         for c in leaf_conditions(it.get("conditions") or []):
             r = resolve(c, f"{ctype}: {label}", used_kw)
             if r:
@@ -1132,10 +1196,11 @@ def challenge_rows(items, ctype, stats):
         if not row:
             row = rows[label] = {"label": label, "name": name, "required": req, "epic": epic,
                                  "stat": str(it.get("snam") or "").strip(),
-                                 "_groups": defaultdict(set), "_guides": [], "_kw": set()}
+                                 "_groups": defaultdict(set), "_guides": [], "_kw": set(), "_missed": False}
         for k, v in groups.items():
             row["_groups"][k] |= v
         row["_kw"] |= used_kw
+        row["_missed"] = row["_missed"] or MISSED["on"]
         row["_guides"].extend(it.get("guides") or [])
 
     out = []
@@ -1162,10 +1227,14 @@ def challenge_rows(items, ctype, stats):
             stats["noNames"].append(f"{ctype}: {label}")
         rec = {"label": label, "name": row["name"], "required": row["required"],
                "epic": row["epic"], "groups": groups, "guides": guides}
-        if not groups and row.get("stat") and row["stat"].upper() != "NONE":
+        if not groups and row["_missed"]:
+            rec["unnamed"] = True          # page: "the game checks something extra here ..."
+        elif not groups and row.get("stat") and row["stat"].upper() != "NONE":
             rec["stat"] = row["stat"]      # page: "counted by the game's X stat, no other condition"
         out.append(rec)
-    out.sort(key=lambda r: (r["label"].lower()))
+    # tiers of one challenge in number order: (5), (10), (100)
+    out.sort(key=lambda r: (r["name"].lower(), int(r["required"]) if r["required"].isdigit() else 0,
+                            r["label"].lower()))
     return out
 
 
@@ -1189,12 +1258,19 @@ def main():
     load_vendors()
     load_race_groups()
     load_npc_spawns()
+    load_weapon_mods()
 
     stats = {"hidden": 0, "noGuides": [], "noNames": [], "cutChallenges": [], "hiddenChallenges": []}
     out = OrderedDict()
     for t in TYPES:
-        pl = pages.get(t.lower()) or {}
-        items = pl if isinstance(pl, list) else (pl.get("items") or pl.get("challenges") or [])
+        items, seen = [], set()
+        for want in TYPE_PAGES[t]:
+            for key in ([k for k in pages if k.startswith(want[:-1])] if want.endswith("*") else [want]):
+                pl = pages.get(key) or {}
+                for it in (pl if isinstance(pl, list) else (pl.get("items") or pl.get("challenges") or [])):
+                    if (it.get("edid") or id(it)) not in seen:      # one page per season AND per week
+                        seen.add(it.get("edid") or id(it))
+                        items.append(it)
         out[t] = challenge_rows(items, t, stats)
         print(f"  {t}: {len(out[t])} challenges")
 

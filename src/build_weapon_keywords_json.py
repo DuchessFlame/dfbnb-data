@@ -18,6 +18,9 @@ Reads from:
 Outputs:
   - dist/weapon_keywords.json
 
+It also lists the MODS that add a keyword to a weapon that doesn't carry it as it
+comes (an automatic receiver on a Combat Rifle) -- see weapon_keyword_mods.py.
+
 The weapon filter is IMPORTED from build_spin_wheel_json.py on purpose -- the
 Challenge Roulette wheel and this page both answer "what counts as a weapon for
 a challenge", and they must never disagree. Fix a bad weapon in one place.
@@ -27,6 +30,7 @@ Output shape:
     "groups": [
       { "key": "automatic", "label": "Automatic", "keyword": "WeaponTypeAutomatic",
         "named": false, "count": 78, "weapons": ["10mm Submachine Gun", ...],
+        "modCount": 133, "mods": [ { "name": "Automatic Receiver", "weapon": "Combat Rifle" }, ... ],
         "challengeCount": 5,
         "challenges": [ { "type": "Daily", "text": "Kill an Enemy with any ..." }, ... ] },
       ...
@@ -55,6 +59,7 @@ if HERE not in sys.path:
 
 import build_spin_wheel_json as spin  # noqa: E402  (shared weapon filter)
 import tsv_source              # noqa: E402  (one resolver for every export selection)
+import weapon_keyword_mods     # noqa: E402  (mods that add a keyword to a weapon)
 
 ROOT = os.path.dirname(HERE)
 PTS = "--pts" in sys.argv
@@ -119,16 +124,12 @@ KEYWORD_GROUPS = [
 ]
 
 
-# Engine plumbing: real WeaponType* keywords that no live challenge references
-# and that mean nothing to a player reading a challenge. WeaponTypeWeird sits on
-# 32 weapons and says nothing about any of them; DOT/Piercing/NonBullet are
-# damage-system internals. Kept out of discovery so the list stays readable.
-# Delete a line here and that keyword starts appearing -- nothing else to change.
-_KEYWORD_SKIP = {
-    "WeaponTypeWeird", "WeaponTypeDOT", "WeaponTypePiercing", "WeaponTypeGun",
-    "WeaponTypeNonBullet", "WeaponTypeCult", "WeaponTypeNitro",
-    "WeaponTypeUltracite", "WeaponTypeV63",
-}
+# Nothing is held back: every WeaponType* keyword on a live weapon gets a list.
+# Until 23 Dec 2026 nine of them (Weird, DOT, Piercing, Gun, NonBullet, Cult, Nitro,
+# Ultracite, V63) were hidden because no challenge used them; Duchess asked for
+# them on the page so a challenge that starts using one is never missed.
+# Put a keyword EDID in here to hide it again.
+_KEYWORD_SKIP = set()
 
 # Where de-camel-casing an EDID gets it wrong. Only for discovered keywords --
 # a curated KEYWORD_GROUPS row already carries its own label.
@@ -136,6 +137,8 @@ _LABEL_OVERRIDE = {
     "WeaponTypeFatman":          "Fat Man",
     "WeaponTypeHandToHand":      "Hand to Hand",
     "WeaponTypeMeleeAndUnarmed": "Melee and Unarmed",
+    "WeaponTypeDOT":             "Damage Over Time (DOT)",
+    "WeaponTypeNonBullet":       "Non-Bullet",
 }
 
 
@@ -175,11 +178,12 @@ def keywords_on_row(keywords_str):
 
 
 def collect_weapons():
-    """Every player-obtainable weapon, as (display name, set of keyword EDIDs)."""
+    """Every player-obtainable weapon, as (display name, set of keyword EDIDs), plus
+    the same weapons record by record (FormID, name, keywords) for the mod lookup."""
     tsv_path = spin.find_newest_tsv("WEAP_Export_*_Base.tsv")
     if not tsv_path:
         print("  [WARN] No WEAP_Export_*_Base.tsv found", file=sys.stderr)
-        return [], None
+        return [], {}, None, []
     print(f"  Reading weapons from: {os.path.basename(tsv_path)}")
     rows = spin.read_tsv(tsv_path)
     print(f"  Total WEAP rows: {len(rows)}")
@@ -190,6 +194,7 @@ def collect_weapons():
     display = {}
 
     seen = {}
+    records = []
     for row in rows:
         for m in named_re.finditer(row.get("Keywords") or ""):
             display.setdefault(m.group(1), m.group(2).strip())
@@ -214,10 +219,11 @@ def collect_weapons():
         # duplicates). Union their keywords so the weapon lands in every group
         # any of its records qualifies for.
         seen.setdefault(name, set()).update(kws)
+        records.append(((row.get("WEAP_FormID") or "").strip(), name, kws))
 
     print(f"  Weapons after filtering: {len(seen)}")
     return (sorted(seen.items(), key=lambda kv: kv[0].lower()),
-            display, os.path.basename(tsv_path))
+            display, os.path.basename(tsv_path), records)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -311,7 +317,7 @@ def challenges_for(keywords, by_keyword):
     return out
 
 
-def discover_groups(weapons, by_keyword, display):
+def discover_groups(weapons, by_keyword, display, mods):
     """Every WeaponType* keyword the exports use that KEYWORD_GROUPS doesn't claim.
 
     In scope: carried by at least one live weapon, or named by at least one live
@@ -327,6 +333,7 @@ def discover_groups(weapons, by_keyword, display):
     for _, kws in weapons:
         seen.update(k for k in kws if k.startswith("WeaponType"))
     seen.update(k for k in by_keyword if k.startswith("WeaponType"))
+    seen.update(mods)
 
     out = []
     for kw in sorted(seen - claimed - spin._WEAP_SKIP_KEYWORDS - _KEYWORD_SKIP):
@@ -336,15 +343,20 @@ def discover_groups(weapons, by_keyword, display):
     return out
 
 
-def build_groups(weapons, by_keyword, display):
-    discovered = discover_groups(weapons, by_keyword, display)
+def build_groups(weapons, by_keyword, display, mods):
+    discovered = discover_groups(weapons, by_keyword, display, mods)
     print(f"  Curated groups: {len(KEYWORD_GROUPS)}, discovered: {len(discovered)}")
 
     groups = []
     for label, keywords, named in list(KEYWORD_GROUPS) + discovered:
         wanted = set(keywords)
         members = [name for name, kws in weapons if kws & wanted]
-        if not members:
+        carried = set(members)
+        # A heading over two keywords (Poison): a weapon that already counts through
+        # one of them isn't listed again as needing a mod for the other.
+        grants = sorted({(w, m) for kw in keywords for m, w in mods.get(kw, ()) if w not in carried},
+                        key=lambda t: (t[0].lower(), t[1].lower()))
+        if not members and not grants:
             # No live weapon carries it. For a curated keyword that means it was
             # probably renamed in the export and wants looking at; for a
             # discovered one it is routine -- WeaponTypeLaserMusket exists only
@@ -362,6 +374,8 @@ def build_groups(weapons, by_keyword, display):
             "named": named,
             "count": len(members),
             "weapons": members,
+            "modCount": len(grants),
+            "mods": [{"name": m, "weapon": w} for w, m in grants],
             "challengeCount": len(chals),
             "challenges": chals,
         })
@@ -375,9 +389,17 @@ def main():
     print(f"  Mode: {'PTS' if PTS else 'LIVE'}")
     print("=" * 60)
 
-    weapons, display, source = collect_weapons()
+    weapons, display, source, records = collect_weapons()
     by_keyword, chal_source = collect_challenges()
-    groups = build_groups(weapons, by_keyword, display)
+    mods, uniques, mod_sources = weapon_keyword_mods.load(records, pts=PTS)
+    # Unique weapons whose built-in effect adds the keyword (Red Terror -> Fire).
+    merged = {name: set(kws) for name, kws in weapons}
+    for kw, names in uniques.items():
+        for n in names:
+            merged.setdefault(n, set()).add(kw)
+    weapons = sorted(merged.items(), key=lambda kv: kv[0].lower())
+    print(f"  Mod/weapon pairs that add a keyword: {sum(len(v) for v in mods.values())}")
+    groups = build_groups(weapons, by_keyword, display, mods)
 
     output = {
         "groups": groups,
@@ -385,9 +407,11 @@ def main():
             "built": date.today().isoformat(),
             "source": source,
             "challengeSource": chal_source,
+            **mod_sources,
             "groupCount": len(groups),
             "weaponCount": len(weapons),
             "challengeCount": sum(g["challengeCount"] for g in groups),
+            "modCount": sum(g["modCount"] for g in groups),
         },
     }
 
@@ -401,7 +425,7 @@ def main():
     for g in groups:
         w, c = g["count"], g["challengeCount"]
         print(f"    {g['label']:<22} {w:>4} weapon{'' if w == 1 else 's':<2}"
-              f"  {c:>3} challenge{'' if c == 1 else 's'}")
+              f"  {c:>3} challenge{'' if c == 1 else 's'}  {g['modCount']:>3} mod pairs")
     print("  Done!")
     return 0
 

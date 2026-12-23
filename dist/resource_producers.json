@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-22T22:59:11+00:00",
   "type": "resource_producers",
-  "count": 89,
+  "count": 88,
   "items": [
     {
       "formId": "008F84F5",
@@ -19188,17 +19188,20 @@
       "added": "Jun 2024"
     },
     {
-      "formId": "0075B0CC",
-      "edid": "ATX_Resource_Boiler_BoiledWater",
+      "formId": "0089A4D6",
+      "edid": "ATX_ENTM_CAMP_Collector_SteamBoiler",
       "resoFormId": "0075B0CC",
       "contFormId": "0089A4D5",
-      "entmFormId": "",
+      "entmFormId": "0089A4D6",
       "displayName": "Steam Boiler",
-      "description": "",
+      "description": "A repurposed Steam Boiler from an old ship, perfect for boiling water! Generates Boiled Water.",
       "imageUrl": "/wp-content/uploads/guide-images/camp-items/resource-generators/atx_camp_collector_steamboiler_l.avif",
-      "imageCarousel": [],
+      "imageCarousel": [
+        "/wp-content/uploads/guide-images/camp-items/resource-generators/atx_camp_collector_steamboiler_c1.avif",
+        "/wp-content/uploads/guide-images/camp-items/resource-generators/atx_camp_collector_steamboiler_c2.avif"
+      ],
       "imageDds": "ATX_CAMP_Collector_SteamBoiler.dds",
-      "imageFolder": "",
+      "imageFolder": "Textures/ATX/Storefront/Camp/Utility/",
       "isCollectron": false,
       "production": {
         "intervalHours": 0.17,
@@ -19257,7 +19260,7 @@
         "vendor": null,
         "tradeable": null,
         "planName": null,
-        "display": "Can be purchased with certain bundles from the Atom Shop.",
+        "display": "Can be purchased from the Atom Shop when it is in stock.",
         "badge": "atom"
       },
       "obtainRoutes": [
@@ -19300,7 +19303,7 @@
           "route": "Atom Shop",
           "populated": true,
           "lines": [
-            "Can be purchased with certain bundles from the Atom Shop."
+            "Can be purchased from the Atom Shop when it is in stock."
           ],
           "tradeable": false,
           "dropRate": "N/A"
@@ -19355,7 +19358,7 @@
           "dropRate": null
         }
       ],
-      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 0\nPower Required: No\nFlamingo Units: 2",
+      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 1\nPower Required: No\nFlamingo Units: 2",
       "seasonNumber": null,
       "releaseDate": "2026-09-03",
       "cutContent": false,
@@ -19371,7 +19374,8 @@
       ],
       "pages": [
         "water"
-      ]
+      ],
+      "added": "Apr 2026"
     },
     {
       "formId": "008B5404",
@@ -23006,172 +23010,6 @@
         }
       ],
       "pages": []
-    },
-    {
-      "formId": "0089A4D6",
-      "edid": "ATX_ENTM_CAMP_Collector_SteamBoiler",
-      "resoFormId": "0089A4DA",
-      "contFormId": "",
-      "entmFormId": "0089A4D6",
-      "displayName": "Steam Boiler",
-      "description": "A repurposed Steam Boiler from an old ship, perfect for boiling water! Generates Boiled Water.",
-      "imageUrl": "/wp-content/uploads/guide-images/camp-items/resource-generators/atx_camp_collector_steamboiler_l.avif",
-      "imageCarousel": [
-        "/wp-content/uploads/guide-images/camp-items/resource-generators/atx_camp_collector_steamboiler_c1.avif",
-        "/wp-content/uploads/guide-images/camp-items/resource-generators/atx_camp_collector_steamboiler_c2.avif"
-      ],
-      "imageDds": "ATX_CAMP_Collector_SteamBoiler.dds",
-      "imageFolder": "Textures/ATX/Storefront/Camp/Utility/",
-      "isCollectron": false,
-      "production": {
-        "intervalHours": 0.17,
-        "intervalDisplay": "10 min 12 sec",
-        "resourceName": "SteamBoiler",
-        "resourceEdid": "ATX_ResourceAV_SteamBoiler_resource",
-        "drops": [],
-        "modes": [
-          {
-            "name": "Default",
-            "resoFormId": "0089A4DA",
-            "lvliFormId": "",
-            "resourceName": "SteamBoiler",
-            "drops": []
-          }
-        ]
-      },
-      "station": {
-        "capacity": null,
-        "powerRequired": false,
-        "flamingoUnits": null,
-        "lockable": null
-      },
-      "crafting": {
-        "components": []
-      },
-      "craftingRequirements": [],
-      "howToObtain": {
-        "method": "atom",
-        "seasonNumber": null,
-        "goldBullionPrice": null,
-        "vendor": null,
-        "tradeable": null,
-        "planName": null,
-        "display": "Can be purchased with certain bundles from the Atom Shop.",
-        "badge": "atom"
-      },
-      "obtainRoutes": [
-        {
-          "route": "Caps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Stamps",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Scoreboard",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Gold Bullion",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Badges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Atom Shop",
-          "populated": true,
-          "lines": [
-            "Can be purchased with certain bundles from the Atom Shop."
-          ],
-          "tradeable": false,
-          "dropRate": "N/A"
-        },
-        {
-          "route": "Limited Time Bundle",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Containers",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Enemies",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Scrap to Learn",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Events & Activities",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Quests",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        },
-        {
-          "route": "Challenges",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
-        }
-      ],
-      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 0\nPower Required: No\nFlamingo Units: —",
-      "seasonNumber": null,
-      "releaseDate": "2026-09-03",
-      "cutContent": false,
-      "status": "unreleased",
-      "bucket": "Boiled Water",
-      "subcategory": "food",
-      "buildMenu": [
-        {
-          "main": "Resources",
-          "sub": "Water",
-          "order": 7004
-        }
-      ],
-      "pages": [
-        "water"
-      ],
-      "added": "Apr 2026"
     }
   ],
   "bucketOrder": [

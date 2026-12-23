@@ -152,6 +152,8 @@ TYPE_COLOURS = {
 
 # Shape per source type, so the key never leans on colour alone (colour-blind
 # readers, Duchess 31 Oct 2026). Anything unlisted is a circle.
+PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}}
+PAGE_TYPE_COLOURS = {"cranberries": {"direct": (0, 209, 255)}}   # cyan
 TYPE_SHAPES = {
     "nest": "square",
     "ambush": "triangle",
@@ -171,6 +173,7 @@ PAGE_TYPE_LABELS = {
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
     "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
     "fossilised-scorched": {"static": "Petrified Corpse"},
+    "cranberries": {"static": "Cranberry plant", "direct": "Loose Cranberries (50% chance)"},
     "perfectly-preserved-pie": {"machine": "Port-A-Diner",
                                 "static": "Perfectly Preserved Pie to pick up"},
 }
@@ -185,11 +188,13 @@ def type_label(stype):
 
 
 def type_colour(stype):
-    return TYPE_COLOURS.get(stype, DOT_FILL)
+    page = PAGE_TYPE_COLOURS.get(_PAGE["slug"], {})
+    return page.get(stype) or TYPE_COLOURS.get(stype, DOT_FILL)
 
 
 def type_shape(stype):
-    return TYPE_SHAPES.get(stype, "circle")
+    page = PAGE_TYPE_SHAPES.get(_PAGE["slug"], {})
+    return page.get(stype) or TYPE_SHAPES.get(stype, "circle")
 
 LEGEND_PAD = 40
 LEGEND_BG = (24, 24, 24)
@@ -403,6 +408,12 @@ SOURCES = {
     "plants":   lambda slug: (
         os.path.join(REPO, "dist", "plants", f"{slug}.json"),
         os.path.join(REPO, "data", "plant_spawns", f"{slug}.json")),
+    # A finished plant page (build_plant_combo_guides.py) instead of its plain plant
+    # doc: the plants plus the loose items lying about (Cranberries).
+    "plant-guide": lambda slug: (
+        os.path.join(REPO, "dist", "farming_spawns", f"plant-{slug}_spawns.json"),
+        [os.path.join(REPO, "data", "plant_spawns", f"{slug}.json"),
+         os.path.join(REPO, "data", "plant_loose_spawns", f"{slug}.json")]),
     # DF Score Challenges enemy pages (src/build_npc_spawn_guides.py). Farming-shaped
     # doc (shape A) keyed npc-<slug>; one geo cache per page, keyed `<page>:<inst>`.
     "npc":      lambda slug: (
@@ -464,6 +475,11 @@ def load_geo(geo_p):
     The farming / nuka caches are keyed by the bare decimal ref. The meat, plant and
     insect caches are keyed `<page>:<decimal ref>` because one file holds one page,
     so the suffix is indexed as well and both shapes look the same from here."""
+    if isinstance(geo_p, (list, tuple)):        # several caches, one page
+        merged = {}
+        for p in geo_p:
+            merged.update(load_geo(p))
+        return merged
     if not os.path.exists(geo_p):
         return {}
     raw = json.load(open(geo_p, encoding="utf-8"))
@@ -505,6 +521,9 @@ def load_points(slug, source):
             # back to those and every point still lands on the map. Without this the
             # 13,342-point Blackberries map would draw nothing.
             entries = loc.get("spawns") or []
+            # Spots sharing one block on the page (`refs` on the spawn) are still one
+            # dot each, in the block's own source type.
+            entries = [dict(e, ref=r) for e in entries for r in (e.get("refs") or [e.get("ref")])]
             # Only when the spawn list is actually short of the marker's count: a
             # marker's `refs` can also hold its shared-pool (chance) points, which
             # must never be drawn as fixed spawns.

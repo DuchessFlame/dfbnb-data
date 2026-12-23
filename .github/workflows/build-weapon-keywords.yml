@@ -10,6 +10,16 @@ on:
       # The weapon filter is imported from the spin wheel builder, so a change
       # there changes this page's contents too.
       - 'src/build_spin_wheel_json.py'
+      # Mods that add a keyword to a weapon (automatic receivers, stocks ...).
+      - 'src/weapon_keyword_mods.py'
+      - 'src/tsv_source.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dist-main
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -18,6 +28,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -27,14 +39,20 @@ jobs:
       - name: Run build script
         run: python src/build_weapon_keywords_json.py
 
+      - name: Run build script (PTS)
+        # Non-fatal: the live page must still publish if tsv/pts/ is incomplete.
+        run: python src/build_weapon_keywords_json.py --pts || echo "PTS build skipped"
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions@users.noreply.github.com"
-          git add dist/
+          git add dist/weapon_keywords.json
+          git add dist/pts/weapon_keywords.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
             git commit -m "Build Weapon Keyword Index data"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

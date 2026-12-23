@@ -237,8 +237,7 @@
     "006FA9F0": "Not released — the item is in the game files but has never been sold.",
     "006FCB2E": "Not released — the item is in the game files but has never been sold.",
     "007746A5": "Not released — the item is in the game files but has never been sold.",
-    "00684BAA": "Not released — the item is in the game files but has never been sold.",
-    "008F2B02": "Not released yet — added on the Patch 70 test server (August 2026); not yet in the Atom Shop."
+    "00684BAA": "Not released — the item is in the game files but has never been sold."
   },
   "tradeable_overrides": {
     "0078C78E": false
@@ -322,18 +321,17 @@
     "006FA9F0": "unreleased",
     "006FCB2E": "unreleased",
     "007746A5": "unreleased",
-    "008F2B02": "unreleased",
     "0078C78E": "cut",
     "00684BAA": "unreleased"
   },
   "status_overrides_notes": {
+    "_sold": "An 'unreleased' row here is ignored once data/brewmaster_entitlements.json shows the item in the Atom Shop (last_shop). See sold_in_atom_shop() in the builder (23 Dec 2026).",
     "_rule": "'unreleased' / 'cut' drive the head pill (Unreleased / Cut Content). Items stay on the page; cutContent stays false because the renderer strips cutContent rows entirely. Evidence checked 2026-09-22 against the SeventySix Textures BA2 storefront folders + Atom Shop history.",
     "006628D9": "Wood 9 Ball Table — no storefront art (only Blue, Rustic, Red have it); never sold",
     "006628DB": "Green 9 Ball Table — no storefront art; never sold",
     "006FA9F0": "Stars and Strikes Bowling Arcade Machine — no storefront art (only the base machine); never sold",
     "006FCB2E": "Rolling Stars Bowling Arcade Machine — no storefront art; never sold",
     "007746A5": "Accordion — no storefront art for the instrument; never sold",
-    "008F2B02": "BoS Vertibird Training Simulator — storefront art exists, datamined on Patch 70 PTS (Aug 2026); flip to live when it hits the shop",
     "0078C78E": "Rusty Saxophone — plan listed as unused in Milepost Zero; cut"
   },
   "variant_merged": {

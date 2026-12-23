@@ -19,6 +19,10 @@ on:
       - 'src/build_challenge_keywords_json.py'
       # The cut-record rule is imported from the spin wheel builder.
       - 'src/build_spin_wheel_json.py'
+      # The weapon list, and the mods that add a keyword to a weapon.
+      - 'src/build_weapon_keywords_json.py'
+      - 'src/weapon_keyword_mods.py'
+      - 'src/challenge_required.py'
       - 'src/tsv_source.py'
 
 permissions:

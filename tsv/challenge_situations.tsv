@@ -27,3 +27,35 @@ HasMagicEffectKeyword	StackPsycho	==	1	While under the effects of Psycho	bnb-buf
 GetNumActiveSpellsWithKeyword	AbilityTypeMutation	any		While you have at least one Mutation	bnb-buffs-mutations	
 GetPublicEventHasMutation		==	1	The public event must be a Mutated Public Event	df-mutated-event-guide	
 IsChallengeTypeDaily		==	1	Any Daily challenge counts	df-lifetime-daily	
+# Added 23 Dec 2026 for the new challenge types (Fishing, World, Mini Seasons ...). Pet rows match the pet type
+# keyword FormID as the export writes it: 0079AF1C CampPets_Dog, 0079AF1D CampPets_Cat, 0084FB8C CAMPPets_RadHog,
+# 008A52BB ATX_CAMPPets_Deathclaw. "function" can be a regex.
+LocationHierarchyHasKeyword	LocRegionForestFloodlands	==	1	In the Forest region		
+LocationHierarchyHasKeyword	LocRegionToxicValley	==	1	In the Toxic Valley region		
+LocationHierarchyHasKeyword	LocRegionMTR	==	1	In the Ash Heap region		
+LocationHierarchyHasKeyword	LocRegionMountain	==	1	In the Savage Divide region		
+LocationHierarchyHasKeyword	LocRegionSwampForest	==	1	In the Mire region		
+LocationHierarchyHasKeyword	LocRegionCranberryBog	==	1	In the Cranberry Bog region		
+LocationHierarchyHasKeyword	LocRegionStorm	==	1	In the Skyline Valley region		
+LocationHierarchyHasKeyword	LocRegionBurningSprings	==	1	In the Burning Springs region		
+GetCurrent(CAMP)?WeatherHasKeyword	Sandstorm	==	1	During a sandstorm		
+GetCurrent(CAMP)?WeatherHasKeyword	Rain|ThunderStorm	==	1	While it is raining		
+GetCurrent(CAMP)?WeatherHasKeyword	Cloudy	==	1	While it is foggy or cloudy		
+IsTimeSpanAnyNight		==	1	At night		
+IsTimeSpanSunrise		==	1	At sunrise		
+IsTimeSpanSunset		==	1	At sunset		
+IsInWater		==	1	While in the water		
+HasMagicEffectKeyword	AlcoholEffect	==	1	While intoxicated	bnb-buffs-alcohol	
+HasMagicEffectKeyword	WeaponsExpert_StatueTypeItem_GatheringBuff	==	1	With the "Rip's Bounty" buff active		
+GetWithinDistance	^\[(REFR|ACHR)	any		Be close to the spot named in the challenge		
+HasKeyword	^1C AF 79 00	any		With a Dog as your active pet		
+HasKeyword	^1D AF 79 00	any		With a Cat as your active pet		
+HasKeyword	^8C FB 84 00	any		With a Radhog as your active pet		
+HasKeyword	^BB 52 8A 00	any		With a Deathclaw as your active pet		
+WornHasKeyword	ChallengeWeaponTypeHeartWrencher	==	1	Using the Heart Wrencher		
+WornHasKeyword	ChallengeWeaponTypeCalltoAxeion	==	1	Using the Redd-Upper		
+WornHasKeyword	PioneerSquirrel	==	1	With the Squirrel Backpack equipped		
+WornHasKeyword	Flamer_HotRodPink	==	1	Using the Hot Rod Pink Flamer		
+WornHasKeyword	PipboySpringCleaning	==	1	With the Abraxo Pip-Boy Skin equipped		
+WornInOrOutOfPowerArmorHasKeyword	Material_MoneyBag	==	1	With the Money Bag Backpack equipped		
+GetLevel		any		Reach the level in the challenge name		

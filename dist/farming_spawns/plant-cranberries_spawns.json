@@ -1,0 +1,3339 @@
+{
+ "_meta": {
+  "generated": "2026-12-23",
+  "source": "dist/plants/cranberries.json + data/plant_guide_extras.json + farming pipeline (src/build_plant_combo_guides.py)"
+ },
+ "set": "plants",
+ "slug": "plant-cranberries",
+ "name": "Cranberries",
+ "form_id": "0010D90E",
+ "used_for": {
+  "consumption": {
+   "object_type": "Food",
+   "keywords": [
+    "Food",
+    "Raw",
+    "Fruit",
+    "Berry",
+    "Cranberry",
+    "Cranberries",
+    "Can spoil"
+   ],
+   "weight": 0.25,
+   "value": 3,
+   "addiction": null,
+   "herbivore": true,
+   "carnivore": false,
+   "note": "Cranberries is a food consumable. It grants no timed stat buff on its own.",
+   "effects": [
+    {
+     "name": "Disease Chance",
+     "display": "2% chance to catch a disease",
+     "duration": null,
+     "label": "Disease Chance",
+     "value": 2.0,
+     "unit": "percent",
+     "scales": false,
+     "zeroed": true,
+     "sign": false
+    },
+    {
+     "name": "Satisfy Hunger",
+     "display": "Satisfies hunger (360/6 min)",
+     "duration": null,
+     "label": "Satisfies Hunger",
+     "value": 360.0,
+     "unit": "seconds",
+     "scales": true,
+     "zeroed": false,
+     "sign": false
+    },
+    {
+     "name": "Rads",
+     "display": "+5 Rads",
+     "duration": null,
+     "label": "Rads",
+     "value": 5.0,
+     "unit": "rads",
+     "scales": false,
+     "zeroed": true,
+     "sign": true
+    }
+   ]
+  },
+  "modifiers": {
+   "mutation": {
+    "carnivore": {
+     "name": "Carnivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    },
+    "herbivore": {
+     "name": "Herbivore",
+     "x": 2.0,
+     "sin": 2.5,
+     "safe": true
+    }
+   },
+   "glowing_gut": [
+    {
+     "rank": "R1",
+     "name": "Glowing Gut",
+     "x": 2.0
+    },
+    {
+     "rank": "R2",
+     "name": "Glowing Gut",
+     "x": 3.0
+    },
+    {
+     "rank": "R3",
+     "name": "Glowing Gut",
+     "x": 4.0
+    }
+   ],
+   "sin_label": "Strange in Numbers",
+   "sin_abbr": "SIN"
+  },
+  "challenges": [
+   {
+    "type": "Weekly",
+    "name": "Epic - Eat a Cooked Meal that use Cranberries",
+    "required": 3,
+    "edid": "SCORE_Challenge_Weekly_Consume_Food_Cooked_Cranberries_Epic",
+    "page": "weekly"
+   }
+  ],
+  "recipes": [
+   {
+    "name": "Cranberry Cobbler",
+    "form_id": "003D5F2D",
+    "recipe_edid": "co_meal_CranberryCookedCobbler",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Cranberries",
+      "qty": 1,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 25 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 25.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify XP Bonus",
+      "display": "+5 Fortify XP Bonus",
+      "duration": "30 min",
+      "label": "XP Bonus",
+      "value": 5.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (720/12 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 720.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+5 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 5.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Known by default."
+   },
+   {
+    "name": "Cranberry Meatball Grinder",
+    "form_id": "0012D42C",
+    "recipe_edid": "co_meal_CranberryMeatballGrinderGourmet",
+    "category": "Food (Meat)",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": "Carnivore, Herbivore (Hybrid)",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Purified Water",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     },
+     {
+      "name": "Cranberries",
+      "qty": 3,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     },
+     {
+      "name": "Spices",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     },
+     {
+      "name": "Scorchbeast Meat",
+      "qty": 3
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 250 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 250.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Health",
+      "display": "+40 Fortify Health",
+      "duration": "1 hour 30 min",
+      "label": "Health",
+      "value": 40.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1800/30 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1800.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Cranberry Meatball Grinder",
+    "plan_routes": [
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "70.8643%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "14.2857%",
+      "kind": "event"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "14.2857%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "2.8571%",
+      "kind": "event"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "2.8571%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "2.8571%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1.4286%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Cop a Squatter",
+      "rate_display": "0.4167%",
+      "kind": "quest"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1428%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1428%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1428%",
+      "kind": "container"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.0714%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: AWOL Armaments",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Census Violence",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Distant Thunder",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Monster Mash",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Surface to Air",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.0429%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.026%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Cranberry Relish",
+    "form_id": "003D5F32",
+    "recipe_edid": "co_meal_CranberryTastyRelish",
+    "category": "Food",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Gourd",
+      "qty": 2,
+      "url": "/bnb/farming/plants/gourd/"
+     },
+     {
+      "name": "Cranberries",
+      "qty": 2,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     },
+     {
+      "name": "Sugar",
+      "qty": 2,
+      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 60 Health",
+      "duration": "25s",
+      "label": "Restores Health",
+      "value": 60.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify XP Bonus",
+      "display": "+10 Fortify XP Bonus",
+      "duration": "1 hour",
+      "label": "XP Bonus",
+      "value": 10.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Restore Action Points",
+      "display": "+8 Action Points",
+      "duration": "25s",
+      "label": "Restore Action Points",
+      "value": 8.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Satisfy Hunger",
+      "display": "Satisfies hunger (1440/24 min)",
+      "duration": null,
+      "label": "Satisfies Hunger",
+      "value": 1440.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Cranberry Relish",
+    "plan_routes": [
+     {
+      "route": "Yasmin Chowdhury (C.A.M.P. ally vendor)",
+      "rate_display": "21.1254%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Grandma Junko (C.A.M.P. ally vendor)",
+      "rate_display": "15.592%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Antoine (Whitespring Gourmet vendor)",
+      "rate_display": "10.5717%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Molly (Raiders vendor)",
+      "rate_display": "3.2964%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Event: Distinguished Guests",
+      "rate_display": "1.1111%",
+      "kind": "event"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "1.1111%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Travelling merchant (random encounter, food goods)",
+      "rate_display": "1%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Daily: Cop a Squatter",
+      "rate_display": "0.4167%",
+      "kind": "quest"
+     },
+     {
+      "route": "Plans lying in the world",
+      "rate_display": "0.2778%",
+      "kind": "fixed"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.2222%",
+      "kind": "event"
+     },
+     {
+      "route": "Cooler",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Sunny's Lunch Pail",
+      "rate_display": "0.1%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: AWOL Armaments",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Census Violence",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Distant Thunder",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Monster Mash",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Surface to Air",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.0521%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.0521%",
+      "kind": "quest"
+     },
+     {
+      "route": "Chem Cooler",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Cooler (some only, e.g. The Trench, New River Gorge Resort)",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Duffle Bag",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Refrigerator",
+      "rate_display": "0.05%",
+      "kind": "container"
+     },
+     {
+      "route": "Metal Box",
+      "rate_display": "0.03%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.026%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Disease Cure (Cranberry Bog)",
+    "form_id": "003E08A8",
+    "recipe_edid": "co_chem_SURV_DiseaseCure_HerbalMedicine_CranberryBog_WorkbenchChemLab",
+    "category": "Chems",
+    "workbench": "Chemistry Station or Cooking Station",
+    "output_qty": 1,
+    "item_qty": 2,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Purified Water",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/purified-water/"
+     },
+     {
+      "name": "Cranberries",
+      "qty": 2,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     },
+     {
+      "name": "Glowing Fungus",
+      "qty": 2,
+      "url": "/bnb/farming/plants/glowing-fungus/"
+     },
+     {
+      "name": "Digested Goo",
+      "qty": 2
+     }
+    ],
+    "effects": [
+     {
+      "name": "Cure Disease",
+      "display": "+100 Cure Disease",
+      "duration": null,
+      "label": "Cure Disease",
+      "value": 100.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Chems: Thirst",
+      "display": "Quenches thirst (108/1.8 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 108.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Increase Hunger",
+      "display": "+108 Increase Hunger",
+      "duration": null,
+      "label": "Increase Hunger",
+      "value": 108.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "GHL_SURV_Chem_Effect",
+      "display": "+90 Feral Meter (ghouls)",
+      "duration": null,
+      "label": "Feral Meter (ghouls)",
+      "value": 90.0,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Disease Cure (Cranberry Bog)",
+    "plan_routes": [
+     {
+      "route": "Travelling merchant (random encounter, clinic goods)",
+      "rate_display": "100%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "3.3333%",
+      "kind": "event"
+     },
+     {
+      "route": "Daily: Cop a Squatter",
+      "rate_display": "0.8333%",
+      "kind": "quest"
+     },
+     {
+      "route": "Mirror",
+      "rate_display": "0.1625%",
+      "kind": "container"
+     },
+     {
+      "route": "Activity: AWOL Armaments",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Battle Bots",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Census Violence",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Distant Thunder",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Horde",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: It's a Trap",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Monster Mash",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Powering Up",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Activity: Surface to Air",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Ally repeatable quests (fetch)",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (kill)",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Ally repeatable quests (rescue)",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: Big Fish in a Small Pond",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Daily: The Importance of Communication",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Duty Calls",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Enclave Activity: A Real Blast",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Bots on Parade",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Enclave Activity: Dropped Connection",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Follow the Trail",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Hunter/Hunted",
+      "rate_display": "0.1042%",
+      "kind": "event"
+     },
+     {
+      "route": "Mission: Countdown",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Novice of Mysteries",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Overseer's Mission",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Ol' Weston Shuffle",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher - Disturbed Grave (Repeatable)",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Blood Will Have Blood",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "The Slasher: Out of the Shadows",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Trade Secrets",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Astronaut",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - Ally C.A.M.P. Full Beckett",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Wastelanders - The New Arrivals",
+      "rate_display": "0.1042%",
+      "kind": "quest"
+     },
+     {
+      "route": "Mutated Party Pack",
+      "rate_display": "0.0909%",
+      "kind": "container"
+     },
+     {
+      "route": "Pint-Sized Phantom Pack",
+      "rate_display": "0.0521%",
+      "kind": "container"
+     },
+     {
+      "route": "Mutated Package",
+      "rate_display": "0.0455%",
+      "kind": "container"
+     }
+    ]
+   },
+   {
+    "name": "Fermentable Cranberry Moonshine",
+    "form_id": "003F2DEA",
+    "recipe_edid": "co_Brewing_CranberryMoonshine",
+    "category": "Food",
+    "workbench": "Brewing Station",
+    "output_qty": 1,
+    "item_qty": 3,
+    "mutation": null,
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 3,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 3
+     },
+     {
+      "name": "Cranberries",
+      "qty": 3,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     },
+     {
+      "name": "Snaptail Reed",
+      "qty": 3,
+      "url": "/bnb/farming/plants/snaptail-reed/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Disease Chance",
+      "display": "9% chance to catch a disease",
+      "duration": null,
+      "label": "Disease Chance",
+      "value": 9.0,
+      "unit": "percent",
+      "scales": false,
+      "zeroed": true,
+      "sign": false
+     }
+    ],
+    "how_to_obtain": "Recipe: Cranberry Moonshine",
+    "plan_routes": [
+     {
+      "route": "Repeatable: Tipsy Taste-Test - Event",
+      "rate_display": "6.25%",
+      "kind": "quest"
+     }
+    ]
+   },
+   {
+    "name": "Granny's Tea",
+    "form_id": "003A2026",
+    "recipe_edid": "co_meal_GrannysTea_RSVP02",
+    "category": "Drink",
+    "workbench": "Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "Herbivore",
+    "ingredients": [
+     {
+      "name": "Wood",
+      "qty": 1,
+      "url": "/df/farming/junk/wood/"
+     },
+     {
+      "name": "Sugar Bombs",
+      "qty": 1,
+      "url": "/bnb/farming/non-perishable/sugar-bombs/"
+     },
+     {
+      "name": "Boiled Water",
+      "qty": 2
+     },
+     {
+      "name": "Cranberries",
+      "qty": 1,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     },
+     {
+      "name": "Soot Flower",
+      "qty": 2,
+      "url": "/bnb/farming/plants/soot-flower/"
+     }
+    ],
+    "effects": [
+     {
+      "name": "Restore Health",
+      "display": "Restores 40 Health",
+      "duration": "10s",
+      "label": "Restores Health",
+      "value": 40.0,
+      "unit": "health",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Fortify Heal Rate",
+      "display": "Fortify Heal Rate",
+      "duration": "1 hour",
+      "label": "Heal Rate",
+      "value": 0.125,
+      "unit": "flat",
+      "scales": true,
+      "zeroed": false,
+      "sign": true
+     },
+     {
+      "name": "Quench Thirst",
+      "display": "Quenches thirst (900/15 min)",
+      "duration": null,
+      "label": "Quenches Thirst",
+      "value": 900.0,
+      "unit": "seconds",
+      "scales": true,
+      "zeroed": false,
+      "sign": false
+     },
+     {
+      "name": "Rads",
+      "display": "+2 Rads",
+      "duration": null,
+      "label": "Rads",
+      "value": 2.0,
+      "unit": "rads",
+      "scales": false,
+      "zeroed": true,
+      "sign": true
+     }
+    ],
+    "how_to_obtain": "Recipe: Delbert's Granny's Sweet Tea",
+    "plan_unlocks": [
+     "Found at a fixed spawn point: Macs Farm"
+    ]
+   },
+   {
+    "name": "Healing Salve (Cranberry Bog)",
+    "form_id": "",
+    "recipe_edid": "co_meal_HealingSalveCranberryBog_WorkbenchChemLab",
+    "category": "Chems",
+    "workbench": "Chemistry Station or Cooking Station",
+    "output_qty": 1,
+    "item_qty": 1,
+    "mutation": "",
+    "ingredients": [
+     {
+      "name": "Boiled Water",
+      "qty": 1
+     },
+     {
+      "name": "Cranberries",
+      "qty": 1,
+      "url": "/bnb/farming/plants/cranberries/",
+      "is_main": true
+     },
+     {
+      "name": "Digested Goo",
+      "qty": 1
+     }
+    ],
+    "effects": [],
+    "how_to_obtain": "Recipe: Healing Salve (Cranberry Bog)",
+    "plan_routes": [
+     {
+      "route": "Travelling merchant (random encounter, clinic goods)",
+      "rate_display": "14.2857%",
+      "kind": "vendor"
+     },
+     {
+      "route": "Wastelanders - Wayward Anchor Farm",
+      "rate_display": "0.4762%",
+      "kind": "event"
+     },
+     {
+      "route": "Mutated Party Pack",
+      "rate_display": "0.0909%",
+      "kind": "container"
+     },
+     {
+      "route": "Mutated Package",
+      "rate_display": "0.0455%",
+      "kind": "container"
+     },
+     {
+      "route": "Mirror",
+      "rate_display": "0.0232%",
+      "kind": "container"
+     }
+    ]
+   }
+  ]
+ },
+ "farming_tips": {
+  "spoils": true,
+  "spoil_duration_hours": null,
+  "base_weight": 0.25,
+  "object_type": "Food",
+  "yield_perk": "green_thumb",
+  "weight_perk": "thru_hiker",
+  "weight_perk_ranks": [
+   {
+    "rank": 1,
+    "reduction": "45%",
+    "weight": 0.14
+   },
+   {
+    "rank": 2,
+    "reduction": "90%",
+    "weight": 0.03
+   }
+  ],
+  "backpack_mod": "grocers",
+  "backpack_weight": 0.03,
+  "armour_mod": "thru_hikers",
+  "armour_mod_per_piece": 0.2,
+  "armour_mod_weights": [
+   {
+    "pieces": 1,
+    "reduction": "20%",
+    "weight": 0.2
+   },
+   {
+    "pieces": 2,
+    "reduction": "40%",
+    "weight": 0.15
+   },
+   {
+    "pieces": 3,
+    "reduction": "60%",
+    "weight": 0.1
+   },
+   {
+    "pieces": 4,
+    "reduction": "80%",
+    "weight": 0.05
+   },
+   {
+    "pieces": 5,
+    "reduction": "90% cap",
+    "weight": 0.03
+   }
+  ],
+  "magazines_affect_yield": false,
+  "good_with_salt": true,
+  "perk_cards": {
+   "green_thumb": {
+    "name": "Green Thumb",
+    "special": "Perception",
+    "min_level": 4,
+    "rank_count": 1,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Reap twice as much when harvesting flora."
+     }
+    ]
+   },
+   "thru_hiker": {
+    "name": "Thru-Hiker",
+    "special": "Endurance",
+    "min_level": 7,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "desc": "Food and drink weights are reduced by 45%.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "desc": "Food and drink weights are reduced by 90%.",
+      "percent": "90%"
+     }
+    ]
+   },
+   "good_with_salt": {
+    "name": "Good With Salt",
+    "special": "Intelligence",
+    "min_level": 9,
+    "rank_count": 2,
+    "ranks": [
+     {
+      "rank": 1,
+      "reduction": "45%",
+      "desc": "Food in your inventory will spoil 45% slower.",
+      "percent": "45%"
+     },
+     {
+      "rank": 2,
+      "reduction": "90%"
+     }
+    ]
+   }
+  },
+  "refrigerated": {
+   "name": "Refrigerated Backpack",
+   "reduction": "50%",
+   "stacks_with_good_with_salt": false
+  },
+  "tips": [
+   {
+    "heading": "The tent trick",
+    "text": "If you are having trouble seeing the cranberry plants in the water, then use the tent trick to clear the area. Before and after photos are in the gallery at the bottom of this page. Credit to Jamie MachinegunGOGO for sharing this tip."
+   },
+   {
+    "heading": "Did you know?",
+    "text": "Did you know that Cranberry Glades is a real place?! I thought it was a pretty cool thing to learn about. Looks exactly like the same location in-game...minus the Cultists of course ;)",
+    "links_lead": "Read about it here:",
+    "links": [
+     {
+      "name": "Cranberry Glades",
+      "url": "https://en.wikipedia.org/wiki/Cranberry_Glades"
+     }
+    ]
+   }
+  ],
+  "magazine_notes": [
+   {
+    "name": "Backwoodsman 4",
+    "text": "50% chance to pick one extra, plus a guaranteed extra one in a location with a player-owned workshop",
+    "type": "Magazine"
+   }
+  ],
+  "harvest_notes": [
+   {
+    "name": "Sam's Tune-Up",
+    "text": "2x everything you pick",
+    "type": "C.A.M.P. ally"
+   },
+   {
+    "name": "Verdant Season",
+    "text": "33% chance to pick one extra",
+    "type": "Region event"
+   }
+  ]
+ },
+ "drop_rates": {
+  "creatures": null,
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Scoutmaster Collectron Station",
+     "edid": "SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster",
+     "obtain": "Purchase with tickets from the Pioneer Scouts: Skyline Valley Scoreboard (Season 17)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Cranberries",
+       "form_id": "0010D90E",
+       "rate": 0.02,
+       "rate_display": "2%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
+  "resource_generators": null,
+  "containers": {
+   "types": []
+  }
+ },
+ "vendor_list": [
+  {
+   "name": "Mr Waiter",
+   "marker": "Whitespring Refuge",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "36%"
+   ],
+   "rate_display": "36%",
+   "rate_value": 0.36,
+   "count": 1
+  },
+  {
+   "name": "Ms Waitress",
+   "marker": "Whitespring Refuge",
+   "region": "Savage Divide",
+   "vendor_type": "Settlement vendor",
+   "rate_lines": [
+    "36%"
+   ],
+   "rate_display": "36%",
+   "rate_value": 0.36,
+   "count": 1
+  }
+ ],
+ "events_activities": [
+  {
+   "list_id": "0033B090",
+   "edid": "LL_Snacks_RE_ScenePS02",
+   "name": "Story time with Miss Nanny",
+   "type": "Miscellaneous",
+   "note": "Chance the item is in the Story time with Miss Nanny reward pool per event/activity payout.",
+   "rate_value": 0.055556,
+   "rate_display": "5.5556%",
+   "rate_lines": [
+    "5.5556%"
+   ]
+  }
+ ],
+ "treasure_maps": {
+  "maps": []
+ },
+ "page_title": "Cranberries Location Guide",
+ "blurb": "Where to find and how to farm for Cranberries in Fallout 76.",
+ "map_base": "/wp-content/uploads/guide-images/farming-plants/cranberries/",
+ "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberries.jpg",
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Vault 94 (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/the-mire-vault-94-cell-map.jpg",
+   "desc": "3 spawns inside"
+  },
+  {
+   "name": "AMS Headquarters Basement Lab (Cranberry Bog)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-ams-headquarters-basement-lab-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Transmission Station 1AT-U03 (Enclave Research Facility) (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-transmission-station-1at-u03-enclave-research-facility-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault 94 G.E.C.K. Wing (The Mire)",
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/the-mire-vault-94-g-e-c-k-wing-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ],
+ "breakdown_lead": "Grows here:",
+ "in_place_caption": "Plant in place",
+ "fixed_counts": [
+  {
+   "count": 145,
+   "label": "Cranberry plants"
+  },
+  {
+   "count": 32,
+   "label": "Loose Cranberries, each with a 50% chance to be there"
+  }
+ ],
+ "fixed_note": [
+  "The loose Cranberries are player cell activated spawns which means that they might not be there for you the first time you fast-travel to the location. Fast Travel between the location and your camp a few times until they spawn. If they do not spawn then either another player has already grabbed them or you need to re-set your pick-up history list.",
+  "Inside Vault 94, each spot has a 10% chance to grow the nuked version (Blast Berry) instead, which gives Raw Crimson Flux."
+ ],
+ "regions": [
+  {
+   "region": "Ash Heap",
+   "locations": []
+  },
+  {
+   "region": "Atlantic City",
+   "locations": []
+  },
+  {
+   "region": "Burning Springs",
+   "locations": []
+  },
+  {
+   "region": "Cranberry Bog",
+   "locations": [
+    {
+     "marker": "Mac's Farm",
+     "count": 32,
+     "sources": {
+      "static": 14,
+      "direct": 18
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-macs-farm-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "37D614",
+      "37D631",
+      "37D63A",
+      "37D655",
+      "37D672",
+      "37D676",
+      "37D67C",
+      "37D68F",
+      "37D699",
+      "37D69D",
+      "37D6A2",
+      "37D6A3",
+      "3EA54B",
+      "3EA54F",
+      "3EA553",
+      "3EA555",
+      "3EA556",
+      "3EA558",
+      "3EA55A",
+      "3EA535",
+      "3EA537",
+      "3EA53A",
+      "3EA53C",
+      "3EA53F",
+      "3EA540",
+      "3EA541",
+      "3EA544",
+      "3EA545",
+      "3EA546",
+      "3EA549",
+      "3EA54D",
+      "3EA54E"
+     ],
+     "coords": [
+      171115.84375,
+      -73020.6484375
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 14,
+       "source_type": "static"
+      },
+      {
+       "label": "Loose Cranberries",
+       "count": 18,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #14",
+       "ref": "37D614",
+       "source_type": "static",
+       "coords": [
+        171115.84375,
+        -73020.6484375
+       ],
+       "image_top": "",
+       "directions": "In the water in the lake out the back of the farm. Watch out for the Mirelurk Queen.",
+       "image_bottom": "",
+       "refs": [
+        "37D614",
+        "37D631",
+        "37D63A",
+        "37D655",
+        "37D672",
+        "37D676",
+        "37D67C",
+        "37D68F",
+        "37D699",
+        "37D69D",
+        "37D6A2",
+        "37D6A3",
+        "3EA54B",
+        "3EA54F"
+       ]
+      },
+      {
+       "label": "Loose Cranberries #1 to #5",
+       "ref": "3EA553",
+       "source_type": "direct",
+       "coords": [
+        169940.3,
+        -71196.6
+       ],
+       "image_top": "",
+       "directions": "In the shed on the edge of the lake.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-macs-farm-shed-item.avif",
+       "note": "50% chance to be there",
+       "refs": [
+        "3EA553",
+        "3EA555",
+        "3EA556",
+        "3EA558",
+        "3EA55A"
+       ]
+      },
+      {
+       "label": "Loose Cranberries #6 to #18",
+       "ref": "3EA535",
+       "source_type": "direct",
+       "coords": [
+        170457.8,
+        -73362.1
+       ],
+       "image_top": "",
+       "directions": "In and around the boat in the middle of the lake.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-macs-farm-boat-item.avif",
+       "note": "50% chance to be there",
+       "refs": [
+        "3EA535",
+        "3EA537",
+        "3EA53A",
+        "3EA53C",
+        "3EA53F",
+        "3EA540",
+        "3EA541",
+        "3EA544",
+        "3EA545",
+        "3EA546",
+        "3EA549",
+        "3EA54D",
+        "3EA54E"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Creekside Sundew Grove",
+     "count": 22,
+     "sources": {
+      "static": 22
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-creekside-sundew-grove-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "34D39F",
+      "34D3A0",
+      "34D3A1",
+      "34D3A2",
+      "34D3A3",
+      "34D3A4",
+      "34D3A5",
+      "34D3A6",
+      "378EFF",
+      "378F00",
+      "378F01",
+      "378F02",
+      "378F03",
+      "378F06",
+      "378F07",
+      "378F09",
+      "4F8A84",
+      "4F8A85",
+      "4F8A87",
+      "4F8A88",
+      "4F8A89",
+      "4F8A8A"
+     ],
+     "coords": [
+      162032.859375,
+      -78107.125
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 22,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #22",
+       "ref": "34D39F",
+       "source_type": "static",
+       "coords": [
+        162032.859375,
+        -78107.125
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, run forward and enter the grove. The cranberry plants are scattered throughout the grove in both the trenches and around the base of the trees.",
+       "image_bottom": "",
+       "refs": [
+        "34D39F",
+        "34D3A0",
+        "34D3A1",
+        "34D3A2",
+        "34D3A3",
+        "34D3A4",
+        "34D3A5",
+        "34D3A6",
+        "378EFF",
+        "378F00",
+        "378F01",
+        "378F02",
+        "378F03",
+        "378F06",
+        "378F07",
+        "378F09",
+        "4F8A84",
+        "4F8A85",
+        "4F8A87",
+        "4F8A88",
+        "4F8A89",
+        "4F8A8A"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Ranger District Office",
+     "count": 2,
+     "sources": {
+      "static": 2
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-ranger-district-office-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "30F513",
+      "30F515"
+     ],
+     "coords": [
+      151061.09375,
+      -87161.09375
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 2,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 and #2",
+       "ref": "30F513",
+       "source_type": "static",
+       "coords": [
+        151061.09375,
+        -87161.09375
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in point, turn NW and line up with the Ranger Lookout tower. Run over to the tower and stop under the stairs. Face West and walk over to the fence. Turn right and follow the fence around until you get to a hole in the fence on your left. On your right will be the 2 Cranberry plants.",
+       "image_bottom": "",
+       "refs": [
+        "30F513",
+        "30F515"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Superior Sunset Farm",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-superior-sunset-farm-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "37910C",
+      "37915D",
+      "379161",
+      "379167"
+     ],
+     "coords": [
+      121691.2265625,
+      -102639.0625
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #4",
+       "ref": "37910C",
+       "source_type": "static",
+       "coords": [
+        122384.2421875,
+        -102842.515625
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, run straight over to the ruined house in front of you. Follow the house around to the back and you will see the lake. Two of the Cranberry plants are on either side of the pier and the last two can be found by walking around the edge of the lake.",
+       "image_bottom": "",
+       "refs": [
+        "37910C",
+        "37915D",
+        "379161",
+        "379167"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Veiled Sundew Grove",
+     "count": 15,
+     "sources": {
+      "static": 15
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-veiled-sundew-grove-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "32F317",
+      "32F319",
+      "364FC7",
+      "377B61",
+      "377B62",
+      "377B63",
+      "377B64",
+      "377B65",
+      "377B66",
+      "377B67",
+      "377B68",
+      "377BD8",
+      "377C2A",
+      "522923",
+      "522933"
+     ],
+     "coords": [
+      173999.90625,
+      -119877.7109375
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 15,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #15",
+       "ref": "32F317",
+       "source_type": "static",
+       "coords": [
+        174528.71875,
+        -120670.3515625
+       ],
+       "image_top": "",
+       "directions": "This grove is a maze. The easiest way to find these is to jump up onto each ledge and look around. Most of the Cranberries can be found in the middle of the grove with the Floaters.",
+       "image_bottom": "",
+       "refs": [
+        "32F317",
+        "32F319",
+        "364FC7",
+        "377B61",
+        "377B62",
+        "377B63",
+        "377B64",
+        "377B65",
+        "377B66",
+        "377B67",
+        "377B68",
+        "377BD8",
+        "377C2A",
+        "522923",
+        "522933"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Sacramental Glade (formerly Cranberry Glade)",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-sacramental-glade-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "2D0F58",
+      "2D0F59",
+      "2D0F5C",
+      "2D0F5D",
+      "2D0F5E",
+      "2D0F5F"
+     ],
+     "coords": [
+      194784.0,
+      -123272.0
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #6",
+       "ref": "2D0F58",
+       "source_type": "static",
+       "coords": [
+        194784.0,
+        -123272.0
+       ],
+       "image_top": "",
+       "directions": "These can be difficult to find and I don't really recommend hitting this location to farm unless you really really need the cranberries. Use the survival tent trick to locate the plants more easily.",
+       "image_bottom": "",
+       "refs": [
+        "2D0F58",
+        "2D0F59",
+        "2D0F5C",
+        "2D0F5D",
+        "2D0F5E",
+        "2D0F5F"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Overgrown Sundew Grove",
+     "count": 15,
+     "sources": {
+      "static": 15
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-overgrown-sundew-grove-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "1411BA",
+      "273CAF",
+      "2CB30E",
+      "2CB30F",
+      "2F7217",
+      "2F7218",
+      "3705CB",
+      "370E2D",
+      "370E2E",
+      "370E33",
+      "522937",
+      "522938",
+      "522939",
+      "52293A",
+      "52293B"
+     ],
+     "coords": [
+      185430.421875,
+      -171886.78125
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 15,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #15",
+       "ref": "1411BA",
+       "source_type": "static",
+       "coords": [
+        185430.421875,
+        -171886.78125
+       ],
+       "image_top": "",
+       "directions": "Most of the plants are in and around the ruined house in the middle of the grove.",
+       "image_bottom": "",
+       "refs": [
+        "1411BA",
+        "273CAF",
+        "2CB30E",
+        "2CB30F",
+        "2F7217",
+        "2F7218",
+        "3705CB",
+        "370E2D",
+        "370E2E",
+        "370E33",
+        "522937",
+        "522938",
+        "522939",
+        "52293A",
+        "52293B"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Sunrise Field",
+     "count": 26,
+     "sources": {
+      "static": 26
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-sunrise-field-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "35EB91",
+      "35EB92",
+      "35EB93",
+      "35EB94",
+      "35EB95",
+      "35EB96",
+      "35EBCB",
+      "360EA9",
+      "360ECF",
+      "360EE2",
+      "360EF4",
+      "360EF5",
+      "360F08",
+      "360F1A",
+      "360F2D",
+      "360F2E",
+      "360F3F",
+      "360F48",
+      "363385",
+      "58D8EE",
+      "363383",
+      "363386",
+      "363384",
+      "3630E6",
+      "3630E8",
+      "363123"
+     ],
+     "coords": [
+      151681.21875,
+      -162963.53125
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 26,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #18",
+       "ref": "35EB91",
+       "source_type": "static",
+       "coords": [
+        151681.21875,
+        -162963.53125
+       ],
+       "image_top": "",
+       "directions": "In the lake behind the main house.",
+       "image_bottom": "",
+       "refs": [
+        "35EB91",
+        "35EB92",
+        "35EB93",
+        "35EB94",
+        "35EB95",
+        "35EB96",
+        "35EBCB",
+        "360EA9",
+        "360ECF",
+        "360EE2",
+        "360EF4",
+        "360EF5",
+        "360F08",
+        "360F1A",
+        "360F2D",
+        "360F2E",
+        "360F3F",
+        "360F48"
+       ]
+      },
+      {
+       "label": "Cranberry #19",
+       "ref": "363385",
+       "source_type": "static",
+       "coords": [
+        157338.65625,
+        -170429.25
+       ],
+       "image_top": "",
+       "directions": "On the edge of the lake are 2 sheds with red roofs. Stand on top of the larger one (the yellow pump) and face South. You should see a group of trees in front of you. Run straight over to those trees and the first Cranberry plant will be next to the last tree.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #20 and #21",
+       "ref": "58D8EE",
+       "source_type": "static",
+       "coords": [
+        161321.8125,
+        -167006.015625
+       ],
+       "image_top": "",
+       "directions": "From that Cranberry plant, face East and move until you are in line with the fissure site map icon. Walk forward and you will see a blue tent in the middle of a group of trees. There are 2 more Cranberry plants, one on the side of the tent and the other next to the cooking station.",
+       "image_bottom": "",
+       "refs": [
+        "58D8EE",
+        "363383"
+       ]
+      },
+      {
+       "label": "Cranberry #22",
+       "ref": "363386",
+       "source_type": "static",
+       "coords": [
+        161704.1875,
+        -170911.875
+       ],
+       "image_top": "",
+       "directions": "Stand on top of the blue tent and face South. You will see a group of trees in front of you. The Cranberry plant is just before the first tree in the group.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #23",
+       "ref": "363384",
+       "source_type": "static",
+       "coords": [
+        147490.375,
+        -171996.53125
+       ],
+       "image_top": "",
+       "directions": "From the Cranberry plant above, face West and run straight forward until you see some small broken wooden buildings. There is one Cranberry plant next to the NPC chopping wood, behind the red shed.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #24",
+       "ref": "3630E6",
+       "source_type": "static",
+       "coords": [
+        142048.375,
+        -172364.234375
+       ],
+       "image_top": "",
+       "directions": "Stand on top of the red shed and face West. There is a group of trees to your right in the distance. Run over to the trees and keep them on your right. You will see another Cranberry plant on the edge of the trees just before a log laying on the ground.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #25",
+       "ref": "3630E8",
+       "source_type": "static",
+       "coords": [
+        138354.96875,
+        -177749.6875
+       ],
+       "image_top": "",
+       "directions": "From there face SW and run straight towards the group of trees. When you get closer to the trees you will see a red patch of \"grass\" in the semi-circle of the trees. Stop at the diseased cranberry plant in the middle of the semi-circle of trees and face South. Walk straight forward a few meters and you will walk through the next Cranberry plant.",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #26",
+       "ref": "363123",
+       "source_type": "static",
+       "coords": [
+        136431.328125,
+        -178964.9375
+       ],
+       "image_top": "",
+       "directions": "From that plant, keep walking South until you get to the edge of the trench. Turn right and follow the trench straight slowly while looking to your right for the next Cranberry plant.",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Sparse Sundew Grove",
+     "count": 5,
+     "sources": {
+      "static": 5
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-bog-sparse-sundew-grove-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3B1337",
+      "3B1338",
+      "3B1339",
+      "3B1346",
+      "3B1354"
+     ],
+     "coords": [
+      123236.3359375,
+      -175563.421875
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 5,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #5",
+       "ref": "3B1337",
+       "source_type": "static",
+       "coords": [
+        123603.5625,
+        -175570.140625
+       ],
+       "image_top": "",
+       "directions": "Unless you also are looking for Pitcher Plants, there is no point in visiting this location to look for cranberries. They are hard to find and there are only 5 of them.",
+       "image_bottom": "",
+       "refs": [
+        "3B1337",
+        "3B1338",
+        "3B1339",
+        "3B1346",
+        "3B1354"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "AMS Headquarters Basement Lab",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "600134"
+     ],
+     "coords": [
+      -1743.9,
+      -2763.0
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 1,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries",
+       "ref": "600134",
+       "source_type": "direct",
+       "coords": [
+        -1743.9,
+        -2763.0
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "50% chance to be there"
+      }
+     ]
+    },
+    {
+     "marker": "Appalachian Antiques",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "36B748",
+      "36B762",
+      "36B766"
+     ],
+     "coords": [
+      118630.140625,
+      -139063.5
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1",
+       "ref": "36B748",
+       "source_type": "static",
+       "coords": [
+        118630.140625,
+        -139063.5
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #2",
+       "ref": "36B762",
+       "source_type": "static",
+       "coords": [
+        119623.4609375,
+        -138503.3125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #3",
+       "ref": "36B766",
+       "source_type": "static",
+       "coords": [
+        114240.671875,
+        -133702.75
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Big Bend Tunnel East",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "36B718",
+      "36B732",
+      "36B73E",
+      "36B756"
+     ],
+     "coords": [
+      118622.46875,
+      -150814.078125
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1",
+       "ref": "36B718",
+       "source_type": "static",
+       "coords": [
+        118622.46875,
+        -150814.078125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #2",
+       "ref": "36B732",
+       "source_type": "static",
+       "coords": [
+        116103.296875,
+        -145596.671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #3",
+       "ref": "36B73E",
+       "source_type": "static",
+       "coords": [
+        117312.796875,
+        -142407.1875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #4",
+       "ref": "36B756",
+       "source_type": "static",
+       "coords": [
+        109259.09375,
+        -144761.171875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Fissure Site",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "16D668"
+     ],
+     "coords": [
+      171766.5625,
+      -158018.5
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry",
+       "ref": "16D668",
+       "source_type": "static",
+       "coords": [
+        171766.5625,
+        -158018.5
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Lost Home",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "36B6DE",
+      "36B702",
+      "3B131D"
+     ],
+     "coords": [
+      125706.25,
+      -165185.09375
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1",
+       "ref": "36B6DE",
+       "source_type": "static",
+       "coords": [
+        130779.921875,
+        -163530.46875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #2",
+       "ref": "36B702",
+       "source_type": "static",
+       "coords": [
+        131294.0625,
+        -163327.625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #3",
+       "ref": "3B131D",
+       "source_type": "static",
+       "coords": [
+        125706.25,
+        -165185.09375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "NAR Repair Yard",
+     "count": 6,
+     "sources": {
+      "static": 6
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "36B6F6",
+      "36B700",
+      "36B712",
+      "36B716",
+      "36B720",
+      "36B722"
+     ],
+     "coords": [
+      124941.8984375,
+      -157278.5625
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 6,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1",
+       "ref": "36B6F6",
+       "source_type": "static",
+       "coords": [
+        124941.8984375,
+        -157278.5625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #2",
+       "ref": "36B700",
+       "source_type": "static",
+       "coords": [
+        131281.4375,
+        -155885.28125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #3",
+       "ref": "36B712",
+       "source_type": "static",
+       "coords": [
+        124729.5390625,
+        -152858.015625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #4",
+       "ref": "36B716",
+       "source_type": "static",
+       "coords": [
+        123212.0,
+        -148585.71875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #5",
+       "ref": "36B720",
+       "source_type": "static",
+       "coords": [
+        127232.8984375,
+        -148675.109375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #6",
+       "ref": "36B722",
+       "source_type": "static",
+       "coords": [
+        127431.5078125,
+        -152860.140625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Forest",
+   "locations": [
+    {
+     "marker": "Aaronholt Homestead",
+     "count": 10,
+     "sources": {
+      "static": 10
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-aaronholt-homestead-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "27BAAD",
+      "27BAAE",
+      "27BAAF",
+      "27BAB0",
+      "27BAB1",
+      "27BAB2",
+      "27BAB3",
+      "27BAB4",
+      "27BAB5",
+      "27BAB6"
+     ],
+     "coords": [
+      -125986.6015625,
+      174735.453125
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 10,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #10",
+       "ref": "27BAAD",
+       "source_type": "static",
+       "coords": [
+        -125986.6015625,
+        174735.453125
+       ],
+       "image_top": "",
+       "directions": "From the spawn in point, face South and run forward. Go past the picnic table and the cooking station and then jump off the cliff to land in the backfield. You will see the Cranberry plants on your right.",
+       "image_bottom": "",
+       "refs": [
+        "27BAAD",
+        "27BAAE",
+        "27BAAF",
+        "27BAB0",
+        "27BAB1",
+        "27BAB2",
+        "27BAB3",
+        "27BAB4",
+        "27BAB5",
+        "27BAB6"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Lady Janet's Soft Serve - Alice in Wonderland Tea Party",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-lady-janets-soft-serve-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "391113"
+     ],
+     "coords": [
+      -123804.7,
+      142124.7
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 1,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries",
+       "ref": "391113",
+       "source_type": "direct",
+       "coords": [
+        -123804.7,
+        142124.7
+       ],
+       "image_top": "",
+       "directions": "It's going to be easier if you fast-travel to Lady Janet's Soft Serve, mark the tea party on your map, and then run over. There is also a sugar, cream, and rum spawn here.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-lady-janets-soft-serve-item.avif",
+       "note": "50% chance to be there"
+      }
+     ]
+    },
+    {
+     "marker": "Point Pleasant",
+     "count": 3,
+     "sources": {
+      "direct": 3
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-point-pleasant-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6195BA",
+      "6195BB",
+      "6195C1"
+     ],
+     "coords": [
+      -177325.3,
+      74717.7
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 3,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries #1 to #3",
+       "ref": "6195BA",
+       "source_type": "direct",
+       "coords": [
+        -177325.3,
+        74717.7
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, follow the road straight until you get to the broken Nuka Cola machine and the Bank on your right. Behind the Nuka Cola machine is a small building. You can either jump or jetpack to the top, or there are stairs around the back. Once you are standing on top of the building, face East and walk across the wood log bridge to the Bank. At the Bank, turn North and walk across the wood log bridge. The Cranberries can be found on the altars on either side of the Mothman Throne.",
+       "image_bottom": "",
+       "note": "50% chance to be there",
+       "refs": [
+        "6195BA",
+        "6195BB",
+        "6195C1"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Helvetia",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-helvetia-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3F17BC"
+     ],
+     "coords": [
+      -36483.4,
+      34094.4
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 1,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries",
+       "ref": "3F17BC",
+       "source_type": "direct",
+       "coords": [
+        -36483.4,
+        34094.4
+       ],
+       "image_top": "",
+       "directions": "From the spawn-in point, follow the road South, past the yellow building, and then turn right. Walk down the road and enter the red building on your right. Inside the building, turn right and walk to the end. In the kitchen, in the blue fridge is the cranberry. Don't forget to check the hotel, Freyja's Haus Restaurant, and The Honey Haus for salt, pepper, sugar, and spice spawns.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-helvetia-item.avif",
+       "note": "50% chance to be there"
+      }
+     ]
+    },
+    {
+     "marker": "The Giant Teapot",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-the-giant-teapot-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "366F82"
+     ],
+     "coords": [
+      -132611.1,
+      -29998.2
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 1,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries",
+       "ref": "366F82",
+       "source_type": "direct",
+       "coords": [
+        -132611.1,
+        -29998.2
+       ],
+       "image_top": "",
+       "directions": "While tempting, try to avoid blowing up the cars in the carpark until after you have looted everything. From the fast travel point, face West and run over to the Giant Teapot. Inside the Teapot, in the fridge is the cranberry. Grab the sugar while you are here.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/forest-the-giant-teapot-item.avif",
+       "note": "50% chance to be there"
+      }
+     ]
+    },
+    {
+     "marker": "Enclave Research Facility",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5E7019"
+     ],
+     "coords": [
+      1894.89794921875,
+      6939.77294921875
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry",
+       "ref": "5E7019",
+       "source_type": "static",
+       "coords": [
+        1894.89794921875,
+        6939.77294921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Savage Divide",
+   "locations": [
+    {
+     "marker": "Dent & Sons Construction - Thomas Farm",
+     "count": 4,
+     "sources": {
+      "static": 4
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/savage-divide-dent-and-sons-construction-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "397162",
+      "397163",
+      "397164",
+      "397165"
+     ],
+     "coords": [
+      -13771.021484375,
+      -168392.21875
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 4,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1 to #4",
+       "ref": "397162",
+       "source_type": "static",
+       "coords": [
+        -13771.021484375,
+        -168392.21875
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, turn East and run up the road. When you get to the back of the green truck and trailer, stop and face East. You will see a tree in front of you and a red barn/building behind the tree. Run over to the red barn and stop at the windmill. The cranberry plants are in the farm rows in front of you.",
+       "image_bottom": "",
+       "refs": [
+        "397162",
+        "397163",
+        "397164",
+        "397165"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "Skyline Valley",
+   "locations": [
+    {
+     "marker": "Shining Creek Cavern",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "791B5F",
+      "791B60"
+     ],
+     "coords": [
+      95509.5,
+      -225738.8
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 2,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries #1",
+       "ref": "791B5F",
+       "source_type": "direct",
+       "coords": [
+        95509.5,
+        -225738.8
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "50% chance to be there"
+      },
+      {
+       "label": "Loose Cranberries #2",
+       "ref": "791B60",
+       "source_type": "direct",
+       "coords": [
+        95518.9,
+        -225717.3
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "note": "50% chance to be there"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Mire",
+   "locations": [
+    {
+     "marker": "Mosstown",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/the-mire-mosstown-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "3AB4BD",
+      "3AB4BE"
+     ],
+     "coords": [
+      137561.3,
+      71083.2
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 2,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries #1 and #2",
+       "ref": "3AB4BD",
+       "source_type": "direct",
+       "coords": [
+        137561.3,
+        71083.2
+       ],
+       "image_top": "",
+       "directions": "From the spawn in point, face North and run forward. Enter the compound and look for the Hot Dog sign in front of you/on your left. Stand at the sign and face East. The cranberry spawn is in the bar in front of you, on the back shelf, next to a sugar spawn. Check both sets of buildings for Sugar Bombs w/rads, salt, pepper, spices, sugar, company tea, and canned coffee spawns.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/the-mire-mosstown-item.avif",
+       "note": "50% chance to be there",
+       "refs": [
+        "3AB4BD",
+        "3AB4BE"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "The General's Steakhouse",
+     "count": 3,
+     "sources": {
+      "direct": 3
+     },
+     "image_top": "/wp-content/uploads/guide-images/farming-plants/cranberries/the-mire-the-generals-steakhouse-map.avif",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "33E10A",
+      "33E10B",
+      "33E10C"
+     ],
+     "coords": [
+      183120.4,
+      -56354.6
+     ],
+     "breakdown": [
+      {
+       "label": "Loose Cranberries",
+       "count": 3,
+       "source_type": "direct",
+       "rate_display": "50%"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Loose Cranberries #1 to #3",
+       "ref": "33E10A",
+       "source_type": "direct",
+       "coords": [
+        183120.4,
+        -56354.6
+       ],
+       "image_top": "",
+       "directions": "From the fast travel point, cross the road and run over the steakhouse. Stop at the white picket fence and face North. Follow the white picket fence to the end, cross the road, and keep walking until you get to the water. There should be an island in front of you/to the left. Stand on the broken boat pier that is connected to the island and walk forward a few steps. The cranberries are in a bowl to the right of the skeleton. Check the steakhouse for salt, pepper, sugar, spices, and cooking oil while you are here.",
+       "image_bottom": "/wp-content/uploads/guide-images/farming-plants/cranberries/the-mire-the-generals-steakhouse-item.avif",
+       "note": "50% chance to be there",
+       "refs": [
+        "33E10A",
+        "33E10B",
+        "33E10C"
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Vault 94",
+     "count": 3,
+     "sources": {
+      "static": 3
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5BF03B",
+      "5BF03F",
+      "5C0743"
+     ],
+     "coords": [
+      -10667.9873046875,
+      -2064.083984375
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 3,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry #1",
+       "ref": "5BF03B",
+       "source_type": "static",
+       "coords": [
+        -10751.546875,
+        -2061.71728515625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #2",
+       "ref": "5BF03F",
+       "source_type": "static",
+       "coords": [
+        -10667.9873046875,
+        -2064.083984375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Cranberry #3",
+       "ref": "5C0743",
+       "source_type": "static",
+       "coords": [
+        -16881.94921875,
+        -1398.78698730469
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
+     "marker": "Vault 94 G.E.C.K. Wing",
+     "count": 1,
+     "sources": {
+      "static": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5D6FA7"
+     ],
+     "coords": [
+      -4688.46728515625,
+      -6951.89794921875
+     ],
+     "breakdown": [
+      {
+       "label": "Cranberry",
+       "count": 1,
+       "source_type": "static"
+      }
+     ],
+     "spawns": [
+      {
+       "label": "Cranberry",
+       "ref": "5D6FA7",
+       "source_type": "static",
+       "coords": [
+        -4688.46728515625,
+        -6951.89794921875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "region": "The Pitt",
+   "locations": []
+  },
+  {
+   "region": "Toxic Valley",
+   "locations": []
+  }
+ ],
+ "chance_spawns": {
+  "regions": [],
+  "total_markers": 0,
+  "total": 0,
+  "no_maps": true
+ },
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberries-credit-duchessflame.avif",
+   "caption": "Cranberries",
+   "credit": "Image credit: DuchessFlame",
+   "fit": "contain"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-plant-credit-duchessflame.avif",
+   "caption": "Cranberry plant",
+   "credit": "Image credit: DuchessFlame",
+   "fit": "contain"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-plant-1-credit-duchessflame.avif",
+   "caption": "Cranberry plant, style 1",
+   "credit": "Image credit: DuchessFlame",
+   "fit": "contain"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-plant-2-credit-duchessflame.avif",
+   "caption": "Cranberry plant, style 2",
+   "credit": "Image credit: DuchessFlame",
+   "fit": "contain"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/cranberry-plant-3-credit-duchessflame.avif",
+   "caption": "Cranberry plant, style 3",
+   "credit": "Image credit: DuchessFlame",
+   "fit": "contain"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/tent-trick-before-credit-duchessflame.avif",
+   "caption": "Tent trick: before",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-plants/cranberries/tent-trick-after-credit-duchessflame.avif",
+   "caption": "Tent trick: after",
+   "credit": "Image credit: DuchessFlame"
+  }
+ ]
+}

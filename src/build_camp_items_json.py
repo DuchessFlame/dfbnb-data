@@ -646,6 +646,12 @@ def parse_book_for_plan(book_row, glob_index):
     return result
 
 # --- Obtain ---
+# Items Bethesda sold on their own, with no bundle found: "certain bundles" would be
+# wrong. Evidence per item in data/camp/resource_producers.json -> atom_shop_single.
+_ATOM_SHOP_SINGLE = {}
+ATOM_SHOP_SINGLE_LINE = "Can be purchased from the Atom Shop when it is in stock."
+
+
 def resolve_obtain(entm_edid, book_data):
     edid_l = (entm_edid or "").lower()
     season = parse_season_from_edid(entm_edid)
@@ -1094,6 +1100,40 @@ def find_entm_via_cobj_refs(cont_formid, cobj_rows, entm_formid_index):
                     fid = extract_formid_from_ref(seg)
                     if fid and fid in entm_formid_index: return entm_formid_index[fid]
     return None
+
+def build_list_gates(lvli_entry_rows):
+    """{CONT FormID: (build list FormID, ENTM FormID)} for containers a workshop build
+    list hands out behind HasEntitlement. The Steam Boiler shares the Water Boiler's
+    recipe and RESO, so this is the only record tying it to its own Atom Shop entry
+    (23 Dec 2026)."""
+    out = {}
+    for r in lvli_entry_rows:
+        ref = (r.get("LVLO_Reference") or "").split(":")
+        if len(ref) < 3 or ref[2] != "CONT": continue
+        conds = " ".join(v for k, v in r.items() if k and k.startswith("Cond") and isinstance(v, str))
+        m = re.search(r"HasEntitlement\(.*?\[ENTM:([0-9A-Fa-f]{8})\]", conds)
+        if m:
+            out.setdefault(ref[0].strip().upper(),
+                           ((r.get("LVLI_FormID") or "").strip().upper(), m.group(1).upper()))
+    return out
+
+
+def workshop_count_limits(tsv_root):
+    """{COBJ FormID: build limit}, from the *WorkshopCount* GLOBs. Streamed: the GLOB
+    export is thousands of columns wide."""
+    path = _find_latest_tsv(tsv_root, "**/GLOB_Export_*.tsv") if tsv_root else None
+    out = {}
+    if not path: return out
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        for row in csv.reader(fh, delimiter="\t"):
+            if len(row) < 5 or "workshopcount" not in row[1].lower() or starts_cut(row[1]): continue
+            val = safe_float(row[2])
+            for ref in row[4:]:
+                parts = ref.split(":")
+                if val is not None and len(parts) >= 3 and parts[2] == "COBJ":
+                    out[parts[0].upper()] = int(val)
+    return out
+
 
 def _name_token(edid):
     s = (edid or "").lower()
@@ -1604,9 +1644,10 @@ def main():
     else:
         print("[WARN] No --tsv-root; drop rates will be empty.", file=sys.stderr)
     os.makedirs(args.outdir, exist_ok=True)
-    global HOSTED, _PRODUCER_ETDI_BY_NAME, _EXCLUDED_BY_PAGE
+    global HOSTED, _PRODUCER_ETDI_BY_NAME, _EXCLUDED_BY_PAGE, _ATOM_SHOP_SINGLE
     try:
         _PRODUCER_ETDI_BY_NAME = camp_config.load("resource_producers").get("etdi_by_name", {})
+        _ATOM_SHOP_SINGLE = camp_config.load("resource_producers").get("atom_shop_single", {})
     except FileNotFoundError:
         _PRODUCER_ETDI_BY_NAME = {}
     print("  producer ETDI overrides loaded: {}".format(len(_PRODUCER_ETDI_BY_NAME)), file=sys.stderr)
@@ -1645,6 +1686,22 @@ def main():
     can_test_workshop = bool(acti_rows and furn_rows)
     print("Grouping RESO...", file=sys.stderr)
     station_groups = group_reso_by_station(reso_rows, avif_to_cont)
+    # Only entitlements whose own RESO makes nothing (Steam Boiler): any other shared
+    # container is a base item with skins, and must keep its own name.
+    empty_entms = set()
+    for rr in reso_rows:
+        re_edid = clean_str(rr.get("EDID") or "")
+        if (is_camp_resource(re_edid) and not is_excluded(re_edid)
+                and not extract_lvli_formid(clean_str(rr.get("NAM2_Produce") or ""))):
+            em = find_entm_by_token_match(entm_rows, re_edid)
+            if em: empty_entms.add((em.get("FormID") or "").strip().upper())
+    list_gates = {c: g for c, g in build_list_gates(lvli_entry_rows).items() if g[1] in empty_entms}
+    print("  empty RESO joined to its build-list container: {}".format(
+        ", ".join(sorted(entm_fid_idx[g[1]].get("FULL") or g[1] for g in list_gates.values()
+                         if g[1] in entm_fid_idx)) or "none"), file=sys.stderr)
+    count_limits = workshop_count_limits(root)
+    recipe_by_list = {(r.get("CNAM_FormID") or "").strip().upper(): (r.get("COBJ_FormID") or "").strip().upper()
+                      for r in cobj_rows if not _NOT_A_BUILD_RECIPE.search((r.get("COBJ_EDID") or "").strip())}
     print("  {} groups, {} RESOs".format(len(station_groups), sum(len(v) for v in station_groups.values())), file=sys.stderr)
     col_items, res_items, ws_items, seen = [], [], [], set()
     for cont_key, grp in station_groups.items():
@@ -1660,6 +1717,9 @@ def main():
         if cont_row: entm_row = find_entm_via_cont_refs(cont_row, entm_fid_idx)
         if cont_row and not entm_row:
             entm_row = find_entm_via_cobj_refs((cont_row.get("FormID") or "").strip().upper(), cobj_rows, entm_fid_idx)
+        gate = list_gates.get((cont_row.get("FormID") or "").strip().upper()) if cont_row else None
+        gated = bool(gate and not entm_row and entm_fid_idx.get(gate[1]))
+        if gated: entm_row = entm_fid_idx[gate[1]]
         if not entm_row:
             # Direct collectron token index first — it is exact where the fuzzy
             # scorer below guesses (and often gave up entirely).
@@ -1716,6 +1776,15 @@ def main():
         item = build_station_item(grp, cont_row, entm_row, cobj_row, book_row,
             glob_index, glob_edid_index, entries_index, list_index, is_col, sf, prev_col if is_col else prev_res, today)
         if item is None: continue
+        limit = count_limits.get(recipe_by_list.get(gate[0], "")) if gated else None
+        if limit is not None:
+            item["buildInfo"] = re.sub(r"(Build Limit per (?:Camp|Workshop)): \d+",
+                                       r"\g<1>: {}".format(limit), item["buildInfo"])
+        single = _ATOM_SHOP_SINGLE.get((item.get("entmFormId") or "").upper())
+        if single and item["howToObtain"]["method"] == "atom":
+            item["howToObtain"]["display"] = ATOM_SHOP_SINGLE_LINE
+            for r in item["obtainRoutes"]:
+                if r["route"] == "Atom Shop": r["lines"] = [ATOM_SHOP_SINGLE_LINE]
         fid = item["formId"]
         if fid in seen: continue
         seen.add(fid)

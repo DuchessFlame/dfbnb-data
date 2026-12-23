@@ -1,5 +1,5 @@
 {
- "_note": "Pages built by build_wild() in src/build_plant_combo_guides.py: wild plants on the farming guide layout. Directions are Duchess's own Wix wording (grammar only). Spawns, counts and chances always come from the game files. Pictures live in /wp-content/uploads/guide-images/farming-plants/<slug>/. merge/rename: marker names as shown on the page. rooms: spot labels inside one interior. groups: spots that share one photo and one set of directions.",
+ "_note": "Pages built by build_wild() in src/build_plant_combo_guides.py: wild plants on the farming guide layout. Directions are Duchess's own Wix wording (grammar only). Spawns, counts and chances always come from the game files. Pictures live in /wp-content/uploads/guide-images/farming-plants/<slug>/. merge/rename: marker names as shown on the page. rooms: spot labels inside one interior. groups: spots that share one photo and one set of directions. loose: the item lying about in the world, from the named placed lists. server_folder: only when the folder on the server isn't the slug.",
  "kaleidopore": {
   "spot_label": "Kaleidopore",
   "blurb": "Where to find Kaleidopore in Fallout 76. Picking one gives you a Kaleidopore Flower, used to make Formula P.",
@@ -326,7 +326,12 @@
   },
   "spawn_text": {
    "The Mire|Ella Ames' Bunker": {
-    "groups": [["59B227", "59B228"]],
+    "groups": [
+     [
+      "59B227",
+      "59B228"
+     ]
+    ],
     "spawns": {
      "59B227": {
       "directions": "From the fast travel point, face southeast and align yourself with the Thunder Mt. Power Plant Yard workshop marker. Run forward, through the water, and around some trees. Keep going until you see a Cultist Mothman shrine on your left. The Cultist should attack you as you pass. If you reach the bridge, you've gone too far and need to turn back. The Gut Shrooms are in the eyes on the skull."
@@ -352,5 +357,530 @@
     "credit": "Image credit: DuchessFlame"
    }
   ]
+ },
+ "cranberries": {
+  "spot_label": "Cranberry",
+  "blurb": "Where to find and how to farm for Cranberries in Fallout 76.",
+  "loose": {
+   "lists": [
+    "00215186"
+   ],
+   "label": "Loose Cranberries",
+   "plants_label": "Cranberry plants"
+  },
+  "merge": [
+   {
+    "from": [
+     "Cranberry Bog",
+     "Sparse Sundew Grove"
+    ],
+    "to": [
+     "Cranberry Bog",
+     "Sunrise Field"
+    ],
+    "refs": [
+     "3630E8",
+     "363123"
+    ]
+   }
+  ],
+  "rename": {
+   "Cranberry Bog|Ranger Lookout": "Ranger District Office",
+   "Cranberry Bog|Sacramental Glade": "Sacramental Glade (formerly Cranberry Glade)",
+   "Savage Divide|Dent & Sons Construction": "Dent & Sons Construction - Thomas Farm",
+   "Forest|Anchor Farm": "Lady Janet's Soft Serve - Alice in Wonderland Tea Party"
+  },
+  "fixed_note": [
+   "The loose Cranberries are player cell activated spawns which means that they might not be there for you the first time you fast-travel to the location. Fast Travel between the location and your camp a few times until they spawn. If they do not spawn then either another player has already grabbed them or you need to re-set your pick-up history list."
+  ],
+  "tips": [
+   {
+    "heading": "The tent trick",
+    "text": "If you are having trouble seeing the cranberry plants in the water, then use the tent trick to clear the area. Before and after photos are in the gallery at the bottom of this page. Credit to Jamie MachinegunGOGO for sharing this tip."
+   },
+   {
+    "heading": "Did you know?",
+    "text": "Did you know that Cranberry Glades is a real place?! I thought it was a pretty cool thing to learn about. Looks exactly like the same location in-game...minus the Cultists of course ;)",
+    "links_lead": "Read about it here:",
+    "links": [
+     {
+      "name": "Cranberry Glades",
+      "url": "https://en.wikipedia.org/wiki/Cranberry_Glades"
+     }
+    ]
+   }
+  ],
+  "gallery": [
+   {
+    "file": "cranberries-credit-duchessflame.avif",
+    "caption": "Cranberries",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "cranberry-plant-credit-duchessflame.avif",
+    "caption": "Cranberry plant",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "cranberry-plant-1-credit-duchessflame.avif",
+    "caption": "Cranberry plant, style 1",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "cranberry-plant-2-credit-duchessflame.avif",
+    "caption": "Cranberry plant, style 2",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "cranberry-plant-3-credit-duchessflame.avif",
+    "caption": "Cranberry plant, style 3",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "tent-trick-before-credit-duchessflame.avif",
+    "caption": "Tent trick: before",
+    "credit": "Image credit: DuchessFlame"
+   },
+   {
+    "file": "tent-trick-after-credit-duchessflame.avif",
+    "caption": "Tent trick: after",
+    "credit": "Image credit: DuchessFlame"
+   }
+  ],
+  "spawn_text": {
+   "Forest|Aaronholt Homestead": {
+    "map": "forest-aaronholt-homestead-map.avif",
+    "groups": [
+     [
+      "27BAAD",
+      "27BAAE",
+      "27BAAF",
+      "27BAB0",
+      "27BAB1",
+      "27BAB2",
+      "27BAB3",
+      "27BAB4",
+      "27BAB5",
+      "27BAB6"
+     ]
+    ],
+    "spawns": {
+     "27BAAD": {
+      "directions": "From the spawn in point, face South and run forward. Go past the picnic table and the cooking station and then jump off the cliff to land in the backfield. You will see the Cranberry plants on your right."
+     }
+    }
+   },
+   "Forest|Lady Janet's Soft Serve - Alice in Wonderland Tea Party": {
+    "map": "forest-lady-janets-soft-serve-map.avif",
+    "spawns": {
+     "391113": {
+      "directions": "It's going to be easier if you fast-travel to Lady Janet's Soft Serve, mark the tea party on your map, and then run over. There is also a sugar, cream, and rum spawn here.",
+      "item": "forest-lady-janets-soft-serve-item.avif"
+     }
+    }
+   },
+   "Forest|Point Pleasant": {
+    "map": "forest-point-pleasant-map.avif",
+    "groups": [
+     [
+      "6195BA",
+      "6195BB",
+      "6195C1"
+     ]
+    ],
+    "spawns": {
+     "6195BA": {
+      "directions": "From the fast travel point, follow the road straight until you get to the broken Nuka Cola machine and the Bank on your right. Behind the Nuka Cola machine is a small building. You can either jump or jetpack to the top, or there are stairs around the back. Once you are standing on top of the building, face East and walk across the wood log bridge to the Bank. At the Bank, turn North and walk across the wood log bridge. The Cranberries can be found on the altars on either side of the Mothman Throne."
+     }
+    }
+   },
+   "Forest|Helvetia": {
+    "map": "forest-helvetia-map.avif",
+    "spawns": {
+     "3F17BC": {
+      "directions": "From the spawn-in point, follow the road South, past the yellow building, and then turn right. Walk down the road and enter the red building on your right. Inside the building, turn right and walk to the end. In the kitchen, in the blue fridge is the cranberry. Don't forget to check the hotel, Freyja's Haus Restaurant, and The Honey Haus for salt, pepper, sugar, and spice spawns.",
+      "item": "forest-helvetia-item.avif"
+     }
+    }
+   },
+   "Forest|The Giant Teapot": {
+    "map": "forest-the-giant-teapot-map.avif",
+    "spawns": {
+     "366F82": {
+      "directions": "While tempting, try to avoid blowing up the cars in the carpark until after you have looted everything. From the fast travel point, face West and run over to the Giant Teapot. Inside the Teapot, in the fridge is the cranberry. Grab the sugar while you are here.",
+      "item": "forest-the-giant-teapot-item.avif"
+     }
+    }
+   },
+   "Savage Divide|Dent & Sons Construction - Thomas Farm": {
+    "map": "savage-divide-dent-and-sons-construction-map.avif",
+    "groups": [
+     [
+      "397162",
+      "397163",
+      "397164",
+      "397165"
+     ]
+    ],
+    "spawns": {
+     "397162": {
+      "directions": "From the fast travel point, turn East and run up the road. When you get to the back of the green truck and trailer, stop and face East. You will see a tree in front of you and a red barn/building behind the tree. Run over to the red barn and stop at the windmill. The cranberry plants are in the farm rows in front of you."
+     }
+    }
+   },
+   "The Mire|Mosstown": {
+    "map": "the-mire-mosstown-map.avif",
+    "groups": [
+     [
+      "3AB4BD",
+      "3AB4BE"
+     ]
+    ],
+    "spawns": {
+     "3AB4BD": {
+      "directions": "From the spawn in point, face North and run forward. Enter the compound and look for the Hot Dog sign in front of you/on your left. Stand at the sign and face East. The cranberry spawn is in the bar in front of you, on the back shelf, next to a sugar spawn. Check both sets of buildings for Sugar Bombs w/rads, salt, pepper, spices, sugar, company tea, and canned coffee spawns.",
+      "item": "the-mire-mosstown-item.avif"
+     }
+    }
+   },
+   "The Mire|The General's Steakhouse": {
+    "map": "the-mire-the-generals-steakhouse-map.avif",
+    "groups": [
+     [
+      "33E10A",
+      "33E10B",
+      "33E10C"
+     ]
+    ],
+    "spawns": {
+     "33E10A": {
+      "directions": "From the fast travel point, cross the road and run over the steakhouse. Stop at the white picket fence and face North. Follow the white picket fence to the end, cross the road, and keep walking until you get to the water. There should be an island in front of you/to the left. Stand on the broken boat pier that is connected to the island and walk forward a few steps. The cranberries are in a bowl to the right of the skeleton. Check the steakhouse for salt, pepper, sugar, spices, and cooking oil while you are here.",
+      "item": "the-mire-the-generals-steakhouse-item.avif"
+     }
+    }
+   },
+   "Cranberry Bog|Mac's Farm": {
+    "map": "cranberry-bog-macs-farm-map.avif",
+    "groups": [
+     [
+      "37D614",
+      "37D631",
+      "37D63A",
+      "37D655",
+      "37D672",
+      "37D676",
+      "37D67C",
+      "37D68F",
+      "37D699",
+      "37D69D",
+      "37D6A2",
+      "37D6A3",
+      "3EA54B",
+      "3EA54F"
+     ],
+     [
+      "3EA553",
+      "3EA555",
+      "3EA556",
+      "3EA558",
+      "3EA55A"
+     ],
+     [
+      "3EA535",
+      "3EA537",
+      "3EA53A",
+      "3EA53C",
+      "3EA53F",
+      "3EA540",
+      "3EA541",
+      "3EA544",
+      "3EA545",
+      "3EA546",
+      "3EA549",
+      "3EA54D",
+      "3EA54E"
+     ]
+    ],
+    "spawns": {
+     "37D614": {
+      "directions": "In the water in the lake out the back of the farm. Watch out for the Mirelurk Queen."
+     },
+     "3EA553": {
+      "directions": "In the shed on the edge of the lake.",
+      "item": "cranberry-bog-macs-farm-shed-item.avif"
+     },
+     "3EA535": {
+      "directions": "In and around the boat in the middle of the lake.",
+      "item": "cranberry-bog-macs-farm-boat-item.avif"
+     }
+    }
+   },
+   "Cranberry Bog|Creekside Sundew Grove": {
+    "map": "cranberry-bog-creekside-sundew-grove-map.avif",
+    "groups": [
+     [
+      "34D39F",
+      "34D3A0",
+      "34D3A1",
+      "34D3A2",
+      "34D3A3",
+      "34D3A4",
+      "34D3A5",
+      "34D3A6",
+      "378EFF",
+      "378F00",
+      "378F01",
+      "378F02",
+      "378F03",
+      "378F06",
+      "378F07",
+      "378F09",
+      "4F8A84",
+      "4F8A85",
+      "4F8A87",
+      "4F8A88",
+      "4F8A89",
+      "4F8A8A"
+     ]
+    ],
+    "spawns": {
+     "34D39F": {
+      "directions": "From the fast travel point, run forward and enter the grove. The cranberry plants are scattered throughout the grove in both the trenches and around the base of the trees."
+     }
+    }
+   },
+   "Cranberry Bog|Ranger District Office": {
+    "map": "cranberry-bog-ranger-district-office-map.avif",
+    "groups": [
+     [
+      "30F513",
+      "30F515"
+     ]
+    ],
+    "spawns": {
+     "30F513": {
+      "directions": "From the spawn-in point, turn NW and line up with the Ranger Lookout tower. Run over to the tower and stop under the stairs. Face West and walk over to the fence. Turn right and follow the fence around until you get to a hole in the fence on your left. On your right will be the 2 Cranberry plants."
+     }
+    }
+   },
+   "Cranberry Bog|Superior Sunset Farm": {
+    "map": "cranberry-bog-superior-sunset-farm-map.avif",
+    "groups": [
+     [
+      "37910C",
+      "37915D",
+      "379161",
+      "379167"
+     ]
+    ],
+    "spawns": {
+     "37910C": {
+      "directions": "From the fast travel point, run straight over to the ruined house in front of you. Follow the house around to the back and you will see the lake. Two of the Cranberry plants are on either side of the pier and the last two can be found by walking around the edge of the lake."
+     }
+    }
+   },
+   "Cranberry Bog|Veiled Sundew Grove": {
+    "map": "cranberry-bog-veiled-sundew-grove-map.avif",
+    "groups": [
+     [
+      "32F317",
+      "32F319",
+      "364FC7",
+      "377B61",
+      "377B62",
+      "377B63",
+      "377B64",
+      "377B65",
+      "377B66",
+      "377B67",
+      "377B68",
+      "377BD8",
+      "377C2A",
+      "522923",
+      "522933"
+     ]
+    ],
+    "spawns": {
+     "32F317": {
+      "directions": "This grove is a maze. The easiest way to find these is to jump up onto each ledge and look around. Most of the Cranberries can be found in the middle of the grove with the Floaters."
+     }
+    }
+   },
+   "Cranberry Bog|Sacramental Glade (formerly Cranberry Glade)": {
+    "map": "cranberry-bog-sacramental-glade-map.avif",
+    "groups": [
+     [
+      "2D0F58",
+      "2D0F59",
+      "2D0F5C",
+      "2D0F5D",
+      "2D0F5E",
+      "2D0F5F"
+     ]
+    ],
+    "spawns": {
+     "2D0F58": {
+      "directions": "These can be difficult to find and I don't really recommend hitting this location to farm unless you really really need the cranberries. Use the survival tent trick to locate the plants more easily."
+     }
+    }
+   },
+   "Cranberry Bog|Overgrown Sundew Grove": {
+    "map": "cranberry-bog-overgrown-sundew-grove-map.avif",
+    "groups": [
+     [
+      "1411BA",
+      "273CAF",
+      "2CB30E",
+      "2CB30F",
+      "2F7217",
+      "2F7218",
+      "3705CB",
+      "370E2D",
+      "370E2E",
+      "370E33",
+      "522937",
+      "522938",
+      "522939",
+      "52293A",
+      "52293B"
+     ]
+    ],
+    "spawns": {
+     "1411BA": {
+      "directions": "Most of the plants are in and around the ruined house in the middle of the grove."
+     }
+    }
+   },
+   "Cranberry Bog|Sunrise Field": {
+    "map": "cranberry-bog-sunrise-field-map.avif",
+    "groups": [
+     [
+      "35EB91",
+      "35EB92",
+      "35EB93",
+      "35EB94",
+      "35EB95",
+      "35EB96",
+      "35EBCB",
+      "360EA9",
+      "360ECF",
+      "360EE2",
+      "360EF4",
+      "360EF5",
+      "360F08",
+      "360F1A",
+      "360F2D",
+      "360F2E",
+      "360F3F",
+      "360F48"
+     ],
+     [
+      "58D8EE",
+      "363383"
+     ]
+    ],
+    "spawns": {
+     "35EB91": {
+      "directions": "In the lake behind the main house."
+     },
+     "363385": {
+      "directions": "On the edge of the lake are 2 sheds with red roofs. Stand on top of the larger one (the yellow pump) and face South. You should see a group of trees in front of you. Run straight over to those trees and the first Cranberry plant will be next to the last tree."
+     },
+     "58D8EE": {
+      "directions": "From that Cranberry plant, face East and move until you are in line with the fissure site map icon. Walk forward and you will see a blue tent in the middle of a group of trees. There are 2 more Cranberry plants, one on the side of the tent and the other next to the cooking station."
+     },
+     "363386": {
+      "directions": "Stand on top of the blue tent and face South. You will see a group of trees in front of you. The Cranberry plant is just before the first tree in the group."
+     },
+     "363384": {
+      "directions": "From the Cranberry plant above, face West and run straight forward until you see some small broken wooden buildings. There is one Cranberry plant next to the NPC chopping wood, behind the red shed."
+     },
+     "3630E6": {
+      "directions": "Stand on top of the red shed and face West. There is a group of trees to your right in the distance. Run over to the trees and keep them on your right. You will see another Cranberry plant on the edge of the trees just before a log laying on the ground."
+     },
+     "3630E8": {
+      "directions": "From there face SW and run straight towards the group of trees. When you get closer to the trees you will see a red patch of \"grass\" in the semi-circle of the trees. Stop at the diseased cranberry plant in the middle of the semi-circle of trees and face South. Walk straight forward a few meters and you will walk through the next Cranberry plant."
+     },
+     "363123": {
+      "directions": "From that plant, keep walking South until you get to the edge of the trench. Turn right and follow the trench straight slowly while looking to your right for the next Cranberry plant."
+     }
+    }
+   },
+   "Cranberry Bog|Sparse Sundew Grove": {
+    "map": "cranberry-bog-sparse-sundew-grove-map.avif",
+    "groups": [
+     [
+      "3B1337",
+      "3B1338",
+      "3B1339",
+      "3B1346",
+      "3B1354"
+     ]
+    ],
+    "spawns": {
+     "3B1337": {
+      "directions": "Unless you also are looking for Pitcher Plants, there is no point in visiting this location to look for cranberries. They are hard to find and there are only 5 of them."
+     }
+    }
+   }
+  },
+  "spawn_note": ""
+ },
+ "thistle": {
+  "spot_label": "Thistle",
+  "server_folder": "thistles",
+  "blurb": "Where to find Thistle in Fallout 76, and what it is used for.",
+  "gallery": [
+   {
+    "file": "thistle.avif",
+    "caption": "Thistle",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "thistle-plant.avif",
+    "caption": "Thistle plant",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "thistle-flower.avif",
+    "caption": "Thistle flower",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "irradiated-thistle.avif",
+    "caption": "Irradiated Thistle, the nuke zone version",
+    "credit": "Image credit: DuchessFlame",
+    "fit": "contain"
+   },
+   {
+    "file": "thistle-harvested.avif",
+    "caption": "Thistle after picking",
+    "credit": "Image credit: DuchessFlame"
+   }
+  ],
+  "spawn_text": {
+   "Toxic Valley|Willard Corporate Housing": {
+    "groups": [
+     [
+      "384B72",
+      "2F054A"
+     ]
+    ],
+    "spawns": {
+     "2F054A": {
+      "directions": "If you haven't already killed the floaters at the housing then you will need to be super quick in grabbing the next two. Turn and face the housing and run straight. Go past the first trailer/building on your left, (if you see a blue fridge then you are in the right area) and head towards the trailer/building in front of you. Stop in the middle of the road, facing the trailer/building. There will be a thistle on the right of the building on the edge of the road and another thistle on the left side before the BBQs/cooking stations. Check this area and the other buildings for salt, pepper, spices, and sugar before moving on to the next part of the thistle route.",
+      "item": "thistle-18.avif"
+     }
+    }
+   }
+  }
  }
 }

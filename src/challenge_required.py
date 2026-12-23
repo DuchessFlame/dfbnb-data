@@ -50,6 +50,7 @@ SEASON_ALIASES = {
     "WeaponsExpert": "RIP Daring: Weapons Expert Extraordinaire",
     "RipDaring": "RIP Daring & the Cryptid Hunt",
     "SockHop": "Summer Sock Hop",
+    "BoS": "BoS",
 }
 _TITLES = None
 

@@ -547,6 +547,13 @@ def main(argv=None):
             meat_docs += [n for n in os.listdir(os.path.normpath(dist_dir))
                           if n.endswith("_spawns.json")
                           and n.startswith(("npc-", "cryptid-", "nuka-", "insect-"))]
+            # Same again for the terminal pages (build_terminal_locations.py ->
+            # level-<N>-terminals) and the two written pages (layout "blocks"). The
+            # terminal docs were missing here and all four live ones got wiped (23 Dec 2026).
+            meat_docs += [n for n in os.listdir(os.path.normpath(dist_dir))
+                          if (n.startswith("level-") and n.endswith("-terminals_spawns.json"))
+                          or n in ("fossilised-scorched_spawns.json",
+                                   "gleaming-depths-reward-cache_spawns.json")]
         prune_outputs(os.path.normpath(dist_dir),
                       [c["slug"] + "_spawns" for c in ALL_SETS],
                       tag="[farming_spawns]", also_keep=tuple(meat_docs))

@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "generated": "2026-11-17",
+  "generated": "2026-12-23",
   "source": "Mappalachia Position table, TERM refs by lockLevel (cached in data/terminal_locations/geo/), checked against SeventySix.esm XLOC (src/build_terminal_locations.py)",
   "source_totals": {
-   "terminal": 68
+   "terminal": 70
   },
   "unresolved": {}
  },
@@ -52,6 +52,11 @@
    "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/atlantic-city-the-boardwalk-cell-map.jpg"
   },
   {
+   "name": "The Brown House",
+   "desc": "Skyline Valley",
+   "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/skyline-valley-the-brown-house-cell-map.jpg"
+  },
+  {
    "name": "Dark Hollow Manor (Vault 63 > Atrium Upper Level)",
    "desc": "Skyline Valley",
    "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/skyline-valley-dark-hollow-manor-vault-63-atrium-upper-level-cell-map.jpg"
@@ -65,6 +70,11 @@
    "name": "FEV Production Facility",
    "desc": "Savage Divide",
    "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/savage-divide-fev-production-facility-cell-map.jpg"
+  },
+  {
+   "name": "Forever Farm",
+   "desc": "Burning Springs",
+   "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/burning-springs-forever-farm-cell-map.jpg"
   },
   {
    "name": "Fort Atlas",
@@ -130,16 +140,6 @@
    "name": "Vault 63 Organics Sector",
    "desc": "Skyline Valley",
    "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/skyline-valley-vault-63-organics-sector-cell-map.jpg"
-  },
-  {
-   "name": "Vault 76",
-   "desc": "Forest",
-   "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/forest-vault-76-cell-map.jpg"
-  },
-  {
-   "name": "Vault 76",
-   "desc": "Forest",
-   "url": "/wp-content/uploads/guide-images/score-challenges/terminal-spawn-locations/Level-0/forest-vault-76-cell-map.jpg"
   },
   {
    "name": "Vault 76",
@@ -560,7 +560,46 @@
   },
   {
    "region": "Burning Springs",
-   "locations": []
+   "locations": [
+    {
+     "marker": "Forever Farm",
+     "count": 1,
+     "sources": {
+      "terminal": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "8B24FE"
+     ],
+     "coords": [
+      -1135.7,
+      6120.7
+     ],
+     "spawns": [
+      {
+       "label": "Terminal",
+       "ref": "8B24FE",
+       "source_type": "terminal",
+       "coords": [
+        -1135.7,
+        6120.7
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ],
+     "breakdown": [
+      {
+       "label": "Terminal",
+       "count": 1,
+       "source_type": "terminal"
+      }
+     ]
+    }
+   ]
   },
   {
    "region": "Cranberry Bog",
@@ -2235,6 +2274,44 @@
      "breakdown": [
       {
        "label": "Slumber Mill's Terminal",
+       "count": 1,
+       "source_type": "terminal"
+      }
+     ]
+    },
+    {
+     "marker": "The Brown House",
+     "count": 1,
+     "sources": {
+      "terminal": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "6F4F14"
+     ],
+     "coords": [
+      1816.0,
+      -844.0
+     ],
+     "spawns": [
+      {
+       "label": "Remote Door Control",
+       "ref": "6F4F14",
+       "source_type": "terminal",
+       "coords": [
+        1816.0,
+        -844.0
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ],
+     "breakdown": [
+      {
+       "label": "Remote Door Control",
        "count": 1,
        "source_type": "terminal"
       }
