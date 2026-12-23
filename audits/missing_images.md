@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-21 from the server listing of 2026-12-21T00:55:40Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-23 from the server listing of 2026-12-23T00:41:19Z.
 
-**2063 items have no picture on the server**: 72 are already on your computer and just need uploading, 1991 need art found (4616 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2060 items have no picture on the server**: 72 are already on your computer and just need uploading, 1988 need art found (4613 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -644,7 +644,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Western Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E329.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (754)
+## Plan Checklists - Workshop (C.A.M.P.) (752)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1132,7 +1132,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Persian Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077E740.avif` |
 | Plan: Persian Wall Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077E741.avif` |
 | Plan: Pheasant Plushie *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079019D.avif` |
-| Plan: Pianos | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509746.avif` |
 | Plan: Picnic Blanket | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0002E90C.avif` |
 | Plan: Pink Brahmin Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00692281.avif` |
 | Plan: Pioneer Scout Banner: Possum | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003FC7E3.avif` |
@@ -1339,7 +1338,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Tycoon Lake Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `008553F5.avif` |
 | Plan: U.S. Flag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D6535.avif` |
 | Plan: U.S. Flags (Clean) | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003FC7E0.avif` |
-| Plan: Ultracite Generator | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00793E37.avif` |
 | Plan: Ultracite Terror Raid Trophy | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00791C2C.avif` |
 | Plan: Ultragenetic Stalker Raid Trophy | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00791C2B.avif` |
 | Plan: Union 42 Banners | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0064C3A0.avif` |
@@ -5088,7 +5086,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `005A5443.avif` |
 
-## Treasure Maps - Treasure Maps (238)
+## Treasure Maps - Treasure Maps (237)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5224,7 +5222,6 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Painted Wooden Doors | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E484F.avif` |
 | Plan: Park Grill | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004F6EBE.avif` |
 | Plan: Patio Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BF1.avif` |
-| Plan: Pianos | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509746.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
 | Plan: Pool Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BF5.avif` |
