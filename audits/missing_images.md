@@ -1,8 +1,8 @@
 # Missing images
 
-Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-23 from the server listing of 2026-12-23T00:41:19Z.
+Every item on a reward page with no picture anywhere: not in the shared library, not in its own event folder, not on any other page. Built 2026-12-23 from the server listing of 2026-12-23T12:36:24Z.
 
-**2060 items have no picture on the server**: 72 are already on your computer and just need uploading, 1988 need art found (4613 rows - the same item can appear on several pages; one upload fixes every page it is on).
+**2068 items have no picture on the server**: 72 are already on your computer and just need uploading, 1996 need art found (4623 rows - the same item can appear on several pages; one upload fixes every page it is on).
 
 Upload each file to the folder shown, named exactly as shown. Outfits: the folded item-only render is the `_go` file; a mannequin view, if you have one, is `<FormID>_c1.avif` beside it. Never upload a mannequin-only picture as the main image.
 
@@ -644,12 +644,13 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Western Revolver American Paint | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `0054E329.avif` |
 | Western Spirit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Plan Checklists - Workshop (C.A.M.P.) (752)
+## Plan Checklists - Workshop (C.A.M.P.) (756)
 
 | Item | Upload to | File name |
 |---|---|---|
 | Plan: Abraxodyne Office Wall Sign *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0085782C.avif` |
 | Plan: Abraxodyne Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FDCE0.avif` |
+| Plan: Acoustic Instruments | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509745.avif` |
 | Plan: Advanced Power Connectors | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00138BF4.avif` |
 | Plan: Advertisement Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94F6.avif` |
 | Plan: Alien Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C3.avif` |
@@ -666,7 +667,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: ArmCo Ammunition Construction Appliance | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005565AD.avif` |
 | Plan: Artillery | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003381A9.avif` |
 | Plan: Ash Maggots *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007FB506.avif` |
-| Plan: Ashtray | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `001A6E37.avif` |
 | Plan: Assorted Lights | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E9FBB.avif` |
 | Plan: Asylum Light | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005ECBD3.avif` |
 | Plan: Atlantic City Card Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E58ED.avif` |
@@ -1103,6 +1103,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Nuka-Cola Clock | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D64F3.avif` |
 | Plan: Nuka-Cola Crate Stalls | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0068212C.avif` |
 | Plan: Nuka-Cola Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003CAA1A.avif` |
+| Plan: Nuka-lele | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066E515.avif` |
 | Plan: Nuka-Stool | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A920.avif` |
 | Plan: Nuka-World Speakers | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066E514.avif` |
 | Plan: Nuka-Zapper Race | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00114308.avif` |
@@ -1132,6 +1133,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Persian Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077E740.avif` |
 | Plan: Persian Wall Rug | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077E741.avif` |
 | Plan: Pheasant Plushie *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0079019D.avif` |
+| Plan: Pianos | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509746.avif` |
 | Plan: Picnic Blanket | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0002E90C.avif` |
 | Plan: Pink Brahmin Plushie | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00692281.avif` |
 | Plan: Pioneer Scout Banner: Possum | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003FC7E3.avif` |
@@ -1167,7 +1169,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Poker Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067AEE7.avif` |
 | Plan: Poodle Sleeping Bag | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0047F43D.avif` |
 | Plan: Pool Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BF5.avif` |
-| Plan: Popcorn Machine | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00668995.avif` |
 | Plan: Portable Toilet | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000310BA.avif` |
 | Plan: Postcard Collage Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00415563.avif` |
 | Plan: Potted Plants | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94CE.avif` |
@@ -1222,6 +1223,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Rusted T-60 Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00796785.avif` |
 | Plan: Rustic Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BDB.avif` |
 | Plan: Rusty Saxophone *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0078C78C.avif` |
+| Plan: Sacred Mothman Tome | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00755EB1.avif` |
 | Plan: Safety Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003B8142.avif` |
 | Plan: Saloon Car Doors | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007F4A28.avif` |
 | Plan: Santa Crash | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0059FFFE.avif` |
@@ -1260,7 +1262,6 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Slot Machine Podiums | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007272FD.avif` |
 | Plan: Slot Machine Podiums *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00727316.avif` |
 | Plan: Slumber Mill Motel Sign *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00750FA4.avif` |
-| Plan: Specimen Jar *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076E835.avif` |
 | Plan: Spin the Wheel Ornament | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A923.avif` |
 | Plan: Spin The Wheel Poster *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0066F3DE.avif` |
 | Plan: Spin The Wheel Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0067A930.avif` |
@@ -1269,6 +1270,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Star Light | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072DB4F.avif` |
 | Plan: Star Light *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0072DB2F.avif` |
 | Plan: Starburst Clock | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003D64F5.avif` |
+| Plan: Stargazer's Telescope | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00766AA3.avif` |
 | Plan: Starlight Drive-in Movie Poster | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00833B46.avif` |
 | Plan: Steel Bust | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00755973.avif` |
 | Plan: Steel Jack Statue *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077082F.avif` |
@@ -1294,6 +1296,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Super Reactor | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D163C.avif` |
 | Plan: Surprised Jack O'Lantern | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005772C2.avif` |
 | Plan: Suspicious Trunk | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `007605D2.avif` |
+| Plan: Sympto-Matic | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D81AC.avif` |
 | Plan: T-60 Jack-O-Lite | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00796786.avif` |
 | Plan: Table Lamps | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004F6D70.avif` |
 | Plan: Table Television | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E898D.avif` |
@@ -1385,6 +1388,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Wildlife Deer Trail Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077081B.avif` |
 | Plan: Wildlife Turkey Trail Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077081C.avif` |
 | Plan: Wildlife Wolf Trail Sign | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0077081D.avif` |
+| Plan: Wind Instruments | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509744.avif` |
 | Plan: Windmill | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D00FE.avif` |
 | Plan: Winter Icicle Lights | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0059FFFD.avif` |
 | Plan: Wood Plank Escalator *(cut)* | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `006E7354.avif` |
@@ -1584,7 +1588,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Spooky Scarecrow Headpiece | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0077ED4F_go.avif` |
 | Plan: Spooky Scarecrow Outfit | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `0076DA7D_go.avif` |
 
-## Seasonal Events - Mothman Equinox (34)
+## Seasonal Events - Mothman Equinox (35)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1615,6 +1619,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Mothman Equinox Souvenir Beer Stein | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062A3E9.avif` |
 | Plan: Moths of West Virginia Display Cabinet | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076EF9E.avif` |
 | Plan: Moths of West Virginia Mounting Board | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076F966.avif` |
+| Plan: Sacred Mothman Tome | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00755EB1.avif` |
 | Plan: Taxidermy American Dagger Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A4.avif` |
 | Plan: Taxidermy Beautiful Wood Nymph Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A5.avif` |
 | Plan: Taxidermy Giant Leopard Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A6.avif` |
@@ -1688,7 +1693,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Straight Jacket Clean *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `straight-jacket-clean.avif` |
 | Winter Jacket and Jeans *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `winter-jacket-and-jeans.avif` |
 
-## Daily Ops - Daily Ops (58)
+## Daily Ops - Daily Ops (59)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -1742,6 +1747,7 @@ These pictures are in your local `.Plan Checklist` staging folder but are NOT on
 | Plan: Steel Bust | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00755973.avif` |
 | Plan: Super Mutant Tube | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005EE14F.avif` |
 | Plan: Super Reactor | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D163C.avif` |
+| Plan: Sympto-Matic | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D81AC.avif` |
 | Plan: Umbrella Hat | `wp-content/uploads/guide-images/plan-checklist/apparel/` | `00686798.avif` |
 | Plan: Valley Galleria Signs | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005D0F1E.avif` |
 | Plan: Vault 94 Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-94-jumpsuit.avif` |
@@ -2665,7 +2671,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Treasury Note | `wp-content/uploads/guide-images/activities/most-wanted/` | `005A5443.avif` |
 | Western Spirit Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 
-## Activities - Mothman Equinox (47)
+## Activities - Mothman Equinox (48)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -2708,6 +2714,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Mothman Equinox Souvenir Beer Stein | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062A3E9.avif` |
 | Plan: Moths of West Virginia Display Cabinet | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076EF9E.avif` |
 | Plan: Moths of West Virginia Mounting Board | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076F966.avif` |
+| Plan: Sacred Mothman Tome | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00755EB1.avif` |
 | Plan: Taxidermy American Dagger Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A4.avif` |
 | Plan: Taxidermy Beautiful Wood Nymph Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A5.avif` |
 | Plan: Taxidermy Giant Leopard Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A6.avif` |
@@ -4364,7 +4371,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Sole Survivor Lever Action Rifle *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/weapons/` | `lever-gun.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/most-wanted/` | `005A5443.avif` |
 
-## Public Events - Mothman Equinox (47)
+## Public Events - Mothman Equinox (48)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -4407,6 +4414,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Mothman Equinox Souvenir Beer Stein | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0062A3E9.avif` |
 | Plan: Moths of West Virginia Display Cabinet | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076EF9E.avif` |
 | Plan: Moths of West Virginia Mounting Board | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `0076F966.avif` |
+| Plan: Sacred Mothman Tome | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00755EB1.avif` |
 | Plan: Taxidermy American Dagger Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A4.avif` |
 | Plan: Taxidermy Beautiful Wood Nymph Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A5.avif` |
 | Plan: Taxidermy Giant Leopard Moth | `wp-content/uploads/guide-images/plan-checklist/recipes/` | `0076F7A6.avif` |
@@ -5086,7 +5094,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Mutated Party Pack | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `00698820.avif` |
 | Treasury Note | `wp-content/uploads/guide-images/public-events/uranium-fever/` | `005A5443.avif` |
 
-## Treasure Maps - Treasure Maps (237)
+## Treasure Maps - Treasure Maps (239)
 
 | Item | Upload to | File name |
 |---|---|---|
@@ -5134,8 +5142,8 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Our Mission - Part II | `wp-content/uploads/guide-images/treasure-maps/` | `008F15E8.avif` |
 | Our Mission - Part III | `wp-content/uploads/guide-images/treasure-maps/` | `008F15E2.avif` |
 | Our Mission - Part IV | `wp-content/uploads/guide-images/treasure-maps/` | `008F15E9.avif` |
+| Plan: Acoustic Instruments | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509745.avif` |
 | Plan: Advertisement Posters | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C94F6.avif` |
-| Plan: Ashtray | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `001A6E37.avif` |
 | Plan: Assorted Lights | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E9FBB.avif` |
 | Plan: Backyard Grill | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E854F.avif` |
 | Plan: Barn Building Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00088246.avif` |
@@ -5222,6 +5230,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Painted Wooden Doors | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004E484F.avif` |
 | Plan: Park Grill | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `004F6EBE.avif` |
 | Plan: Patio Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BF1.avif` |
+| Plan: Pianos | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509746.avif` |
 | Plan: Plasma Grenade *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-grenade.avif` |
 | Plan: Plasma Mine *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/mines-and-grenades/` | `plasma-mine.avif` |
 | Plan: Pool Table | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BF5.avif` |
@@ -5285,6 +5294,7 @@ Activities, Public Events and Treasure Maps carry the picture in their data (Uni
 | Plan: Vault Tec University Jumpsuit *(already on your computer - see the top)* | `wp-content/uploads/guide-images/plan-checklist/underarmour/` | `vault-tec-university-jumpsuit.avif` |
 | Plan: Warehouse Building Set | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00088267.avif` |
 | Plan: Welcome Mats | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `005C8961.avif` |
+| Plan: Wind Instruments | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00509744.avif` |
 | Plan: Wood Tables | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `00399F9E.avif` |
 | Plan: Wooden Crate | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `000655D6.avif` |
 | Plan: Wooden Desks | `wp-content/uploads/guide-images/plan-checklist/workshop/` | `003C7BDD.avif` |
