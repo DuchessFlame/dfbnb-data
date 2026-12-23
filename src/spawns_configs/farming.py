@@ -366,6 +366,10 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
         src["placed_bases"] = {}
     seen, lists_n = ebuild.resolve_placements(src, geo, cur, cache, db_ok)
     _drop_excluded(cfg, tbls, seen)
+    # region_overrides: {marker: region} for one page, reason beside it in the config.
+    for inst, v in list(seen.items()):
+        if v[3] in (cfg.get("region_overrides") or {}):
+            seen[inst] = (v[0], v[1], cfg["region_overrides"][v[3]], v[3], v[4])
     # Marker + per-spawn order follow the written guide's walking route where
     # data/spawn_route_order.tsv declares one; everything else keeps the mechanical
     # A-Z / ref order and falls in behind it.

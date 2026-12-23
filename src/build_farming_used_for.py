@@ -2118,6 +2118,23 @@ def _junk_sections(doc: Dict[str, Any], cfg: Dict[str, Any], closure, targets: s
         node["challenge_types"] = extra
         node["challenge_lead"] = ("While you have an active daily or weekly \u201cCollect a "
                                   f"{cfg['name']}\u201d challenge, these also have a chance:")
+    if cfg.get("challenge_locked_safes") and saved is not None:
+        # Every list that runs JUNK_CHALLENGE_LIST is a safe list picked by GetLockLevel,
+        # so unlocked safes and coolers never roll it. Rated with only this page's
+        # challenge active: the other entries need their own challenge.
+        try:
+            table[lid] = [e for e in saved
+                          if (e.get("LVLO_Reference") or "").split(":")[0].upper() in targets]
+            cache.clear()
+            parents = [p for p, rows in table.items()
+                       if any((e.get("LVLO_Reference") or "").split(":")[0].upper() == lid for e in rows)]
+            vals = sorted({round(rates.appearance([p], targets), 6) for p in parents}, reverse=True)
+        finally:
+            table[lid] = saved
+            cache.clear()
+        node["challenge_types"] = [{"name": "Locked Safe", "rate": v, "rate_display": f"{v * 100:.4g}%"}
+                                   for v in vals if v > 0]
+        node["challenge_lead"] = cfg["challenge_locked_safes"]
     for it in (doc["drop_rates"].get("creatures") or {}).get("items") or []:
         if re.search(r"^only during [A-Z][a-z]+(?:[A-Z][a-z]+)+$", it.get("note") or ""):
             it["note"] = "only in one quest or event"

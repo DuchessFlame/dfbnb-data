@@ -18,6 +18,8 @@ export). Nothing here is matched by keyword — these items carry no useful one.
                  Abraxo Cleaner challenge; build_challenges matches on FormID so it
                  never lands on this page.
   Teapots        Teapot, House Teapot, Huffwarbler Teapot. Tea kettles do not count.
+  Garden Gnomes  Blue, Red and Broken Garden Gnome (weekly Collect a Garden Gnome
+                 [006E4739]). Score Challenges address only, 23 Dec 2026.
 
 Knobs these sets use (spawns_configs/farming.py, build_farming_used_for.py):
   fixed_only      only direct + chance placements are resolved (a beer bottle can roll
@@ -110,4 +112,21 @@ TEAPOT = _set(
     challenge_notes=["The Teapot, House Teapot and Huffwarbler Teapot all count. Tea Kettles do not."],
 )
 
-JUNK_SETS = [PRE_WAR_MONEY, BEER_BOTTLE, TEAPOT]
+GARDEN_GNOME = _set(
+    "junk-garden-gnome", "Garden Gnome", "Garden Gnome Spawn Locations",
+    "Every Blue, Red and Broken Garden Gnome spawn in Fallout 76, grouped by region.",
+    [("00110B35", "DLC03_GardenGnome01", "Blue Garden Gnome"),
+     ("00110B37", "DLC03_GardenGnome02", "Red Garden Gnome"),
+     ("00110B36", "DLC03_GardenGnomeDestroyed", "Broken Garden Gnome")],
+    per_marker_breakdown=True, count_by_item=True,
+    challenge_notes=["The Blue, Red and Broken Garden Gnome all count."],
+    marker_renames=dict(MARKER_RENAMES, **{"Mezzanine Level": "Top of the World (Mezzanine Level)"}),
+    # All five of its doors are beside the Vault-Tec Agricultural Research Center marker.
+    region_overrides={"Vault-Tec Ag Research Center": "Forest"},
+    challenge_locked_safes=(
+        "While you have the weekly \u201cCollect a Garden Gnome\u201d challenge, safes you have to "
+        "unlock can hold a Garden Gnome. Safes that are already unlocked do not. If another junk "
+        "collecting challenge is active too, you may get that item instead."),
+)
+
+JUNK_SETS = [PRE_WAR_MONEY, BEER_BOTTLE, TEAPOT, GARDEN_GNOME]

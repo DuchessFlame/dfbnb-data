@@ -42,6 +42,45 @@ BASE = "/wp-content/uploads/junk_images/"
 SRGB = (72, 75, 78, 99, 29, 91, 93)
 DEV = re.compile(r"^(zzz|CUT|POST|DEL|DEPRECATED|test|debug|QA|Babylon|COMP_|PTS|OLD)|NONPLAYABLE|_Debug|DUPLICATE|TEST", re.I)
 csv.field_size_limit(2 ** 31 - 1)
+# The game's models don't share a front: most face one way, these don't. Picked by eye from
+# all sides (Duchess, 23 Dec 2026: "why is the gnome backwards?"). {turn in degrees: files}.
+# After a patch adds junk, LOOK at the new pictures and add any that show their back.
+TURN = {n: y for y, names in {
+    5: """bulk-acid waste-acid""",
+    8: """bulk-oil waste-oil""",
+    55: """royal-jelly""",
+    65: """vtu-coffee-cup""",
+    75: """sticky-tar unrefined-gunpowder""",
+    78: """bulk-antiseptic waste-antiseptic""",
+    80: """industrial-size-shortening""",
+    85: """bulk-adhesive excess-adhesive""",
+    88: """bulk-fertilizer raw-fertilizer""",
+    100: """case-file detective-case-file charleston-herald sealed-charleston-herald late-edition-newspaper rolled-charleston-herald cigar-box""",
+    118: """blasting-caps-box""",
+    145: """preserved-cigarette-pack""",
+    150: """eyebot-model pawn""",
+    160: """bishop protectron-model robot-parts-model biometric-scanner""",
+    195: """nuka-cola-bottle cystalline-scorched-head jarred-scorched-head mutated-scorched-head doll broken-doll broken-doll-2 broken-doll-3 heeheehee one-eared-souvenir-bear one-eyed-souvenir-bear knight king queen mr-gutsy-model
+        mr-handy-model robot-parts-model-3""",
+    208: """sealed-wonderglue wonderglue rook sentry-bot-model robot-parts-model-2 acetone-canister clean-globe globe
+        blue-garden-gnome broken-garden-gnome red-garden-gnome mischievous-kobold clown smiling-clown bulk-nuclear-waste bulk-ultracite nuclear-waste capless-skull skull plastic-skull upper-skull skull-faceplate human-jaw
+        doll-head clean-coffee-cup coffee-cup memor-eaze-coffee-cup souvenir-coffee-cup untarnished-coffee-pot
+        jangles-the-moon-monkey lucys-toy toy-alien magnet-cow souvenir-magnet-cow nuka-cola-cup-and-straw nuka-cola-cup-pack nuka-cola-cup rat-poison rat-poison-empty trifold-american-flag undamaged-american-flag""",
+    235: """new-river-red-ale-bottle souvenir-sloth-toy""",
+    262: """oak-holler-lager-bottle""",
+    270: """blackwater-brew-bottle old-possum-bottle pickaxe-pilsner-bottle""",
+    280: """captured-frog autopsy-board-game blast-radius-board-game catch-the-commie-board-game rad-poker-board-game
+        unstoppables-board-game""",
+    295: """clean-coffee-tin""",
+    320: """blue-paint red-paint pink-paint""",
+    357: """coffee-tin""",
+}.items() for n in names.split()}
+# Records left in the files with no model: not in the game (Duchess, 23 Dec 2026).
+# Bloatfly Eggs, Bloodbug Wings, Radroach Carapace, Stingwing Venom, Tick Leg
+NOT_IN_GAME = {"003FC873", "003FC874", "003FC875", "003FC876", "003FC877"}
+# Junk whose picture is another item's. The junk Royal Jelly isn't in the game and looks
+# the same as the aid one, so both FormIDs share the aid item's model.
+SAME_AS = {"royal-jelly": ("00329C9E", ["00329C9E", "0032F76D"])}
 
 # Some records spell paths "Data\Materials\..."
 _find, _key = G.BA2Index.find, G._matkey
@@ -63,7 +102,7 @@ def scan(esm, armo=()):
         t, s = b[o:o + 4], struct.unpack_from("<I", b, o + 4)[0]
         if t == b"GRUP":
             top = struct.unpack_from("<I", b, o + 12)[0] == 0
-            o += s if top and b[o + 8:o + 12] not in (b"MISC", b"MSWP", b"ARMO") else 24
+            o += s if top and b[o + 8:o + 12] not in (b"MISC", b"MSWP", b"ARMO", b"ALCH") else 24
             continue
         fid = "%08X" % struct.unpack_from("<I", b, o + 12)[0]
         if t in (b"MISC", b"MSWP") or fid in armo:
@@ -92,7 +131,7 @@ def jobs_for(models, swaps):
     names = collections.OrderedDict()
     for r in csv.DictReader(open(tsv, encoding="utf-8-sig"), delimiter="\t"):
         e, n, kw = r["EDID"], r["FULL"].strip(), r["Keywords"]
-        if (not n or DEV.search(e) or "ObjectTypeLooseMod" in kw or re.match("miscmod", e, re.I)
+        if (not n or DEV.search(e) or r["FormID"] in NOT_IN_GAME or e.startswith("DO_NOT_USE") or "ObjectTypeLooseMod" in kw or re.match("miscmod", e, re.I)
                 or "LegendaryShardKeyword" in kw or not r["MCQP"].strip() or r["FormID"] not in models):
             continue
         m, sw = models[r["FormID"]]
@@ -235,16 +274,17 @@ def main():
     ap.add_argument("--armo", help="FormID=file[,FormID=file]"); ap.add_argument("--yaw", type=float)
     a = ap.parse_args()
     armo = dict(x.split("=") for x in a.armo.split(",")) if a.armo else {}
-    models, swaps = scan(os.path.join(a.data, "SeventySix.esm"), armo)
+    models, swaps = scan(os.path.join(a.data, "SeventySix.esm"), set(armo) | {f for f, _ in SAME_AS.values()})
     ba2 = G.BA2Index(a.data)
     os.makedirs(a.out, exist_ok=True)
     todo = ([{"file": n, "model": models[f][0], "swap": swaps.get(models[f][1], {}), "forms": []} for f, n in armo.items()]
-            if armo else jobs_for(models, swaps))
+            if armo else jobs_for(models, swaps)
+            + [{"file": n, "model": models[f][0], "swap": swaps.get(models[f][1], {}), "forms": ids} for n, (f, ids) in SAME_AS.items()])
     only, forms, made, bad = set((a.only or "").split(",")) - {""}, {}, 0, []
     for j in todo:
         path = os.path.join(a.out, j["file"] + ".avif")
         if j["file"] in only or a.all or armo or (not only and not os.path.exists(path)):
-            im, msg = draw(ba2, j["model"], j["swap"], yaw=a.yaw)
+            im, msg = draw(ba2, j["model"], j["swap"], yaw=a.yaw if a.yaw is not None else TURN.get(j["file"]))
             if im is None:
                 bad.append(f"{j['file']} ({msg})")
             else:
