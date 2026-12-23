@@ -434,6 +434,12 @@ def plants_tier(seen_slug, cache, slug, name):
 
 
 # ── per-plant build ───────────────────────────────────────────────────────────
+# {plant slug: {marker: region}} - a marker whose spots fall over the edge of the wrong
+# region polygon. Tycoon Lake is in Burning Springs, west of the river, but 5 of its 21
+# Prickeye sit inside the Forest polygon (23 Dec 2026).
+REGION_OVERRIDES = {"prickeye": {"Tycoon Lake": "Burning Springs"}}
+
+
 def build_plant(pg, flor, geo, cur, db_ok, cache_path, generated):
     slug, name = pg["slug"], pg["name"]
     flora, mapp = resolve_flora(slug, name, flor)
@@ -486,6 +492,13 @@ def build_plant(pg, flor, geo, cur, db_ok, cache_path, generated):
                   if isinstance(v, dict) and v.get("page") not in (slug,)]:
             cache.pop(k, None)
         _rebuild_from_cache(cache, slug, seen, allowed_bases)
+
+    for inst, t in list(seen[slug].items()):
+        reg = REGION_OVERRIDES.get(slug, {}).get(t[3])
+        if reg and t[2] != reg:
+            seen[slug][inst] = t[:2] + (reg,) + t[3:]
+            if f"{slug}:{inst}" in cache:
+                cache[f"{slug}:{inst}"]["region"] = reg
 
     guaranteed, chance_spawns = plants_tier(seen[slug], cache, slug, name)
 

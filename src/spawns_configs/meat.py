@@ -109,7 +109,10 @@ MEAT = [
     {"slug": "rabbit", "name": "Rabbit", "lld": r"^LLD_Creature_Rabbit",
      "tokens": ["rabbit"], "mappalachia": ["Rabbit"]},
     {"slug": "radhog", "name": "Radhog", "lld": r"^LLD_Creature_RadHog",
-     "tokens": ["radhog", "rad hog"], "mappalachia": []},
+     "tokens": ["radhog", "rad hog"], "mappalachia": [],
+     # Only the Hideout quest itself spawns a Radhog (HIDE_RustRaiderInterference);
+     # Chasing A Lead was matched on the shared HIDE_ prefix (ESM check, 23 Dec 2026).
+     "event_exclude": ["HIDE_Intro_CantonBreadcrumb"]},
     {"slug": "radrat", "name": "Radrat", "lld": r"^LLD_Creature_Radrat",
      "tokens": ["radrat", "rad rat"], "mappalachia": ["Rad Rat"]},
     {"slug": "radstag", "name": "Radstag", "lld": r"^LLD_Creature_Radstag",

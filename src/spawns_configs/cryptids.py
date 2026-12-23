@@ -757,13 +757,19 @@ def resolve_events(pg, death_list_fids, tbls, appearance_fn):
                         "rate_display": f"{pg['name']}s spawn", "spawns": True})
 
     # Record-graph pass: events whose waves / bosses are this creature.
+    # `event_exclude` [quest EDID]: a wrong guess checked against the ESM (Radhog).
     for edid, q in sorted(spawn_event_quests(pg).items()):
+        if edid in (pg.get("event_exclude") or ()):
+            continue
         key = q["form_id"] or edid
         if key in seen:
             continue
         seen.add(key)
-        out.append({"name": re.sub(r"<Alias=[^>]*>", "", q["full"]).strip(), "edid": edid,
-                    "type": q["type"] or "Quest", "location": q["location"],
+        # "Hideout: <Alias=...>: <Alias=...>" -> "Hideout", not "Hideout: :". The export
+        # has only the raw number (15) for the Hideout quest type.
+        out.append({"name": re.sub(r"<Alias=[^>]*>", "", q["full"]).strip(" :"), "edid": edid,
+                    "type": {"15": "Hideout"}.get(q["type"], q["type"]) or "Quest",
+                    "location": q["location"],
                     "form_id": q["form_id"], "spawns": True,
                     "rate_display": f"{pg['name']} can spawn"})
 

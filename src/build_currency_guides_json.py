@@ -1040,11 +1040,48 @@ def currency_list(D, pages):
     return out
 
 
+MODULE_FID = "005652F9"
+MODULE_TYPE = {"Public Events": "Public Event", "Seasonal Events": "Public Event", "Expeditions": "Expedition", "Raids": "Raid"}
+
+
+def module_events(D, rows_):
+    """Legendary Modules: events pay several lists at once and in tiers (Project Paradise,
+    Lode Baring), and build_sources keeps only the biggest list. The BnB page's builder adds
+    them up, so both pages read the same file: dist/legendary_module_events.json
+    (build_legendary_module_events_json.py, runs first). Rows it has no answer for stay."""
+    p = os.path.join(D.dist, "legendary_module_events.json")
+    try:
+        with open(p, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as ex:
+        print(f"::warning::[currency] {p} not read ({ex}) - module events keep one payout each")
+        return rows_
+    out = []
+    for e in data["events"]:
+        if e["group"] == "Bosses":
+            continue                  # listed under Creatures / Containers
+        ways = [w for w in e["ways"] if w["modules"] != "None"]
+        for w in ways:
+            amts = [{"qty": o["n"], "note": "", "rate": round(o["pct"] / 100, 6), "rate_display": fmt(o["pct"] / 100)}
+                    for o in reversed(w["odds"]) if o["n"]]
+            out.append({"name": e["name"], "type": MODULE_TYPE.get(e["group"], "Daily Ops" if e["group"] == "Daily Ops" else "Quest"),
+                        "tier": w["do"] if len(e["ways"]) > 1 else "", "amounts": amts, "expected": w["average"],
+                        "condition_chance": None, "via": "legendary_module_events.json"})
+    for r in rows_:
+        if r["type"] == "Quest" and not re.search(r"Hunt|Hideout|Sinkhole", r["name"]):
+            if re.match(r"World Pets Lv Reward", r["name"]):
+                r = dict(r, name="World Pet level-up reward")
+            out.append(r)
+    return sorted(out, key=lambda r: (r["type"].lower(), r["name"].lower(), -r["expected"]))
+
+
 def build_one(D, cur, pages, limits):
     page = match_page(pages, [cur["name"], cur.get("plural")])
     slug = (page["slug"] if page else "guide-" + slugify(cur.get("plural") or cur["name"]))
     lim = limits.get(cur["edid"], {})
     src = build_sources(D, cur)
+    if cur["form_id"] == MODULE_FID:
+        src["events_activities"] = module_events(D, src["events_activities"])
     chal_rewards, chal_uses = build_challenges(D, cur)
     prod = build_producers(D, cur)
     fixed, travel = build_vendors(D, cur)

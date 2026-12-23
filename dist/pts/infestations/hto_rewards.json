@@ -1083,40 +1083,26 @@
         {
           "label": "Resources",
           "formid": "00893F7C",
-          "blurb": "Each item rolls independently · 4 items",
+          "blurb": "Guaranteed drop of one item · 2 items",
           "dropRate": 100,
           "warningNote": "This reward is enabled or disabled at Bethesda's discretion and may not always be active.",
           "items": [
-            {
-              "name": "Scrap Kit",
-              "formid": "008B0D64",
-              "sig": "UTIL",
-              "qty": 1,
-              "dropRate": 100
-            },
             {
               "name": "Treasury Note",
               "formid": "005A5443",
               "sig": "MISC",
               "qty": 1,
-              "dropRate": 100
+              "dropRate": 50.0
             },
             {
               "name": "Legendary Module",
               "formid": "005652F9",
               "sig": "MISC",
               "qty": 1,
-              "dropRate": 100
-            },
-            {
-              "name": "Legendary Scrip",
-              "formid": "003F7410",
-              "sig": "CNCY",
-              "qty": 1,
-              "dropRate": 100
+              "dropRate": 50.0
             }
           ],
-          "mode": "useall"
+          "mode": "pickone"
         },
         {
           "label": "Explosives",
@@ -2308,5 +2294,6 @@
         ]
       }
     }
-  }
+  },
+  "isPts": true
 }

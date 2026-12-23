@@ -1185,6 +1185,12 @@ jobs:
       - name: Build Rejuvenator's Mod Guide JSON
         run: python src/build_rejuvenators_guide_json.py
 
+      # Events That Reward Legendary Modules (BnB > Legendary Mods, 23 Dec 2026). Reads GMRW + LVLI and the
+      # activity pages just built (names, links) -> dist/legendary_module_events.json. Live builds also keep
+      # one snapshot per patch month in data/legendary_module_events_history/ (its "What Has Changed").
+      - name: Build Legendary Module Events JSON
+        run: python src/build_legendary_module_events_json.py
+
       # Legendary Mod Farming Tool (BnB > Legendary Mods, 30 Nov 2026). Reads the star
       # pages + uniques built above -> dist/calculators/legendary_mod_farming.json
       # (df-bnb-legendary-mod-farming.js). Must run after both.
@@ -1842,6 +1848,8 @@ jobs:
           # curve tables per patch month (build_legendary_mod_index_json.py), so the
           # next patch is compared with this one and each change keeps its own month.
           git add data/legendary_mod_history/ 2>/dev/null || true
+          # Same for the Events That Reward Legendary Modules page.
+          git add data/legendary_module_events_history/ 2>/dev/null || true
           # All Locations: the date each place first showed up (its "Added" line and history).
           git add data/locations/ledger.json 2>/dev/null || true
           # New Plans before-copy (plan_changes_baseline.py): committed so the

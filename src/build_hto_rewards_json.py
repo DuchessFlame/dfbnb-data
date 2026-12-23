@@ -64,6 +64,42 @@ def load_globs():
 TOGGLE_WARNING = "This reward is enabled or disabled at Bethesda's discretion and may not always be active."
 
 
+RESOURCE_NAMES = {"008B0D64": "Scrap Kit", "0054B4EC": "Scrap Kit", "005A5443": "Treasury Note",
+                  "005652F9": "Legendary Module", "003F7410": "Legendary Scrip"}
+
+
+def resources_pool(formid):
+    """The boss's Resources list as the game files have it: which items, pick one or all."""
+    flags, items = "", []
+    for r in read_tsv(newest("LVLI_Export_*_LVLI_List.tsv")):
+        if r["LVLI_FormID"] == formid:
+            flags = r.get("LVLF_Flags") or ""
+    for r in read_tsv(newest("LVLI_Export_*_LVLI_Entries.tsv")):
+        if r["LVLI_FormID"] == formid:
+            fid, edid, sig = (r["LVLO_Reference"].split(":") + ["", ""])[:3]
+            name = RESOURCE_NAMES.get(fid)
+            if not name:
+                print(f"::warning::[HTO] Resources list has an item with no name yet: {edid} {fid}")
+                name = edid.replace("_", " ")
+            items.append({"name": name, "formid": fid, "sig": sig, "qty": max(1, int(float(r.get("LVIV_Quantity") or 1))), "dropRate": 100})
+    if not items:
+        sys.exit(f"[HTO] Resources list {formid} not found in the LVLI export")
+    use_all = flags[2:3] == "1"
+    if not use_all:
+        for i in items:
+            i["dropRate"] = round(100 / len(items), 4)
+    return {
+        "label": "Resources",
+        "formid": formid,
+        "blurb": (f"Each item rolls independently · {len(items)} items" if use_all
+                  else f"Guaranteed drop of one item · {len(items)} items"),
+        "dropRate": 100,
+        "warningNote": TOGGLE_WARNING,
+        "items": items,
+        "mode": "useall" if use_all else "pickone",
+    }
+
+
 def build_hto_rewards():
     globs = load_globs()
 
@@ -254,21 +290,9 @@ def build_hto_rewards():
         "mode": "regional",
     })
 
-    # 5. Resources — UseAll, all guaranteed. Toggle: 00893FAE
-    boss_loot.append({
-        "label": "Resources",
-        "formid": "00893F7C",
-        "blurb": "Each item rolls independently · 4 items",
-        "dropRate": 100,
-        "warningNote": TOGGLE_WARNING,
-        "items": [
-            {"name": "Scrap Kit",          "formid": "008B0D64", "sig": "UTIL", "qty": 1, "dropRate": 100},
-            {"name": "Treasury Note",      "formid": "005A5443", "sig": "MISC", "qty": 1, "dropRate": 100},
-            {"name": "Legendary Module",   "formid": "005652F9", "sig": "MISC", "qty": 1, "dropRate": 100},
-            {"name": "Legendary Scrip",    "formid": "003F7410", "sig": "CNCY", "qty": 1, "dropRate": 100},
-        ],
-        "mode": "useall"
-    })
+    # 5. Resources — read from the list itself (24 Dec 2026). It used to be typed in as four
+    #    guaranteed items, but the list the boss carries picks ONE item. Toggle: 00893FAE
+    boss_loot.append(resources_pool("00893F7C"))
 
     # 6. Explosives — UseAll (1 grenade + 1 mine). Toggle: 00893F95
     boss_loot.append({

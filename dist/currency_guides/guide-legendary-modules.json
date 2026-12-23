@@ -1674,7 +1674,47 @@
    {
     "name": "Daily Ops",
     "type": "Daily Ops",
-    "tier": "Elder rank",
+    "tier": "Double mutation op, every Elder clear",
+    "amounts": [
+     {
+      "qty": 6,
+      "note": "",
+      "rate": 0.04,
+      "rate_display": "4%"
+     },
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.128,
+      "rate_display": "12.8%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.2944,
+      "rate_display": "29.44%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.3072,
+      "rate_display": "30.72%"
+     },
+     {
+      "qty": 2,
+      "note": "",
+      "rate": 0.2304,
+      "rate_display": "23.04%"
+     }
+    ],
+    "expected": 3.44,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Daily Ops",
+    "type": "Daily Ops",
+    "tier": "Elder rank, first time each day",
     "amounts": [
      {
       "qty": 3,
@@ -1697,87 +1737,51 @@
     ],
     "expected": 1.72,
     "condition_chance": null,
-    "via": "RESTRICTED_LL_LegendaryModule_1-3"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Atlantic City: Tax Evasion",
+    "name": "Atlantic City Expeditions",
     "type": "Expedition",
     "tier": "",
     "amounts": [
      {
+      "qty": 2,
+      "note": "",
+      "rate": 0.5,
+      "rate_display": "50%"
+     },
+     {
       "qty": 1,
       "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
+      "rate": 0.5,
+      "rate_display": "50%"
      }
     ],
-    "expected": 1.0,
+    "expected": 1.5,
     "condition_chance": null,
-    "via": "XPD_AC_LL_Mission_Reward_Repeatable"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Atlantic City: The Human Condition",
+    "name": "The Pitt Expeditions",
     "type": "Expedition",
     "tier": "",
     "amounts": [
      {
-      "qty": 1,
+      "qty": 2,
       "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 1.0,
-    "condition_chance": null,
-    "via": "XPD_AC_LL_Mission_Reward_Repeatable"
-   },
-   {
-    "name": "Atlantic City: The Most Sensational Game",
-    "type": "Expedition",
-    "tier": "",
-    "amounts": [
+      "rate": 0.5,
+      "rate_display": "50%"
+     },
      {
       "qty": 1,
       "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
+      "rate": 0.5,
+      "rate_display": "50%"
      }
     ],
-    "expected": 1.0,
+    "expected": 1.5,
     "condition_chance": null,
-    "via": "XPD_AC_LL_Mission_Reward_Repeatable"
-   },
-   {
-    "name": "The Pitt: From Ashes to Fire",
-    "type": "Expedition",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 1,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 1.0,
-    "condition_chance": null,
-    "via": "XPD_LL_Mission_Reward_Repeatable"
-   },
-   {
-    "name": "The Pitt: Union Dues",
-    "type": "Expedition",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 1,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 1.0,
-    "condition_chance": null,
-    "via": "XPD_LL_Mission_Reward_Repeatable"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "A Colossal Problem",
@@ -1787,25 +1791,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Beasts of Burden",
@@ -1815,47 +1819,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
-   },
-   {
-    "name": "Burning Springs: Head Hunt",
-    "type": "Public Event",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 3,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     },
-     {
-      "qty": 1,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 4.0,
-    "condition_chance": null,
-    "via": "BountyHunt_HeadHunt_LL_QuestRewards"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Campfire Tales",
@@ -1865,25 +1847,53 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Dangerous Pastimes",
+    "type": "Public Event",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     }
+    ],
+    "expected": 4.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Distinguished Guests",
@@ -1893,25 +1903,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Encryptid",
@@ -1921,25 +1931,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Eviction Notice",
@@ -1949,53 +1959,53 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Fasnacht Day",
+    "name": "Fasnacht Day Parade",
     "type": "Public Event",
     "tier": "",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Feed the People",
@@ -2005,25 +2015,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Free Range",
@@ -2033,25 +2043,53 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Gearing Up",
+    "type": "Public Event",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     }
+    ],
+    "expected": 4.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Grahm's Meat-Cook",
@@ -2061,25 +2099,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Guided Meditation",
@@ -2089,25 +2127,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Heart of the Swamp",
@@ -2117,53 +2155,53 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Invaders From Beyond",
+    "name": "Invaders from Beyond",
     "type": "Public Event",
     "tier": "",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Jail Break",
@@ -2191,7 +2229,7 @@
     ],
     "expected": 1.72,
     "condition_chance": null,
-    "via": "TW008_LL_Quest_Reward"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Line in the Sand",
@@ -2201,53 +2239,93 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Lode Baring",
     "type": "Public Event",
-    "tier": "",
+    "tier": "Get out of the mine before it collapses",
     "amounts": [
+     {
+      "qty": 8,
+      "note": "",
+      "rate": 0.0667,
+      "rate_display": "6.67%"
+     },
+     {
+      "qty": 7,
+      "note": "",
+      "rate": 0.1733,
+      "rate_display": "17.33%"
+     },
+     {
+      "qty": 6,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.2667,
+      "rate_display": "26.67%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.16,
+      "rate_display": "16%"
+     }
+    ],
+    "expected": 5.72,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Lode Baring",
+    "type": "Public Event",
+    "tier": "Still in the mine when it collapses",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Mischief Night",
@@ -2257,25 +2335,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Moonshine Jamboree",
@@ -2285,25 +2363,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Most Wanted",
@@ -2313,25 +2391,53 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Mothman Equinox",
+    "type": "Public Event",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     }
+    ],
+    "expected": 4.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Neurological Warfare",
@@ -2341,25 +2447,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "One Violent Night",
@@ -2369,41 +2475,133 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Project Paradise",
     "type": "Public Event",
-    "tier": "",
+    "tier": "3 creatures left alive",
     "amounts": [
+     {
+      "qty": 10,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 9,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 8,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     }
+    ],
+    "expected": 9.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Project Paradise",
+    "type": "Public Event",
+    "tier": "2 creatures left alive",
+    "amounts": [
+     {
+      "qty": 9,
+      "note": "",
+      "rate": 0.0289,
+      "rate_display": "2.89%"
+     },
+     {
+      "qty": 8,
+      "note": "",
+      "rate": 0.0911,
+      "rate_display": "9.11%"
+     },
+     {
+      "qty": 7,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 6,
+      "note": "",
+      "rate": 0.3044,
+      "rate_display": "30.44%"
+     },
      {
       "qty": 5,
       "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
+      "rate": 0.2422,
+      "rate_display": "24.22%"
      }
     ],
-    "expected": 5.0,
+    "expected": 6.36,
     "condition_chance": null,
-    "via": "SFS09_Habitat_LL_Quest_Reward_3"
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Project Paradise",
+    "type": "Public Event",
+    "tier": "1 creature left alive",
+    "amounts": [
+     {
+      "qty": 8,
+      "note": "",
+      "rate": 0.0667,
+      "rate_display": "6.67%"
+     },
+     {
+      "qty": 7,
+      "note": "",
+      "rate": 0.1733,
+      "rate_display": "17.33%"
+     },
+     {
+      "qty": 6,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.2667,
+      "rate_display": "26.67%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.16,
+      "rate_display": "16%"
+     }
+    ],
+    "expected": 5.72,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Radiation Rumble",
@@ -2413,25 +2611,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Safe and Sound",
@@ -2441,25 +2639,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Scorched Earth",
@@ -2469,25 +2667,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Seismic Activity",
@@ -2497,81 +2695,109 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Spin The Wheel",
+    "name": "Sinkhole Solutions",
     "type": "Public Event",
     "tier": "",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Spin the Wheel",
+    "type": "Public Event",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     }
+    ],
+    "expected": 4.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Swarm of Suitors",
     "type": "Public Event",
-    "tier": "",
+    "tier": "Kill the Mirelurks before the Queen arrives",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Tea Time",
@@ -2581,25 +2807,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Test Your Metal",
@@ -2609,25 +2835,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "The Big Bloom",
@@ -2637,53 +2863,25 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
-   },
-   {
-    "name": "The Mothman Equinox",
-    "type": "Public Event",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 5,
-      "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
-     },
-     {
-      "qty": 4,
-      "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
-     },
-     {
-      "qty": 3,
-      "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
-     }
-    ],
-    "expected": 4.0,
-    "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "The Path to Enlightenment",
@@ -2693,53 +2891,53 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Tunnel Of Love",
+    "name": "Tunnel of Love",
     "type": "Public Event",
     "tier": "",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Uranium Fever",
@@ -2749,69 +2947,109 @@
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.3333,
+      "rate_display": "33.33%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Burning Springs: Grunt Hunt",
+    "name": "Burning Springs Grunt Hunt",
     "type": "Quest",
     "tier": "",
     "amounts": [
      {
+      "qty": 3,
+      "note": "",
+      "rate": 0.24,
+      "rate_display": "24%"
+     },
+     {
+      "qty": 2,
+      "note": "",
+      "rate": 0.52,
+      "rate_display": "52%"
+     },
+     {
       "qty": 1,
       "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
+      "rate": 0.24,
+      "rate_display": "24%"
      }
     ],
-    "expected": 1.0,
+    "expected": 2.0,
     "condition_chance": null,
-    "via": "BountyHunt_GruntHunt_LL_QuestRewards"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Hideout::",
+    "name": "Burning Springs Head Hunt",
     "type": "Quest",
     "tier": "",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.24,
+      "rate_display": "24%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.52,
+      "rate_display": "52%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.24,
+      "rate_display": "24%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "HIDE_LL_QuestRewards_Easy"
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Hideout",
+    "type": "Quest",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 5,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 4,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     },
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.3333,
+      "rate_display": "33.33%"
+     }
+    ],
+    "expected": 4.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
    },
    {
     "name": "Might Makes Right",
@@ -2842,35 +3080,63 @@
     "via": "Burn_MQ03_LL_QuestRewards"
    },
    {
-    "name": "Sinkhole",
+    "name": "Skyline Valley Grunt Hunt",
+    "type": "Quest",
+    "tier": "",
+    "amounts": [
+     {
+      "qty": 3,
+      "note": "",
+      "rate": 0.24,
+      "rate_display": "24%"
+     },
+     {
+      "qty": 2,
+      "note": "",
+      "rate": 0.52,
+      "rate_display": "52%"
+     },
+     {
+      "qty": 1,
+      "note": "",
+      "rate": 0.24,
+      "rate_display": "24%"
+     }
+    ],
+    "expected": 2.0,
+    "condition_chance": null,
+    "via": "legendary_module_events.json"
+   },
+   {
+    "name": "Skyline Valley Head Hunt",
     "type": "Quest",
     "tier": "",
     "amounts": [
      {
       "qty": 5,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.24,
+      "rate_display": "24%"
      },
      {
       "qty": 4,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.52,
+      "rate_display": "52%"
      },
      {
       "qty": 3,
       "note": "",
-      "rate": 0.333333,
-      "rate_display": "33.3333%"
+      "rate": 0.24,
+      "rate_display": "24%"
      }
     ],
     "expected": 4.0,
     "condition_chance": null,
-    "via": "RA_LL_Rewards_PublicEvents"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "World Pets Lv Reward All CNCY Legendary Modules01",
+    "name": "World Pet level-up reward",
     "type": "Quest",
     "tier": "",
     "amounts": [
@@ -2885,25 +3151,25 @@
     "via": "WorldPets_LvReward_All_CNCY_LegendaryModules01"
    },
    {
-    "name": "Gleaming Depths - Drill Complex",
+    "name": "Gleaming Depths",
     "type": "Raid",
-    "tier": "",
+    "tier": "All 5 stages",
     "amounts": [
      {
-      "qty": 2,
+      "qty": 10,
       "note": "",
       "rate": 1.0,
       "rate_display": "100%"
      }
     ],
-    "expected": 2.0,
+    "expected": 10.0,
     "condition_chance": null,
-    "via": "RD01_LL_Raids_Rewards_Enc02"
+    "via": "legendary_module_events.json"
    },
    {
-    "name": "Gleaming Depths - EN06 Guardian",
+    "name": "Gleaming Depths",
     "type": "Raid",
-    "tier": "",
+    "tier": "Each stage",
     "amounts": [
      {
       "qty": 2,
@@ -2914,55 +3180,7 @@
     ],
     "expected": 2.0,
     "condition_chance": null,
-    "via": "RD01_LL_Raids_Rewards_Enc01"
-   },
-   {
-    "name": "Gleaming Depths - Epsilon Squad",
-    "type": "Raid",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 2,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 2.0,
-    "condition_chance": null,
-    "via": "RD01_LL_Raids_Rewards_Enc03"
-   },
-   {
-    "name": "Gleaming Depths - Ultracite Terror",
-    "type": "Raid",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 2,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 2.0,
-    "condition_chance": null,
-    "via": "RD01_LL_Raids_Rewards_Enc05"
-   },
-   {
-    "name": "Gleaming Depths - Vulcan Research Lab",
-    "type": "Raid",
-    "tier": "",
-    "amounts": [
-     {
-      "qty": 2,
-      "note": "",
-      "rate": 1.0,
-      "rate_display": "100%"
-     }
-    ],
-    "expected": 2.0,
-    "condition_chance": null,
-    "via": "RD01_LL_Raids_Rewards_Enc04"
+    "via": "legendary_module_events.json"
    }
   ],
   "random_encounters": [],

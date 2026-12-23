@@ -1975,6 +1975,37 @@ def _waterfall_rates_for(drops, cond_lists=None):
     return _get_resolver().waterfall_rates(drops, cond_lists)
 
 
+def _module_pick_rates(list_id):
+    """{qty: chance} for a pick-one list that only holds Legendary Modules and whose
+    entries carry their own GetRandomPercent (RESTRICTED_LL_LegendaryModule_2-4), else {}.
+
+    An entry that fails its own check is not in the draw, so this is not an even split:
+    drop-rate-engine 3e, exact formula. Kept to the module lists (Duchess, 24 Dec 2026);
+    rng76 and every other list still use the 1/N shortcut.
+    """
+    row = lvli_list_by_formid.get(list_id)
+    fl = parse_lvlf_flags(pick(row, "LVLF_Flags", default="") if row else "")
+    ents = lvli_entries_by_list.get(list_id, [])
+    if fl["use_all"] or fl["first_match"] or fl.get("weighted") or not 2 <= len(ents) <= 8:
+        return {}
+    if any(not (e.get("LVLO_Reference") or "").startswith("005652F9") for e in ents):
+        return {}
+    chance = [_get_resolver().extract_grp_chance(_conds_of(e)) for e in ents]
+    if all(c is None for c in chance):
+        return {}
+    chance = [1.0 if c is None else c for c in chance]
+    out = {}
+    for bits in range(1, 1 << len(ents)):
+        p = 1.0
+        for i, c in enumerate(chance):
+            p *= c if bits >> i & 1 else 1.0 - c
+        for i, e in enumerate(ents):
+            if bits >> i & 1:
+                q = int(float(e.get("LVIV_Quantity") or 1))
+                out[q] = out.get(q, 0.0) + p / bin(bits).count("1")
+    return out
+
+
 def resolve_lvli_items_deep(list_id, depth=0, seen=None):
     """
     Resolve an LVLI to leaf items with full quantity/probability tracking.
@@ -2237,6 +2268,10 @@ def resolve_lvli_items_deep(list_id, depth=0, seen=None):
         if total_rate > 1.0001:
             for item in items:
                 item["dropRate"] = item["dropRate"] / total_rate
+        _mod_rates = _module_pick_rates(list_id)
+        for item in items:
+            if item.get("qty") in _mod_rates:
+                item["dropRate"] = _mod_rates[item["qty"]]
 
     # Merge entries that resolve to the same item (same formid + qty).
     # This collapses level-gated duplicates (e.g. Light/Medium/Heavy sub-LVLIs
@@ -2647,6 +2682,10 @@ def build_lvli_tree_node(list_id, depth=0, seen=None):
             normalised_pick = pw / total_pick
             effective_rate = normalised_pick * gc  # apply ChanceNone after normalisation
             raw_entries[i] = (etype, effective_rate, data, raw_conds, normalised_pick, gc)
+        _mod_rates = _module_pick_rates(list_id)
+        if _mod_rates:
+            raw_entries = [(etype, _mod_rates.get(data.get("qty"), rate), data, raw_conds, pw, gc)
+                           for (etype, rate, data, raw_conds, pw, gc) in raw_entries]
 
     # Convert to final output with percentages
     for etype, rate, data, _raw_conds, _pw, _gc in raw_entries:
