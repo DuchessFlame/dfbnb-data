@@ -766,6 +766,16 @@ jobs:
       - name: Build Axolotl Rotations JSON
         run: node tools/build-axolotl-rotations-json.mjs
 
+      # --- ALL LOCATIONS (Data Mining - Fallout 76 List of All Locations; Kat 23 Dec 2026) ---
+      # Same step the PTS build has. Until now only a local run updated the live list, so it
+      # missed the World Pets places for three weeks. Markers come from the REFR placements
+      # export + the committed Mappalachia cache; quests and challenges from the JSON built above.
+      # The maps themselves are drawn on the PC (src/render_all_locations_maps.py).
+      - name: Build All Locations JSON
+        run: |
+          python src/build_locations_json.py
+          python -c "import json;d=json.load(open('dist/locations/all_locations.json'));assert d['channel']=='live' and d['count']>=470,(d['channel'],d['count']);print('all_locations ok',d['count'],[(r['name'],r['count']) for r in d['regions']])"
+
       # --- SEASONAL FISH ---
       # Reads the latest FISH + LVLI_Entries TSVs and emits dist/seasonal-fish.json
       # consumed by the home banner. Regenerative — if Bethesda moves a fish
@@ -1832,6 +1842,8 @@ jobs:
           # curve tables per patch month (build_legendary_mod_index_json.py), so the
           # next patch is compared with this one and each change keeps its own month.
           git add data/legendary_mod_history/ 2>/dev/null || true
+          # All Locations: the date each place first showed up (its "Added" line and history).
+          git add data/locations/ledger.json 2>/dev/null || true
           # New Plans before-copy (plan_changes_baseline.py): committed so the
           # once-per-export rebuild is not redone on every run.
           git add data/plan_snapshot.json 2>/dev/null || true

@@ -24,6 +24,8 @@ import sys
 import argparse
 from collections import defaultdict
 
+import tsv_source
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  LVLI → human-readable obtain source
 # ─────────────────────────────────────────────────────────────────────────────
@@ -166,7 +168,7 @@ def is_atx(edid):
 # ─────────────────────────────────────────────────────────────────────────────
 def build_plan_map(book_path):
     plan_map = {}
-    with open(book_path, encoding='latin-1') as f:
+    with open(book_path, encoding='utf-8', errors='replace') as f:
         reader = csv.reader(f, delimiter='\t')
         next(reader)  # skip header
         for row in reader:
@@ -214,7 +216,7 @@ ARMOUR_KEYWORDS = [
 
 def load_cobj_records(cobj_path, plan_map):
     records = []
-    with open(cobj_path, encoding='latin-1') as f:
+    with open(cobj_path, encoding='utf-8', errors='replace') as f:
         reader = csv.reader(f, delimiter='\t')
         next(reader)
         for row in reader:
@@ -726,14 +728,11 @@ def main():
     args = parser.parse_args()
 
     # Resolve file paths — support wildcard-style matching for dated filenames
-    def find_tsv(directory, keyword):
-        for fname in sorted(os.listdir(directory), reverse=True):
-            if keyword.lower() in fname.lower() and fname.endswith('.tsv'):
-                return os.path.join(directory, fname)
-        raise FileNotFoundError(f'No TSV matching "{keyword}" in {directory}')
-
-    cobj_path = args.cobj or find_tsv(args.data_dir, 'COBJ')
-    book_path = args.book or find_tsv(args.data_dir, 'BOOK')
+    # Newest by the date in the name, never name order: that picked September over
+    # December, and BOOK_..._Locations instead of the book list itself.
+    cobj_path = args.cobj or tsv_source.newest(os.path.join(args.data_dir, 'COBJ_Export_*.tsv'))
+    book_path = args.book or tsv_source.newest(os.path.join(args.data_dir, 'BOOK_Export_*.tsv'),
+                                               exclude='Locations')
 
     print(f'COBJ: {cobj_path}')
     print(f'BOOK: {book_path}')

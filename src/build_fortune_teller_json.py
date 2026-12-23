@@ -35,6 +35,8 @@ import os
 import re
 import sys
 
+import tsv_source
+
 # ---- form IDs we care about (stable across exports) -------------------------
 GLOB_IDS = {
     "0066D177": "caps_cost",
@@ -58,7 +60,8 @@ def find_tsv(directory, *keywords, exclude=None):
     """Newest TSV whose name contains ALL keywords (and none of `exclude`)."""
     exclude = [e.lower() for e in (exclude or [])]
     kws = [k.lower() for k in keywords]
-    for fname in sorted(os.listdir(directory), reverse=True):
+    # by the date in the name, never name order ("September" sorts after "December")
+    for fname in sorted(os.listdir(directory), key=lambda f: (tsv_source.export_key(f), -len(f)), reverse=True):
         low = fname.lower()
         if not low.endswith(".tsv"):
             continue
@@ -71,7 +74,7 @@ def find_tsv(directory, *keywords, exclude=None):
 
 
 def read_rows(path):
-    with open(path, encoding="latin-1") as f:
+    with open(path, encoding="utf-8", errors="replace") as f:
         for row in csv.reader(f, delimiter="\t"):
             yield row
 

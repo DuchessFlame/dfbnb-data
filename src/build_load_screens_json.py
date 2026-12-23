@@ -23,6 +23,8 @@ import sys
 import argparse
 from collections import defaultdict
 
+import tsv_source
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  EDID PREFIX → CATEGORY MAPPING
 # ─────────────────────────────────────────────────────────────────────────────
@@ -357,7 +359,7 @@ def build_load_screens(tsv_path):
 
     categories = defaultdict(list)
 
-    with open(tsv_path, encoding="latin-1") as f:
+    with open(tsv_path, encoding="utf-8", errors="replace") as f:
         reader = csv.DictReader(f, delimiter="\t")
         for row in reader:
             form_id = row.get("LSCR_FormID", "").strip().strip('"')
@@ -446,15 +448,8 @@ def main():
     args = parser.parse_args()
 
     # Resolve TSV path
-    def find_tsv(directory, keyword):
-        for fname in sorted(os.listdir(directory), reverse=True):
-            if keyword.lower() in fname.lower() and fname.endswith(".tsv"):
-                return os.path.join(directory, fname)
-        raise FileNotFoundError(
-            f'No TSV matching "{keyword}" in {directory}'
-        )
-
-    tsv_path = args.tsv or find_tsv(args.data_dir, "LSCR")
+    # Newest by the date in the name, never name order ("September" sorts after "December")
+    tsv_path = args.tsv or tsv_source.newest(os.path.join(args.data_dir, "LSCR_Export_*.tsv"))
     print(f"LSCR TSV: {tsv_path}")
 
     print("Building load screen data…")

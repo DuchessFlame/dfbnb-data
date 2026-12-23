@@ -575,6 +575,15 @@ def lint(roots=("src", "tools")) -> int:
                                             f"checkout timestamp in CI\n      {line.strip()[:100]}")
                         continue
 
+                    # (d) "first match of the folder listing, last name first": a
+                    # find_tsv() helper. September beat December on the Help Menu,
+                    # Load Screens, Armour and Fortune Teller builds (23 Dec 2026).
+                    if re.search(r"sorted\(\s*os\.(listdir|scandir)\(", line) and "reverse=True" in line \
+                            and "key=" not in line and "tsv" in " ".join(lines[i:i + 8]).lower():
+                        problems.append(f"{rel}:{i}  picks an export by file name order — "
+                                        f"'September' sorts after 'December'\n      {line.strip()[:100]}")
+                        continue
+
                     # (a) selection split across statements: the glob is in a
                     # variable defined elsewhere in the file, and this line picks
                     # from it. Any key= that is not a real date key is a bug.
