@@ -86,7 +86,7 @@
   },
   {
    "title": "Rewards",
-   "html": "<p>Every ticket gives you:</p><ul><li>Pre-War Money</li><li>One piece of apparel, or the Ski Sword with its matching hat. There are nine to pick from, 11.1111% each.</li><li>One small valuable, such as a Silver Locket or a Fancy Hairbrush. There are nine to pick from, 11.1111% each.</li></ul><p>On top of that, each ticket has:</p><ul><li>55.5556% chance of a Gold Pocket Watch, counting both ways it can drop</li><li>1.5% chance of the Fancy Single Action Revolver</li><li>1.5% chance of the Fancy Pump Action Shotgun</li></ul>"
+   "html": "<p>Every ticket gives you:</p><ul><li>Pre-War Money</li><li>One random piece of apparel, or the Ski Sword with its matching hat. You can't choose which. There are nine possible drops, and each has a 11.1111% chance.</li><li>One random small valuable, such as a Silver Locket or a Fancy Hairbrush. There are nine possible drops here too, and each has a 11.1111% chance.</li></ul><p>On top of that, each ticket has:</p><ul><li>55.5556% chance of a Gold Pocket Watch, counting both ways it can drop</li><li>1.5% chance of the Fancy Single Action Revolver</li><li>1.5% chance of the Fancy Pump Action Shotgun</li></ul>"
   },
   {
    "title": "FAQ and Important Info",
@@ -121,7 +121,7 @@
  "checklist": {
   "list_id": "df-currency-pleasant-valley-claim-tickets-rewards",
   "title": "Pleasant Valley Claim Tickets Reward Checklist",
-  "sentence": "Everything the Bellhop can give you for a claim ticket. Each drop rate is the chance of getting at least one from a single ticket. The number in brackets is how many you can get from one ticket.",
+  "sentence": "All possible rewards from handing in a claim ticket to the Bellhop. The drop rate shows your chance of receiving at least one of an item, while the number in brackets indicates how many you can receive per ticket.",
   "route": "Claim Ticket",
   "sections": [
    {
@@ -148,7 +148,27 @@
         "edid": "PumpActionShotgun",
         "sig": "WEAP"
        }
-      ]
+      ],
+      "legendary": {
+       "modSlots": [
+        {
+         "label": "1★ Legendary",
+         "value": "Anti-armor"
+        },
+        {
+         "label": "2★ Legendary",
+         "value": "Crippling"
+        },
+        {
+         "label": "3★ Legendary",
+         "value": "Steadfast"
+        }
+       ],
+       "pools": {},
+       "minLevel": 5,
+       "keyword": "if_tmp_Fancy",
+       "from": "005A38DA"
+      }
      },
      {
       "id": "pleasant-valley-claim-tickets-001C7A69",
@@ -171,7 +191,47 @@
         "edid": "SingleActionRevolver",
         "sig": "WEAP"
        }
-      ]
+      ],
+      "legendary": {
+       "modSlots": [
+        {
+         "label": "1★ Legendary",
+         "value": "Random Legendary Mod"
+        }
+       ],
+       "pools": {
+        "1": [
+         "Anti-armor",
+         "Aristocrat's",
+         "Assassin's",
+         "Berserker's",
+         "Bloodied",
+         "Executioner's",
+         "Exterminator's",
+         "Furious",
+         "Ghoul Slayer's",
+         "Gourmand's",
+         "Hunter's",
+         "Instigating",
+         "Juggernaut's",
+         "Junkie's",
+         "Medic's",
+         "Mutant Slayer's",
+         "Mutant's",
+         "Nocturnal",
+         "Quad",
+         "Stalker's",
+         "Suppressor's",
+         "Troubleshooter's",
+         "Two Shot",
+         "Vampire's",
+         "Zealot's"
+        ]
+       },
+       "minLevel": 10,
+       "keyword": "if_tmp_Fancy",
+       "from": "0034CBD8"
+      }
      },
      {
       "id": "pleasant-valley-claim-tickets-000360CF",
@@ -465,8 +525,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060ECD",
       "name": "Fancy Hairbrush (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/fancy-hairbrush.avif",
+      "box": "/wp-content/uploads/junk_images/fancy-hairbrush.avif",
       "tradeable": true,
       "lines": [
        {
@@ -488,8 +548,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060E88",
       "name": "Gold Plated Flip Lighter (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/gold-plated-flip-lighter.avif",
+      "box": "/wp-content/uploads/junk_images/gold-plated-flip-lighter.avif",
       "tradeable": true,
       "lines": [
        {
@@ -511,8 +571,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060E7C",
       "name": "Gold Pocket Watch (1-2)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/gold-pocket-watch.avif",
+      "box": "/wp-content/uploads/junk_images/gold-pocket-watch.avif",
       "tradeable": true,
       "lines": [
        {
@@ -534,8 +594,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00059B02",
       "name": "Pre-War Money (10-55)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/pre-war-money.avif",
+      "box": "/wp-content/uploads/junk_images/pre-war-money.avif",
       "tradeable": true,
       "lines": [
        {
@@ -557,8 +617,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060E8B",
       "name": "Silver Fork (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/silver-fork.avif",
+      "box": "/wp-content/uploads/junk_images/silver-fork.avif",
       "tradeable": true,
       "lines": [
        {
@@ -580,8 +640,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00059B34",
       "name": "Silver Locket (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/silver-locket.avif",
+      "box": "/wp-content/uploads/junk_images/silver-locket.avif",
       "tradeable": true,
       "lines": [
        {
@@ -603,8 +663,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060E7D",
       "name": "Silver Pocket Watch (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/silver-pocket-watch.avif",
+      "box": "/wp-content/uploads/junk_images/silver-pocket-watch.avif",
       "tradeable": true,
       "lines": [
        {
@@ -626,8 +686,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060E8D",
       "name": "Silver Table Knife (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/silver-table-knife.avif",
+      "box": "/wp-content/uploads/junk_images/silver-table-knife.avif",
       "tradeable": true,
       "lines": [
        {
@@ -649,8 +709,8 @@
      {
       "id": "pleasant-valley-claim-tickets-00060E95",
       "name": "Silver Table Spoon (1)",
-      "img": "",
-      "box": "",
+      "img": "/wp-content/uploads/junk_images/silver-table-spoon.avif",
+      "box": "/wp-content/uploads/junk_images/silver-table-spoon.avif",
       "tradeable": true,
       "lines": [
        {
@@ -686,17 +746,16 @@
   "/wp-content/uploads/guide-images/plan-checklist/apparel-without-plans/suspenders-and-slacks-full.avif",
   "/wp-content/uploads/guide-images/plan-checklist/apparel-without-plans/ushanka-hat.avif",
   "/wp-content/uploads/guide-images/plan-checklist/apparel-without-plans/western-outfit-chaps-full.avif",
-  "/wp-content/uploads/guide-images/plan-checklist/apparel-without-plans/western-outfit-full.avif"
+  "/wp-content/uploads/guide-images/plan-checklist/apparel-without-plans/western-outfit-full.avif",
+  "/wp-content/uploads/junk_images/fancy-hairbrush.avif",
+  "/wp-content/uploads/junk_images/gold-plated-flip-lighter.avif",
+  "/wp-content/uploads/junk_images/gold-pocket-watch.avif",
+  "/wp-content/uploads/junk_images/pre-war-money.avif",
+  "/wp-content/uploads/junk_images/silver-fork.avif",
+  "/wp-content/uploads/junk_images/silver-locket.avif",
+  "/wp-content/uploads/junk_images/silver-pocket-watch.avif",
+  "/wp-content/uploads/junk_images/silver-table-knife.avif",
+  "/wp-content/uploads/junk_images/silver-table-spoon.avif"
  ],
- "no_picture": [
-  "Fancy Hairbrush (1)",
-  "Gold Plated Flip Lighter (1)",
-  "Gold Pocket Watch (1-2)",
-  "Pre-War Money (10-55)",
-  "Silver Fork (1)",
-  "Silver Locket (1)",
-  "Silver Pocket Watch (1)",
-  "Silver Table Knife (1)",
-  "Silver Table Spoon (1)"
- ]
+ "no_picture": []
 }

@@ -39,6 +39,12 @@ POOLS ("pools" in the JSON), one per thing you can buy / hand in:
             in the terminal's script (VMAD), which is not in the TERM export, so
             that map is typed once in the JSON (read from SeventySix.esm,
             22 Dec 2026). A button with no map entry prints a WARNING.
+
+PICTURES of junk, scrap and valuables come from the shared junk pool on the
+server (/wp-content/uploads/junk_images/): data/junk_images.json says which file
+belongs to which FormID (made by src/render_junk_images_local.py).
+LEGENDARY STARS of a weapon that a list hands out as a named preset (if_tmp_*
+keyword, e.g. the Fancy guns) come from preset_stars() -> row["legendary"].
 """
 import collections
 import json
@@ -53,6 +59,7 @@ CONFIG = os.path.join(REPO, "data", "currency", "token_guides.json")
 IMG = "/wp-content/uploads/guide-images/"
 SECTION_ORDER = ["Weapons", "Armour", "Legendary Items", "Apparel", "Plans", "Plushies & Pencils",
                  "Comics & Magazines", "Valuables", "Food & Chems", "Ammo", "Scrap"]
+JUNK_MAP = os.path.join(REPO, "data", "junk_images.json")
 HEADWEAR = re.compile(r"Headwear|_Hat|Helmet|Mask", re.I)
 _CFG = None
 
@@ -114,6 +121,11 @@ class Items:
             if f:
                 self.plans.setdefault(f, p)
         self.mags = {i["id"].upper(): i for i in self._dist("magazines_checklist.json").get("items") or []}
+        self.junk = {}
+        if os.path.exists(JUNK_MAP):
+            with open(JUNK_MAP, encoding="utf-8") as fh:
+                j = json.load(fh)
+            self.junk = {f: j["base"] + n for f, n in j["forms"].items()}
         self.server = set()
         p = os.path.join(REPO, "data", "server_listing.tsv")
         if os.path.exists(p):
@@ -179,7 +191,8 @@ class Items:
             if HEADWEAR.search(edid or ""):          # hats have one picture, no full-body shot
                 return own + sl + ".avif", own + sl + ".avif"
             return own + sl + ".avif", own + sl + "-full.avif"
-        return "", ""
+        u = self.junk.get(f, "")                     # the shared junk pool
+        return u, u
 
 
 _GHOUL = re.compile(r"GetIsPlayerGhoul\(.*?\)\s+(\d+)\s+([\d.]+)")
@@ -194,6 +207,71 @@ def leaves(D, root):
             cur = out.setdefault(f, {"sig": x["sig"], "edid": x["edid"], "conds": []})
             cur["conds"] += [str(c) for c in x.get("conditions") or []]
     return out
+
+
+def tree_lists(D, root):
+    """`root` and every leveled list under it."""
+    seen, todo = set(), [root]
+    while todo:
+        x = todo.pop()
+        if x in seen or x not in D.rng.lvli.entries_by_list:
+            continue
+        seen.add(x)
+        todo += [fid(e.get("LVLO_Reference")) for e in D.rng.lvli.entries_by_list[x]]
+    return seen
+
+
+def preset_stars(D, rows, roots, f):
+    """Legendary stars of a weapon handed out as a named preset, or None.
+    The list filters on an if_tmp_* keyword (KYWD Refs), the keyword picks the
+    weapon's template, and that template only carries the paint. The legendary
+    part sits on the named weapon record with the same paint (0034CBD8 Fancy
+    Single Action Revolver: MTNL01_modcol_Legendary_Weapons_Fancy) - the same
+    reading as the Mutated Events page (build_mutated_events_json)."""
+    if not hasattr(D, "_presets"):
+        kws = collections.defaultdict(set)
+        for r in rows(D.pick("KYWD_Export_*_Refs.tsv")):
+            k = r.get("KeywordEDID") or r.get("KYWD_EDID") or r.get("EDID") or ""
+            if k.lower().startswith("if_tmp_"):
+                kws[k].add((r.get("RefFormID") or "").upper())
+        combos = collections.OrderedDict()
+        for r in rows(D.pick("WEAP_Export_*_ObjectTemplate.tsv")):
+            c = combos.setdefault((r["WEAP_FormID"].upper(), r["CombinationIndex"]), {"edid": r["WEAP_EDID"], "kw": "", "mods": []})
+            c["kw"] += " " + (r.get("OBTS_Keywords") or "")
+            c["mods"] += re.findall(r"\[OMOD:([0-9A-F]{8})\]", r.get("Include_Mod") or "")
+        omod = {r["OMOD_FormID"].upper(): r for r in rows(D.pick("OMOD_Export_*.tsv", exclude=["_Properties"]))}
+        level = {r["WEAP_FormID"].upper(): r.get("EILV_Level") for r in rows(D.pick("WEAP_Export_*_Base.tsv"))}
+        D._presets = kws, combos, omod, level
+    kws, combos, omod, level = D._presets
+    lists = set().union(*[tree_lists(D, r) for r in roots]) if roots else set()
+    kw = next((k for k, refs in sorted(kws.items()) if f in refs and refs & lists), None)
+    hit = next((c for (w, _), c in combos.items() if kw and w == f and re.search(re.escape(kw) + r"\b", c["kw"])), None)
+    if not hit:
+        return None
+    src, mods = f, hit["mods"]
+    paint = {m for m in mods if "_paint_" in (omod.get(m) or {}).get("OMOD_EDID", "").lower()}
+    for (w, _), c in combos.items():
+        if w != f and paint & set(c["mods"]) and not re.match(r"zzz|DEL_|CUT", c["edid"], re.I):
+            src, mods = w, c["mods"]
+            break
+    stars, pools = {}, {}
+    for m in mods:
+        o = omod.get(m) or {}
+        st = re.match(r"ap_Legendary(\d)$", o.get("AttachPoint_EDID") or "")
+        if not st:
+            continue
+        n = int(st.group(1))
+        if "modcol" in o["OMOD_EDID"].lower():
+            stars[n] = "Random Legendary Mod"
+            pools[n] = sorted(set(re.findall(r'mod_Legendary_\w+\s+"+([^"]+?)"+\s*\[', o.get("Includes_Flat") or "")), key=str.lower)
+        else:
+            stars[n] = (o.get("FULL") or "").strip()
+    if not stars:
+        return None
+    lv = re.search(r"\d+", level.get(src) or "")
+    return {"modSlots": [{"label": f"{n}\u2605 Legendary", "value": v} for n, v in sorted(stars.items())],
+            "pools": {str(n): p for n, p in pools.items() if p}, "minLevel": int(lv.group()) if lv else None,
+            "keyword": kw, "from": src}
 
 
 def prob(D, root, f):
@@ -394,7 +472,7 @@ def build_pools(D, cfg, rows):
     return out
 
 
-def build_checklist(D, items, key, cfg, pools):
+def build_checklist(D, items, key, cfg, pools, rows):
     names, notes_cfg = cfg.get("names") or {}, cfg.get("notes") or {}
     table = collections.OrderedDict()
     for pool in pools:
@@ -418,6 +496,8 @@ def build_checklist(D, items, key, cfg, pools):
                 got[f] = {"sig": s, "edid": ed, "conds": [], "from": [], "flat": chance / n if pool.get("pick_one") else chance}
         for f, e in got.items():
             row = table.setdefault(f, {"sig": e["sig"], "edid": e["edid"], "lines": [], "ghoul": set(), "worn": None, "amounts": []})
+            if e["sig"] == "WEAP" and not row.get("legendary"):
+                row["legendary"] = preset_stars(D, rows, e["from"], f)
 
             def ask(who):
                 t = {0: 1.0}
@@ -487,6 +567,8 @@ def build_checklist(D, items, key, cfg, pools):
                    "tradeable": items.tradeable(f, sig), "lines": lines, "notes": notes, "guides": guides,
                    "records": [{"title": "Item", "formid": f, "edid": r["edid"], "sig": sig}] if sig != "LGDI" else
                               [{"title": "Legendary list", "formid": f, "edid": r["edid"] if not re.match(r"rank\d$", r["edid"] or "") else "", "sig": sig}]}
+            if r.get("legendary"):
+                row["legendary"] = r["legendary"]
             if sec in (cfg.get("qty_sections") or []):      # "Pre-War Money (10-51)"
                 row["name"] += f" ({span(set().union(*r['amounts']))})"
                 each = [span(a) for a in r["amounts"]]
@@ -608,7 +690,7 @@ def apply(D, doc, rows):
         secs.append(out)
     for n, d in (cfg.get("image_dims") or {}).items():
         dims[img(n)] = d
-    chk = build_checklist(D, items, key, cfg, pools)
+    chk = build_checklist(D, items, key, cfg, pools, rows)
     q = cfg.get("quest")
     if q:
         r = next((r for r in rows(D.pick("QUST2_Export_*_Quests.tsv")) if r.get("EDID") == q), None)
