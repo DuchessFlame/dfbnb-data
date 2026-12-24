@@ -91,7 +91,8 @@ def warn(msg):
 
 def newest(data_dir, pattern, exclude=None):
     c = [p for p in glob.glob(os.path.join(data_dir, pattern)) if not (exclude and exclude in os.path.basename(p))]
-    return max(c, key=_key) if c else None
+    # same month: the shorter name is the main export (MGEF_..._Explosions.tsv is a companion file)
+    return max(c, key=lambda p: (_key(p), -len(os.path.basename(p)))) if c else None
 
 
 def read_tsv(path, raw=False):

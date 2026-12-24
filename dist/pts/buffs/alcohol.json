@@ -1,13 +1,13 @@
 {
- "version": "2026-12-22",
- "generated": "2026-12-22T20:00:43+00:00",
+ "version": "2026-12-24",
+ "generated": "2026-12-24T22:55:43+00:00",
  "page": "alcohol",
  "title": "Alcohol Buffs",
  "url": "/bnb/buffs/alcohol/alcohol-buffs/",
  "blurb": "Every alcoholic drink in Fallout 76 that grants a buff, grouped by the effect it gives. SPECIAL first, then everything else A-Z. A drink with more than one effect appears under each of them.",
  "countNoun": "alcoholic drinks",
  "sourceAlch": "ALCH_Export_December_2026.tsv",
- "sourceMgef": "MGEF_Export_December_2026_Explosions.tsv",
+ "sourceMgef": "MGEF_Export_December_2026.tsv",
  "mode": "effect-groups",
  "groups": [
   {
@@ -141,8 +141,8 @@
    "count": 2
   },
   {
-   "key": "weapon-condition-cost",
-   "label": "Weapon Condition Cost",
+   "key": "weapon-condition",
+   "label": "Weapon Condition",
    "count": 2
   },
   {
@@ -216,7 +216,7 @@
      "formId": "00469841",
      "edid": "BallisticBock_IncreaseConditionCost_Effect",
      "full": "Increase Condition Cost",
-     "dnam": "",
+     "dnam": "<+MAG>% Ballistic Weapon Condition Cost",
      "magnitude": 15.0,
      "duration": 300.0,
      "magGlob": null,
@@ -224,9 +224,9 @@
      "name": "Increase Condition Cost",
      "polarity": "buff",
      "durationDisplay": "5 min",
-     "display": "+15 Condition Cost",
-     "groupKey": "weapon-condition-cost",
-     "groupLabel": "Weapon Condition Cost"
+     "display": "+15% Ballistic Weapon Condition Cost",
+     "groupKey": "weapon-condition",
+     "groupLabel": "Weapon Condition"
     },
     {
      "formId": "00134836",
@@ -264,7 +264,7 @@
    "effectGroups": [
     "luck",
     "ballistic-damage",
-    "weapon-condition-cost"
+    "weapon-condition"
    ],
    "obtainRoutes": [
     {
@@ -1149,7 +1149,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 8.0,
      "duration": 10.0,
      "magGlob": null,
@@ -1273,7 +1273,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1292,9 +1292,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Nuclear Material x1 / Wood x1 / Boiled Water x1 / Razorgrain x1 / Gunpowder x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Ballistic Bock."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1342,7 +1345,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1377,9 +1380,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x1 / Corn x1 / Boiled Water x1 / Razorgrain x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Beer."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1428,7 +1434,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1463,9 +1469,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x1 / Boiled Water x1 / Razorgrain x1 / Blight x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Blackwater Brew."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1514,7 +1523,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1549,9 +1558,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Corn x3 / Boiled Water x3 / Razorgrain x3",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Bourbon."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1600,7 +1612,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1619,9 +1631,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Boiled Water x3 / Cranberries x3 / Snaptail Reed x3",
+      "Note: Ferments/spoils into Cranberry Moonshine."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1669,7 +1683,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1688,9 +1702,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Nuclear Material x1 / Wood x1 / Boiled Water x1 / AmmoFusionCell x1 / Razorgrain x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into High Voltage Hefe."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1738,7 +1755,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1757,9 +1774,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Nuclear Material x1 / Wood x1 / Boiled Water x1 / Razorgrain x1 / Brain Fungus x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Hoppy Hunter IPA."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1807,7 +1827,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1826,9 +1846,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Lead x2 / Nuclear Material x2 / Wood x2 / Boiled Water x2 / Tarberry x2",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Lead Champagne."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1876,7 +1899,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1895,9 +1918,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Corn x3 / Boiled Water x3 / Razorgrain x3 / Wendigo Colossus Vocal Sac x1",
+      "Note: Ferments/spoils into Liquid Courage."
      ],
      "tradeable": null,
      "dropRate": null
@@ -1945,7 +1970,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -1964,9 +1989,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Other",
+      "Components: Wood x5 / Corn x5 / Boiled Water x2 / Razorgrain x5 / Acidic Gulper Venom x2",
+      "Note: Ferments/spoils into Mire Magic Moonshine."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2014,7 +2041,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2033,9 +2060,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Boiled Water x3 / Snaptail Reed x3 / Honey x3",
+      "Note: Ferments/spoils into Mountain Honey."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2083,7 +2112,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2118,9 +2147,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x1 / Boiled Water x1 / Razorgrain x1 / Bloodleaf x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into New River Red Ale."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2169,7 +2201,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2188,9 +2220,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Boiled Water x3 / Nuka-Cola x3 / Snaptail Reed x3",
+      "Note: Ferments/spoils into Nuka-Cola Dark."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2238,7 +2272,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2273,9 +2307,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Nuclear Material x3 / Wood x5 / Corn x5 / Boiled Water x2 / Nuka-Cola Quantum x1 / Razorgrain x5",
+      "Note: Unlocked by a quest (P01A_Nukashine).",
+      "Note: Ferments/spoils into Nukashine."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2324,7 +2361,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2359,9 +2396,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x1 / Boiled Water x1 / Thistle x1 / Razorgrain x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Oak Holler Lager."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2410,7 +2450,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2445,9 +2485,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x1 / Boiled Water x1 / Razorgrain x1 / Aster x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Old Possum."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2496,7 +2539,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2531,9 +2574,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x1 / Boiled Water x1 / Razorgrain x1 / Glowing Fungus x1",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Pickaxe Pilsner."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2582,7 +2628,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2601,9 +2647,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Nuclear Material x2 / Wood x1 / Corn x1 / Boiled Water x1 / Ant Meat x2",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Rad Ant Lager."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2651,7 +2700,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2686,9 +2735,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Boiled Water x3 / Sugar x3 / Snaptail Reed x3",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Rum."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2737,7 +2789,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2756,9 +2808,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Mutfruit x3 / Boiled Water x3 / Stable Crimson Flux x3 / Tick Blood x3",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Tick Blood Tequila."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2806,7 +2861,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2841,9 +2896,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Boiled Water x3 / Glowing Resin x3 / Razorgrain x3",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Vodka."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2892,7 +2950,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -2927,9 +2985,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Corn x3 / Boiled Water x3 / Razorgrain x3",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Whiskey."
      ],
      "tradeable": null,
      "dropRate": null
@@ -2978,7 +3039,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -3013,9 +3074,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wild Blackberry x2 / Wood x2 / Boiled Water x2 / Tarberry x2",
+      "Note: Unlocked by a quest (D01A_Brewing_MasterQuest).",
+      "Note: Ferments/spoils into Wine."
      ],
      "tradeable": null,
      "dropRate": null
@@ -3356,9 +3420,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Plan: Hard Lemonade",
+      "Requires: Brewing Station",
+      "Components: Vodka x1 / Lemonade x1"
      ],
      "tradeable": null,
      "dropRate": null
@@ -3458,7 +3524,7 @@
      "formId": "003EC3EC",
      "edid": "HighVoltageHefe_IncreaseConditionCost_Effect",
      "full": "Increase Condition Cost",
-     "dnam": "",
+     "dnam": "<+NAG>% Energy Weapon Condition Cost",
      "magnitude": 15.0,
      "duration": 300.0,
      "magGlob": null,
@@ -3466,9 +3532,9 @@
      "name": "Increase Condition Cost",
      "polarity": "buff",
      "durationDisplay": "5 min",
-     "display": "+15 Condition Cost",
-     "groupKey": "weapon-condition-cost",
-     "groupLabel": "Weapon Condition Cost"
+     "display": "+15% Energy Weapon Condition Cost",
+     "groupKey": "weapon-condition",
+     "groupLabel": "Weapon Condition"
     },
     {
      "formId": "00134836",
@@ -3506,7 +3572,7 @@
    "effectGroups": [
     "luck",
     "energy-damage",
-    "weapon-condition-cost"
+    "weapon-condition"
    ],
    "obtainRoutes": [
     {
@@ -3613,7 +3679,7 @@
      "formId": "0045412C",
      "edid": "HoppyHunter_ScopeStability_Effect",
      "full": "Improve Scope Stability and Reduce Vats",
-     "dnam": "",
+     "dnam": "Improved Scope Aim, -20% V.A.T.S. Accuracy",
      "magnitude": 1.0,
      "duration": 180.0,
      "magGlob": null,
@@ -3621,7 +3687,7 @@
      "name": "Improve Scope Stability and Reduce Vats",
      "polarity": "debuff",
      "durationDisplay": "3 min",
-     "display": "-1 Improve Scope Stability and Reduce Vats",
+     "display": "Improved Scope Aim, -20% V.A.T.S. Accuracy",
      "groupKey": "accuracy",
      "groupLabel": "Accuracy"
     },
@@ -3735,15 +3801,15 @@
      "formId": "0045411A",
      "edid": "LeadChampagne_AdjustFallSpeed",
      "full": "Fortify",
-     "dnam": "",
+     "dnam": "Increased Fall Speed",
      "magnitude": 3.0,
      "duration": 300.0,
      "magGlob": null,
      "durGlob": "LeadChampagneDurationGlobal",
-     "name": "Lead Champagne Adjust Fall Speed",
+     "name": "Increased Fall Speed",
      "polarity": "buff",
      "durationDisplay": "5 min",
-     "display": "+3 Lead Champagne Adjust Fall Speed",
+     "display": "+3 Increased Fall Speed",
      "groupKey": "fall-speed-damage",
      "groupLabel": "Fall Speed & Damage"
     },
@@ -3925,15 +3991,15 @@
      "formId": "0045411A",
      "edid": "LeadChampagne_AdjustFallSpeed",
      "full": "Fortify",
-     "dnam": "",
+     "dnam": "Increased Fall Speed",
      "magnitude": 3.0,
      "duration": 300.0,
      "magGlob": null,
      "durGlob": "LeadChampagneDurationGlobal",
-     "name": "Lead Champagne Adjust Fall Speed",
+     "name": "Increased Fall Speed",
      "polarity": "buff",
      "durationDisplay": "5 min",
-     "display": "+3 Lead Champagne Adjust Fall Speed",
+     "display": "+3 Increased Fall Speed",
      "groupKey": "fall-speed-damage",
      "groupLabel": "Fall Speed & Damage"
     },
@@ -3995,9 +4061,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Plan: Lead Champagne Bellini",
+      "Requires: Brewing Station",
+      "Components: Carrot Flower Nectar x3 / Vintage Lead Champagne x1"
      ],
      "tradeable": null,
      "dropRate": null
@@ -4082,15 +4150,15 @@
      "formId": "0045411A",
      "edid": "LeadChampagne_AdjustFallSpeed",
      "full": "Fortify",
-     "dnam": "",
+     "dnam": "Increased Fall Speed",
      "magnitude": 3.0,
      "duration": 300.0,
      "magGlob": null,
      "durGlob": "LeadChampagneDurationGlobal",
-     "name": "Lead Champagne Adjust Fall Speed",
+     "name": "Increased Fall Speed",
      "polarity": "buff",
      "durationDisplay": "5 min",
-     "display": "+3 Lead Champagne Adjust Fall Speed",
+     "display": "+3 Increased Fall Speed",
      "groupKey": "fall-speed-damage",
      "groupLabel": "Fall Speed & Damage"
     },
@@ -4168,9 +4236,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Plan: Lead Champagne Mimosa",
+      "Requires: Brewing Station",
+      "Components: Mutfruit Juice x3 / Vintage Lead Champagne x1"
      ],
      "tradeable": null,
      "dropRate": null
@@ -4287,7 +4357,7 @@
      "formId": "0057AE01",
      "edid": "LiquidCourageEffect",
      "full": "Liquid Courage",
-     "dnam": "",
+     "dnam": "You are fearless!",
      "magnitude": 0.0,
      "duration": 300.0,
      "magGlob": null,
@@ -4411,7 +4481,7 @@
      "formId": "0064687A",
      "edid": "E08A_Gulpershine_GulperSmackerBuff_ME",
      "full": "Gulper Smacker Damage Buff",
-     "dnam": "",
+     "dnam": "Gulper Smacker Dmg +<mag>%",
      "magnitude": 50.0,
      "duration": 120.0,
      "magGlob": null,
@@ -4419,7 +4489,7 @@
      "name": "Gulper Smacker Damage Buff",
      "polarity": "buff",
      "durationDisplay": "2 min",
-     "display": "+50 Gulper Smacker Damage Buff",
+     "display": "Gulper Smacker Dmg +50%",
      "groupKey": "gulper-smacker-damage-buff",
      "groupLabel": "Gulper Smacker Damage Buff"
     },
@@ -4475,15 +4545,15 @@
      "formId": "00425271",
      "edid": "ToxicGin_AddPerk",
      "full": "Add OnHit Perk",
-     "dnam": "",
+     "dnam": "Melee attacks lower enemy DMG 15%",
      "magnitude": 0.0,
      "duration": 0.0,
      "magGlob": null,
      "durGlob": null,
-     "name": "Toxic Gin Add",
-     "polarity": "buff",
+     "name": "Melee attacks lower enemy DMG 15%",
+     "polarity": "debuff",
      "durationDisplay": null,
-     "display": "Toxic Gin Add",
+     "display": "Melee attacks lower enemy DMG 15%",
      "groupKey": "on-hit-effects",
      "groupLabel": "On-Hit Effects"
     },
@@ -6437,7 +6507,7 @@
      "formId": "00469859",
      "edid": "TickbloodTequila_FoodRegenEffect",
      "full": "Food Regen On Hit",
-     "dnam": "",
+     "dnam": "Melee attacks replenish hunger.",
      "magnitude": 1.0,
      "duration": 180.0,
      "magGlob": null,
@@ -6445,7 +6515,7 @@
      "name": "Food Regen On Hit",
      "polarity": "buff",
      "durationDisplay": "3 min",
-     "display": "+1 Food Regen On Hit",
+     "display": "Melee attacks replenish hunger.",
      "groupKey": "on-hit-effects",
      "groupLabel": "On-Hit Effects"
     },
@@ -6624,7 +6694,7 @@
      "formId": "0046985B",
      "edid": "TickbloodTequila_HealthRegenEffect",
      "full": "Health Regen On Hit",
-     "dnam": "",
+     "dnam": "Melee Attacks Restore Health",
      "magnitude": 1.0,
      "duration": 180.0,
      "magGlob": null,
@@ -6692,9 +6762,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Plan: Tick Blood Tequila Margarita",
+      "Requires: Brewing Station",
+      "Components: Salt x3 / Corpse Seed Juice x3 / Vintage Tick Blood Tequila x1"
      ],
      "tradeable": null,
      "dropRate": null
@@ -6746,7 +6818,7 @@
      "formId": "00469859",
      "edid": "TickbloodTequila_FoodRegenEffect",
      "full": "Food Regen On Hit",
-     "dnam": "",
+     "dnam": "Melee attacks replenish hunger.",
      "magnitude": 1.0,
      "duration": 180.0,
      "magGlob": null,
@@ -6754,7 +6826,7 @@
      "name": "Food Regen On Hit",
      "polarity": "buff",
      "durationDisplay": "3 min",
-     "display": "+1 Food Regen On Hit",
+     "display": "Melee attacks replenish hunger.",
      "groupKey": "on-hit-effects",
      "groupLabel": "On-Hit Effects"
     },
@@ -6846,9 +6918,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Plan: Tick Blood Tequila Sunrise",
+      "Requires: Brewing Station",
+      "Components: Mutfruit Juice x3 / Vintage Tick Blood Tequila x1"
      ],
      "tradeable": null,
      "dropRate": null
@@ -6948,15 +7022,15 @@
      "formId": "0045411A",
      "edid": "LeadChampagne_AdjustFallSpeed",
      "full": "Fortify",
-     "dnam": "",
+     "dnam": "Increased Fall Speed",
      "magnitude": 3.0,
      "duration": 300.0,
      "magGlob": null,
      "durGlob": "LeadChampagneDurationGlobal",
-     "name": "Lead Champagne Adjust Fall Speed",
+     "name": "Increased Fall Speed",
      "polarity": "buff",
      "durationDisplay": "5 min",
-     "display": "+3 Lead Champagne Adjust Fall Speed",
+     "display": "+3 Increased Fall Speed",
      "groupKey": "fall-speed-damage",
      "groupLabel": "Fall Speed & Damage"
     },
@@ -7123,7 +7197,7 @@
      "formId": "0064687A",
      "edid": "E08A_Gulpershine_GulperSmackerBuff_ME",
      "full": "Gulper Smacker Damage Buff",
-     "dnam": "",
+     "dnam": "Gulper Smacker Dmg +<mag>%",
      "magnitude": 100.0,
      "duration": 240.0,
      "magGlob": null,
@@ -7131,7 +7205,7 @@
      "name": "Gulper Smacker Damage Buff",
      "polarity": "buff",
      "durationDisplay": "4 min",
-     "display": "+100 Gulper Smacker Damage Buff",
+     "display": "Gulper Smacker Dmg +100%",
      "groupKey": "gulper-smacker-damage-buff",
      "groupLabel": "Gulper Smacker Damage Buff"
     },
@@ -7187,15 +7261,15 @@
      "formId": "00425271",
      "edid": "ToxicGin_AddPerk",
      "full": "Add OnHit Perk",
-     "dnam": "",
+     "dnam": "Melee attacks lower enemy DMG 15%",
      "magnitude": 0.0,
      "duration": 0.0,
      "magGlob": null,
      "durGlob": null,
-     "name": "Toxic Gin Add",
-     "polarity": "buff",
+     "name": "Melee attacks lower enemy DMG 15%",
+     "polarity": "debuff",
      "durationDisplay": null,
-     "display": "Toxic Gin Add",
+     "display": "Melee attacks lower enemy DMG 15%",
      "groupKey": "on-hit-effects",
      "groupLabel": "On-Hit Effects"
     },
@@ -7509,7 +7583,7 @@
      "formId": "00469859",
      "edid": "TickbloodTequila_FoodRegenEffect",
      "full": "Food Regen On Hit",
-     "dnam": "",
+     "dnam": "Melee attacks replenish hunger.",
      "magnitude": 1.0,
      "duration": 180.0,
      "magGlob": null,
@@ -7517,7 +7591,7 @@
      "name": "Food Regen On Hit",
      "polarity": "buff",
      "durationDisplay": "3 min",
-     "display": "+1 Food Regen On Hit",
+     "display": "Melee attacks replenish hunger.",
      "groupKey": "on-hit-effects",
      "groupLabel": "On-Hit Effects"
     },
@@ -7557,7 +7631,7 @@
      "formId": "0046985B",
      "edid": "TickbloodTequila_HealthRegenEffect",
      "full": "Health Regen On Hit",
-     "dnam": "",
+     "dnam": "Melee Attacks Restore Health",
      "magnitude": 1.0,
      "duration": 180.0,
      "magGlob": null,
@@ -8075,7 +8149,7 @@
      "formId": "003F5C4B",
      "edid": "Alcohol_ReduceLimbDamage",
      "full": "Reduces Limb Damage",
-     "dnam": "",
+     "dnam": "-<mag>% Limb DMG taken",
      "magnitude": 25.0,
      "duration": 120.0,
      "magGlob": null,
@@ -8083,7 +8157,7 @@
      "name": "Reduces Limb Damage",
      "polarity": "buff",
      "durationDisplay": "2 min",
-     "display": "+25 Reduces Limb Damage",
+     "display": "-25% Limb DMG taken",
      "groupKey": "limb-damage-reduction",
      "groupLabel": "Limb Damage Reduction"
     },
@@ -8127,9 +8201,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Plan: White Russian",
+      "Requires: Brewing Station",
+      "Components: Vodka x1 / Canned Coffee x1 / Brahmin Milk x3"
      ],
      "tradeable": null,
      "dropRate": null

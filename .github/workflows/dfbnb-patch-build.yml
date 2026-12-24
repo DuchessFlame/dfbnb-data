@@ -1695,6 +1695,12 @@ jobs:
       - name: Build Ranged Damage Calculator JSON
         run: python src/build_melee_damage_calculator_json.py --ranged
 
+      # --- BUILD DAMAGE CALCULATOR (Kat 25 Dec 2026) ---
+      # Two setups side by side. Runs after the Melee and Ranged steps; also reads tsv/WEAPX_Export_*
+      # (tools/esm_weapon_fire_extract.py, run on Sally after a patch).
+      - name: Build Build Damage Calculator JSON
+        run: python src/build_build_damage_calculator_json.py
+
       # --- AP SUSTAIN CALCULATOR (Kat 18 Dec 2026, requested by Souls Diesonb) ---
       # Reads the AP + V.A.T.S. calculator JSON built above + PERKEP/SPEL/MGEF/OMOD/GLOB/ALCH/WEAP exports.
       - name: Build AP Sustain Calculator JSON

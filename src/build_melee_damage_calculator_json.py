@@ -236,9 +236,29 @@ def main():
     def mod_effect(e):
         """-> {mul, pile, split:[{t,pct}], flat:[{t,v}], dot:[{t,v|curve,d}]}"""
         mul, pile, split, flat, dot = 1.0, 0.0, [], [], []
+        x9 = {}   # fire rate, magazine, armour penetration, sneak: read by the Build Damage Calculator (Kat 25 Dec 2026)
+        def plus(k, v): x9[k] = x9.get(k, 0) + v
         for r in mod_rows(e):
             pn, fn = (r.get("PropertyName") or "").strip(), (r.get("FunctionType") or "").strip()
             v1, v2 = fnum(r.get("Value1"), 0), fnum(r.get("Value2"), 0)
+            if pn == "IsAutomatic" and "True" in (r.get("Value1") or ""): x9["auto"] = 1
+            elif pn == "AttackDelaySec":
+                if fn == "SET": x9["dset"] = v1
+                else: x9["dly"] = x9.get("dly", 1.0) + v1
+            elif pn == "AmmoCapacity" and "CURV" not in (r.get("CurveTable") or ""):
+                if fn == "SET": x9["capSet"] = v1
+                elif fn == "ADD": plus("capAdd", v1)
+                else: x9["cap"] = x9.get("cap", 1.0) + v1
+            elif pn == "Speed":
+                if fn == "SET": x9["sSet"] = v1
+                else: plus("sAdd" if fn == "ADD" else "sMul", v1)
+            elif pn == "AttackActionPointCost" and fn == "MUL+ADD": plus("apm", v1)
+            elif pn == "NumProjectiles" and fn in ("SET", "ADD"):
+                if fn == "SET": x9["npSet"] = v1
+                else: plus("np", v1)
+            elif pn == "Keywords" and fn == "ADD" and "HasSilencer" in (r.get("Value1") or ""): x9["quiet"] = 1
+            elif pn == "ActorValues" and fn == "ADD" and (r.get("Value1") or "").startswith("ArmorPenetration"): plus("pen", v2)
+            elif pn == "ActorValues" and (r.get("Value1") or "").startswith("STAT_SneakAttackBonus"): x9["sneak"] = v2
             if pn == "AttackDamage" and fn == "MUL+ADD": mul *= (1 + v1)
             elif pn == "DamageBonusMult" and fn == "ADD": pile += v1
             elif pn == "DamageTypeValues":
@@ -270,7 +290,8 @@ def main():
                 k = json.dumps(x, sort_keys=True)
                 if k not in seen: seen.add(k); out.append(x)
             return out
-        return {"mul": r2(mul), "pile": r2(pile), "split": uniq(split), "flat": uniq(flat), "dot": uniq(dot)}
+        x9 = {k: r2(v) for k, v in x9.items() if k in ("sSet", "dset", "capSet") or (v and not (k in ("dly", "cap") and r2(v) == 1))}
+        return {"mul": r2(mul), "pile": r2(pile), "split": uniq(split), "flat": uniq(flat), "dot": uniq(dot), **x9}
 
     mods_by_kw = {}
     for e, h in head.items():
@@ -329,7 +350,8 @@ def main():
                         "curve": cv, "base": flat, "levels": lv, "extra": extra,
                         "crit": fnum(d.get("CRDT_CritDamageMult")), "charge": fnum(d.get("CRDT_CritChargeBonus"), 0),
                         "sneak": fnum(d.get("WSAM_SneakAttackMult")),
-                        "ap": fnum(d.get("DNAM_ActionPointCost")), "mods": mods})
+                        "ap": fnum(d.get("DNAM_ActionPointCost")), "delay": fnum(d.get("DNAM_AttackDelaySeconds")),
+                        "mag": fnum(d.get("DNAM_Capacity")), "aps": fnum(d.get("DNAM_AmmoPerShot")), "mods": mods})
     weapons.sort(key=lambda x: (x["cls"], x["n"]))
     if not weapons: warn("no melee weapons")
 
@@ -414,7 +436,7 @@ def main():
         cards = common + [
             card("bstorm", "HeavyGunner01", "Bullet Storm", av="STAT_DmgAll", rankCurves=[need(x["curve"]) for x in hg],
                  input="stacks", maxStacks=base_st, bigGunsStacks=big_st,
-                 bigGunsName=pk_name("HeavyGunnerMaster01", "Bringing the Big Guns")[0], cls=["heavy"]),
+                 bigGunsName=pk_name("HeavyGunnerMaster01", "Bringing the Big Guns")[0]),   # any gun: no weapon keyword on the card, AbPerkHeavyGunner or its effects (ESM, 25 Dec 2026)
             card("madsci", "GHL_MadScientist01", "Mad Scientist", av=mgef_av.get("AbPerkFortifyDmgEnergy") or "STAT_DmgEnergy",
                  ranks=ranks_of("GHL_AbPerkMadScientist", "AbPerkFortifyDmgEnergy"), ghoul=True)]
     # where a spell lookup failed, look the radiation power spell up by its effect

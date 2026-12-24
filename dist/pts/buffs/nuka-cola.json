@@ -1,13 +1,13 @@
 {
- "version": "2026-12-22",
- "generated": "2026-12-22T20:00:43+00:00",
+ "version": "2026-12-24",
+ "generated": "2026-12-24T22:55:43+00:00",
  "page": "nuka-cola",
  "title": "Nuka Cola Product Buffs",
  "url": "/bnb/buffs/nuka-cola-products/nuka-cola-product-buffs/",
  "blurb": "Every Nuka-Cola product and what it does, A-Z.",
  "countNoun": "Nuka-Cola products",
  "sourceAlch": "ALCH_Export_December_2026.tsv",
- "sourceMgef": "MGEF_Export_December_2026_Explosions.tsv",
+ "sourceMgef": "MGEF_Export_December_2026.tsv",
  "mode": "items-abc",
  "groups": [],
  "items": [
@@ -27,7 +27,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -44,9 +44,11 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Wood x3 / Boiled Water x3 / Nuka-Cola x3 / Snaptail Reed x3",
+      "Note: Ferments/spoils into Nuka-Cola Dark."
      ],
      "tradeable": null,
      "dropRate": null
@@ -94,7 +96,7 @@
      "formId": "0009A41B",
      "edid": "SURV_DiseaseVector_Food_Effect",
      "full": "SURV_DiseaseVector_Food_Effect",
-     "dnam": "",
+     "dnam": "<mag>% Disease Chance",
      "magnitude": 9.0,
      "duration": 0.0,
      "magGlob": "SURV_Food_DiseaseChance_Mag_4_VeryVeryHigh",
@@ -127,9 +129,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Brewing Station",
+      "Components: Nuclear Material x3 / Wood x5 / Corn x5 / Boiled Water x2 / Nuka-Cola Quantum x1 / Razorgrain x5",
+      "Note: Unlocked by a quest (P01A_Nukashine).",
+      "Note: Ferments/spoils into Nukashine."
      ],
      "tradeable": null,
      "dropRate": null
@@ -194,7 +199,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 10.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Medium",
@@ -331,7 +336,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 4.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Small",
@@ -468,7 +473,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 4.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Small",
@@ -797,7 +802,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 20.0,
      "duration": 2.0,
      "magGlob": null,
@@ -813,7 +818,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 2.0,
      "duration": 20.0,
      "magGlob": null,
@@ -829,15 +834,15 @@
      "formId": "0059AA7F",
      "edid": "NukaCola_Vaccine_Buff",
      "full": "Scorched Repellent",
-     "dnam": "",
+     "dnam": "15% Reduced damage from Scorched",
      "magnitude": 1.0,
      "duration": 600.0,
      "magGlob": null,
      "durGlob": null,
      "name": "Scorched Repellent",
-     "polarity": "buff",
+     "polarity": "debuff",
      "durationDisplay": "10 min",
-     "display": "+1 Scorched Repellent",
+     "display": "15% Reduced damage from Scorched",
      "groupKey": "scorched-repellent",
      "groupLabel": "Scorched Repellent"
     }
@@ -849,9 +854,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Chemistry Station",
+      "Components: Glass x1 / Corn x2 / Mutfruit x1 / Purified Water x1 / Blood Pack x1",
+      "Note: Unlocked by a quest (W05_MQ_101P).",
+      "Note: Terminal: NWOT_PatsLog_SubTerminal"
      ],
      "tradeable": null,
      "dropRate": null
@@ -899,7 +907,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 20.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_VeryLarge",
@@ -1036,7 +1044,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 20.0,
      "duration": 2.0,
      "magGlob": null,
@@ -1052,7 +1060,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 2.0,
      "duration": 20.0,
      "magGlob": null,
@@ -1068,15 +1076,15 @@
      "formId": "0059AA7F",
      "edid": "NukaCola_Vaccine_Buff",
      "full": "Scorched Repellent",
-     "dnam": "",
+     "dnam": "15% Reduced damage from Scorched",
      "magnitude": 1.0,
      "duration": 600.0,
      "magGlob": null,
      "durGlob": null,
      "name": "Scorched Repellent",
-     "polarity": "buff",
+     "polarity": "debuff",
      "durationDisplay": "10 min",
-     "display": "+1 Scorched Repellent",
+     "display": "15% Reduced damage from Scorched",
      "groupKey": "scorched-repellent",
      "groupLabel": "Scorched Repellent"
     }
@@ -1088,9 +1096,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Chemistry Station",
+      "Components: Glass x1 / Corn x2 / Mutfruit x1 / Purified Water x1 / Blood Pack x1",
+      "Note: Unlocked by a quest (W05_MQ_101P).",
+      "Note: Terminal: NWOT_PatsLog_SubTerminal"
      ],
      "tradeable": null,
      "dropRate": null
@@ -1170,7 +1181,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 4.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Small",
@@ -1293,7 +1304,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 2.0,
      "duration": 20.0,
      "magGlob": null,
@@ -1309,7 +1320,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 20.0,
      "duration": 2.0,
      "magGlob": null,
@@ -1325,15 +1336,15 @@
      "formId": "0059AA7F",
      "edid": "NukaCola_Vaccine_Buff",
      "full": "Scorched Repellent",
-     "dnam": "",
+     "dnam": "15% Reduced damage from Scorched",
      "magnitude": 1.0,
      "duration": 600.0,
      "magGlob": null,
      "durGlob": null,
      "name": "Scorched Repellent",
-     "polarity": "buff",
+     "polarity": "debuff",
      "durationDisplay": "10 min",
-     "display": "+1 Scorched Repellent",
+     "display": "15% Reduced damage from Scorched",
      "groupKey": "scorched-repellent",
      "groupLabel": "Scorched Repellent"
     }
@@ -1345,9 +1356,12 @@
    "obtainRoutes": [
     {
      "route": "Recipe / Plan",
-     "populated": false,
+     "populated": true,
      "lines": [
-      "Recipe: Not in Game"
+      "Requires: Chemistry Station",
+      "Components: Glass x1 / Corn x2 / Mutfruit x1 / Purified Water x1 / Blood Pack x1",
+      "Note: Unlocked by a quest (W05_MQ_101P).",
+      "Note: Terminal: NWOT_PatsLog_SubTerminal"
      ],
      "tradeable": null,
      "dropRate": null
@@ -1411,7 +1425,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 4.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Small",
@@ -1548,7 +1562,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 15.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Large",
@@ -1596,7 +1610,7 @@
      "formId": "0021188C",
      "edid": "RestoreRadsFood",
      "full": "Food Remove Radiation",
-     "dnam": "",
+     "dnam": "Remove <mag> points of Radiation / second.",
      "magnitude": 40.0,
      "duration": 10.0,
      "magGlob": null,
@@ -1604,7 +1618,7 @@
      "name": "Food Remove Radiation",
      "polarity": "buff",
      "durationDisplay": "10s",
-     "display": "+40 Food Remove Radiation",
+     "display": "Remove 40 points of Radiation / second.",
      "groupKey": "radiation-removal",
      "groupLabel": "Radiation Removal"
     }
@@ -1686,7 +1700,7 @@
      "formId": "0000397E",
      "edid": "RestoreHealthFood",
      "full": "Restore Health",
-     "dnam": "",
+     "dnam": "Restore <MAG> HP / second",
      "magnitude": 15.0,
      "duration": 10.0,
      "magGlob": "SURV_Food_Heal_Mag_6_NukaCola_Large",

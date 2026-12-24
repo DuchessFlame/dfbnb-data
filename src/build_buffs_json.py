@@ -415,7 +415,9 @@ def newest_export(data_dir: str, pattern: str, exclude: Optional[str] = None) ->
         return None
     try:
         import tsv_source
-        return max(cands, key=lambda p: (tsv_source.export_date(p), os.path.getmtime(p)))
+        # Same month: the main export beats its companions (MGEF_..._Explosions.tsv). File times used to break the tie,
+        # so the PTS build read the 11 KB _Explosions file and lost nearly every food (fixed 25 Dec 2026).
+        return max(cands, key=lambda p: (tsv_source.export_key(p), not tsv_source._is_companion(p, cands), os.path.getmtime(p)))
     except Exception:
         return max(cands, key=os.path.getmtime)
 
@@ -442,7 +444,7 @@ class Sources:
 
         self.alch_path = newest_export(data_dir, "ALCH_Export_*.tsv", exclude="_Effects")
         self.alch_eff_path = newest_export(data_dir, "ALCH_Export_*_Effects.tsv")
-        self.mgef_path = newest_export(data_dir, "MGEF_Export_*.tsv")
+        self.mgef_path = newest_export(data_dir, "MGEF_Export_*.tsv", exclude="_Explosions")
         self.glob_path = newest_export(data_dir, "GLOB_Export_*.tsv")
         self.book_path = newest_export(data_dir, "BOOK_Export_*.tsv", exclude="_Locations")
         self.spel_hdr_path = newest_export(data_dir, "SPEL_Export_*_HEADER.tsv")
