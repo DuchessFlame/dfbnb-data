@@ -116,6 +116,7 @@ csv.field_size_limit(10 ** 9)
 
 SLUG = "pre-war-food"
 NAME = "Pre-War Food"
+NOTES = os.path.join(REPO, "data", "pre_war_food_notes.json")
 MAPPALACHIA_DB = os.environ.get("MAPPALACHIA_DB", r"D:\Mappalachia\data\mappalachia.db")
 GEO_CACHE = os.path.join(REPO, "data", "farming_spawns", "geo_cache_pre_war_food.json")
 UPLOADS = "/wp-content/uploads/guide-images/farming-non-perishable/"
@@ -131,7 +132,7 @@ FALLBACK_KEYWORD = "MealTypePackaged"
 FIXED_TYPES = ("direct", "static", "machine")
 # Pages whose maps (interior ones included) are all in the Maps root expand. Add a page
 # once its maps have been redrawn and uploaded.
-MAPS_EXPAND_PAGES = {"blamco-brand-mac-and-cheese"}
+MAPS_EXPAND_PAGES = {"blamco-brand-mac-and-cheese", "dandy-boy-apples"}
 
 # Machine pages only: interiors whose own name would not tell a reader where to go.
 # (Other foods keep the old names, their saved photos are filed under them.)
@@ -585,6 +586,24 @@ def add_machines(doc, food, regions, ctx):
                             (f" The only one lying in the world is at {where}." if loose else ""))
         if luck:
             ft["tips"] = [luck_tip(name, food["name"])]
+
+
+def add_notes(doc, food):
+    """Hand-written lines for one food (data/pre_war_food_notes.json): how the CAMP candy
+    bowls work, when vendors stock it, and other things no loot list says."""
+    try:
+        with open(NOTES, encoding="utf-8") as fh:
+            n = json.load(fh).get(food["name"]) or {}
+    except FileNotFoundError:
+        return
+    if n.get("resource_note") and isinstance(doc.get("drop_rates"), dict):
+        node = doc["drop_rates"].get("resource_generators") or collections.OrderedDict()
+        node["note"] = n["resource_note"]
+        doc["drop_rates"]["resource_generators"] = node
+    if n.get("vendors_note"):
+        doc["vendors_note"] = n["vendors_note"]
+    if n.get("tips") and doc.get("farming_tips"):
+        doc["farming_tips"]["tips"] = (doc["farming_tips"].get("tips") or []) + n["tips"]
 
 
 def interior_maps(page, slug, base, prev):
@@ -1042,6 +1061,10 @@ def build(ctx, state_path=None, budget=None, only=None):
             doc["total"] = n
             internal.stamp(doc, regions, ctx["cache"])
             add_machines(doc, it, regions, ctx)
+            add_notes(doc, it)
+            if not n and not chance_spawns(foods, mixed)["total"]:
+                doc["blurb"] = (f"{name} doesn't spawn in the world. This page covers where to "
+                                f"get it in Fallout 76 and what it does.")
         else:
             doc["blurb"] = _covers_blurb(name, foods)
             subs, fixed = [], []

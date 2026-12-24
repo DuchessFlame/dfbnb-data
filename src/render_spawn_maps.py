@@ -163,8 +163,9 @@ KIND_ORDER = ["kind-any", "kind-salt", "kind-pepper", "kind-sugar", "kind-spices
 
 # Shape per source type, so the key never leans on colour alone (colour-blind
 # readers, Duchess 31 Oct 2026). Anything unlisted is a circle.
-PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}}
-PAGE_TYPE_COLOURS = {"cranberries": {"direct": (0, 209, 255)}}   # cyan
+PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}, "honeycomb": {"npc": "diamond"}}
+PAGE_TYPE_COLOURS = {"cranberries": {"direct": (0, 209, 255)},   # cyan
+                     "honeycomb": {"npc": (0, 209, 255)}}
 TYPE_SHAPES = {
     "nest": "square",
     "ambush": "triangle",
@@ -184,6 +185,7 @@ PAGE_TYPE_LABELS = {
                     "corpse": "Scorchbeast Corpse"},
     "nuka-cola-machines": {"machine": "Nuka-Cola Machine"},
     "sugar-bombs": {"direct": "Fixed spawn"},
+    "honeycomb": {"direct": "Honeycomb", "npc": "Honey Beasts"},
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
     "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
     "fossilised-scorched": {"static": "Petrified Corpse"},
@@ -616,6 +618,13 @@ def load_points(slug, source):
                 # the page's own number, not the map's A-Z one.
                 if ref.upper() in stop_of:
                     pts[-1]["stop"] = stop_of[ref.upper()]
+    # Honeycomb: the Honey Beasts have their own block on the page and their own colour here.
+    for reg in ((data.get("honey_beast") or {}).get("fixed_spawns") or {}).get("regions") or []:
+        for loc in reg.get("locations") or []:
+            for sp in loc.get("spawns") or []:
+                pts.append({"ref": sp["ref"], "space": APPALACHIA_SPACE, "x": float(sp["coords"][0]),
+                            "y": float(sp["coords"][1]), "region": reg["region"],
+                            "marker": loc["marker"], "label": "", "source_type": "npc"})
     # A doc can narrow what counts as a fixed spawn (Sugar Bombs: ["direct"] — NPC
     # inventories are not places to walk to). Same rule the page uses.
     fixed = data.get("fixed_sources")
@@ -999,6 +1008,135 @@ def render_region_tiles(numbered_img, rows, boxes, to_px, out_dir, slug,
     return made
 
 
+QTY_FONT = 118                 # number height setting on a 2600-wide region tile
+
+
+def qty_tiles_ok(rows):
+    """Quantity numbers suit every page EXCEPT the ones whose tiles carry their own
+    meaning: numbered stops (the number is the stop on the page) and the sliced
+    Salt / Pepper / Sugar / Spices dots."""
+    return bool(rows) and not any("last" in r or r.get("kinds") for r in rows)
+
+
+def _qty_boxes(d, rows, font):
+    """Number boxes at their real spots, nudged apart only where two would overlap."""
+    out = []
+    for r in rows:
+        b = d.textbbox((0, 0), str(r["count"]), font=font, anchor="mm", stroke_width=9)
+        out.append([r["tx"], r["ty"], (b[2] - b[0]) / 2 + 3, (b[3] - b[1]) / 2 + 3])
+    for _ in range(60):
+        moved = False
+        for i in range(len(out)):
+            for j in range(i + 1, len(out)):
+                a, b = out[i], out[j]
+                ox = a[2] + b[2] - abs(a[0] - b[0])
+                oy = a[3] + b[3] - abs(a[1] - b[1])
+                if ox <= 0 or oy <= 0:
+                    continue
+                k = 0 if ox <= oy else 1
+                push = (ox if k == 0 else oy) / 2 + 0.5
+                lo, hi = (a, b) if a[k] <= b[k] else (b, a)
+                lo[k] -= push
+                hi[k] += push
+                moved = True
+        if not moved:
+            break
+    return out
+
+
+def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
+    """THE fixed-spawn region tiles (Duchess, 24 Dec 2026): no dots. Each spot shows HOW
+    MANY spawn there, in yellow, on the spot itself, with the title box top-left:
+    "<Item>" / "# <Region> Fixed Spawns (N)". N counts this region's outdoor spawns;
+    numbers just over the border still show. The page's main kind of spawn is always
+    yellow; any other kind on the same page (nest, loose pie ...) gets its own colour and
+    its own box line."""
+    os.makedirs(out_dir, exist_ok=True)
+    base = Image.open(bg_path).convert("RGB")
+    if base.size != (S, S):
+        base = base.resize((S, S), Image.LANCZOS)
+    rows = [dict(r) for r in rows]
+    for r in rows:
+        r["px"], r["py"] = to_px(r["x"], r["y"])      # real spot, not the spread-out dot
+    font = _font(QTY_FONT)
+    plain_types = {"", "static", "direct", "placement"}
+    total = defaultdict(int)
+    for r in rows:
+        total[r.get("source_type", "")] += r["count"]
+    colour, spare = {}, [(0, 209, 255), (255, 255, 255), (255, 138, 30), (76, 217, 100)]
+    second = PAGE_TYPE_COLOURS.get(_PAGE["slug"], {})     # a kind given its own colour is never the yellow one
+    for t in sorted(total, key=lambda t: (t in second, -total[t], t)):
+        c = DOT_FILL if not colour else type_colour(t)
+        if c in colour.values():
+            c = next((v for v in spare if v not in colour.values()), c)
+        colour[t] = c
+    made = []
+    for region in sorted({r["region"] for r in rows}):
+        mine = [r for r in rows if r["region"] == region]
+        xs, ys = [r["px"] for r in mine], [r["py"] for r in mine]
+        x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
+        if boxes.get(region):
+            b = boxes[region]
+            (bx0, by0), (bx1, by1) = to_px(b[0], b[3]), to_px(b[2], b[1])
+            x0, y0, x1, y1 = min(x0, bx0), min(y0, by0), max(x1, bx1), max(y1, by1)
+        elif max(x1 - x0, y1 - y0) < 600:
+            x0, y0, x1, y1 = x0 - 200, y0 - 200, x1 + 200, y1 + 200
+        x0, y0 = max(0, int(x0 - 120)), max(0, int(y0 - 120))
+        x1, y1 = min(S, int(x1 + 120)), min(S, int(y1 + 120))
+        k = TILE_WIDTH / (x1 - x0)
+
+        tally = defaultdict(int)
+        for r in mine:
+            tally[r.get("source_type", "")] += r["count"]
+        key = []
+        for t, n in sorted(tally.items(), key=lambda kv: (-kv[1], kv[0])):
+            own = t in PAGE_TYPE_LABELS.get(_PAGE["slug"], {})
+            label = type_label(t) if own or t not in plain_types else "Fixed Spawns"
+            key.append({"text": f"{region} {label} ({n})",
+                        "swatch": (lambda c: lambda d, cx, cy, size: d.text(
+                            (cx, cy), "#", font=_font(int(size * 1.7)), fill=c, anchor="mm"))(colour[t])})
+        lw, lh = map_style.legend_size(TILE_WIDTH, title, key)
+        m = TILE_WIDTH * map_style.MARGIN_U / 1000
+
+        # Show more map above when the title box would sit on a number.
+        probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        for _ in range(6):
+            h = int((y1 - y0) * k)
+            seen = []
+            for r in rows:
+                r["tx"], r["ty"] = (r["px"] - x0) * k, (r["py"] - y0) * k
+                if -150 < r["tx"] < TILE_WIDTH + 150 and -150 < r["ty"] < h + 150:
+                    seen.append(r)
+            pos = _qty_boxes(probe, seen, font)
+            whole = [(r, p) for r, p in zip(seen, pos) if r["region"] == region or
+                     (p[0] - p[2] > 0 and p[0] + p[2] < TILE_WIDTH and p[1] - p[3] > 0 and p[1] + p[3] < h
+                      and not (p[0] - p[2] < 660 and p[1] + p[3] > h - 220))]   # not on the logo box
+            under = [p for _r, p in whole if p[0] - p[2] < m + lw + 10 and p[1] - p[3] < m + lh + 10]
+            if not under or y0 <= 0:
+                break
+            y0 = max(0, y0 - int(math.ceil((m + lh + 20 - min(p[1] - p[3] for p in under)) / k)))
+
+        im = base.crop((x0, y0, x1, y1)).resize((TILE_WIDTH, h), Image.LANCZOS)
+        im = map_watermark.apply(im, corner="bottom-left")
+        d = ImageDraw.Draw(im)
+        for r, p in whole:
+            d.text((p[0], p[1]), str(r["count"]), font=font, anchor="mm", stroke_width=9,
+                   fill=colour[r.get("source_type", "")], stroke_fill=(0, 0, 0))
+        map_style.legend(im, title, key, avoid=[(p[0], p[1]) for p in under])
+        path = os.path.join(out_dir, name_fn(region))
+        im.save(path, "JPEG", quality=88, optimize=True)
+        with open(os.path.join(out_dir, f"{region.replace(' ', '')}_coords.csv"), "w",
+                  newline="", encoding="utf-8") as fh:
+            w_ = csv.writer(fh)
+            w_.writerow(["n", "region", "marker", "source_type", "count",
+                         "game_x", "game_y", "refs"])
+            for r in mine:
+                w_.writerow([r["n"], r["region"], r["marker"], r.get("source_type", ""), r["count"],
+                             round(r["x"], 1), round(r["y"], 1), " ".join(r["refs"])])
+        made.append((region, path))
+    return made
+
+
 def _region_slug(name):
     return re.sub(r"-+$", "", re.sub(r"[^a-z0-9]+", "-", str(name or "").lower()).lstrip("-"))
 
@@ -1051,7 +1189,7 @@ def render_chance(slug, source, out_root, spaces, boxes):
     os.makedirs(out_dir, exist_ok=True)
     to_px = projector(spaces[APPALACHIA_SPACE])
     rows = cluster_by_marker(ext, to_px)
-    bg = map_style.BACKGROUND
+    bg = icon_background(to_px)
 
     _plain, numbered = render_exterior(
         bg, rows, f"{name} — chance spawns",
@@ -1156,6 +1294,23 @@ def render_interiors(pts, spaces, out_dir, slug, item_name):
 
 # ---------------------------------------------------------------- driver
 
+def icon_background(to_px):
+    """The house background with the in-game map-marker icons on it, under the dots, so
+    readers can find each spot by its icon (Duchess, Oct 2026). EVERY outdoor map uses
+    this: fixed, chance and Pre-War Food (24 Dec 2026 - the last two were missed).
+    Falls back to the plain map, with a warning, if the icons can't be drawn."""
+    bg = map_style.BACKGROUND
+    try:
+        import render_event_swap_maps as _ESW
+        # --channel pts: the game's own PTS markers (dist/pts/locations), so new
+        # PTS locations show and cut ones don't. Default: Mappalachia's (live).
+        marks = _ESW.channel_marker_icons("pts") if _PAGE.get("channel") == "pts" else None
+        return _ESW._icon_background(bg, to_px, marks=marks)
+    except Exception as e:
+        print(f"  [WARN] map-marker icons skipped ({e})")
+        return bg
+
+
 def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
     name, page_title, pts = load_points(slug, source)
     pts, dropped = apply_base_filter(slug, source, pts)
@@ -1174,26 +1329,17 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
 
     os.makedirs(out_root, exist_ok=True)
     _PAGE["slug"], _PAGE["title"] = slug, name
-    bg = map_style.BACKGROUND
-    # The in-game map-marker icons go under the dots, like the event-swap and
-    # route maps, so readers can find each spot by its icon (Duchess, Oct 2026).
-    # Falls back to the plain map if the icons can't be drawn.
-    try:
-        import render_event_swap_maps as _ESW
-        # --channel pts: the game's own PTS markers (dist/pts/locations), so new
-        # PTS locations show and cut ones don't. Default: Mappalachia's (live).
-        marks = _ESW.channel_marker_icons("pts") if _PAGE.get("channel") == "pts" else None
-        bg = _ESW._icon_background(bg, to_px, marks=marks)
-    except Exception as e:
-        print(f"  [WARN] map-marker icons skipped ({e})")
+    bg = icon_background(to_px)
 
     p_plain = os.path.join(out_root, "01 Full Maps (4096)", f"{slug}.jpg")
     p_num = os.path.join(out_root, "02 Numbered Maps (4096)", f"{slug}_numbered.jpg")
     plain, numbered = render_exterior(bg, rows, name, p_plain, p_num)
 
-    tiles = render_region_tiles(numbered, rows, boxes, to_px,
-                                os.path.join(out_root, "03 Region Tiles"), slug,
-                                name_fn=lambda r: f"{_region_slug(r)}-spawn-map.jpg")
+    t_dir, t_name = os.path.join(out_root, "03 Region Tiles"), (lambda r: f"{_region_slug(r)}-spawn-map.jpg")
+    if qty_tiles_ok(rows):         # yellow "how many" numbers, no dots (24 Dec 2026)
+        tiles = render_qty_tiles(bg, rows, boxes, to_px, t_dir, name, t_name)
+    else:
+        tiles = render_region_tiles(numbered, rows, boxes, to_px, t_dir, slug, name_fn=t_name)
     ints = render_interiors(pts, spaces, os.path.join(out_root, "04 Interior Maps"), slug, name)
     # Chance to Spawn maps — their own files, never mixed into the fixed-spawn tiles.
     chance = render_chance(slug, source, out_root, spaces, boxes)

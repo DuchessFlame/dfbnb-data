@@ -12326,8 +12326,8 @@
     {
       "formId": "00536D28",
       "edid": "SCORE_S3_ENTM_CAMP_Utility_Collectron_GoldBot",
-      "resoFormId": "0008EC65",
-      "contFormId": "00839569",
+      "resoFormId": "005F0D2B",
+      "contFormId": "00536D42",
       "entmFormId": "00536D28",
       "displayName": "Scavenging Station with Gold Scavenge Bot",
       "description": "Enhance your junk finding Scavenge Bot with a fresh coat of paint! The Scavenging Station with Gold Scavenge Bot lets your bot find junk in style!",
@@ -12340,39 +12340,303 @@
       "imageFolder": "Textures/ATX/Storefront/Camp/Utility/",
       "isCollectron": true,
       "production": {
-        "intervalHours": 0.05,
-        "intervalDisplay": "3 min",
+        "intervalHours": 0.08,
+        "intervalDisplay": "4 min 48 sec",
         "resourceName": "Gold",
-        "resourceEdid": "ResourceAV_Gold",
+        "resourceEdid": "ATX_ResourceAV_Collectron_Gold_Scrap",
         "drops": [
+          {
+            "item": "c_Gold_scrap",
+            "name": "Gold Scrap",
+            "formId": "000AEC62",
+            "chance": 12.5
+          },
           {
             "item": "Chem_Smelting_Ore_Gold",
             "name": "Gold Ore",
             "formId": "00019E36",
-            "chance": 100.0
+            "chance": 12.5
+          },
+          {
+            "item": "c_Concrete_scrap",
+            "name": "Concrete Scrap",
+            "formId": "00106D99",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Fertilizer_scrap",
+            "name": "Raw Fertilizer",
+            "formId": "001BF730",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Glass_scrap",
+            "name": "Glass Shards",
+            "formId": "00069085",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Leather_scrap",
+            "name": "Raw Leather",
+            "formId": "000AEC64",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Rubber_scrap",
+            "name": "Raw Rubber",
+            "formId": "00106D98",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Acid_scrap",
+            "name": "Waste Acid",
+            "formId": "001BF72D",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Adhesive_scrap",
+            "name": "Excess Adhesive",
+            "formId": "001BF72E",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Aluminum_scrap",
+            "name": "Aluminum Scrap",
+            "formId": "0006907A",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Bone_scrap",
+            "name": "Bone Shards",
+            "formId": "000AEC5D",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Ceramic_scrap",
+            "name": "Ceramic Scrap",
+            "formId": "000AEC5E",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Cloth_scrap",
+            "name": "Raw Cloth",
+            "formId": "000AEC5F",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Copper_scrap",
+            "name": "Copper Scrap",
+            "formId": "0006907C",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Cork_scrap",
+            "name": "Cork Scrap",
+            "formId": "000AEC60",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Fiberglass_scrap",
+            "name": "Fiberglass Spool",
+            "formId": "000AEC61",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Gears_scrap",
+            "name": "Loose Gears",
+            "formId": "0006907E",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Lead_scrap",
+            "name": "Lead Scrap",
+            "formId": "000AEC63",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Plastic_scrap",
+            "name": "Molded Plastic",
+            "formId": "0006907F",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Screws_scrap",
+            "name": "Loose Screws",
+            "formId": "00069081",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Springs_scrap",
+            "name": "Loose Spring",
+            "formId": "00069082",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Steel_scrap",
+            "name": "Steel Scrap",
+            "formId": "000731A4",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Wood_scrap",
+            "name": "Wood Scraps",
+            "formId": "000731A3",
+            "chance": 3.125
           }
         ],
         "modes": [
           {
             "name": "Default",
-            "resoFormId": "0008EC65",
-            "lvliFormId": "000897E2",
+            "resoFormId": "005F0D2B",
+            "lvliFormId": "005F0D28",
             "resourceName": "Gold",
             "drops": [
+              {
+                "item": "c_Gold_scrap",
+                "name": "Gold Scrap",
+                "formId": "000AEC62",
+                "chance": 12.5
+              },
               {
                 "item": "Chem_Smelting_Ore_Gold",
                 "name": "Gold Ore",
                 "formId": "00019E36",
-                "chance": 100.0
+                "chance": 12.5
+              },
+              {
+                "item": "c_Concrete_scrap",
+                "name": "Concrete Scrap",
+                "formId": "00106D99",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Fertilizer_scrap",
+                "name": "Raw Fertilizer",
+                "formId": "001BF730",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Glass_scrap",
+                "name": "Glass Shards",
+                "formId": "00069085",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Leather_scrap",
+                "name": "Raw Leather",
+                "formId": "000AEC64",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Rubber_scrap",
+                "name": "Raw Rubber",
+                "formId": "00106D98",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Acid_scrap",
+                "name": "Waste Acid",
+                "formId": "001BF72D",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Adhesive_scrap",
+                "name": "Excess Adhesive",
+                "formId": "001BF72E",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Aluminum_scrap",
+                "name": "Aluminum Scrap",
+                "formId": "0006907A",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Bone_scrap",
+                "name": "Bone Shards",
+                "formId": "000AEC5D",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Ceramic_scrap",
+                "name": "Ceramic Scrap",
+                "formId": "000AEC5E",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Cloth_scrap",
+                "name": "Raw Cloth",
+                "formId": "000AEC5F",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Copper_scrap",
+                "name": "Copper Scrap",
+                "formId": "0006907C",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Cork_scrap",
+                "name": "Cork Scrap",
+                "formId": "000AEC60",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Fiberglass_scrap",
+                "name": "Fiberglass Spool",
+                "formId": "000AEC61",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Gears_scrap",
+                "name": "Loose Gears",
+                "formId": "0006907E",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Lead_scrap",
+                "name": "Lead Scrap",
+                "formId": "000AEC63",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Plastic_scrap",
+                "name": "Molded Plastic",
+                "formId": "0006907F",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Screws_scrap",
+                "name": "Loose Screws",
+                "formId": "00069081",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Springs_scrap",
+                "name": "Loose Spring",
+                "formId": "00069082",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Steel_scrap",
+                "name": "Steel Scrap",
+                "formId": "000731A4",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Wood_scrap",
+                "name": "Wood Scraps",
+                "formId": "000731A3",
+                "chance": 3.125
               }
             ]
           }
         ]
       },
       "station": {
-        "capacity": 1,
-        "powerRequired": true,
-        "flamingoUnits": null,
+        "capacity": 10,
+        "powerRequired": false,
+        "flamingoUnits": 5,
         "lockable": true
       },
       "crafting": {
@@ -12416,10 +12680,10 @@
       "howToObtain": {
         "method": "scoreboard",
         "seasonNumber": 3,
-        "goldBullionPrice": null,
+        "goldBullionPrice": 750,
         "vendor": null,
-        "tradeable": null,
-        "planName": null,
+        "tradeable": false,
+        "planName": "Plan: Gold Scavenge Bot",
         "display": "Claim from the Scribe of Avalon Scoreboard (Season 3)",
         "badge": "scoreboard",
         "scoreboardLine": "Claim from the Scribe of Avalon Scoreboard (Season 3)"
@@ -12519,7 +12783,7 @@
           "dropRate": null
         }
       ],
-      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 1\nPower Required: Yes\nFlamingo Units: —",
+      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 1\nPower Required: No\nFlamingo Units: 5",
       "seasonNumber": 3,
       "releaseDate": "2020-12-15",
       "cutContent": false,
@@ -12973,8 +13237,8 @@
     {
       "formId": "0063C6E5",
       "edid": "SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver",
-      "resoFormId": "002FD8DE",
-      "contFormId": "00839566",
+      "resoFormId": "0064A14D",
+      "contFormId": "00536D43",
       "entmFormId": "0063C6E5",
       "displayName": "Silver Collectron Station",
       "description": "The Silver Collectron is polished and ready to serve!",
@@ -12987,39 +13251,303 @@
       "imageFolder": "Textures/ATX/Storefront/Camp/Utility/",
       "isCollectron": true,
       "production": {
-        "intervalHours": 0.05,
-        "intervalDisplay": "3 min",
+        "intervalHours": 0.08,
+        "intervalDisplay": "4 min 48 sec",
         "resourceName": "Silver",
-        "resourceEdid": "ResourceAV_Silver",
+        "resourceEdid": "ATX_ResourceAV_Collectron_Silver_Scrap",
         "drops": [
+          {
+            "item": "c_Silver_scrap",
+            "name": "Silver Scrap",
+            "formId": "000AEC66",
+            "chance": 12.5
+          },
           {
             "item": "Chem_Smelting_Ore_Silver",
             "name": "Silver Ore",
             "formId": "00065328",
-            "chance": 100.0
+            "chance": 12.5
+          },
+          {
+            "item": "c_Concrete_scrap",
+            "name": "Concrete Scrap",
+            "formId": "00106D99",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Fertilizer_scrap",
+            "name": "Raw Fertilizer",
+            "formId": "001BF730",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Glass_scrap",
+            "name": "Glass Shards",
+            "formId": "00069085",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Leather_scrap",
+            "name": "Raw Leather",
+            "formId": "000AEC64",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Rubber_scrap",
+            "name": "Raw Rubber",
+            "formId": "00106D98",
+            "chance": 5.0
+          },
+          {
+            "item": "c_Acid_scrap",
+            "name": "Waste Acid",
+            "formId": "001BF72D",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Adhesive_scrap",
+            "name": "Excess Adhesive",
+            "formId": "001BF72E",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Aluminum_scrap",
+            "name": "Aluminum Scrap",
+            "formId": "0006907A",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Bone_scrap",
+            "name": "Bone Shards",
+            "formId": "000AEC5D",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Ceramic_scrap",
+            "name": "Ceramic Scrap",
+            "formId": "000AEC5E",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Cloth_scrap",
+            "name": "Raw Cloth",
+            "formId": "000AEC5F",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Copper_scrap",
+            "name": "Copper Scrap",
+            "formId": "0006907C",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Cork_scrap",
+            "name": "Cork Scrap",
+            "formId": "000AEC60",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Fiberglass_scrap",
+            "name": "Fiberglass Spool",
+            "formId": "000AEC61",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Gears_scrap",
+            "name": "Loose Gears",
+            "formId": "0006907E",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Lead_scrap",
+            "name": "Lead Scrap",
+            "formId": "000AEC63",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Plastic_scrap",
+            "name": "Molded Plastic",
+            "formId": "0006907F",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Screws_scrap",
+            "name": "Loose Screws",
+            "formId": "00069081",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Springs_scrap",
+            "name": "Loose Spring",
+            "formId": "00069082",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Steel_scrap",
+            "name": "Steel Scrap",
+            "formId": "000731A4",
+            "chance": 3.125
+          },
+          {
+            "item": "c_Wood_scrap",
+            "name": "Wood Scraps",
+            "formId": "000731A3",
+            "chance": 3.125
           }
         ],
         "modes": [
           {
             "name": "Default",
-            "resoFormId": "002FD8DE",
-            "lvliFormId": "0054B436",
+            "resoFormId": "0064A14D",
+            "lvliFormId": "0064A14A",
             "resourceName": "Silver",
             "drops": [
+              {
+                "item": "c_Silver_scrap",
+                "name": "Silver Scrap",
+                "formId": "000AEC66",
+                "chance": 12.5
+              },
               {
                 "item": "Chem_Smelting_Ore_Silver",
                 "name": "Silver Ore",
                 "formId": "00065328",
-                "chance": 100.0
+                "chance": 12.5
+              },
+              {
+                "item": "c_Concrete_scrap",
+                "name": "Concrete Scrap",
+                "formId": "00106D99",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Fertilizer_scrap",
+                "name": "Raw Fertilizer",
+                "formId": "001BF730",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Glass_scrap",
+                "name": "Glass Shards",
+                "formId": "00069085",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Leather_scrap",
+                "name": "Raw Leather",
+                "formId": "000AEC64",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Rubber_scrap",
+                "name": "Raw Rubber",
+                "formId": "00106D98",
+                "chance": 5.0
+              },
+              {
+                "item": "c_Acid_scrap",
+                "name": "Waste Acid",
+                "formId": "001BF72D",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Adhesive_scrap",
+                "name": "Excess Adhesive",
+                "formId": "001BF72E",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Aluminum_scrap",
+                "name": "Aluminum Scrap",
+                "formId": "0006907A",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Bone_scrap",
+                "name": "Bone Shards",
+                "formId": "000AEC5D",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Ceramic_scrap",
+                "name": "Ceramic Scrap",
+                "formId": "000AEC5E",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Cloth_scrap",
+                "name": "Raw Cloth",
+                "formId": "000AEC5F",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Copper_scrap",
+                "name": "Copper Scrap",
+                "formId": "0006907C",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Cork_scrap",
+                "name": "Cork Scrap",
+                "formId": "000AEC60",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Fiberglass_scrap",
+                "name": "Fiberglass Spool",
+                "formId": "000AEC61",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Gears_scrap",
+                "name": "Loose Gears",
+                "formId": "0006907E",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Lead_scrap",
+                "name": "Lead Scrap",
+                "formId": "000AEC63",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Plastic_scrap",
+                "name": "Molded Plastic",
+                "formId": "0006907F",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Screws_scrap",
+                "name": "Loose Screws",
+                "formId": "00069081",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Springs_scrap",
+                "name": "Loose Spring",
+                "formId": "00069082",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Steel_scrap",
+                "name": "Steel Scrap",
+                "formId": "000731A4",
+                "chance": 3.125
+              },
+              {
+                "item": "c_Wood_scrap",
+                "name": "Wood Scraps",
+                "formId": "000731A3",
+                "chance": 3.125
               }
             ]
           }
         ]
       },
       "station": {
-        "capacity": 1,
-        "powerRequired": true,
-        "flamingoUnits": null,
+        "capacity": 10,
+        "powerRequired": false,
+        "flamingoUnits": 5,
         "lockable": true
       },
       "crafting": {
@@ -13061,14 +13589,14 @@
         }
       ],
       "howToObtain": {
-        "method": "scoreboard",
+        "method": "gold",
         "seasonNumber": 8,
-        "goldBullionPrice": null,
-        "vendor": null,
-        "tradeable": null,
-        "planName": null,
-        "display": "Claim from A Better Life Underground Scoreboard (Season 8)",
-        "badge": "scoreboard",
+        "goldBullionPrice": 4000,
+        "vendor": "Samuel",
+        "tradeable": false,
+        "planName": "Plan: Silver Collectron",
+        "display": "Purchase from Samuel for 4000 Gold Bullion. Requires unlocking the A Better Life Underground Scoreboard (Season 8).",
+        "badge": "gold",
         "scoreboardLine": "Claim from A Better Life Underground Scoreboard (Season 8)"
       },
       "obtainRoutes": [
@@ -13171,7 +13699,7 @@
           "dropRate": null
         }
       ],
-      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 1\nPower Required: Yes\nFlamingo Units: —",
+      "buildInfo": "Build Limit per Camp: 1\nBuild Limit per Workshop: 1\nPower Required: No\nFlamingo Units: 5",
       "seasonNumber": 8,
       "releaseDate": "2022-04-19",
       "cutContent": false,
@@ -15577,8 +16105,8 @@
     {
       "formId": "00536D27",
       "edid": "ATX_ENTM_CAMP_Utility_Collectron_CopperBot",
-      "resoFormId": "00089806",
-      "contFormId": "0083956B",
+      "resoFormId": "",
+      "contFormId": "",
       "entmFormId": "00536D27",
       "displayName": "Scavenging Station with Copper Scavenge Bot",
       "description": "Enhance your junk finding Scavenge Bot with a fresh coat of paint! The Scavenging Station with Copper Scavenge Bot lets your bot find junk in style!",
@@ -15591,87 +16119,31 @@
       "imageFolder": "Textures/ATX/Storefront/Camp/Utility/",
       "isCollectron": true,
       "production": {
-        "intervalHours": 0.05,
-        "intervalDisplay": "3 min",
-        "resourceName": "Copper",
-        "resourceEdid": "ResourceAV_Copper",
-        "drops": [
-          {
-            "item": "Chem_Smelting_Ore_Copper",
-            "name": "Copper Ore",
-            "formId": "00019E51",
-            "chance": 100.0
-          }
-        ],
-        "modes": [
-          {
-            "name": "Default",
-            "resoFormId": "00089806",
-            "lvliFormId": "00089807",
-            "resourceName": "Copper",
-            "drops": [
-              {
-                "item": "Chem_Smelting_Ore_Copper",
-                "name": "Copper Ore",
-                "formId": "00019E51",
-                "chance": 100.0
-              }
-            ]
-          }
-        ]
+        "intervalHours": null,
+        "intervalDisplay": null,
+        "resourceName": "",
+        "resourceEdid": "",
+        "drops": [],
+        "modes": []
       },
       "station": {
-        "capacity": 1,
-        "powerRequired": true,
+        "capacity": null,
+        "powerRequired": false,
         "flamingoUnits": null,
-        "lockable": true
+        "lockable": null
       },
       "crafting": {
-        "components": [
-          {
-            "item": "Circuitry",
-            "count": 1
-          },
-          {
-            "item": "Copper",
-            "count": 1
-          },
-          {
-            "item": "Gears",
-            "count": 1
-          },
-          {
-            "item": "Steel",
-            "count": 3
-          }
-        ]
+        "components": []
       },
-      "craftingRequirements": [
-        {
-          "name": "Circuitry",
-          "qty": 1
-        },
-        {
-          "name": "Copper",
-          "qty": 1
-        },
-        {
-          "name": "Gears",
-          "qty": 1
-        },
-        {
-          "name": "Steel",
-          "qty": 3
-        }
-      ],
+      "craftingRequirements": [],
       "howToObtain": {
-        "method": "default",
+        "method": "atom",
         "seasonNumber": null,
         "goldBullionPrice": null,
         "vendor": null,
         "tradeable": null,
         "planName": null,
-        "display": "",
+        "display": "Can be purchased with certain bundles from the Atom Shop.",
         "badge": "atom"
       },
       "obtainRoutes": [
@@ -15712,10 +16184,12 @@
         },
         {
           "route": "Atom Shop",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
+          "populated": true,
+          "lines": [
+            "Can be purchased with certain bundles from the Atom Shop."
+          ],
+          "tradeable": false,
+          "dropRate": "N/A"
         },
         {
           "route": "Limited Time Bundle",
@@ -15767,18 +16241,12 @@
           "dropRate": null
         }
       ],
-      "buildInfo": "Build Limit per Camp: —\nBuild Limit per Workshop: —\nPower Required: Yes\nFlamingo Units: —",
+      "buildInfo": "Build Limit per Camp: —\nBuild Limit per Workshop: —\nPower Required: No\nFlamingo Units: —",
       "seasonNumber": null,
-      "releaseDate": "2026-09-03",
       "cutContent": true,
       "status": "cut",
-      "buildMenu": [
-        {
-          "main": "Resources",
-          "sub": "Collectors",
-          "order": 7001
-        }
-      ],
+      "releaseDate": "",
+      "buildMenu": [],
       "pages": [
         "collectrons"
       ]
@@ -15786,8 +16254,8 @@
     {
       "formId": "00536D29",
       "edid": "zzzATX_ENTM_CAMP_Utility_Collectron_SilverBot",
-      "resoFormId": "0064A14D",
-      "contFormId": "00536D43",
+      "resoFormId": "",
+      "contFormId": "",
       "entmFormId": "00536D29",
       "displayName": "Scavenging Station with Silver Scavenge Bot",
       "description": "Enhance your junk finding Scavenge Bot with a fresh coat of paint! The Scavenging Station with Silver Scavenge Bot lets your bot find junk in style!",
@@ -15800,343 +16268,23 @@
       "imageFolder": "Textures/ATX/Storefront/Camp/Utility/",
       "isCollectron": true,
       "production": {
-        "intervalHours": 0.08,
-        "intervalDisplay": "4 min 48 sec",
-        "resourceName": "Silver",
-        "resourceEdid": "ATX_ResourceAV_Collectron_Silver_Scrap",
-        "drops": [
-          {
-            "item": "c_Silver_scrap",
-            "name": "Silver Scrap",
-            "formId": "000AEC66",
-            "chance": 12.5
-          },
-          {
-            "item": "Chem_Smelting_Ore_Silver",
-            "name": "Silver Ore",
-            "formId": "00065328",
-            "chance": 12.5
-          },
-          {
-            "item": "c_Concrete_scrap",
-            "name": "Concrete Scrap",
-            "formId": "00106D99",
-            "chance": 5.0
-          },
-          {
-            "item": "c_Fertilizer_scrap",
-            "name": "Raw Fertilizer",
-            "formId": "001BF730",
-            "chance": 5.0
-          },
-          {
-            "item": "c_Glass_scrap",
-            "name": "Glass Shards",
-            "formId": "00069085",
-            "chance": 5.0
-          },
-          {
-            "item": "c_Leather_scrap",
-            "name": "Raw Leather",
-            "formId": "000AEC64",
-            "chance": 5.0
-          },
-          {
-            "item": "c_Rubber_scrap",
-            "name": "Raw Rubber",
-            "formId": "00106D98",
-            "chance": 5.0
-          },
-          {
-            "item": "c_Acid_scrap",
-            "name": "Waste Acid",
-            "formId": "001BF72D",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Adhesive_scrap",
-            "name": "Excess Adhesive",
-            "formId": "001BF72E",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Aluminum_scrap",
-            "name": "Aluminum Scrap",
-            "formId": "0006907A",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Bone_scrap",
-            "name": "Bone Shards",
-            "formId": "000AEC5D",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Ceramic_scrap",
-            "name": "Ceramic Scrap",
-            "formId": "000AEC5E",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Cloth_scrap",
-            "name": "Raw Cloth",
-            "formId": "000AEC5F",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Copper_scrap",
-            "name": "Copper Scrap",
-            "formId": "0006907C",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Cork_scrap",
-            "name": "Cork Scrap",
-            "formId": "000AEC60",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Fiberglass_scrap",
-            "name": "Fiberglass Spool",
-            "formId": "000AEC61",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Gears_scrap",
-            "name": "Loose Gears",
-            "formId": "0006907E",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Lead_scrap",
-            "name": "Lead Scrap",
-            "formId": "000AEC63",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Plastic_scrap",
-            "name": "Molded Plastic",
-            "formId": "0006907F",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Screws_scrap",
-            "name": "Loose Screws",
-            "formId": "00069081",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Springs_scrap",
-            "name": "Loose Spring",
-            "formId": "00069082",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Steel_scrap",
-            "name": "Steel Scrap",
-            "formId": "000731A4",
-            "chance": 3.125
-          },
-          {
-            "item": "c_Wood_scrap",
-            "name": "Wood Scraps",
-            "formId": "000731A3",
-            "chance": 3.125
-          }
-        ],
-        "modes": [
-          {
-            "name": "Default",
-            "resoFormId": "0064A14D",
-            "lvliFormId": "0064A14A",
-            "resourceName": "Silver",
-            "drops": [
-              {
-                "item": "c_Silver_scrap",
-                "name": "Silver Scrap",
-                "formId": "000AEC66",
-                "chance": 12.5
-              },
-              {
-                "item": "Chem_Smelting_Ore_Silver",
-                "name": "Silver Ore",
-                "formId": "00065328",
-                "chance": 12.5
-              },
-              {
-                "item": "c_Concrete_scrap",
-                "name": "Concrete Scrap",
-                "formId": "00106D99",
-                "chance": 5.0
-              },
-              {
-                "item": "c_Fertilizer_scrap",
-                "name": "Raw Fertilizer",
-                "formId": "001BF730",
-                "chance": 5.0
-              },
-              {
-                "item": "c_Glass_scrap",
-                "name": "Glass Shards",
-                "formId": "00069085",
-                "chance": 5.0
-              },
-              {
-                "item": "c_Leather_scrap",
-                "name": "Raw Leather",
-                "formId": "000AEC64",
-                "chance": 5.0
-              },
-              {
-                "item": "c_Rubber_scrap",
-                "name": "Raw Rubber",
-                "formId": "00106D98",
-                "chance": 5.0
-              },
-              {
-                "item": "c_Acid_scrap",
-                "name": "Waste Acid",
-                "formId": "001BF72D",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Adhesive_scrap",
-                "name": "Excess Adhesive",
-                "formId": "001BF72E",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Aluminum_scrap",
-                "name": "Aluminum Scrap",
-                "formId": "0006907A",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Bone_scrap",
-                "name": "Bone Shards",
-                "formId": "000AEC5D",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Ceramic_scrap",
-                "name": "Ceramic Scrap",
-                "formId": "000AEC5E",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Cloth_scrap",
-                "name": "Raw Cloth",
-                "formId": "000AEC5F",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Copper_scrap",
-                "name": "Copper Scrap",
-                "formId": "0006907C",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Cork_scrap",
-                "name": "Cork Scrap",
-                "formId": "000AEC60",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Fiberglass_scrap",
-                "name": "Fiberglass Spool",
-                "formId": "000AEC61",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Gears_scrap",
-                "name": "Loose Gears",
-                "formId": "0006907E",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Lead_scrap",
-                "name": "Lead Scrap",
-                "formId": "000AEC63",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Plastic_scrap",
-                "name": "Molded Plastic",
-                "formId": "0006907F",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Screws_scrap",
-                "name": "Loose Screws",
-                "formId": "00069081",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Springs_scrap",
-                "name": "Loose Spring",
-                "formId": "00069082",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Steel_scrap",
-                "name": "Steel Scrap",
-                "formId": "000731A4",
-                "chance": 3.125
-              },
-              {
-                "item": "c_Wood_scrap",
-                "name": "Wood Scraps",
-                "formId": "000731A3",
-                "chance": 3.125
-              }
-            ]
-          }
-        ]
+        "intervalHours": null,
+        "intervalDisplay": null,
+        "resourceName": "",
+        "resourceEdid": "",
+        "drops": [],
+        "modes": []
       },
       "station": {
-        "capacity": 10,
+        "capacity": null,
         "powerRequired": false,
-        "flamingoUnits": 5,
-        "lockable": true
+        "flamingoUnits": null,
+        "lockable": null
       },
       "crafting": {
-        "components": [
-          {
-            "item": "Circuitry",
-            "count": 1
-          },
-          {
-            "item": "Copper",
-            "count": 1
-          },
-          {
-            "item": "Gears",
-            "count": 1
-          },
-          {
-            "item": "Steel",
-            "count": 3
-          }
-        ]
+        "components": []
       },
-      "craftingRequirements": [
-        {
-          "name": "Circuitry",
-          "qty": 1
-        },
-        {
-          "name": "Copper",
-          "qty": 1
-        },
-        {
-          "name": "Gears",
-          "qty": 1
-        },
-        {
-          "name": "Steel",
-          "qty": 3
-        }
-      ],
+      "craftingRequirements": [],
       "howToObtain": {
         "method": "default",
         "seasonNumber": null,
@@ -16144,7 +16292,7 @@
         "vendor": null,
         "tradeable": null,
         "planName": null,
-        "display": "",
+        "display": "Available in the base game.",
         "badge": "default"
       },
       "obtainRoutes": [
@@ -16240,11 +16388,11 @@
           "dropRate": null
         }
       ],
-      "buildInfo": "Build Limit per Camp: —\nBuild Limit per Workshop: —\nPower Required: No\nFlamingo Units: 5",
+      "buildInfo": "Build Limit per Camp: —\nBuild Limit per Workshop: —\nPower Required: No\nFlamingo Units: —",
       "seasonNumber": null,
-      "releaseDate": "2026-09-03",
       "cutContent": true,
       "status": "cut",
+      "releaseDate": "",
       "buildMenu": [],
       "pages": [
         "collectrons"

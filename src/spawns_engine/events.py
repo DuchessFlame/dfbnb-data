@@ -280,6 +280,8 @@ def quest_by_prefix(edid, index):
 # ── name / type helpers ──────────────────────────────────────────────────────
 def _event_type(edid: str) -> str:
     e = (edid or "").lower()
+    if e.startswith("hto_"):
+        return "Event"
     if "bountyhunt" in e or "bounty_hunt" in e:
         return "Bounty Hunt"
     if "treasurehunt" in e or "treasure_hunt" in e:
@@ -305,6 +307,10 @@ def prettify_event_name(edid: str) -> str:
     shown alongside, so this only needs to read cleanly."""
     if not edid:
         return ""
+    if edid.upper().startswith("HTO_"):        # Hostile Take Over = the Infestation event
+        who = re.search(r"(?i)_(Boss|Mob|Support)$", edid)
+        return "Infestation" + ({"boss": " (boss)", "mob": " (regular enemies)",
+                                 "support": " (support enemies)"}[who.group(1).lower()] if who else "")
     s = _ID_PREFIX_RE.sub("", edid)
     s = s.replace("_", " ")
     s = _LIST_TOKEN_RE.sub(" ", s)

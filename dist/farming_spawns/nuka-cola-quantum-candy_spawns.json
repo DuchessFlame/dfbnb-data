@@ -1,13 +1,13 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-24",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "nuka-cola-quantum-candy",
  "slug": "nuka-cola-quantum-candy",
  "name": "Nuka-Cola Quantum Candy",
  "page_title": "Nuka-Cola Quantum Candy Location Guide",
- "blurb": "Every Nuka-Cola Quantum Candy spawn in Fallout 76: where it spawns, what it does, and where else you can get it.",
+ "blurb": "Nuka-Cola Quantum Candy doesn't spawn in the world. This page covers where to get it in Fallout 76 and what it does.",
  "food_key": "nuka-cola-quantum-candy",
  "form_ids": [
   "0067BBB1"
@@ -231,7 +231,25 @@
  "drop_rates": {
   "creatures": null,
   "collectrons": null,
-  "resource_generators": null,
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Quantum Candy Machine",
+     "edid": "SCORE_S11_ENTM_CAMP_Utility_NukaQuantumCandyMachine",
+     "obtain": "Claim from the Nuka-World Scoreboard (Season 11)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Nuka-Cola Quantum Candy",
+       "form_id": "0067BBB1",
+       "rate": 1.0,
+       "rate_display": "100%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
   "containers": {
    "types": []
   }
@@ -284,6 +302,7 @@
   }
  ],
  "total": 0,
+ "internal_total": 0,
  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/nuka-cola-quantum-candy/",
  "map_ext": ".jpg",
  "own_map_renderer": "render_pre_war_food_maps.py",

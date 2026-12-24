@@ -1554,7 +1554,10 @@ HONEYCOMB = {
     "slug": "honeycomb",
     "name": "Honeycomb",
     "page_title": "Honeycomb Spawn Locations",
-    "blurb": "Every known world spawn for Honeycomb, grouped by region. Directions and photos are added by hand.",
+    "blurb": "Every fixed Honeycomb spawn in Fallout 76, plus where to find Honey Beasts, which drop it.",
+    "exclude_sources": ["npc"],        # the Honey Beasts: honeycomb_honey_beast.py shows them
+    "creatures_per_type": True,        # the Creatures expand lists who drops it, with the rate
+    "maps_expand": True,
     "items": [
         {
             "formid": "004E722A",

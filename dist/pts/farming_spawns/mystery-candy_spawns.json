@@ -1,13 +1,13 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-24",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "mystery-candy",
  "slug": "mystery-candy",
  "name": "Mystery Candy",
  "page_title": "Mystery Candy Location Guide",
- "blurb": "Every Mystery Candy spawn in Fallout 76: where it spawns, what it does, and where else you can get it.",
+ "blurb": "Mystery Candy doesn't spawn in the world. This page covers where to get it in Fallout 76 and what it does.",
  "food_key": "mystery-candy",
  "form_ids": [
   "00620385"
@@ -215,7 +215,13 @@
      }
     ]
    }
-  }
+  },
+  "tips": [
+   {
+    "heading": "When to farm Mystery Candy",
+    "text": "Mystery Candy is tied to the Spooky Scorched event. Spooky Scorched always drop 2, with two more 50% rolls for 1 extra each, and vendors carry 20 at a time while the event is on."
+   }
+  ]
  },
  "drop_rates": {
   "creatures": {
@@ -242,7 +248,9 @@
    ]
   },
   "collectrons": null,
-  "resource_generators": null,
+  "resource_generators": {
+   "note": "C.A.M.P. candy bowls also hand out Mystery Candy: the Spooky, Creepy, Crania and Morgue Candy Bowls. The C.A.M.P. owner fills the bowl from their own Mystery Candy, and visitors have to be wearing a costume to take a piece, then wait out a 60 minute cooldown. The bowls don't make any candy on their own."
+  },
   "containers": {
    "types": []
   }
@@ -649,9 +657,9 @@
   {
    "list_id": "00893F6F",
    "edid": "HTO_crLLS_Rewards_Bespoke_Boss",
-   "name": "HTO cr LLS Rewards Bespoke Boss",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Boss reward pool per event/activity payout.",
+   "name": "Infestation (boss)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (boss) reward pool per event/activity payout.",
    "rate_value": 1.0,
    "rate_display": "100%",
    "rate_lines": [
@@ -661,9 +669,9 @@
   {
    "list_id": "00893F72",
    "edid": "HTO_crLLS_Rewards_Bespoke_Mob",
-   "name": "HTO cr LLS Rewards Bespoke Mob",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Mob reward pool per event/activity payout.",
+   "name": "Infestation (regular enemies)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (regular enemies) reward pool per event/activity payout.",
    "rate_value": 1.0,
    "rate_display": "100%",
    "rate_lines": [
@@ -717,6 +725,8 @@
   }
  ],
  "total": 0,
+ "internal_total": 0,
+ "vendors_note": "Vendors only stock Mystery Candy while the Spooky Scorched event is running.",
  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/mystery-candy/",
  "map_ext": ".jpg",
  "own_map_renderer": "render_pre_war_food_maps.py",

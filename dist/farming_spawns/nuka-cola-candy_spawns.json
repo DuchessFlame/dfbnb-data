@@ -1,13 +1,13 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-24",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "nuka-cola-candy",
  "slug": "nuka-cola-candy",
  "name": "Nuka-Cola Candy",
  "page_title": "Nuka-Cola Candy Location Guide",
- "blurb": "Every Nuka-Cola Candy spawn in Fallout 76: where it spawns, what it does, and where else you can get it.",
+ "blurb": "Nuka-Cola Candy doesn't spawn in the world. This page covers where to get it in Fallout 76 and what it does.",
  "food_key": "nuka-cola-candy",
  "form_ids": [
   "0067B396"
@@ -247,7 +247,25 @@
  "drop_rates": {
   "creatures": null,
   "collectrons": null,
-  "resource_generators": null,
+  "resource_generators": {
+   "entries": [
+    {
+     "name": "Nuka-Cola Candy Machine",
+     "edid": "SCORE_S11_ENTM_CAMP_Utility_NukaColaCandyMachine",
+     "obtain": "Claim from the Nuka-World Scoreboard (Season 11)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Nuka-Cola Candy",
+       "form_id": "0067B396",
+       "rate": 1.0,
+       "rate_display": "100%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
+  },
   "containers": {
    "types": []
   }
@@ -300,6 +318,7 @@
   }
  ],
  "total": 0,
+ "internal_total": 0,
  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/nuka-cola-candy/",
  "map_ext": ".jpg",
  "own_map_renderer": "render_pre_war_food_maps.py",

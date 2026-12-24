@@ -1273,12 +1273,15 @@ def find_entm_via_collectron_token(reso_edid, cont_edid, entm_token_idx):
     cands = []
     for src in (cont_edid or "", reso_edid or ""):
         cands.extend(_token_candidates(src))
+    cut = None      # a retired entitlement only when no live one matches (the Silver station)
     for t in sorted(set(cands), key=len, reverse=True):
         t = _norm_token(COLLECTRON_TOKEN_ALIASES.get(t, t))
         if len(t) < 3: continue
         for probe in (t, t + "bot", t + "collectron", t + "station"):
-            if probe in norm_idx: return norm_idx[probe]
-    return None
+            r = norm_idx.get(probe)
+            if r and not starts_cut(r.get("EDID")): return r
+            cut = cut or r
+    return cut
 
 def build_entitlement_only_items(entm_token_idx, covered_edids, today):
     """Collectron entitlements with NO RESO record behind them.
@@ -1293,7 +1296,7 @@ def build_entitlement_only_items(entm_token_idx, covered_edids, today):
         name = clean_str(r.get("FULL") or "")
         if not name: continue
         fid = clean_str(r.get("FormID") or "")
-        status = "cut" if starts_cut(edid) else "unreleased"
+        status = collectron_store_state(r) or "unreleased"
         # Even entitlement-only (cut/unreleased) collectrons must carry the same
         # obtainRoutes + buildInfo shape as the RESO-backed ones, or the camp-items
         # JSON contract (verify_camp_items_json.py, which requires non-empty
@@ -1761,7 +1764,11 @@ def main():
         gate = list_gates.get((cont_row.get("FormID") or "").strip().upper()) if cont_row else None
         gated = bool(gate and not entm_row and entm_fid_idx.get(gate[1]))
         if gated: entm_row = entm_fid_idx[gate[1]]
-        if not entm_row:
+        if not entm_row and any("collectron" in x.lower() for x in
+                                [primary_edid, clean_str(cont_row.get("EDID") or "") if cont_row else ""]):
+            # Only for records that call themselves a collectron: the token of the
+            # Nuka-Cola CANDY MACHINE is also "nukacola", so it took the Nuka-Cola
+            # Collectron's entitlement, read as a duplicate and fell off the page.
             # Direct collectron token index first — it is exact where the fuzzy
             # scorer below guesses (and often gave up entirely).
             entm_row = find_entm_via_collectron_token(
@@ -1769,6 +1776,14 @@ def main():
                 clean_str(cont_row.get("EDID") or "") if cont_row else "",
                 collectron_entm_idx)
         if not entm_row: entm_row = find_entm_by_token_match(entm_rows, primary_edid)
+        if not entm_row:
+            # The actor value names the station (ATX_ResourceAV_RedRocketDumpster_Junk)
+            # where the RESO's own EDID is a copy or carries an extra word.
+            m = re.search(r"ResourceAV_([A-Za-z0-9]+)_", clean_str(grp[0].get("NAM1_ActorValue") or ""))
+            if m:
+                tail = "_camp_utility_" + m.group(1).lower()
+                entm_row = next((r for r in entm_rows if not starts_cut(r.get("EDID"))
+                                 and (r.get("EDID") or "").strip().lower().endswith(tail)), None)
         cobj_row = cobj_idx.get((cont_row.get("FormID") or "").strip().upper()) if cont_row else None
         book_row = None
         if cobj_row:

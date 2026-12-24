@@ -491,6 +491,10 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
         src["placed_bases"] = {}
     seen, lists_n = ebuild.resolve_placements(src, geo, cur, cache, db_ok)
     _drop_excluded(cfg, tbls, seen)
+    # exclude_sources: source types this page shows somewhere else (Honeycomb: the Honey
+    # Beasts have their own block, honeycomb_honey_beast.py).
+    for inst in [i for i, v in seen.items() if v[4] in (cfg.get("exclude_sources") or ())]:
+        del seen[inst]
     # region_overrides: {marker: region} for one page, reason beside it in the config.
     for inst, v in list(seen.items()):
         if v[3] in (cfg.get("region_overrides") or {}):

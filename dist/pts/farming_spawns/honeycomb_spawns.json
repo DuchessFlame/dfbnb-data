@@ -1,21 +1,62 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-24",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 14,
   "source_totals": {
-   "direct": 7,
-   "npc": 16
+   "direct": 7
   },
   "unresolved": {}
  },
  "set": "honeycomb",
  "name": "Honeycomb",
  "page_title": "Honeycomb Spawn Locations",
- "blurb": "Every known world spawn for Honeycomb, grouped by region. Directions and photos are added by hand.",
+ "blurb": "Every fixed Honeycomb spawn in Fallout 76, plus where to find Honey Beasts, which drop it.",
  "drop_rates": {
   "containers": {
-   "types": []
+   "types": [
+    {
+     "name": "Dead Honey Beast (The Freak Show)",
+     "rate": 0.415,
+     "rate_display": "41.5%"
+    }
+   ]
+  },
+  "creatures": {
+   "note": "",
+   "items": [
+    {
+     "name": "Beezlebaby",
+     "rate": 0.415,
+     "rate_display": "41.5%",
+     "note": "only during The Big Bloom"
+    },
+    {
+     "name": "Honey Beast",
+     "rate": 0.415,
+     "rate_display": "41.5%",
+     "note": ""
+    }
+   ]
+  },
+  "collectrons": {
+   "entries": [
+    {
+     "name": "Forever Farm Agri-Bot Collectron Station",
+     "edid": "SCORE_S28_ENTM_CAMP_Utility_Collectron_Farmworker",
+     "obtain": "Purchase with tickets from the Dead or Alive Scoreboard (Season 28)",
+     "interval": "10 min 12 sec",
+     "items": [
+      {
+       "name": "Honeycomb",
+       "form_id": "004E722A",
+       "rate": 0.012273,
+       "rate_display": "1.2273%",
+       "rate_source": "computed"
+      }
+     ]
+    }
+   ]
   }
  },
  "farming_tips": {
@@ -89,7 +130,39 @@
      }
     ]
    }
-  }
+  },
+  "tips": [
+   {
+    "heading": "Farming the honeycomb on your own",
+    "text": "Collect all the honeycomb, hit the book house, server hop, collect the honeycomb, hit the book house, server hop, rinse, and repeat."
+   },
+   {
+    "heading": "Farming with a friend",
+    "text": "This will net you more honeycomb but you are going to need two Xboxes and/or a friend. To make it easier to explain, you will be player #2, and your friend or second Xbox is going to be player #1. Player #1 must not touch the honeycomb at all. If player #1 accidentally picks up the honeycomb, then they will need to go and reset their pick-up history list, server hop, and start the run again.",
+    "list": [
+     "Player #1 needs to reset their pick-up history list and then server hop to a new server.",
+     "Player #1 then needs to fast travel to the first honeycomb location and stand next to it.",
+     "Player #2 needs to wait until player #1 is standing next to the honeycomb before fast-traveling to the first honeycomb location (this is an important step).",
+     "Once player #2 arrives, player #2 can pick up the honeycomb.",
+     "Player #1 then needs to fast travel to the second location and stand next to it.",
+     "Player #2 needs to wait until player #1 is standing next to the honeycomb before fast-traveling to the second honeycomb location.",
+     "Once player #2 arrives, player #2 can pick up the honeycomb.",
+     "Rinse and repeat for the next location.",
+     "Server hop and do it all again."
+    ]
+   },
+   {
+    "heading": "Buy or trade",
+    "text": "Honeycomb is tradeable. It can be obtained from other players via trades or by purchasing from their vendor machines."
+   },
+   {
+    "heading": "What does not give honeycomb",
+    "list": [
+     "The Beehive was a Season 4 scoreboard reward that does not give out honeycomb.",
+     "The honeycomb (beeswax) that spawns in the hives in The Honey Haus, during the Fasnacht event, is not the aid/cooking version that we are looking for. It is a junk variety and can only be scrapped for acid."
+    ]
+   }
+  ]
  },
  "used_for": {
   "consumption": {
@@ -272,7 +345,29 @@
  "vendor_list": [],
  "additional_expands": null,
  "info_notes": null,
- "gallery": null,
+ "gallery": [
+  {
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/honeycomb-gallery-honeycomb.avif",
+   "caption": "Honeycomb",
+   "credit": "Image credit: Bethesda",
+   "fit": "contain"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/honeycomb-gallery-honey-beasts-topher-wing.avif",
+   "caption": "Honey Beasts",
+   "credit": "Image credit: Topher Wing"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/honeycomb-gallery-honey-beasts.avif",
+   "caption": "Honey Beasts (Big Game Hunter daily)",
+   "credit": "Image credit: DuchessFlame"
+  },
+  {
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-freak-show-honey-beast.avif",
+   "caption": "Glowing Honey Beast at The Freak Show",
+   "credit": "Image credit: DuchessFlame"
+  }
+ ],
  "random_encounters": null,
  "events_activities": [],
  "regions": [
@@ -283,76 +378,6 @@
   {
    "region": "Forest",
    "locations": [
-    {
-     "marker": "Hornwright Summer Villa",
-     "count": 4,
-     "sources": {
-      "direct": 4
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "021BD7",
-      "021BDD",
-      "021BE0",
-      "021C07"
-     ],
-     "coords": [
-      -45535.1,
-      -56624.5
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "021BD7",
-       "source_type": "direct",
-       "coords": [
-        -45536.7,
-        -56632.9
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "021BDD",
-       "source_type": "direct",
-       "coords": [
-        -45537.9,
-        -56626.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "021BE0",
-       "source_type": "direct",
-       "coords": [
-        -45535.1,
-        -56624.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "021C07",
-       "source_type": "direct",
-       "coords": [
-        -45534.8,
-        -56630.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
     {
      "marker": "Lady Janet's Soft Serve",
      "count": 1,
@@ -366,8 +391,8 @@
       "38C45D"
      ],
      "coords": [
-      -114920.4,
-      161965.1
+      -114920.421875,
+      161965.109375
      ],
      "spawns": [
       {
@@ -375,12 +400,45 @@
        "ref": "38C45D",
        "source_type": "direct",
        "coords": [
-        -114920.4,
-        161965.1
+        -114920.421875,
+        161965.109375
        ],
        "image_top": "",
        "directions": "",
        "image_bottom": ""
+      }
+     ],
+     "groups": [
+      {
+       "head": "",
+       "breakdown": [
+        {
+         "count": 1,
+         "label": "Honeycomb"
+        }
+       ],
+       "notes": [],
+       "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-lady-janets-soft-serve-honeycomb-map.avif",
+       "steps": [
+        {
+         "text": "You can fast travel to Aaronholt Homestead and run through the field at the back, however I prefer to follow the road from Lady Janet's down. There are two random spawn locations along the road, one of which is a possible spawn location for the Responder Bot."
+        },
+        {
+         "text": "As mentioned above, spawn in at Lady Janet's. Run forward, over the top of the shed, until you hit the road. Turn right and follow the road, down the hill, and all the way around until you see a truck and car accident."
+        },
+        {
+         "text": "The honeycomb is on the back of the truck, near the back wheel, next to a can of Cajun rice & beans."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-lady-janets-soft-serve-honeycomb.avif"
+        },
+        {
+         "text": "Keep an eye on the enemies that spawn here. If the truck or car blows up, then the honeycomb will go flying into the bushes making it difficult to find."
+        },
+        {
+         "text": "If the truck or car does blow up and the honeycomb goes flying, fast-travel out of the cell (back to Lady Janet's is fine) and then come back. The cell should have reset and the honeycomb will be back on the truck."
+        }
+       ]
       }
      ]
     },
@@ -397,8 +455,8 @@
       "3AF10E"
      ],
      "coords": [
-      -109011.6,
-      84873.2
+      -109011.640625,
+      84873.15625
      ],
      "spawns": [
       {
@@ -406,12 +464,39 @@
        "ref": "3AF10E",
        "source_type": "direct",
        "coords": [
-        -109011.6,
-        84873.2
+        -109011.640625,
+        84873.15625
        ],
        "image_top": "",
        "directions": "",
        "image_bottom": ""
+      }
+     ],
+     "groups": [
+      {
+       "head": "",
+       "breakdown": [
+        {
+         "count": 1,
+         "label": "Honeycomb"
+        }
+       ],
+       "notes": [],
+       "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-moonshiners-shack-honeycomb-map.avif",
+       "steps": [
+        {
+         "text": "From the fast travel point, run up the hill to the shack. Enter the first building on your right."
+        },
+        {
+         "text": "On the ground, against the back wall, next to some wooden barrels, in the wooden crate is the next piece of honeycomb."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-moonshiners-shack-honeycomb.avif"
+        },
+        {
+         "text": "If you are quick enough then you can also score some tick blood and tick blood sacs."
+        }
+       ]
       }
      ]
     },
@@ -428,8 +513,8 @@
       "563FD4"
      ],
      "coords": [
-      -137.6,
-      -3718.5
+      -137.649307250977,
+      -3718.46142578125
      ],
      "spawns": [
       {
@@ -437,12 +522,163 @@
        "ref": "563FD4",
        "source_type": "direct",
        "coords": [
-        -137.6,
-        -3718.5
+        -137.649307250977,
+        -3718.46142578125
        ],
        "image_top": "",
        "directions": "",
        "image_bottom": ""
+      }
+     ],
+     "groups": [
+      {
+       "head": "",
+       "breakdown": [
+        {
+         "count": 1,
+         "label": "Honeycomb"
+        }
+       ],
+       "notes": [],
+       "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-poseidon-energy-plant-honeycomb-map.avif",
+       "steps": [
+        {
+         "text": "As this is an instanced location, the per-world spawn rule does not apply. This means that you can keep running different characters into this location to collect the honeycomb without having to server-hop."
+        },
+        {
+         "text": "From the fast travel point, turn and face North. You will need to enter the building that is directly in front of you. The door is on the other side of the large brown metal tank."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-poseidon-energy-plant-honeycomb-1-door.avif"
+        },
+        {
+         "text": "Once inside, you need to head to Cooling Tower #3."
+        },
+        {
+         "text": "Follow the front room around and go down the stairs. Keep walking straight for a few metres and the door to the Cooling Tower will be on your right."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-poseidon-energy-plant-honeycomb-2-cooling-tower-3.avif"
+        },
+        {
+         "text": "Open the door and take your first left. Go down the stairs and stop in front of the brewing station. Turn and face the brewing station. On the right side of the station, on the ground, in the wooden crate will be another piece of honeycomb."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-poseidon-energy-plant-honeycomb.avif"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "marker": "Hornwright Summer Villa",
+     "count": 4,
+     "sources": {
+      "direct": 4
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "021BD7",
+      "021BDD",
+      "021BE0",
+      "021C07"
+     ],
+     "coords": [
+      -45536.66015625,
+      -56632.8671875
+     ],
+     "spawns": [
+      {
+       "label": "",
+       "ref": "021BD7",
+       "source_type": "direct",
+       "coords": [
+        -45536.66015625,
+        -56632.8671875
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "",
+       "ref": "021BDD",
+       "source_type": "direct",
+       "coords": [
+        -45537.9375,
+        -56626.53125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "",
+       "ref": "021BE0",
+       "source_type": "direct",
+       "coords": [
+        -45535.08984375,
+        -56624.53125
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "",
+       "ref": "021C07",
+       "source_type": "direct",
+       "coords": [
+        -45534.79296875,
+        -56630.2734375
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ],
+     "groups": [
+      {
+       "head": "",
+       "breakdown": [
+        {
+         "count": 4,
+         "label": "Honeycomb"
+        }
+       ],
+       "notes": [],
+       "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-hornwright-summer-villa-honeycomb-map.avif",
+       "steps": [
+        {
+         "text": "Don't forget to grab the 2x Sugar Bombs in the apartment above the garage."
+        },
+        {
+         "text": "There is a fixed spawn of Liberators here so you can either deal with them first or ignore them."
+        },
+        {
+         "text": "From the fast travel point, turn in an Easterly direction until you can see the greenhouse in the distance in front of you."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-hornwright-summer-villa-honeycomb-1-view.avif"
+        },
+        {
+         "text": "Walk forward until you are standing on the path, at the corner of the greenhouse."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-hornwright-summer-villa-honeycomb-2-greenhouse.avif"
+        },
+        {
+         "text": "Follow the path along until you get to the end, then turn right. Directly in front of you and up the hill a little bit, you will see the honeycomb floating in the air, next to a Bumble Bear."
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-hornwright-summer-villa-honeycomb-3-path-end.avif"
+        },
+        {
+         "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-hornwright-summer-villa-honeycomb.avif"
+        }
+       ]
       }
      ]
     }
@@ -454,285 +690,11 @@
   },
   {
    "region": "Savage Divide",
-   "locations": [
-    {
-     "marker": "Middle Mountain Pitstop",
-     "count": 3,
-     "sources": {
-      "npc": 3
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "6E2252",
-      "6E2253",
-      "6E2255"
-     ],
-     "coords": [
-      43280.0,
-      -44469.6
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "6E2252",
-       "source_type": "npc",
-       "coords": [
-        43280.0,
-        -44469.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "6E2253",
-       "source_type": "npc",
-       "coords": [
-        41891.6,
-        -44234.9
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "6E2255",
-       "source_type": "npc",
-       "coords": [
-        42590.6,
-        -45305.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "The Freak Show",
-     "count": 1,
-     "sources": {
-      "npc": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "38E524"
-     ],
-     "coords": [
-      85572.5,
-      -101843.7
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "38E524",
-       "source_type": "npc",
-       "coords": [
-        85572.5,
-        -101843.7
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    }
-   ]
+   "locations": []
   },
   {
    "region": "Skyline Valley",
-   "locations": [
-    {
-     "marker": "Camp Liberty",
-     "count": 1,
-     "sources": {
-      "npc": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "74F231"
-     ],
-     "coords": [
-      51171.3,
-      -252103.6
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "74F231",
-       "source_type": "npc",
-       "coords": [
-        51171.3,
-        -252103.6
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "South River Bridge",
-     "count": 2,
-     "sources": {
-      "npc": 2
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "6DCA12",
-      "74F22A"
-     ],
-     "coords": [
-      45716.3,
-      -244198.3
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "6DCA12",
-       "source_type": "npc",
-       "coords": [
-        45716.3,
-        -244198.3
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "74F22A",
-       "source_type": "npc",
-       "coords": [
-        50065.3,
-        -251969.0
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    },
-    {
-     "marker": "Susan's Cabin",
-     "count": 7,
-     "sources": {
-      "npc": 7
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "79ABD3",
-      "7B23A5",
-      "7B23A6",
-      "7B23A7",
-      "7B23A8",
-      "7B23A9",
-      "7B23AF"
-     ],
-     "coords": [
-      96431.4,
-      -206845.4
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "79ABD3",
-       "source_type": "npc",
-       "coords": [
-        96431.4,
-        -206845.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7B23A5",
-       "source_type": "npc",
-       "coords": [
-        96426.7,
-        -207093.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7B23A6",
-       "source_type": "npc",
-       "coords": [
-        95758.1,
-        -207253.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7B23A7",
-       "source_type": "npc",
-       "coords": [
-        98185.3,
-        -206829.5
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7B23A8",
-       "source_type": "npc",
-       "coords": [
-        96784.2,
-        -207880.1
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7B23A9",
-       "source_type": "npc",
-       "coords": [
-        98021.7,
-        -205411.4
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "7B23AF",
-       "source_type": "npc",
-       "coords": [
-        98232.7,
-        -205712.7
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    }
-   ]
+   "locations": []
   },
   {
    "region": "Cranberry Bog",
@@ -740,52 +702,7 @@
   },
   {
    "region": "The Mire",
-   "locations": [
-    {
-     "marker": "Freddy Fear's House of Scares",
-     "count": 2,
-     "sources": {
-      "npc": 2
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "38FF46",
-      "38FF47"
-     ],
-     "coords": [
-      178863.1,
-      166555.2
-     ],
-     "spawns": [
-      {
-       "label": "",
-       "ref": "38FF46",
-       "source_type": "npc",
-       "coords": [
-        178863.1,
-        166555.2
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      },
-      {
-       "label": "",
-       "ref": "38FF47",
-       "source_type": "npc",
-       "coords": [
-        178017.0,
-        166583.7
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": ""
-      }
-     ]
-    }
-   ]
+   "locations": []
   },
   {
    "region": "Burning Springs",
@@ -805,6 +722,8 @@
   "total_markers": 0,
   "total": 0
  },
+ "maps_expand": true,
+ "internal_total": 1,
  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/",
  "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/honeycomb.jpg",
  "treasure_maps": {
@@ -857,6 +776,15 @@
   ],
   "events_activities": [
    {
+    "name": "Activity: Irrational Fear",
+    "edid": "SFZ08_Fear",
+    "type": "Event",
+    "location": "",
+    "form_id": "00275BC5",
+    "spawns": true,
+    "rate_display": "Honey Beast can spawn"
+   },
+   {
     "name": "Daily: Big Game Hunter",
     "edid": "TW004",
     "type": "Daily",
@@ -866,11 +794,11 @@
     "rate_display": "Honey Beast can spawn"
    },
    {
-    "name": "Activity: Irrational Fear",
-    "edid": "SFZ08_Fear",
-    "type": "Event",
+    "name": "Event: Fasnacht Day",
+    "edid": "E01F_Fasnacht",
+    "type": "Public Event",
     "location": "",
-    "form_id": "00275BC5",
+    "form_id": "0049886E",
     "spawns": true,
     "rate_display": "Honey Beast can spawn"
    },
@@ -1155,118 +1083,145 @@
    "inherited_only": false,
    "empty_reason": ""
   },
-  "random_encounters": [],
+  "random_encounters": [
+   {
+    "form_id": "00333850",
+    "edid": "RE_AssaultMJP01",
+    "name": "Yao Guai vs. Honey Beasts",
+    "type": "Assault Encounters",
+    "location": ""
+   }
+  ],
   "fixed_spawns": {
    "regions": [
     {
-     "region": "Ash Heap",
-     "locations": []
-    },
-    {
-     "region": "Atlantic City",
-     "locations": []
-    },
-    {
-     "region": "Burning Springs",
-     "locations": []
-    },
-    {
-     "region": "Cranberry Bog",
-     "locations": []
-    },
-    {
-     "region": "Forest",
-     "locations": []
+     "region": "The Mire",
+     "locations": [
+      {
+       "marker": "Freddy Fear's House of Scares",
+       "count": 2,
+       "sources": {
+        "npc": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "38FF46",
+        "38FF47"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "38FF46",
+         "source_type": "npc",
+         "coords": [
+          178863.1,
+          166555.2
+         ]
+        },
+        {
+         "label": "",
+         "ref": "38FF47",
+         "source_type": "npc",
+         "coords": [
+          178017.0,
+          166583.7
+         ]
+        }
+       ],
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 2,
+           "label": "Honey Beasts"
+          }
+         ],
+         "notes": [],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/the-mire-freddy-fears-house-of-scares-honey-beast-map.avif",
+         "steps": [
+          {
+           "text": "The easiest way to find this location is to have the Stings n Things daily active on your Pip-Boy. The Honey Beasts are in the same location as the Bloatflies."
+          },
+          {
+           "text": "From the fast travel point, turn until you are facing NE. Run straight for about 200 metres. If you keep to a straight NE direction then you will literally trip over the creatures."
+          },
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/the-mire-freddy-fears-house-of-scares-honey-beast.avif"
+          },
+          {
+           "text": "You can server hop this location but avoid coming back to the same server if possible. If you keep coming back to the same server then the spawns will start to bug out and only 1 or no Honey Beasts will spawn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
      "region": "Savage Divide",
      "locations": [
       {
        "marker": "Middle Mountain Pitstop",
-       "count": 2,
+       "count": 3,
        "sources": {
-        "ambush": 2
+        "npc": 3
        },
        "image_top": "",
        "directions": "",
        "image_bottom": "",
        "refs": [
-        "6906B8",
-        "6E0594"
-       ],
-       "coords": [
-        47663.4,
-        -39558.6
+        "6E2252",
+        "6E2253",
+        "6E2255"
        ],
        "spawns": [
         {
-         "label": "Honey Beast ambush #1",
-         "ref": "6906B8",
-         "source_type": "ambush",
+         "label": "",
+         "ref": "6E2252",
+         "source_type": "npc",
          "coords": [
-          47663.4,
-          -39558.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
+          43280.0,
+          -44469.6
+         ]
         },
         {
-         "label": "Honey Beast ambush #2",
-         "ref": "6E0594",
-         "source_type": "ambush",
+         "label": "",
+         "ref": "6E2253",
+         "source_type": "npc",
          "coords": [
-          42577.6,
-          -45715.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
-        }
-       ],
-       "breakdown": [
+          41891.6,
+          -44234.9
+         ]
+        },
         {
-         "label": "ambush points",
-         "count": 2,
-         "source_type": "ambush"
-        }
-       ]
-      },
-      {
-       "marker": "The Freak Show",
-       "count": 1,
-       "sources": {
-        "ambush": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3D02C7"
-       ],
-       "coords": [
-        84448.5,
-        -102757.9
-       ],
-       "spawns": [
-        {
-         "label": "Honey Beast ambush",
-         "ref": "3D02C7",
-         "source_type": "ambush",
+         "label": "",
+         "ref": "6E2255",
+         "source_type": "npc",
          "coords": [
-          84448.5,
-          -102757.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": ""
+          42590.6,
+          -45305.0
+         ]
         }
        ],
-       "breakdown": [
+       "groups": [
         {
-         "label": "ambush point",
-         "count": 1,
-         "source_type": "ambush"
+         "head": "",
+         "breakdown": [
+          {
+           "count": 3,
+           "label": "Honey Beasts"
+          }
+         ],
+         "notes": [],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-middle-mountain-pitstop-honey-beast-map.avif",
+         "steps": [
+          {
+           "text": "Directions coming soon."
+          }
+         ]
         }
        ]
       }
@@ -1274,207 +1229,565 @@
     },
     {
      "region": "Skyline Valley",
-     "locations": []
-    },
-    {
-     "region": "The Mire",
-     "locations": []
-    },
-    {
-     "region": "The Pitt",
-     "locations": []
-    },
-    {
-     "region": "Toxic Valley",
-     "locations": []
+     "locations": [
+      {
+       "marker": "South River Bridge",
+       "count": 3,
+       "sources": {
+        "npc": 3
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "6DCA12",
+        "74F22A",
+        "74F231"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "6DCA12",
+         "source_type": "npc",
+         "coords": [
+          45558.6,
+          -245475.3
+         ]
+        },
+        {
+         "label": "",
+         "ref": "74F22A",
+         "source_type": "npc",
+         "coords": [
+          50065.3,
+          -251969.0
+         ]
+        },
+        {
+         "label": "",
+         "ref": "74F231",
+         "source_type": "npc",
+         "coords": [
+          51171.3,
+          -252103.6
+         ]
+        }
+       ],
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 1,
+           "label": "Honey Beast"
+          }
+         ],
+         "notes": [],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/skyline-valley-south-river-bridge-1-honey-beast-map.avif",
+         "steps": [
+          {
+           "text": "From the fast travel point, face East and run over to the bridge. The Honey Beast will spawn on the other side of the bridge."
+          }
+         ]
+        },
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 2,
+           "label": "Honey Beasts"
+          }
+         ],
+         "notes": [],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/skyline-valley-south-river-bridge-2-honey-beast-map.avif",
+         "steps": [
+          {
+           "text": "Stand on the bridge and face south. Follow the road, and you will see piles of junk on your right. Keep following the road until you see a lantern on the fence to your left. The two Honey Beasts will spawn in front of you on the road."
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
-   "total_markers": 2,
-   "total_placements": 3
+   "total_markers": 3,
+   "total_placements": 8
   },
   "chance_spawns": {
-   "locations": [
+   "regions": [
     {
-     "marker": "Camp Liberty",
-     "region": "Skyline Valley",
-     "chance_value": null,
-     "chance_display": "possible",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 1,
-     "refs": [
-      "74F231"
-     ]
-    },
-    {
-     "marker": "Freddy Fear's House of Scares",
      "region": "The Mire",
-     "chance_value": null,
-     "chance_display": "possible",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 2,
-     "refs": [
-      "38FF46",
-      "38FF47"
+     "locations": [
+      {
+       "marker": "Treetops",
+       "count": 3,
+       "sources": {
+        "npc": 3
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "45419E",
+        "45419F",
+        "4541A0"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "45419E",
+         "source_type": "npc",
+         "coords": [
+          162313.1,
+          -27604.2
+         ]
+        },
+        {
+         "label": "",
+         "ref": "45419F",
+         "source_type": "npc",
+         "coords": [
+          162444.0,
+          -27618.7
+         ]
+        },
+        {
+         "label": "",
+         "ref": "4541A0",
+         "source_type": "npc",
+         "coords": [
+          162556.1,
+          -27640.6
+         ]
+        }
+       ],
+       "chance": 0.3333,
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 3,
+           "label": "possible spots"
+          }
+         ],
+         "notes": [
+          "Each spot has a 33.33% chance to be a Honey Beast."
+         ],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/the-mire-treetops-honey-beast-map.avif",
+         "steps": [
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/the-mire-treetops-honey-beast.avif"
+          }
+         ]
+        }
+       ]
+      }
      ]
     },
     {
-     "marker": "Middle Mountain Pitstop",
      "region": "Savage Divide",
-     "chance_value": null,
-     "chance_display": "possible",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 3,
-     "refs": [
-      "6E2252",
-      "6E2253",
-      "6E2255"
+     "locations": [
+      {
+       "marker": "Seneca Rocks Visitor Center",
+       "count": 1,
+       "sources": {
+        "npc": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "3AFE28"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "3AFE28",
+         "source_type": "npc",
+         "coords": [
+          56792.5,
+          58827.2
+         ]
+        }
+       ],
+       "chance": 0.5,
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 1,
+           "label": "possible spot"
+          }
+         ],
+         "notes": [
+          "This spot has a 50% chance to be a Honey Beast."
+         ],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-seneca-rocks-visitor-center-honey-beast-map.avif",
+         "steps": [
+          {
+           "text": "From the fast-travel location, follow the road around and stick to the left. If a Honey Beast does spawn then it will be in the car park, between the Red Rocket and the Motel, near the truck."
+          },
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-seneca-rocks-visitor-center-honey-beast.avif"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "marker": "The Whitespring Golf Club",
+       "count": 2,
+       "sources": {
+        "npc": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "1FAF3B",
+        "1FAFC5"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "1FAF3B",
+         "source_type": "npc",
+         "coords": [
+          -7214.1,
+          -48398.3
+         ]
+        },
+        {
+         "label": "",
+         "ref": "1FAFC5",
+         "source_type": "npc",
+         "coords": [
+          -6888.8,
+          -47032.1
+         ]
+        }
+       ],
+       "chance": 0.125,
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 2,
+           "label": "possible spots"
+          }
+         ],
+         "notes": [
+          "Each spot has a 12.5% chance to be a Honey Beast."
+         ],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-whitespring-golf-club-honey-beast-map.avif",
+         "steps": [
+          {
+           "text": "From the fast travel point, turn and face East. Walk forward until you get to the pedestrian crossing marked on the road. Turn around and throw a grenade at the green bus that is parked in the car park and then turn back around again."
+          },
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-whitespring-golf-club-honey-beast-1-crossing.avif"
+          },
+          {
+           "text": "Turn left and follow the path towards the memorial dome."
+          },
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-whitespring-golf-club-honey-beast-2-path.avif"
+          },
+          {
+           "text": "If the Honey Beasts do spawn then they will spawn near the memorial dome, in the car park next to the dome, or in the garden that is directly in front of the dome."
+          },
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-whitespring-golf-club-honey-beast.avif"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "marker": "The Freak Show",
+       "count": 8,
+       "sources": {
+        "npc": 8
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "3942B4",
+        "3942B6",
+        "3942B7",
+        "3942B8",
+        "3D02E0",
+        "3D02E1",
+        "3D02E2",
+        "3D02E3"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "3942B4",
+         "source_type": "npc",
+         "coords": [
+          85470.3,
+          -104083.1
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3942B6",
+         "source_type": "npc",
+         "coords": [
+          85499.8,
+          -103888.5
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3942B7",
+         "source_type": "npc",
+         "coords": [
+          85584.8,
+          -103691.1
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3942B8",
+         "source_type": "npc",
+         "coords": [
+          85388.6,
+          -103650.2
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3D02E0",
+         "source_type": "npc",
+         "coords": [
+          85864.8,
+          -100942.2
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3D02E1",
+         "source_type": "npc",
+         "coords": [
+          85702.6,
+          -100734.4
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3D02E2",
+         "source_type": "npc",
+         "coords": [
+          85919.1,
+          -100569.2
+         ]
+        },
+        {
+         "label": "",
+         "ref": "3D02E3",
+         "source_type": "npc",
+         "coords": [
+          85782.9,
+          -100428.3
+         ]
+        }
+       ],
+       "chance": 0.0857,
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 8,
+           "label": "possible spots"
+          }
+         ],
+         "notes": [
+          "Each spot has an 8.57% chance to be a Honey Beast."
+         ],
+         "map": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-freak-show-honey-beast-map.avif",
+         "steps": [
+          {
+           "img": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/savage-divide-the-freak-show-honey-beast.avif"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "marker": "The Whitespring North Entrance",
+       "count": 3,
+       "sources": {
+        "npc": 3
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "1FAF4F",
+        "1FAFC6",
+        "1FAFC9"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "1FAF4F",
+         "source_type": "npc",
+         "coords": [
+          -3080.8,
+          -44792.0
+         ]
+        },
+        {
+         "label": "",
+         "ref": "1FAFC6",
+         "source_type": "npc",
+         "coords": [
+          -848.5,
+          -42740.5
+         ]
+        },
+        {
+         "label": "",
+         "ref": "1FAFC9",
+         "source_type": "npc",
+         "coords": [
+          -2280.7,
+          -45848.4
+         ]
+        }
+       ],
+       "chance": 0.125,
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 3,
+           "label": "possible spots"
+          }
+         ],
+         "notes": [
+          "Each spot has a 12.5% chance to be a Honey Beast."
+         ],
+         "map": "",
+         "steps": [
+          {
+           "text": "Directions coming soon."
+          }
+         ]
+        }
+       ]
+      }
      ]
     },
     {
-     "marker": "Old Crimora Mines",
      "region": "Skyline Valley",
-     "chance_value": 0.1114,
-     "chance_display": "11.14%",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 4,
-     "refs": [
-      "758657",
-      "758658",
-      "75865B",
-      "75865C"
-     ]
-    },
-    {
-     "marker": "Seneca Rocks Visitor Center",
-     "region": "Savage Divide",
-     "chance_value": 0.5,
-     "chance_display": "50%",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 1,
-     "refs": [
-      "3AFE28"
-     ]
-    },
-    {
-     "marker": "South River Bridge",
-     "region": "Skyline Valley",
-     "chance_value": null,
-     "chance_display": "possible",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 2,
-     "refs": [
-      "6DCA12",
-      "74F22A"
-     ]
-    },
-    {
-     "marker": "Susan's Cabin",
-     "region": "Skyline Valley",
-     "chance_value": null,
-     "chance_display": "possible",
-     "variants": [
-      "Beezlebaby",
-      "Beezlebub, Giant Bee of Yore"
-     ],
-     "count": 7,
-     "refs": [
-      "79ABD3",
-      "7B23A5",
-      "7B23A6",
-      "7B23A7",
-      "7B23A8",
-      "7B23A9",
-      "7B23AF"
-     ]
-    },
-    {
-     "marker": "The Freak Show",
-     "region": "Savage Divide",
-     "chance_value": 0.0857,
-     "chance_display": "8.57%",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 9,
-     "refs": [
-      "38E524",
-      "3942B4",
-      "3942B6",
-      "3942B7",
-      "3942B8",
-      "3D02E0",
-      "3D02E1",
-      "3D02E2",
-      "3D02E3"
-     ]
-    },
-    {
-     "marker": "The Whitespring Golf Club",
-     "region": "Savage Divide",
-     "chance_value": 0.125,
-     "chance_display": "12.5%",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 2,
-     "refs": [
-      "1FAF3B",
-      "1FAFC5"
-     ]
-    },
-    {
-     "marker": "The Whitespring North Entrance",
-     "region": "Savage Divide",
-     "chance_value": 0.125,
-     "chance_display": "12.5%",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 3,
-     "refs": [
-      "1FAF4F",
-      "1FAFC6",
-      "1FAFC9"
-     ]
-    },
-    {
-     "marker": "Treetops",
-     "region": "The Mire",
-     "chance_value": 0.3333,
-     "chance_display": "33.33%",
-     "variants": [
-      "Honey Beast"
-     ],
-     "count": 3,
-     "refs": [
-      "45419E",
-      "45419F",
-      "4541A0"
+     "locations": [
+      {
+       "marker": "Old Crimora Mines",
+       "count": 4,
+       "sources": {
+        "npc": 4
+       },
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "refs": [
+        "758657",
+        "758658",
+        "75865B",
+        "75865C"
+       ],
+       "spawns": [
+        {
+         "label": "",
+         "ref": "758657",
+         "source_type": "npc",
+         "coords": [
+          -46968.0,
+          -247872.0
+         ]
+        },
+        {
+         "label": "",
+         "ref": "758658",
+         "source_type": "npc",
+         "coords": [
+          -47368.0,
+          -247560.0
+         ]
+        },
+        {
+         "label": "",
+         "ref": "75865B",
+         "source_type": "npc",
+         "coords": [
+          -54336.0,
+          -251024.0
+         ]
+        },
+        {
+         "label": "",
+         "ref": "75865C",
+         "source_type": "npc",
+         "coords": [
+          -54816.0,
+          -250992.0
+         ]
+        }
+       ],
+       "chance": 0.1114,
+       "groups": [
+        {
+         "head": "",
+         "breakdown": [
+          {
+           "count": 4,
+           "label": "possible spots"
+          }
+         ],
+         "notes": [
+          "Each spot has an 11.14% chance to be a Honey Beast."
+         ],
+         "map": "",
+         "steps": [
+          {
+           "text": "Directions coming soon."
+          }
+         ]
+        }
+       ]
+      }
      ]
     }
    ],
-   "total": 11,
-   "note": null
+   "total_markers": 6,
+   "total": 21
   },
   "_meta": {
    "source_totals": {
-    "ambush": 3
+    "ambush": 3,
+    "corpse": 1
    },
    "unresolved": {},
-   "placements": 3
+   "placements": 4
   },
-  "intro": "Honey Beasts are giant mutated bees found across Appalachia. They drop Honeycomb (35% chance), which is why they share this page. During the Big Bloom public event they appear as Beezlebaby and Beezlebub."
- }
+  "intro": "Honey Beasts are giant mutated bees found across Appalachia. They drop Honeycomb, which is why they share this page. During the Big Bloom public event they appear as Beezlebaby and Beezlebub."
+ },
+ "interior_maps": [
+  {
+   "name": "Poseidon Energy Plant Expansion (Forest)",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/honeycomb/forest-poseidon-energy-plant-expansion-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ]
 }

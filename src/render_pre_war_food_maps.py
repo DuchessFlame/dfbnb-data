@@ -96,22 +96,25 @@ def food_points(regions, geo, R):
     return pts
 
 
-def render_food(name, key, root, regions, geo, spaces, boxes, R):
+def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=False):
     R._PAGE["slug"] = key          # per-page legend names (PAGE_TYPE_LABELS)
     pts = food_points(regions, geo, R)
     ext = [p for p in pts if p["space"] == R.APPALACHIA_SPACE]
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
     rows = R.cluster_by_marker(ext, to_px)
-    bg = map_style.BACKGROUND
+    bg = R.icon_background(to_px)   # map-marker icons, like every farming map
     tiles = []
+    if rows:                        # yellow "how many" numbers, no dots (24 Dec 2026)
+        tiles = R.render_qty_tiles(bg, rows, boxes, to_px, os.path.join(root, "03 Region Tiles"),
+                                   name, lambda r: f"{R._region_slug(r)}-spawn-map.jpg")
+    if tiles_only:
+        print(f"  {name:<36} {len(tiles)} region tiles")
+        return
     if rows:
-        _plain, numbered = R.render_exterior(
+        R.render_exterior(
             bg, rows, name,
             os.path.join(root, "01 Full Maps (4096)", f"{key}.jpg"),
             os.path.join(root, "02 Numbered Maps (4096)", f"{key}_numbered.jpg"))
-        tiles = R.render_region_tiles(numbered, rows, boxes, to_px,
-                                      os.path.join(root, "03 Region Tiles"), key,
-                                      name_fn=lambda r: f"{R._region_slug(r)}-spawn-map.jpg")
     ints = R.render_interiors(pts, spaces, os.path.join(root, "04 Interior Maps"), key, name)
     with open(os.path.join(root, f"{key}_exterior_coords.csv"), "w",
               newline="", encoding="utf-8") as fh:
@@ -150,7 +153,7 @@ def render_shared_chance(out_dir, geo, spaces, boxes, R):
     os.makedirs(out_dir, exist_ok=True)
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
     rows = R.cluster_by_marker(ext, to_px)
-    bg = map_style.BACKGROUND
+    bg = R.icon_background(to_px)   # map-marker icons, like every farming map
     _plain, numbered = R.render_exterior(
         bg, rows, "Pre-War Food — chance spawns",
         os.path.join(out_dir, f"{SLUG}_chance.jpg"),
@@ -167,6 +170,8 @@ def main():
     ap.add_argument("--budget-seconds", type=float, default=0,
                     help="stop (exit 3) after this long; run again to carry on")
     ap.add_argument("--only", help="one page slug, e.g. cram")
+    ap.add_argument("--tiles-only", action="store_true",
+                    help="redraw 03 Region Tiles and nothing else (use with --only)")
     ap.add_argument("--folders-only", action="store_true",
                     help="make every page's folders, draw nothing")
     args = ap.parse_args()
@@ -201,9 +206,9 @@ def main():
         if args.budget_seconds and time.time() - t0 > args.budget_seconds:
             print("time budget reached — run again with --skip-existing to carry on")
             sys.exit(3)
-        render_food(name, key, folder, regions, geo, spaces, boxes, R)
+        render_food(name, key, folder, regions, geo, spaces, boxes, R, args.tiles_only)
 
-    if not args.only:
+    if not args.only and not args.tiles_only:
         out_dir = os.path.join(args.out, CHANCE_FOLDER)
         chance = os.path.join(out_dir, f"{SLUG}_chance.jpg")
         if not (args.skip_existing and os.path.exists(chance)):
