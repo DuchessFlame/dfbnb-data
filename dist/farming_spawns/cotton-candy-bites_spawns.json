@@ -1633,47 +1633,6 @@
    "region": "Ash Heap",
    "locations": [
     {
-     "marker": "AVR Medical Center",
-     "count": 1,
-     "sources": {
-      "direct": 1
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "522CA0"
-     ],
-     "coords": [
-      1210.48608398438,
-      -125.601425170898
-     ],
-     "spawns": [
-      {
-       "label": "Cotton Candy Bites",
-       "ref": "522CA0",
-       "source_type": "direct",
-       "coords": [
-        1210.48608398438,
-        -125.601425170898
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "chance": 0.5
-      }
-     ],
-     "breakdown": [
-      {
-       "label": "Cotton Candy Bites",
-       "count": 1,
-       "rate_key": "",
-       "rate_display": "50%",
-       "note": ""
-      }
-     ]
-    },
-    {
      "marker": "Camden Park",
      "count": 3,
      "sources": {
@@ -1741,61 +1700,6 @@
        "note": ""
       }
      ]
-    },
-    {
-     "marker": "Charleston Landfill",
-     "count": 2,
-     "sources": {
-      "direct": 2
-     },
-     "image_top": "",
-     "directions": "",
-     "image_bottom": "",
-     "refs": [
-      "435794",
-      "435795"
-     ],
-     "coords": [
-      -131850.515625,
-      -54638.25
-     ],
-     "spawns": [
-      {
-       "label": "Cotton Candy Bites #1",
-       "ref": "435794",
-       "source_type": "direct",
-       "coords": [
-        -131850.515625,
-        -54638.25
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "chance": 0.5
-      },
-      {
-       "label": "Cotton Candy Bites #2",
-       "ref": "435795",
-       "source_type": "direct",
-       "coords": [
-        -131808.21875,
-        -54659.6171875
-       ],
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "chance": 0.5
-      }
-     ],
-     "breakdown": [
-      {
-       "label": "Cotton Candy Bites",
-       "count": 2,
-       "rate_key": "",
-       "rate_display": "50%",
-       "note": ""
-      }
-     ]
     }
    ]
   },
@@ -1858,6 +1762,47 @@
      ]
     },
     {
+     "marker": "AVR Medical Center",
+     "count": 1,
+     "sources": {
+      "direct": 1
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "522CA0"
+     ],
+     "coords": [
+      1210.48608398438,
+      -125.601425170898
+     ],
+     "spawns": [
+      {
+       "label": "Cotton Candy Bites",
+       "ref": "522CA0",
+       "source_type": "direct",
+       "coords": [
+        1210.48608398438,
+        -125.601425170898
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "chance": 0.5
+      }
+     ],
+     "breakdown": [
+      {
+       "label": "Cotton Candy Bites",
+       "count": 1,
+       "rate_key": "",
+       "rate_display": "50%",
+       "note": ""
+      }
+     ]
+    },
+    {
      "marker": "Bleeding Kate's Grindhouse",
      "count": 2,
      "sources": {
@@ -1895,6 +1840,61 @@
        "coords": [
         -60663.21484375,
         -74128.90625
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "chance": 0.5
+      }
+     ],
+     "breakdown": [
+      {
+       "label": "Cotton Candy Bites",
+       "count": 2,
+       "rate_key": "",
+       "rate_display": "50%",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "marker": "Charleston Landfill",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "435794",
+      "435795"
+     ],
+     "coords": [
+      -131850.515625,
+      -54638.25
+     ],
+     "spawns": [
+      {
+       "label": "Cotton Candy Bites #1",
+       "ref": "435794",
+       "source_type": "direct",
+       "coords": [
+        -131850.515625,
+        -54638.25
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": "",
+       "chance": 0.5
+      },
+      {
+       "label": "Cotton Candy Bites #2",
+       "ref": "435795",
+       "source_type": "direct",
+       "coords": [
+        -131808.21875,
+        -54659.6171875
        ],
        "image_top": "",
        "directions": "",
@@ -3154,18 +3154,6 @@
       ]
      },
      {
-      "name": "AVR Medical Center",
-      "placements": 6,
-      "refs": [
-       "522CBC",
-       "522CBF",
-       "526D96",
-       "631641",
-       "631642",
-       "631643"
-      ]
-     },
-     {
       "name": "Beckley",
       "placements": 4,
       "refs": [
@@ -3399,7 +3387,7 @@
       ]
      }
     ],
-    "placements": 100
+    "placements": 94
    },
    {
     "region": "Atlantic City",
@@ -4228,6 +4216,18 @@
        "45D356",
        "45D357",
        "45D35D"
+      ]
+     },
+     {
+      "name": "AVR Medical Center",
+      "placements": 6,
+      "refs": [
+       "522CBC",
+       "522CBF",
+       "526D96",
+       "631641",
+       "631642",
+       "631643"
       ]
      },
      {
@@ -5148,7 +5148,7 @@
       ]
      }
     ],
-    "placements": 424
+    "placements": 430
    },
    {
     "region": "Savage Divide",

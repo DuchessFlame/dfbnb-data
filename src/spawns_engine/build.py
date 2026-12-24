@@ -96,10 +96,9 @@ def load_existing(path):
 # Marker -> region, user-confirmed (Oct 2026, Sugar Bombs guide). The SubRegion
 # polygons / interior rules put these in the wrong region. Exterior markers and
 # interior display names both key here. Applied at the end of resolve_placements.
-MARKER_REGION_FORCE = {
-    "AVR Medical Center": "Ash Heap",
-    "Charleston Landfill": "Ash Heap",
-}
+# AVR Medical Center and Charleston Landfill were here as Ash Heap until 24 Dec 2026.
+# Duchess's rule now: the game files decide the region, and their LCTN records say Forest.
+MARKER_REGION_FORCE = {}
 
 
 def resolve_placements(src, geo, cur, cache, db_ok):

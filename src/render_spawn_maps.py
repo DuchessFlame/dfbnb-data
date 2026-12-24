@@ -1047,8 +1047,9 @@ def _qty_boxes(d, rows, font):
 def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
     """THE fixed-spawn region tiles (Duchess, 24 Dec 2026): no dots. Each spot shows HOW
     MANY spawn there, in yellow, on the spot itself, with the title box top-left:
-    "<Item>" / "# <Region> Fixed Spawns (N)". N counts this region's outdoor spawns;
-    numbers just over the border still show. The page's main kind of spawn is always
+    "<Item>" / "# <Region> Fixed Spawns (N)". N counts this region's outdoor spawns, and
+    only this region's numbers are drawn: a spot over the border goes on its own region's
+    tile (Duchess: the game files decide the region). The page's main kind of spawn is always
     yellow; any other kind on the same page (nest, loose pie ...) gets its own colour and
     its own box line."""
     os.makedirs(out_dir, exist_ok=True)
@@ -1103,14 +1104,10 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
         for _ in range(6):
             h = int((y1 - y0) * k)
             seen = []
-            for r in rows:
+            for r in mine:
                 r["tx"], r["ty"] = (r["px"] - x0) * k, (r["py"] - y0) * k
-                if -150 < r["tx"] < TILE_WIDTH + 150 and -150 < r["ty"] < h + 150:
-                    seen.append(r)
-            pos = _qty_boxes(probe, seen, font)
-            whole = [(r, p) for r, p in zip(seen, pos) if r["region"] == region or
-                     (p[0] - p[2] > 0 and p[0] + p[2] < TILE_WIDTH and p[1] - p[3] > 0 and p[1] + p[3] < h
-                      and not (p[0] - p[2] < 660 and p[1] + p[3] > h - 220))]   # not on the logo box
+                seen.append(r)
+            whole = list(zip(seen, _qty_boxes(probe, seen, font)))
             under = [p for _r, p in whole if p[0] - p[2] < m + lw + 10 and p[1] - p[3] < m + lh + 10]
             if not under or y0 <= 0:
                 break
