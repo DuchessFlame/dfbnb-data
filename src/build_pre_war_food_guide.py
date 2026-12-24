@@ -626,6 +626,34 @@ def interior_maps(page, slug, base, prev):
 
 
 # ── Fixed spawns, one food at a time ────────────────────────────────────────
+def spot_chance(sp, item, src, ctx):
+    """The chance this one spot has anything on it (rng76). The food itself placed in
+    the world is 1; a leveled list dedicated to the food keeps the list's own chance.
+    A spot can sit in two lists' references, so go by the dedicated one (`via`)."""
+    ref = src["direct_refrs"].get(sp["ref"].zfill(8)) or {}
+    edid = ctx["tables"]["parent_edid"]
+    lst = [L for L in sorted(src["lvli_closure"]) if ref.get("dedicated") and edid.get(L) == ref["via"]]
+    if not lst:                                # `via` is an EDID: the food's own = placed as is
+        return 1
+    p = ctx["rates"].appearance(lst[:1], set(item["form_ids"]))
+    if not p:
+        raise ValueError(f"{item['name']}: {ref['via']} works out at 0%, so the lookup is wrong")
+    return round(p, 6)
+
+
+def spot_breakdown(item, loc, src, ctx):
+    """One breakdown row per chance: "7x Cram (25% each)", "1x Cram (100% each)"."""
+    by = collections.Counter()
+    for sp in loc["spawns"]:
+        p = spot_chance(sp, item, src, ctx)
+        if p < 0.9999:
+            sp["chance"] = p
+        by[1 if p >= 0.9999 else p] += 1
+    return [{"label": item["name"], "count": n, "rate_key": "static" if p == 1 else "",
+             "rate_display": B._fmt_rate(p), "note": ""}
+            for p, n in sorted(by.items(), key=lambda kv: (-kv[1], -kv[0]))]
+
+
 def label_machine_spots(item, loc, machine, src, ctx):
     """Labels + breakdown for one marker on a page with machines. A loose spawn keeps
     its list's own chance (rng76), so a 50% spot never reads as 100%."""
@@ -641,12 +669,9 @@ def label_machine_spots(item, loc, machine, src, ctx):
         if not is_machine:
             key = "static"
             for sp in sps:
-                lst = [L for L in src["lvli_closure"]
-                       if any(rf[-6:].upper() == sp["ref"] and s == "REFR"
-                              for rf, _e, s in ctx["tables"]["lvli_refs"].get(L, ()))]
-                p = ctx["rates"].appearance(lst[:1], set(item["form_ids"])) if lst else 1
+                p = spot_chance(sp, item, src, ctx)
                 if p < 0.9999:
-                    sp["chance"], key = round(p, 6), "world_spawns"
+                    sp["chance"], key = p, "world_spawns"
         loc["breakdown"].append({"label": name, "count": len(sps), "rate_key": key, "note": ""})
 
 
@@ -683,8 +708,7 @@ def fixed_spawns(item, ctx, keep):
             n = len(loc["spawns"])
             for i, sp in enumerate(loc["spawns"], 1):
                 sp["label"] = f"{item['name']} #{i}" if n > 1 else item["name"]
-            loc["breakdown"] = [{"label": item["name"], "count": loc["count"],
-                                 "rate_key": "static", "note": ""}]
+            loc["breakdown"] = spot_breakdown(item, loc, src, ctx)
     if unresolved:
         print(f"    {item['name']}: {sum(unresolved.values())} unresolved placement(s)")
     return regions, placements

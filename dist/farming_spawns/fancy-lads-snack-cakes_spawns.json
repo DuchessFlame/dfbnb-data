@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "fancy-lads-snack-cakes",
@@ -732,13 +732,13 @@
        "rate_display": "0.3%"
       },
       {
-       "name": "Ash Pile",
+       "name": "Brotherhood Corpse",
        "rate": 0.0011904761904761901,
        "rate_display": "0.119%"
       },
       {
-       "name": "Brotherhood Corpse",
-       "rate": 0.0011904761904761901,
+       "name": "Ash Pile",
+       "rate": 0.0011904761904761862,
        "rate_display": "0.119%"
       },
       {
@@ -1797,9 +1797,9 @@
     {
      "list_id": "00893F6F",
      "edid": "HTO_crLLS_Rewards_Bespoke_Boss",
-     "name": "HTO cr LLS Rewards Bespoke Boss",
-     "type": "Event / Activity",
-     "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Boss reward pool per event/activity payout.",
+     "name": "Infestation (boss)",
+     "type": "Event",
+     "note": "Chance the item is in the Infestation (boss) reward pool per event/activity payout.",
      "rate_value": 0.000595,
      "rate_display": "0.0595%",
      "rate_lines": [
@@ -1809,9 +1809,9 @@
     {
      "list_id": "00893F72",
      "edid": "HTO_crLLS_Rewards_Bespoke_Mob",
-     "name": "HTO cr LLS Rewards Bespoke Mob",
-     "type": "Event / Activity",
-     "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Mob reward pool per event/activity payout.",
+     "name": "Infestation (regular enemies)",
+     "type": "Event",
+     "note": "Chance the item is in the Infestation (regular enemies) reward pool per event/activity payout.",
      "rate_value": 0.000595,
      "rate_display": "0.0595%",
      "rate_lines": [
@@ -2894,6 +2894,11 @@
        "rate_display": "0.6%"
       },
       {
+       "name": "Ash Pile",
+       "rate": 0.0020000000000000018,
+       "rate_display": "0.2%"
+      },
+      {
        "name": "Brotherhood Corpse",
        "rate": 0.0020000000000000018,
        "rate_display": "0.2%"
@@ -2966,11 +2971,6 @@
       {
        "name": "Soldier Corpse",
        "rate": 0.0020000000000000018,
-       "rate_display": "0.2%"
-      },
-      {
-       "name": "Ash Pile",
-       "rate": 0.002,
        "rate_display": "0.2%"
       },
       {
@@ -3378,9 +3378,9 @@
     {
      "list_id": "00893F6F",
      "edid": "HTO_crLLS_Rewards_Bespoke_Boss",
-     "name": "HTO cr LLS Rewards Bespoke Boss",
-     "type": "Event / Activity",
-     "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Boss reward pool per event/activity payout.",
+     "name": "Infestation (boss)",
+     "type": "Event",
+     "note": "Chance the item is in the Infestation (boss) reward pool per event/activity payout.",
      "rate_value": 0.001,
      "rate_display": "0.1%",
      "rate_lines": [
@@ -3390,9 +3390,9 @@
     {
      "list_id": "00893F72",
      "edid": "HTO_crLLS_Rewards_Bespoke_Mob",
-     "name": "HTO cr LLS Rewards Bespoke Mob",
-     "type": "Event / Activity",
-     "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Mob reward pool per event/activity payout.",
+     "name": "Infestation (regular enemies)",
+     "type": "Event",
+     "note": "Chance the item is in the Infestation (regular enemies) reward pool per event/activity payout.",
      "rate_value": 0.001,
      "rate_display": "0.1%",
      "rate_lines": [
@@ -3906,14 +3906,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -3950,14 +3952,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -3990,7 +3994,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -4002,14 +4007,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4042,7 +4049,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -4054,14 +4062,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4094,7 +4104,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -4106,14 +4117,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4145,14 +4158,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4184,14 +4199,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4223,14 +4240,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4265,7 +4284,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -4277,7 +4297,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #3",
@@ -4289,7 +4310,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #4",
@@ -4301,14 +4323,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 4,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4340,14 +4364,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4380,7 +4406,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -4392,14 +4419,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4431,14 +4460,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4470,14 +4501,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4509,14 +4542,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4548,14 +4583,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4587,14 +4624,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4626,14 +4665,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4673,6 +4714,7 @@
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
          "rate_key": "static",
+         "rate_display": "100%",
          "note": ""
         }
        ]
@@ -4704,14 +4746,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4744,7 +4788,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -4756,14 +4801,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4808,6 +4855,7 @@
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
          "rate_key": "static",
+         "rate_display": "100%",
          "note": ""
         }
        ]
@@ -4839,14 +4887,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4878,14 +4928,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4917,14 +4969,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -4961,14 +5015,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5000,14 +5056,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5039,14 +5097,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5078,14 +5138,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5117,14 +5179,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5156,14 +5220,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5196,7 +5262,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5208,14 +5275,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5248,7 +5317,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5260,14 +5330,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5299,14 +5371,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5339,7 +5413,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5351,14 +5426,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5390,14 +5467,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5432,7 +5511,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5444,7 +5524,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #3",
@@ -5456,7 +5537,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #4",
@@ -5468,14 +5550,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 4,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5507,14 +5591,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5546,14 +5632,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5585,14 +5673,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5624,14 +5714,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5664,7 +5756,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5676,14 +5769,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5719,7 +5814,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5731,7 +5827,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #3",
@@ -5743,7 +5840,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #4",
@@ -5755,7 +5853,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #5",
@@ -5767,14 +5866,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 5,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5806,14 +5907,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5846,7 +5949,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -5858,14 +5962,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5897,14 +6003,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5962,6 +6070,7 @@
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
          "rate_key": "static",
+         "rate_display": "100%",
          "note": ""
         }
        ]
@@ -5993,14 +6102,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6032,14 +6143,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6071,14 +6184,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6112,7 +6227,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -6130,8 +6246,16 @@
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
-         "count": 2,
+         "count": 1,
          "rate_key": "static",
+         "rate_display": "100%",
+         "note": ""
+        },
+        {
+         "label": "Fancy Lads Snack Cakes",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6169,7 +6293,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -6181,14 +6306,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6220,14 +6347,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6259,14 +6388,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6298,14 +6429,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6337,14 +6470,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6376,14 +6511,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6415,14 +6552,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6454,14 +6593,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6493,14 +6634,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6532,14 +6675,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6576,14 +6721,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6617,7 +6764,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -6629,7 +6777,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #3",
@@ -6641,14 +6790,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 3,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6680,14 +6831,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6719,14 +6872,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6758,14 +6913,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6800,7 +6957,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -6812,7 +6970,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #3",
@@ -6824,7 +6983,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #4",
@@ -6836,14 +6996,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 4,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6875,14 +7037,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6914,14 +7078,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6953,14 +7119,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -6998,7 +7166,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -7010,14 +7179,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7049,14 +7220,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7089,7 +7262,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -7101,14 +7275,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7140,14 +7316,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7179,14 +7357,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7219,7 +7399,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -7231,14 +7412,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7272,7 +7455,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -7284,7 +7468,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #3",
@@ -7296,14 +7481,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 3,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7340,14 +7527,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7379,14 +7568,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7418,14 +7609,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7458,7 +7651,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes #2",
@@ -7470,14 +7664,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7517,6 +7713,7 @@
          "label": "Fancy Lads Snack Cakes",
          "count": 1,
          "rate_key": "static",
+         "rate_display": "100%",
          "note": ""
         }
        ]
@@ -7527,7 +7724,8 @@
      "region": "The Pitt",
      "locations": []
     }
-   ]
+   ],
+   "internal_total": 31
   },
   {
    "name": "Fancy Lads Snack Cakes (no rads)",
@@ -7574,7 +7772,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes (no rads) #2",
@@ -7586,14 +7785,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 2,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7627,7 +7828,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes (no rads) #2",
@@ -7639,7 +7841,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes (no rads) #3",
@@ -7651,14 +7854,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 3,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7703,7 +7908,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes (no rads) #2",
@@ -7715,7 +7921,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes (no rads) #3",
@@ -7727,7 +7934,8 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         },
         {
          "label": "Fancy Lads Snack Cakes (no rads) #4",
@@ -7745,8 +7953,16 @@
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
-         "count": 4,
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        },
+        {
+         "label": "Fancy Lads Snack Cakes (no rads)",
+         "count": 1,
          "rate_key": "static",
+         "rate_display": "100%",
          "note": ""
         }
        ]
@@ -7778,14 +7994,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7822,14 +8040,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7874,14 +8094,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7913,14 +8135,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7952,14 +8176,16 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "",
+         "chance": 0.25
         }
        ],
        "breakdown": [
         {
          "label": "Fancy Lads Snack Cakes (no rads)",
          "count": 1,
-         "rate_key": "static",
+         "rate_key": "",
+         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -7974,7 +8200,8 @@
      "region": "The Pitt",
      "locations": []
     }
-   ]
+   ],
+   "internal_total": 9
   }
  ],
  "regions": [
