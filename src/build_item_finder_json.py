@@ -25,6 +25,7 @@ Inputs (dist/ + tsv/ of this repo):
   dist/plan_master.json, dist/no_plan_apparel.json, dist/titles_camp.json,
   dist/titles_player.json, dist/legendary_mods.json,
   dist/unique_weapons_armour/unique_weapons_armour.json, dist/bugged_plans.json,
+  dist/collectables_plushies.json  (cutContent: never-released plushies, left out),
   tsv/LVLI_Export_<newest>_LVLI_Entries.tsv  (reputation ranks on vendor stock)
 """
 import json, os, re, sys, zlib, glob, datetime
@@ -617,6 +618,19 @@ def add_shop_line(answer, line):
     lines.insert(at, line)
 
 
+def never_released_plushies(dist):
+    """compact() names of the plushies that never came out: the cutContent list in
+    dist/collectables_plushies.json (_CONFIRMED_CUT_PLUSHIES in
+    build_collectables_json.py is the one place to add or remove one). Their
+    entitlements are left out of the finder (Duchess, 24 Dec 2026)."""
+    try:
+        with open(os.path.join(dist, "collectables_plushies.json"), encoding="utf-8") as fh:
+            return {compact(x["name"]) for x in json.load(fh).get("cutContent") or [] if x.get("name")}
+    except (OSError, ValueError) as e:
+        print("[item finder] collectables_plushies.json not read:", e)
+        return set()
+
+
 def main():
     pm = json.load(open(os.path.join(DIST, "plan_master.json"), encoding="utf-8"))
     try:
@@ -711,9 +725,10 @@ def main():
         except Exception as e:
             print("[item finder] brewmaster_entitlements.json not read:", e)
             ents = []
+        never_out = never_released_plushies(DIST)
         for e in ents:
             name = str(e.get("name") or "").strip()
-            if not name:
+            if not name or compact(name) in never_out:
                 continue
             linked = plan_keys.get(e.get("linked") or "")
             if linked:

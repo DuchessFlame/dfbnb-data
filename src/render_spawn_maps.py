@@ -121,6 +121,9 @@ TYPE_LABELS = {
     "terminal": "Terminal",
     # Numbered-stop pages: a spawn inside a building, drawn at its door.
     "inside": "Inside (dot is the entrance)",
+    # Salt, Pepper, Sugar & Spices: what the spot gives (loc["spot_kinds"]).
+    "kind-any": "Any (Salt, Pepper, Sugar or Spices)",
+    "kind-salt": "Salt", "kind-pepper": "Pepper", "kind-sugar": "Sugar", "kind-spices": "Spices",
 }
 TYPE_COLOURS = {
     "direct": (255, 193, 7),            # amber
@@ -151,7 +154,12 @@ TYPE_COLOURS = {
     "corpse": (0, 209, 255),            # cyan, diamond shape
     "terminal": (255, 193, 7),          # amber, the fixed-spawn colour
     "inside": (0, 209, 255),            # cyan, diamond shape
+    # Duchess's own colours (Burning Springs draft): Any fluro blue, Salt yellow,
+    # Pepper pink, Sugar green, Spices dark blue.
+    "kind-any": (0, 229, 255), "kind-salt": (255, 214, 0), "kind-pepper": (255, 120, 190),
+    "kind-sugar": (76, 217, 100), "kind-spices": (48, 92, 255),
 }
+KIND_ORDER = ["kind-any", "kind-salt", "kind-pepper", "kind-sugar", "kind-spices"]
 
 # Shape per source type, so the key never leans on colour alone (colour-blind
 # readers, Duchess 31 Oct 2026). Anything unlisted is a circle.
@@ -163,6 +171,7 @@ TYPE_SHAPES = {
     "queen": "star",
     "corpse": "diamond",
     "inside": "diamond",
+    "kind-any": "star", "kind-pepper": "triangle", "kind-sugar": "diamond", "kind-spices": "square",
 }
 
 # Per-page legend names, where the general label reads wrong for that creature.
@@ -195,6 +204,10 @@ def type_label(stype):
 def type_colour(stype):
     page = PAGE_TYPE_COLOURS.get(_PAGE["slug"], {})
     return page.get(stype) or TYPE_COLOURS.get(stype, DOT_FILL)
+
+
+def type_page_title(slug):
+    return _PAGE.get("title") or slug.replace("-", " ").title()
 
 
 def type_shape(stype):
@@ -357,6 +370,45 @@ def draw_dot(d, px, py, fill=DOT_FILL, shape="circle"):
     else:
         d.ellipse([px - r, py - r, px + r, py + r],
                   fill=fill, outline=DOT_OUTLINE, width=DOT_OUTLINE_W)
+
+
+def draw_kinds(d, px, py, kinds):
+    """One dot for a place with several kinds: an equal slice of colour per kind."""
+    ks = [k for k in KIND_ORDER if kinds.get(k)]
+    r = DOT_D / 2.0 * 1.25
+    box = [px - r, py - r, px + r, py + r]
+    step = 360.0 / len(ks)
+    for i, k in enumerate(ks):
+        if len(ks) == 1:
+            d.ellipse(box, fill=type_colour(k))
+        else:
+            d.pieslice(box, -90 + i * step, -90 + (i + 1) * step, fill=type_colour(k),
+                       outline=DOT_OUTLINE, width=2)
+    d.ellipse(box, outline=DOT_OUTLINE, width=DOT_OUTLINE_W)
+
+
+def kinds_strip(img, title, rows):
+    """The colour key for sliced dots, as a strip ABOVE the map: five kinds in a box
+    hid the spots in the top-left corner. rows = [{"kinds": {kind: n}}]."""
+    w, h = img.size
+    u = w / 4096.0 if w >= 3000 else w / 3200.0
+    sh = int(230 * u)
+    out = Image.new("RGB", (w, h + sh), LEGEND_BG)
+    out.paste(img, (0, sh))
+    d = ImageDraw.Draw(out)
+    d.text((int(50 * u), int(22 * u)), title + " (external spawns)", font=_font(int(84 * u)), fill=(255, 255, 255))
+    f, x, r, cy = _font(int(62 * u)), 50 * u, 27 * u, 168 * u
+    for k in KIND_ORDER:
+        n = sum((q.get("kinds") or {}).get(k, 0) for q in rows)
+        if not n:
+            continue
+        d.ellipse([x, cy - r, x + 2 * r, cy + r], fill=type_colour(k), outline=(255, 255, 255),
+                  width=max(2, int(4 * u)))
+        x += 2 * r + 20 * u
+        text = f"{type_label(k)} ({n})"
+        d.text((x, cy), text, font=f, fill=(255, 255, 255), anchor="lm")
+        x += d.textlength(text, font=f) + 70 * u
+    return out
 
 
 def draw_outlined_text(d, xy, text, font, fill=(255, 255, 255), outline=(0, 0, 0), w=3):
@@ -555,6 +607,11 @@ def load_points(slug, source):
                     "label": sp.get("label", ""),
                     "source_type": sp.get("source_type") or _marker_type(loc),
                 })
+                k = (loc.get("spot_kinds") or {}).get(ref)
+                if k:
+                    pts[-1]["kind"] = "kind-" + k.lower()
+                    if space != APPALACHIA_SPACE:      # indoors every spot has its own dot
+                        pts[-1]["source_type"] = pts[-1]["kind"]
                 # Pages with numbered stops (farming_location_pages.py): the dot carries
                 # the page's own number, not the map's A-Z one.
                 if ref.upper() in stop_of:
@@ -640,8 +697,9 @@ def cluster_by_marker(pts, to_px):
     groups = OrderedDict()
     for p in pts:
         key = (p["region"], p["marker"] or "Unmarked", p.get("source_type", ""))
-        g = groups.setdefault(key, {"pts": [], "refs": []})
+        g = groups.setdefault(key, {"pts": [], "refs": [], "kinds": []})
         g["pts"].append((p["x"], p["y"]))
+        g["kinds"].append(p.get("kind"))
         g["refs"].append(p["ref"])
     rows = []
     for (region, marker, stype), g in groups.items():
@@ -657,6 +715,8 @@ def cluster_by_marker(pts, to_px):
             rows.append({"region": region, "marker": marker, "source_type": stype,
                          "count": len(idx), "x": cx, "y": cy, "px": px, "py": py,
                          "refs": [g["refs"][i] for i in idx]})
+            if any(g["kinds"]):
+                rows[-1]["kinds"] = {k: sum(g["kinds"][i] == k for i in idx) for k in KIND_ORDER}
     rows.sort(key=lambda r: (r["region"], r["marker"], r["source_type"]))
     for i, r in enumerate(rows, 1):
         r["n"] = i
@@ -844,25 +904,31 @@ def render_exterior(bg_path, rows, title, out_plain, out_numbered):
     plain = base.copy()
     d = ImageDraw.Draw(plain)
     for r in rows:
+        if r.get("kinds"):
+            draw_kinds(d, r["px"], r["py"], r["kinds"])
+            continue
         draw_dot(d, r["px"], r["py"], fill=type_colour(r.get("source_type", "")),
                  shape=type_shape(r.get("source_type", "")))
     dotted = plain.copy()                      # dots only, no legend (for tiles)
-    draw_legend(plain, title, legend_rows(rows))
+    kinds = any(r.get("kinds") for r in rows)
+    if not kinds:
+        draw_legend(plain, title, legend_rows(rows))
+    finish = (lambda im: kinds_strip(im, title, rows)) if kinds else (lambda im: im)
     os.makedirs(os.path.dirname(out_plain), exist_ok=True)
     # Watermarked on the way out — see src/map_watermark.py. Maps of ours were
     # being reposted uncredited, so nothing leaves this script unmarked.
-    map_watermark.apply(plain).save(out_plain, "JPEG", quality=88, optimize=True)
+    finish(map_watermark.apply(plain)).save(out_plain, "JPEG", quality=88, optimize=True)
 
     numbered = plain.copy()
     dn = ImageDraw.Draw(numbered)
     f = _font(56)
     # Numbered-stop pages keep each number tight against its own dot (the default gap
     # pushes every number out a full label width, so 53 read as the number of dot 37).
-    place_labels(dn, rows, f, gap=DOT_D * 0.75 if any("last" in r for r in rows) else None)
+    place_labels(dn, rows, f, gap=DOT_D * 0.75 if kinds or any("last" in r for r in rows) else None)
     for r in rows:
         draw_outlined_text(dn, r["label_xy"], str(r["n"]), f, w=3)
     os.makedirs(os.path.dirname(out_numbered), exist_ok=True)
-    map_watermark.apply(numbered).save(out_numbered, "JPEG", quality=88, optimize=True)
+    finish(map_watermark.apply(numbered)).save(out_numbered, "JPEG", quality=88, optimize=True)
     dt = ImageDraw.Draw(dotted)
     for r in rows:
         draw_outlined_text(dt, r["label_xy"], str(r["n"]), f, w=3)
@@ -916,6 +982,8 @@ def render_region_tiles(numbered_img, rows, boxes, to_px, out_dir, slug,
         path = os.path.join(out_dir, name_fn(region) if name_fn else f"{rslug}_{slug}.jpg")
         # A region tile is a crop of the full map, so it carries the mark too.
         crop = map_watermark.apply(crop, corner="bottom-left")
+        if any(r.get("kinds") for r in rrows):
+            crop = kinds_strip(crop, f"{type_page_title(slug)} - {region}", rrows)
         crop.save(path, "JPEG", quality=88, optimize=True)
 
         with open(os.path.join(out_dir, f"{rslug}_coords.csv"), "w",
@@ -1051,7 +1119,7 @@ def render_interiors(pts, spaces, out_dir, slug, item_name):
         for p in ipts:
             tally[p.get("source_type", "")] += 1
         draw_legend(img, f"{sp['name']}",
-                    [((type_label(t) if item_name.lower() in type_label(t).lower()
+                    [((type_label(t) if t.startswith("kind-") or item_name.lower() in type_label(t).lower()
                        else f"{item_name} — {type_label(t)}"), n, type_colour(t), type_shape(t))
                      for t, n in sorted(tally.items(), key=lambda kv: (-kv[1], kv[0]))])
 
@@ -1105,7 +1173,7 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
             else cluster_by_marker(ext, to_px))
 
     os.makedirs(out_root, exist_ok=True)
-    _PAGE["slug"] = slug
+    _PAGE["slug"], _PAGE["title"] = slug, name
     bg = map_style.BACKGROUND
     # The in-game map-marker icons go under the dots, like the event-swap and
     # route maps, so readers can find each spot by its icon (Duchess, Oct 2026).

@@ -1119,8 +1119,8 @@ def build_list_gates(lvli_entry_rows):
 
 
 def workshop_count_limits(tsv_root):
-    """{COBJ FormID: build limit}, from the *WorkshopCount* GLOBs. Streamed: the GLOB
-    export is thousands of columns wide."""
+    """{COBJ FormID: {"camp": n, "workshop": n}} from the *WorkshopCount* GLOBs, the
+    game's own build limits. Streamed: the GLOB export is thousands of columns wide."""
     path = _find_latest_tsv(tsv_root, "**/GLOB_Export_*.tsv") if tsv_root else None
     out = {}
     if not path: return out
@@ -1128,11 +1128,53 @@ def workshop_count_limits(tsv_root):
         for row in csv.reader(fh, delimiter="\t"):
             if len(row) < 5 or "workshopcount" not in row[1].lower() or starts_cut(row[1]): continue
             val = safe_float(row[2])
+            if val is None: continue
+            kind = "camp" if row[1].lower().endswith("_camp") else "workshop"
             for ref in row[4:]:
                 parts = ref.split(":")
-                if val is not None and len(parts) >= 3 and parts[2] == "COBJ":
-                    out[parts[0].upper()] = int(val)
+                if len(parts) >= 3 and parts[2] == "COBJ":
+                    out.setdefault(parts[0].upper(), {})[kind] = int(val)
     return out
+
+
+def build_recipe_index(cobj_rows, lvli_entry_rows):
+    """({object FormID: [COBJ FormIDs that build it]}, [collectron COBJ FormIDs]).
+    A recipe's CNAM is the object itself or a leveled list of it and its skins."""
+    kids = {}
+    for r in lvli_entry_rows:
+        ref = (r.get("LVLO_Reference") or "").split(":")[0].strip().upper()
+        if ref: kids.setdefault((r.get("LVLI_FormID") or "").strip().upper(), []).append(ref)
+    recipes, collectron = {}, []
+    for r in cobj_rows:
+        cnam, cobj = (r.get("CNAM_FormID") or "").strip().upper(), (r.get("COBJ_FormID") or "").strip().upper()
+        if not cnam or _NOT_A_BUILD_RECIPE.search((r.get("COBJ_EDID") or "").strip()): continue
+        if (r.get("CNAM_EDID") or "").strip() == COLLECTRON_RECIPE_CNAM_EDID: collectron.append(cobj)
+        todo, seen = [cnam], set()
+        while todo:
+            f = todo.pop()
+            if f in seen: continue
+            seen.add(f)
+            recipes.setdefault(f, []).append(cobj)
+            todo.extend(kids.get(f, ()))
+    return recipes, collectron
+
+
+def build_limit_lines(item, recipes, collectron_recipes, limits):
+    """The two "Build Limit" lines, read from the item's own recipe (Duchess, 24 Dec
+    2026: they were typed in as 1 and 0). No recipe, or cut = "—". A recipe with no
+    WorkshopCount GLOB has no limit in the game files."""
+    mine = collectron_recipes if item.get("isCollectron") else recipes.get((item.get("contFormId") or "").upper(), [])
+    if not mine or item.get("status") == "cut":
+        camp = work = "—"
+    else:
+        lim = next((limits[c] for c in mine if c in limits), None)
+        if lim is None:
+            camp = work = ("No set limit (needs a matching resource deposit)"
+                           if "Extractor" in (item.get("displayName") or "") else "No limit")
+        else:
+            # One GLOB on its own is the limit everywhere.
+            work = lim.get("workshop", lim.get("camp")); camp = lim.get("camp", work)
+    return "Build Limit per Camp: {}\nBuild Limit per Workshop: {}\n".format(camp, work)
 
 
 def _name_token(edid):
@@ -1571,7 +1613,7 @@ def build_station_item(reso_rows, cont_row, entm_row, cobj_row, book_row,
         "howToObtain": obtain,
         "obtainRoutes": obtain_routes,
         "buildInfo": "Build Limit per Camp: {}\nBuild Limit per Workshop: {}\nPower Required: {}\nFlamingo Units: {}".format(
-            1, 0,
+            "\u2014", "\u2014",   # real limits: build_limit_lines() in main()
             "Yes" if cont_props.get("powerRequired") else "No",
             cont_props.get("flamingoUnits") or "—",
         ),
@@ -1700,8 +1742,7 @@ def main():
         ", ".join(sorted(entm_fid_idx[g[1]].get("FULL") or g[1] for g in list_gates.values()
                          if g[1] in entm_fid_idx)) or "none"), file=sys.stderr)
     count_limits = workshop_count_limits(root)
-    recipe_by_list = {(r.get("CNAM_FormID") or "").strip().upper(): (r.get("COBJ_FormID") or "").strip().upper()
-                      for r in cobj_rows if not _NOT_A_BUILD_RECIPE.search((r.get("COBJ_EDID") or "").strip())}
+    recipes, collectron_recipes = build_recipe_index(cobj_rows, lvli_entry_rows)
     print("  {} groups, {} RESOs".format(len(station_groups), sum(len(v) for v in station_groups.values())), file=sys.stderr)
     col_items, res_items, ws_items, seen = [], [], [], set()
     for cont_key, grp in station_groups.items():
@@ -1776,10 +1817,6 @@ def main():
         item = build_station_item(grp, cont_row, entm_row, cobj_row, book_row,
             glob_index, glob_edid_index, entries_index, list_index, is_col, sf, prev_col if is_col else prev_res, today)
         if item is None: continue
-        limit = count_limits.get(recipe_by_list.get(gate[0], "")) if gated else None
-        if limit is not None:
-            item["buildInfo"] = re.sub(r"(Build Limit per (?:Camp|Workshop)): \d+",
-                                       r"\g<1>: {}".format(limit), item["buildInfo"])
         single = _ATOM_SHOP_SINGLE.get((item.get("entmFormId") or "").upper())
         if single and item["howToObtain"]["method"] == "atom":
             item["howToObtain"]["display"] = ATOM_SHOP_SINGLE_LINE
@@ -1821,6 +1858,9 @@ def main():
     # gold-vendor handling of any kind, so every collectron and resource
     # producer a gold vendor sells read "N/A" — which the page contract states
     # as "we checked, it isn't sold there".
+    for _it in col_items + res_items:
+        _it["buildInfo"] = (build_limit_lines(_it, recipes, collectron_recipes, count_limits)
+                            + (_it.get("buildInfo") or "").split("\n", 2)[-1])
     _gv = gold_vendor.index()
     for _label, _items in [("collectron", col_items),
                            ("resource producer", res_items)]:

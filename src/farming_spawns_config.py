@@ -1937,6 +1937,34 @@ SALT_PEPPER_SUGAR_SPICES = {
     # Per-item consumption expands + region-index Fixed Spawn (post-processed by
     # build_salt_pepper_spices_sugar_spawns_json.py after the used_for step).
     "multi_item": True,
+    # Laid out like Duchess's Wix guides (24 Dec 2026): what each spot gives, counted
+    # per page, per region and per location ("2x Any, 1x Salt"), then ONE map /
+    # directions / photo per location. Order is hers. Each kind = the game list placed
+    # there, plus the item itself where it is placed loose.
+    "spawn_kinds": [
+        {"label": "Any",    "list_id": "004E3399"},
+        {"label": "Salt",   "list_id": "004E339B", "formid": "00118613"},
+        {"label": "Pepper", "list_id": "004E339A", "formid": "00118617"},
+        {"label": "Sugar",  "list_id": "004E339D", "formid": "00118614"},
+        {"label": "Spices", "list_id": "004E339C", "formid": "0011863E"},
+    ],
+    "spawn_kinds_note": [
+        "There are two types of condiment spawns in Fallout 76.",
+        "One is a fixed spawn, for example, Pepper will always spawn at that location.",
+        "The other type of spawn is an \"Any spawn\". An \"Any\" spawn can be either "
+        "Salt, Pepper, Sugar, or Spices.",
+    ],
+    # Vendor chests and containers are not spawns: they stay in the Vendors and
+    # Containers expands only.
+    "fixed_only": True,
+    # Spots whose nearest map icon is not the place Duchess's guide sends you to.
+    "spot_places": {
+        "511710": ("Toxic Valley", "Smith Farm"),           # tent under the pylon, data: Pioneer Scout Lookout
+        "2BA2AE": ("The Mire", "Dolly Sods Wilderness"),    # data: Dolly Sods Campground
+    },
+    "maps_expand": True,
+    "map_ext": ".jpg",
+    "compact_dense": True,
     # One shape for every region-page family: {item}/location-guide/{region}/.
     # Matches Bobbleheads and Magazines on DF. The old flat form
     # (".../salt-pepper-spices-sugar-ash-heap/") is redirected, and the renderer

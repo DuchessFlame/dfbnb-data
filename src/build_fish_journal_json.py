@@ -115,16 +115,17 @@ TEMPLATE_OVERRIDES = {
 }
 
 DROP_NAMES = {"Peach Axolotl"}
+# {placeholders} in the blurbs are filled from the game data (cascade_blurbs).
 CASCADES = [
     ("season",  "Seasonal Fish",     "Rotates with the in-game season. Each is catchable only during its window before the next swaps in."),
     ("legend",  "Local Legend",      "Unique named bosses at fixed spots. Top of the cascade — first pick of the roll, with max fight and length."),
-    ("glow",    "Glowing",           "Irradiated variants, one per region. A rare shimmer that rolls just below the legends."),
-    ("axolotl", "Axolotl",           "Twelve colour morphs of the prize amphibian, one per calendar month. Only rolls on Improved or Superb bait."),
-    ("uncommon","Uncommon",          "Region signature fish, two per region. The middle of the cascade."),
-    ("common",  "Common",            "One sawgill per region — the reliable everyday catch that fills most casts."),
+    ("glow",    "Glowing",           "Irradiated variants, {glow_n} per region. A rare shimmer that rolls just below the legends."),
+    ("axolotl", "Axolotl",           "{months} colour morphs of the prize amphibian, one per calendar month. Only rolls on {axolotl_bait} bait."),
+    ("uncommon","Uncommon",          "Region signature fish, {uncommon_n} per region. The middle of the cascade."),
+    ("common",  "Common",            "{common_n} sawgill per region — the reliable everyday catch that fills most casts."),
     ("generic", "Generic",           "Plain fish found in any water. Bottom of the cascade, right before the junk."),
     ("junk",    "Junk",              "Old-world rubbish snagged off the bottom — not a fish. No fight, no fillet."),
-    ("gift",    "Waterlogged Gifts", "Weekend event drops. A 15% pre-cascade chance on each cast; open it for a reward bundle."),
+    ("gift",    "Waterlogged Gifts", "Weekend event drops. A {gift_pct}% pre-cascade chance on each cast; open it for a reward bundle."),
 ]
 REGION_KW = {"Forest": "The Forest", "AshHeap": "Ash Heap", "CranberryBog": "Cranberry Bog",
     "Mire": "The Mire", "ToxicValley": "Toxic Valley", "SavageDivide": "Savage Divide",
@@ -132,15 +133,12 @@ REGION_KW = {"Forest": "The Forest", "AshHeap": "Ash Heap", "CranberryBog": "Cra
 # LCP_Fishing_SeasonalFish_SeasonIndex value -> season (Spring = 1 ... Winter = 4).
 SEASON_BY_INDEX = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
 
-# Fish Bits yield by size (not in the export; the in-game scrap yield scales with size).
-FISHBITS_BY_SIZE = {"Small": 1, "Medium": 3, "Large": 5}
-
-# Axolotls fillet for a flat 25 Fish Bits regardless of their Small size class.
-# The COBJ that makes Fish Bits from a raw axolotl is in the export, but xEdit's
-# created-object count (NNAM) is not one of the exported columns, so the yield
-# cannot yet be read from the game files — it is pinned here. If a future COBJ
-# export adds the create count, source it from that recipe instead.
-AXOLOTL_FISHBITS = 25
+# A raw fish is turned into Fish Bits by its own recipe; how many it makes comes from that
+# recipe's CreatedCount (COBJ2 export). Seasonal fish make a filet instead: no Fish Bits.
+FISHBITS_EDID = "Fish_Fishbits"
+GIFT_ODDS_GLOB = "LTT_Odds_WaterLoggedGifts"
+# The game's bait tier -> the label this feed has always used (the pages map it back).
+BAIT_LABEL = {"Common": "Basic", "Improved": "Improved", "Superb": "Superior"}
 # GetRandomPercent <= this GLOB's value; read from the GLOB export.
 GOLD_AXOLOTL_GLOB = "Fishing_Odds_GoldAxolotl_CatchRate"
 
@@ -174,24 +172,8 @@ SCORE_REGION_KW = {
     "LocRegionBurningSprings":   "Burning Springs",
 }
 
-# Friendly names for GMRW reward items whose EDID has no FULL in the exports.
-REWARD_ITEM_NAMES = {
-    "LegendaryModule":     "Legendary Module",
-    "Treasury_Note":       "Treasury Note",
-    "Fishing_Bait_Common": "Common Bait",
-    "Fishing_Bait_Improved": "Improved Bait",
-    "Fishing_Bait_Superb": "Superb Bait",
-    "Caps001":             "Caps",
-}
-
-# Display names for crafting components whose EDID has no FULL anywhere in the exports.
-COMPONENT_NAMES = {
-    "c_Wood": "Wood", "Wood": "Wood", "CookingOil": "Cooking Oil",
-    "WaterBoiled": "Boiled Water", "WaterDirty": "Dirty Water", "WaterPurified": "Purified Water",
-    "DeathclawEgg": "Deathclaw Egg", "CarrotVegetable": "Carrot",
-    "Cooking_Razorgrain_Flour": "Razorgrain Flour", "RazorgrainFlour": "Razorgrain Flour",
-    "Salt": "Salt", "CookingFlavor_Salt": "Salt", "Sugar": "Sugar", "Flour": "Flour",
-}
+# The one reward with no usable name in the exports. Everything else uses the game's.
+REWARD_ITEM_NAMES = {"Caps001": "Caps"}
 
 SPECIAL = {"Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck"}
 
@@ -241,9 +223,9 @@ def all_formids(s):
 
 # ---------------------------------------------------------------- index builders
 
-def build_name_map(alch, misc, cobj):
+def build_name_map(alch, misc, cobj, cmpo=()):
     """edid -> display name, from every export that carries a FULL/display column."""
-    out = dict(COMPONENT_NAMES)
+    out = {}
     for r in alch:
         e, n = r.get("ALCH_EDID"), r.get("FULL")
         if e and n: out.setdefault(e, n)
@@ -254,6 +236,12 @@ def build_name_map(alch, misc, cobj):
     for r in cobj:
         e, n = r.get("CNAM_EDID"), r.get("CNAM_FULL")
         if e and n: out.setdefault(e, n)
+    for r in cmpo:
+        e, n = r.get("CMPO_EDID"), r.get("FULL")
+        if e and n: out.setdefault(e, n)
+    # "Bait - Improved" sorts well in the Pip-Boy but reads badly in a reward line.
+    for e, n in out.items():
+        if n.startswith("Bait - "): out[e] = n[7:] + " Bait"
     return out
 
 def prettify(edid, name_map):
@@ -368,13 +356,16 @@ def render_effect(mg_name, mag, dur, desc=""):
         out += " for " + (("%d min" % mins) if mins else ("%ds" % int(dur)))
     return out or None
 
-def build_cobj_index(cobj_rows):
+_CURVES = None          # thousands of small files: load once for live + PTS
+def build_cobj_index(cobj_rows, made=None):
     """Two lookups over recipes:
        by_output_edid : output meal EDID -> recipe dict
        by_component   : ingredient EDID  -> [recipe dicts that consume it]
     """
     recipes, by_output, by_component = [], {}, {}
-    curves = cobj_recipes.load_curve_tables(CURVE_DIR)
+    global _CURVES
+    if _CURVES is None: _CURVES = cobj_recipes.load_curve_tables(CURVE_DIR)
+    curves = _CURVES
     for r in cobj_rows:
         comps = []
         # FVPA is EDID:number:curve. With a curve, the number is only the
@@ -390,6 +381,7 @@ def build_cobj_index(cobj_rows):
             "req_fid": (r.get("GNAM_FormID") or "").upper(),
             "kw": r.get("FNAM_Keywords", "") or "",
             "comps": comps,
+            "makes": (made or {}).get((r.get("COBJ_FormID") or "").upper()),
         }
         recipes.append(rec)
         if rec["out_edid"]:
@@ -754,10 +746,57 @@ def image_for(name):
     rel = _image_index().get(name.lower()) or IMAGE_OVERRIDES.get(name)
     return "%s/%s.avif" % (IMG_BASE, rel) if rel else None
 
-def baits_for(cid):
-    if cid == "axolotl": return ["Improved", "Superior"]
-    if cid == "junk":    return ["Basic"]
-    return ["Basic", "Improved", "Superior"]
+def load_fish_baits(directory, pts=False):
+    """FISH FormID -> bait tiers that can land it, by walking every
+    Fishing_LLS_<Region>_<Weather>_<Bait>Baited list down to its fish. Gifts come from
+    their own list, which picks the tier by the bait selected."""
+    kids, tops, out = {}, [], {}
+    for r in fishing_lvli_rows(newest_lvli_entries(directory, pts)):
+        edid = r.get("LVLI_EDID") or ""
+        if edid.lower().startswith("zzz"): continue
+        # Only used when an axolotl roll hits outside that month's regions. It gives the
+        # region's uncommon fish (already counted); its Sawgill entry needs a spot with no
+        # region at all, so it would wrongly put Sawgills on Superb bait.
+        if edid == "Fishing_LLS_AxolotlFallback": continue
+        fid, ref = (r.get("LVLI_FormID") or "").upper(), (r.get("LVLO_Reference") or "").split(":")
+        if len(ref) < 3: continue
+        kids.setdefault(fid, []).append((ref[0].upper(), ref[-1].strip()))
+        m = re.search(r"_(?:No|Rain|Nuke)Weather_(Common|Improved|Superb)Baited$", edid)
+        if m and (fid, m.group(1)) not in tops: tops.append((fid, m.group(1)))
+        if edid == "Fishing_LL_LTT_WaterLoggedGifts":
+            conds = " ".join(v for k, v in r.items() if k and k.startswith("Cond") and isinstance(v, str))
+            m = re.search(r"Fishing_BaitList_(Common|Improved|Superb)", conds)
+            out.setdefault(ref[0].upper(), set()).add(m.group(1) if m else "Common")
+    for top, bait in tops:
+        todo, done = [top], set()
+        while todo:
+            cur = todo.pop()
+            if cur in done: continue
+            done.add(cur)
+            for f, sig in kids.get(cur, []):
+                if sig == "FISH": out.setdefault(f, set()).add(bait)
+                elif sig == "LVLI": todo.append(f)
+    return {f: [lab for b, lab in BAIT_LABEL.items() if b in v] for f, v in out.items()}
+
+NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+                "ten", "eleven", "twelve"]
+
+def cascade_blurbs(bucket, gift_pct):
+    """The section intros, with their counts, bait and odds taken from the data."""
+    def word(n): return NUMBER_WORDS[n] if 0 <= n < len(NUMBER_WORDS) else str(n)
+    def per_region(cid):
+        n = {}
+        for f in bucket[cid]:
+            if not f.get("season"): n[f["region"]] = n.get(f["region"], 0) + 1
+        lo, hi = (min(n.values()), max(n.values())) if n else (0, 0)
+        return word(lo) if lo == hi else "%s or %s" % (word(lo), word(hi))
+    names = {lab: b for b, lab in BAIT_LABEL.items()}
+    ax = [f for f in bucket["axolotl"] if not f.get("followsMonthlyAxolotl")]
+    v = {"months": word(len(ax)).capitalize(),
+         "axolotl_bait": " or ".join(names[b] for b in (ax[0]["bait"] if ax else [])),
+         "glow_n": per_region("glow"), "uncommon_n": per_region("uncommon"),
+         "common_n": per_region("common").capitalize(), "gift_pct": "%g" % (gift_pct or 0)}
+    return {cid: bl.format(**v) for cid, _lab, bl in CASCADES}
 
 # The four fishing weather states, from the CNDF Fishing_IsNatural*Weather conditions:
 # clear fallback + Rainy + Rad Storm (the Rad/Nuke conditions are the same rad-storm
@@ -775,6 +814,7 @@ def recipe_dict(rec, name_map, eff_map):
     return {
         "name": rec["out_name"] or prettify(out_edid, name_map),
         "station": rec["station"] or "",
+        "makes": rec.get("makes"),
         "effect": " · ".join(effs) if effs else "",
         "ingredients": ings,
     }
@@ -801,6 +841,13 @@ def resolve_recipes(raw_meal_edid, by_output, by_component, name_map, eff_map):
         for pr in by_component.get(fe, []):
             add(pr)
     return out
+
+def fish_bits(raw_meal_edid, by_component):
+    """How many Fish Bits this fish breaks down into, or None if it can't."""
+    for rec in by_component.get(raw_meal_edid or "", []):
+        if rec["out_edid"] == FISHBITS_EDID and rec.get("makes"):
+            return rec["makes"]
+    return None
 
 def resolve_challenges(cndf_ids, season, chal_list, by_output, name_map, reward_map=None):
     """Lifetime challenges whose condition references one of this fish's CNDF forms,
@@ -887,10 +934,23 @@ def newest_lvli_entries(directory, pts=False):
         if key > bestkey: bestkey, best = key, p
     return best
 
+_LVLI_CACHE = {}
+def fishing_lvli_rows(path):
+    """The rows of the Fishing_* leveled lists only, read once per file (lines that
+    don't mention fishing are skipped unparsed)."""
+    if not path or not os.path.exists(path): return []
+    if path not in _LVLI_CACHE:
+        with open(path, encoding="utf-8", errors="replace", newline="") as f:
+            head = f.readline()
+            keep = [ln for ln in f if "Fishing_" in ln]
+        _LVLI_CACHE[path] = [r for r in csv.DictReader([head] + keep, delimiter="\t")
+                             if "Fishing_" in (r.get("LVLI_EDID") or "")]
+    return _LVLI_CACHE[path]
+
 def parse_axolotl_rotation(path, list_edid="Fishing_LLS_FishCollection_Axolotls"):
     """month-number (1-12) -> {refFormId, regions[]} from a fishing axolotl LVLI."""
     out = {}
-    for r in read_rows(path):
+    for r in fishing_lvli_rows(path):
         if (r.get("LVLI_EDID") or "") != list_edid: continue
         ref = r.get("LVLO_Reference", "") or ""
         ref_fid = ref.split(":")[0].upper() if ref else ""
@@ -930,7 +990,7 @@ def load_catch_rules(directory, pts=False):
                     for k in k if k in SCORE_REGION_KW), None)
         loc[(r.get("LCTN_FormID") or "").upper()] = (r.get("LCTN_FULL") or "", reg)
     out = {}
-    for r in read_rows(newest_lvli_entries(directory, pts)):
+    for r in fishing_lvli_rows(newest_lvli_entries(directory, pts)):
         edid = r.get("LVLI_EDID") or ""
         if "FishCollection" not in edid or edid.lower().startswith("zzz"): continue
         fid = (r.get("LVLO_Reference") or "").split(":")[0].upper()
@@ -993,7 +1053,7 @@ def build(tsv_path, ctx, axolotl_map=None):
                 "region": eff_region,
                 "image": image_for(nm),
                 "value": (alch["value"] if alch else None),
-                "fishBits": (None if c in ("junk", "gift") else FISHBITS_BY_SIZE.get(size_of(r))),
+                "fishBits": fish_bits(raw_meal_edid, ctx["cobj_comp"]),
                 "legendary": is_legendary(r),
                 "splash": splash_of(r),
                 "stats": stats_of(r),
@@ -1001,7 +1061,7 @@ def build(tsv_path, ctx, axolotl_map=None):
                 "recipes": recipes,
                 "challenges": challenges,
                 "weather": list(WEATHER),
-                "bait": baits_for(c),
+                "bait": list(ctx["baits"].get((r.get("FormID") or "").upper(), [])),
             }
             if season: o["season"] = season
             # Multi-region fish (e.g. seasonal uncommons) list every region they can be
@@ -1019,21 +1079,14 @@ def build(tsv_path, ctx, axolotl_map=None):
                     o["month"] = "Every month"
                     o["followsMonthlyAxolotl"] = True
                     o["catchChancePercent"] = ctx["gold_chance"]
-                # Fixed 25 Fish Bits on fillet (not in the export; see AXOLOTL_FISHBITS).
-                o["fishBits"] = AXOLOTL_FISHBITS
             if c == "junk":
                 # Junk isn't a fish — it doesn't fillet. Instead it scraps into
                 # crafting components (MISC.MCQP × CMPO.CVPA join), shown as the
                 # "Yields" row on the fish-types guide, e.g. "3x Leather, 1x Cloth".
                 o["scrapYield"] = ctx["scrap"].get(nm)
             if c == "gift":
-                # Waterlogged Gifts are a limited-time event catch (Festive_WaterLoggedHolidayGift,
-                # gated by GLOB LTT_WaterLoggedGifts_Toggle) -- NOT year-round. The gift tier is
-                # bait-locked in the LVLI Fishing_LL_LTT_WaterLoggedGifts (FirstMatch on bait):
-                #   Tier_01 Small = Basic, Tier_02 Waterlogged = Improved, Tier_03 Large = Superb.
+                # Limited-time event catch (GLOB LTT_WaterLoggedGifts_Toggle), not year-round.
                 o["event"] = "Waterlogged Gifts event"
-                tier = (o.get("edid") or "")[-2:]
-                o["bait"] = {"01": ["Basic"], "02": ["Improved"], "03": ["Superior"]}.get(tier, o["bait"])
             ov = TEMPLATE_OVERRIDES.get(nm)
             if rule.get("hole"): o["hole"] = rule["hole"]
             if rule.get("hole") and season:
@@ -1052,12 +1105,13 @@ def build(tsv_path, ctx, axolotl_map=None):
             m2 = rec("season")
             if m2: bucket["season"].append(m2)
 
+    blurbs = cascade_blurbs(bucket, ctx["gift_pct"])
     return {
         "generated": datetime.datetime.utcnow().isoformat() + "Z",
         "source": os.path.basename(tsv_path),
         "seasonRule": {"rolloverDates": load_rollovers()},
-        "cascades": [{"id": cid, "label": lab, "blurb": bl, "fish": bucket[cid]}
-                     for cid, lab, bl in CASCADES],
+        "cascades": [{"id": cid, "label": lab, "blurb": blurbs[cid], "fish": bucket[cid]}
+                     for cid, lab, _bl in CASCADES],
     }
 
 def make_ctx(directory, pts=False):
@@ -1074,13 +1128,19 @@ def make_ctx(directory, pts=False):
     cobj = read_rows(newest(directory, "COBJ_Export_", pts))
     chal = read_rows(newest(directory, "CHAL_Export_", pts))
     gmrw = read_rows(newest(directory, "GMRW_Export_", pts))
-    names = build_name_map(alch_main, misc, cobj)
-    recipes, cobj_out, cobj_comp = build_cobj_index(cobj)
+    names = build_name_map(alch_main, misc, cobj, cmpo)
+    cobj2 = read_rows(tsv_source.newest("COBJ2_Export_*.tsv", channel="pts" if pts else "live", required=False))
+    made = {(r.get("COBJ_FormID") or "").upper(): _intval(r.get("CreatedCount")) for r in cobj2}
+    if not any(made.values()):
+        print("WARNING: newest COBJ2 export has no CreatedCount - Fish Bits left blank (re-run the COBJ export)")
+    recipes, cobj_out, cobj_comp = build_cobj_index(cobj, made)
     return {
         "alch": build_alch_index(alch_main),
         "effects": build_alch_effects(read_rows(eff_path), glob_map,
                                       load_mgef_descriptions("pts" if pts else "live")),
         "rules": load_catch_rules(directory, pts),
+        "baits": load_fish_baits(directory, pts),
+        "gift_pct": glob_map.get(GIFT_ODDS_GLOB),
         "gold_chance": int(glob_map.get(GOLD_AXOLOTL_GLOB) or 0),
         "names": names,
         "cobj_out": cobj_out,
@@ -1112,7 +1172,7 @@ def main():
         pts_ctx = make_ctx(pts_dir, pts=True)
         # PTS context may be sparse; fall back to live indices where empty.
         for k in ("alch", "effects", "names", "cobj_out", "cobj_comp", "chal",
-                  "rewards", "score_ch", "rules", "gold_chance"):
+                  "rewards", "score_ch", "rules", "gold_chance", "baits", "gift_pct"):
             if not pts_ctx.get(k): pts_ctx[k] = live_ctx[k]
         # PTS axolotl rotation from the PTS LVLI export; fall back to live if absent.
         pts_axo = load_axolotl_rotation(pts_dir, pts=True) or live_axo

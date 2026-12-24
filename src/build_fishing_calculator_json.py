@@ -26,6 +26,7 @@ import sys
 import glob as globmod
 from datetime import datetime, timezone
 import tsv_source          # one resolver for every export selection
+import build_fish_journal_json as journal   # shared season / spot / region / rotation readers
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 TSV_DIR = os.path.join(SCRIPT_DIR, "..", "tsv")
@@ -161,14 +162,6 @@ SIZE_MAP = {
     "_Large_": "Large",
 }
 
-# ── Axolotl monthly rotation ────────────────────────────────────────────────
-AXOLOTL_MONTHS = {
-    "01": "Charcoal",   "02": "Pink",      "03": "Clay",
-    "04": "Dotted",     "05": "Purple",    "06": "Banded",
-    "07": "Scaled",     "08": "Striped",   "09": "Shadow",
-    "10": "Spotted",    "11": "Speckled",  "12": "Stone",
-}
-
 # LVLI keyword -> friendly region name (used to parse axolotl conditions)
 LOC_KEYWORD_MAP = {
     "LocRegionBurningSprings":   "Burning Springs",
@@ -181,38 +174,41 @@ LOC_KEYWORD_MAP = {
     "LocRegionToxicValley":      "Toxic Valley",
 }
 
-# ── Local Legend locations ───────────────────────────────────────────────────
-LEGEND_LOCATIONS = {
-    "MawBegotten": "Big Maw",
-    "WavyWillard": "Wavy Willard's Water Park",
-    "OrganGrinder": "Organ Cave",
-    "Deathjaw": "Hocking Hill",
-    "SummerGlassGhost": "Glassed Cavern",
-    "SludgeEye": "The Sludge Works",
-}
+# Seasons, Local Legend spots, seasonal fish regions and the axolotl months are all read
+# from the leveled-list conditions (journal.load_catch_rules / load_axolotl_rotation), so a
+# new seasonal fish or legend appears here by itself.
+def _region(name):
+    """The calculator says Forest / Mire where the journal says The Forest / The Mire."""
+    return re.sub(r"^The ", "", name or "")
 
-# ── Seasonal fish: season index -> season name ───────────────────────────────
-SEASON_INDEX = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
 
-# Seasonal fish -> which regions they appear in (from LVLI entries data)
-SEASONAL_FISH_REGIONS = {
-    "Orange Overseer":  {"season": "Spring", "seasonIndex": 1,
-                         "regions": ["Savage Divide", "Skyline Valley", "Toxic Valley"]},
-    "Fernskipper":      {"season": "Summer", "seasonIndex": 2,
-                         "regions": ["Cranberry Bog", "Mire", "Skyline Valley"]},
-    "Fester Koi":       {"season": "Fall",   "seasonIndex": 3,
-                         "regions": ["Ash Heap", "Toxic Valley", "Burning Springs"]},
-    "Bog Sucker":       {"season": "Winter", "seasonIndex": 4,
-                         "regions": ["Forest", "Ash Heap", "Savage Divide"]},
-    "Glass Ghost":      {"season": "Summer", "seasonIndex": 2,
-                         "regions": ["Cranberry Bog"],
-                         "isLocalLegend": True,
-                         "location": "Glassed Cavern"},
-    "Sludge Eye":       {"season": "Fall",   "seasonIndex": 3,
-                         "regions": ["Ash Heap"],
-                         "isLocalLegend": True,
-                         "location": "The Sludge Works"},
-}
+def load_seasonal_fish(fish_file, rules):
+    """{name: {season, seasonIndex, regions, isLocalLegend, location}} in season order."""
+    index = {v: k for k, v in journal.SEASON_BY_INDEX.items()}
+    found = []
+    for r in journal.read_rows(fish_file):
+        rule = rules.get((r.get("FormID") or "").upper(), {})
+        if not rule.get("season") or r.get("EDID", "").startswith("zzz"):
+            continue
+        rec = {"season": rule["season"], "seasonIndex": index[rule["season"]]}
+        if rule.get("hole"):
+            rec.update(regions=[_region(rule.get("region") or journal.region_of(r))],
+                       isLocalLegend=True, location=rule["hole"])
+        else:
+            rec["regions"] = [_region(x) for x in journal.regions_of(r)]
+        found.append((bool(rule.get("hole")), rec["seasonIndex"], journal.disp(r), rec))
+    found.sort(key=lambda t: t[:3])
+    return {name: rec for _l, _i, name, rec in found}
+
+
+def load_axolotl_months(fish_file):
+    """{"01": "Charcoal", ...} from the monthly list plus each fish's own name."""
+    names = {(r.get("FormID") or "").upper(): journal.disp(r) for r in journal.read_rows(fish_file)}
+    out = {}
+    for fid, rec in journal.load_axolotl_rotation(TSV_DIR).items():
+        out["%02d" % (journal.MONTH_NAMES.index(rec["month"]) + 1)] = \
+            re.sub(r" Axolotl$", "", names.get(fid, "?"))
+    return dict(sorted(out.items()))
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -462,10 +458,6 @@ def parse_fish_edid(edid):
         is_seasonal = True
         if "LocalLegend" in edid:
             fish_type = "Local Legend"
-            for loc_key, loc_name in LEGEND_LOCATIONS.items():
-                if loc_key in edid:
-                    legend_location = loc_name
-                    break
         else:
             fish_type = "Seasonal"
 
@@ -500,10 +492,6 @@ def parse_fish_edid(edid):
             size = "Common"
     elif "LocalLegend" in edid:
         fish_type = "Local Legend"
-        for loc_key, loc_name in LEGEND_LOCATIONS.items():
-            if loc_key in edid:
-                legend_location = loc_name
-                break
     elif "Glowing" in edid:
         fish_type = "Glowing Fish"
         is_glowing = True
@@ -645,13 +633,19 @@ def main():
         fish_rows = read_tsv(fish_file)
         glob_rows = read_tsv(glob_file)
 
+        rules = journal.load_catch_rules(TSV_DIR)
+        seasonal_fish = load_seasonal_fish(fish_file, rules)
+        axolotl_months = load_axolotl_months(fish_file)
+        if not rules or not seasonal_fish or len(axolotl_months) != 12:
+            sys.exit("[fishing] could not read seasons / spots / axolotl months from the LVLI export")
+
         # Extract axolotl month-to-region mapping from LVLI data
         axolotl_month_regions = parse_axolotl_regions(lvli_entries_file)
         if axolotl_month_regions:
             print(f"[fishing] Axolotl regions extracted from LVLI: "
                   f"{len(axolotl_month_regions)} months")
             for m in sorted(axolotl_month_regions):
-                print(f"  Month {m} ({AXOLOTL_MONTHS.get(m, '?')}): "
+                print(f"  Month {m} ({axolotl_months.get(m, '?')}): "
                       f"{', '.join(axolotl_month_regions[m])}")
         else:
             print("[fishing] Warning: no axolotl regions found in LVLI",
@@ -711,13 +705,18 @@ def main():
             if parsed["axolotlMonth"]:
                 entry["month"] = parsed["axolotlMonth"]
                 mn = parsed["axolotlMonth"]
-                if mn in AXOLOTL_MONTHS:
-                    entry["monthVariant"] = AXOLOTL_MONTHS[mn]
+                if mn in axolotl_months:
+                    entry["monthVariant"] = axolotl_months[mn]
                 if mn in axolotl_month_regions:
                     entry["monthRegions"] = axolotl_month_regions[mn]
 
-            if parsed.get("isSeasonal") and name in SEASONAL_FISH_REGIONS:
-                sf = SEASONAL_FISH_REGIONS[name]
+            rule = rules.get(form_id.upper(), {})
+            if entry["type"] == "Local Legend" and rule.get("hole"):
+                entry["legendLocation"] = rule["hole"]
+                entry["legendRegion"] = rule.get("region")
+
+            if parsed.get("isSeasonal") and name in seasonal_fish:
+                sf = seasonal_fish[name]
                 entry["season"] = sf["season"]
                 entry["seasonIndex"] = sf["seasonIndex"]
                 entry["seasonRegions"] = sf["regions"]
@@ -863,16 +862,16 @@ def main():
 
         # Build axolotl rotation
         axolotl_rotation = []
-        for month_num in sorted(AXOLOTL_MONTHS.keys()):
+        for month_num in sorted(axolotl_months):
             axolotl_rotation.append({
                 "month": int(month_num),
-                "variant": AXOLOTL_MONTHS[month_num],
+                "variant": axolotl_months[month_num],
                 "regions": axolotl_month_regions.get(month_num, []),
             })
 
         # Build seasonal fish data
         seasonal_fish_list = []
-        for name, sf in SEASONAL_FISH_REGIONS.items():
+        for name, sf in seasonal_fish.items():
             seasonal_fish_list.append({
                 "name": name,
                 "season": sf["season"],

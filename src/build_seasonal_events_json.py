@@ -1302,7 +1302,9 @@ def _build_atom_shop_only_masks():
         name = (m.get("name") or "").strip()
         if not name:
             continue
-        img = build_image_url(ATOM_SHOP_IMAGE_DIR, name)
+        # "image" = the storefront picture already hosted for the Atom Shop
+        # request pages (reused, never uploaded twice).
+        img = m.get("image") or build_image_url(ATOM_SHOP_IMAGE_DIR, name)
         out.append({
             "name":     name,
             "formId":   (m.get("formId") or "").upper(),
@@ -2346,6 +2348,56 @@ def _find_ltt_both_ways(lvli):
                 if r and r[1] is not None:
                     seen[(r[0], ref)].add(r[1])
     return {tog for (tog, _ref), sides in seen.items() if len(sides) == 2}
+
+
+def _cut_switched_off_entries(lvli, globs):
+    """Drop the leveled-list entries whose Bethesda switch is not in its set state.
+
+    Fasnacht's mask list (005A648F) holds the rare list twice: entry 0 while
+    LTT_IncreasedFasnachtGlowingMaskDrop is ON (50%), entry 1 while it is OFF (5%).
+    Only one is ever live. rng76 resolves each world-state branch as its own best
+    case, so resolve_deep added the two (55%) and gave the uncommon and common
+    lists the full range as well: a pick-one list that totalled 155%. The switch's
+    own GLOB value says which branch is live, so the other one is cut here, before
+    rng76 sees the list. Nothing in rng76's maths changes.
+
+    Only lists that gate the SAME reference both ways on one LTT switch are
+    touched (see _find_ltt_both_ways). Returns [(list, entry index, switch)]."""
+    cut = []
+    for list_id, entries in list(lvli.entries_by_list.items()):
+        sides = defaultdict(set)
+        parsed = []
+        for e in entries:
+            ref = str(e.get("LVLO_Reference") or "").split(":")[0].upper()
+            hit = None
+            for k, v in e.items():
+                if not str(k).startswith("Cond") or k == "CondCount" or not v:
+                    continue
+                r = _ltt_parse(v)
+                if r and r[1] is not None:
+                    fid = re.search(r"\[GLOB:([0-9A-Fa-f]{8})\]", v).group(1).upper()
+                    hit = (r[0], ref, r[1], fid, k)
+                    sides[(r[0], ref)].add(r[1])
+            parsed.append((e, hit))
+        both = {k for k, v in sides.items() if len(v) == 2}
+        if not both:
+            continue
+        keep = []
+        for e, hit in parsed:
+            if hit and (hit[0], hit[1]) in both:
+                val = globs.value(hit[3])
+                if val is not None and (val != 0) != hit[2]:
+                    cut.append((list_id, str(e.get("EntryIndex")), hit[0]))
+                    continue
+                if val is not None:
+                    # The live side: its switch check is settled, so it is an ordinary
+                    # entry again. Left on, rng76 reads it as a separate world state and
+                    # still hands the lists below it the full range (105% in total).
+                    e = dict(e)
+                    e[hit[4]] = ""
+            keep.append(e)
+        lvli.entries_by_list[list_id] = keep
+    return cut
 
 
 def _ltt_toggle_text(s):
@@ -5089,6 +5141,8 @@ def main():
     _LTT_BOTH_WAYS.update(_find_ltt_both_ways(data.lvli))
     print("[build_seasonal_events] LTT switches gating a list both ways: {}".format(
         sorted(_LTT_BOTH_WAYS) or "none"))
+    for _l, _i, _t in _cut_switched_off_entries(data.lvli, data.globs):
+        print("[build_seasonal_events] cut entry {} of {}: {} is in its other state".format(_i, _l, _t))
 
     gmrw_path = newest(str(_REPO_ROOT / "tsv" / "GMRW_Export_*.tsv"))
     gmrw_rows = read_tsv(gmrw_path)

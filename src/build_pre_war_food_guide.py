@@ -109,6 +109,7 @@ from farming_spawns_config import ALL_SETS, ALL_REGIONS
 from spawns_engine import sources as esources
 from spawns_engine import build as ebuild
 from spawns_engine import route_order
+from spawns_engine import internal
 from spawns_engine.classify import make_farming_classify
 
 csv.field_size_limit(10 ** 9)
@@ -128,6 +129,10 @@ MANIFEST = "pre_war_food_pages.json"
 # Fallback only — used if the CHAL export carries no "Pre-war Food" keyword test.
 FALLBACK_KEYWORD = "MealTypePackaged"
 FIXED_TYPES = ("direct", "static", "machine")
+# Pages whose maps (interior ones included) are all in the Maps root expand. Add a page
+# once its maps have been redrawn and uploaded.
+MAPS_EXPAND_PAGES = {"blamco-brand-mac-and-cheese"}
+
 # Machine pages only: interiors whose own name would not tell a reader where to go.
 # (Other foods keep the old names, their saved photos are filed under them.)
 MARKER_RENAMES = {
@@ -1035,6 +1040,7 @@ def build(ctx, state_path=None, budget=None, only=None):
                     doc[k] = v
             doc["regions"] = regions
             doc["total"] = n
+            internal.stamp(doc, regions, ctx["cache"])
             add_machines(doc, it, regions, ctx)
         else:
             doc["blurb"] = _covers_blurb(name, foods)
@@ -1055,6 +1061,7 @@ def build(ctx, state_path=None, budget=None, only=None):
                         ("name", it["name"]), ("key", it["key"]), ("form_ids", it["form_ids"]),
                         ("total", n), ("map_base", fbase),
                         ("full_map", base + slug + ".jpg"), ("regions", regions)]))
+                    internal.stamp(fixed[-1], regions, ctx["cache"])
             doc["items"] = [collections.OrderedDict(
                 [("name", it["name"]), ("form_ids", it["form_ids"])]) for it in foods]
             doc["sub_items"] = subs
@@ -1069,7 +1076,8 @@ def build(ctx, state_path=None, budget=None, only=None):
         doc["own_map_renderer"] = "render_pre_war_food_maps.py"
         doc["chance_spawns"] = chance_spawns(foods, mixed)
         path = os.path.join(out_dir, f"{slug}_spawns.json")
-        if doc.get("fixed_counts"):            # machine pages use the Maps root expand
+        # Machine pages, and the pages named in MAPS_EXPAND_PAGES, use the Maps root expand
+        if doc.get("fixed_counts") or slug in MAPS_EXPAND_PAGES:
             doc["maps_expand"] = True
             try:
                 prev_ints = json.load(open(path, encoding="utf-8")).get("interior_maps")
@@ -1079,11 +1087,16 @@ def build(ctx, state_path=None, budget=None, only=None):
             # An indoor spot shows its interior map in the Map location slot (as the
             # NPC spawn pages do). A photo Duchess has added there always wins.
             ints = {m["name"]: m["url"] for m in doc["interior_maps"]}
-            for reg in doc["regions"]:
+            for reg in doc["regions"] + [r for f in doc.get("fixed_items") or []
+                                         for r in f["regions"]]:
                 for loc in reg["locations"]:
+                    # An outdoor spot can share its interior's name (Highway Town).
+                    if internal.internal_total([{"locations": [loc]}], ctx["cache"]) == 0:
+                        continue
                     top = loc.get("image_top") or ""
                     if not top or top.endswith("-cell-map.jpg"):
-                        loc["image_top"] = ints.get(loc["marker"], "")
+                        loc["image_top"] = ints.get(
+                            MARKER_RENAMES.get(loc["marker"], loc["marker"]), "")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)
         manifest.append(collections.OrderedDict([

@@ -1810,11 +1810,19 @@ COBJ_LEARN = ["Learned when picked up or by script", "Learned by scrapping", "Le
               "Known by default or when conditions are met", "Learned from plan", "Learned from challenge"]
 
 
+def cobj_created_count(r):
+    """How many items one craft makes: the uint16 at offset 4 of COBJ DNAM (the
+    two bytes after it are junk on some records). (Fish Bits from a
+    Local Legend = 25, Winter Fish Steak from a Fastenfisch = 10). "" when absent."""
+    v = r.first("DNAM")
+    return str(struct.unpack_from("<H", v, 4)[0]) if v and len(v) >= 6 else ""
+
+
 def exp_cobj(esm):
     """ExportCOBJToTSV.pas - recipes (main file: created object, workbench keyword,
     recipe book, FNAM keywords, FVPA Component:Count:CurveTable, Referenced By flat +
     padded) and COBJ2 (learn method, learn chance, conditions, first quest a
-    condition points at). COBJ2 is a sibling prefix so COBJ_Export_* globs skip it."""
+    condition points at, how many the recipe makes). COBJ2 is a sibling prefix so COBJ_Export_* globs skip it."""
     import esm_refs
 
     def link3(sub):
@@ -1826,7 +1834,7 @@ def exp_cobj(esm):
 
     rows, cond = [], ["\t".join(["COBJ_FormID", "COBJ_EDID", "CNAM_FormID", "CNAM_EDID", "LRNM_LearnMethod",
                                  "LRNC_LearnChance", "CondCount", "Conditions", "Quest_FormID", "Quest_EDID",
-                                 "Quest_FULL"])]
+                                 "Quest_FULL", "CreatedCount"])]
     for r in R.xedit_order(esm, "COBJ"):
         fid, ed = "%08X" % r.fid, _ccell(r.edid)
         cn = link3("CNAM")
@@ -1866,7 +1874,8 @@ def exp_cobj(esm):
                         quest = q
                         break
         qc = ["%08X" % quest, esm.edid_of(quest), _ccell(esm.full_of(quest))] if quest else ["", "", ""]
-        cond.append("\t".join([fid, ed, cn[0], cn[1], lrnm, lrnc, str(len(conds)), " ; ".join(conds)] + qc))
+        cond.append("\t".join([fid, ed, cn[0], cn[1], lrnm, lrnc, str(len(conds)), " ; ".join(conds)] + qc
+                              + [cobj_created_count(r)]))
     mr = max((len(x) for _b, x in rows), default=0)
     out = ["\t".join(["COBJ_FormID", "COBJ_EDID", "CNAM_FormID", "CNAM_EDID", "CNAM_FULL", "BNAM_FormID",
                       "BNAM_EDID", "BNAM_FULL", "GNAM_FormID", "GNAM_EDID", "GNAM_FULL", "FNAM_Keywords", "FVPA",

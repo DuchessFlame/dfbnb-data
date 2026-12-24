@@ -156,6 +156,60 @@ WHERE = {
 WHERE_SLASHER_SECTION = "from a Slasher-masked Spooky Scorched while the Slasher season is running"
 
 
+# The year each reward first joined its event (tools/build_seasonal_reward_years.py,
+# read from the archived Steam builds). Drives the year pill and the NEW pill on the
+# seasonal pages. A reward not in the table keeps the tracker's year.
+REWARD_YEARS_PATH = REPO_ROOT / "data" / "seasonal_reward_years.json"
+SLASHER_FIRST_YEAR = 2026          # the first Slasher season
+
+# Extra "Show" choices on a page's filter bar: [key, label, row category].
+SHOW_FILTERS = {
+    "fasnacht-day-parade-all-rewards": [["masks", "Masks", "Armour & Apparel"],
+                                        ["titles", "Titles", "Titles"],
+                                        ["plans", "Plans", "Plans & Recipes"]],
+}
+
+# Fasnacht's masks: while E01F_Fasnacht_EnableBossDropsMasks is on, the mask list is
+# gated out of the completion reward and the quest's E01F_Fasnacht_BossDropsMasks
+# script hands it out from the final boss instead.
+FASNACHT_SLUG = "fasnacht-day-parade-all-rewards"
+FASNACHT_BOSS_MASKS_GLOB = "008A7A44"
+FASNACHT_BOSS_WHERE = "from the final boss of the Fasnacht Day Parade event"
+
+
+def _glob_value(fid):
+    """A GLOB's value from the newest export, or None."""
+    import csv
+    import tsv_source
+    path = tsv_source.newest("GLOB_Export_*.tsv", required=False)
+    if not path:
+        return None
+    with open(path, encoding="utf-8", errors="replace", newline="") as f:
+        for c in csv.reader(f, delimiter="\t"):
+            if c and c[0].upper() == fid:
+                try:
+                    return float(c[2])
+                except (IndexError, ValueError):
+                    return None
+    return None
+
+
+def _apply_years(rows, slug, kind):
+    """Year pill + NEW pill for the seasonal pages."""
+    table = ((_load(REWARD_YEARS_PATH) or {}).get("years") or {}).get(slug) or {}
+    this_year = datetime.now(timezone.utc).year
+    for r in rows:
+        if kind == "slasher":
+            y = r.get("releaseYear") or SLASHER_FIRST_YEAR
+        else:
+            y = table.get(r["formid"]) or r.get("releaseYear")
+        r.pop("isNew", None)
+        if y:
+            r["releaseYear"] = int(y)
+            if int(y) == this_year:
+                r["isNew"] = True
+
+
 # ── helpers ────────────────────────────────────────────────────────────────
 
 def _load(path):
@@ -781,6 +835,12 @@ def build(dist, channel):
             # the Slasher plans have no tradeable flag in the data yet.
             for r in rows:
                 r.pop("tradeable", None)
+        if kind in ("seasonal", "slasher"):
+            _apply_years(rows, slug, kind)
+        if slug == FASNACHT_SLUG and _glob_value(FASNACHT_BOSS_MASKS_GLOB):
+            for r in rows:
+                if r["category"] == "Armour & Apparel":
+                    r["obtain"] = _obtain_sentence(r["category"], r["name"], FASNACHT_BOSS_WHERE)
         ev = ev or slug
         payload = {
             "version": 1,
@@ -794,6 +854,7 @@ def build(dist, channel):
             "posterTitle": ev + " Unique Rewards",
             "rateNote": WHERE.get(slug, (None, "Chance per event completion."))[1],
             "sections": sections,
+            "showFilters": SHOW_FILTERS.get(slug, []),
             "count": len(rows),
             "rows": rows,
         }

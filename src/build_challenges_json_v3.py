@@ -850,10 +850,11 @@ def scope_bucket(cnam):
 #   Sub Challenge (Unsorted), Tracker, Burning Springs, Combat, Fishing,
 #   World, Character, Social, Survival
 # The PTS build also emits a raw ordinal 11 for the new World Pets levelling
-# challenges, which xEdit has no label for yet.
+# challenges, and 12 for Skyline Valley, which xEdit has no label for yet.
 
 ENAM_ALIASES = {
     "11": "World Pets",
+    "12": "Skyline Valley",
 }
 
 # Categories that are bookkeeping, not a player-facing grouping. A lifetime

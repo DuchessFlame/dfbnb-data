@@ -29,10 +29,11 @@ IMAGES — scoreboard-first (no duplicate copies)
 Every SCORE_S<n> stein reuses the artwork the scoreboard / season pages already
 serve under /wp-content/uploads/season_images/… (matched to its season's stein
 reward row in season_rewards.tsv by season number + theme token, then by name).
-Nothing is copied into guide-images for those. Only the non-season event/deco
-steins, which have no scoreboard artwork, fall back to a
-/wp-content/uploads/guide-images/plan-checklist/beer-steins/<slug>.avif slot and
-are reported as "needs art".
+Nothing is copied into guide-images for those. The event / deco steins, which have
+no scoreboard artwork, live in guide-images/plan-checklist/beer-steins/<slug>.avif
+(Duchess, Dec 2026 - the one home every page pulls from, like the titles folder).
+A picture still sitting in an event folder is only the fallback; none at all is
+reported as "needs art".
 
     python3 src/build_beer_steins_json.py          -> dist/beer_steins.json
     python3 src/build_beer_steins_json.py --pts    -> dist/pts/beer_steins.json
@@ -281,6 +282,28 @@ def event_image_for(idx, formid, edid, full):
 
 
 # ---------------------------------------------------------------------------
+# Plan-checklist beer-steins folder (image priority 2)
+# ---------------------------------------------------------------------------
+STEIN_FOLDER = "guide-images/plan-checklist/beer-steins/"
+
+
+def load_folder_images():
+    """{name key -> URL} for the steins uploaded to plan-checklist/beer-steins/,
+    read from data/server_listing.tsv so the page never points at a missing file."""
+    out = {}
+    path = os.path.join(REPO, "data", "server_listing.tsv")
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            rel = line.split("\t")[0].strip()
+            if rel.lower().startswith(STEIN_FOLDER) and rel.lower().endswith(".avif"):
+                stem = os.path.splitext(rel.rsplit("/", 1)[-1])[0]
+                out.setdefault(_name_key(stem.replace("-", " ")), "/wp-content/uploads/" + rel)
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Per-stein resolution
 # ---------------------------------------------------------------------------
 def match_season_image(season, full, edid, season_steins, by_name):
@@ -349,6 +372,7 @@ def build():
     misc_path, steins = load_steins()
     season_steins, by_name = load_season_steins()
     seasons = load_seasons()
+    folder_images = load_folder_images()  # image priority 2 — plan-checklist/beer-steins/
     event_images = load_event_images()   # image priority 2 — empty until event pages ship art
 
     items = []
@@ -405,11 +429,14 @@ def build():
 
         # Image priority chain:
         #   (1) scoreboard / season-reward art (hosted, reused, no copy)
-        #   (2) seasonal-events art (forward-compatible hook — empty until built)
-        #   (3) placeholder / needs-art
+        #   (2) plan-checklist/beer-steins/ (the steins' own folder)
+        #   (3) seasonal-events art (a copy still in an event folder)
+        #   (4) placeholder / needs-art
         if scoreboard_img:
             img, image_source = scoreboard_img, "season"
             reused.append((full, img))
+        elif _name_key(full) in folder_images:
+            img, image_source = folder_images[_name_key(full)], "beer-steins"
         else:
             ev = event_image_for(event_images, fid, edid, full)
             if ev:

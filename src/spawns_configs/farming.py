@@ -24,6 +24,7 @@ from spawns_engine.geo import Geo
 from spawns_engine import sources as esources
 from spawns_engine import build as ebuild
 from spawns_engine import events as eevents
+from spawns_engine import internal
 from spawns_engine.classify import make_farming_classify
 from prune_outputs import prune_outputs
 import perk_ranks
@@ -225,6 +226,130 @@ def _apply_authored(slug, regions_out):
 GUIDE_EXTRAS = os.path.join(REPO, "data", "farming_guide_extras.json")
 
 
+def _region_in(name):
+    """"the Toxic Valley", "The Mire", "Burning Springs" — as Duchess writes it."""
+    return ("the " + name) if name in ("Forest", "Toxic Valley", "Ash Heap",
+                                       "Savage Divide", "Cranberry Bog") else name
+
+
+def _attach_kinds(cfg, tbls, regions_out, cache):
+    """cfg["spawn_kinds"]: what each fixed spot gives (Any / Salt / Pepper ...).
+
+    Writes the per-location `breakdown`, the per-region `spawn_counts`,
+    `count_lead` and `internal_total`, and returns the page's own counts. A spot
+    that matches no kind stops the build, so the kinds always add up to the total."""
+    kind = {}
+    for k in cfg["spawn_kinds"]:
+        rows = list(tbls["lvli_refs"].get(k["list_id"], ()))
+        if k.get("formid"):
+            rows += list(tbls["alch_refs"].get(k["formid"], ()))
+        for rf, _redid, rsig in rows:
+            if rsig == "REFR":
+                kind[f"{int(rf, 16):06X}"] = k["label"]
+    labels = [k["label"] for k in cfg["spawn_kinds"]]
+
+    def _rows(n, noun=""):
+        return [{"count": n[x], "label": x + noun} for x in labels if n.get(x)]
+
+    page = {}
+    for reg in regions_out:
+        rn = {}
+        for loc in reg["locations"]:
+            ln, inside, outside = {}, {}, {}
+            for ref in loc["refs"]:
+                if ref not in kind:
+                    raise SystemExit(f"{cfg['slug']}: {loc['marker']}: spot {ref} matches no spawn_kinds entry")
+                ln[kind[ref]] = ln.get(kind[ref], 0) + 1
+                e = cache.get(str(int(ref, 16))) or {}
+                side = outside if e.get("space") in (None, internal.APPALACHIA_SPACE) else inside
+                side[kind[ref]] = side.get(kind[ref], 0) + 1
+            loc["breakdown"] = _rows(ln)
+            loc["spot_kinds"] = {ref: kind[ref] for ref in loc["refs"]}   # the maps colour by this
+            # Internal = behind a load screen. A place with both is split in two.
+            loc["groups"] = [g for g in (
+                {"head": "External" if inside else "", "breakdown": _rows(outside)},
+                {"head": "Internal", "breakdown": _rows(inside)}) if g["breakdown"]]
+            for x, c in ln.items():
+                rn[x] = rn.get(x, 0) + c
+                page[x] = page.get(x, 0) + c
+        reg["spawn_counts"] = _rows(rn, " spawns")
+        reg["count_lead"] = f"In {_region_in(reg['region'])}, there are:"
+        reg["internal_total"] = internal.internal_total([reg], cache)
+    return _rows(page, " spawns")
+
+
+def _extra_spots(loc, group, counts, cache):
+    """Spots the game has in this place that her text doesn't count, each kind split by
+    how close it is to a jar her text does cover: "next" (about arm's reach), "close"
+    (same room) or "" (somewhere else, so it still needs directions)."""
+    pos = {}
+    for ref, kind in loc["spot_kinds"].items():
+        e = cache.get(str(int(ref, 16))) or {}
+        if (e.get("space") not in (None, internal.APPALACHIA_SPACE)) == (group["head"] == "Internal"):
+            pos[ref] = (e.get("space"), e.get("x"), e.get("y"), kind)
+    out = []
+    for b in group["breakdown"]:
+        n = b["count"] - counts.get(b["label"], 0)
+        if n <= 0:
+            continue
+        near = []
+        for space, x, y, kind in pos.values():
+            if kind == b["label"]:
+                near.append(min(((((x - q[1]) ** 2 + (y - q[2]) ** 2) ** 0.5, q[3])
+                                 for q in pos.values() if q[3] != kind and q[0] == space
+                                 and counts.get(q[3])), default=(1e9, "")))
+        if counts.get(b["label"]):          # some of this kind are covered: can't tell which
+            near = [(1e9, "")] * n
+        for d, other in sorted(near):
+            how = "next" if d <= 110 else "close" if d <= 550 else ""
+            row = next((r for r in out if (r["label"], r["how"], r["near"]) ==
+                        (b["label"], how, other if how else "")), None)
+            if row:
+                row["count"] += 1
+            else:
+                out.append({"label": b["label"], "count": 1, "how": how, "near": other if how else ""})
+    return out
+
+
+def _apply_walks(cfg, regions_out, cache):
+    """Duchess's own step-by-step text and photos, per place, moved over from Wix.
+
+    data/farming_guide_extras.json -> {slug: {"photo_note", "also": {region: [[place,
+    region]]}, "walks": {"Region|Marker": {"ft", "sections": [{"head", "notes",
+    "counts", "map", "map_caption", "steps": [{"text"} | {"img"}]}]}}}}
+    A section goes on the loc["groups"] entry with the same head ("" = the outside
+    part, or the only part). Spots the game has that her text doesn't count are
+    listed in `extra`, so nothing is silently left out."""
+    with open(GUIDE_EXTRAS, encoding="utf-8") as fh:
+        ex = json.load(fh).get(cfg["slug"]) or {}
+    base, left = cfg.get("map_base") or ex.get("img") or "", set(ex.get("walks") or {})
+    for reg in regions_out:
+        if (ex.get("also") or {}).get(reg["region"]):
+            reg["also"] = [{"place": p, "region": r, "url": cfg["region_index_base"]
+                            + r.lower().replace(" ", "-") + "/"} for p, r in ex["also"][reg["region"]]]
+        for loc in reg["locations"]:
+            w = (ex.get("walks") or {}).get(f"{reg['region']}|{loc['marker']}")
+            if not w:
+                continue
+            left.discard(f"{reg['region']}|{loc['marker']}")
+            reg["photo_note"] = ex.get("photo_note") or ""
+            if w.get("ft"):
+                loc["fast_travel"] = w["ft"]
+            for s in w["sections"]:
+                g = next((g for g in loc["groups"] if s["head"] and g["head"] == s["head"]), None) \
+                    or loc["groups"][0]
+                g["notes"] = s.get("notes") or []
+                g["map"], g["map_caption"] = base + s["map"], s.get("map_caption") or ""
+                g["steps"] = [{"img": base + x["img"]} if x.get("img") else x for x in s["steps"]]
+                g["extra"] = _extra_spots(loc, g, s["counts"], cache)
+                short = {k: n for k, n in s["counts"].items()
+                         if n > next((b["count"] for b in g["breakdown"] if b["label"] == k), 0)}
+                if short:
+                    print(f"  [WARN] {cfg['slug']}: {loc['marker']}: her guide counts more {short}")
+    if left:
+        print(f"  [WARN] {cfg['slug']}: walks for places not on the page: {sorted(left)}")
+
+
 def _apply_guide_extras(cfg, regions_out):
     """Directions, photos and grouped spots from data/farming_guide_extras.json.
 
@@ -370,6 +495,11 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
     for inst, v in list(seen.items()):
         if v[3] in (cfg.get("region_overrides") or {}):
             seen[inst] = (v[0], v[1], cfg["region_overrides"][v[3]], v[3], v[4])
+    # spot_places: {ref: (region, marker)} for one page, reason beside it in the config.
+    for ref, (reg_, mk_) in (cfg.get("spot_places") or {}).items():
+        v = seen.get(int(ref, 16))
+        if v:
+            seen[int(ref, 16)] = (v[0], v[1], reg_, mk_, v[4])
     # Marker + per-spawn order follow the written guide's walking route where
     # data/spawn_route_order.tsv declares one; everything else keeps the mechanical
     # A-Z / ref order and falls in behind it.
@@ -445,8 +575,15 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
     for k in ("fixed_note", "credits"):
         if extras.get(k):
             doc[k] = extras[k]
+    if not cfg.get("fixed_sources"):       # the page counts only some spawn types there
+        internal.stamp(doc, regions_out, cache)
     if cfg.get("count_by_item"):
         doc["fixed_counts"] = _counts_by_item(cfg, tbls, seen)
+    if cfg.get("spawn_kinds"):
+        doc["fixed_counts"] = _attach_kinds(cfg, tbls, regions_out, cache)
+        doc["spawn_kinds_note"] = cfg.get("spawn_kinds_note")
+        doc["breakdown_style"] = "list"
+        _apply_walks(cfg, regions_out, cache)
     if cfg.get("compact_dense") and placements > ebuild.DENSE_PAGE:
         # Over 250 spawns: one photo / directions slot per location, not per spawn.
         ebuild.compact_spawns(regions_out)

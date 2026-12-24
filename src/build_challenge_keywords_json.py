@@ -95,11 +95,17 @@ TYPE_PAGES = OrderedDict([
     ("Magazines", ["magazines"]),
     ("Pint-Sized Phantoms", ["pint-sized-phantoms"]),
     ("Possum Scouts", ["scouts-possum"]),
+    ("Skyline Valley", ["*"]),
     ("Social", ["social"]),
     ("Survival", ["survival"]),
     ("Tadpole Scouts", ["scouts-tadpole"]),
     ("World", ["world"]),
+    ("World Pets", ["*"]),
 ])
+# In-game tabs with no challenges.json page of their own: picked by the CHAL tab
+# (ENAM). The export writes these two as bare numbers. They sit on the World /
+# Fishing pages, so those two types leave them out (24 Dec 2026, Duchess).
+TYPE_TABS = {"Skyline Valley": {"12", "Skyline Valley"}, "World Pets": {"11", "World Pets"}}
 TYPES = list(TYPE_PAGES)
 
 csv.field_size_limit(10**9)
@@ -1264,10 +1270,15 @@ def main():
     out = OrderedDict()
     for t in TYPES:
         items, seen = [], set()
+        tab = TYPE_TABS.get(t)
+        other_tabs = set().union(*TYPE_TABS.values())
         for want in TYPE_PAGES[t]:
-            for key in ([k for k in pages if k.startswith(want[:-1])] if want.endswith("*") else [want]):
+            for key in ([k for k in pages if k.startswith(want[:-1]) and k != "cut"] if want.endswith("*") else [want]):
                 pl = pages.get(key) or {}
                 for it in (pl if isinstance(pl, list) else (pl.get("items") or pl.get("challenges") or [])):
+                    on = str(it.get("classification") or "")
+                    if (on not in tab) if tab else (on in other_tabs):
+                        continue
                     if (it.get("edid") or id(it)) not in seen:      # one page per season AND per week
                         seen.add(it.get("edid") or id(it))
                         items.append(it)
