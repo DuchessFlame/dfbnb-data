@@ -96,7 +96,7 @@ def food_points(regions, geo, R):
     return pts
 
 
-def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=False):
+def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=False, conn=None):
     R._PAGE["slug"] = key          # per-page legend names (PAGE_TYPE_LABELS)
     pts = food_points(regions, geo, R)
     ext = [p for p in pts if p["space"] == R.APPALACHIA_SPACE]
@@ -104,8 +104,10 @@ def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=Fals
     rows = R.cluster_by_marker(ext, to_px)
     bg = R.icon_background(to_px)   # map-marker icons, like every farming map
     tiles = []
-    if rows:                        # yellow "how many" numbers, no dots (24 Dec 2026)
-        tiles = R.render_qty_tiles(bg, rows, boxes, to_px, os.path.join(root, "03 Region Tiles"),
+    # yellow "how many" numbers, no dots; internal ones in white at the door (24 Dec 2026)
+    qty = rows + (R.inside_rows(pts, to_px, conn) if conn else [])
+    if qty:
+        tiles = R.render_qty_tiles(bg, qty, boxes, to_px, os.path.join(root, "03 Region Tiles"),
                                    name, lambda r: f"{R._region_slug(r)}-spawn-map.jpg")
     if tiles_only:
         print(f"  {name:<36} {len(tiles)} region tiles")
@@ -206,7 +208,7 @@ def main():
         if args.budget_seconds and time.time() - t0 > args.budget_seconds:
             print("time budget reached — run again with --skip-existing to carry on")
             sys.exit(3)
-        render_food(name, key, folder, regions, geo, spaces, boxes, R, args.tiles_only)
+        render_food(name, key, folder, regions, geo, spaces, boxes, R, args.tiles_only, conn)
 
     if not args.only and not args.tiles_only:
         out_dir = os.path.join(args.out, CHANCE_FOLDER)

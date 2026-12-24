@@ -1011,6 +1011,76 @@ def render_region_tiles(numbered_img, rows, boxes, to_px, out_dir, slug,
 QTY_FONT = 118                 # number height setting on a 2600-wide region tile
 
 
+INSIDE_FILL = (255, 255, 255)  # internal spawns on the quantity tiles (Duchess, 24 Dec 2026)
+
+
+def inside_rows(pts, to_px, conn):
+    """One row per way in, for the spawns behind a load screen: how many are inside, at
+    the outside door (Executive's Apartment sits on Athens). A room only reached through
+    another interior uses that interior's door, so both share one number. No outside
+    door and no map marker (expeditions) = no number; the interior map covers those."""
+    marks = [(l, x, y) for l, x, y in conn.execute(
+        "SELECT label, x, y FROM MapMarker WHERE spaceFormID=?", (APPALACHIA_SPACE,))]
+
+    def door(space, marker):
+        seen, todo, found = {space}, [space], []
+        while todo and not found:
+            nxt = []
+            for s in todo:
+                for sf, x, y in conn.execute(
+                        "SELECT spaceFormID, x, y FROM Position WHERE teleportsToFormID=?", (s,)):
+                    if sf == APPALACHIA_SPACE:
+                        found.append((x, y))
+                    elif sf not in seen:
+                        seen.add(sf)
+                        nxt.append(sf)
+            todo = nxt
+        own = [(x, y) for l, x, y in marks if l == marker]
+        if own:
+            near = [(math.hypot(d[0] - m[0], d[1] - m[1]), d) for d in found for m in own]
+            # a "door" far from its own marker is a quest teleport, not the entrance
+            return min(near)[1] if near and min(near)[0] < 10000 else own[0]
+        return min(found, key=lambda d: min(math.hypot(d[0] - x, d[1] - y)
+                                            for _l, x, y in marks)) if found else None
+
+    def way_in(space, marker):
+        at = door(space, marker)
+        if at:
+            return at
+        # An instanced copy (WatogaCivicCenterDungeon, "Watoga Raider Arena") has no door
+        # of its own: use the building it copies (WatogaCivicCenter01).
+        eid = (conn.execute("SELECT spaceEditorID FROM Space WHERE spaceFormID=?",
+                            (space,)).fetchone() or [""])[0]
+        if not eid.endswith("Dungeon"):
+            return None
+        for sid, name in conn.execute(
+                "SELECT spaceFormID, spaceDisplayName FROM Space WHERE spaceEditorID LIKE ? "
+                "AND spaceFormID<>? ORDER BY spaceEditorID", (eid[:-7] + "%", space)).fetchall():
+            at = door(sid, name)
+            if at:
+                return at
+        return None
+
+    groups, missing = OrderedDict(), []
+    for p in pts:
+        if p["space"] == APPALACHIA_SPACE:
+            continue
+        at = way_in(p["space"], p["marker"])
+        if at:
+            groups.setdefault((p["region"], at), []).append(p)
+        else:
+            missing.append(p["marker"])
+    if missing:
+        print(f"    no outside door, left off the tiles: {', '.join(sorted(set(missing)))}")
+    rows = []
+    for (region, (x, y)), g in groups.items():
+        px, py = to_px(x, y)
+        rows.append({"n": "", "region": region, "source_type": "inside", "count": len(g),
+                     "marker": " + ".join(sorted({p["marker"] for p in g})),
+                     "x": x, "y": y, "px": px, "py": py, "refs": [p["ref"] for p in g]})
+    return rows
+
+
 def qty_tiles_ok(rows):
     """Quantity numbers suit every page EXCEPT the ones whose tiles carry their own
     meaning: numbered stops (the number is the stop on the page) and the sliced
@@ -1064,6 +1134,7 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
     total = defaultdict(int)
     for r in rows:
         total[r.get("source_type", "")] += r["count"]
+    inside = total.pop("inside", 0)                       # always white, never the main colour
     colour, spare = {}, [(0, 209, 255), (255, 255, 255), (255, 138, 30), (76, 217, 100)]
     second = PAGE_TYPE_COLOURS.get(_PAGE["slug"], {})     # a kind given its own colour is never the yellow one
     for t in sorted(total, key=lambda t: (t in second, -total[t], t)):
@@ -1071,6 +1142,8 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
         if c in colour.values():
             c = next((v for v in spare if v not in colour.values()), c)
         colour[t] = c
+    colour["inside"] = INSIDE_FILL
+    outside_label = "External Fixed Spawns" if inside else "Fixed Spawns"
     made = []
     for region in sorted({r["region"] for r in rows}):
         mine = [r for r in rows if r["region"] == region]
@@ -1090,9 +1163,11 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
         for r in mine:
             tally[r.get("source_type", "")] += r["count"]
         key = []
-        for t, n in sorted(tally.items(), key=lambda kv: (-kv[1], kv[0])):
+        for t, n in sorted(tally.items(), key=lambda kv: (kv[0] == "inside", -kv[1], kv[0])):
             own = t in PAGE_TYPE_LABELS.get(_PAGE["slug"], {})
-            label = type_label(t) if own or t not in plain_types else "Fixed Spawns"
+            label = ("Internal Fixed Spawns" if t == "inside" else
+                     ("External " if inside else "") + type_label(t)
+                     if own or t not in plain_types else outside_label)
             key.append({"text": f"{region} {label} ({n})",
                         "swatch": (lambda c: lambda d, cx, cy, size: d.text(
                             (cx, cy), "#", font=_font(int(size * 1.7)), fill=c, anchor="mm"))(colour[t])})
@@ -1334,7 +1409,8 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
 
     t_dir, t_name = os.path.join(out_root, "03 Region Tiles"), (lambda r: f"{_region_slug(r)}-spawn-map.jpg")
     if qty_tiles_ok(rows):         # yellow "how many" numbers, no dots (24 Dec 2026)
-        tiles = render_qty_tiles(bg, rows, boxes, to_px, t_dir, name, t_name)
+        tiles = render_qty_tiles(bg, rows + inside_rows(pts, to_px, conn), boxes, to_px,
+                                 t_dir, name, t_name)
     else:
         tiles = render_region_tiles(numbered, rows, boxes, to_px, t_dir, slug, name_fn=t_name)
     ints = render_interiors(pts, spaces, os.path.join(out_root, "04 Interior Maps"), slug, name)
