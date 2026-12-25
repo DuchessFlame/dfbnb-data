@@ -1393,6 +1393,12 @@ for _w in wthr_rows:
 # -> "mothman") so it joins back to the ENTM record. This replaces the old
 # hand-maintained ENTM_SUFFIX_TO_WTHR_EDID table and stays correct automatically
 # as Bethesda adds new stations or re-points existing ones to a new weather.
+#
+# The station's own ATX_Weather_WeatherTypeKW_* keyword wins over the list row
+# when exactly ONE weather in the list carries the same keyword (25 Dec 2026):
+# rows 14/15 list Burning Night / Burning Sandstorm against each other's weather,
+# but the keywords (and names, and Matt at Bethesda) say they are not swapped.
+# No keyword (Nuke Zone) or a shared one (Radstorm) -> list row, as before.
 WEATHER_STATIONS_FLST = "006EE8F0"
 WEATHER_WEATHERS_FLST  = "006EE8EF"
 
@@ -1414,9 +1420,28 @@ def _build_station_fishing_class():
         return out
     st = _by_index(WEATHER_STATIONS_FLST)
     we = _by_index(WEATHER_WEATHERS_FLST)
+
+    def _type_kws(row):
+        return {k for k in _wthr_kw_edids(row or {})
+                if k.startswith("ATX_Weather_WeatherTypeKW_")}
+    acti_by_fid = {(r.get("ACTI_FormID") or "").upper(): r for r in acti_rows}
+    wthr_by_fid = {(r.get("WTHR_FormID") or "").strip().upper(): r for r in wthr_rows}
+    rows_by_kw = {}
+    for wrow in we.values():
+        for k in _type_kws(wthr_by_fid.get((wrow.get("Entry_FormID") or "").upper())):
+            rows_by_kw.setdefault(k, []).append(wrow)
+
     out = {}
     for i, srow in st.items():
         wrow = we.get(i)
+        for k in _type_kws(acti_by_fid.get((srow.get("Entry_FormID") or "").upper())):
+            hits = rows_by_kw.get(k, [])
+            if len(hits) == 1:
+                if hits[0] is not wrow:
+                    print(f"  [weather] {srow.get('Entry_FULL')}: keyword {k} -> "
+                          f"{hits[0].get('Entry_EDID')} (list row said "
+                          f"{(wrow or {}).get('Entry_EDID')})")
+                wrow = hits[0]
         if not wrow:
             continue
         wedid = (wrow.get("Entry_EDID") or "").strip()
