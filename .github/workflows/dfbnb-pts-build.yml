@@ -1084,13 +1084,6 @@ jobs:
       - name: Build Legendary Mods JSON
         run: python src/build_legendary_mods_json.py
 
-      # --- LEGENDARY CRAFTING PLANNER ---
-      # Reads COBJ (shard-crafting + random-roll recipes), resolves ingredient
-      # quantities via CURV_POINTS, and looks up display names from OMOD/ALCH/MISC.
-      # Outputs dist/legendary_crafting_planner.json for df-bnb-legendary-crafting-planner.js.
-      - name: Build Legendary Crafting Planner JSON
-        run: python src/build_legendary_crafting_planner_json.py
-
       # --- LOAD SCREENS ---
       - name: Build Load Screens JSON
         run: python src/build_load_screens_json.py --data-dir tsv --out dist/load_screens.json
@@ -1354,6 +1347,14 @@ jobs:
       # --pts-in-place: tsv/ already holds the PTS exports; dates say 'PTS'.
       - name: Build Legendary Mod Index JSON
         run: python src/build_legendary_mod_index_json.py --pts-in-place
+
+      # --- LEGENDARY CRAFTING PLANNER ---
+      # Reads COBJ (shard-crafting + random-roll recipes), resolves ingredient
+      # quantities via CURV_POINTS, and looks up display names from OMOD/ALCH/MISC.
+      # Runs after the star pages: what each mod fits comes from them.
+      # Outputs dist/legendary_crafting_planner.json for df-bnb-legendary-crafting-planner.js.
+      - name: Build Legendary Crafting Planner JSON
+        run: python src/build_legendary_crafting_planner_json.py
 
       # Rejuvenator's Mod Guide (BnB > Legendary Mods, 22 Dec 2026). Reads the 4 star page and the
       # Mod Index just built -> dist/legendary_rejuvenators.json. Must run after both.

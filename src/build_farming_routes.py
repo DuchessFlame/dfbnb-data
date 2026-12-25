@@ -43,15 +43,23 @@ def _total(r):
 
 
 def link_rows(key):
-    """{region: [{title, url, count, stops}]} for the guide page, or None."""
+    """{region: [{title, url, count, stops, maps}]} for the guide page, or None.
+    maps = the route's own map pictures, shown in the guide's Maps expand."""
     cfg = load(key)
     if not cfg:
         return None
     out = {}
     for r in cfg["routes"]:
+        name, slug, base = f"{cfg['name']} Route {r['n']}", _slug(cfg, r), cfg["image_base"]
+        maps = [{"name": name, "desc": f"{r['region']}, {_total(r)} {cfg['plural']}",
+                 "url": f"{base}{slug}-map.jpg"}]
+        if r.get("closeup"):
+            maps.append({"name": name + " close-up", "desc": r["closeup"]["name"].replace("Close-up: ", ""),
+                         "url": f"{base}{slug}-close-up-map.jpg"})
         out.setdefault(r["region"], []).append({
             "title": f"{cfg['name']} Route {r['n']}", "url": cfg["page_base"] + _slug(cfg, r) + "/",
-            "count": _total(r), "stops": len(r["stops"]), "noun": cfg["plural"]})
+            "count": _total(r), "stops": len(r["stops"]), "noun": cfg["plural"],
+            "maps": maps})
     return out
 
 

@@ -40,6 +40,11 @@ from pathlib import Path
 
 PREFIX = '#df-bnb-shell[data-skin="bnb"][data-active="df"]'
 
+# Sheets whose look is also used on BnB pages (e.g. the thistle route pages): their
+# overrides apply to every dark page, not only DF ones, or the boxes stay light grey.
+SHARED_PREFIX = '#df-bnb-shell[data-skin="bnb"]'
+SHARED = {"df-bnb-abraxodyne-locations.css"}
+
 # Stylesheets that never sit inside a guide page, or already handle the skin.
 SKIP = {
     "df-bnb-shell.css", "df-bnb-home.css", "df-bnb-searchresults.css", "style.css",
@@ -300,6 +305,8 @@ def main() -> int:
     for f in files:
         chunk: list = []
         n = convert(strip_comments(f.read_text(encoding="utf-8", errors="replace")), chunk, f.name)
+        if f.name in SHARED:
+            chunk = [c.replace(PREFIX, SHARED_PREFIX) for c in chunk]
         if chunk:
             parts.append(f"\n/* ---- {f.name} ({n} rules) ---- */")
             parts.extend(chunk)

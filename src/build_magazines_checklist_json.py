@@ -160,7 +160,9 @@ def main():
         eevents.detect(closure, parent_edid, c2p=tables.get("c2p")), vendor_master)
 
     spawn_doc = json.load(open(SPAWN_DOC, encoding="utf-8"))
-    world_points = spawn_doc.get("total") or 0
+    # The spawn doc has no top-level total: add up the placed points per marker.
+    world_points = sum(loc.get("count") or 0 for reg in spawn_doc.get("regions") or []
+                       for loc in reg.get("locations") or [])
     gens = (spawn_doc.get("drop_rates") or {}).get("resource_generators") or {}
     cols = (spawn_doc.get("drop_rates") or {}).get("collectrons") or {}
 

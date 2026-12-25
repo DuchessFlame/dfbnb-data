@@ -232,6 +232,31 @@ def _normalise_slot(raw):
     return raw  # Shared, PowerArmor
 
 
+def _load_fits():
+    """{(star, name): ["ranged", "melee", "armour", "power"]} - what each mod box
+    really attaches to, from the star pages (their appliesTo is read off the OMOD
+    targets). The word in the box's EditorID can be out of date: Glowing says Armor
+    but only fits weapons. Run build_legendary_star_pages_json.py first."""
+    want = {"Weapons": ["ranged", "melee"], "Ranged weapons": ["ranged"], "Melee weapons": ["melee"],
+            "Armour": ["armour"], "Power Armour": ["power"]}
+    out = {}
+    for p in sorted((OUT_DIR / "legendary_star_pages").glob("?-star.json")):
+        with open(p, encoding="utf-8") as fh:
+            for it in json.load(fh).get("items", []):
+                got = set()
+                for a in it.get("appliesTo") or []:
+                    if a not in want:
+                        print(f"::warning::Legendary Crafting Planner: unknown appliesTo {a!r} on {it['name']}")
+                    got.update(want.get(a, []))
+                out[(it["star"], it["name"].lower())] = [k for k in ("ranged", "melee", "armour", "power") if k in got]
+    return out
+
+
+def _slot_from_fits(fits):
+    weapon, armour = bool({"ranged", "melee"} & set(fits)), bool({"armour", "power"} & set(fits))
+    return "Shared" if weapon and armour else "Weapon" if weapon else "Armor"
+
+
 def _build_category(slot_type, stars, source, is_random=False):
     """Build the category string shown in the planner UI.
 
@@ -325,6 +350,7 @@ def main():
     # --- Process COBJ rows ---
     items = []
     seen = set()
+    all_fits, no_fits = _load_fits(), []
 
     for row in cobj_rows:
         cobj_edid = pick(row, "COBJ_EDID")
@@ -352,6 +378,12 @@ def main():
                 omod_edid = f"mod_Legendary_{slot_raw}{m.group(2)}_{effect}"
                 name = omod_name.get(omod_edid, _humanize_edid(effect))
 
+            fits = all_fits.get((stars, name.lower()))
+            if fits:
+                slot_type = _slot_from_fits(fits)
+            else:
+                no_fits.append(f"{stars}-star {name}")
+                fits = ([] if slot_type in ("Armor", "PowerArmor") else ["ranged", "melee"]) + ([] if slot_type == "Weapon" else ["armour", "power"])
             category = _build_category(slot_type, stars, source)
             ingredients = _parse_fvpa(pick(row, "FVPA"), curves, name_lookup)
 
@@ -363,6 +395,7 @@ def main():
                     "stars": stars,
                     "category": category,
                     "slotType": slot_type,
+                    "fits": fits,
                     "source": source,
                     "ingredients": ingredients,
                 })
@@ -398,6 +431,9 @@ def main():
     if _UNRESOLVED:
         print("::warning::Legendary Crafting Planner: no game record found for "
               + ", ".join(sorted(_UNRESOLVED)))
+
+    if no_fits:
+        print("::warning::Legendary Crafting Planner: not on the star pages, so what it fits is taken from its EditorID: " + ", ".join(no_fits))
 
     # --- Write JSON ---
     source_file = os.path.basename(cobj_path)
