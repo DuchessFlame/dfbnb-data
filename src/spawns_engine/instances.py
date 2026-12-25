@@ -25,7 +25,14 @@ name with a space whose editorID doesn't — derived from the Space table (or th
 committed geo snapshot when the DB is absent), never typed. Pairs that merely
 share a name but are different places (Vault 79 Main / Entrance, Watoga
 Municipal Center 01 / 02) don't match the "Dungeon" rule and are left alone.
+
+One copy has its own display name: WatogaCivicCenterDungeon is "Watoga Raider
+Arena", the Daily Ops copy of WatogaCivicCenter01. A Daily Ops dungeon is the same
+thing as any other instanced copy (Duchess, 25 Dec 2026), so a "Dungeon" space with
+no name match falls back to its editorID: <stem>Dungeon pairs with <stem> or
+<stem>01, <stem>02 ...
 """
+import re
 from collections import defaultdict
 
 
@@ -35,10 +42,19 @@ def twin_map(spaces):
     for sid, (eid, name) in (spaces or {}).items():
         if name:
             by_name[name.strip().lower()].append((int(sid), eid or ""))
+    by_stem = {}
+    for sid, (eid, _name) in sorted((spaces or {}).items(), key=lambda kv: str(kv[1][0])):
+        if eid and not eid.lower().endswith("dungeon"):
+            by_stem.setdefault(re.sub(r"\d+$", "", eid).lower(), int(sid))
+            by_stem.setdefault(eid.lower(), int(sid))
     out = {}
     for group in by_name.values():
         mains = [s for s, e in group if not e.lower().endswith("dungeon")]
         if not mains:
+            for s, e in group:                 # own name (Watoga Raider Arena): match by editorID
+                stem = e.lower()[:-len("dungeon")] if e.lower().endswith("dungeon") else ""
+                if stem and stem in by_stem:
+                    out[s] = by_stem[stem]
             continue
         for s, e in group:
             if e.lower().endswith("dungeon"):
