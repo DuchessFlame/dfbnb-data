@@ -18,7 +18,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Ignores 50% of target's armour",
+          "effect": "Your attacks ignore 50% of the target's Damage Resistance.",
           "edid": "mod_Legendary_Weapon1_AntiArmor",
           "formid": "005281B4",
           "weaponCompat": "both",
@@ -46,7 +46,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage at max Caps",
+          "effect": "Weapons: Damage goes up with the caps you carry, up to +50% at 29,000 caps.\nArmour and Power Armour: Reflects some of the damage you take back at the attacker. The more caps you carry, the more it reflects (up to +10 Damage Reflection).",
           "edid": "mod_Legendary_Weapon1_DamageViaCaps",
           "formid": "00606B71",
           "weaponCompat": "both",
@@ -74,7 +74,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Humans",
+          "effect": "Weapons: +50% damage to humans.\nArmour and Power Armour: Take 15% less damage from humans for each piece worn with Assassin's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsPlayers",
           "formid": "004F5770",
           "weaponCompat": "both",
@@ -101,7 +101,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Automatically use a Stimpak when health is below 25%",
+          "effect": "Automatically uses a Stimpak when you are hit while your Health is at 25% or less, once every 60 seconds.",
           "edid": "mod_Legendary_Armor1_LowHealthTriggersStimpak",
           "formid": "00521915",
           "weaponCompat": null,
@@ -127,7 +127,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "More damage the lower your DR",
+          "effect": "The lower your Damage Resistance, the more damage you do:\n0 Damage Resistance = +50%\n20 Damage Resistance = +30%\n40 Damage Resistance = +17%\n60 Damage Resistance or more = +5%",
           "edid": "mod_Legendary_Weapon1_DamageUnarmored",
           "formid": "004F6AA7",
           "weaponCompat": "both",
@@ -153,7 +153,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "More damage the lower your health",
+          "effect": "Damage Increases up to +130% as Health Decreases",
           "edid": "mod_Legendary_Weapon1_DamageInverseHealth",
           "formid": "004F6AA0",
           "weaponCompat": "both",
@@ -180,7 +180,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Grants increasing DR and ER the lower your health",
+          "effect": "Grants up to 10% Damage Reduction at lower Health Percent",
           "edid": "mod_Legendary_Armor1_ResistancesInverseHealth",
           "formid": "00521914",
           "weaponCompat": null,
@@ -207,7 +207,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Invisibility while sneaking and stationary",
+          "effect": "You turn invisible while you are sneaking and standing still (not while downed).",
           "edid": "mod_Legendary_Armor1_Chameleon",
           "formid": "00524146",
           "weaponCompat": null,
@@ -234,7 +234,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Being hit generates a Stealth Field once per 30s",
+          "effect": "Being hit by a melee attack makes you invisible for 2 seconds, once every 30 seconds.",
           "edid": "mod_Legendary_Armor1_CloakOnMelee",
           "formid": "00524147",
           "weaponCompat": null,
@@ -260,7 +260,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50% damage when target is below 40% health",
+          "effect": "+50% damage when your target's Health is at 40% or below.",
           "edid": "mod_Legendary_Weapon1_Execute",
           "formid": "004F6AA1",
           "weaponCompat": "both",
@@ -288,7 +288,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Mirelurks & bugs",
+          "effect": "Weapons: +50% damage to insects and mirelurks.\nArmour and Power Armour: Take 15% less damage from insects and mirelurks for each piece worn with Exterminator's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsBugs",
           "formid": "001F81EB",
           "weaponCompat": "both",
@@ -314,7 +314,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Damage increases with consecutive hits",
+          "effect": "Each hit in a row on the same target builds Onslaught stacks: +5% damage per stack, up to 9 extra stacks (+45%).",
           "edid": "mod_Legendary_Weapon1_DmgConsecutiveHits",
           "formid": "004F577D",
           "weaponCompat": "both",
@@ -342,7 +342,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Ghouls",
+          "effect": "Weapons: +50% damage to ghouls.\nArmour and Power Armour: Take 15% less damage from ghouls for each piece worn with Ghoul Slayer's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsGhouls",
           "formid": "004F5779",
           "weaponCompat": "both",
@@ -368,7 +368,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+24% damage when well fed & hydrated",
+          "effect": "+5% damage for each Hunger and Thirst tier you fill, up to +40%. Humans only, it does nothing for ghouls.",
           "edid": "mod_Legendary_Weapon1_Gourmand",
           "formid": "006069F2",
           "weaponCompat": "both",
@@ -394,7 +394,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "Reduces damage from heavy weapons",
+          "effect": "The heavier your load, the less damage you take: up to 10% less for each piece worn, at its best at 150% of your carry weight. Pieces stack (about 41% less with all 5 pieces).",
           "edid": "mod_Legendary_Armor1_Heavyweight",
           "formid": "00529A14",
           "weaponCompat": null,
@@ -422,7 +422,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Animals",
+          "effect": "Weapons: +50% damage to animals.\nArmour and Power Armour: Take 15% less damage from animals for each piece worn with Hunter's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsAnimals",
           "formid": "004F577A",
           "weaponCompat": "both",
@@ -448,7 +448,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Double damage if target is full health",
+          "effect": "+50% damage against targets at 60% Health or more.",
           "edid": "mod_Legendary_Weapon1_DamageFirstBlood",
           "formid": "004F6AA5",
           "weaponCompat": "both",
@@ -474,7 +474,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50% damage at max health",
+          "effect": "The more Health you have, the more damage you do, up to +100% at 1,000 Health.",
           "edid": "mod_Legendary_Weapon1_DamageViaHealth",
           "formid": "00606B73",
           "weaponCompat": "both",
@@ -500,7 +500,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "More damage the more addictions you have",
+          "effect": "+10% damage for each addiction you have, up to +100% with 10 addictions.",
           "edid": "mod_Legendary_Weapon1_DamageAddiction",
           "formid": "004F6AAB",
           "weaponCompat": "both",
@@ -526,7 +526,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "50% chance to revive yourself when downed",
+          "effect": "When you are downed, you revive yourself with a Stimpak. Cooldown 5 minutes, 60 seconds shorter for each other Life Saving piece you wear.",
           "edid": "mod_Legendary_Armor1_AutoRevive",
           "formid": "00529A0F",
           "weaponCompat": null,
@@ -552,7 +552,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "V.A.T.S. crits heal you and your team",
+          "effect": "Your hits heal friendly players by 5% of their Health (not turrets).",
           "edid": "mod_Legendary_Weapon1_Medic",
           "formid": "0075EAC6",
           "weaponCompat": "both",
@@ -580,7 +580,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Super Mutants",
+          "effect": "Weapons: +50% damage to super mutants.\nArmour and Power Armour: Take 15% less damage from super mutants for each piece worn with Mutant Slayer's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsSupermutants",
           "formid": "004F577B",
           "weaponCompat": "both",
@@ -608,7 +608,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+25% damage if you are mutated",
+          "effect": "Weapons: +5% damage for each mutation you have, up to +50% with 10 mutations.\nArmour and Power Armour: Take less damage as you gain mutations: up to 5% less for each piece worn. Pieces stack (about 23% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgWithMutation",
           "formid": "005299F5",
           "weaponCompat": "both",
@@ -636,7 +636,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "More damage at night, less during the day",
+          "effect": "Weapons: +50% damage while cloaked.\nArmour and Power Armour: +4 Perception and +4 Agility while cloaked.",
           "edid": "mod_Legendary_Weapon1_DamageNight",
           "formid": "004F6AAE",
           "weaponCompat": "both",
@@ -663,7 +663,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Increases DR up to 6% based on how full you are",
+          "effect": "Up to +40 Max Health as you fill your Hunger and Thirst meters (ghouls too).",
           "edid": "mod_Legendary_Armor1_Overeater",
           "formid": "00606C84",
           "weaponCompat": null,
@@ -689,7 +689,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Quadruple ammo capacity",
+          "effect": "Quadruples the magazine size (+300%).",
           "edid": "mod_Legendary_Weapon1_Guns_AmmoCapacity4x",
           "formid": "004F6AB1",
           "weaponCompat": "ranged",
@@ -716,7 +716,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Slowly regenerate health outside combat",
+          "effect": "Your Health slowly regenerates: +0.5 Heal Rate for each piece worn, up to +2.5 with all 5 pieces.",
           "edid": "mod_Legendary_Armor1_HealthRegen",
           "formid": "00529A09",
           "weaponCompat": null,
@@ -742,7 +742,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "100% V.A.T.S. accuracy at +50% AP cost if not in combat",
+          "effect": "+100% sneak attack damage.",
           "edid": "mod_Legendary_Weapon1_Guns_AccuracyNotInCombat",
           "formid": "004F6D77",
           "weaponCompat": "ranged",
@@ -768,7 +768,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Reduces target's damage output by 25% for 5s",
+          "effect": "When you hit a target, it deals 25% less damage for 5 seconds.",
           "edid": "mod_Legendary_Weapon1_DebuffDamage",
           "formid": "005281B8",
           "weaponCompat": "both",
@@ -796,7 +796,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Robots",
+          "effect": "Weapons: +50% damage to robots.\nArmour and Power Armour: Take 15% less damage from robots for each piece worn with Troubleshooter's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsRobots",
           "formid": "004F577C",
           "weaponCompat": "both",
@@ -822,7 +822,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Fires an additional projectile",
+          "effect": "Shoots one extra projectile, with a +75% damage bonus and a little more spread and recoil.",
           "edid": "mod_Legendary_Weapon1_Guns_TwoShot",
           "formid": "004F6D76",
           "weaponCompat": "ranged",
@@ -848,7 +848,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "+3 to all stats except END when low health",
+          "effect": "Gain up to +3 to every S.P.E.C.I.A.L. except Endurance when your Health is low:\n20% Health or less = +3\n40% Health = +2\n60% Health = +1\nAbove 60% Health = no bonus",
           "edid": "mod_Legendary_Armor1_LowHealthIncreasesStats",
           "formid": "0052414A",
           "weaponCompat": null,
@@ -874,7 +874,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Brief health regen on hit",
+          "effect": "Restore 2% Health over 2 seconds when you hit a target.",
           "edid": "mod_Legendary_Weapon1_Vampire",
           "formid": "00527F84",
           "weaponCompat": "both",
@@ -901,7 +901,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Grants increasing DR and ER the higher your health",
+          "effect": "The more Health you have, the less damage you take: up to 6% less for each piece worn, at its best at 1,000 Health. Pieces stack (about 27% less with all 5 pieces).",
           "edid": "mod_Legendary_Armor1_ResistancesProportionalHealth",
           "formid": "00529A05",
           "weaponCompat": null,
@@ -929,7 +929,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+50% damage to Scorched",
+          "effect": "Weapons: +50% damage to scorched.\nArmour and Power Armour: Take 15% less damage from scorched for each piece worn with Zealot's (about 56% less with all 5 pieces).",
           "edid": "mod_Legendary_Weapon1_DmgVsScorched",
           "formid": "004ED02B",
           "weaponCompat": "both",
@@ -963,7 +963,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Agility",
+          "effect": "+2 Agility.",
           "edid": "mod_Legendary_Armor2_StatAgility",
           "formid": "004F6D85",
           "weaponCompat": null,
@@ -990,7 +990,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+25 Disease Resistance",
+          "effect": "Lowers your chance of catching a disease from the world around you: +25 Environmental Disease Resistance for each piece worn, up to +125 with all 5 pieces.",
           "edid": "mod_Legendary_Armor2_DiseaseResistance",
           "formid": "00527F72",
           "weaponCompat": null,
@@ -1016,7 +1016,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50% bash damage",
+          "effect": "+50% damage when you bash with the gun.",
           "edid": "mod_Legendary_Weapon2_Guns_Bashing",
           "formid": "005299F9",
           "weaponCompat": "ranged",
@@ -1039,7 +1039,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Charisma",
+          "effect": "+2 Charisma.",
           "edid": "mod_Legendary_Armor2_StatCharisma",
           "formid": "004F6D83",
           "weaponCompat": null,
@@ -1065,7 +1065,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50% limb damage",
+          "effect": "+50% damage to limbs.",
           "edid": "mod_Legendary_Weapon2_DmgLimbs",
           "formid": "004ED02C",
           "weaponCompat": "both",
@@ -1089,7 +1089,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "",
+          "effect": "Weapons: +30% Cryo damage.\nArmour and Power Armour: +50 Cryo Resistance.",
           "edid": "mod_Legendary_Weapon2_Cryo",
           "formid": "00606B6F",
           "weaponCompat": null,
@@ -1108,7 +1108,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Endurance",
+          "effect": "+2 Endurance.",
           "edid": "mod_Legendary_Armor2_StatEndurance",
           "formid": "004F6D82",
           "weaponCompat": null,
@@ -1134,7 +1134,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Bullets explode for area damage",
+          "effect": "Bullets explode when they hit, dealing an extra 20% of the weapon's damage as area damage.",
           "edid": "mod_Legendary_Weapon2_Guns_ExplosiveBullets_Shotgun_LEGACY",
           "formid": "004F5771",
           "weaponCompat": "ranged",
@@ -1157,7 +1157,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Food and drink weights are reduced by 20%",
+          "effect": "Hunger and Thirst grow 10% slower for each piece worn, up to 50% slower with all 5 pieces (ghouls too).",
           "edid": "mod_Legendary_Armor2_Glutton",
           "formid": "006069A6",
           "weaponCompat": null,
@@ -1184,7 +1184,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Reduces explosive damage by 20%",
+          "effect": "Take less damage from explosions, more for each piece worn:\n1 piece = 7% less\n2 pieces = 14% less\n3 pieces = 20% less\n4 pieces = 25% less\n5 pieces = 30% less",
           "edid": "mod_Legendary_Armor2_ReduceExplosionDamage",
           "formid": "00609E4E",
           "weaponCompat": null,
@@ -1212,7 +1212,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+25 Radiation Resistance",
+          "effect": "Weapons: +30% Radiation damage.\nArmour and Power Armour: +50 Radiation Resistance.",
           "edid": "mod_Legendary_Weapon2_RadiationDamage",
           "formid": "00527F6F",
           "weaponCompat": null,
@@ -1238,7 +1238,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50% power attack damage",
+          "effect": "+40% power attack damage.",
           "edid": "mod_Legendary_Weapon2_Melee_DamagePowerAttack",
           "formid": "001A7BE2",
           "weaponCompat": "melee",
@@ -1260,7 +1260,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+25% damage while aiming",
+          "effect": "+25% damage while aiming down the sights.",
           "edid": "mod_Legendary_Weapon2_Guns_DmgSights",
           "formid": "0052414E",
           "weaponCompat": "ranged",
@@ -1282,7 +1282,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "15 AP regen per kill",
+          "effect": "Each kill restores 15 Action Points.",
           "edid": "mod_Legendary_Weapon2_APViaKill",
           "formid": "00606B72",
           "weaponCompat": "both",
@@ -1305,7 +1305,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Intelligence",
+          "effect": "+2 Intelligence.",
           "edid": "mod_Legendary_Armor2_StatIntelligence",
           "formid": "004F6D84",
           "weaponCompat": null,
@@ -1331,7 +1331,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Last round in a magazine has 25% chance to deal 2x damage",
+          "effect": "The last round in each magazine has a 25% chance to deal +100% damage.",
           "edid": "mod_Legendary_Weapon2_Guns_LastShot",
           "formid": "006069EC",
           "weaponCompat": "ranged",
@@ -1354,7 +1354,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Luck",
+          "effect": "+2 Luck.",
           "edid": "mod_Legendary_Armor2_StatLuck",
           "formid": "004F6D86",
           "weaponCompat": null,
@@ -1381,7 +1381,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Perception",
+          "effect": "+2 Perception.",
           "edid": "mod_Legendary_Armor2_StatPerception",
           "formid": "004F6D81",
           "weaponCompat": null,
@@ -1409,7 +1409,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+25 Poison Resistance",
+          "effect": "Weapons: +30% Poison damage.\nArmour and Power Armour: +50 Poison Resistance.",
           "edid": "mod_Legendary_Weapon2_Poison",
           "formid": "00527F6E",
           "weaponCompat": null,
@@ -1436,7 +1436,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Increases AP refresh speed",
+          "effect": "+5 Action Point regeneration for each piece worn, up to +25 with all 5 pieces.",
           "edid": "mod_Legendary_Armor2_APRegen",
           "formid": "00527F75",
           "weaponCompat": null,
@@ -1464,7 +1464,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "",
+          "effect": "Weapons: +30% Fire damage.\nArmour and Power Armour: +50 Fire Resistance.",
           "edid": "mod_Legendary_Weapon2_Fire",
           "formid": "00606B3A",
           "weaponCompat": null,
@@ -1482,7 +1482,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "25% faster fire rate",
+          "effect": "Ranged weapons: +25% attack speed. Charging weapons also charge 25% faster.\nMelee weapons: +40% attack speed.",
           "edid": "mod_Legendary_Weapon2_Melee_SwingSpeed",
           "formid": "0052414F",
           "weaponCompat": "melee",
@@ -1504,7 +1504,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Reflects 50% of melee damage back while blocking",
+          "effect": "When you block a melee attack, part of the damage goes back to the attacker (+50 Blocked Damage Reflection).",
           "edid": "mod_Legendary_Weapon2_Melee_BlockReflects",
           "formid": "001A7C39",
           "weaponCompat": "melee",
@@ -1526,7 +1526,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+25% damage while standing still",
+          "effect": "+25% melee damage while standing still.",
           "edid": "mod_Legendary_Weapon2_Melee_Steady",
           "formid": "00606C8D",
           "weaponCompat": "melee",
@@ -1549,7 +1549,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "+1 Strength",
+          "effect": "+2 Strength.",
           "edid": "mod_Legendary_Armor2_StatStrength",
           "formid": "004EE54E",
           "weaponCompat": null,
@@ -1575,7 +1575,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+33% V.A.T.S. hit chance",
+          "effect": "+50% chance to hit in V.A.T.S.",
           "edid": "mod_Legendary_Weapon2_Guns_VATSAccuracy",
           "formid": "00524153",
           "weaponCompat": "ranged",
@@ -1597,7 +1597,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50% V.A.T.S. critical damage",
+          "effect": "+50% critical damage.",
           "edid": "mod_Legendary_Weapon2_DmgCrits",
           "formid": "0052414B",
           "weaponCompat": "both",
@@ -1626,7 +1626,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "Reduces falling damage by 50%",
+          "effect": "Take 50% less falling damage with one piece. Two pieces stop it completely.",
           "edid": "mod_Legendary_Armor3_LessFallDamage",
           "formid": "00527F79",
           "weaponCompat": null,
@@ -1652,7 +1652,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "Reduces limb damage by 50%",
+          "effect": "Your limbs take 15% less damage for each piece worn, up to 75% less with all 5 pieces.",
           "edid": "mod_Legendary_Armor3_ReducedLimbDamage",
           "formid": "0052BDBC",
           "weaponCompat": null,
@@ -1678,7 +1678,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Agility",
+          "effect": "+3 Agility while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatAgility",
           "formid": "005299FB",
           "weaponCompat": "both",
@@ -1702,7 +1702,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Weapon weights reduced by 20%",
+          "effect": "Weapons you carry weigh 20% less for each piece worn (not grenades and mines). The game stops at 90% less, so the fifth piece only does half as much.",
           "edid": "mod_Legendary_PowerArmor3_WeightWeapons",
           "formid": "00527F78",
           "weaponCompat": null,
@@ -1729,7 +1729,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Ammo weight reduced by 20%",
+          "effect": "Ammo weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much.",
           "edid": "mod_Legendary_Armor3_WeightAmmo",
           "formid": "0052BDB4",
           "weaponCompat": null,
@@ -1755,7 +1755,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "15% less damage while blocking",
+          "effect": "Blocking stops 15% more damage.",
           "edid": "mod_Legendary_Weapon3_Melee_LessDamageBlock",
           "formid": "005253FB",
           "weaponCompat": "melee",
@@ -1779,7 +1779,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Chance to deal fire damage to melee attackers",
+          "effect": "Weapons: Adds Fire damage over 7 seconds to your hits. The more matching Burning armour you wear, the higher it goes.\nArmour and Power Armour: 30% chance to set melee attackers on fire for 3 seconds. The Fire damage per second goes up with each piece worn. It doesn't work on players.",
           "edid": "mod_Legendary_Weapon3_Burning",
           "formid": "00608371",
           "weaponCompat": null,
@@ -1806,7 +1806,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "75% chance to reduce damage by 15% while sprinting",
+          "effect": "Take 10% less damage while sprinting for each piece worn with Cavalier's, stacking (about 41% less with all 5 pieces).",
           "edid": "mod_Legendary_Armor3_LessDamageSprinting",
           "formid": "00527F77",
           "weaponCompat": null,
@@ -1832,7 +1832,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Charisma",
+          "effect": "+3 Charisma while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatCharisma",
           "formid": "0079AD67",
           "weaponCompat": "both",
@@ -1856,7 +1856,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "15% less damage while standing still",
+          "effect": "Melee weapons: 40% chance to block attacks automatically.\nArmour and Power Armour: 5% chance to block attacks automatically for each piece worn, up to 25% with all 5 pieces. It adds to the 40% from a Defender's melee weapon.",
           "edid": "mod_Legendary_Weapon3_Melee_Defenders",
           "formid": "001A7BD3",
           "weaponCompat": "melee",
@@ -1883,7 +1883,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Slowly removes rads while not in combat",
+          "effect": "Radiation damage heals faster: +100 Radiation Damage Recovery for each piece worn, up to +500 with all 5 pieces.",
           "edid": "mod_Legendary_Armor3_RadsRegen",
           "formid": "00606B6D",
           "weaponCompat": null,
@@ -1909,7 +1909,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "Grants underwater breathing",
+          "effect": "Regenerate Health while swimming (+3 Health).",
           "edid": "mod_Legendary_Armor3_Waterbreathing",
           "formid": "00527F7A",
           "weaponCompat": null,
@@ -1936,7 +1936,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Stimpaks and other healing are 25% more effective",
+          "effect": "Stimpaks, RadAway and Rad-X work 5% better for each piece worn, up to 25% better with all 5 pieces.",
           "edid": "mod_Legendary_PowerArmor3_IncreaseHealing",
           "formid": "00609C46",
           "weaponCompat": null,
@@ -1964,7 +1964,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Breaks 50% more slowly",
+          "effect": "Weapons: This weapon breaks 50% slower.\nArmour and Power Armour: This piece breaks 50% slower.",
           "edid": "mod_Legendary_Weapon3_Durability",
           "formid": "0037F7D9",
           "weaponCompat": "both",
@@ -1991,7 +1991,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Chance to deal electrical damage to melee attackers",
+          "effect": "30% chance to shock melee attackers for 3 seconds. The Energy damage per second goes up with each piece worn. It doesn't work on players.",
           "edid": "mod_Legendary_Armor3_Electrified",
           "formid": "00608373",
           "weaponCompat": null,
@@ -2017,7 +2017,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Endurance",
+          "effect": "+3 Endurance while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatEndurance",
           "formid": "005299FD",
           "weaponCompat": "both",
@@ -2041,7 +2041,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Chance to deal cryo damage to melee attackers",
+          "effect": "Weapons: Adds Cryo damage over 7 seconds to your hits. The more matching Frozen armour you wear, the higher it goes.\nArmour and Power Armour: 30% chance to freeze melee attackers for 4 seconds. The Cryo damage per second goes up with each piece worn. It doesn't work on players.",
           "edid": "mod_Legendary_Weapon3_Frozen",
           "formid": "00608372",
           "weaponCompat": null,
@@ -2067,7 +2067,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "Chance to generate Stealth Field on hit",
+          "effect": "10% chance to turn invisible for 2 seconds when you hit a target.",
           "edid": "mod_Legendary_Weapon3_Guns_CloakOnHit",
           "formid": "00609E4F",
           "weaponCompat": "ranged",
@@ -2089,7 +2089,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Intelligence",
+          "effect": "+3 Intelligence while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatIntelligence",
           "formid": "0079AD68",
           "weaponCompat": "both",
@@ -2111,7 +2111,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "90% reduced weight",
+          "effect": "This weapon weighs 90% less.",
           "edid": "mod_Legendary_Weapon3_Weight",
           "formid": "00524152",
           "weaponCompat": "both",
@@ -2133,7 +2133,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Luck",
+          "effect": "+3 Luck while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatLuck",
           "formid": "0079AD69",
           "weaponCompat": "both",
@@ -2155,7 +2155,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "V.A.T.S. crit meter fills 15% faster",
+          "effect": "Your V.A.T.S. critical meter fills 15% faster.",
           "edid": "mod_Legendary_Weapon3_CritSpeed",
           "formid": "0052414C",
           "weaponCompat": "both",
@@ -2178,7 +2178,7 @@
             "Weapon",
             "Armour"
           ],
-          "effect": "Movement speed increases while aiming",
+          "effect": "Weapons: +8% Evade Chance\nArmour: +2% Evade Chance",
           "edid": "mod_Legendary_Weapon3_Nimble",
           "formid": "004ED02E",
           "weaponCompat": "ranged",
@@ -2201,7 +2201,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Junk item weights reduced by 20%",
+          "effect": "Junk weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much.",
           "edid": "mod_Legendary_Armor3_WeightJunk",
           "formid": "0052BDB6",
           "weaponCompat": null,
@@ -2227,7 +2227,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Perception",
+          "effect": "+3 Perception while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatPerception",
           "formid": "005299FA",
           "weaponCompat": "both",
@@ -2249,7 +2249,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+250 Damage Resistance while reloading",
+          "effect": "While you reload, gain +500 to Damage, Energy, Fire, Poison, Cryo and Radiation Resistance.",
           "edid": "mod_Legendary_Weapon3_Guns_ResistReload",
           "formid": "004F5777",
           "weaponCompat": "ranged",
@@ -2272,7 +2272,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Increases lockpicking sweet spot by 30%",
+          "effect": "+1 to your Lockpicking and Hacking level for each piece worn, so each piece lets you pick locks and hack terminals one level higher.",
           "edid": "mod_Legendary_Armor3_LockPick",
           "formid": "00527F7B",
           "weaponCompat": null,
@@ -2298,7 +2298,7 @@
           "types": [
             "Armour"
           ],
-          "effect": "Become harder to detect while sneaking",
+          "effect": "For each piece worn you are harder to detect (+25) and make 25% less noise while sneaking. Four pieces take the noise away completely.",
           "edid": "mod_Legendary_Armor3_Sneak",
           "formid": "0052BDB7",
           "weaponCompat": null,
@@ -2325,7 +2325,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "75% chance to reduce damage by 15% while standing still",
+          "effect": "Take 5% less damage while standing still for each piece worn with Sentinel's, stacking (about 23% less with all 5 pieces).",
           "edid": "mod_Legendary_Armor3_LessDamageStandStill",
           "formid": "004EE54C",
           "weaponCompat": null,
@@ -2351,7 +2351,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+50 Damage Resistance while aiming",
+          "effect": "+50 Damage Resistance while aiming down the sights.",
           "edid": "mod_Legendary_Weapon3_Guns_ResistSights",
           "formid": "004F5772",
           "weaponCompat": "ranged",
@@ -2373,7 +2373,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "+1 Strength",
+          "effect": "+3 Strength while you have this weapon equipped.",
           "edid": "mod_Legendary_Weapon3_StatStrength",
           "formid": "005299FC",
           "weaponCompat": "both",
@@ -2395,7 +2395,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "15% faster reload speed",
+          "effect": "+15% reload speed.",
           "edid": "mod_Legendary_Weapon3_Guns_ReloadSpeed",
           "formid": "00524150",
           "weaponCompat": "ranged",
@@ -2418,7 +2418,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Food, drink, and chem weights reduced by 20%",
+          "effect": "Food, drink and chems weigh 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much.",
           "edid": "mod_Legendary_Armor3_WeightFoodDrinkChems",
           "formid": "0052BDB5",
           "weaponCompat": null,
@@ -2446,7 +2446,7 @@
             "Armour",
             "Power Armour"
           ],
-          "effect": "Chance to deal poison damage to melee attackers",
+          "effect": "Weapons: Adds Poison damage over 7 seconds to your hits. The more matching Toxic armour you wear, the higher it goes.\nArmour and Power Armour: 30% chance to poison melee attackers for 7 seconds. The Poison damage per second goes up with each piece worn. It doesn't work on players.",
           "edid": "mod_Legendary_Weapon3_Toxic",
           "formid": "00608370",
           "weaponCompat": null,
@@ -2472,7 +2472,7 @@
           "types": [
             "Weapon"
           ],
-          "effect": "25% less V.A.T.S. AP cost",
+          "effect": "V.A.T.S. attacks cost 35% fewer Action Points.",
           "edid": "mod_Legendary_Weapon3_VATSCostAP",
           "formid": "00524154",
           "weaponCompat": "both",

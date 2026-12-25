@@ -689,6 +689,35 @@ def removed_and_cut(mods, channel, dist, tsv_dir, live_tsv, live_label):
     return sorted(out.values(), key=lambda m: (m["star"], re.sub(r"[^a-z0-9]", "", m["name"].lower())))
 
 
+def fill_murmrgh(dist, mods):
+    """Effect text on Murmrgh's list (dist/murmrgh_legendary_mods.json, built just before
+    this): every mod gets this page's wording, which is checked against the game files.
+    The old curated text went stale (Duchess, 26 Dec 2026); it only stays for a mod this
+    page doesn't have."""
+    path = os.path.join(dist, "murmrgh_legendary_mods.json")
+    data = jload(path, None)
+    if not data:
+        return [], []
+    by_key = {(m["star"], m["name"].lower()): m for m in mods}
+    changed, missing = [], []
+    for g in data["groups"]:
+        for x in g["mods"]:
+            m = by_key.get((x["star"], x["name"].lower()))
+            desc = [d for d in (m or {}).get("desc", []) if d["text"]]
+            if not desc:
+                missing.append(x["name"])
+                continue
+            text = "\n".join((" and ".join(d["to"]) + ": " if len(desc) > 1 and d["to"] else "") + d["text"] for d in desc)
+            text = text.replace(" (see Values)", "")      # that table is only on the Mod Index
+            if x.get("effect") != text:
+                x["effect"] = text
+                changed.append(x["name"])
+    if changed:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+    return changed, missing
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--pts", action="store_true", help="read tsv/pts + dist/pts, write dist/pts")
@@ -907,6 +936,10 @@ def main():
     with open(op, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    changed, missing = fill_murmrgh(dist, mods)
+    log(f"Murmrgh's list: {len(changed)} effects set from this page's wording")
+    if missing:
+        warnings.append("Murmrgh's list: no wording here for " + ", ".join(missing))
     if channel == "live":
         with open(FIRST_SEEN, "w", encoding="utf-8", newline="\n") as f:
             json.dump(dict(sorted(first_seen.items())), f, ensure_ascii=False, indent=1)
