@@ -1109,6 +1109,10 @@ def build_wild(key, ex, ctx):
                 for f in ("image_top", "image_bottom"):
                     if str(o.get(f) or "").startswith(old):
                         o[f] = new + o[f][len(old):]
+                    # photo_folder: numbered photos that sit in a sub-folder on the server
+                    pf = ex.get("photo_folder") or {}
+                    if pf and str(o.get(f) or "").startswith(new) and re.fullmatch(pf["match"], o[f][len(new):]):
+                        o[f] = new + pf["folder"] + o[f][len(new):]
     os.makedirs(ctx["out_dir"], exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)

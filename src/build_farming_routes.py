@@ -72,6 +72,7 @@ def build(key, pts=False):
     base, seen, routes = cfg["image_base"], set(), []
     for r in cfg["routes"]:
         slug, stops = _slug(cfg, r), []
+        here = base + r.get("folder", "")          # photos: a folder per route; maps stay in the main one
         for i, s in enumerate(r["stops"], 1):
             for ref in s["refs"]:
                 if ref in seen:
@@ -80,7 +81,7 @@ def build(key, pts=False):
                     raise SystemExit(f"[farming-routes] {key}: {ref} is not a fixed spawn on the guide")
                 seen.add(ref)
             sp = known.get(s["refs"][0]) or {}
-            photos = [{k: base + v for k, v in p.items()} for p in s.get("photos") or []]
+            photos = [{k: here + v for k, v in p.items()} for p in s.get("photos") or []]
             if not photos and (sp.get("image_top") or sp.get("image_bottom")):
                 photos = [{k: v for k, v in (("map", sp.get("image_top")),
                                              ("photo", sp.get("image_bottom"))) if v}]
