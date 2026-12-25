@@ -96,12 +96,27 @@ def food_points(regions, geo, R):
     return pts
 
 
+def route_rows(rows, key):
+    """Number the stops of a region that has a row in data/spawn_route_order.tsv in
+    that order (the page's order); every other region stays A-Z."""
+    from spawns_engine import route_order
+    marks = route_order.load(f"{SLUG}:{key}")["markers"]
+    def rank(r):
+        o = marks.get(r["region"]) or []
+        return (r["region"], o.index(r["marker"]) if r["marker"] in o else len(o),
+                r["marker"], r["source_type"])
+    rows = sorted(rows, key=rank)
+    for i, r in enumerate(rows, 1):
+        r["n"] = i
+    return rows
+
+
 def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=False, conn=None):
     R._PAGE["slug"] = key          # per-page legend names (PAGE_TYPE_LABELS)
     pts = food_points(regions, geo, R)
     ext = [p for p in pts if p["space"] == R.APPALACHIA_SPACE]
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
-    rows = R.cluster_by_marker(ext, to_px)
+    rows = route_rows(R.cluster_by_marker(ext, to_px), key)
     bg = R.icon_background(to_px)   # map-marker icons, like every farming map
     tiles = []
     # yellow "how many" numbers, no dots; internal ones in white at the door (24 Dec 2026)

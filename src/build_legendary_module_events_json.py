@@ -15,6 +15,11 @@ drop-rate-engine ones, and chances come from rng76 (_entry_pick_and_cn, first_ma
 Pick-one lists whose entries carry their own GetRandomPercent use the exact formula in
 drop-rate-engine 3e (rng76 itself still shows those as an even split).
 
+MUTATED AND DOUBLE  The mutated version of each public event, and the double mutation Daily Op, are
+rows of their own (Duchess, 25 Dec 2026). Which events can mutate comes from the reward rows that
+check GetPublicEventHasMutation. They are added after the history snapshot, so splitting a row
+never shows up as a change.
+
 HISTORY  data/legendary_module_events_history/<YYYY-MM>.json is one small snapshot per live export.
 The page's "What Has Changed" list and NEW pills are the differences between them. A PTS build
 is compared with the newest live snapshot, and never writes one.
@@ -41,12 +46,13 @@ import tsv_source  # noqa: E402
 csv.field_size_limit(10 ** 9)
 TAG = "[legendary_module_events]"
 MODULE = "005652F9"
+MUTATED_URL = "/df/mutated-events/mutated-events-all-rewards/"
 MUTATED = "0067F389"              # LL_MutatedEvents_Rewards
 HIST = os.path.join(REPO, "data", "legendary_module_events_history")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 CUT = re.compile(r"^(zzz|del_|debug)|_TEMPLATE_|^P62_", re.I)   # P62 = the Drifter quest that never went live
 
-GROUPS = ["Public Events", "Seasonal Events", "Bounty Hunting", "Hideouts", "Daily Ops", "Expeditions", "Raids", "Bosses"]
+GROUPS = ["Public Events", "Mutated Events", "Seasonal Events", "Bounty Hunting", "Hideouts", "Daily Ops", "Expeditions", "Raids", "Bosses"]
 GROUP_BY_URL = [("/df/public-events/", "Public Events"), ("/df/seasonal-events/", "Seasonal Events"), ("/df/hideouts/", "Hideouts"),
                 ("/df/daily-ops/", "Daily Ops"), ("/df/activities/", "Activities")]
 BOUNTY = {  # quest EDID part -> (name, page)
@@ -62,6 +68,8 @@ BOSSES = {  # the boss's own loot list -> (name, page, what to do)
     "HIDE_crLLD_Drifter_Rewards": ("The Drifter", "/df/hideouts/drifter-guide/", "Kill the Drifter and open the loot bag"),
 }
 HIDEOUT_STAGE = {1000: "Easy hideout", 1010: "Medium hideout", 1020: "Hard hideout", 1030: "Marked hideout"}
+
+DOUBLE = "Double mutation op, "       # daily ops results that move to the double mutation row
 
 warnings = []
 
@@ -334,7 +342,7 @@ def scenarios(seen):
     if keys == {"stage"}:
         return [(HIDEOUT_STAGE.get(n, f"Stage {n}"), {"stage": n}) for n in sorted(seen["stage"], reverse=True)]
     if "elder" in keys:
-        return [("Double mutation op, every Elder clear", {"elder": 1, "double": 1, "received": 1}),
+        return [(DOUBLE + "every Elder clear", {"elder": 1, "double": 1, "received": 1}),
                 ("Elder rank, first time each day", {"elder": 1, "double": 0, "received": 0}),
                 ("Elder rank again the same day", {"elder": 1, "double": 0, "received": 1}),
                 ("Paladin or Knight rank", {"elder": 0, "double": 0, "received": 0})]
@@ -377,6 +385,8 @@ def collect(g, dist):
     by_quest, skipped = collections.defaultdict(list), set()
     gmrw = rows(g.pick("GMRW_Export_*.tsv"))
     g.full = "ConditionsFull" in gmrw[0]            # exports before Sep 2026 only hold the function names
+    g.mutates = {fid(r["ParentQuestLink"]) for r in gmrw if fid(r.get("RewardedItem")) == MUTATED and not CUT.search(r["EDID"])
+                 and "GetPublicEventHasMutation(" in (r.get("ConditionsFull") or "")}
     for r in gmrw:
         lid = fid(r.get("RewardedItem"))
         if lid not in g.closure or CUT.match(r["EDID"]) or r["EDID"].startswith("ChallengeReward"):
@@ -393,18 +403,15 @@ def collect(g, dist):
         if not qs:
             skipped.add(r["EDID"])
 
+    g.mutated_ways = {}
     events, raids, expos = {}, collections.defaultdict(dict), collections.defaultdict(list)
-    for q, rws in by_quest.items():
-        seen = collections.defaultdict(set)
-        for need, *_ in rws:
-            for k, v in need.items():
-                seen[k].add(v)
+    def payouts(rws, seen, mutated):
+        """The ways to finish one quest and what each gives."""
         ways = []
-        unsure = not g.full and len(rws) > 1
         for label, state in scenarios(seen):
             totals = []
             for power in sorted(seen.get("power") or {None}, key=str):
-                st, s = dict(state, power=power, mutated=0), NONE
+                st, s = dict(state, power=power, mutated=mutated), NONE
                 for need, chance, lid, count, _e in rws:
                     if "other" not in need and all(st.get(k) == v for k, v in need.items()):
                         one = g.spread(lid, st)
@@ -412,8 +419,17 @@ def collect(g, dist):
                             s = add(s, mix([(chance, one)]))
                 totals.append(s)
             if any(text(t) != text(totals[0]) for t in totals):
-                warn(f"{quest.get(q)}: payout depends on the mainframe power")
+                warn(f"{rws[0][4]}: payout depends on the mainframe power")
             ways.append(way(label, totals[-1]))
+        return ways
+
+    for q, rws in by_quest.items():
+        seen = collections.defaultdict(set)
+        for need, *_ in rws:
+            for k, v in need.items():
+                seen[k].add(v)
+        unsure = not g.full and len(rws) > 1
+        ways = payouts(rws, seen, 0)
         if all(w["modules"] == "None" for w in ways):
             continue
         # difficulties that all pay the same are one line
@@ -436,6 +452,8 @@ def collect(g, dist):
             name, url = page.get(q) or by_name.get(bare.lower()) or (bare, "")
             grp = next((n for u, n in GROUP_BY_URL if url.startswith(u)), "Public Events")
             events[q] = {"id": q, "name": name, "url": url, "group": grp, "ways": ways, "unsure": unsure}
+            if q in g.mutates:
+                g.mutated_ways[q] = payouts(rws, seen, 1)
         else:
             skipped.add(full or edid)
     for k, v in expos.items():
@@ -466,6 +484,26 @@ def collect(g, dist):
 def snap(events):
     """An old export that can't tell which reward rows apply together is kept as unknown, never guessed."""
     return {e["id"]: {"name": e["name"], "ways": None if e.get("unsure") else [[w["do"], w["modules"]] for w in e["ways"]]} for e in events}
+
+
+def split_versions(g, events):
+    """Rows of their own for mutated public events and the double mutation Daily Op."""
+    out = []
+    for e in events:
+        double = [w for w in e["ways"] if w["do"].startswith(DOUBLE)]
+        if double:
+            out.append(dict(e, id=e["id"] + "-double", name=e["name"] + " - Double Mutation",
+                            ways=[dict(w, do=w["do"][len(DOUBLE):][0].upper() + w["do"][len(DOUBLE) + 1:]) for w in double]))
+            e = dict(e, ways=[w for w in e["ways"] if w not in double])
+        out.append(e)
+        if e["id"] in g.mutated_ways:
+            m = dict(e, id=e["id"] + "-mutated", name=e["name"] + " - Mutation Invasion", group="Mutated Events", url=MUTATED_URL, ways=g.mutated_ways[e["id"]])
+            m.pop("changed", None)
+            out.append(m)
+    missing = g.mutates - {e["id"] for e in events}
+    if missing:
+        warn(f"can mutate, but not on the page: {sorted(missing)}")
+    return out
 
 
 def label(ym):
@@ -564,6 +602,8 @@ def main():
         e.pop("unsure", None)
         if e["id"] in latest:
             e["changed"] = latest[e["id"]]
+    events = split_versions(g, events)
+    for e in events:
         e["best"] = max(e["ways"], key=lambda w: w["average"])["modules"]
         e["bestAverage"] = max(w["average"] for w in e["ways"])
     events.sort(key=lambda e: (GROUPS.index(e["group"]) if e["group"] in GROUPS else 99, -e["bestAverage"], e["name"].lower().replace("the ", "", 1)))

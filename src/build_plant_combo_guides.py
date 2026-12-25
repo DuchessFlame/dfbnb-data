@@ -51,6 +51,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import build_farming_used_for as B
+import build_farming_routes  # route pages (Thistle)
 import farming_spawns_sources as sources
 import perk_ranks
 import rng76
@@ -1093,6 +1094,9 @@ def build_wild(key, ex, ctx):
     if notes:
         doc["fixed_note"] = notes
     doc["regions"] = regions
+    routes = build_farming_routes.link_rows(key)   # regions walked as routes, each on its own page
+    if routes:
+        doc["route_links"] = routes
     doc["chance_spawns"] = merge_chance([pd])
     if ex.get("gallery"):
         doc["gallery"] = [dict({"url": doc["map_base"] + g["file"], "caption": g["caption"],
@@ -1108,6 +1112,8 @@ def build_wild(key, ex, ctx):
     os.makedirs(ctx["out_dir"], exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
+    if routes:
+        build_farming_routes.build(key, ctx["channel"] == "pts")
     n = sum(l["count"] for r in regions for l in r["locations"])
     uf = doc["used_for"]
     print(f"  {slug:<24} fixed:{n:>5}  {name} [{fid} {sig}]: v{len(doc['vendor_list'])} "
