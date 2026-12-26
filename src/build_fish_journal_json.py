@@ -184,13 +184,15 @@ def newest(directory, prefix, pts=False):
     PTS names embed '_PTS_<YYYY-MM-DD>_<HHMM>'. Returns a path or None."""
     months = {"Jan":1,"Feb":2,"March":3,"Mar":3,"Apr":4,"May":5,"June":6,"Jun":6,"July":7,"Jul":7,
               "Aug":8,"Sep":9,"Oct":10,"Nov":11,"Dec":12}
-    best, bestkey = None, (-1, -1, -1, -1)
+    best, bestkey = None, (-1, -1, -1, -1, -1)
     for p in glob.glob(os.path.join(directory, prefix + "*.tsv")):
         b = os.path.basename(p)
         if pts:
             m = re.search(r"_PTS_(\d{4})-(\d{2})-(\d{2})_(\d{4})", b)
             if not m: continue
-            key = (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)))
+            # On a tie the plain export beats its side files (ALCH_..._Effects), as below.
+            key = (int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)),
+                   1 if b.lower().endswith(m.group(4) + ".tsv") else 0)
         else:
             if "PTS" in b: continue
             m = re.search(r"_([A-Za-z]+)_(\d{4})", b)
@@ -199,7 +201,7 @@ def newest(directory, prefix, pts=False):
             # August, April) count too; they used to read as month 0, which made
             # July 2026 look newest. On a tie the plain export beats its side files.
             key = (int(m.group(2)), months.get(m.group(1)[:3].title(), 0),
-                   1 if b.lower().endswith(m.group(2) + ".tsv") else 0, 0)
+                   1 if b.lower().endswith(m.group(2) + ".tsv") else 0, 0, 0)
         if key > bestkey: bestkey, best = key, p
     return best
 

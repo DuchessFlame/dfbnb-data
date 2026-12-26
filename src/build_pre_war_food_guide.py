@@ -111,6 +111,7 @@ from spawns_engine import build as ebuild
 from spawns_engine import route_order
 from spawns_engine import internal
 from spawns_engine.classify import make_farming_classify
+from spawns_configs.farming import _apply_guide_extras
 
 csv.field_size_limit(10 ** 9)
 
@@ -1133,6 +1134,13 @@ def build(ctx, state_path=None, budget=None, only=None):
             doc["interior_maps"] = interior_maps(name, slug, base, prev_ints)
             # An indoor spot shows its interior map in the Map location slot (as the
             # NPC spawn pages do). A photo Duchess has added there always wins.
+            # A map left in the folder for a place no longer on the page (an instanced copy
+            # counted with its main building, like Watoga Raider Arena) gets no card.
+            here = {MARKER_RENAMES.get(l["marker"], l["marker"]) for r in doc["regions"]
+                    + [r for f in doc.get("fixed_items") or [] for r in f["regions"]] for l in r["locations"]}
+            for m in [m for m in doc["interior_maps"] if m["name"] not in here]:
+                print(f"    {name}: no spawns at {m['name']}, map card left off")
+            doc["interior_maps"] = [m for m in doc["interior_maps"] if m["name"] in here]
             ints = {m["name"]: m["url"] for m in doc["interior_maps"]}
             for reg in doc["regions"] + [r for f in doc.get("fixed_items") or []
                                          for r in f["regions"]]:
@@ -1144,6 +1152,13 @@ def build(ctx, state_path=None, budget=None, only=None):
                     if not top or top.endswith("-cell-map.jpg"):
                         loc["image_top"] = ints.get(
                             MARKER_RENAMES.get(loc["marker"], loc["marker"]), "")
+        # Duchess's own photos, notes and grouped spots (data/farming_guide_extras.json,
+        # keyed by food). After the interior maps, so her map shot wins over a cell map.
+        for it in foods:
+            fi = next((f for f in doc.get("fixed_items") or [] if f["key"] == it["key"]), None)
+            if fi or not doc.get("fixed_items"):
+                _apply_guide_extras({"slug": it["key"], "name": it["name"]},
+                                    fi["regions"] if fi else doc["regions"])
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)
         manifest.append(collections.OrderedDict([

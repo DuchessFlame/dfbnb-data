@@ -23,10 +23,10 @@ Numbers are never reused. If a check becomes automatic, move it to "Retired" wit
 - Page:       every page (a failed build means pages keep old numbers and nothing says so)
 - When:       after push
 - Channel:    both
-- Now:        both failed from about 23 to 26 Dec 2026 at "Verify export selection (tsv_source lint)". Fixed on the PC 26 Dec, waiting on a push.
+- Now:        both failed from about 23 to 26 Dec 2026: first at the export lint, then because GitHub had no Pillow (map scripts imported by the guide builds), plus two builds that could pick a side file (_Explosions, _Effects) over the main export. All fixed on the PC 26 Dec, waiting on a push.
 - Check:      before the push `python3 src/tsv_source.py --lint` must exit 0. After it, the newest finished run of `dfbnb-patch-build.yml` and `dfbnb-pts-build.yml` in the GitHub API must be `success`.
 - If changed: name the failed step from the run's /jobs and fix it. Say how long it has been failing.
-- Last checked: 26 Dec 2026, both, FAILED (fix made, not pushed)
+- Last checked: 26 Dec 2026, both, FAILED (fixes made, not pushed)
 
 ### 2. PTS curve numbers that differ from live
 - Page:       every PTS page with a value that scales (Health, level, pieces worn)
@@ -49,12 +49,12 @@ Numbers are never reused. If a check becomes automatic, move it to "Retired" wit
 - Last checked: 26 Dec 2026, both, no change
 
 ### 4. Only 4 star enemies drop a mod box
-- Page:       How to Obtain > Enemies, "Any 4★ legendary enemy" and "Enemies with 1 to 3 stars never drop a mod box."
+- Page:       How to Obtain > Enemies, "Any 4★ legendary enemy" (the extra 1 to 3 stars line was removed 26 Dec 2026: it read as if legendary enemies drop nothing)
 - When:       after exports
 - Channel:    both
 - Now:        in LegendaryItems_LL_Creatures_AllItems [LVLI:007A1982] the mod box entry (007A1985 LegendaryItems_LL_LegendaryShards_All) has the condition HasKeyword EpicCreature_Rank4Keyword [KYWD:007A197F] (live and PTS, 26 Dec 2026).
 - Check:      find that entry in the newest LVLI_Export_*_LVLI_Entries.tsv and read its condition. Also look for 007A1985 in any other list.
-- If changed: edit both sentences in src/build_legendary_star_pages_json.py (holder_label and annotate_drops, plus the note in box_drop_routes).
+- If changed: edit the wording in src/build_legendary_star_pages_json.py (holder_label, plus the note in box_drop_routes).
 - Last checked: 26 Dec 2026, both, no change
 
 ### 5. Pint-Sized Phantom Pack is only around during The Slasher

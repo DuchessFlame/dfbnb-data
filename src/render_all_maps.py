@@ -47,7 +47,9 @@ try:
 except ModuleNotFoundError as e:
     # Pillow does the drawing and is the one dependency this script has that the
     # rest of the repo does not. Say so plainly instead of dumping a traceback.
-    if e.name in ("PIL", "Pillow"):
+    # Only when it is run by itself: the guide builders import this file for its folder
+    # names, and sys.exit() here stopped the whole GitHub build (26 Dec 2026).
+    if e.name in ("PIL", "Pillow") and __name__ == "__main__":
         sys.exit("Pillow is not installed — that is what draws the maps.\n"
                  "Install it and run this again:\n\n"
                  "    pip install pillow\n")

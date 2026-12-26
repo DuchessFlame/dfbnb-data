@@ -227,7 +227,9 @@ class Src:
                  if not (exclude and any(x in os.path.basename(p) for x in
                                          ([exclude] if isinstance(exclude, str) else exclude)))]
             c = [p for p in c if os.path.isfile(p)]
-            return max(c, key=tsv_source.export_key) if c else None
+            # same month: the main export beats its companions (MGEF_Export_December_2026
+            # over ..._Explosions), whatever order the folder is listed in (26 Dec 2026)
+            return max(c, key=lambda p: (tsv_source.export_key(p), not tsv_source._is_companion(p, c))) if c else None
         p = find(self.data_dir)
         if not p and self.pts:
             p = find(self.live_dir)
@@ -1298,8 +1300,6 @@ def annotate_drops(D, drops):
         if names:
             d["cond"] = f"The {and_list(names)} bosses only appear during their seasonal events."
     for d in drops:
-        if d["group"] == "Legendary enemies":
-            d["cond"] = "Enemies with 1 to 3 stars never drop a mod box."
         m = re.search(r"\[MGEF:([0-9A-F]{8})\]", d["holder"])
         if m:
             who, edids = pack_droppers(D, m.group(1))

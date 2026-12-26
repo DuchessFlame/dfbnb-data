@@ -76,8 +76,9 @@ def food_points(regions, geo, R):
     pts = []
     for reg in regions:
         for loc in reg.get("locations") or []:
-            for sp in loc.get("spawns") or []:
-                ref = sp.get("ref") or ""
+            # one photo can cover several spots ("#1 to #3"): draw every one of them
+            for sp, ref in [(s, r) for s in loc.get("spawns") or []
+                            for r in (s.get("refs") or [s.get("ref") or ""])]:
                 g = geo.get(str(int(ref, 16))) if ref else None
                 if g:
                     space, x, y = int(g["space"]), float(g["x"]), float(g["y"])

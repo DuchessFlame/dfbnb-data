@@ -357,7 +357,9 @@ def _apply_guide_extras(cfg, regions_out):
     groups: [[ref, ...]], spawns: {ref: {directions, map, item}}}}}}
     Marker names are the ones the page shows. The file always wins, so a page can be
     rebuilt from scratch. A group is several spots in one photo: they become one block,
-    "Cream #1 to #4". Returns the slug's entry."""
+    "Cream #1 to #4". A spawn can also have "entrance": file (the way in, shown before the
+    item) and "more": [[file, caption], ...] (close-ups, shown after it).
+    Returns the slug's entry."""
     try:
         with open(GUIDE_EXTRAS, encoding="utf-8") as fh:
             ex = json.load(fh).get(cfg["slug"]) or {}
@@ -389,7 +391,9 @@ def _apply_guide_extras(cfg, regions_out):
                     print(f"  [WARN] {cfg['slug']}: {where}: spot {ref} is not in the game data")
                     continue
                 for k, v in (("directions", s.get("directions")), ("image_top", img(s.get("map"))),
-                             ("image_bottom", img(s.get("item")))):
+                             ("image_bottom", img(s.get("item"))),
+                             ("image_entrance", img(s.get("entrance"))),
+                             ("images_more", [{"url": img(f), "caption": c} for f, c in s.get("more") or []])):
                     if v:
                         sp[k] = v
             for grp in t.get("groups") or []:
