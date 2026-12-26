@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-26T09:54:02Z",
+ "generated": "2026-12-26T10:33:59Z",
  "channel": "live",
  "learnChance": {
   "1": 1.0,
@@ -25,6 +25,21 @@
     "Power Armour"
    ],
    "headline": "+10% DMG Per Kill While on Kill Streak",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+10% damage for each kill while on a kill streak, up to +100% at 10 kills."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+10 Damage and Energy Resistance for each kill while on a kill streak, up to +100 at 10 kills."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -33,6 +48,64 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 19,
+     "rate": 0.05263157894736842,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 22,
+     "rate": 0.045454545454545456,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 26,
+     "rate": 0.038461538461538464,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 28,
+     "rate": 0.03571428571428571,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon",
+      "Melee weapon",
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -48,6 +121,12 @@
     "Weapons"
    ],
    "headline": "+50 Armour penetration (ignores target armour)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Your attacks ignore 50% of the target's Damage Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -119,6 +198,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -195,6 +275,21 @@
     "Power Armour"
    ],
    "headline": "Up to +50% Damage based on Caps you have",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "Damage goes up with the caps you carry, up to +50% at 29,000 caps."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Reflects some of the damage you take back at the attacker. The more caps you carry, the more it reflects (up to +10 Damage Reflection)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -312,6 +407,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -388,6 +484,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Humans",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to humans."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from humans for each piece worn with Assassin's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -512,6 +623,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -586,6 +698,12 @@
     "Power Armour"
    ],
    "headline": "Automatically use a Stimpak when Hit While Health is 25% or less, once every 60 seconds",
+   "desc": [
+    {
+     "to": [],
+     "text": "Automatically uses a Stimpak when you are hit while your Health is at 25% or less, once every 60 seconds."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -651,6 +769,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -723,6 +842,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases up to +50 as damage resistance Decreases",
+   "desc": [
+    {
+     "to": [],
+     "text": "The lower your Damage Resistance, the more damage you do:\n0 Damage Resistance = +50%\n20 Damage Resistance = +30%\n40 Damage Resistance = +17%\n60 Damage Resistance or more = +5%"
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -786,6 +911,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -858,6 +984,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases up to +130% as Health Decreases",
+   "desc": [
+    {
+     "to": [],
+     "text": "The lower your Health, the more damage you do, up to +130% at 20% Health or less. No bonus at full Health."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -926,6 +1058,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1000,6 +1133,12 @@
     "Power Armour"
    ],
    "headline": "Grants up to 10% Damage Reduction at lower Health Percent",
+   "desc": [
+    {
+     "to": [],
+     "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 20% Health or below. Pieces stack (about 41% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1065,6 +1204,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1139,6 +1279,12 @@
     "Power Armour"
    ],
    "headline": "Makes you invisible",
+   "desc": [
+    {
+     "to": [],
+     "text": "You turn invisible while you are sneaking and standing still (not while downed)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1204,6 +1350,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1278,6 +1425,12 @@
     "Power Armour"
    ],
    "headline": "Being Hit in Melee causes the Player to become Invisible Once Every 30 Seconds",
+   "desc": [
+    {
+     "to": [],
+     "text": "Being hit by a melee attack makes you invisible for 2 seconds, once every 30 seconds."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1341,6 +1494,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1413,6 +1567,12 @@
     "Weapons"
    ],
    "headline": "+50% Execute Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage when your target's Health is at 40% or below."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1479,6 +1639,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1555,6 +1716,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Insects",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to insects and mirelurks."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from insects and mirelurks for each piece worn with Exterminator's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1674,6 +1850,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1746,6 +1923,12 @@
     "Melee weapons"
    ],
    "headline": "Target kills makes you go feral faster",
+   "desc": [
+    {
+     "to": [],
+     "text": "Ghouls only: kills with this weapon fill your Feral meter faster."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1754,6 +1937,29 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 26,
+     "rate": 0.038461538461538464,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -1769,6 +1975,12 @@
     "Weapons"
    ],
    "headline": "Damage on Consecutive Hits: +1% per furious stack",
+   "desc": [
+    {
+     "to": [],
+     "text": "Each hit in a row on the same target builds Onslaught stacks: +5% damage per stack, up to 9 extra stacks (+45%)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -1838,6 +2050,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -1914,6 +2127,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Ghouls",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to ghouls."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from ghouls for each piece worn with Ghoul Slayer's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2034,6 +2262,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2106,6 +2335,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases up to +40% as you Fill Your Hunger and Thirst Meters",
+   "desc": [
+    {
+     "to": [],
+     "text": "+5% damage for each Hunger and Thirst tier you fill, up to +40%. Humans only, it does nothing for ghouls."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2169,6 +2404,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2241,6 +2477,12 @@
     "Armour"
    ],
    "headline": "Grants up to 10% Damage Reduction at Higher Encumberance",
+   "desc": [
+    {
+     "to": [],
+     "text": "The heavier your load, the less damage you take: up to 10% less for each piece worn, at its best at 150% of your carry weight. Pieces stack (about 41% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2277,6 +2519,7 @@
      "rateText": "5%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2353,6 +2596,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Animals",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to animals."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from animals for each piece worn with Hunter's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2473,6 +2731,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2545,6 +2804,12 @@
     "Weapons"
    ],
    "headline": "+50% Damage Against Targets above 60% Health",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage against targets at 60% Health or more."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2611,6 +2876,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2683,6 +2949,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases up to +100% as Health Increases",
+   "desc": [
+    {
+     "to": [],
+     "text": "The more Health you have, the more damage you do, up to +100% at 1,000 Health."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2750,6 +3022,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2822,6 +3095,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases per Addiction up to +100%",
+   "desc": [
+    {
+     "to": [],
+     "text": "+10% damage for each addiction you have, up to +100% with 10 addictions."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2887,6 +3166,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -2959,6 +3239,12 @@
     "Armour"
    ],
    "headline": "Automatically Revive Yourself with a Stimpak. Cooldown 5 minutes, reduced by 60 seconds per additional Life Saving mod",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you are downed, you revive yourself with a Stimpak. Cooldown 5 minutes, 60 seconds shorter for each other Life Saving piece you wear."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -2997,6 +3283,7 @@
      "rateText": "5%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -3073,6 +3360,21 @@
     "Power Armour"
    ],
    "headline": "Damage Increases up to +40% as you Fill Your Feral Meter",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+5% damage for each Feral tier you fill, up to +40%."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take less damage as you fill your Feral meter: up to 6% less for each piece worn. Pieces stack (about 27% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3081,6 +3383,64 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 19,
+     "rate": 0.05263157894736842,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 22,
+     "rate": 0.045454545454545456,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 26,
+     "rate": 0.038461538461538464,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 28,
+     "rate": 0.03571428571428571,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon",
+      "Melee weapon",
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -3096,6 +3456,12 @@
     "Weapons"
    ],
    "headline": "Attacks will Heal Friendly Targets by 5% Health",
+   "desc": [
+    {
+     "to": [],
+     "text": "Your hits heal friendly players by 5% of their Health (not turrets)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3163,6 +3529,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -3239,6 +3606,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Super Mutants",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to super mutants."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from super mutants for each piece worn with Mutant Slayer's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3358,6 +3740,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -3434,6 +3817,21 @@
     "Power Armour"
    ],
    "headline": "Damage Increases up to +50% as you gain Mutations",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+5% damage for each mutation you have, up to +50% with 10 mutations."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take less damage as you gain mutations: up to 5% less for each piece worn. Pieces stack (about 23% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3551,6 +3949,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -3627,6 +4026,21 @@
     "Power Armour"
    ],
    "headline": "+50 Damage",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage while cloaked."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+4 Perception and +4 Agility while cloaked."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3747,6 +4161,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -3821,6 +4236,12 @@
     "Power Armour"
    ],
    "headline": "Increases Max Health up to +40 as you Fill Your Hunger and Thirst Meters",
+   "desc": [
+    {
+     "to": [],
+     "text": "Up to +40 Max Health as you fill your Hunger and Thirst meters (ghouls too)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3886,6 +4307,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -3958,6 +4380,12 @@
     "Ranged weapons"
    ],
    "headline": "+300% magazine size",
+   "desc": [
+    {
+     "to": [],
+     "text": "Quadruples the magazine size (+300%)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -3998,6 +4426,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4072,6 +4501,12 @@
     "Power Armour"
    ],
    "headline": "+0.5 Heal Rate",
+   "desc": [
+    {
+     "to": [],
+     "text": "Your Health slowly regenerates: +0.5 Heal Rate for each piece worn, up to +2.5 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4135,6 +4570,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4207,6 +4643,12 @@
     "Ranged weapons"
    ],
    "headline": "+100% Damage to distant Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "+100% damage to distant targets."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4215,6 +4657,29 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 28,
+     "rate": 0.03571428571428571,
+     "sources": [
+      "Fallen Deputy's Packs (Basic, Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -4230,6 +4695,12 @@
     "Weapons"
    ],
    "headline": "+100% Sneak Attack Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+100% sneak attack damage."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4293,6 +4764,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4365,6 +4837,12 @@
     "Weapons"
    ],
    "headline": "Reduce Your Target's Damage Output by 25% for 5 seconds",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you hit a target, it deals 25% less damage for 5 seconds."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4435,6 +4913,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4511,6 +4990,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Robots",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to robots."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from robots for each piece worn with Troubleshooter's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4630,6 +5124,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4702,6 +5197,12 @@
     "Ranged weapons"
    ],
    "headline": "+50% spread (min)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Shoots one extra projectile, with a +75% damage bonus and a little more spread and recoil."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4747,6 +5248,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4819,6 +5321,12 @@
     "Armour"
    ],
    "headline": "Gain up to +3 to All S.P.E.C.I.A.L. Stats (except END) when Health is Low",
+   "desc": [
+    {
+     "to": [],
+     "text": "Gain up to +3 to every S.P.E.C.I.A.L. except Endurance when your Health is low:\n20% Health or less = +3\n40% Health = +2\n60% Health = +1\nAbove 60% Health = no bonus"
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4855,6 +5363,7 @@
      "rateText": "5%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -4927,6 +5436,12 @@
     "Weapons"
    ],
    "headline": "Restore 2% Health over 2 seconds when you Hit a Target",
+   "desc": [
+    {
+     "to": [],
+     "text": "Restore 2% Health over 2 seconds when you hit a target."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -4995,6 +5510,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5069,6 +5585,12 @@
     "Power Armour"
    ],
    "headline": "Grants up to 6% Damage Reduction as Health Increases",
+   "desc": [
+    {
+     "to": [],
+     "text": "The more Health you have, the less damage you take: up to 6% less for each piece worn, at its best at 1,000 Health. Pieces stack (about 27% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5132,6 +5654,7 @@
      "rateText": "5.8824%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5208,6 +5731,21 @@
     "Power Armour"
    ],
    "headline": "+50% Damage to Scorched",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+50% damage to scorched."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "Take 15% less damage from scorched for each piece worn with Zealot's (about 56% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5327,6 +5865,7 @@
      "rateText": "4%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5401,6 +5940,12 @@
     "Power Armour"
    ],
    "headline": "+2 Agility",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Agility."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5448,6 +5993,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5522,6 +6068,12 @@
     "Power Armour"
    ],
    "headline": "+25 Environmental Disease Resistance",
+   "desc": [
+    {
+     "to": [],
+     "text": "Lowers your chance of catching a disease from the world around you: +25 Environmental Disease Resistance for each piece worn, up to +125 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5567,6 +6119,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5639,6 +6192,12 @@
     "Ranged weapons"
    ],
    "headline": "+50% Bash Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage when you bash with the gun."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5668,6 +6227,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5742,6 +6302,12 @@
     "Power Armour"
    ],
    "headline": "+2 Charisma",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Charisma."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5787,6 +6353,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5859,6 +6426,12 @@
     "Weapons"
    ],
    "headline": "+50% Limb Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to limbs."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -5912,6 +6485,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -5988,6 +6562,21 @@
     "Power Armour"
    ],
    "headline": "+0.3% Cryo Damage",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+30% Cryo damage."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+50 Cryo Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6033,6 +6622,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6107,6 +6697,12 @@
     "Power Armour"
    ],
    "headline": "Increase All Resistances by +25",
+   "desc": [
+    {
+     "to": [],
+     "text": "+25 to Energy, Fire, Cryo, Poison and Radiation Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6117,6 +6713,40 @@
     7
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 18,
+     "rate": 0.05555555555555555,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 19,
+     "rate": 0.05263157894736842,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -6134,6 +6764,12 @@
     "Power Armour"
    ],
    "headline": "+2 Endurance",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Endurance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6181,6 +6817,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6253,6 +6890,12 @@
     "Ranged weapons"
    ],
    "headline": "Projectiles Explode for +20% Weapon Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "Bullets explode when they hit, dealing an extra 20% of the weapon's damage as area damage."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6286,6 +6929,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6358,6 +7002,12 @@
     "Armour"
    ],
    "headline": "Fortify Limb Resistance based on Kill Streak count",
+   "desc": [
+    {
+     "to": [],
+     "text": "While on a kill streak, +1% Limb Damage Resistance for each kill, up to +10% at 10 kills."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6366,6 +7016,29 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 19,
+     "rate": 0.05263157894736842,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -6383,6 +7056,12 @@
     "Power Armour"
    ],
    "headline": "Hunger and Thirst Grow 10% Slower",
+   "desc": [
+    {
+     "to": [],
+     "text": "Hunger and Thirst grow 10% slower for each piece worn, up to 50% slower with all 5 pieces (ghouls too)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6430,6 +7109,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6504,6 +7184,12 @@
     "Power Armour"
    ],
    "headline": "Receive 7% Less Explosion Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "Take less damage from explosions, more for each piece worn:\n1 piece = 7% less\n2 pieces = 14% less\n3 pieces = 20% less\n4 pieces = 25% less\n5 pieces = 30% less"
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6551,6 +7237,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6627,6 +7314,21 @@
     "Power Armour"
    ],
    "headline": "+0.3% RAD Damage",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+30% Radiation damage."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+50 Radiation Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6672,6 +7374,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6744,6 +7447,12 @@
     "Melee weapons"
    ],
    "headline": "+40% Power Attack Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+40% power attack damage."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6776,6 +7485,7 @@
      "rateText": "14.2857%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6848,6 +7558,12 @@
     "Ranged weapons"
    ],
    "headline": "+25% Damage While Aiming",
+   "desc": [
+    {
+     "to": [],
+     "text": "+25% damage while aiming down the sights."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -6885,6 +7601,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -6957,6 +7674,12 @@
     "Weapons"
    ],
    "headline": "Replenish 15 Action Points with Each Kill",
+   "desc": [
+    {
+     "to": [],
+     "text": "Each kill restores 15 Action Points."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7002,6 +7725,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7076,6 +7800,12 @@
     "Power Armour"
    ],
    "headline": "+2 Intelligence",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Intelligence."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7121,6 +7851,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7193,6 +7924,12 @@
     "Ranged weapons"
    ],
    "headline": "The last round in a magazine has a 25% chance to Deal +100% Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "The last round in each magazine has a 25% chance to deal +100% damage."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7224,6 +7961,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7298,6 +8036,12 @@
     "Power Armour"
    ],
    "headline": "+2 Luck",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Luck."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7345,6 +8089,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7419,6 +8164,12 @@
     "Power Armour"
    ],
    "headline": "Gain Health over time while on a Kill Streak. Effect becomes stronger the higher the Kill Streak",
+   "desc": [
+    {
+     "to": [],
+     "text": "While on a kill streak, you regain Health over time: +0.3 Health for each kill in the streak, up to +3 at 10 kills."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7429,6 +8180,40 @@
     60
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 18,
+     "rate": 0.05555555555555555,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 19,
+     "rate": 0.05263157894736842,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -7446,6 +8231,12 @@
     "Power Armour"
    ],
    "headline": "+2 Perception",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Perception."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7493,6 +8284,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7565,6 +8357,12 @@
     "Melee weapons"
    ],
    "headline": "Target Kills have 50% chance to grant a low amount of caps",
+   "desc": [
+    {
+     "to": [],
+     "text": "Kills have a 50% chance to give you a small amount of caps."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7575,6 +8373,29 @@
     62
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -7594,6 +8415,21 @@
     "Power Armour"
    ],
    "headline": "+0.3% Poison Damage",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+30% Poison damage."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+50 Poison Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7639,6 +8475,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7713,6 +8550,12 @@
     "Power Armour"
    ],
    "headline": "+5 Action Point regen",
+   "desc": [
+    {
+     "to": [],
+     "text": "+5 Action Point regeneration for each piece worn, up to +25 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7758,6 +8601,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7834,6 +8678,21 @@
     "Power Armour"
    ],
    "headline": "+0.3% Fire Damage",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "+30% Fire damage."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "+50 Fire Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -7879,6 +8738,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -7952,6 +8812,20 @@
     "Melee weapons"
    ],
    "headline": "+25% attack speed",
+   "desc": [
+    {
+     "to": [
+      "Ranged weapons"
+     ],
+     "text": "+25% attack speed. Charging weapons also charge 25% faster."
+    },
+    {
+     "to": [
+      "Melee weapons"
+     ],
+     "text": "+40% attack speed."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8011,6 +8885,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8083,6 +8958,12 @@
     "Melee weapons"
    ],
    "headline": "+50 Blocked Damage Reflection",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you block a melee attack, part of the damage goes back to the attacker (+50 Blocked Damage Reflection)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8113,6 +8994,7 @@
      "rateText": "14.2857%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8187,6 +9069,12 @@
     "Power Armour"
    ],
    "headline": "Gain Action Points over time while on a Kill Streak. Effect becomes stronger the higher the Kill Streak",
+   "desc": [
+    {
+     "to": [],
+     "text": "While on a kill streak, you regain Action Points over time: +0.3 Action Points for each kill in the streak, up to +3 at 10 kills."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8195,6 +9083,40 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 18,
+     "rate": 0.05555555555555555,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 19,
+     "rate": 0.05263157894736842,
+     "sources": [
+      "Fallen Deputy's Packs (Challenging, Lethal)",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -8210,6 +9132,12 @@
     "Melee weapons"
    ],
    "headline": "+25% Melee Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+25% melee damage while standing still."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8237,6 +9165,7 @@
      "rateText": "14.2857%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8311,6 +9240,12 @@
     "Power Armour"
    ],
    "headline": "+2 Strength",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Strength."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8356,6 +9291,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8428,6 +9364,12 @@
     "Ranged weapons"
    ],
    "headline": "+50% Chance to Hit a Target in V.A.T.S.",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% chance to hit in V.A.T.S."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8460,6 +9402,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8532,6 +9475,12 @@
     "Weapons"
    ],
    "headline": "+50% critical damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% critical damage."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8583,6 +9532,7 @@
      "rateText": "11.1111%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8655,6 +9605,12 @@
     "Armour"
    ],
    "headline": "-0.5 Fall Damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "Take 50% less falling damage with one piece. Two pieces stop it completely."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8673,6 +9629,7 @@
      "rateText": "5.2632%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8747,6 +9704,12 @@
     "Power Armour"
    ],
    "headline": "Max AP increased by +20",
+   "desc": [
+    {
+     "to": [],
+     "text": "+20 Max Action Points."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8755,6 +9718,40 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 17,
+     "rate": 0.058823529411764705,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 22,
+     "rate": 0.045454545454545456,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -8770,6 +9767,12 @@
     "Armour"
    ],
    "headline": "+15% Limb Damage Resistance",
+   "desc": [
+    {
+     "to": [],
+     "text": "Your limbs take 15% less damage for each piece worn, up to 75% less with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8790,6 +9793,7 @@
      "rateText": "5.2632%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8862,6 +9866,12 @@
     "Weapons"
    ],
    "headline": "+3 Agility",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Agility while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8891,6 +9901,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -8965,6 +9976,12 @@
     "Power Armour"
    ],
    "headline": "Weapon Weights Reduced by 20",
+   "desc": [
+    {
+     "to": [],
+     "text": "Weapons you carry weigh 20% less for each piece worn (not grenades and mines). The game stops at 90% less, so the fifth piece only does half as much."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -8992,6 +10009,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9064,6 +10082,12 @@
     "Melee weapons"
    ],
    "headline": "+ STR per kill while on a Kill Streak (Max 10)",
+   "desc": [
+    {
+     "to": [],
+     "text": "+1 Strength for each kill while on a kill streak, up to +10 at 10 kills."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9072,6 +10096,29 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 15,
+     "rate": 0.06666666666666667,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -9089,6 +10136,12 @@
     "Power Armour"
    ],
    "headline": "Ammo Weight Reduced by 20",
+   "desc": [
+    {
+     "to": [],
+     "text": "Ammo weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9118,6 +10171,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9190,6 +10244,12 @@
     "Melee weapons"
    ],
    "headline": "+15 More Damage Blocked",
+   "desc": [
+    {
+     "to": [],
+     "text": "Blocking stops 15% more damage."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9208,6 +10268,7 @@
      "rateText": "7.6923%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -9227,6 +10288,21 @@
     "Power Armour"
    ],
    "headline": "19 to 115 Fire Damage Over 7 seconds",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "Adds Fire damage over 7 seconds to your hits. The more matching Burning armour you wear, the higher it goes."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "30% chance to set melee attackers on fire for 3 seconds. The Fire damage per second goes up with each piece worn. It doesn't work on players."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9256,6 +10332,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9330,6 +10407,12 @@
     "Power Armour"
    ],
    "headline": "10% Damage Reduction while sprinting",
+   "desc": [
+    {
+     "to": [],
+     "text": "Take 10% less damage while sprinting for each piece worn with Cavalier's, stacking (about 41% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9357,6 +10440,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9429,6 +10513,12 @@
     "Weapons"
    ],
    "headline": "+3 Charisma",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Charisma while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9456,6 +10546,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9532,6 +10623,21 @@
     "Power Armour"
    ],
    "headline": "+40 Chance to Automatically Block Attacks",
+   "desc": [
+    {
+     "to": [
+      "Melee weapons"
+     ],
+     "text": "40% chance to block attacks automatically."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "5% chance to block attacks automatically for each piece worn, up to 25% with all 5 pieces. It adds to the 40% from a Defender's melee weapon."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9573,6 +10679,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9647,6 +10754,12 @@
     "Power Armour"
    ],
    "headline": "+100 Radiation Damage Recovery",
+   "desc": [
+    {
+     "to": [],
+     "text": "Radiation damage heals faster: +100 Radiation Damage Recovery for each piece worn, up to +500 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9674,6 +10787,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9746,6 +10860,12 @@
     "Armour"
    ],
    "headline": "Regenerate Health While in Water",
+   "desc": [
+    {
+     "to": [],
+     "text": "Regenerate Health while swimming (+3 Health)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9764,6 +10884,7 @@
      "rateText": "5.2632%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9838,6 +10959,12 @@
     "Power Armour"
    ],
    "headline": "+5% Effectiveness of Stimpaks, RadAway, and Rad-X",
+   "desc": [
+    {
+     "to": [],
+     "text": "Stimpaks, RadAway and Rad-X work 5% better for each piece worn, up to 25% better with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9865,6 +10992,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -9941,6 +11069,21 @@
     "Power Armour"
    ],
    "headline": "Weapons break 50% slower",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "This weapon breaks 50% slower."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "This piece breaks 50% slower."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -9991,6 +11134,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10065,6 +11209,12 @@
     "Power Armour"
    ],
    "headline": "30% Chance to deal 18 to 105 Energy Damage per second for 3 seconds to Melee Attackers",
+   "desc": [
+    {
+     "to": [],
+     "text": "30% chance to shock melee attackers for 3 seconds. The Energy damage per second goes up with each piece worn. It doesn't work on players."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10092,6 +11242,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10164,6 +11315,12 @@
     "Weapons"
    ],
    "headline": "+3 Endurance",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Endurance while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10195,6 +11352,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10271,6 +11429,21 @@
     "Power Armour"
    ],
    "headline": "12 to 72 Cryo Damage Over 7 seconds",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "Adds Cryo damage over 7 seconds to your hits. The more matching Frozen armour you wear, the higher it goes."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "30% chance to freeze melee attackers for 4 seconds. The Cryo damage per second goes up with each piece worn. It doesn't work on players."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10298,6 +11471,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10370,6 +11544,12 @@
     "Ranged weapons"
    ],
    "headline": "10% Chance to cause the Player to be Invisible for 2 seconds when Hitting a Target",
+   "desc": [
+    {
+     "to": [],
+     "text": "10% chance to turn invisible for 2 seconds when you hit a target."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10390,6 +11570,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10462,6 +11643,12 @@
     "Weapons"
    ],
    "headline": "Target Kills Increase Rads by a small amount",
+   "desc": [
+    {
+     "to": [],
+     "text": "Each kill gives you 20 Rads. Ghouls gain Glow instead."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10470,6 +11657,41 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 15,
+     "rate": 0.06666666666666667,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 17,
+     "rate": 0.058823529411764705,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon",
+      "Melee weapon"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -10487,6 +11709,12 @@
     "Power Armour"
    ],
    "headline": "Max HP Increased by +20",
+   "desc": [
+    {
+     "to": [],
+     "text": "+20 Max Health."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10495,6 +11723,40 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 17,
+     "rate": 0.058823529411764705,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 22,
+     "rate": 0.045454545454545456,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -10510,6 +11772,12 @@
     "Weapons"
    ],
    "headline": "+3 Intelligence",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Intelligence while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10537,6 +11805,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10609,6 +11878,12 @@
     "Weapons"
    ],
    "headline": "-90% weight",
+   "desc": [
+    {
+     "to": [],
+     "text": "This weapon weighs 90% less."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10641,6 +11916,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -10656,6 +11932,12 @@
     "Weapons"
    ],
    "headline": "+3 Luck",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Luck while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10683,6 +11965,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10755,6 +12038,12 @@
     "Weapons"
    ],
    "headline": "+15 critical meter fill",
+   "desc": [
+    {
+     "to": [],
+     "text": "Your V.A.T.S. critical meter fills 15% faster."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10785,6 +12074,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10857,6 +12147,12 @@
     "Ranged weapons"
    ],
    "headline": "+100 Faster Movement Speed While Aiming",
+   "desc": [
+    {
+     "to": [],
+     "text": "+100% movement speed while aiming."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10877,6 +12173,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -10951,6 +12248,12 @@
     "Power Armour"
    ],
    "headline": "Junk Item Weights Reduced by 20",
+   "desc": [
+    {
+     "to": [],
+     "text": "Junk weighs 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -10978,6 +12281,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11050,6 +12354,12 @@
     "Weapons"
    ],
    "headline": "+3 Perception",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Perception while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11081,6 +12391,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11153,6 +12464,12 @@
     "Armour"
    ],
    "headline": "+2% Evade Chance",
+   "desc": [
+    {
+     "to": [],
+     "text": "2% chance to evade an attack for each piece worn, up to 10% with all 5 pieces. It doesn't work while you are over your carry weight."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11163,6 +12480,29 @@
     36
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 22,
+     "rate": 0.045454545454545456,
+     "sources": [
+      "Fallen Deputy's Pack - Lethal",
+      "Grunt Hunts"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": null,
+     "rate": null,
+     "sources": [
+      "Head Hunts"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -11178,6 +12518,12 @@
     "Ranged weapons"
    ],
    "headline": "When Reloading, Gain +500 to All Resistances",
+   "desc": [
+    {
+     "to": [],
+     "text": "While you reload, gain +500 to Damage, Energy, Fire, Poison, Cryo and Radiation Resistance."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11200,6 +12546,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11274,6 +12621,12 @@
     "Power Armour"
    ],
    "headline": "+1% Lockpicking Skill",
+   "desc": [
+    {
+     "to": [],
+     "text": "+1 to your Lockpicking and Hacking level for each piece worn, so each piece lets you pick locks and hack terminals one level higher."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11301,6 +12654,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11373,6 +12727,12 @@
     "Armour"
    ],
    "headline": "+25% Reduce Detection Chance",
+   "desc": [
+    {
+     "to": [],
+     "text": "For each piece worn you are harder to detect (+25) and make 25% less noise while sneaking. Four pieces take the noise away completely."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11391,6 +12751,7 @@
      "rateText": "5.2632%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11465,6 +12826,12 @@
     "Power Armour"
    ],
    "headline": "5% Damage Reduction while standing still",
+   "desc": [
+    {
+     "to": [],
+     "text": "Take 5% less damage while standing still for each piece worn with Sentinel's, stacking (about 23% less with all 5 pieces)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11494,6 +12861,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11566,6 +12934,12 @@
     "Ranged weapons"
    ],
    "headline": "+50 Damage Resistance While Aiming",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50 Damage Resistance while aiming down the sights."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11589,6 +12963,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11661,6 +13036,12 @@
     "Weapons"
    ],
    "headline": "+3 Strength",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3 Strength while you have this weapon equipped."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11695,6 +13076,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11767,6 +13149,12 @@
     "Ranged weapons"
    ],
    "headline": "+15% reload speed",
+   "desc": [
+    {
+     "to": [],
+     "text": "+15% reload speed."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11792,6 +13180,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11866,6 +13255,12 @@
     "Power Armour"
    ],
    "headline": "Food, Drink, and Chem Weights Reduced by 20",
+   "desc": [
+    {
+     "to": [],
+     "text": "Food, drink and chems weigh 20% less for each piece worn. The game stops at 90% less, so the fifth piece only does half as much."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11896,6 +13291,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -11972,6 +13368,21 @@
     "Power Armour"
    ],
    "headline": "12 to 70 Poison Damage Over 7 seconds",
+   "desc": [
+    {
+     "to": [
+      "Weapons"
+     ],
+     "text": "Adds Poison damage over 7 seconds to your hits. The more matching Toxic armour you wear, the higher it goes."
+    },
+    {
+     "to": [
+      "Armour",
+      "Power Armour"
+     ],
+     "text": "30% chance to poison melee attackers for 7 seconds. The Poison damage per second goes up with each piece worn. It doesn't work on players."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -11999,6 +13410,7 @@
      "rateText": "6.6667%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12071,6 +13483,12 @@
     "Weapons"
    ],
    "headline": "-35% AP cost",
+   "desc": [
+    {
+     "to": [],
+     "text": "V.A.T.S. attacks cost 35% fewer Action Points."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12105,6 +13523,7 @@
      "rateText": "6.25%"
     }
    ],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12177,6 +13596,12 @@
     "Power Armour"
    ],
    "headline": "Fortifies Physical & Energy Resists by +50 and Poison, Cryo & Fire Resists by +20 for Wearer & Teammates Within a 50ft Radius",
+   "desc": [
+    {
+     "to": [],
+     "text": "Fortifies Physical and Energy Resistance by +50 and Poison, Cryo and Fire Resistance by +20 for you and teammates within 50ft."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12185,6 +13610,43 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Bigfoot",
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12224,6 +13686,12 @@
     "Power Armour"
    ],
    "headline": "15% Chance to Instantly Reload When Bashing Enemies (up to 75% Chance on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "15% chance for each piece worn to reload instantly when you bash an enemy with a power attack, up to 75% with all 5 pieces. It doesn't work on players."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12232,6 +13700,77 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 1,
+     "rate": 1.0,
+     "sources": [
+      "Bigfoot",
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Bigfoot",
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12271,6 +13810,12 @@
     "Power Armour"
    ],
    "headline": "Melee Weapons Deal +5% Bonus Damage (up to +25% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Melee weapons deal +5% damage for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12279,6 +13824,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12316,6 +13886,12 @@
     "Weapons"
    ],
    "headline": "+25 Damage per Crippled Limb Your Target Has",
+   "desc": [
+    {
+     "to": [],
+     "text": "+25% damage for each crippled limb your target has."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12326,6 +13902,30 @@
     94
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12363,6 +13963,12 @@
     "Melee weapons"
    ],
    "headline": "Light Attacks Build Up Charge That Is Released With A Heavy Attack (Max Charges 3)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Light attacks build up charges (up to 3). Your next heavy attack uses them for extra damage:\n1 charge = +50%\n2 charges = +150%\n3 charges = +300%"
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12371,6 +13977,19 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12408,6 +14027,12 @@
     "Power Armour"
    ],
    "headline": "Enemies Hit by Pain Train Bleed for 0 to 200 Damage over 5 Seconds",
+   "desc": [
+    {
+     "to": [],
+     "text": "Enemies you hit with Pain Train bleed for 20 damage over 5 seconds for each piece worn, up to 100 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12416,6 +14041,20 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12453,6 +14092,12 @@
     "Melee weapons"
    ],
    "headline": "When Dealing Damage, 50% Chance to Not Use Action Points (10% Chance for Power Tools)",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you deal damage, 50% chance that the attack costs no Action Points (10% chance with power tools and other automatic melee weapons)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12463,6 +14108,19 @@
     24
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12500,6 +14158,12 @@
     "Weapons"
    ],
    "headline": "Critical Hits Restore 10 Health & Action Points instantly and 100 more over 5 seconds for Player & Teammates Within a 100ft Radius",
+   "desc": [
+    {
+     "to": [],
+     "text": "Critical hits restore 10 Health and Action Points straight away and 100 more over 5 seconds, for you and teammates within 100ft."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12510,6 +14174,30 @@
     28
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12547,6 +14235,12 @@
     "Ranged weapons"
    ],
    "headline": "When Reloading, Emit a Shock Wave That Stuns Nearby Targets for 3s",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you reload, you let out a shock wave that stuns nearby targets for 3 seconds."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12557,6 +14251,19 @@
     64
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12594,6 +14301,12 @@
     "Weapons"
    ],
    "headline": "+10% Damage For Each Combat Target Around You (up to +50%)",
+   "desc": [
+    {
+     "to": [],
+     "text": "+10% damage for each enemy fighting you nearby, up to +50%."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12604,6 +14317,30 @@
     10
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12641,6 +14378,12 @@
     "Melee weapons"
    ],
    "headline": "+12.5% Melee Damage. Additional +12.5% for Each Nearby Teammate (up to +50% on Full Team)",
+   "desc": [
+    {
+     "to": [],
+     "text": "+12.5% melee damage, plus another 12.5% for each teammate near you, up to +50% with a full team."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12649,6 +14392,19 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12686,6 +14442,12 @@
     "Weapons"
    ],
    "headline": "When Crippling Limbs, They Explode and Deal up to 50 Explosion Damage to Nearby Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you cripple a limb, it explodes and deals up to 50 explosion damage to targets nearby."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12696,6 +14458,30 @@
     37
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12735,6 +14521,12 @@
     "Power Armour"
    ],
    "headline": "Increases Carry Capacity by 30",
+   "desc": [
+    {
+     "to": [],
+     "text": "+30 carry weight."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12743,6 +14535,28 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -12758,6 +14572,12 @@
     "Weapons"
    ],
    "headline": "+50 Damage to Freezing Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to freezing targets."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12766,6 +14586,85 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 2,
+     "rate": 0.5,
+     "sources": [
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 3,
+     "rate": 0.3333333333333333,
+     "sources": [
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Bigfoot",
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 5,
+     "rate": 0.2,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 6,
+     "rate": 0.16666666666666666,
+     "sources": [
+      "Bigfoot"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12805,6 +14704,12 @@
     "Power Armour"
    ],
    "headline": "Each Worn Armor Piece Reduces the Cost of Critical Hits by -10% (up to -50% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Critical hits cost 10% less for each piece worn, up to 50% less with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12813,6 +14718,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12852,6 +14782,12 @@
     "Power Armour"
    ],
    "headline": "+10 Poison Damage per Second to Nearby Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "Poisons enemies near you for 10 damage per second for each piece worn, up to 50 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12860,6 +14796,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12897,6 +14858,12 @@
     "Ranged weapons"
    ],
    "headline": "+20% Damage to Weak Point",
+   "desc": [
+    {
+     "to": [],
+     "text": "+20% damage to weak points."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12905,6 +14872,19 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12942,6 +14922,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases up to +60 as Weapon Durability Increases Above 100%",
+   "desc": [
+    {
+     "to": [],
+     "text": "Damage goes up as the weapon's durability goes above 100%, up to +60%."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12950,6 +14936,85 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 2,
+     "rate": 0.5,
+     "sources": [
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 3,
+     "rate": 0.3333333333333333,
+     "sources": [
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Bigfoot",
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 5,
+     "rate": 0.2,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 6,
+     "rate": 0.16666666666666666,
+     "sources": [
+      "Bigfoot"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -12987,6 +15052,12 @@
     "Melee weapons"
    ],
    "headline": "Damage on Consecutive Hits: +1% per legendary pounders consecutive hits",
+   "desc": [
+    {
+     "to": [],
+     "text": "Each hit in a row on the same target builds Onslaught stacks: +10% damage per stack, up to 10 extra stacks (+100%)."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -12995,6 +15066,19 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13032,6 +15116,12 @@
     "Power Armour"
    ],
    "headline": "Movement & Sprint Speed Increased by +5% (up to +25% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "+5% movement and sprint speed for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13040,6 +15130,43 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Bigfoot",
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13077,6 +15204,12 @@
     "Weapons"
    ],
    "headline": "+50 Damage to Burning Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to burning targets."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13088,6 +15221,30 @@
     58
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13125,6 +15282,12 @@
     "Power Armour"
    ],
    "headline": "Gain +2 Action Point Regen at the Cost of RADS (up to +10 Action Point Regen on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "+2 Action Point regeneration for each piece worn, up to +10 with all 5 pieces, but you also take +2 Rads for each piece."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13133,6 +15296,43 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Bigfoot",
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13172,6 +15372,12 @@
     "Power Armour"
    ],
    "headline": "Gain 5% Damage for 10 Seconds When Hit (Up to +25% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you are hit, gain +5% damage for 10 seconds for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13180,6 +15386,28 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -13197,6 +15425,12 @@
     "Power Armour"
    ],
    "headline": "Ranged Weapons Deal +5% Bonus Damage (up to +25% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Ranged weapons deal +5% damage for each piece worn, up to +25% with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13205,6 +15439,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13242,6 +15501,12 @@
     "Power Armour"
    ],
    "headline": "Return 10% of Damage Received from an Enemy Target Back Towards Them (up to 50% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Sends 10% of the damage you take from an enemy back at them for each piece worn, up to 50% with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13250,6 +15515,20 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13287,6 +15566,12 @@
     "Power Armour"
    ],
    "headline": "Gain Health and Action Point Regeneration as You Fill Your Hunger and Thirst Meters",
+   "desc": [
+    {
+     "to": [],
+     "text": "Regain Health while you are fed and Action Points while you are hydrated. The fuller each meter and the more pieces you wear, the more you regain. The Rejuvenated perk raises it when you are full, but rank 2 only counts while you have 100 Rads or less. It doesn't work for Ghouls."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13295,6 +15580,20 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13332,6 +15631,12 @@
     "Melee weapons"
    ],
    "headline": "When hit by a melee attack, your next attack within 5 seconds will deal +50% damage",
+   "desc": [
+    {
+     "to": [],
+     "text": "When you are hit by a melee attack, your next attack within 5 seconds deals +50% damage."
+    }
+   ],
    "learn": {
     "byScrap": false,
     "method": "Learned from challenge",
@@ -13340,6 +15645,7 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13379,6 +15685,12 @@
     "Power Armour"
    ],
    "headline": "Sprinting Action Point Cost Reduced by -20% (up to -100% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Sprinting costs 20% fewer Action Points for each piece worn, up to 100% fewer (free sprinting) with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13387,6 +15699,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13424,6 +15761,12 @@
     "Weapons"
    ],
    "headline": "Kills Restore Hunger and Thirst",
+   "desc": [
+    {
+     "to": [],
+     "text": "Kills restore Hunger and Thirst. Ghouls get Feral restored instead."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13432,6 +15775,28 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 5,
+     "rate": 0.2,
+     "sources": [
+      "Infestation bosses"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -13449,6 +15814,12 @@
     "Power Armour"
    ],
    "headline": "Regenerate +1 Health per Second",
+   "desc": [
+    {
+     "to": [],
+     "text": "+1 Health per second for each piece worn, up to +5 Health per second with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13457,6 +15828,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13494,6 +15890,12 @@
     "Power Armour"
    ],
    "headline": "Action Point Cost of V.A.T.S. Attacks Reduced by -5% (up to -25% on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "V.A.T.S. attacks cost 5% fewer Action Points for each piece worn, up to 25% fewer with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13502,6 +15904,20 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13539,6 +15955,12 @@
     "Weapons"
    ],
    "headline": "+50 Damage to Bleeding Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to bleeding targets."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13547,6 +15969,7 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [],
    "boxDrops": [
     {
      "group": "Item you open / use",
@@ -13570,6 +15993,12 @@
     "Ranged weapons"
    ],
    "headline": "Improves Weapon Cone of Fire, Recoil, and Stability by 40%",
+   "desc": [
+    {
+     "to": [],
+     "text": "Improves the weapon's cone of fire, recoil and stability by 40%."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13578,6 +16007,51 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 3,
+     "rate": 0.3333333333333333,
+     "sources": [
+      "Fallen Deputy's Pack - Marked",
+      "The Drifter",
+      "The Reborn Pint-Sized Slasher (The Slasher seasonal event)"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 5,
+     "rate": 0.2,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 6,
+     "rate": 0.16666666666666666,
+     "sources": [
+      "Bigfoot"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13615,6 +16089,12 @@
     "Power Armour"
    ],
    "headline": "Power Armor Breaks 5% Slower For Owner & All Teammates Within A 50ft Radius (up to 25% Slower on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "Power armour breaks 5% slower for each piece worn, for you and teammates within 50ft, up to 25% slower with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13623,6 +16103,20 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13662,6 +16156,12 @@
     "Power Armour"
    ],
    "headline": "+200 Damage Resist for 10s When Standing Still (20s Cooldown) (up to +1000 on Full Stack)",
+   "desc": [
+    {
+     "to": [],
+     "text": "+200 Damage Resistance for each piece worn for 10 seconds when you stand still (20 second cooldown), up to +1,000 with all 5 pieces."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13670,6 +16170,31 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 8,
+     "rate": 0.125,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 16,
+     "rate": 0.0625,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache",
+      "Raid: Gleaming Depths"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
@@ -13707,6 +16232,12 @@
     "Weapons"
    ],
    "headline": "Damage Increases up to +120 as Weapon Durability Decreases",
+   "desc": [
+    {
+     "to": [],
+     "text": "Damage goes up as the weapon's durability goes down, up to +120%."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13715,6 +16246,28 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 5,
+     "rate": 0.2,
+     "sources": [
+      "Infestation bosses"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -13730,6 +16283,12 @@
     "Weapons"
    ],
    "headline": "+3% Reload Speed & Melee Attack Speed Per Kill While on Kill Streak",
+   "desc": [
+    {
+     "to": [],
+     "text": "+3% reload speed and melee attack speed for each kill while on a kill streak, up to +30% at 10 kills."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13738,6 +16297,19 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon",
+      "Melee weapon"
+     ],
+     "poolSize": 2,
+     "rate": 0.5,
+     "sources": [
+      "Bigfoot"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -13755,6 +16327,12 @@
     "Power Armour"
    ],
    "headline": "Gain 10% Bonus V.A.T.S. Accuracy Against Distant Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "+10% V.A.T.S. accuracy against distant targets."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13763,6 +16341,28 @@
    },
    "fixedOn": [],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Armour"
+     ],
+     "poolSize": 4,
+     "rate": 0.25,
+     "sources": [
+      "Infestation bosses"
+     ]
+    },
+    {
+     "items": [
+      "Power Armour"
+     ],
+     "poolSize": 7,
+     "rate": 0.14285714285714285,
+     "sources": [
+      "Infestation bosses"
+     ]
+    }
+   ],
    "boxDrops": [],
    "boxDropCount": 0
   },
@@ -13778,6 +16378,12 @@
     "Weapons"
    ],
    "headline": "+50 Damage to Poisoned Targets",
+   "desc": [
+    {
+     "to": [],
+     "text": "+50% damage to poisoned targets."
+    }
+   ],
    "learn": {
     "byScrap": true,
     "method": "Learned by scrapping",
@@ -13788,6 +16394,30 @@
     95
    ],
    "purveyor": [],
+   "itemDrops": [
+    {
+     "items": [
+      "Ranged weapon"
+     ],
+     "poolSize": 11,
+     "rate": 0.09090909090909091,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    },
+    {
+     "items": [
+      "Melee weapon"
+     ],
+     "poolSize": 12,
+     "rate": 0.08333333333333333,
+     "sources": [
+      "4★ legendary enemies",
+      "Gleaming Depths Reward Cache"
+     ]
+    }
+   ],
    "boxDrops": [
     {
      "group": "Legendary enemies",
