@@ -182,7 +182,36 @@ def purveyor_rows(purv):
     return rows
 
 
-def build_mods(star_files, by_edid, uniques):
+def source_names(names):
+    """"Fallen Deputy's Pack - Basic", "... - Lethal" -> "Fallen Deputy's Packs (Basic, Lethal)" """
+    fam = {}
+    for n in names:
+        head, _, tail = n.partition(" - ")
+        fam.setdefault(head, []).append(tail)
+    return [h if not t[0] else f"{h} - {t[0]}" if len(t) == 1 else f"{h}s ({', '.join(t)})" for h, t in fam.items()]
+
+
+def drop_rows(ob):
+    """legendary items that can roll the mod - only for mods Murmrgh doesn't sell
+    (Duchess, 26 Dec 2026: a mod with no unique should still say what to scrap)"""
+    if ob.get("purveyor"):
+        return []
+    return [{"items": r["items"], "poolSize": r["poolSize"], "rate": r["rate"],
+             "sources": source_names(r["sources"])} for r in ob.get("itemDrops") or []]
+
+
+def index_desc(base):
+    """mod id -> the Legendary Mod Index's own descriptions ({to, text}); its "(see Values)"
+    pointers mean a table that is only on that page"""
+    p = os.path.join(base, "legendary_mod_index.json")
+    if not os.path.isfile(p):
+        return {}
+    return {m["id"]: [{"to": d.get("to") or [], "text": re.sub(r"\s*\(see Values\)", "", d.get("text") or "")}
+                      for d in m.get("desc") or [] if d.get("text")]
+            for m in load(p).get("mods") or []}
+
+
+def build_mods(star_files, by_edid, uniques, desc):
     mods = []
     for star, d in star_files:
         for it in d.get("items") or []:
@@ -218,7 +247,8 @@ def build_mods(star_files, by_edid, uniques):
                 "types": item_types(it.get("appliesTo")),
                 "weaponKind": weapon_kind(it.get("appliesTo")),
                 "appliesTo": it.get("appliesTo") or [],
-                "headline": it.get("headline") or "",
+                "headline": it.get("headline") or "",      # the game's own line, if the index has none
+                "desc": desc.get(it.get("id")) or [],
                 "learn": {
                     "byScrap": scrap,
                     "method": method,
@@ -227,6 +257,7 @@ def build_mods(star_files, by_edid, uniques):
                 },
                 "fixedOn": fixed_on,                         # indexes into uniques[]
                 "purveyor": purv,
+                "itemDrops": drop_rows(ob),
                 "boxDrops": boxes[:MAX_BOX_ROWS],
                 "boxDropCount": len(boxes),
             })
@@ -258,7 +289,7 @@ def main(argv=None):
                 shared = d.get("shared") or {}
     uwa = load(uwa_path)
     uniques, by_edid = build_uniques(uwa)
-    mods = build_mods(star_files, by_edid, uniques)
+    mods = build_mods(star_files, by_edid, uniques, index_desc(base))
 
     # keep only the uniques that carry at least one mod on the page
     used = sorted({i for m in mods for i in m["fixedOn"]})

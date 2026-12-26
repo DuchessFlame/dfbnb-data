@@ -1216,6 +1216,154 @@ def random_roll_routes(D, P, omods):
     return out
 
 
+# ---- dropped / rewarded legendary items that can roll a mod (Farming Tool, 26 Dec 2026) ----
+# Read from the legendary item records (LGDI): each one names the pool for every star, so
+# pools only one source uses (infestation bosses, Bigfoot, The Drifter...) are found too.
+ROLL_POOL_RE = re.compile(r"modcol_Legendary_(?:\w+?_)?(Weapon|Armor|PowerArmor)(\d)$")
+LGDI_ITEMS = ((re.compile(r"Ranged"), ("Ranged weapon",)), (re.compile(r"Melee"), ("Melee weapon",)),
+              (re.compile(r"Weapons"), ("Ranged weapon", "Melee weapon")),
+              (re.compile(r"PowerArmor"), ("Power Armour",)), (re.compile(r"Armor"), ("Armour",)))
+
+
+def roll_source(sig, hed, lab, lgdi_edid):
+    """what a player calls the source, or None for one-off quests and records nobody farms"""
+    group, name = lab
+    if group == "Enemy":
+        if lgdi_edid.startswith("HTO_"):
+            return "Infestation bosses"
+        if "Bigfoot" in hed:
+            return "Bigfoot"
+        if lgdi_edid.startswith("HIDE_") and "Drifter" not in hed:
+            return "Hideout bosses"
+        return name + (" (The Slasher seasonal event)" if hed.startswith("SDOW_") else "")
+    if "Drifter" in hed:
+        return "The Drifter"
+    if group == "Raids":
+        return name.rsplit(" - ", 1)[0]
+    if group == "Item you open / use":
+        return name
+    m = re.search(r"(Grunt|Head) Hunt", name)
+    if not m and lgdi_edid.startswith("HIDE_"):
+        return "Hideouts"
+    return m.group(0) + "s" if m else None
+
+
+def roll_items(D):
+    """every legendary item record players can get:
+    (item types, star pools, {source: how likely that source hands this record out})"""
+    if getattr(D, "_roll_items", None) is not None:
+        return D._roll_items
+    out = []
+    for fid, r in D.lgdi.items():
+        ed = q(r.get("LGDI_EDID"))
+        if is_dev(ed) or plan_sources.is_cut_content(ed):
+            continue
+        everyday = ed.startswith("LegendaryItems_")
+        sources, held, frontier, seen = {}, collections.defaultdict(float), [], set()
+        for i in range(1, 31):
+            m = REF_RE.match(q(r.get(f"Ref_{i}")))
+            if m and m.group(3) == "LVLI":
+                frontier.append((m.group(1).upper(), 0))
+            elif m and m.group(3) == "DFOB" and m.group(2).startswith("LegendaryCreatureLegendaryItem"):
+                sources["4" + STAR + " legendary enemies"] = 1.0     # only used here for 4th stars
+        while frontier:
+            lf, depth = frontier.pop()
+            # a "_Fallback" list only hands something out in place of a source's own drop
+            if lf in seen or depth > 8 or is_dev(D.L.edid_for(lf)) or D.L.edid_for(lf).endswith("_Fallback"):
+                continue
+            seen.add(lf)
+            for sig, hed, hfid in D.holders.get(lf, []):
+                lab = None if is_dev(hed) else holder_label(D, sig, hed, hfid, lf)
+                src = roll_source(sig, hed, lab, ed) if lab else None
+                if not src:
+                    continue
+                # 0 = switched off right now (e.g. the limited-time bonus stars on bounty hunts)
+                if everyday and lab[0] == "Enemy":
+                    sources[src] = 1.0
+                else:
+                    held[(src, hfid)] += D.R.appearance_prob(lf, fid)
+            for parent in D.L.parent_map.get(lf, ()):
+                frontier.append((parent, depth + 1))
+        # one holder can hand it out from several lists (added up); versions of the same
+        # source (an event's normal and mutated reward) count once
+        for (src, _), p in held.items():
+            if p > 0:
+                sources[src] = max(p, sources.get(src, 0.0))
+        if not sources:
+            continue
+        pools = collections.defaultdict(list)
+        for x in FID_RE.finditer(r.get("LegMods_Flat") or ""):
+            m = ROLL_POOL_RE.search(q((D.omod.get(x.group(2).upper()) or {}).get("OMOD_EDID"))) if x.group(1) == "OMOD" else None
+            if m:
+                pools[(m.group(1), int(m.group(2)))].append(x.group(2).upper())
+        il = q(r.get("ApplicableItemList_EDID"))
+        items = next((v for rx, v in LGDI_ITEMS if rx.search(il)), tuple(ITEM_ACCEPTS))
+        out.append((items, pools, sources))
+    D._roll_items = out
+    return out
+
+
+def item_drop_routes(D, P, omods, star):
+    """legendary items whose Nth star can be this mod, one row per item type and chance.
+    A source with several item records (Bigfoot) gets their average, weighted by how often
+    it hands each one out. Two pools on one star: the odds aren't in the files, so that
+    source is listed last with no rate (Duchess, 26 Dec 2026: show it, N/A for the odds)."""
+    tally = {}                                      # (item, source) -> [weight, weight x chance]
+    no_odds = collections.defaultdict(set)          # source -> item types
+    for items, pools, sources in roll_items(D):
+        for (kind, st), fids in pools.items():
+            if st != star:
+                continue
+            for item in POOL_ITEMS[kind]:
+                if item not in items:
+                    continue
+                chs = []
+                for pool in fids:
+                    if pool not in P.members:
+                        r = D.omod.get(pool) or {}
+                        P.members[pool] = [x.group(2).upper() for x in FID_RE.finditer(r.get("Includes_Flat") or "")
+                                           if x.group(1) == "OMOD"]
+                    chs.append(next((c for c in (P.chance(pool, om, item)[0] for om in omods) if c), 0.0))
+                # in none of the pools = no chance, however the game picks between them
+                ch = chs[0] if len(chs) == 1 or not any(chs) else None
+                for s, w in sources.items():
+                    if st != 4 and s.startswith("4"):
+                        continue
+                    if ch is None:
+                        tally[(item, s)] = None
+                        no_odds[s].add(item)
+                    elif tally.get((item, s), 0) is not None:
+                        t = tally.setdefault((item, s), [0.0, 0.0])
+                        t[0] += w
+                        t[1] += w * ch
+    rows = collections.defaultdict(set)
+    for (item, s), t in tally.items():
+        if t and t[1] > 0:
+            rows[(item, round(t[1] / t[0], 6))].add(s)
+    for k, src in rows.items():
+        if len(src) > 8:            # the everyday pool: hundreds of enemies and quests
+            rows[k] = {"Legendary enemies, events and quests"}
+    # item types with the same chance and sources share a row
+    merged = collections.defaultdict(list)
+    for (item, ch), src in rows.items():
+        merged[(ch, tuple(sorted(src)))].append(item)
+    order = list(ITEM_ACCEPTS)
+    out = []
+    for (ch, src), its in merged.items():
+        its = sorted(its, key=order.index)
+        n = round(1 / ch)
+        out.append({"items": its, "star": star, "poolSize": n if abs(1 / ch - n) < 0.01 else None,
+                    "rate": 1.0 / n if abs(1 / ch - n) < 0.01 else ch, "rateText": pct(ch), "sources": list(src)})
+    out.sort(key=lambda r: (-r["rate"], order.index(r["items"][0]), r["sources"]))
+    if len(no_odds) <= 8:                           # not the everyday pool's hundreds
+        same = collections.defaultdict(list)
+        for s, its in no_odds.items():
+            same[tuple(sorted(its, key=order.index))].append(s)
+        out += [{"items": list(its), "star": star, "poolSize": None, "rate": None, "rateText": "",
+                 "sources": sorted(src)} for its, src in sorted(same.items())]
+    return out
+
+
 def purveyor_routes(D, P, omods):
     """the Purveyor's stock: LGDIs referenced by her vendor list"""
     vendor_lists = {f for f, ed in D.L.edid_by_formid.items() if ed.startswith("LGV01_LL_Vendor_LegendaryItems")}
@@ -1514,6 +1662,7 @@ def build(src, outdir, channel):
         misc = D.misc.get(e.get("fid", "")) or {}
         chals = challenge_routes(D, q(misc.get("FULL")))
         rolls = random_roll_routes(D, P, omods)
+        item_drops = item_drop_routes(D, P, omods, e["star"])
         purv = purveyor_routes(D, P, omods)
         fixed = fixed_on(D, omods)
 
@@ -1534,7 +1683,7 @@ def build(src, outdir, channel):
             "noBox": bool(e.get("noBox")),
             # the mod box itself: no NonPlayerTradable keyword = tradeable
             "tradeable": "NonPlayerTradable" not in (misc.get("Keywords") or ""),
-            "obtain": {"learn": learn, "boxDrops": drops, "randomRoll": rolls, "purveyor": purv, "challenges": chals, "fixedOn": fixed},
+            "obtain": {"learn": learn, "boxDrops": drops, "randomRoll": rolls, "itemDrops": item_drops, "purveyor": purv, "challenges": chals, "fixedOn": fixed},
             "outputs": blocks,
             "crafting": {"box": craft, "attach": attach},
             "technical": {
