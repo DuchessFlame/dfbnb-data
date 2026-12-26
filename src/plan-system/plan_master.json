@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-26T07:20:16.960815+00:00",
+  "generated": "2026-12-26T10:07:58.039074+00:00",
   "count": 4575,
   "source_files": {
     "WEAP": "WEAP_Export_December_2026_Base.tsv",
@@ -1206317,6 +1206317,7 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
+          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1206330,6 +1206331,7 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
+          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1206667,6 +1206669,7 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
+          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1206680,6 +1206683,7 @@
           "source_type": "event-quest",
           "rate": 0.1111111111,
           "rate_display": "11.1111%",
+          "rank": "Elder",
           "lvli": [
             "008FCEA5",
             "00935CEA"
@@ -1331091,7 +1331095,10 @@
       "category_label": "Unique weapon (no plan)",
       "obtain_routes": [],
       "obtain_unlocks": [
+        "Sold for gold bullion: .",
         "Drops from: Opening a Pint-Sized Phantom Pack — 0.6667%. Legacy: an older Survival mode version also exists, from when Survival mode was in the game — no longer obtainable, player trading only.",
+        "Drops from: Daily Ops, Elder rank (cleared in 8:00 or less) — 1.3302%, Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.1737%, Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0579%.",
+        "Drops from: Opening a Mutated Package — 0.0455%, Opening a Mutated Party Pack — 0.0909%.",
         "Drops from: Daily Ops, Elder rank (cleared in 8:00 or less) — 1.3302%, Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.1737%, Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0579%."
       ],
       "plan_item": null,
@@ -1331114,6 +1331121,25 @@
       "plan_page_group": null,
       "drop_conditions": [
         {
+          "route": "Gold Bullion",
+          "conditions": [
+            "Only in the weeks the vendor has it in stock"
+          ],
+          "checked": true
+        },
+        {
+          "route": "Events & Activities",
+          "conditions": [],
+          "checked": true
+        },
+        {
+          "route": "Events & Activities",
+          "conditions": [
+            "Level 50 and above"
+          ],
+          "checked": true
+        },
+        {
           "route": "Events & Activities",
           "conditions": [],
           "checked": true
@@ -1331126,13 +1331152,21 @@
           "checked": true
         }
       ],
-      "source_tag": "Events",
+      "source_tag": "Gold",
       "obtain_ledger": [
+        {
+          "label": "Gold Bullion",
+          "unlocks": [
+            0
+          ],
+          "drop": "N/A"
+        },
         {
           "label": "Events & Activities",
           "unlocks": [
-            0,
-            1
+            1,
+            2,
+            3
           ],
           "drop": "N/A"
         }
