@@ -1669,49 +1669,176 @@ _Couldn't key this file to records; contents differ._
 ## `legendary_rejuvenators.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
 
-## `legendary_star_pages/1-star.json`  ·  +0 / -0 / ~3
+## `legendary_star_pages/1-star.json`  ·  +0 / -0 / ~39
 
-**Changed (3)**
+**Changed (39)**
 - Adrenal  `1-adrenal` — fields: obtain
+- Anti-armor  `1-anti-armor` — fields: obtain
+- Aristocrat's  `1-aristocrat-s` — fields: obtain
+- Assassin's  `1-assassin-s` — fields: obtain
+- Auto Stim  `1-auto-stim` — fields: obtain
+- Berserker's  `1-berserker-s` — fields: obtain
+- Bloodied  `1-bloodied` — fields: obtain
+- Bolstering  `1-bolstering` — fields: obtain
+- Chameleon  `1-chameleon` — fields: obtain
+- Cloaking  `1-cloaking` — fields: obtain
+- Executioner's  `1-executioner-s` — fields: obtain
+- Exterminator's  `1-exterminator-s` — fields: obtain
+- Feral's  `1-feral-s` — fields: obtain
 - Furious  `1-furious` — fields: obtain
+- Ghoul Slayer's  `1-ghoul-slayer-s` — fields: obtain
+- Gourmand's  `1-gourmand-s` — fields: obtain
+- Heavyweight  `1-heavyweight` — fields: obtain
+- Hunter's  `1-hunter-s` — fields: obtain
+- Instigating  `1-instigating` — fields: obtain
+- Juggernaut's  `1-juggernaut-s` — fields: obtain
+- Junkie's  `1-junkie-s` — fields: obtain
+- Life Saving  `1-life-saving` — fields: obtain
+- Lucid  `1-lucid` — fields: obtain
+- Medic's  `1-medic-s` — fields: obtain
+- Mutant's  `1-mutant-s` — fields: obtain
+- Mutant Slayer's  `1-mutant-slayer-s` — fields: obtain
+- Nocturnal  `1-nocturnal` — fields: obtain
+- Overeater's  `1-overeater-s` — fields: obtain
+- Quad  `1-quad` — fields: obtain
+- Regenerating  `1-regenerating` — fields: obtain
+- Sniper's  `1-sniper-s` — fields: obtain
+- Stalker's  `1-stalker-s` — fields: obtain
+- Suppressor's  `1-suppressor-s` — fields: obtain
+- Troubleshooter's  `1-troubleshooter-s` — fields: obtain
 - Two Shot  `1-two-shot` — fields: obtain
+- Unyielding  `1-unyielding` — fields: obtain
+- Vampire's  `1-vampire-s` — fields: obtain
+- Vanguard's  `1-vanguard-s` — fields: obtain
+- Zealot's  `1-zealot-s` — fields: obtain
 
-## `legendary_star_pages/2-star.json`  ·  +0 / -0 / ~2
+## `legendary_star_pages/2-star.json`  ·  +0 / -0 / ~32
 
-**Changed (2)**
+**Changed (32)**
+- Agility  `2-agility` — fields: obtain
+- Antiseptic  `2-antiseptic` — fields: obtain
+- Basher's  `2-basher-s` — fields: obtain
+- Charisma  `2-charisma` — fields: obtain
+- Crippling  `2-crippling` — fields: obtain
+- Cryologist's  `2-cryologist-s` — fields: obtain
+- Elementalist  `2-elementalist` — fields: obtain
+- Endurance  `2-endurance` — fields: obtain
 - Explosive  `2-explosive` — fields: obtain
+- Fierce  `2-fierce` — fields: obtain
+- Glutton  `2-glutton` — fields: obtain
+- Hardy  `2-hardy` — fields: obtain
+- HazMat  `2-hazmat` — fields: obtain
+- Heavy Hitter's  `2-heavy-hitter-s` — fields: obtain
+- Hitman's  `2-hitman-s` — fields: obtain
+- Inertial  `2-inertial` — fields: obtain
+- Intelligence  `2-intelligence` — fields: obtain
+- Last Shot  `2-last-shot` — fields: obtain
+- Luck  `2-luck` — fields: obtain
+- Pain Killer  `2-pain-killer` — fields: obtain
+- Perception  `2-perception` — fields: obtain
+- Pick Pocketer's  `2-pick-pocketer-s` — fields: obtain
+- Poisoner's  `2-poisoner-s` — fields: obtain
+- Powered  `2-powered` — fields: obtain
 - Pyro-Technician's  `2-pyro-technician-s` — fields: obtain
+- Rapid  `2-rapid` — fields: obtain
+- Riposting  `2-riposting` — fields: obtain
+- Rushing  `2-rushing` — fields: obtain
+- Steady  `2-steady` — fields: obtain
+- Strength  `2-strength` — fields: obtain
+- V.A.T.S. Enhanced  `2-v-a-t-s-enhanced` — fields: obtain
+- Vital  `2-vital` — fields: obtain
 
-## `legendary_star_pages/3-star.json`  ·  +0 / -1 / ~16
+## `legendary_star_pages/3-star.json`  ·  +0 / -1 / ~39
 
 **Removed (1)**
 - Reflex  `3-reflex`
 
-**Changed (16)**
+**Changed (39)**
+- Acrobat's  `3-acrobat-s` — fields: obtain
+- Active  `3-active` — fields: obtain
+- Adamantium  `3-adamantium` — fields: obtain
 - Agility  `3-agility` — fields: obtain
+- Arms Keeper's  `3-arms-keeper-s` — fields: obtain
 - Barbarian  `3-barbarian` — fields: obtain
+- Belted  `3-belted` — fields: obtain
 - Blocker  `3-blocker` — fields: obtain
+- Burning  `3-burning` — fields: obtain
+- Cavalier's  `3-cavalier-s` — fields: obtain
 - Charisma  `3-charisma` — fields: obtain
 - Defender's  `3-defender-s` — fields: obtain
+- Dissipating  `3-dissipating` — fields: obtain
+- Diver's  `3-diver-s` — fields: obtain
+- Doctor's  `3-doctor-s` — fields: obtain
 - Durability  `3-durability` — fields: obtain
+- Electrified  `3-electrified` — fields: obtain
 - Endurance  `3-endurance` — fields: obtain
+- Frozen  `3-frozen` — fields: obtain
+- Ghost's  `3-ghost-s` — fields: obtain
 - Glowing  `3-glowing` — fields: obtain
+- Healthy  `3-healthy` — fields: obtain
 - Intelligence  `3-intelligence` — fields: obtain
 - Lightweight  `3-lightweight` — fields: obtain
 - Luck  `3-luck` — fields: obtain
 - Lucky Hit  `3-lucky-hit` — fields: obtain
 - Nimble  `3-nimble` — fields: appliesTo, crafting, headline, obtain, outputs, technical
+- Pack Rat's  `3-pack-rat-s` — fields: obtain
 - Perception  `3-perception` — fields: obtain
+- Resilient  `3-resilient` — fields: obtain
+- Safecracker's  `3-safecracker-s` — fields: obtain
+- Secret Agent's  `3-secret-agent-s` — fields: obtain
+- Sentinel's  `3-sentinel-s` — fields: obtain
+- Steadfast  `3-steadfast` — fields: obtain
 - Strength  `3-strength` — fields: obtain
+- Swift  `3-swift` — fields: obtain
+- Thru-hiker's  `3-thru-hiker-s` — fields: obtain
+- Toxic  `3-toxic` — fields: obtain
 - V.A.T.S. Optimized  `3-v-a-t-s-optimized` — fields: obtain
 
-## `legendary_star_pages/4-star.json`  ·  +0 / -1 / ~1
+## `legendary_star_pages/4-star.json`  ·  +0 / -1 / ~39
 
 **Removed (1)**
 - Locked  `4-locked`
 
-**Changed (1)**
-- Stabilizer's  `4-stabilizer-s` — fields: outputs
+**Changed (39)**
+- Aegis  `4-aegis` — fields: obtain
+- Battle-Loader's  `4-battle-loader-s` — fields: obtain
+- Bruiser's  `4-bruiser-s` — fields: obtain
+- Bully's  `4-bully-s` — fields: obtain
+- Charged  `4-charged` — fields: obtain
+- Choo-Choo's  `4-choo-choo-s` — fields: obtain
+- Combo-Breaker's  `4-combo-breaker-s` — fields: obtain
+- Conductor's  `4-conductor-s` — fields: obtain
+- Electrician's  `4-electrician-s` — fields: obtain
+- Encircler's  `4-encircler-s` — fields: obtain
+- Fencer's  `4-fencer-s` — fields: obtain
+- Fracturer's  `4-fracturer-s` — fields: obtain
+- Hauler's  `4-hauler-s` — fields: obtain
+- Icemen's  `4-icemen-s` — fields: obtain
+- Limit-Breaking  `4-limit-breaking` — fields: obtain
+- Miasma's  `4-miasma-s` — fields: obtain
+- Pin-Pointer's  `4-pin-pointer-s` — fields: obtain
+- Polished  `4-polished` — fields: obtain
+- Pounder's  `4-pounder-s` — fields: obtain
+- Propelling  `4-propelling` — fields: obtain
+- Pyromaniac's  `4-pyromaniac-s` — fields: obtain
+- Radioactive-Powered  `4-radioactive-powered` — fields: obtain
+- Raging  `4-raging` — fields: obtain
+- Ranger's  `4-ranger-s` — fields: obtain
+- Reflective  `4-reflective` — fields: obtain
+- Rejuvenator's  `4-rejuvenator-s` — fields: obtain
+- Retaliator's  `4-retaliator-s` — fields: obtain
+- Runner's  `4-runner-s` — fields: obtain
+- Satiated  `4-satiated` — fields: obtain
+- Sawbones  `4-sawbones` — fields: obtain
+- Scanner's  `4-scanner-s` — fields: obtain
+- Severing  `4-severing` — fields: obtain
+- Stabilizer's  `4-stabilizer-s` — fields: obtain, outputs
+- Stalwart's  `4-stalwart-s` — fields: obtain
+- Tanky's  `4-tanky-s` — fields: obtain
+- Tarnished  `4-tarnished` — fields: obtain
+- Thrill-Seeker's  `4-thrill-seeker-s` — fields: obtain
+- Vector  `4-vector` — fields: obtain
+- Viper's  `4-viper-s` — fields: obtain
 
 ## `letters_numbers.json`  ·  changed (structural)
 _Couldn't key this file to records; contents differ._
