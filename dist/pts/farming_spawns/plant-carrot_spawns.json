@@ -642,85 +642,6 @@
     ]
    },
    {
-    "name": "Piercing Poke Bowl",
-    "form_id": "0095599E",
-    "recipe_edid": "co_meal_Fishing_SpringBowl",
-    "category": "Food",
-    "workbench": "Cooking Station",
-    "output_qty": 1,
-    "item_qty": 1,
-    "mutation": null,
-    "ingredients": [
-     {
-      "name": "Carrot",
-      "qty": 1,
-      "url": "/bnb/farming/plants/carrot/",
-      "is_main": true
-     },
-     {
-      "name": "Pepper",
-      "qty": 1,
-      "url": "/bnb/farming/non-perishable/salt-pepper-spices-sugar/"
-     },
-     {
-      "name": "Silt Bean",
-      "qty": 2,
-      "url": "/bnb/farming/plants/silt-bean/"
-     },
-     {
-      "name": "Spring Fish Cube",
-      "qty": 1
-     }
-    ],
-    "effects": [
-     {
-      "name": "Restore Health",
-      "display": "Restores 20 Health",
-      "duration": "25s",
-      "label": "Restores Health",
-      "value": 20.0,
-      "unit": "health",
-      "scales": true,
-      "zeroed": false,
-      "sign": false
-     },
-     {
-      "name": "Add Piercing Damage Perk",
-      "display": "+1 Add Piercing Damage Perk",
-      "duration": "1 hour",
-      "label": "Add Piercing Damage Perk",
-      "value": 1.0,
-      "unit": "flat",
-      "scales": true,
-      "zeroed": false,
-      "sign": true
-     },
-     {
-      "name": "Satisfy Hunger",
-      "display": "Satisfies hunger (720/12 min)",
-      "duration": null,
-      "label": "Satisfies Hunger",
-      "value": 720.0,
-      "unit": "seconds",
-      "scales": true,
-      "zeroed": false,
-      "sign": false
-     },
-     {
-      "name": "Rads",
-      "display": "+2 Rads",
-      "duration": null,
-      "label": "Rads",
-      "value": 2.0,
-      "unit": "rads",
-      "scales": false,
-      "zeroed": true,
-      "sign": true
-     }
-    ],
-    "how_to_obtain": "Fishing recipe."
-   },
-   {
     "name": "River Salad",
     "form_id": "008EFCA7",
     "recipe_edid": "co_meal_Fishing_FallSalad",
@@ -1205,21 +1126,6 @@
        "form_id": "000F742E",
        "rate": 0.032737,
        "rate_display": "3.2736%",
-       "rate_source": "computed"
-      }
-     ]
-    },
-    {
-     "name": "Forever Farm Agri-Bot Collectron Station",
-     "edid": "SCORE_S28_ENTM_CAMP_Utility_Collectron_Farmworker",
-     "obtain": "Purchase with tickets from the Dead or Alive Scoreboard (Season 28)",
-     "interval": "10 min 12 sec",
-     "items": [
-      {
-       "name": "Carrot",
-       "form_id": "000F742E",
-       "rate": 0.012273,
-       "rate_display": "1.2273%",
        "rate_source": "computed"
       }
      ]
@@ -1798,18 +1704,6 @@
    "count": 1
   },
   {
-   "name": "Marshal Canton",
-   "marker": "",
-   "region": "",
-   "vendor_type": "Settlement vendor",
-   "rate_lines": [
-    "15.9722%"
-   ],
-   "rate_display": "15.9722%",
-   "rate_value": 0.159722,
-   "count": 1
-  },
-  {
    "name": "Sam Nguyen",
    "marker": "",
    "region": "",
@@ -1920,18 +1814,6 @@
    ]
   },
   {
-   "list_id": "0094F835",
-   "edid": "HIDE_LL_QuestRewards_Medium",
-   "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
-   "type": "15",
-   "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
-   "rate_value": 0.159722,
-   "rate_display": "15.9722%",
-   "rate_lines": [
-    "15.9722%"
-   ]
-  },
-  {
    "list_id": "005480BD",
    "edid": "W05_MQ_002P_Radical_LL_Quest_Reward",
    "name": "Hunter for Hire",
@@ -1977,66 +1859,6 @@
    "rate_display": "12.5%",
    "rate_lines": [
     "12.5%"
-   ]
-  },
-  {
-   "list_id": "00975278",
-   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Easy",
-   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Easy",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Easy reward pool per event/activity payout.",
-   "rate_value": 0.083333,
-   "rate_display": "8.3333%",
-   "rate_lines": [
-    "8.3333%"
-   ]
-  },
-  {
-   "list_id": "00976551",
-   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Hard",
-   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Hard",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Hard reward pool per event/activity payout.",
-   "rate_value": 0.083333,
-   "rate_display": "8.3333%",
-   "rate_lines": [
-    "8.3333%"
-   ]
-  },
-  {
-   "list_id": "0097655A",
-   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Marked",
-   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Marked",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Marked reward pool per event/activity payout.",
-   "rate_value": 0.083333,
-   "rate_display": "8.3333%",
-   "rate_lines": [
-    "8.3333%"
-   ]
-  },
-  {
-   "list_id": "0097655B",
-   "edid": "HIDE_LL_FallenDeputyPackLoot_MiscRewards_Medium",
-   "name": "HIDE Fallen Deputy Pack Loot Misc Rewards Medium",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HIDE Fallen Deputy Pack Loot Misc Rewards Medium reward pool per event/activity payout.",
-   "rate_value": 0.083333,
-   "rate_display": "8.3333%",
-   "rate_lines": [
-    "8.3333%"
-   ]
-  },
-  {
-   "list_id": "0094F836",
-   "edid": "HIDE_LL_QuestRewards_Easy",
-   "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
-   "type": "15",
-   "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
-   "rate_value": 0.083333,
-   "rate_display": "8.3333%",
-   "rate_lines": [
-    "8.3333%"
    ]
   },
   {

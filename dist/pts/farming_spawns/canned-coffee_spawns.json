@@ -1,10 +1,10 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 18,
   "source_totals": {
-   "container": 2972,
+   "container": 2851,
    "direct": 32,
    "vendor": 2
   },
@@ -116,7 +116,7 @@
     {
      "name": "Slocum's Joe Coffee Machine",
      "edid": "ATX_ENTM_CAMP_Utility_SlocumsJoe_CoffeeMachine01",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -356,7 +356,7 @@
      },
      {
       "name": "Reduces Limb Damage",
-      "display": "+25 Reduces Limb Damage",
+      "display": "-25% Limb DMG taken",
       "duration": "2 min",
       "label": "Reduces Limb Damage",
       "value": 25.0,
@@ -389,13 +389,13 @@
      },
      {
       "name": "Chance Addiction Alcohol",
-      "display": "20% chance to catch a disease",
+      "display": "20% chance of addiction",
       "duration": null,
-      "label": "Disease Chance",
+      "label": "Addiction Chance",
       "value": 20.0,
       "unit": "percent",
       "scales": false,
-      "zeroed": true,
+      "zeroed": false,
       "sign": false
      },
      {

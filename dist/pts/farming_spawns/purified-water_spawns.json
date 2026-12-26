@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 342,
   "source_totals": {
@@ -427,9 +427,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+360 GHL_SURV_Chem_Effect",
+      "display": "+360 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 360.0,
       "unit": "flat",
       "scales": true,
@@ -1988,7 +1988,7 @@
      },
      {
       "name": "Water Breathing",
-      "display": "+4 Water Breathing",
+      "display": "Breathe Underwater.",
       "duration": "1 hour 30 min",
       "label": "Water Breathing",
       "value": 4.0,
@@ -2366,7 +2366,7 @@
      },
      {
       "name": "Scorched Repellent",
-      "display": "+1 Scorched Repellent",
+      "display": "15% Reduced damage from Scorched",
       "duration": "10 min",
       "label": "Scorched Repellent",
       "value": 1.0,
@@ -2429,7 +2429,7 @@
      },
      {
       "name": "Scorched Repellent",
-      "display": "+1 Scorched Repellent",
+      "display": "15% Reduced damage from Scorched",
       "duration": "10 min",
       "label": "Scorched Repellent",
       "value": 1.0,
@@ -2492,7 +2492,7 @@
      },
      {
       "name": "Scorched Repellent",
-      "display": "+1 Scorched Repellent",
+      "display": "15% Reduced damage from Scorched",
       "duration": "10 min",
       "label": "Scorched Repellent",
       "value": 1.0,
@@ -2653,9 +2653,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+360 GHL_SURV_Chem_Effect",
+      "display": "+360 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 360.0,
       "unit": "flat",
       "scales": true,
@@ -2664,7 +2664,7 @@
      },
      {
       "name": "Resist Radiation Exposure",
-      "display": "+125 Resist Radiation Exposure",
+      "display": "+125 Rad Resist.",
       "duration": "10 min",
       "label": "Resist Radiation Exposure",
       "value": 125.0,
@@ -2758,9 +2758,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+240 GHL_SURV_Chem_Effect",
+      "display": "+240 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 240.0,
       "unit": "flat",
       "scales": true,
@@ -2769,14 +2769,14 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "+60 Remove Radiation",
+      "display": "Removes 300 Rads",
       "duration": "5s",
-      "label": "Remove Radiation",
-      "value": 60.0,
+      "label": "Removes Rads",
+      "value": 300.0,
       "unit": "flat",
       "scales": true,
       "zeroed": false,
-      "sign": true
+      "sign": false
      }
     ],
     "how_to_obtain": "Recipe: RadAway",
@@ -3156,9 +3156,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+90 GHL_SURV_Chem_Effect",
+      "display": "+90 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 90.0,
       "unit": "flat",
       "scales": true,
@@ -3167,14 +3167,14 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "+30 Remove Radiation",
+      "display": "Removes 150 Rads",
       "duration": "5s",
-      "label": "Remove Radiation",
-      "value": 30.0,
+      "label": "Removes Rads",
+      "value": 150.0,
       "unit": "flat",
       "scales": true,
       "zeroed": false,
-      "sign": true
+      "sign": false
      }
     ],
     "how_to_obtain": "Recipe: Diluted RadAway",
@@ -3228,9 +3228,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+720 GHL_SURV_Chem_Effect",
+      "display": "+720 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 720.0,
       "unit": "flat",
       "scales": true,
@@ -3239,7 +3239,7 @@
      },
      {
       "name": "Resist Radiation Exposure",
-      "display": "+600 Resist Radiation Exposure",
+      "display": "+600 Rad Resist.",
       "duration": "15 min",
       "label": "Resist Radiation Exposure",
       "value": 600.0,
@@ -3673,7 +3673,7 @@
      },
      {
       "name": "Water Breathing",
-      "display": "+4 Water Breathing",
+      "display": "Breathe Underwater.",
       "duration": "1 hour 30 min",
       "label": "Water Breathing",
       "value": 4.0,
@@ -14958,6 +14958,55 @@
      ]
     },
     {
+     "marker": "Watoga Raider Arena",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5CC90F",
+      "5CCB28",
+      "5CCBCD",
+      "5CCBCE",
+      "5CE1DB",
+      "5CEB93",
+      "5CEB94"
+     ],
+     "coords": [
+      2146.9,
+      2913.7
+     ],
+     "spawns": [
+      {
+       "label": "",
+       "ref": "5CEB93",
+       "source_type": "direct",
+       "coords": [
+        1271.7,
+        -2491.7
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "",
+       "ref": "5CEB94",
+       "source_type": "direct",
+       "coords": [
+        1240.5,
+        -2490.8
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
      "marker": "Watoga Shopping Plaza",
      "count": 1,
      "sources": {
@@ -20034,6 +20083,13 @@
       ]
      },
      {
+      "name": "Watoga Raider Arena",
+      "placements": 1,
+      "refs": [
+       "5CDEBA"
+      ]
+     },
+     {
       "name": "Watoga Shopping Plaza",
       "placements": 17,
       "refs": [
@@ -20082,7 +20138,7 @@
       ]
      }
     ],
-    "placements": 218
+    "placements": 219
    },
    {
     "region": "The Mire",
@@ -20584,8 +20640,8 @@
     "placements": 5
    }
   ],
-  "total_markers": 284,
-  "total": 1293,
+  "total_markers": 285,
+  "total": 1294,
   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/purified-water/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/purified-water/",
@@ -21512,5 +21568,5 @@
    }
   ]
  },
- "total": 478
+ "total": 480
 }

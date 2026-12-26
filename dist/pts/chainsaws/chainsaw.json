@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "source": "Game-file exports (WEAP/OMOD/COBJ/BOOK/CURV/LVLI/CONT) + Mappalachia Position (cached for CI)",
   "weapon_form_id": "0004DF01",
-  "lists_in_closure": 16,
+  "lists_in_closure": 17,
   "source_totals": {
    "direct": 27
   },
@@ -152,6 +152,10 @@
    {
     "edid": "ap_Legendary_Crafting",
     "name": "Extract Legendary Mods"
+   },
+   {
+    "edid": "ap_melee_Grip",
+    "name": "Grip"
    }
   ],
   "keywords": [
@@ -172,7 +176,8 @@
    "ma_legendarycrafting_weapon",
    "ma_CanHavePaint",
    "ma_ChainsawCanHaveDualBar",
-   "ma_ChainsawCanHaveFlamer"
+   "ma_ChainsawCanHaveFlamer",
+   "ma_MeleeGrip"
   ]
  },
  "mods": {
@@ -189,7 +194,7 @@
     "cobj_edid": "RD01_co_Weapon_Melee_Cauterizer"
    }
   ],
-  "count": 18,
+  "count": 23,
   "groups": [
    {
     "slot": "Barrel",
@@ -335,6 +340,92 @@
       "plan_form_id": "",
       "workbench": "",
       "loose_mod": "miscmod_mod_Chainsaw_Bar_Base",
+      "effects": []
+     }
+    ]
+   },
+   {
+    "slot": "Grip",
+    "cosmetic": false,
+    "mods": [
+     {
+      "form_id": "0096E844",
+      "edid": "mod_Melee_Grip_Chainsaw_Agile",
+      "name": "Agile Grip",
+      "description": "",
+      "slot": "Grip",
+      "attach_point": "ap_melee_Grip",
+      "cosmetic": false,
+      "default": false,
+      "unique_variant": null,
+      "plan": "Plan: Chainsaw Agile Grip",
+      "plan_form_id": "0096E88A",
+      "workbench": "",
+      "loose_mod": "miscmod_mod_melee_Chainsaw_Grip_Agile",
+      "effects": []
+     },
+     {
+      "form_id": "0096E845",
+      "edid": "mod_Melee_Grip_Chainsaw_Firm",
+      "name": "Firm Grip",
+      "description": "",
+      "slot": "Grip",
+      "attach_point": "ap_melee_Grip",
+      "cosmetic": false,
+      "default": false,
+      "unique_variant": null,
+      "plan": "Plan: Chainsaw Firm Grip",
+      "plan_form_id": "0096E88B",
+      "workbench": "",
+      "loose_mod": "miscmod_mod_melee_Chainsaw_Grip_Firm",
+      "effects": []
+     },
+     {
+      "form_id": "0096E846",
+      "edid": "mod_Melee_Grip_Chainsaw_HeavyHanded",
+      "name": "Heavy-Handed Grip",
+      "description": "",
+      "slot": "Grip",
+      "attach_point": "ap_melee_Grip",
+      "cosmetic": false,
+      "default": false,
+      "unique_variant": null,
+      "plan": "",
+      "plan_form_id": "",
+      "workbench": "",
+      "loose_mod": "miscmod_mod_melee_Chainsaw_Grip_HeavyHanded",
+      "effects": []
+     },
+     {
+      "form_id": "0096E847",
+      "edid": "mod_Melee_Grip_Chainsaw_Lightweight",
+      "name": "Lightweight Grip",
+      "description": "",
+      "slot": "Grip",
+      "attach_point": "ap_melee_Grip",
+      "cosmetic": false,
+      "default": false,
+      "unique_variant": null,
+      "plan": "",
+      "plan_form_id": "",
+      "workbench": "",
+      "loose_mod": "miscmod_mod_melee_Chainsaw_Grip_Lightweight",
+      "effects": []
+     },
+     {
+      "form_id": "0096E848",
+      "edid": "mod_Melee_Grip_Chainsaw_Stable",
+      "name": "Stabilized Grip",
+      "description": "",
+      "slot": "Grip",
+      "attach_point": "ap_melee_Grip",
+      "cosmetic": false,
+      "default": false,
+      "unique_variant": null,
+      "plan": "Plan: Chainsaw Stabilized Grip",
+      "plan_form_id": "0096E88C",
+      "workbench": "",
+      "loose_mod": "miscmod_mod_melee_Chainsaw_Grip_Stable",
       "effects": []
      }
     ]
@@ -624,7 +715,13 @@
  "farming_tips": null,
  "drop_rates": {
   "containers": {
-   "types": []
+   "types": [
+    {
+     "name": "PTS Item Box",
+     "rate": 1.0,
+     "rate_display": "100%"
+    }
+   ]
   },
   "collectrons": {
    "entries": []
@@ -686,8 +783,8 @@
         4440.6
        ],
        "image_top": "",
-       "directions": "From the lobby, head North. Ignore the stairs and walk around them. Keep walking forward and turn right when you walk past the \"Tickets\" window. Go down the first flight of stairs and keep walking East. Go up the stairs and turn left at the door. Face NE and walk forward. Jump over the table and the tent in front of you. The Chainsaw will be on the metal cabinet near the orange Exit door. The chainsaw can fall to the floor if there are explosions nearby.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-07.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -810,8 +907,8 @@
         -89107.2
        ],
        "image_top": "",
-       "directions": "From the fast travel point, face West. You will see a brick building with a green roof in front of you and then a rusty shed to the right of it. Head towards the rusty shed. Enter the shed and look on your right. The chainsaw will be on top of a metal cabinet.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-05.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -843,8 +940,8 @@
         -105108.1
        ],
        "image_top": "",
-       "directions": "From the spawn point, turn and face South and run straight forward, until you are on the other side of the building. You might need to destroy some turrets as you are running past. Once you are on the other side of the building, you will notice some shipping containers and a bus on the outer edge of the area. The chainsaw is on a metal shelf, near the open bus door.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-06.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -1093,8 +1190,8 @@
         101324.7
        ],
        "image_top": "",
-       "directions": "From the spawn point, walk straight forward and then turn right so you enter the arena. Run straight through the arena to the other side and walk up the ramp. Turn right and you will see a small metal building on your right. The chainsaw is on the floor, next to the red couch, inside the small metal building.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-01.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -1126,8 +1223,8 @@
         100368.6
        ],
        "image_top": "",
-       "directions": "Fast travel to the mansion and run up the driveway towards the house. The chainsaw is on the left-hand side of the mansion, against the wall.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-02.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -1159,8 +1256,8 @@
         26353.2
        ],
        "image_top": "",
-       "directions": "It is going to be easier if you place a map marker for this one. There is also a lot of cliffs so bring Power Armour or a Jet Pack. From the fast travel point, turn West and just run straight, past all the cabins, until you get to the edge of the cliff top and can't go any further. Jump off the cliff and keep running West. Jump off the next smaller cliff and the next cliff as well. Keep running West and jumping down cliffs until you get to the ski chair lift. Walk forward so you are standing under the chair lift and then turn SW. You will see a cliff wall in the distance and then a flat area and then some shrubs and Pine trees. Head towards that gap/flat area (refer photo below). Once you are there then turn West and keep walking forward. You should have two NPC yellow dots show up on your HUD. Jump off the cliff, turn South, and walk forward. The chainsaw is on the ground under the large Pine tree.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-03.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -1192,8 +1289,8 @@
         -98536.2
        ],
        "image_top": "",
-       "directions": "From the spawn-in point, the bed and breakfast will be in front of you. Run towards the building and head for the set of stairs that lead to the front door at the top. Enter the building via that door and you will see a kitchen on your left and a counter and an NPC on your right. Keep walking forward and drop down the stairs to the white door of the basement. The chainsaw is on the metal shelf in the corner, next to the bodies. This location actually has a little scene/easter egg and depending on which ending you choose, you might be locked out of the basement. You can however fall through the door to gain access.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-04.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -1346,7 +1443,7 @@
       "direct": 3
      },
      "image_top": "",
-     "directions": "Use the map above and the signage on the walls to identify each section of The Foundry.",
+     "directions": "",
      "image_bottom": "",
      "refs": [
       "6553C8",
@@ -1367,8 +1464,8 @@
         10162.6
        ],
        "image_top": "",
-       "directions": "Canal. Enter The Foundry via the Trainyard Entrance. Follow the tunnel and stop at the end of the last train carriage full of coal. Turn East and run forward. Stay on the ground level. Veer right and keep walking East. Go through the large doorway and you will see an incinerator on your left. Keep heading East, through the second doorway, and turn left. Stay on the ground floor and walk North. Continue North until you see an incinerator in front of you and a blue weapons workbench on your right. Turn and face the weapons workbench; the Chainsaw is on the shelf on your right.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-08.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       },
@@ -1381,8 +1478,8 @@
         5800.4
        ],
        "image_top": "",
-       "directions": "Warehouse. Face the blue weapons workbench and turn South. Slowly walk forward and turn left at the path over the melton river. Walk forward and go up the ramp on your left. At the top of the ramp, turn left through the blue doors. In the bathroom, turn right and walk through the hole in the wall. Turn right and then turn left so you are standing on the catwalk. Turn left and follow the catwalk and ramp down to the bottom. At the bottom of the ramp, turn SE and walk forward until you enter the small green metal and wire caged area. There will be an armour workbench in front of you. Turn West and the Chainsaw will be on the metal shelf in front of you.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-09.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       },
@@ -1395,8 +1492,8 @@
         5458.1
        ],
        "image_top": "",
-       "directions": "Twin Cauldrons. From the chainsaw above, face North, veer left, and enter the doorway in front of you. Follow the path around and keep walking straight (North) until you hit the wall. Turn West, walk straight, through the doorway, and follow the path around. You should now be in the Twin Cauldrons room. Face West, go up the ramp, and jump on top of the blue building in front of you. Face North and jump up onto the catwalk in front of you. Face East and follow the path around. Walk through the first blue building and stop at the doorway of the second blue building. The Chainsaw will be under the small metal table on your right, in front of you.",
-       "image_bottom": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-10.avif",
+       "directions": "",
+       "image_bottom": "",
        "min_level": 20,
        "note": "Spawns from level 20. Below level 20 a different melee weapon spawns here instead."
       }
@@ -1451,47 +1548,5 @@
  "fixed_spawn_totals": {
   "markers": 19,
   "placements": 27
- },
- "map_base": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/",
- "map_ext": ".jpg",
- "full_map": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw.jpg",
- "gallery": [
-  {
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/chainsaw-banner.avif",
-   "caption": "Chainsaw",
-   "credit": "Image credit: Vicyorus"
-  }
- ],
- "interior_maps": [
-  {
-   "name": "The Foundry sections",
-   "desc": "Canal, Warehouse and Twin Cauldrons",
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/the-foundry-sections-map.jpg"
-  },
-  {
-   "name": "The Foundry",
-   "desc": "The Pitt",
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/the-pitt-the-foundry-cell-map.jpg"
-  },
-  {
-   "name": "Community Center",
-   "desc": "Atlantic City",
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/atlantic-city-community-center-cell-map.jpg"
-  },
-  {
-   "name": "Poseidon Energy Plant Expansion",
-   "desc": "Forest",
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/forest-poseidon-energy-plant-expansion-cell-map.jpg"
-  },
-  {
-   "name": "WV Lumber Co. Office",
-   "desc": "Forest",
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/forest-wv-lumber-co-office-cell-map.jpg"
-  },
-  {
-   "name": "Vault 63 Organics Sector",
-   "desc": "Skyline Valley",
-   "url": "/wp-content/uploads/guide-images/weapons-mods/chainsaw/skyline-valley-vault-63-organics-sector-cell-map.jpg"
-  }
- ]
+ }
 }

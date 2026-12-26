@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "Game-file exports (NPC/LVLI/ALCH) + challenges.json + Mappalachia Position/Entity (cached for CI)",
   "races": [
    {
@@ -11,8 +11,8 @@
    }
   ],
   "source_totals": {
-   "ambush": 1,
-   "placement": 44
+   "corpse": 8,
+   "placement": 34
   },
   "unresolved": {}
  },
@@ -260,7 +260,7 @@
       "marker": "Abraxodyne Chemical Power Substation",
       "count": 1,
       "sources": {
-       "placement": 1
+       "corpse": 1
       },
       "image_top": "",
       "directions": "",
@@ -274,9 +274,9 @@
       ],
       "spawns": [
        {
-        "label": "Brahmin spawn",
+        "label": "Brahmin Corpse",
         "ref": "824490",
-        "source_type": "placement",
+        "source_type": "corpse",
         "coords": [
          -221766.0,
          8125.8
@@ -288,9 +288,9 @@
       ],
       "breakdown": [
        {
-        "label": "static spawn",
+        "label": "corpse",
         "count": 1,
-        "source_type": "placement"
+        "source_type": "corpse"
        }
       ]
      },
@@ -363,7 +363,7 @@
       "marker": "Westbrook Horse Ranch",
       "count": 2,
       "sources": {
-       "placement": 2
+       "corpse": 2
       },
       "image_top": "",
       "directions": "",
@@ -378,9 +378,9 @@
       ],
       "spawns": [
        {
-        "label": "Brahmin spawn #1",
+        "label": "Brahmin Corpse #1",
         "ref": "854253",
-        "source_type": "placement",
+        "source_type": "corpse",
         "coords": [
          -212152.0,
          46784.0
@@ -390,9 +390,9 @@
         "image_bottom": ""
        },
        {
-        "label": "Brahmin spawn #2",
+        "label": "Brahmin Corpse #2",
         "ref": "854254",
-        "source_type": "placement",
+        "source_type": "corpse",
         "coords": [
          -211737.9,
          46434.2
@@ -404,9 +404,9 @@
       ],
       "breakdown": [
        {
-        "label": "static spawns",
+        "label": "corpses",
         "count": 2,
-        "source_type": "placement"
+        "source_type": "corpse"
        }
       ]
      }
@@ -476,44 +476,6 @@
         "label": "static spawns",
         "count": 3,
         "source_type": "placement"
-       }
-      ]
-     },
-     {
-      "marker": "Sacramental Glade",
-      "count": 1,
-      "sources": {
-       "ambush": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "6A1739"
-      ],
-      "coords": [
-       192187.4,
-       -121054.2
-      ],
-      "spawns": [
-       {
-        "label": "Brahmin ambush",
-        "ref": "6A1739",
-        "source_type": "ambush",
-        "coords": [
-         192187.4,
-         -121054.2
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "ambush point",
-        "count": 1,
-        "source_type": "ambush"
        }
       ]
      }
@@ -612,10 +574,99 @@
       ]
      },
      {
-      "marker": "Flatwoods",
-      "count": 9,
+      "marker": "Enclave Research Facility",
+      "count": 1,
       "sources": {
-       "placement": 9
+       "corpse": 1
+      },
+      "image_top": "",
+      "directions": "",
+      "image_bottom": "",
+      "refs": [
+       "5EACE5"
+      ],
+      "coords": [
+       -4654.9,
+       3483.6
+      ],
+      "spawns": [
+       {
+        "label": "Brahmin Corpse",
+        "ref": "5EACE5",
+        "source_type": "corpse",
+        "coords": [
+         -4654.9,
+         3483.6
+        ],
+        "image_top": "",
+        "directions": "",
+        "image_bottom": ""
+       }
+      ],
+      "breakdown": [
+       {
+        "label": "corpse",
+        "count": 1,
+        "source_type": "corpse"
+       }
+      ]
+     },
+     {
+      "marker": "Flatwoods",
+      "count": 2,
+      "sources": {
+       "placement": 2
+      },
+      "image_top": "",
+      "directions": "",
+      "image_bottom": "",
+      "refs": [
+       "3DB3E1",
+       "3DB3E2"
+      ],
+      "coords": [
+       -104414.2,
+       20228.3
+      ],
+      "spawns": [
+       {
+        "label": "Brahmin spawn #1",
+        "ref": "3DB3E1",
+        "source_type": "placement",
+        "coords": [
+         -105664.5,
+         19435.7
+        ],
+        "image_top": "",
+        "directions": "",
+        "image_bottom": ""
+       },
+       {
+        "label": "Brahmin spawn #2",
+        "ref": "3DB3E2",
+        "source_type": "placement",
+        "coords": [
+         -104414.2,
+         20228.3
+        ],
+        "image_top": "",
+        "directions": "",
+        "image_bottom": ""
+       }
+      ],
+      "breakdown": [
+       {
+        "label": "static spawns",
+        "count": 2,
+        "source_type": "placement"
+       }
+      ]
+     },
+     {
+      "marker": "Green Country Lodge",
+      "count": 7,
+      "sources": {
+       "placement": 7
       },
       "image_top": "",
       "directions": "",
@@ -627,8 +678,6 @@
        "3DB3DE",
        "3DB3DF",
        "3DB3E0",
-       "3DB3E1",
-       "3DB3E2",
        "3DB3E5"
       ],
       "coords": [
@@ -710,30 +759,6 @@
        },
        {
         "label": "Brahmin spawn #7",
-        "ref": "3DB3E1",
-        "source_type": "placement",
-        "coords": [
-         -105664.5,
-         19435.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Brahmin spawn #8",
-        "ref": "3DB3E2",
-        "source_type": "placement",
-        "coords": [
-         -104414.2,
-         20228.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       },
-       {
-        "label": "Brahmin spawn #9",
         "ref": "3DB3E5",
         "source_type": "placement",
         "coords": [
@@ -748,7 +773,7 @@
       "breakdown": [
        {
         "label": "static spawns",
-        "count": 9,
+        "count": 7,
         "source_type": "placement"
        }
       ]
@@ -861,94 +886,16 @@
     "region": "Savage Divide",
     "locations": [
      {
-      "marker": "Enclave Research Facility",
-      "count": 1,
-      "sources": {
-       "placement": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "5EACE5"
-      ],
-      "coords": [
-       -4654.9,
-       3483.6
-      ],
-      "spawns": [
-       {
-        "label": "Brahmin spawn",
-        "ref": "5EACE5",
-        "source_type": "placement",
-        "coords": [
-         -4654.9,
-         3483.6
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": ""
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "static spawn",
-        "count": 1,
-        "source_type": "placement"
-       }
-      ]
-     },
-     {
-      "marker": "Fort Atlas",
-      "count": 1,
-      "sources": {
-       "placement": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "605F16"
-      ],
-      "coords": [
-       84147.2,
-       72581.3
-      ],
-      "spawns": [
-       {
-        "label": "Minos",
-        "ref": "605F16",
-        "source_type": "placement",
-        "coords": [
-         84147.2,
-         72581.3
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": "",
-        "variant": "Minos"
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "static spawn",
-        "count": 1,
-        "source_type": "placement"
-       }
-      ]
-     },
-     {
       "marker": "Foundation",
-      "count": 2,
+      "count": 1,
       "sources": {
-       "placement": 2
+       "placement": 1
       },
       "image_top": "",
       "directions": "",
       "image_bottom": "",
       "refs": [
-       "4253AB",
-       "6058CB"
+       "4253AB"
       ],
       "coords": [
        33945.3,
@@ -956,7 +903,7 @@
       ],
       "spawns": [
        {
-        "label": "Brahmin spawn #1",
+        "label": "Brahmin spawn",
         "ref": "4253AB",
         "source_type": "placement",
         "coords": [
@@ -966,25 +913,12 @@
         "image_top": "",
         "directions": "",
         "image_bottom": ""
-       },
-       {
-        "label": "Minos",
-        "ref": "6058CB",
-        "source_type": "placement",
-        "coords": [
-         32509.2,
-         -102764.1
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": "",
-        "variant": "Minos"
        }
       ],
       "breakdown": [
        {
-        "label": "static spawns",
-        "count": 2,
+        "label": "static spawn",
+        "count": 1,
         "source_type": "placement"
        }
       ]
@@ -1074,7 +1008,7 @@
       "marker": "Monongah",
       "count": 1,
       "sources": {
-       "placement": 1
+       "corpse": 1
       },
       "image_top": "",
       "directions": "",
@@ -1090,7 +1024,7 @@
        {
         "label": "Pack Brahmin",
         "ref": "3C7124",
-        "source_type": "placement",
+        "source_type": "corpse",
         "coords": [
          57974.5,
          84595.2
@@ -1103,9 +1037,9 @@
       ],
       "breakdown": [
        {
-        "label": "static spawn",
+        "label": "corpse",
         "count": 1,
-        "source_type": "placement"
+        "source_type": "corpse"
        }
       ]
      },
@@ -1249,45 +1183,6 @@
         "source_type": "placement"
        }
       ]
-     },
-     {
-      "marker": "The Whitespring Resort",
-      "count": 1,
-      "sources": {
-       "placement": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "65B0EA"
-      ],
-      "coords": [
-       6940.1,
-       -49738.7
-      ],
-      "spawns": [
-       {
-        "label": "Minos",
-        "ref": "65B0EA",
-        "source_type": "placement",
-        "coords": [
-         6940.1,
-         -49738.7
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": "",
-        "variant": "Minos"
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "static spawn",
-        "count": 1,
-        "source_type": "placement"
-       }
-      ]
      }
     ]
    },
@@ -1295,10 +1190,86 @@
     "region": "Skyline Valley",
     "locations": [
      {
+      "marker": "Big Meadows Gas Well",
+      "count": 1,
+      "sources": {
+       "corpse": 1
+      },
+      "image_top": "",
+      "directions": "",
+      "image_bottom": "",
+      "refs": [
+       "8A866A"
+      ],
+      "coords": [
+       -8514.0,
+       -239768.5
+      ],
+      "spawns": [
+       {
+        "label": "Brahmin Corpse",
+        "ref": "8A866A",
+        "source_type": "corpse",
+        "coords": [
+         -8514.0,
+         -239768.5
+        ],
+        "image_top": "",
+        "directions": "",
+        "image_bottom": ""
+       }
+      ],
+      "breakdown": [
+       {
+        "label": "corpse",
+        "count": 1,
+        "source_type": "corpse"
+       }
+      ]
+     },
+     {
+      "marker": "Skyline Blockade",
+      "count": 1,
+      "sources": {
+       "corpse": 1
+      },
+      "image_top": "",
+      "directions": "",
+      "image_bottom": "",
+      "refs": [
+       "8A863E"
+      ],
+      "coords": [
+       -4505.3,
+       -239712.9
+      ],
+      "spawns": [
+       {
+        "label": "Brahmin Corpse",
+        "ref": "8A863E",
+        "source_type": "corpse",
+        "coords": [
+         -4505.3,
+         -239712.9
+        ],
+        "image_top": "",
+        "directions": "",
+        "image_bottom": ""
+       }
+      ],
+      "breakdown": [
+       {
+        "label": "corpse",
+        "count": 1,
+        "source_type": "corpse"
+       }
+      ]
+     },
+     {
       "marker": "Stony Man Lookout",
       "count": 1,
       "sources": {
-       "placement": 1
+       "corpse": 1
       },
       "image_top": "",
       "directions": "",
@@ -1314,7 +1285,7 @@
        {
         "label": "Pack Brahmin",
         "ref": "76B16D",
-        "source_type": "placement",
+        "source_type": "corpse",
         "coords": [
          59367.8,
          -228021.8
@@ -1327,9 +1298,9 @@
       ],
       "breakdown": [
        {
-        "label": "static spawn",
+        "label": "corpse",
         "count": 1,
-        "source_type": "placement"
+        "source_type": "corpse"
        }
       ]
      }
@@ -1345,57 +1316,70 @@
    },
    {
     "region": "Toxic Valley",
-    "locations": [
-     {
-      "marker": "The Crater",
-      "count": 1,
-      "sources": {
-       "placement": 1
-      },
-      "image_top": "",
-      "directions": "",
-      "image_bottom": "",
-      "refs": [
-       "605F1A"
-      ],
-      "coords": [
-       22256.0,
-       198897.4
-      ],
-      "spawns": [
-       {
-        "label": "Minos",
-        "ref": "605F1A",
-        "source_type": "placement",
-        "coords": [
-         22256.0,
-         198897.4
-        ],
-        "image_top": "",
-        "directions": "",
-        "image_bottom": "",
-        "variant": "Minos"
-       }
-      ],
-      "breakdown": [
-       {
-        "label": "static spawn",
-        "count": 1,
-        "source_type": "placement"
-       }
-      ]
-     }
+    "locations": []
+   }
+  ],
+  "total_markers": 21,
+  "total_placements": 42
+ },
+ "chance_spawns": {
+  "locations": [
+   {
+    "marker": "Fort Atlas",
+    "region": "Savage Divide",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Minos"
+    ],
+    "count": 1,
+    "refs": [
+     "605F16"
+    ]
+   },
+   {
+    "marker": "Foundation",
+    "region": "Savage Divide",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Minos"
+    ],
+    "count": 1,
+    "refs": [
+     "6058CB"
+    ]
+   },
+   {
+    "marker": "The Crater",
+    "region": "Toxic Valley",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Minos"
+    ],
+    "count": 1,
+    "refs": [
+     "605F1A"
+    ]
+   },
+   {
+    "marker": "The Whitespring Resort",
+    "region": "Savage Divide",
+    "chance_value": null,
+    "chance_display": "possible",
+    "variants": [
+     "Minos"
+    ],
+    "count": 1,
+    "refs": [
+     "65B0EA"
     ]
    }
   ],
-  "total_markers": 22,
-  "total_placements": 45
- },
- "chance_spawns": {
-  "locations": [],
-  "total": 0,
+  "total": 4,
   "note": null
  },
- "blurb": "The Brahmin in Fallout 76 — drops Brahmin Meat, 46 NPC variants, 45 known spawn points.",
+ "blurb": "The Brahmin in Fallout 76 — drops Brahmin Meat, 46 NPC variants, 42 known spawn points.",
  "map_base": "/wp-content/uploads/guide-images/farming-meat/brahmin/"
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T20:43:04.769087+00:00",
+  "generated": "2026-12-26T08:26:36.862337+00:00",
   "globs": {
     "NoWeather_SuperbBait_Axolotl": 13.0,
     "RainWeather_CommonBait_GenericFish": 85.0,
@@ -847,7 +847,8 @@
       "monthRegions": null,
       "legendLocation": "Big Maw",
       "season": null,
-      "isSeasonal": false
+      "isSeasonal": false,
+      "legendRegion": "The Mire"
     },
     {
       "formId": "00804F7B",
@@ -861,7 +862,8 @@
       "monthRegions": null,
       "legendLocation": "Wavy Willard's Water Park",
       "season": null,
-      "isSeasonal": false
+      "isSeasonal": false,
+      "legendRegion": "Toxic Valley"
     },
     {
       "formId": "00804F7C",
@@ -875,7 +877,8 @@
       "monthRegions": null,
       "legendLocation": "Organ Cave",
       "season": null,
-      "isSeasonal": false
+      "isSeasonal": false,
+      "legendRegion": "The Forest"
     },
     {
       "formId": "0082962E",
@@ -1013,9 +1016,10 @@
       "isGlowing": false,
       "month": null,
       "monthRegions": null,
-      "legendLocation": "Hocking Hill",
+      "legendLocation": "Ash Cave",
       "season": null,
-      "isSeasonal": false
+      "isSeasonal": false,
+      "legendRegion": "Burning Springs"
     },
     {
       "formId": "0086451D",
@@ -1072,6 +1076,7 @@
       "legendLocation": "Glassed Cavern",
       "season": "Summer",
       "isSeasonal": true,
+      "legendRegion": "Cranberry Bog",
       "seasonIndex": 2,
       "seasonRegions": [
         "Cranberry Bog"
@@ -1093,8 +1098,8 @@
       "seasonIndex": 4,
       "seasonRegions": [
         "Forest",
-        "Ash Heap",
-        "Savage Divide"
+        "Savage Divide",
+        "Ash Heap"
       ]
     },
     {
@@ -1112,8 +1117,8 @@
       "isSeasonal": true,
       "seasonIndex": 2,
       "seasonRegions": [
-        "Cranberry Bog",
         "Mire",
+        "Cranberry Bog",
         "Skyline Valley"
       ]
     },
@@ -1132,9 +1137,9 @@
       "isSeasonal": true,
       "seasonIndex": 1,
       "seasonRegions": [
+        "Toxic Valley",
         "Savage Divide",
-        "Skyline Valley",
-        "Toxic Valley"
+        "Skyline Valley"
       ]
     },
     {
@@ -1152,8 +1157,8 @@
       "isSeasonal": true,
       "seasonIndex": 3,
       "seasonRegions": [
-        "Ash Heap",
         "Toxic Valley",
+        "Ash Heap",
         "Burning Springs"
       ]
     },
@@ -1170,6 +1175,7 @@
       "legendLocation": "The Sludge Works",
       "season": "Fall",
       "isSeasonal": true,
+      "legendRegion": "Ash Heap",
       "seasonIndex": 3,
       "seasonRegions": [
         "Ash Heap"
@@ -1200,9 +1206,14 @@
       "isGlowing": false,
       "month": null,
       "monthRegions": null,
-      "legendLocation": null,
-      "season": null,
-      "isSeasonal": true
+      "legendLocation": "Helvetia",
+      "season": "Winter",
+      "isSeasonal": true,
+      "legendRegion": "The Forest",
+      "seasonIndex": 4,
+      "seasonRegions": [
+        "Forest"
+      ]
     },
     {
       "formId": "00983D4F",
@@ -1214,9 +1225,14 @@
       "isGlowing": false,
       "month": null,
       "monthRegions": null,
-      "legendLocation": null,
-      "season": null,
-      "isSeasonal": true
+      "legendLocation": "White Rock Falls",
+      "season": "Spring",
+      "isSeasonal": true,
+      "legendRegion": "Skyline Valley",
+      "seasonIndex": 1,
+      "seasonRegions": [
+        "Skyline Valley"
+      ]
     }
   ],
   "spawnRates": {
@@ -1479,9 +1495,9 @@
       "season": "Spring",
       "seasonIndex": 1,
       "regions": [
+        "Toxic Valley",
         "Savage Divide",
-        "Skyline Valley",
-        "Toxic Valley"
+        "Skyline Valley"
       ],
       "isLocalLegend": false,
       "location": null
@@ -1491,8 +1507,8 @@
       "season": "Summer",
       "seasonIndex": 2,
       "regions": [
-        "Cranberry Bog",
         "Mire",
+        "Cranberry Bog",
         "Skyline Valley"
       ],
       "isLocalLegend": false,
@@ -1503,8 +1519,8 @@
       "season": "Fall",
       "seasonIndex": 3,
       "regions": [
-        "Ash Heap",
         "Toxic Valley",
+        "Ash Heap",
         "Burning Springs"
       ],
       "isLocalLegend": false,
@@ -1516,11 +1532,21 @@
       "seasonIndex": 4,
       "regions": [
         "Forest",
-        "Ash Heap",
-        "Savage Divide"
+        "Savage Divide",
+        "Ash Heap"
       ],
       "isLocalLegend": false,
       "location": null
+    },
+    {
+      "name": "Crimson Comrade",
+      "season": "Spring",
+      "seasonIndex": 1,
+      "regions": [
+        "Skyline Valley"
+      ],
+      "isLocalLegend": true,
+      "location": "White Rock Falls"
     },
     {
       "name": "Glass Ghost",
@@ -1541,6 +1567,16 @@
       ],
       "isLocalLegend": true,
       "location": "The Sludge Works"
+    },
+    {
+      "name": "Fastenfisch",
+      "season": "Winter",
+      "seasonIndex": 4,
+      "regions": [
+        "Forest"
+      ],
+      "isLocalLegend": true,
+      "location": "Helvetia"
     }
   ],
   "waterloggedGifts": {
