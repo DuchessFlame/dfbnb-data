@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-22T06:34:39Z",
+ "generated": "2026-12-26T00:24:51Z",
  "channel": "pts",
  "count": 149,
  "builds": [
@@ -2279,13 +2279,11 @@
    ],
    "desc": [
     {
-     "to": [
-      "Weapons"
-     ],
-     "text": "Damage Increases up to +130% as Health Decreases"
+     "to": [],
+     "text": "The lower your Health, the more damage you do, up to +130% at 20% Health or less. No bonus at full Health."
     }
    ],
-   "descSource": "game",
+   "descSource": "written",
    "values": [
     {
      "to": [
@@ -2297,47 +2295,43 @@
      ],
      "rows": [
       [
-       "5% or less",
+       "20% or less",
        "+130%"
       ],
       [
-       "15%",
-       "+116.32%"
+       "30%",
+       "+113.75%"
       ],
       [
-       "25%",
-       "+102.63%"
+       "40%",
+       "+97.5%"
       ],
       [
-       "35%",
-       "+88.95%"
+       "50%",
+       "+81.25%"
       ],
       [
-       "45%",
-       "+75.26%"
+       "60%",
+       "+65%"
       ],
       [
-       "55%",
-       "+61.58%"
+       "70%",
+       "+48.75%"
       ],
       [
-       "65%",
-       "+47.89%"
+       "80%",
+       "+32.5%"
       ],
       [
-       "75%",
-       "+34.21%"
+       "90%",
+       "+16.25%"
       ],
       [
-       "85%",
-       "+20.53%"
-      ],
-      [
-       "95%",
-       "+6.84%"
+       "100%",
+       "0%"
       ]
      ],
-     "cap": "+130% at 5% Health or less",
+     "cap": "+130% at 20% Health or less",
      "smooth": true
     }
    ],
@@ -2414,14 +2408,11 @@
    ],
    "desc": [
     {
-     "to": [
-      "Armour",
-      "Power Armour"
-     ],
-     "text": "Grants up to 10% Damage Reduction at lower Health Percent"
+     "to": [],
+     "text": "Take less damage the lower your Health is: up to 10% less for each piece worn, at its best at 20% Health or below. Pieces stack (about 41% less with all 5 pieces)."
     }
    ],
-   "descSource": "game",
+   "descSource": "written",
    "values": [
     {
      "to": [
@@ -2438,7 +2429,7 @@
      ],
      "rows": [
       [
-       "15% or less",
+       "20% or less",
        "-10%",
        "-19%",
        "-27.1%",
@@ -2470,7 +2461,7 @@
        "0%"
       ]
      ],
-     "cap": "-41% with 5 pieces at 15% Health or less",
+     "cap": "-41% with 5 pieces at 20% Health or less",
      "smooth": true,
      "what": "Damage you take"
     }
@@ -9713,16 +9704,16 @@
      "to": [
       "Weapons"
      ],
-     "text": "+8% Evade Chance"
+     "text": "8% chance to evade an attack. It doesn't work in Power Armour or while you are over your carry weight."
     },
     {
      "to": [
       "Armour"
      ],
-     "text": "+2% Evade Chance"
+     "text": "2% chance to evade an attack for each piece worn, up to 10% with all 5 pieces. It doesn't work while you are over your carry weight."
     }
    ],
-   "descSource": "game",
+   "descSource": "written",
    "values": [
     {
      "to": [

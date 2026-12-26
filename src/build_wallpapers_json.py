@@ -41,6 +41,7 @@ import re
 import sys
 from datetime import datetime, timezone, timedelta
 
+import atom_shop_obtain
 import reusable_images
 import tsv_repair
 import tsv_source
@@ -204,7 +205,7 @@ def scoreboard_text(num: int, names: dict, premium: bool) -> str:
     board = f"the {theme} Scoreboard (Season {num})" if theme else f"the Season {num} Scoreboard"
     verb = "Purchase with tickets from" if num >= TICKETS_FROM_SEASON else "Claim from"
     text = f"{verb} {board}."
-    if premium:
+    if premium and num >= TICKETS_FROM_SEASON:      # no paid pass before Season 16
         text += " Requires the paid Season Pass."
     return text
 
@@ -353,6 +354,8 @@ def build() -> dict:
     for k in sorted(by_source, key=lambda k: -by_source[k]):
         print(f"{TAG}   {by_source[k]:4d}  {k}")
 
+    extra = atom_shop_obtain.enrich(out, page="wallpaper", channel=CHANNEL)
+
     return {
         "generated": datetime.now(timezone.utc).isoformat(),
         "schemaVersion": 1,
@@ -364,6 +367,7 @@ def build() -> dict:
         "count": len(out),
         "countsBySource": by_source,
         "wallpapers": out,
+        **extra,
     }
 
 

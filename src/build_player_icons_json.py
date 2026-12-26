@@ -69,6 +69,7 @@ import re
 import sys
 from datetime import datetime, timezone, timedelta
 
+import atom_shop_obtain
 import tsv_repair
 import tsv_source
 
@@ -316,7 +317,7 @@ def resolve_obtain(row: dict, season_rows: dict, season_names: dict, chal: dict)
         # OUT of the sentence: Bethesda are reworking the seasons, so pointing
         # people at a specific rank would go stale.
         text = f"Claim from the {label} Scoreboard."
-        if premium:
+        if premium and num >= atom_shop_obtain.TICKETS_FROM_SEASON:
             text += " Requires the paid Season Pass."
         return {
             "method": "scoreboard",
@@ -360,7 +361,7 @@ def resolve_obtain(row: dict, season_rows: dict, season_names: dict, chal: dict)
     if m:
         num = int(m.group(1))
         text = f"Claim from the {season_label(num, season_names)} Scoreboard."
-        if premium:
+        if premium and num >= atom_shop_obtain.TICKETS_FROM_SEASON:
             text += " Requires the paid Season Pass."
         return {"method": "scoreboard", "source": "Scoreboard", "text": text,
                 "season": num, "seasonName": season_names.get(num, ""),
@@ -938,6 +939,8 @@ def build() -> dict:
     for k in sorted(by_source, key=lambda k: -by_source[k]):
         print(f"{TAG}   {by_source[k]:4d}  {k}")
 
+    extra = atom_shop_obtain.enrich(icons, page="player-icons", channel=CHANNEL)
+
     return {
         "generated": datetime.now(timezone.utc).isoformat(),
         "schemaVersion": 1,
@@ -950,6 +953,7 @@ def build() -> dict:
         "countsBySource": by_source,
         "icons": icons,
         "cutIcons": cut_icons,
+        **extra,
     }
 
 

@@ -97,6 +97,7 @@ straight from the game files, so these no longer need xEdit:
     QUEST   QUEST_Export_<Month>_<Year>.tsv         (!!!Wordpress - ExportQUESTToCSV.pas: quests, rewards, party crashers)
     CELL    SurvivalTentInteriors_Export_<Month>_<Year>.tsv  (!!!Wordpress - ExportSurvivalTentInteriorsToTSV.pas)
     WTHR    WTHR_Export_<Month>_<Year>_WTHR / _Refs.tsv  (!!!Wordpress - ExportWTHRToTSV.pas: weathers)
+    PMFT    PMFT_Export_<Month>_<Year>.tsv          (photo mode frames: in-game name, picture, unlock; Python only)
     CONTPL  CONT_Placements_<Month>_<Year>.tsv  (where each container stands, counted per
             cell + Location; read by plan_container_places.py. Own prefix so nothing
             that globs CONT_Export_*.tsv picks it up. Python only so far)
@@ -1696,6 +1697,21 @@ def exp_avtr(esm):
         out.append("\t".join(["%08X" % r.fid, _ccell(r.edid), _ccell(esm.lstring(r.full)), xalg,
                               _ccell(_zstr(r.first("SWFI"))) if r.first("SWFI") is not None else ""]
                              + rent + [ref]))
+    return out
+
+
+# ------------------------------------------------------------- PMFT ------
+def exp_pmft(esm):
+    """Photo mode frames, filters and textures: the name the game shows, the picture
+    (ICON) and what unlocks it (the CTDA parameter: an ENTM, or a COBJ the game
+    teaches you). Python only, no .pas (26 Dec 2026)."""
+    out = ["FormID\tEDID\tFULL\tICON\tUnlock_FormID\tUnlock_EDID"]
+    for r in R.xedit_order(esm, "PMFT"):
+        c = r.first("CTDA")
+        u = struct.unpack_from("<I", c, 12)[0] if c and len(c) >= 16 else 0
+        out.append("\t".join(["%08X" % r.fid, _ccell(r.edid), _ccell(esm.lstring(r.full)),
+                              _ccell(_zstr(r.first("ICON"))) if r.first("ICON") is not None else "",
+                              "%08X" % u if u else "", _ccell(esm.edid_of(u)) if u else ""]))
     return out
 
 
@@ -6499,6 +6515,7 @@ EXPORTS = {
     "ARMO": (["ARMO"], "ARMO_Export", exp_armo),
     "ARMO2": (["ARMO", "OMOD"], "ARMO2_Underarmour", exp_armo2),
     "AVTR": (["AVTR"], "AVTR_Export", exp_avtr),
+    "PMFT": (["PMFT"], "PMFT_Export", exp_pmft),
     "BOOK": (["BOOK"], "BOOK_Export", exp_book),
     "BOOK2": (["BOOK"], "BOOK2_Export", exp_book2),
     "NOTE2": (["NOTE"], "NOTE2_Export", exp_note2),

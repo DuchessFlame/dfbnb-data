@@ -9,6 +9,9 @@ Every note, holotape and terminal in the game, split by the quest it belongs to:
   /df/quests/quest-lore/daily-and-unmarked-lore/   Daily, unmarked (misc), events, expeditions
   /df/quests/quest-lore/world-lore-<region>/       lore no quest owns, one page per region,
                                                    grouped by place (+ world-lore-other)
+  /df/quests/quest-lore/vault-51-lore/             the 15 Vault 51 holotapes by storyline
+                                                   (data/secrets/vault-51-keycards/holotapes.json);
+                                                   they stay on World Lore - Forest too
 
 On the quest pages each quest is one ROOT expand (A-Z) holding its lore A-Z,
 wherever on the map it is - each item says where in How to Obtain. Same JSON
@@ -385,6 +388,35 @@ def build(root, dist):
     return out
 
 
+V51_IMG = "/wp-content/uploads/guide-images/quests/secrets-and-easter-eggs/vault-51-keycards/"
+
+
+def vault51_page(pages):
+    """The Vault 51 Lore Checklist (Duchess, 26 Dec 2026), from the rows World Lore already built."""
+    cfg = json.loads((REPO / "data" / "secrets" / "vault-51-keycards" / "holotapes.json").read_text(encoding="utf-8"))
+    by = {i["edid"]: i for pg in pages.values() for g in pg["groups"] for i in g["items"]}
+    n, groups = 0, []
+    for g in cfg["groups"]:
+        its = []
+        for e in g["edids"]:
+            n += 1
+            if e not in by:
+                print("  WARNING vault-51: %s is not in this build" % e)
+                continue
+            it = dict(by[e])
+            it["location"] = dict(it["location"], text="Inside Vault 51: number %d on the holotape map." % n,
+                                  mapImage=on_server(V51_IMG + "vault-51-holotape-%02d-map.jpg" % n),
+                                  locationImage=on_server(V51_IMG + "vault-51-holotape-%02d-location.avif" % n))
+            its.append(it)
+        groups.append({"key": _slug(g["label"]), "label": g["label"], "sub": g["sub"], "items": its})
+    m = on_server(V51_IMG + "vault-51-holotape-map.jpg")
+    items = [i for g in groups for i in g["items"]]
+    return {"generatedAt": datetime.now(timezone.utc).isoformat(), "type": "quest-lore", "page": "vault-51",
+            "title": cfg["title"], "sub": cfg["sub"], "count": len(items),
+            "kinds": dict(Counter(i["kind"] for i in items)), "groups": groups,
+            "maps": {"regions": [{"url": m, "name": "Holotape locations", "file": "vault-51-holotape-map.jpg"}]} if m else {}}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pts", action="store_true")
@@ -394,6 +426,7 @@ def main(argv=None):
     out = dist / "quest_lore"
     out.mkdir(parents=True, exist_ok=True)
     pages = build(root, dist)
+    pages["vault-51"] = vault51_page(pages)
     index = []
     for key, data in pages.items():
         (out / ("%s.json" % key)).write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")

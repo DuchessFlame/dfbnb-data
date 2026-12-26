@@ -44,7 +44,9 @@ import sys
 import json
 import glob
 import datetime
+from urllib.parse import quote
 import tsv_source          # one resolver for every export selection
+import atom_shop_obtain    # shared How to Obtain table + picture check
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 TSV_ROOT = os.path.join(SCRIPT_DIR, "..", "tsv")
@@ -176,6 +178,14 @@ def pet_name(edid):
     return _decamel(edid)
 
 
+IMAGE_BASE = "/wp-content/uploads/guide-images/atom-shop/emotes/"
+
+
+def image_url(name):
+    """Emote pictures are named after the emote: "Watching You.avif"."""
+    return IMAGE_BASE + quote(re.sub(r"[^a-zA-Z0-9 _.'-]", "", name).strip()) + ".avif"
+
+
 def _read_tsv_rows(path):
     """Rows from an xEdit export, tolerant of non-UTF-8 bytes.
 
@@ -271,6 +281,13 @@ def main():
     pets.sort(key=lambda e: e["name"].lower())
     cut.sort(key=lambda e: e["name"].lower())
 
+    # Picture path + the full How to Obtain table (shared by every Atom Shop page).
+    for e in emotes + pets:
+        e["imageUrl"] = image_url(e["name"])
+    for p in pets:
+        p["petEmote"] = True
+    extra = atom_shop_obtain.enrich(emotes + pets, page="emotes")
+
     out = {
         "_generated": datetime.datetime.now(datetime.timezone.utc)
                               .strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -280,6 +297,7 @@ def main():
         "emotes": emotes,
         "petEmotes": pets,
         "cutEmotes": cut,
+        **extra,
     }
 
     os.makedirs(os.path.dirname(DIST), exist_ok=True)

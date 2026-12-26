@@ -126,7 +126,8 @@ def scan(esm, armo=()):
 
 
 def jobs_for(models, swaps):
-    tsv = max((p for p in glob.glob(os.path.join(REPO, "tsv", "MISC_Export_*.tsv"))), key=os.path.getmtime)
+    import tsv_source
+    tsv = tsv_source.newest("MISC_Export_*.tsv")
     print("junk list from", os.path.basename(tsv))
     names = collections.OrderedDict()
     for r in csv.DictReader(open(tsv, encoding="utf-8-sig"), delimiter="\t"):

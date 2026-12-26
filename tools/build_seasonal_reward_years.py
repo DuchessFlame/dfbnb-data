@@ -20,6 +20,8 @@ import collections, csv, glob, json, os, re, sys
 csv.field_size_limit(min(sys.maxsize, 2 ** 31 - 1))
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(REPO, "src"))
+import tsv_source  # noqa: E402
 ARCH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(REPO), "Legacy ESM Archive")
 OUT = os.path.join(REPO, "data", "seasonal_reward_years.json")
 TRACKER = os.path.join(REPO, "data", "seasonal_events_release_years.json")
@@ -64,10 +66,11 @@ MONTHS = {m: i for i, m in enumerate(
 
 def builds():
     out = []
-    for d in sorted(glob.glob(os.path.join(ARCH, "20*"))):
-        g = sorted(glob.glob(os.path.join(d, "tsv", "LVLI_Export_*_LVLI_Entries.tsv")))
+    folders = sorted(glob.glob(os.path.join(ARCH, "20*")))      # named YYYY-MM, so name order is date order
+    for d in folders:
+        g = glob.glob(os.path.join(d, "tsv", "LVLI_Export_*_LVLI_Entries.tsv"))
         if g:
-            out.append((os.path.basename(d), g[-1]))
+            out.append((os.path.basename(d), max(g, key=tsv_source.export_key)))
     live = []
     for p in glob.glob(os.path.join(REPO, "tsv", "LVLI_Export_*.tsv")):
         n = os.path.basename(p)

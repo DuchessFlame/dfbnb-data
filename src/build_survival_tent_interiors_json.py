@@ -82,6 +82,8 @@ import re
 import sys
 from datetime import datetime, timezone
 import tsv_source          # one resolver for every export selection
+import atom_shop_obtain    # shared How to Obtain table + picture check
+from urllib.parse import quote
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +92,7 @@ DIST_PATH  = os.path.join(SCRIPT_DIR, "..", "dist", "survival_tent_interiors.jso
 
 TSV_GLOB   = "SurvivalTentInteriors_Export_*.tsv"
 ENTM_GLOB  = "ENTM_Export_*.tsv"
+IMAGE_BASE = "/wp-content/uploads/guide-images/atom-shop/survival-tents/"
 
 # Every survival tent skin entitlement carries this in its EDID.
 TENT_SKIN_MARKER = "_ENTM_SurvivalTent_Skin_"
@@ -366,6 +369,9 @@ def main() -> None:
             kept_rows += 1
 
     tents = build_tents(by_entm)
+    for t in tents:                 # pictures are named after the tent
+        t["imageUrl"] = IMAGE_BASE + quote(re.sub(r"[^a-zA-Z0-9 _.'’-]", "", t["name"]).strip()) + ".avif"
+    extra = atom_shop_obtain.enrich(tents, page="tents")
 
     out = {
         "_generated":  datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -374,6 +380,7 @@ def main() -> None:
         "by_entm":     dict(sorted(by_entm.items())),
         "by_cell":     dict(sorted(by_cell.items())),
         "tents":       tents,
+        **extra,
     }
 
     os.makedirs(os.path.dirname(DIST_PATH), exist_ok=True)

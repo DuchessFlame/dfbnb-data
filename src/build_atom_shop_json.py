@@ -32,6 +32,8 @@ import os
 import re
 import sys
 import tsv_source          # one resolver for every export selection
+import atom_shop_obtain    # shared How to Obtain table + picture check
+import atom_shop_records
 from asset_paths import wallpaper_url  # one shared wallpaper folder
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -1414,6 +1416,10 @@ def main():
     for n in new_rows:
         print(f"[atom_shop] Added from Bethesda's request list: {n}")
 
+    # Wrong or missing record links, fixed by name before anything reads them.
+    for line in atom_shop_records.relink(items):
+        print(f"[atom_shop] Record fixed: {line}")
+
     fixed_count = 0
     img_filled_count = 0
     wallpaper_count = 0
@@ -1535,6 +1541,27 @@ def main():
             if li_cobj_edids:
                 li["relatedEdids"] = li_cobj_edids
     data["ltb"] = LTB_BUNDLES
+
+    # Full How to Obtain table on every item and bundle, then the picture check
+    # (items, what is inside each bundle, and the Limited Time Bundles).
+    shop = {"items": fixed_items, "ltb": LTB_BUNDLES}
+    data.update(atom_shop_obtain.enrich(fixed_items, page="items", shop=shop, images=False))
+    atom_shop_obtain.enrich(LTB_BUNDLES, page="ltb", shop=shop, images=False)
+    atom_shop_records.emote_pictures(fixed_items)
+    missing = atom_shop_obtain.fix_images(fixed_items, "items")
+    for it in fixed_items:
+        missing += atom_shop_obtain.fix_images(it.get("bundleItems") or [], "items",
+                                               label=lambda b, p=it["name"]: f"{p} > {b.get('name')}")
+    for b in LTB_BUNDLES:
+        for li in b.get("items") or []:
+            full = dict(li, imageUrl=li.get("imageUrl") if str(li.get("imageUrl") or "").startswith("/")
+                        else LTB_IMAGE_BASE_URL + str(li.get("imageUrl") or ""))
+            for m in atom_shop_obtain.fix_images([full], "ltb", label=lambda x, p=b["name"]: f"{p} > {x.get('name')}"):
+                missing.append(m)
+            if li.get("imageUrl") and full["imageUrl"] != LTB_IMAGE_BASE_URL + str(li["imageUrl"]):
+                li["imageUrl"] = full["imageUrl"]
+    data["missingImages"] = missing
+    atom_shop_obtain.write_audit("items + limited time bundles", missing)
     print(f"\n[atom_shop] LTB bundles written: {len(LTB_BUNDLES)}")
 
     os.makedirs(os.path.dirname(DIST), exist_ok=True)

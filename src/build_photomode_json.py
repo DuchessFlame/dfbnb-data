@@ -50,6 +50,7 @@ import re
 import sys
 from datetime import datetime, timezone, timedelta
 
+import atom_shop_obtain
 import tsv_repair
 import tsv_source
 import learn_unlocks
@@ -184,12 +185,21 @@ def match_place(tok: str, aliases: dict, locs: list[dict]) -> str:
     return hits.pop() if len(hits) == 1 else ""
 
 
+def in_game_names() -> dict:
+    """FormID -> the name the photo mode menu shows (PMFT export). Blank when that
+    export hasn't been run yet; the EDID-based name is used then."""
+    path = tsv_source.newest("PMFT_Export_*.tsv", channel=CHANNEL, required=False)
+    return {(r.get("FormID") or "").strip().upper(): (r.get("FULL") or "").strip()
+            for r in (tsv_repair.read_dicts(path) if path else [])}
+
+
 def learned_rows(kind: str, cfg: dict) -> list[dict]:
     hu = learn_unlocks.load(TSV_DIR)
     if not hu and PTS:
         hu = learn_unlocks.load(LIVE_TSV_DIR)
     aliases = load_location_names()
     locs = location_index()
+    game_names = in_game_names()
     rows = []
     source_by_trigger = {"location": "Discover a Location", "quest": "Quest", "pickup": "Pick Up"}
     for u in hu.values():
@@ -209,6 +219,9 @@ def learned_rows(kind: str, cfg: dict) -> list[dict]:
             place = match_place(tok, aliases, locs) if u["trigger"] == "location" else ""
             base = place or pretty_token(tok)
             name = f"{base}{' ' + str(int(num)) if num and len(items) > 1 else ''} {cfg['word']}".strip()
+            shown = game_names.get(x["form_id"].upper(), "")
+            if shown:                      # what the player sees in the photo mode menu
+                name = f"{re.sub(r' 0(?=[0-9]$)', ' ', shown)} {cfg['word']}"
             how = u["how"]
             if u["trigger"] == "location":
                 how = f"Discover {place}." if place else "Discover the location this frame is named after."
@@ -216,7 +229,7 @@ def learned_rows(kind: str, cfg: dict) -> list[dict]:
                 "formId": x["form_id"],
                 "edid": edid,
                 "name": name,
-                "fullName": "",
+                "fullName": shown,
                 "desc": "",
                 "rarity": "",
                 "premium": False,
@@ -316,6 +329,7 @@ def main() -> None:
         by_source: dict[str, int] = {}
         for i in items:
             by_source[i["source"]] = by_source.get(i["source"], 0) + 1
+        extra = atom_shop_obtain.enrich(items, page=f"photo-mode-{kind}", channel=CHANNEL)
         payload = {
             "generated": datetime.now(timezone.utc).isoformat(),
             "schemaVersion": 1,
@@ -328,6 +342,7 @@ def main() -> None:
             "count": len(items),
             "countsBySource": by_source,
             "items": items,
+            **extra,
         }
         path = os.path.join(DIST_DIR, cfg["out"])
         with open(path, "w", encoding="utf-8") as f:

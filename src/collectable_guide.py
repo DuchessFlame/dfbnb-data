@@ -464,6 +464,8 @@ def build(src_path, out_path, fill, image_base, quest=None, faq_nums=None):
     # Guides with a quest show its name + description instead (Duchess, 28 Nov 2026).
     if g.get("subtitle"):
         doc["subtitle"] = fill(g["subtitle"])
+    if g.get("covers"):   # "This guide covers:" list on a guide with no quest (26 Dec 2026)
+        doc["covers"] = True
     if g.get("pills"):
         doc["pills"] = [{"label": fill(p["label"]), "url": p["url"]} for p in g["pills"]]
     if g.get("footer"):

@@ -364,9 +364,11 @@ class Data:
         full = {q(r["ALCH_FormID"]).upper(): q(r["FULL"]) for r in
                 S.rows("ALCH_Export_*.tsv", exclude="_Effects", required=False, cols=["ALCH_FormID", "FULL"])}
         self.item_of_effect = {}
+        self.alch_of_effect = collections.defaultdict(list)
         for r in S.rows("ALCH_Export_*_Effects.tsv", required=False, cols=["ALCH_FormID", "MGEF_FormID"]):
             n = full.get(q(r["ALCH_FormID"]).upper())
             if n:
+                self.alch_of_effect[q(r["MGEF_FormID"]).upper()].append(q(r["ALCH_FormID"]).upper())
                 self.item_of_effect.setdefault(q(r["MGEF_FormID"]).upper(), n)
         self.avif_by_edid = {q(r["EDID"]): r for r in self.avif.values()}
         self.glob = {}
@@ -408,8 +410,8 @@ class Data:
             self.gmrw.setdefault(q(r["FormID"]).upper(), r)
         quests = [(q(r.get("EDID")), q(r.get("FULL - Name"))) for r in
                   S.rows("QUEST_Export_*.tsv", required=False, cols=["EDID", "FULL - Name"])]
-        chals = [(q(r.get("EDID")), q(r.get("FULL"))) for r in
-                 S.rows("CHAL_Export_*.tsv", required=False, cols=["EDID", "FULL"])]
+        self.chal = S.rows("CHAL_Export_*.tsv", required=False, cols=["FormID", "EDID", "FULL", "TNAM", "CNAM", "MNAM", "Cond1"])
+        chals = [(q(r.get("EDID")), q(r.get("FULL"))) for r in self.chal]
         self.raid_enc = plan_sources.raid_encounter_names(quests, chals)
         # leveled lists (rng76)
         root = os.path.dirname(S.path("LVLI_Export_*_LVLI_List.tsv"))
@@ -1244,6 +1246,86 @@ def purveyor_routes(D, P, omods):
     return out
 
 
+# ---- the How / Conditions notes under a source (Legendary Mod Index, 26 Dec 2026) ----
+# Read from the holder records, so a new boss or pack gets its note by itself.
+# Seasonal sources by EditorID: what players call them, and where they are only around.
+SEASONAL = ((re.compile(r"_Festive\b|_Festive_", re.I), "Festive"),
+            (re.compile(r"_Spooky\b|_Spooky_", re.I), "Spooky"),
+            (re.compile(r"^SDOW_", re.I), "Pint-Sized Phantom"))
+_EDID = re.compile(r"\s*\[.*$", re.S)
+
+
+def and_list(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def common_name(names):
+    """the opening words most of these names share ("Pint-Sized Phantom Pest", ... ->
+    "Pint-Sized Phantom"), or "" """
+    best = ""
+    for n in names:
+        w = n.split()
+        for k in range(1, len(w) + 1):
+            head = " ".join(w[:k])
+            if sum(1 for x in names if x == head or x.startswith(head + " ")) * 2 > len(names) and len(head) > len(best):
+                best = head
+    return best
+
+
+def pack_droppers(D, mgef_fid):
+    """names of the enemies whose own death list drops the pack that carries this effect"""
+    out, edids = set(), []
+    for alch in D.alch_of_effect.get(mgef_fid.upper(), []):
+        for lf in D.lists_with.get(alch, ()):
+            for sig, hed, hfid in D.holders.get(lf, []):
+                n = D.npc.get(hfid) if sig == "NPC_" else None
+                if n and q(n.get("INAM_FormID")).upper() == lf.upper() and not is_dev(hed):
+                    edids.append(hed)
+                    if q(n.get("FULL")):
+                        out.add(q(n.get("FULL")))
+    return sorted(out), edids
+
+
+def annotate_drops(D, drops):
+    """adds how / cond to the drop routes that need explaining"""
+    inf = [d for d in drops if d["group"] == "Enemy" and re.match(r"^(\w+_)?HTO_", d["holder"])]
+    names = []
+    for rx, word in SEASONAL:
+        if any(rx.search(_EDID.sub("", d["holder"])) for d in inf):
+            names.append(word)
+    for d in inf:
+        d["how"] = "Kill the boss at an Infestation and loot it."
+        if names:
+            d["cond"] = f"The {and_list(names)} bosses only appear during their seasonal events."
+    for d in drops:
+        if d["group"] == "Legendary enemies":
+            d["cond"] = "Enemies with 1 to 3 stars never drop a mod box."
+        m = re.search(r"\[MGEF:([0-9A-F]{8})\]", d["holder"])
+        if m:
+            who, edids = pack_droppers(D, m.group(1))
+            if who:
+                head = common_name(who)
+                d["how"] = f"Dropped by {head} enemies." if head else f"Dropped by {and_list(who)}."
+                if all(e.startswith("SDOW_") for e in edids):
+                    d["cond"] = "Only during The Slasher seasonal event."
+    return drops
+
+
+def challenge_routes(D, box_name):
+    """challenges whose reward is this mod's plan ("Plan: \u00ac\u00ac\u00ac\u00ac Retaliator's")"""
+    out = []
+    for r in D.chal:
+        if not box_name or q(r.get("MNAM")) != "Plan: " + box_name or is_dev(q(r.get("EDID"))):
+            continue
+        n = fnum(r.get("TNAM"))
+        m = re.search(r'\|\w+ "([^"]+)" \[(?:MISC|ALCH|BOOK|WEAP|ARMO):', r.get("Cond1") or "")
+        what = f"{fmt(n)} x {m.group(1)}" if n and m else (f"{fmt(n)} needed" if n else "")
+        kind = q(r.get("CNAM"))
+        out.append({"source": q(r.get("FULL")) + (f" ({kind} challenge)" if kind else ""), "how": what,
+                    "challenge": q(r.get("EDID")) + " [CHAL:" + q(r.get("FormID")).upper() + "]"})
+    return out
+
+
 def fixed_on(D, omods):
     eds = {q(D.omod[o]["OMOD_EDID"]) for o in omods if o in D.omod}
     out = []
@@ -1428,7 +1510,9 @@ def build(src, outdir, channel):
 
         drops = box_drop_routes(D, e["fid"]) if e.get("fid") else []
         # cut sources (e.g. The Drifter) live only on Data Mining > Cut Content
-        drops = [d for d in drops if not _cut_drop(d)]
+        drops = annotate_drops(D, [d for d in drops if not _cut_drop(d)])
+        misc = D.misc.get(e.get("fid", "")) or {}
+        chals = challenge_routes(D, q(misc.get("FULL")))
         rolls = random_roll_routes(D, P, omods)
         purv = purveyor_routes(D, P, omods)
         fixed = fixed_on(D, omods)
@@ -1448,7 +1532,9 @@ def build(src, outdir, channel):
             "headline": head,
             "image": img,
             "noBox": bool(e.get("noBox")),
-            "obtain": {"learn": learn, "boxDrops": drops, "randomRoll": rolls, "purveyor": purv, "fixedOn": fixed},
+            # the mod box itself: no NonPlayerTradable keyword = tradeable
+            "tradeable": "NonPlayerTradable" not in (misc.get("Keywords") or ""),
+            "obtain": {"learn": learn, "boxDrops": drops, "randomRoll": rolls, "purveyor": purv, "challenges": chals, "fixedOn": fixed},
             "outputs": blocks,
             "crafting": {"box": craft, "attach": attach},
             "technical": {

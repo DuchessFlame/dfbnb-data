@@ -129,6 +129,15 @@ jobs:
           python src/verify_seasonal_local_legends_json.py
           python src/verify_seasonal_local_legends_json.py --pts
 
+      - name: "[12] Atom Shop checklists - pictures once on the server, missing list in audits/"
+        run: |
+          python src/build_emotes_json.py
+          python src/build_atom_shop_json.py
+          python src/build_survival_tent_interiors_json.py
+          python src/build_player_icons_json.py
+          python src/build_wallpapers_json.py
+          python src/build_photomode_json.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
