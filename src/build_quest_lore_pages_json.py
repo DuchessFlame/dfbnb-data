@@ -388,7 +388,7 @@ def build(root, dist):
     return out
 
 
-V51_IMG = "/wp-content/uploads/guide-images/quests/secrets-and-easter-eggs/vault-51-keycards/"
+V51_IMG = "/wp-content/uploads/guide-images/quests/unmarked-quests/vault-51/"
 
 
 def vault51_page(pages):

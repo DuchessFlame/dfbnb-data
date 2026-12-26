@@ -47,6 +47,8 @@ IMG = "/wp-content/uploads/guide-images/quests/secrets-and-easter-eggs/{slug}/"
 # The four TNT dome pages share one folder (Duchess made it 28 Nov 2026); names carry dome-N-.
 IMG_FOR = {s: "/wp-content/uploads/guide-images/quests/tnt-dome-keys/"
            for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
+# Vault 51: the folder Duchess uploaded to (26 Dec 2026); shared with the Vault 51 Lore Checklist.
+IMG_FOR["vault-51-keycards"] = "/wp-content/uploads/guide-images/quests/unmarked-quests/vault-51/"
 # Lifetime Challenges pages (sub-hub made 29 Nov 2026) get their own server folder.
 IMG_FOR["survivor-stories-holotapes"] = "/wp-content/uploads/guide-images/quests/lifetime-challenges/survivor-stories-holotapes/"
 
