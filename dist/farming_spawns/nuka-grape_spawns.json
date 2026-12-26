@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "source": "dist/nuka_cola_spawns_grape.json + farming pipeline (src/build_nuka_cola_guide_docs.py)"
  },
  "set": "nuka-cola",
@@ -56,14 +56,14 @@
     },
     {
      "name": "Food Remove Radiation",
-     "display": "+40 Food Remove Radiation",
+     "display": "Removes 400 Rads",
      "duration": "10s",
-     "label": "Food Remove Radiation",
-     "value": 40.0,
+     "label": "Removes Rads",
+     "value": 400.0,
      "unit": "flat",
      "scales": true,
      "zeroed": false,
-     "sign": true
+     "sign": false
     }
    ]
   },
@@ -185,11 +185,6 @@
    "types": [],
    "challenge_types": [
     {
-     "name": "Safe",
-     "rate": 0.3860867464592409,
-     "rate_display": "38.6087%"
-    },
-    {
      "name": "Vault Trunk",
      "rate": 0.3860867464592409,
      "rate_display": "38.6087%"
@@ -206,6 +201,11 @@
     },
     {
      "name": "Pre-War Safe",
+     "rate": 0.3860867464592408,
+     "rate_display": "38.6087%"
+    },
+    {
+     "name": "Safe",
      "rate": 0.3860867464592408,
      "rate_display": "38.6087%"
     },
@@ -420,8 +420,8 @@
       "47F35D"
      ],
      "coords": [
-      177.241104125977,
-      1765.77453613281
+      177.2,
+      1765.8
      ],
      "breakdown": [
       {
@@ -437,8 +437,8 @@
        "ref": "47F35D",
        "source_type": "direct",
        "coords": [
-        177.241104125977,
-        1765.77453613281
+        177.2,
+        1765.8
        ],
        "image_top": "/wp-content/uploads/guide-images/farming-nuka-cola/nuka-cola-dark/forest-eta-psi-house-map.avif",
        "directions": "From the spawn location, head South along the road and up the hill past the Ghoul spawns. Look for a building with a blue door on the right. Enter and stay on the ground floor. Check the \"Employees Only\" room on the SE wall for a possible spawn.",
@@ -459,8 +459,8 @@
       "3EEBCF"
      ],
      "coords": [
-      -157938.015625,
-      115094.59375
+      -157938.0,
+      115094.6
      ],
      "breakdown": [
       {
@@ -476,8 +476,8 @@
        "ref": "3EEBCF",
        "source_type": "direct",
        "coords": [
-        -157938.015625,
-        115094.59375
+        -157938.0,
+        115094.6
        ],
        "image_top": "",
        "directions": "",
@@ -507,8 +507,8 @@
       "626FDD"
      ],
      "coords": [
-      -6282.10205078125,
-      9283.8974609375
+      -6282.1,
+      9283.9
      ],
      "breakdown": [
       {

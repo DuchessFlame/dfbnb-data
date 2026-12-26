@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 250,
   "source_totals": {
@@ -521,14 +521,14 @@
     },
     {
      "name": "Remove Radiation",
-     "display": "Remove 30 points of Radiation.",
+     "display": "Removes 150 Rads",
      "duration": "5s",
-     "label": "Remove Radiation",
-     "value": 30.0,
+     "label": "Removes Rads",
+     "value": 150.0,
      "unit": "flat",
      "scales": true,
      "zeroed": false,
-     "sign": true
+     "sign": false
     }
    ]
   },
@@ -637,14 +637,14 @@
       },
       {
        "name": "Remove Radiation",
-       "display": "Remove 30 points of Radiation.",
+       "display": "Removes 150 Rads",
        "duration": "5s",
-       "label": "Remove Radiation",
-       "value": 30.0,
+       "label": "Removes Rads",
+       "value": 150.0,
        "unit": "flat",
        "scales": true,
        "zeroed": false,
-       "sign": true
+       "sign": false
       }
      ],
      "how_to_obtain": "Recipe: Diluted RadAway",
@@ -1126,9 +1126,9 @@
   {
    "list_id": "00893F6F",
    "edid": "HTO_crLLS_Rewards_Bespoke_Boss",
-   "name": "HTO cr LLS Rewards Bespoke Boss",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Boss reward pool per event/activity payout.",
+   "name": "Infestation (boss)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (boss) reward pool per event/activity payout.",
    "rate_value": 0.0105,
    "rate_display": "1.05%",
    "rate_lines": [
@@ -1138,9 +1138,9 @@
   {
    "list_id": "00893F72",
    "edid": "HTO_crLLS_Rewards_Bespoke_Mob",
-   "name": "HTO cr LLS Rewards Bespoke Mob",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Mob reward pool per event/activity payout.",
+   "name": "Infestation (regular enemies)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (regular enemies) reward pool per event/activity payout.",
    "rate_value": 0.0105,
    "rate_display": "1.05%",
    "rate_lines": [
@@ -2733,7 +2733,13 @@
   "total": 371,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/radaway-diluted/"
  },
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
  "map_base": "/wp-content/uploads/guide-images/farming-chems/radaway-diluted/",
+ "map_ext": ".jpg",
  "full_map": "/wp-content/uploads/guide-images/farming-chems/radaway-diluted/chems-radaway-diluted.jpg",
  "treasure_maps": {
   "maps": [
@@ -2790,11 +2796,5 @@
    }
   ]
  },
- "total": 4,
- "fixed_sources": [
-  "direct",
-  "static"
- ],
- "maps_expand": true,
- "map_ext": ".jpg"
+ "total": 4
 }

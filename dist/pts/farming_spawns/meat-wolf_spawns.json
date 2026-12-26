@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "dist/meat/wolf.json + farming pipeline (src/build_meat_guide_docs.py)"
  },
  "set": "meat",
@@ -595,7 +595,7 @@
     {
      "name": "Thrasher Field Dressing Station",
      "edid": "ATX_ENTM_CAMP_Collector_RadTurkeyFieldDressingStation",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -610,7 +610,7 @@
     {
      "name": "Wall-mounted Oven",
      "edid": "ATX_ENTM_CAMP_Collector_WallmountedOven",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -1293,9 +1293,9 @@
   {
    "list_id": "00893F74",
    "edid": "HTO_crLLS_Rewards_Bespoke_Support",
-   "name": "HTO cr LLS Rewards Bespoke Support",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Support reward pool per event/activity payout.",
+   "name": "Infestation (support enemies)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (support enemies) reward pool per event/activity payout.",
    "rate_value": 0.5,
    "rate_display": "50%",
    "rate_lines": [
@@ -1532,7 +1532,7 @@
       {
        "label": "Wolf",
        "count": 6,
-       "source_type": "placement"
+       "source_type": "spawn"
       }
      ],
      "spawns": [
@@ -1734,7 +1734,7 @@
       {
        "label": "Wolf",
        "count": 3,
-       "source_type": "placement"
+       "source_type": "spawn"
       }
      ],
      "spawns": [
@@ -2531,8 +2531,7 @@
   "total_markers": 103,
   "total": 644,
   "no_maps": true,
-  "lead": "Wolfs can spawn at 103 locations that share a spawn pool with other creatures, so a Wolf is not guaranteed there. They are listed by name only.",
-  "map_base": "/wp-content/uploads/guide-images/farming-meat/wolf/"
+  "lead": "Wolfs can spawn at 103 locations that share a spawn pool with other creatures, so a Wolf is not guaranteed there. They are listed by name only."
  },
  "breakdown_lead": "Spawns here:",
  "treasure_maps": {

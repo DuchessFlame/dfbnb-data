@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 577,
   "source_totals": {
@@ -663,14 +663,14 @@
     },
     {
      "name": "Remove Radiation",
-     "display": "Remove 60 points of Radiation.",
+     "display": "Removes 300 Rads",
      "duration": "5s",
-     "label": "Remove Radiation",
-     "value": 60.0,
+     "label": "Removes Rads",
+     "value": 300.0,
      "unit": "flat",
      "scales": true,
      "zeroed": false,
-     "sign": true
+     "sign": false
     }
    ]
   },
@@ -780,14 +780,14 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "Remove 30 points of Radiation.",
+      "display": "Removes 150 Rads",
       "duration": "5s",
-      "label": "Remove Radiation",
-      "value": 30.0,
+      "label": "Removes Rads",
+      "value": 150.0,
       "unit": "flat",
       "scales": true,
       "zeroed": false,
-      "sign": true
+      "sign": false
      }
     ],
     "how_to_obtain": "Recipe: Diluted RadAway",
@@ -874,14 +874,14 @@
       },
       {
        "name": "Remove Radiation",
-       "display": "Remove 60 points of Radiation.",
+       "display": "Removes 300 Rads",
        "duration": "5s",
-       "label": "Remove Radiation",
-       "value": 60.0,
+       "label": "Removes Rads",
+       "value": 300.0,
        "unit": "flat",
        "scales": true,
        "zeroed": false,
-       "sign": true
+       "sign": false
       }
      ],
      "how_to_obtain": "Recipe: RadAway",
@@ -2650,9 +2650,9 @@
   {
    "list_id": "0088852B",
    "edid": "HTO_crLLS_Rewards_Rads",
-   "name": "HTO cr LLS Rewards Rads",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Rads reward pool per event/activity payout.",
+   "name": "Infestation",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation reward pool per event/activity payout.",
    "rate_value": 0.5,
    "rate_display": "50%",
    "rate_lines": [
@@ -3526,9 +3526,9 @@
   {
    "list_id": "00893F6F",
    "edid": "HTO_crLLS_Rewards_Bespoke_Boss",
-   "name": "HTO cr LLS Rewards Bespoke Boss",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Boss reward pool per event/activity payout.",
+   "name": "Infestation (boss)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (boss) reward pool per event/activity payout.",
    "rate_value": 0.0045,
    "rate_display": "0.45%",
    "rate_lines": [
@@ -3538,9 +3538,9 @@
   {
    "list_id": "00893F72",
    "edid": "HTO_crLLS_Rewards_Bespoke_Mob",
-   "name": "HTO cr LLS Rewards Bespoke Mob",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Mob reward pool per event/activity payout.",
+   "name": "Infestation (regular enemies)",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (regular enemies) reward pool per event/activity payout.",
    "rate_value": 0.0045,
    "rate_display": "0.45%",
    "rate_lines": [
@@ -3773,51 +3773,7 @@
       "4FBD42",
       "4FBD44",
       "4FBD45",
-      "4FBD46",
-      "66FCCA",
-      "66FCCB",
-      "66FD5F",
-      "66FD7E",
-      "66FD7F",
-      "66FDBD",
-      "66FFEA",
-      "670024",
-      "670025",
-      "670026",
-      "6700EF",
-      "67011A",
-      "67011B",
-      "67011E",
-      "67011F",
-      "670122",
-      "67012A",
-      "67012D",
-      "67013D",
-      "67041E",
-      "67041F",
-      "6705F8",
-      "670E0B",
-      "670F58",
-      "670F64",
-      "670F71",
-      "670F7E",
-      "67112E",
-      "67113A",
-      "67120C",
-      "671217",
-      "67124F",
-      "671356",
-      "67195A",
-      "671A5A",
-      "671AB8",
-      "671C9F",
-      "671E6C",
-      "671E6D",
-      "671E6E",
-      "671E70",
-      "671E71",
-      "671EDE",
-      "671EE2"
+      "4FBD46"
      ],
      "coords": [
       3598.5,
@@ -4238,55 +4194,7 @@
       "53637C",
       "536C00",
       "536C01",
-      "536DCB",
-      "61987A",
-      "61987B",
-      "61987D",
-      "61987E",
-      "61988F",
-      "619890",
-      "619891",
-      "61989D",
-      "619A1C",
-      "619CF5",
-      "619D54",
-      "619D55",
-      "619D56",
-      "619D57",
-      "619D58",
-      "619D6E",
-      "619D71",
-      "619D72",
-      "619D73",
-      "619D75",
-      "619D77",
-      "619DAE",
-      "619DD1",
-      "619E6E",
-      "619E71",
-      "619E72",
-      "619E88",
-      "619ED0",
-      "619EF0",
-      "619F00",
-      "619F23",
-      "619F28",
-      "61A04E",
-      "61A51D",
-      "61A51E",
-      "61A55A",
-      "61A57C",
-      "61A5D4",
-      "61A5D5",
-      "61A6CD",
-      "61A745",
-      "61A75A",
-      "61A77C",
-      "61A77F",
-      "61ACBD",
-      "61BAD8",
-      "61BD08",
-      "61BD0A"
+      "536DCB"
      ],
      "coords": [
       -8485.4,
@@ -5754,90 +5662,6 @@
       "4E5E43",
       "4E5E58",
       "5187FD",
-      "675A1D",
-      "675BF9",
-      "675C4C",
-      "675C7A",
-      "675CDA",
-      "675D06",
-      "675D75",
-      "675E5A",
-      "675E5B",
-      "675E5C",
-      "675E89",
-      "675E8A",
-      "675EB5",
-      "675EC8",
-      "675EF0",
-      "67618C",
-      "6761CC",
-      "676390",
-      "676399",
-      "67644F",
-      "676451",
-      "676479",
-      "676493",
-      "67650B",
-      "676510",
-      "67653C",
-      "676719",
-      "676A4D",
-      "676A54",
-      "676A55",
-      "676A57",
-      "676A68",
-      "676A6F",
-      "676A70",
-      "676A71",
-      "676A72",
-      "676AB4",
-      "676ACE",
-      "676ADC",
-      "676ADE",
-      "676ADF",
-      "676AE0",
-      "676AE1",
-      "676AE2",
-      "676AE3",
-      "676AE4",
-      "676AE5",
-      "676AE6",
-      "676AE7",
-      "676AE8",
-      "676AED",
-      "676AFA",
-      "676AFC",
-      "676B08",
-      "676B09",
-      "676B0A",
-      "676B0C",
-      "676B0D",
-      "676B1A",
-      "676B1B",
-      "676B1C",
-      "676B31",
-      "676B32",
-      "676B33",
-      "676BB1",
-      "676BB2",
-      "676BB3",
-      "676BBF",
-      "676BDB",
-      "676BDC",
-      "676BDD",
-      "676BDF",
-      "676BE1",
-      "676DEF",
-      "676DF6",
-      "676E0F",
-      "676F17",
-      "676F18",
-      "676F25",
-      "677018",
-      "67701A",
-      "67701C",
-      "67704F",
-      "677098",
       "677AD5",
       "6D959B"
      ],
@@ -9225,52 +9049,7 @@
       "7563D2",
       "7563DA",
       "7563DD",
-      "756401",
-      "77A29B",
-      "77A511",
-      "77A512",
-      "77A513",
-      "77A514",
-      "77A8FD",
-      "77A9A1",
-      "77AC27",
-      "77AC8D",
-      "77ACE9",
-      "77AD20",
-      "77AD2A",
-      "77AE41",
-      "77AE93",
-      "77AF89",
-      "77B118",
-      "77B16D",
-      "77B17E",
-      "77B30E",
-      "77B3AC",
-      "77B3AD",
-      "77B3CB",
-      "77B3CC",
-      "77B6C4",
-      "77B81C",
-      "77B8C4",
-      "77B8C5",
-      "77B8C9",
-      "77B8CB",
-      "77BBC7",
-      "77BBF4",
-      "77BC0C",
-      "77BE55",
-      "77BE59",
-      "77BE5A",
-      "77BE5B",
-      "77C169",
-      "77C178",
-      "77C17D",
-      "77C190",
-      "77C256",
-      "77C41C",
-      "77C6AE",
-      "77C6CC",
-      "77C6D7"
+      "756401"
      ],
      "coords": [
       2692.9,
@@ -9602,62 +9381,7 @@
       "667F21",
       "667F4C",
       "6682CA",
-      "669172",
-      "735884",
-      "735FD1",
-      "736BCC",
-      "736C04",
-      "7372A9",
-      "7372AF",
-      "7372B1",
-      "7372B2",
-      "7372B4",
-      "7372CF",
-      "7372FC",
-      "737307",
-      "737308",
-      "737375",
-      "7374C0",
-      "7374C1",
-      "737D37",
-      "737D4D",
-      "737D7E",
-      "737DBF",
-      "737DFE",
-      "737DFF",
-      "737E00",
-      "737E10",
-      "73837D",
-      "73839D",
-      "7383A2",
-      "7383A4",
-      "7383A8",
-      "7383AB",
-      "7383C2",
-      "738419",
-      "738441",
-      "7385D1",
-      "73860E",
-      "738615",
-      "73868B",
-      "7386E5",
-      "73879E",
-      "7387F5",
-      "73886B",
-      "73886D",
-      "738872",
-      "738904",
-      "738939",
-      "738972",
-      "738CB3",
-      "738CBB",
-      "738CC3",
-      "738D09",
-      "738EB1",
-      "738ECC",
-      "7393B7",
-      "7393FC",
-      "7394C6"
+      "669172"
      ],
      "coords": [
       6990.7,
@@ -13290,6 +13014,16 @@
       ]
      },
      {
+      "name": "Watoga Raider Arena",
+      "placements": 4,
+      "refs": [
+       "5CE069",
+       "5CE06A",
+       "5CE560",
+       "5CE561"
+      ]
+     },
+     {
       "name": "Watoga Shopping Plaza",
       "placements": 2,
       "refs": [
@@ -13331,7 +13065,7 @@
       ]
      }
     ],
-    "placements": 229
+    "placements": 233
    },
    {
     "region": "The Mire",
@@ -14075,74 +13809,18 @@
     "placements": 51
    }
   ],
-  "total_markers": 328,
-  "total": 1436,
+  "total_markers": 329,
+  "total": 1440,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/radaway/"
  },
- "map_base": "/wp-content/uploads/guide-images/farming-chems/radaway/",
- "full_map": "/wp-content/uploads/guide-images/farming-chems/radaway/chems-radaway.jpg",
- "treasure_maps": {
-  "maps": [
-   {
-    "group": "Lucky Strike",
-    "name": "Excavator Map",
-    "region": "",
-    "form_id": "0032AD61",
-    "edid": "MTRz05_LL_03_ExcavatorMine",
-    "rate": 0.425049,
-    "rate_display": "42.5049%",
-    "sources": [
-     {
-      "form_id": "0043934D",
-      "edid": "QuestReward_LLS_Aid_All",
-      "rate": 0.425049,
-      "rate_display": "42.5049%"
-     }
-    ]
-   },
-   {
-    "group": "Lucky Strike",
-    "name": "Miner Map",
-    "region": "",
-    "form_id": "0032AD5F",
-    "edid": "MTRz05_LL_01_MinerMine",
-    "rate": 0.425049,
-    "rate_display": "42.5049%",
-    "sources": [
-     {
-      "form_id": "0043934D",
-      "edid": "QuestReward_LLS_Aid_All",
-      "rate": 0.425049,
-      "rate_display": "42.5049%"
-     }
-    ]
-   },
-   {
-    "group": "Lucky Strike",
-    "name": "Prospector Map",
-    "region": "",
-    "form_id": "0032AD60",
-    "edid": "MTRz05_LL_02_ProspectorMine",
-    "rate": 0.425049,
-    "rate_display": "42.5049%",
-    "sources": [
-     {
-      "form_id": "0043934D",
-      "edid": "QuestReward_LLS_Aid_All",
-      "rate": 0.425049,
-      "rate_display": "42.5049%"
-     }
-    ]
-   }
-  ]
- },
- "total": 186,
  "fixed_sources": [
   "direct",
   "static"
  ],
  "maps_expand": true,
+ "map_base": "/wp-content/uploads/guide-images/plan-checklist/recipes/",
  "map_ext": ".jpg",
+ "full_map": "/wp-content/uploads/guide-images/farming-chems/radaway/chems-radaway.jpg",
  "interior_maps": [
   {
    "name": "Arktos Pharma Biome Lab (Forest)",
@@ -14264,5 +13942,61 @@
    "url": "/wp-content/uploads/guide-images/farming-chems/radaway/forest-wv-lumber-co-office-cell-map.jpg",
    "desc": "1 spawn inside"
   }
- ]
+ ],
+ "treasure_maps": {
+  "maps": [
+   {
+    "group": "Lucky Strike",
+    "name": "Excavator Map",
+    "region": "",
+    "form_id": "0032AD61",
+    "edid": "MTRz05_LL_03_ExcavatorMine",
+    "rate": 0.425049,
+    "rate_display": "42.5049%",
+    "sources": [
+     {
+      "form_id": "0043934D",
+      "edid": "QuestReward_LLS_Aid_All",
+      "rate": 0.425049,
+      "rate_display": "42.5049%"
+     }
+    ]
+   },
+   {
+    "group": "Lucky Strike",
+    "name": "Miner Map",
+    "region": "",
+    "form_id": "0032AD5F",
+    "edid": "MTRz05_LL_01_MinerMine",
+    "rate": 0.425049,
+    "rate_display": "42.5049%",
+    "sources": [
+     {
+      "form_id": "0043934D",
+      "edid": "QuestReward_LLS_Aid_All",
+      "rate": 0.425049,
+      "rate_display": "42.5049%"
+     }
+    ]
+   },
+   {
+    "group": "Lucky Strike",
+    "name": "Prospector Map",
+    "region": "",
+    "form_id": "0032AD60",
+    "edid": "MTRz05_LL_02_ProspectorMine",
+    "rate": 0.425049,
+    "rate_display": "42.5049%",
+    "sources": [
+     {
+      "form_id": "0043934D",
+      "edid": "QuestReward_LLS_Aid_All",
+      "rate": 0.425049,
+      "rate_display": "42.5049%"
+     }
+    ]
+   }
+  ]
+ },
+ "total": 186
 }

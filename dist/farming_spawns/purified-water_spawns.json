@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 325,
   "source_totals": {
@@ -33,6 +33,11 @@
      "rate_display": "100%"
     },
     {
+     "name": "Safe",
+     "rate": 0.3860867464592409,
+     "rate_display": "38.6087%"
+    },
+    {
      "name": "Vault Trunk",
      "rate": 0.3860867464592409,
      "rate_display": "38.6087%"
@@ -49,11 +54,6 @@
     },
     {
      "name": "Pre-War Safe",
-     "rate": 0.3860867464592408,
-     "rate_display": "38.6087%"
-    },
-    {
-     "name": "Safe",
      "rate": 0.3860867464592408,
      "rate_display": "38.6087%"
     },
@@ -426,9 +426,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+360 GHL_SURV_Chem_Effect",
+      "display": "+360 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 360.0,
       "unit": "flat",
       "scales": true,
@@ -2652,9 +2652,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+360 GHL_SURV_Chem_Effect",
+      "display": "+360 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 360.0,
       "unit": "flat",
       "scales": true,
@@ -2757,9 +2757,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+240 GHL_SURV_Chem_Effect",
+      "display": "+240 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 240.0,
       "unit": "flat",
       "scales": true,
@@ -2768,14 +2768,14 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "Remove 60 points of Radiation.",
+      "display": "Removes 300 Rads",
       "duration": "5s",
-      "label": "Remove Radiation",
-      "value": 60.0,
+      "label": "Removes Rads",
+      "value": 300.0,
       "unit": "flat",
       "scales": true,
       "zeroed": false,
-      "sign": true
+      "sign": false
      }
     ],
     "how_to_obtain": "Recipe: RadAway",
@@ -3155,9 +3155,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+90 GHL_SURV_Chem_Effect",
+      "display": "+90 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 90.0,
       "unit": "flat",
       "scales": true,
@@ -3166,14 +3166,14 @@
      },
      {
       "name": "Remove Radiation",
-      "display": "Remove 30 points of Radiation.",
+      "display": "Removes 150 Rads",
       "duration": "5s",
-      "label": "Remove Radiation",
-      "value": 30.0,
+      "label": "Removes Rads",
+      "value": 150.0,
       "unit": "flat",
       "scales": true,
       "zeroed": false,
-      "sign": true
+      "sign": false
      }
     ],
     "how_to_obtain": "Recipe: Diluted RadAway",
@@ -3227,9 +3227,9 @@
      },
      {
       "name": "GHL_SURV_Chem_Effect",
-      "display": "+720 GHL_SURV_Chem_Effect",
+      "display": "+720 Feral Meter (ghouls)",
       "duration": null,
-      "label": "GHL_SURV_Chem_Effect",
+      "label": "Feral Meter (ghouls)",
       "value": 720.0,
       "unit": "flat",
       "scales": true,
@@ -13988,6 +13988,55 @@
      ]
     },
     {
+     "marker": "Watoga Raider Arena",
+     "count": 2,
+     "sources": {
+      "direct": 2
+     },
+     "image_top": "",
+     "directions": "",
+     "image_bottom": "",
+     "refs": [
+      "5CC90F",
+      "5CCB28",
+      "5CCBCD",
+      "5CCBCE",
+      "5CE1DB",
+      "5CEB93",
+      "5CEB94"
+     ],
+     "coords": [
+      2146.9,
+      2913.7
+     ],
+     "spawns": [
+      {
+       "label": "",
+       "ref": "5CEB93",
+       "source_type": "direct",
+       "coords": [
+        1271.7,
+        -2491.7
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "",
+       "ref": "5CEB94",
+       "source_type": "direct",
+       "coords": [
+        1240.5,
+        -2490.8
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      }
+     ]
+    },
+    {
      "marker": "Watoga Shopping Plaza",
      "count": 1,
      "sources": {
@@ -18926,6 +18975,13 @@
       ]
      },
      {
+      "name": "Watoga Raider Arena",
+      "placements": 1,
+      "refs": [
+       "5CDEBA"
+      ]
+     },
+     {
       "name": "Watoga Shopping Plaza",
       "placements": 17,
       "refs": [
@@ -18974,7 +19030,7 @@
       ]
      }
     ],
-    "placements": 218
+    "placements": 219
    },
    {
     "region": "The Mire",
@@ -19476,8 +19532,8 @@
     "placements": 5
    }
   ],
-  "total_markers": 284,
-  "total": 1293,
+  "total_markers": 285,
+  "total": 1294,
   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/purified-water/"
  },
  "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/purified-water/",
@@ -20404,5 +20460,5 @@
    }
   ]
  },
- "total": 443
+ "total": 445
 }

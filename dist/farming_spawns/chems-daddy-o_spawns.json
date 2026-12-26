@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 236,
   "source_totals": {
@@ -709,9 +709,9 @@
   {
    "list_id": "00888517",
    "edid": "HTO_crLLS_Rewards_Chems",
-   "name": "HTO cr LLS Rewards Chems",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Chems reward pool per event/activity payout.",
+   "name": "Infestation",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation reward pool per event/activity payout.",
    "rate_value": 0.020833,
    "rate_display": "2.0833%",
    "rate_lines": [
@@ -3209,23 +3209,7 @@
       "66577B",
       "667F21",
       "667F4C",
-      "6682CA",
-      "735884",
-      "7372B2",
-      "7372CF",
-      "737DFE",
-      "73837D",
-      "73839D",
-      "7383A8",
-      "7383AB",
-      "738615",
-      "73868B",
-      "73879E",
-      "7387F5",
-      "738872",
-      "738ECC",
-      "7393B7",
-      "7393FC"
+      "6682CA"
      ],
      "coords": [
       3375.9,
@@ -5054,6 +5038,14 @@
       ]
      },
      {
+      "name": "Watoga Raider Arena",
+      "placements": 2,
+      "refs": [
+       "5CE560",
+       "5CE561"
+      ]
+     },
+     {
       "name": "Watoga Shopping Plaza",
       "placements": 2,
       "refs": [
@@ -5081,7 +5073,7 @@
       ]
      }
     ],
-    "placements": 122
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -5581,12 +5573,40 @@
     "placements": 30
    }
   ],
-  "total_markers": 247,
-  "total": 787,
+  "total_markers": 248,
+  "total": 789,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/daddy-o/"
  },
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
  "map_base": "/wp-content/uploads/guide-images/farming-chems/daddy-o/",
+ "map_ext": ".jpg",
  "full_map": "/wp-content/uploads/guide-images/farming-chems/daddy-o/chems-daddy-o.jpg",
+ "interior_maps": [
+  {
+   "name": "Highway Town Interior (Burning Springs)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/burning-springs-highway-town-interior-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Foundry (The Pitt)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "The Neapolitan Casino (Atlantic City)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/atlantic-city-the-neapolitan-casino-cell-map.jpg",
+   "desc": "1 spawn inside"
+  },
+  {
+   "name": "Vault 79 (Savage Divide)",
+   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/savage-divide-vault-79-cell-map.jpg",
+   "desc": "1 spawn inside"
+  }
+ ],
  "treasure_maps": {
   "maps": [
    {
@@ -6390,33 +6410,5 @@
    }
   ]
  },
- "total": 51,
- "fixed_sources": [
-  "direct",
-  "static"
- ],
- "maps_expand": true,
- "map_ext": ".jpg",
- "interior_maps": [
-  {
-   "name": "Highway Town Interior (Burning Springs)",
-   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/burning-springs-highway-town-interior-cell-map.jpg",
-   "desc": "1 spawn inside"
-  },
-  {
-   "name": "The Foundry (The Pitt)",
-   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/the-pitt-the-foundry-cell-map.jpg",
-   "desc": "1 spawn inside"
-  },
-  {
-   "name": "The Neapolitan Casino (Atlantic City)",
-   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/atlantic-city-the-neapolitan-casino-cell-map.jpg",
-   "desc": "1 spawn inside"
-  },
-  {
-   "name": "Vault 79 (Savage Divide)",
-   "url": "/wp-content/uploads/guide-images/farming-chems/daddy-o/savage-divide-vault-79-cell-map.jpg",
-   "desc": "1 spawn inside"
-  }
- ]
+ "total": 56
 }

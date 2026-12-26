@@ -1,13 +1,13 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "dist/meat/scorchbeast.json + farming pipeline (src/build_meat_guide_docs.py)"
  },
  "set": "meat",
  "slug": "meat-scorchbeast",
  "name": "Scorchbeast Meat",
  "page_title": "Scorchbeast Location Guide",
- "blurb": "The Scorchbeast in Fallout 76 — drops Scorchbeast Brain, Scorchbeast Heart, Scorchbeast Liver, Scorchbeast Lung, Scorchbeast Meat, 12 NPC variants, 27 known spawn points.",
+ "blurb": "The Scorchbeast in Fallout 76 — drops Scorchbeast Brain, Scorchbeast Heart, Scorchbeast Liver, Scorchbeast Lung, Scorchbeast Meat, 12 NPC variants, 30 known spawn points.",
  "map_base": "/wp-content/uploads/guide-images/farming-meat/scorchbeast/",
  "map_ext": ".jpg",
  "full_map": "/wp-content/uploads/guide-images/farming-meat/scorchbeast/scorchbeast.jpg",
@@ -11553,7 +11553,7 @@
     {
      "name": "Sir Loin Collectron Station",
      "edid": "ATX_ENTM_CAMP_Utility_Collectron_SirLoin",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "9 min",
      "items": [
       {
@@ -14957,7 +14957,7 @@
       {
        "label": "Scorchbeast Nest",
        "count": 5,
-       "source_type": "placement"
+       "source_type": "nest"
       }
      ],
      "spawns": [
@@ -15045,7 +15045,7 @@
       {
        "label": "Scorchbeast Nest",
        "count": 3,
-       "source_type": "placement"
+       "source_type": "nest"
       }
      ],
      "spawns": [
@@ -15108,7 +15108,7 @@
       {
        "label": "Scorchbeast",
        "count": 2,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15158,7 +15158,7 @@
       {
        "label": "Scorchbeast Queen",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "queen"
       }
      ],
      "spawns": [
@@ -15178,9 +15178,9 @@
     },
     {
      "marker": "Glassed Cavern",
-     "count": 5,
+     "count": 8,
      "sources": {
-      "corpse": 3,
+      "corpse": 6,
       "placement": 2
      },
      "image_top": "",
@@ -15191,7 +15191,10 @@
       "43A919",
       "452F1D",
       "452F1E",
-      "452F23"
+      "452F23",
+      "76613C",
+      "76613F",
+      "766140"
      ],
      "coords": [
       201657.8,
@@ -15200,8 +15203,8 @@
      "breakdown": [
       {
        "label": "Scorchbeast Corpse",
-       "count": 3,
-       "source_type": "placement"
+       "count": 6,
+       "source_type": "corpse"
       },
       {
        "label": "Scorchbeast",
@@ -15241,6 +15244,42 @@
        "coords": [
         -7818.2,
         6863.1
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Scorchbeast Corpse #4",
+       "ref": "76613C",
+       "source_type": "corpse",
+       "coords": [
+        -7802.4,
+        6863.1
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Scorchbeast Corpse #5",
+       "ref": "76613F",
+       "source_type": "corpse",
+       "coords": [
+        -4392.0,
+        5706.0
+       ],
+       "image_top": "",
+       "directions": "",
+       "image_bottom": ""
+      },
+      {
+       "label": "Scorchbeast Corpse #6",
+       "ref": "766140",
+       "source_type": "corpse",
+       "coords": [
+        -2989.1,
+        3817.9
        ],
        "image_top": "",
        "directions": "",
@@ -15297,7 +15336,7 @@
       {
        "label": "Scorchbeast",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15335,7 +15374,7 @@
       {
        "label": "Scorchbeast",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15373,7 +15412,7 @@
       {
        "label": "Scorchbeast",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15418,12 +15457,12 @@
       {
        "label": "Scorchbeast Corpse",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "corpse"
       },
       {
        "label": "Scorchbeast Nest",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "nest"
       }
      ],
      "spawns": [
@@ -15475,7 +15514,7 @@
       {
        "label": "Scorchbeast",
        "count": 3,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15537,7 +15576,7 @@
       {
        "label": "Scorchbeast",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15584,7 +15623,7 @@
       {
        "label": "Scorchbeast",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [
@@ -15631,7 +15670,7 @@
       {
        "label": "Scorchbeast",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "ambush"
       }
      ],
      "spawns": [

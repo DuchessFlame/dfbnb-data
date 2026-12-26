@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "dist/meat/yao-guai.json + farming pipeline (src/build_meat_guide_docs.py)"
  },
  "set": "meat",
@@ -1231,7 +1231,7 @@
     {
      "name": "Sir Loin Collectron Station",
      "edid": "ATX_ENTM_CAMP_Utility_Collectron_SirLoin",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "9 min",
      "items": [
       {
@@ -2152,15 +2152,6 @@
  ],
  "events_activities": [
   {
-   "name": "Hideout: :",
-   "edid": "HIDEHideoutQuest",
-   "type": "15",
-   "location": "",
-   "form_id": "008B2ED0",
-   "spawns": true,
-   "rate_display": "Yao Guai can spawn"
-  },
-  {
    "name": "Daily: Big Game Hunter",
    "edid": "TW004",
    "type": "Daily",
@@ -2184,6 +2175,15 @@
    "type": "Event",
    "location": "",
    "form_id": "00275BC5",
+   "spawns": true,
+   "rate_display": "Yao Guai can spawn"
+  },
+  {
+   "name": "Hideout",
+   "edid": "HIDEHideoutQuest",
+   "type": "Hideout",
+   "location": "",
+   "form_id": "008B2ED0",
    "spawns": true,
    "rate_display": "Yao Guai can spawn"
   },
@@ -2815,7 +2815,7 @@
       {
        "label": "Yao Guai",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "spawn"
       }
      ],
      "spawns": [
@@ -3377,7 +3377,7 @@
       {
        "label": "Yao Guai",
        "count": 2,
-       "source_type": "placement"
+       "source_type": "spawn"
       }
      ],
      "spawns": [
@@ -3436,7 +3436,7 @@
       {
        "label": "Yao Guai",
        "count": 1,
-       "source_type": "placement"
+       "source_type": "spawn"
       }
      ],
      "spawns": [
@@ -3725,8 +3725,7 @@
   "total_markers": 58,
   "total": 221,
   "no_maps": true,
-  "lead": "Yao Guais can spawn at 58 locations that share a spawn pool with other creatures, so a Yao Guai is not guaranteed there. They are listed by name only.",
-  "map_base": "/wp-content/uploads/guide-images/farming-meat/yao-guai/"
+  "lead": "Yao Guais can spawn at 58 locations that share a spawn pool with other creatures, so a Yao Guai is not guaranteed there. They are listed by name only."
  },
  "breakdown_lead": "Spawns here:",
  "treasure_maps": {

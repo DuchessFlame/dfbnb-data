@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "source": "Game-file exports (LVLI/ALCH) + Mappalachia Position (cached for CI)",
   "lists_in_closure": 231,
   "source_totals": {
@@ -987,9 +987,9 @@
   {
    "list_id": "00888517",
    "edid": "HTO_crLLS_Rewards_Chems",
-   "name": "HTO cr LLS Rewards Chems",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Chems reward pool per event/activity payout.",
+   "name": "Infestation",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation reward pool per event/activity payout.",
    "rate_value": 0.020833,
    "rate_display": "2.0833%",
    "rate_lines": [
@@ -4745,6 +4745,14 @@
       ]
      },
      {
+      "name": "Watoga Raider Arena",
+      "placements": 2,
+      "refs": [
+       "5CE560",
+       "5CE561"
+      ]
+     },
+     {
       "name": "Watoga Shopping Plaza",
       "placements": 2,
       "refs": [
@@ -4772,7 +4780,7 @@
       ]
      }
     ],
-    "placements": 122
+    "placements": 124
    },
    {
     "region": "The Mire",
@@ -5272,11 +5280,17 @@
     "placements": 30
    }
   ],
-  "total_markers": 247,
-  "total": 787,
+  "total_markers": 248,
+  "total": 789,
   "map_base": "/wp-content/uploads/guide-images/farming-chems/overdrive/"
  },
+ "fixed_sources": [
+  "direct",
+  "static"
+ ],
+ "maps_expand": true,
  "map_base": "/wp-content/uploads/guide-images/farming-chems/overdrive/",
+ "map_ext": ".jpg",
  "full_map": "/wp-content/uploads/guide-images/farming-chems/overdrive/chems-overdrive.jpg",
  "treasure_maps": {
   "maps": [
@@ -6081,11 +6095,5 @@
    }
   ]
  },
- "total": 39,
- "fixed_sources": [
-  "direct",
-  "static"
- ],
- "maps_expand": true,
- "map_ext": ".jpg"
+ "total": 40
 }
