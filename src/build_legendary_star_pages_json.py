@@ -408,7 +408,7 @@ class Data:
                 self.vendor_currency = self.full_by_edid.get(r["Currency_EDID"]) or BG.camel(r["Currency_EDID"])
         self.npc = {q(r["FormID"]).upper(): r for r in S.rows("NPC_Export_*.tsv", ["_PRPS", "_Refs"], cols=["FormID", "EDID", "FULL", "INAM_FormID"])}
         self.gmrw = {}
-        for r in S.rows("GMRW_Export_*.tsv", cols=["FormID", "EDID", "ParentQuestDisplay"]):
+        for r in S.rows("GMRW_Export_*.tsv", cols=["FormID", "EDID", "ParentQuestDisplay"] + [f"Ref{i}" for i in range(1, 11)]):
             self.gmrw.setdefault(q(r["FormID"]).upper(), r)
         quests = [(q(r.get("EDID")), q(r.get("FULL - Name"))) for r in
                   S.rows("QUEST_Export_*.tsv", required=False, cols=["EDID", "FULL - Name"])]
@@ -1225,6 +1225,34 @@ LGDI_ITEMS = ((re.compile(r"Ranged"), ("Ranged weapon",)), (re.compile(r"Melee")
               (re.compile(r"PowerArmor"), ("Power Armour",)), (re.compile(r"Armor"), ("Armour",)))
 
 
+HUNT_RE = re.compile(r"^[0-9A-F]{8}:BountyHunt_([A-Za-z]+)_(Grunt|Head)Hunt:QUST$", re.I)
+EVERYDAY = "Legendary enemies, events and quests"
+
+
+def hunt_names(D, gmrw_fid):
+    """"Burning Springs: Grunt Hunt", "Skyline Valley: Grunt Hunt": every region whose hunt
+    hands out this reward. The regions share one reward record, and its display name only
+    gives the first, so they are read from the quests that use it (Duchess, 26 Dec 2026)."""
+    g = D.gmrw.get((gmrw_fid or "").upper()) or {}
+    out = []
+    for i in range(1, 11):
+        m = HUNT_RE.match(q(g.get(f"Ref{i}")))
+        if m and m.group(1).upper() != "TEMPLATE":
+            n = f"{BG.camel(m.group(1))}: {m.group(2).title()} Hunt"
+            if n not in out:
+                out.append(n)
+    return out
+
+
+def source_row(sig, lab, src):
+    """the How to Obtain row a source belongs on"""
+    if lab[0] == "Item you open / use":
+        return "Containers"
+    if lab[0] == "Enemy" or src == "The Drifter":
+        return "Enemies"
+    return "Events & Activities"
+
+
 def roll_source(sig, hed, lab, lgdi_edid):
     """what a player calls the source, or None for one-off quests and records nobody farms"""
     group, name = lab
@@ -1254,6 +1282,7 @@ def roll_items(D):
     if getattr(D, "_roll_items", None) is not None:
         return D._roll_items
     out = []
+    D._source_row = {EVERYDAY: "Enemies", "4" + STAR + " legendary enemies": "Enemies"}
     for fid, r in D.lgdi.items():
         ed = q(r.get("LGDI_EDID"))
         if is_dev(ed) or plan_sources.is_cut_content(ed):
@@ -1278,10 +1307,14 @@ def roll_items(D):
                 if not src:
                     continue
                 # 0 = switched off right now (e.g. the limited-time bonus stars on bounty hunts)
-                if everyday and lab[0] == "Enemy":
-                    sources[src] = 1.0
-                else:
-                    held[(src, hfid)] += D.R.appearance_prob(lf, fid)
+                # a hunt's reward is shared by every region that runs it: name each one
+                names = (hunt_names(D, hfid) if sig == "GMRW" and re.match(r"(Grunt|Head) Hunts$", src) else []) or [src]
+                for nm in names:
+                    D._source_row.setdefault(nm, source_row(sig, lab, src))
+                    if everyday and lab[0] == "Enemy":
+                        sources[nm] = 1.0
+                    else:
+                        held[(nm, hfid)] += D.R.appearance_prob(lf, fid)
             for parent in D.L.parent_map.get(lf, ()):
                 frontier.append((parent, depth + 1))
         # one holder can hand it out from several lists (added up); versions of the same
@@ -1342,7 +1375,7 @@ def item_drop_routes(D, P, omods, star):
             rows[(item, round(t[1] / t[0], 6))].add(s)
     for k, src in rows.items():
         if len(src) > 8:            # the everyday pool: hundreds of enemies and quests
-            rows[k] = {"Legendary enemies, events and quests"}
+            rows[k] = {EVERYDAY}
     # item types with the same chance and sources share a row
     merged = collections.defaultdict(list)
     for (item, ch), src in rows.items():
@@ -1361,6 +1394,8 @@ def item_drop_routes(D, P, omods, star):
             same[tuple(sorted(its, key=order.index))].append(s)
         out += [{"items": list(its), "star": star, "poolSize": None, "rate": None, "rateText": "",
                  "sources": sorted(src)} for its, src in sorted(same.items())]
+    for r in out:                                   # which How to Obtain row each source goes on
+        r["rows"] = [D._source_row.get(s, "Enemies") for s in r["sources"]]
     return out
 
 
