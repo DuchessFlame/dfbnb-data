@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-26T07:44:11Z",
+  "generated": "2026-12-26T09:12:53Z",
   "channel": "live",
   "count": 133,
   "counts": {
@@ -9040,12 +9040,12 @@
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
-      "howToObtain": "Event: Opening a Pint-Sized Phantom Pack / Daily Ops",
+      "howToObtain": "Event: Opening a Mutated Package or Pint-Sized Phantom Pack or Mutated Party Pack / Daily Ops",
       "sourceType": "Event",
-      "sourceRef": "Opening a Pint-Sized Phantom Pack",
+      "sourceRef": "Opening a Mutated Package or Pint-Sized Phantom Pack or Mutated Party Pack",
       "questName": "",
-      "craftable": false,
-      "planName": "",
+      "craftable": true,
+      "planName": ".44 Medical Malpractice",
       "tradeable": true,
       "formId": "000CE97D",
       "edid": "44",
@@ -9120,10 +9120,20 @@
         },
         {
           "route": "Gold Bullion",
-          "populated": false,
-          "lines": [],
-          "tradeable": null,
-          "dropRate": null
+          "populated": true,
+          "lines": [
+            "Drops: Plan only",
+            "Plan: Plan: .44 Medical Malpractice",
+            "Vendor: Minerva — travelling vendor",
+            "Stock: List 14 (Emporium), List 16 (Big Sale)",
+            "Cost: 1,000 Gold Bullion"
+          ],
+          "tradeable": true,
+          "dropRate": "N/A",
+          "conditions": [
+            "Only in the weeks the vendor has it in stock"
+          ],
+          "conditionsChecked": true
         },
         {
           "route": "Atom Shop",
@@ -9142,27 +9152,58 @@
         {
           "route": "Events & Activities",
           "populated": true,
+          "tradeable": true,
+          "dropRate": "",
           "lines": [
             "Drops: Ready-made weapon",
             "Source: Opening a Pint-Sized Phantom Pack — 0.6667%",
             "Legacy: an older Survival mode version also exists, from when Survival mode was in the game — no longer obtainable, player trading only"
           ],
-          "tradeable": true,
-          "dropRate": "",
           "conditions": [],
           "conditionsChecked": true
         },
         {
           "route": "Events & Activities",
           "populated": true,
+          "tradeable": true,
+          "dropRate": "",
           "lines": [
             "Drops: Ready-made weapon",
             "Source: Daily Ops, Elder rank (cleared in 8:00 or less) — 1.3302%",
             "Source: Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.1737%",
             "Source: Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0579%"
           ],
+          "conditions": [
+            "Level 50 and above"
+          ],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
           "tradeable": true,
           "dropRate": "",
+          "lines": [
+            "Drops: Plan only",
+            "Source: Opening a Mutated Package — 0.0455%",
+            "Source: Opening a Mutated Party Pack — 0.0909%",
+            "Plan: Plan: .44 Medical Malpractice"
+          ],
+          "conditions": [],
+          "conditionsChecked": true
+        },
+        {
+          "route": "Events & Activities",
+          "populated": true,
+          "tradeable": true,
+          "dropRate": "",
+          "lines": [
+            "Drops: Plan only",
+            "Source: Daily Ops, Elder rank (cleared in 8:00 or less) — 1.3302%",
+            "Source: Daily Ops, Paladin rank (cleared in 12:00 or less) — 0.1737%",
+            "Source: Daily Ops, Knight rank (cleared in 16:00 or less) — 0.0579%",
+            "Plan: Plan: .44 Medical Malpractice"
+          ],
           "conditions": [
             "Level 50 and above"
           ],
@@ -9187,8 +9228,7 @@
         "00403022",
         "005FE0B8"
       ],
-      "planFormId": "",
-      "repairOnly": true
+      "planFormId": "005FE493"
     },
     {
       "id": "chineseofficersword",

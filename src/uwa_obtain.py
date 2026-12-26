@@ -262,6 +262,7 @@ class ObtainIndex:
         # AssaultRifle, "Plan: Whistle in the Dark"), so the record lookup
         # above never finds it. The plan's own name does.
         self.plan_by_name = {}
+        self.plan_by_tail = {}
         self.plan_edid = {}
         for r in _rows(self._pick("COBJ_Export_*.tsv")):
             if _q(r.get("GNAM_FormID")):
@@ -276,6 +277,16 @@ class ObtainIndex:
                 nm = re.sub(r"^\s*plan\s*:\s*", "", gfull, flags=re.I)
                 self.plan_by_name.setdefault(_norm(nm), {
                     "fid": _fid(r.get("GNAM_FormID")), "name": nm})
+                # "Plan: .44 Medical Malpractice" puts the calibre in front, so the
+                # name alone never matched. The plan's EditorID ends in the unique's
+                # own name (Recipe_Weapon_Ranged_44_MedicalMalpractice); used only for
+                # a recipe that makes the item itself (not a paint or mod), and only
+                # when the plan's name ends the same way (26 Dec 2026).
+                tail = _norm(_q(r.get("GNAM_EDID")).rsplit("_", 1)[-1])
+                if len(tail) > 5 and _norm(nm) != tail and _norm(nm).endswith(tail) \
+                        and re.match(r"^(?:\w+?_)?co_(?:Weapon|Armor|PowerArmor)_", _q(r.get("COBJ_EDID")), re.I):
+                    self.plan_by_tail.setdefault(tail, {
+                        "fid": _fid(r.get("GNAM_FormID")), "name": nm})
             if not cnam:
                 continue
             if _q(r.get("GNAM_EDID")) == NOCRAFT:
@@ -797,7 +808,7 @@ class ObtainIndex:
                 plan = self.plan_of[fid]
                 break
         if not plan:
-            plan = self.plan_by_name.get(key)
+            plan = self.plan_by_name.get(key) or self.plan_by_tail.get(key)
         if plan:
             meta.update(planFormId=plan["fid"], planName=plan["name"],
                         craftable=True)

@@ -121,7 +121,8 @@ def unique_sources(item):
             else:
                 lines.append({"k": k, "v": v})
         out.append({"route": r.get("route", ""), "what": what, "plan": plan, "lines": lines,
-                    "tradeable": r.get("tradeable")})
+                    "tradeable": r.get("tradeable"),
+                    "conditions": r.get("conditions") or []})
     return out
 
 

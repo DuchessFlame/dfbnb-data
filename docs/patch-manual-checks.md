@@ -23,10 +23,10 @@ Numbers are never reused. If a check becomes automatic, move it to "Retired" wit
 - Page:       every page (a failed build means pages keep old numbers and nothing says so)
 - When:       after push
 - Channel:    both
-- Now:        both failed from about 23 to 26 Dec 2026: first at the export lint, then because GitHub had no Pillow (map scripts imported by the guide builds), plus two builds that could pick a side file (_Explosions, _Effects) over the main export. All fixed on the PC 26 Dec, waiting on a push.
+- Now:        both green on 26 Dec 2026, after failing from about 23 Dec (export lint, no Pillow on GitHub, and two builds that could pick a side file over the main export).
 - Check:      before the push `python3 src/tsv_source.py --lint` must exit 0. After it, the newest finished run of `dfbnb-patch-build.yml` and `dfbnb-pts-build.yml` in the GitHub API must be `success`.
 - If changed: name the failed step from the run's /jobs and fix it. Say how long it has been failing.
-- Last checked: 26 Dec 2026, both, FAILED (fixes made, not pushed)
+- Last checked: 26 Dec 2026, both, success
 
 ### 2. PTS curve numbers that differ from live
 - Page:       every PTS page with a value that scales (Health, level, pieces worn)
@@ -92,6 +92,26 @@ Numbers are never reused. If a check becomes automatic, move it to "Retired" wit
 - Check:      list mods whose first History month is this patch and that have no codes.
 - If changed: ask Duchess for the codes and add them under "codes" in wording.json. Never make one up.
 - Last checked: 26 Dec 2026, live, 93
+
+## Legendary Mod Farming Tool (/bnb/legendary-mods/legendary-mod-farming-tool/)
+
+### 9. Uniques whose plan is missing
+- Page:       How to Obtain under each unique, the "Plan" tag, and the Unique Weapons & Armour page
+- When:       after exports
+- Channel:    both
+- Now:        every craftable unique has its plan (26 Dec 2026). Medical Malpractice was missed because the game calls its plan "Plan: .44 Medical Malpractice".
+- Check:      list weapon and armour recipes in the newest COBJ_Export whose LRNM_LearnMethod (COBJ2) is "Learned from plan" and whose GNAM_FULL contains the name of a unique that has no planName in dist/unique_weapons_armour/unique_weapons_armour.json. Ignore paints, mods, C.A.M.P. plans and recipes that only share a word.
+- If changed: fix the plan matching in src/uwa_obtain.py (plan_by_name / plan_by_tail).
+- Last checked: 26 Dec 2026, live, none missing
+
+### 10. Scrapping is a flat 1% every time
+- Page:       How It Works ("Every scrap is a 1% chance per mod")
+- When:       after exports
+- Channel:    both
+- Now:        Learn_Scrap_Chance_LegendaryShard_1 to _4 are all 1.0 and the chance stays the same every scrap (Duchess, 26 Dec 2026). The number on the page updates itself; the wording does not.
+- Check:      read those four GLOBs. If the patch notes mention scrapping or learning legendary mods, read what changed.
+- If changed: fix the wording in howGroup in assets/df-bnb-legendary-mod-farming.js. If the four stars ever differ, the sentence needs rewriting.
+- Last checked: 26 Dec 2026, live, all 1.0
 
 ---
 
