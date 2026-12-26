@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "dist/cryptids/mothman.json + farming pipeline (src/build_cryptid_guide_docs.py)"
  },
  "set": "cryptid",
@@ -6257,7 +6257,7 @@
     {
      "name": "Liberated Collectron Station",
      "edid": "ATX_ENTM_CAMP_Utility_Collectron_Liberated",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "9 min",
      "items": [
       {
@@ -6282,8 +6282,8 @@
    "entries": [
     {
      "name": "Mothman Nest",
-     "edid": "ATX_Resource_MothmanNest_Egg",
-     "obtain": "Purchase from the Atom Shop.",
+     "edid": "ATX_ENTM_CAMP_Utility_MothmanNest",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -6414,15 +6414,6 @@
  "vendor_list": [],
  "events_activities": [
   {
-   "name": "Hideout: :",
-   "edid": "HIDEHideoutQuest",
-   "type": "15",
-   "location": "",
-   "form_id": "008B2ED0",
-   "spawns": true,
-   "rate_display": "Mothman can spawn"
-  },
-  {
    "name": "Daily: Queen of the Hunt",
    "edid": "SFZ03_Queen",
    "type": "Daily",
@@ -6437,6 +6428,15 @@
    "type": "Daily Ops",
    "location": "",
    "form_id": "",
+   "spawns": true,
+   "rate_display": "Mothman can spawn"
+  },
+  {
+   "name": "Hideout",
+   "edid": "HIDEHideoutQuest",
+   "type": "Hideout",
+   "location": "",
+   "form_id": "008B2ED0",
    "spawns": true,
    "rate_display": "Mothman can spawn"
   },
@@ -6460,8 +6460,8 @@
    "list_id": "00893F72",
    "edid": "HTO_HostileTakeOver_Master_Quest",
    "name": "Infestation",
-   "type": "Event / Activity",
-   "note": "Chance the item is in the HTO cr LLS Rewards Bespoke Mob reward pool per event/activity payout.",
+   "type": "Event",
+   "note": "Chance the item is in the Infestation (regular enemies) reward pool per event/activity payout.",
    "rate_value": 0.75,
    "rate_display": "75%",
    "rate_lines": [

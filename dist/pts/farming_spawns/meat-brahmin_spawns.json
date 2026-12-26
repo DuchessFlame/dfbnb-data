@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "source": "dist/meat/brahmin.json + farming pipeline (src/build_meat_guide_docs.py)"
  },
  "set": "meat",
@@ -4262,7 +4262,7 @@
     {
      "name": "Biv Bev Collectron Station",
      "edid": "ATX_ENTM_CAMP_Utility_Collectron_BivBev",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -4296,7 +4296,7 @@
     {
      "name": "Brahmin Milk Machine",
      "edid": "ATX_ENTM_CAMP_Utility_BrahminMilkMachine",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -4311,7 +4311,7 @@
     {
      "name": "Pack Brahmin",
      "edid": "ATX_ENTM_CAMP_Collector_PackBrahmin",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -4326,7 +4326,7 @@
     {
      "name": "Thrasher Field Dressing Station",
      "edid": "ATX_ENTM_CAMP_Collector_RadTurkeyFieldDressingStation",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -4341,7 +4341,7 @@
     {
      "name": "Wall-mounted Oven",
      "edid": "ATX_ENTM_CAMP_Collector_WallmountedOven",
-     "obtain": "Purchase from the Atom Shop.",
+     "obtain": "Can be purchased with certain bundles from the Atom Shop.",
      "interval": "10 min 12 sec",
      "items": [
       {
@@ -5817,7 +5817,7 @@
      },
      {
       "name": "Reduces Limb Damage",
-      "display": "+25 Reduces Limb Damage",
+      "display": "-25% Limb DMG taken",
       "duration": "2 min",
       "label": "Reduces Limb Damage",
       "value": 25.0,
@@ -6266,8 +6266,8 @@
       "58395F"
      ],
      "coords": [
-      -45444.54296875,
-      -120178.765625
+      -45444.5,
+      -120178.8
      ],
      "breakdown": [
       {
@@ -6282,8 +6282,8 @@
        "ref": "58395E",
        "source_type": "placement",
        "coords": [
-        -45444.54296875,
-        -120178.765625
+        -45444.5,
+        -120178.8
        ],
        "image_top": "",
        "directions": "From the fast travel point, walk straight, inside the compound and the Brahmin pen is behind the building on your left. You might need to enter the pen to find the second brahmin.",
@@ -6294,8 +6294,8 @@
        "ref": "58395F",
        "source_type": "placement",
        "coords": [
-        -46104.23828125,
-        -119550.6640625
+        -46104.2,
+        -119550.7
        ],
        "image_top": "",
        "directions": "From the fast travel point, walk straight, inside the compound and the Brahmin pen is behind the building on your left. You might need to enter the pen to find the second brahmin.",
@@ -6325,8 +6325,8 @@
       "824490"
      ],
      "coords": [
-      -221765.953125,
-      8125.7802734375
+      -221766.0,
+      8125.8
      ],
      "breakdown": [
       {
@@ -6341,8 +6341,8 @@
        "ref": "824490",
        "source_type": "corpse",
        "coords": [
-        -221765.953125,
-        8125.7802734375
+        -221766.0,
+        8125.8
        ],
        "image_top": "",
        "directions": "",
@@ -6365,8 +6365,8 @@
       "8338FF"
      ],
      "coords": [
-      -233148.546875,
-      99034.234375
+      -233148.5,
+      99034.2
      ],
      "breakdown": [
       {
@@ -6386,8 +6386,8 @@
        "ref": "7F1DC6",
        "source_type": "placement",
        "coords": [
-        -233148.546875,
-        99034.234375
+        -233148.5,
+        99034.2
        ],
        "image_top": "",
        "directions": "",
@@ -6398,8 +6398,8 @@
        "ref": "7F1DC7",
        "source_type": "placement",
        "coords": [
-        -233083.21875,
-        98708.1015625
+        -233083.2,
+        98708.1
        ],
        "image_top": "",
        "directions": "",
@@ -6410,8 +6410,8 @@
        "ref": "8338FF",
        "source_type": "placement",
        "coords": [
-        -233584.1875,
-        100351.734375
+        -233584.2,
+        100351.7
        ],
        "image_top": "",
        "directions": "",
@@ -6461,8 +6461,8 @@
        "ref": "854254",
        "source_type": "corpse",
        "coords": [
-        -211737.859375,
-        46434.1875
+        -211737.9,
+        46434.2
        ],
        "image_top": "",
        "directions": "",
@@ -6490,8 +6490,8 @@
       "56F4C2"
      ],
      "coords": [
-      115411.609375,
-      -149162.4375
+      115411.6,
+      -149162.4
      ],
      "breakdown": [
       {
@@ -6506,8 +6506,8 @@
        "ref": "56F4C0",
        "source_type": "placement",
        "coords": [
-        115411.609375,
-        -149162.4375
+        115411.6,
+        -149162.4
        ],
        "image_top": "",
        "directions": "From the fast travel point, right in front of you.",
@@ -6518,8 +6518,8 @@
        "ref": "56F4C1",
        "source_type": "placement",
        "coords": [
-        115152.3125,
-        -149307.875
+        115152.3,
+        -149307.9
        ],
        "image_top": "",
        "directions": "From the fast travel point, right in front of you.",
@@ -6530,8 +6530,8 @@
        "ref": "56F4C2",
        "source_type": "placement",
        "coords": [
-        115376.3828125,
-        -148718.671875
+        115376.4,
+        -148718.7
        ],
        "image_top": "",
        "directions": "From the fast travel point, right in front of you.",
@@ -6558,8 +6558,8 @@
       "53C3E8"
      ],
      "coords": [
-      -121018.3125,
-      119147.828125
+      -121018.3,
+      119147.8
      ],
      "breakdown": [
       {
@@ -6574,8 +6574,8 @@
        "ref": "53C3E7",
        "source_type": "placement",
        "coords": [
-        -121018.3125,
-        119147.828125
+        -121018.3,
+        119147.8
        ],
        "image_top": "",
        "directions": "In their pen on the right-hand side of the house.",
@@ -6586,8 +6586,8 @@
        "ref": "53C3E8",
        "source_type": "placement",
        "coords": [
-        -120678.0625,
-        119313.96875
+        -120678.1,
+        119314.0
        ],
        "image_top": "",
        "directions": "In their pen on the right-hand side of the house.",
@@ -6608,8 +6608,8 @@
       "731EE4"
      ],
      "coords": [
-      -136320.28125,
-      87836.1484375
+      -136320.3,
+      87836.1
      ],
      "breakdown": [
       {
@@ -6624,8 +6624,8 @@
        "ref": "731EE4",
        "source_type": "placement",
        "coords": [
-        -136320.28125,
-        87836.1484375
+        -136320.3,
+        87836.1
        ],
        "image_top": "",
        "directions": "Inside the Bunkhouse, on the right.",
@@ -6648,8 +6648,8 @@
       "404365"
      ],
      "coords": [
-      -80480.0078125,
-      48342.23046875
+      -80480.0,
+      48342.2
      ],
      "breakdown": [
       {
@@ -6664,8 +6664,8 @@
        "ref": "404363",
        "source_type": "placement",
        "coords": [
-        -80480.0078125,
-        48342.23046875
+        -80480.0,
+        48342.2
        ],
        "image_top": "",
        "directions": "In their pen on the right-hand side of the Wayward Pub. Note: Bessie can not be milked.",
@@ -6676,8 +6676,8 @@
        "ref": "404364",
        "source_type": "placement",
        "coords": [
-        -80692.6484375,
-        48847.4140625
+        -80692.6,
+        48847.4
        ],
        "image_top": "",
        "directions": "In their pen on the right-hand side of the Wayward Pub. Note: Bessie can not be milked.",
@@ -6716,8 +6716,8 @@
       "3DB3E5"
      ],
      "coords": [
-      -106556.3984375,
-      24908.580078125
+      -106556.4,
+      24908.6
      ],
      "breakdown": [
       {
@@ -6732,8 +6732,8 @@
        "ref": "3DB3DF",
        "source_type": "placement",
        "coords": [
-        -105909.046875,
-        24937.556640625
+        -105909.0,
+        24937.6
        ],
        "image_top": "",
        "directions": "From the fast travel point, turn West and run forward until you get to the river. Run along the river bank, behind the houses, and under the bridge. Just past the bridge, you will run into three brahmin.",
@@ -6744,8 +6744,8 @@
        "ref": "3DB3E5",
        "source_type": "placement",
        "coords": [
-        -105993.2421875,
-        25567.044921875
+        -105993.2,
+        25567.0
        ],
        "image_top": "",
        "directions": "From the fast travel point, turn West and run forward until you get to the river. Run along the river bank, behind the houses, and under the bridge. Just past the bridge, you will run into three brahmin.",
@@ -6756,8 +6756,8 @@
        "ref": "3DB3E0",
        "source_type": "placement",
        "coords": [
-        -106556.3984375,
-        24908.580078125
+        -106556.4,
+        24908.6
        ],
        "image_top": "",
        "directions": "From the fast travel point, turn West and run forward until you get to the river. Run along the river bank, behind the houses, and under the bridge. Just past the bridge, you will run into three brahmin.",
@@ -6768,8 +6768,8 @@
        "ref": "3DB3DB",
        "source_type": "placement",
        "coords": [
-        -109939.796875,
-        15377.7412109375
+        -109939.8,
+        15377.7
        ],
        "image_top": "",
        "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
@@ -6780,8 +6780,8 @@
        "ref": "3DB3DC",
        "source_type": "placement",
        "coords": [
-        -109241.7578125,
-        15923.796875
+        -109241.8,
+        15923.8
        ],
        "image_top": "",
        "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
@@ -6792,8 +6792,8 @@
        "ref": "3DB3DD",
        "source_type": "placement",
        "coords": [
-        -108671.015625,
-        14510.5498046875
+        -108671.0,
+        14510.5
        ],
        "image_top": "",
        "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
@@ -6804,8 +6804,8 @@
        "ref": "3DB3DE",
        "source_type": "placement",
        "coords": [
-        -109602.8125,
-        13384.2900390625
+        -109602.8,
+        13384.3
        ],
        "image_top": "",
        "directions": "Turn South and run forward until you get to the road. Follow the road down, past the Church, and stop at the first house on your right. Turn West and walk forward until you are behind the house. Stop at the Silt Bean planter and turn South. Walk forward and you will see 4 more Brahmin. Note: These brahmin might be dead when you arrive due to the family of ghouls living up the road.",
@@ -6827,8 +6827,8 @@
       "3DB3E2"
      ],
      "coords": [
-      -104414.1640625,
-      20228.328125
+      -104414.2,
+      20228.3
      ],
      "breakdown": [
       {
@@ -6843,8 +6843,8 @@
        "ref": "3DB3E1",
        "source_type": "placement",
        "coords": [
-        -105664.53125,
-        19435.7265625
+        -105664.5,
+        19435.7
        ],
        "image_top": "",
        "directions": "",
@@ -6855,8 +6855,8 @@
        "ref": "3DB3E2",
        "source_type": "placement",
        "coords": [
-        -104414.1640625,
-        20228.328125
+        -104414.2,
+        20228.3
        ],
        "image_top": "",
        "directions": "",
@@ -6877,8 +6877,8 @@
       "5C44B1"
      ],
      "coords": [
-      -173459.296875,
-      -41620.2421875
+      -173459.3,
+      -41620.2
      ],
      "breakdown": [
       {
@@ -6893,8 +6893,8 @@
        "ref": "5C44B1",
        "source_type": "placement",
        "coords": [
-        -173459.296875,
-        -41620.2421875
+        -173459.3,
+        -41620.2
        ],
        "image_top": "",
        "directions": "From the fast travel point, run straight until you see the main entrance on your right. Turn right, the greenhouse should be on your left. Walk straight and you will see the brahmin pen on your right.",
@@ -6915,8 +6915,8 @@
       "5EACE5"
      ],
      "coords": [
-      -4654.87548828125,
-      3483.60375976562
+      -4654.9,
+      3483.6
      ],
      "breakdown": [
       {
@@ -6931,8 +6931,8 @@
        "ref": "5EACE5",
        "source_type": "corpse",
        "coords": [
-        -4654.87548828125,
-        3483.60375976562
+        -4654.9,
+        3483.6
        ],
        "image_top": "",
        "directions": "This Brahmin is mapped for completeness, but it cannot be reached in normal gameplay.",
@@ -6958,8 +6958,8 @@
       "4253AB"
      ],
      "coords": [
-      33945.3359375,
-      -100022.828125
+      33945.3,
+      -100022.8
      ],
      "breakdown": [
       {
@@ -6974,8 +6974,8 @@
        "ref": "4253AB",
        "source_type": "placement",
        "coords": [
-        33945.3359375,
-        -100022.828125
+        33945.3,
+        -100022.8
        ],
        "image_top": "",
        "directions": "From the fast travel point, run straight until you get to the cart filled with barrels on your right. Turn left, follow the path past the swing, and keep walking North off the cliff. At the corner of the fence and the monorail, turn right and the Brahmin will be on the corner. Note: This brahmin might be dead when you arrive as there is an assault random spawn location nearby.",
@@ -6999,8 +6999,8 @@
       "693D9A"
      ],
      "coords": [
-      46209.38671875,
-      -38050.796875
+      46209.4,
+      -38050.8
      ],
      "breakdown": [
       {
@@ -7030,8 +7030,8 @@
        "ref": "693D96",
        "source_type": "placement",
        "coords": [
-        46402.04296875,
-        -37697.05859375
+        46402.0,
+        -37697.1
        ],
        "image_top": "",
        "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
@@ -7042,8 +7042,8 @@
        "ref": "693D97",
        "source_type": "placement",
        "coords": [
-        46209.38671875,
-        -38050.796875
+        46209.4,
+        -38050.8
        ],
        "image_top": "",
        "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
@@ -7054,8 +7054,8 @@
        "ref": "693D98",
        "source_type": "placement",
        "coords": [
-        46472.3515625,
-        -37937.671875
+        46472.4,
+        -37937.7
        ],
        "image_top": "",
        "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
@@ -7066,8 +7066,8 @@
        "ref": "693D9A",
        "source_type": "placement",
        "coords": [
-        46023.18359375,
-        -37890.67578125
+        46023.2,
+        -37890.7
        ],
        "image_top": "",
        "directions": "From the spawn-in point, run towards the middle of the cabins and there will be 4 Brahmin in their pen.",
@@ -7090,8 +7090,8 @@
       "43CC58"
      ],
      "coords": [
-      64686.45703125,
-      5651.01220703125
+      64686.5,
+      5651.0
      ],
      "breakdown": [
       {
@@ -7106,8 +7106,8 @@
        "ref": "43CC56",
        "source_type": "placement",
        "coords": [
-        64686.45703125,
-        5651.01220703125
+        64686.5,
+        5651.0
        ],
        "image_top": "",
        "directions": "From the fast travel point at Pleasant Valley Station, turn and face SE. Keep walking forward, across the road, until you get to the edge of the water, then turn and face East. Keep walking East until you see a second body of water on your right. The Brahmin will be on the closest edge of that lake.",
@@ -7118,8 +7118,8 @@
        "ref": "43CC57",
        "source_type": "placement",
        "coords": [
-        64349.76953125,
-        5494.35400390625
+        64349.8,
+        5494.4
        ],
        "image_top": "",
        "directions": "From the fast travel point at Pleasant Valley Station, turn and face SE. Keep walking forward, across the road, until you get to the edge of the water, then turn and face East. Keep walking East until you see a second body of water on your right. The Brahmin will be on the closest edge of that lake.",
@@ -7130,8 +7130,8 @@
        "ref": "43CC58",
        "source_type": "placement",
        "coords": [
-        64105.75390625,
-        5606.02734375
+        64105.8,
+        5606.0
        ],
        "image_top": "",
        "directions": "From the fast travel point at Pleasant Valley Station, turn and face SE. Keep walking forward, across the road, until you get to the edge of the water, then turn and face East. Keep walking East until you see a second body of water on your right. The Brahmin will be on the closest edge of that lake.",
@@ -7152,8 +7152,8 @@
       "6A5913"
      ],
      "coords": [
-      27641.001953125,
-      100565.0078125
+      27641.0,
+      100565.0
      ],
      "breakdown": [
       {
@@ -7168,8 +7168,8 @@
        "ref": "6A5913",
        "source_type": "placement",
        "coords": [
-        27641.001953125,
-        100565.0078125
+        27641.0,
+        100565.0
        ],
        "image_top": "",
        "directions": "On the right-hand side of the mansion.",
@@ -7190,8 +7190,8 @@
       "3C7124"
      ],
      "coords": [
-      57974.4609375,
-      84595.25
+      57974.5,
+      84595.2
      ],
      "breakdown": [
       {
@@ -7206,8 +7206,8 @@
        "ref": "3C7124",
        "source_type": "corpse",
        "coords": [
-        57974.4609375,
-        84595.25
+        57974.5,
+        84595.2
        ],
        "image_top": "",
        "directions": "",
@@ -7228,8 +7228,8 @@
       "44D49F"
      ],
      "coords": [
-      38647.6640625,
-      67488.515625
+      38647.7,
+      67488.5
      ],
      "breakdown": [
       {
@@ -7244,8 +7244,8 @@
        "ref": "44D49F",
        "source_type": "placement",
        "coords": [
-        38647.6640625,
-        67488.515625
+        38647.7,
+        67488.5
        ],
        "image_top": "",
        "directions": "",
@@ -7271,8 +7271,8 @@
       "8A866A"
      ],
      "coords": [
-      -8514.0087890625,
-      -239768.515625
+      -8514.0,
+      -239768.5
      ],
      "breakdown": [
       {
@@ -7287,8 +7287,8 @@
        "ref": "8A866A",
        "source_type": "corpse",
        "coords": [
-        -8514.0087890625,
-        -239768.515625
+        -8514.0,
+        -239768.5
        ],
        "image_top": "",
        "directions": "",
@@ -7309,8 +7309,8 @@
       "8A863E"
      ],
      "coords": [
-      -4505.27783203125,
-      -239712.9375
+      -4505.3,
+      -239712.9
      ],
      "breakdown": [
       {
@@ -7325,8 +7325,8 @@
        "ref": "8A863E",
        "source_type": "corpse",
        "coords": [
-        -4505.27783203125,
-        -239712.9375
+        -4505.3,
+        -239712.9
        ],
        "image_top": "",
        "directions": "",
@@ -7347,8 +7347,8 @@
       "76B16D"
      ],
      "coords": [
-      59367.84765625,
-      -228021.828125
+      59367.8,
+      -228021.8
      ],
      "breakdown": [
       {
@@ -7363,8 +7363,8 @@
        "ref": "76B16D",
        "source_type": "corpse",
        "coords": [
-        59367.84765625,
-        -228021.828125
+        59367.8,
+        -228021.8
        ],
        "image_top": "",
        "directions": "",
