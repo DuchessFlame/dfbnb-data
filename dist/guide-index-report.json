@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T23:54:51Z",
+ "generated": "2026-12-26T00:38:38Z",
  "login_only": [
   "/bnb/armour/armour-comparison-guide/",
   "/bnb/armour/armour-defence-calculator/",
@@ -382,6 +382,11 @@
   "/bnb/farming/plants/tato/tato-guide/",
   "/bnb/farming/plants/thistle/",
   "/bnb/farming/plants/thistle/thistle-guide/",
+  "/bnb/farming/plants/thistle/thistle-route-1/",
+  "/bnb/farming/plants/thistle/thistle-route-2/",
+  "/bnb/farming/plants/thistle/thistle-route-3/",
+  "/bnb/farming/plants/thistle/thistle-route-4/",
+  "/bnb/farming/plants/thistle/thistle-route-5/",
   "/bnb/farming/plants/toxic-soot-flower/",
   "/bnb/farming/plants/toxic-soot-flower/toxic-soot-flower-guide/",
   "/bnb/farming/plants/wild-carrot-flower/",
@@ -390,9 +395,6 @@
   "/bnb/legendary-mods/rejuvenators-mod-guide/",
   "/bnb/legendary-mods/legendary-module-events/",
   "/bnb/legendary-mods/legendary-crafting-cost-planner/",
-  "/bnb/legendary-mods/guide-purveyor-roller/",
-  "/bnb/legendary-mods/legendary-mod-learn-chance/",
-  "/bnb/legendary-mods/legendary-mod-drop-chances/",
   "/bnb/legendary-mods/legendary-mod-farming-tool/",
   "/bnb/legendary-mods/murmrghs-legendary-mod-list/",
   "/bnb/legendary-mods/legendary-modules/",
@@ -435,6 +437,7 @@
   "/bnb/specials-stats/vats-crits/",
   "/bnb/specials-stats/vats-crits/vats-crits-guide/",
   "/bnb/calculators/ranged-damage-calculator/",
+  "/bnb/calculators/build-damage-calculator/",
   "/bnb/specials-stats/melee-damage/",
   "/bnb/specials-stats/melee-damage/melee-damage-guide/",
   "/bnb/specials-stats/melee-damage/melee-damage-calculator/",
@@ -692,8 +695,6 @@
   "/df/challenges/weekly/",
   "/df/challenges/world/",
   "/df/challenges/pint-sized-phantoms/",
-  "/df/collectables/abraxodyne-intel-briefcases/briefcase-cache-locations-1-3/",
-  "/df/collectables/abraxodyne-intel-briefcases/checklist/",
   "/df/collectables/abraxodyne-intel-briefcases/guide/",
   "/df/farming/consumables/bobbleheads/checklist/",
   "/df/farming/consumables/bobbleheads/bobbleheads-guide/",
@@ -791,7 +792,6 @@
   "/df/currency/guide-claim-tokens/",
   "/df/currency/guide-pleasant-valley-claim-tickets/",
   "/df/currency/guide-technical-data/",
-  "/df/currency/stamp-grind-calculator/",
   "/df/data-mining/guide-help-menu/",
   "/df/data-mining/guide-settings-menu/",
   "/df/data-mining/ping-system/",
@@ -1220,10 +1220,6 @@
   "/df/scouts/possum/checklist-miner/",
   "/df/scouts/possum/checklist-musician/",
   "/df/scouts/possum/checklist-photographer/",
-  "/df/scouts/possum/checklist-rail-enthusiast/",
-  "/df/scouts/possum/checklist-roboticist/",
-  "/df/scouts/possum/checklist/",
-  "/df/scouts/possum/guide/",
   "/df/scouts/tadpole/",
   "/df/scouts/tadpole/checklist-archer/",
   "/df/scouts/tadpole/checklist-athlete/",
@@ -1524,7 +1520,6 @@
   "/df/game-update-guides/patch-75/",
   "/df/game-update-guides/hideouts-update/",
   "/df/game-update-guides/world-pets-ama/",
-  "/df/collectables/brain-in-a-jar/checklist/",
   "/df/score-challenges/level-0-terminal-locations/",
   "/df/score-challenges/level-1-terminal-locations/",
   "/df/score-challenges/level-2-terminal-locations/",
@@ -1551,9 +1546,26 @@
   {
    "url": "/df/camp/mystery-machines/",
    "to": "/bnb/camp-items/mystery-machines/"
+  },
+  {
+   "url": "/df/collectables/abraxodyne-intel-briefcases/briefcase-locations-29-45/",
+   "to": "/"
   }
  ],
- "errors": [],
+ "errors": [
+  {
+   "url": "/df/collectables/abraxodyne-intel-briefcases/briefcase-locations-46-60/",
+   "result": "error:500"
+  },
+  {
+   "url": "/df/collectables/abraxodyne-intel-briefcases/briefcase-locations-61-79/",
+   "result": "error:500"
+  },
+  {
+   "url": "/df/currency/stamp-grind-calculator/",
+   "result": "error:500"
+  }
+ ],
  "skipped_portal_or_external": [
   "/bnb/farming/chems/tick-blood/tick-blood-guide/",
   "/bnb/member/",
@@ -1592,9 +1604,7 @@
   "https://docs.google.com/spreadsheets/u/0/d/1cfzxCii4TK7IiG37Wet1FhvULFzlZP-gGAQF-w8hqwk/htmlview",
   "https://docs.google.com/spreadsheets/d/19nec-QlnWrofUr80paljRtiXBUvBYGKupAMXBYoo7ts/edit?gid=2016193238#gid=2016193238"
  ],
- "not_in_wordpress": [
-  "/bnb/calculators/build-damage-calculator/"
- ],
+ "not_in_wordpress": [],
  "unmapped_data": [
   "/bnb/buffs-n-brew/place-an-order/",
   "/bnb/buffs/food/recommended-food-buff-calculator/",
@@ -1602,7 +1612,6 @@
   "/bnb/camp-items/storage/ammo-box/",
   "/bnb/camp-items/storage/scrap-box/",
   "/bnb/specials-stats/special-stat-guides/icon-meanings/",
-  "/bnb/calculators/build-damage-calculator/",
   "/bnb/about/work-with-me/",
   "/bnb/about/follow/",
   "/bnb/about/vault-legends/",
@@ -1638,6 +1647,9 @@
   "/df/pets/world-pets/world-pet-guide/",
   "/df/pets/world-pets/world-pet-challenges/",
   "/df/pets/world-pets/world-pet-icons-and-commands/",
+  "/df/scouts/possum/checklist-rail-enthusiast/",
+  "/df/scouts/possum/checklist-roboticist/",
+  "/df/scouts/possum/guide/",
   "/df/titles/camp-titles/generator/",
   "/df/titles/player-titles/generator/",
   "/df/collectables/pint-sized-slasher-masks/guide/",
