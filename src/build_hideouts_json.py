@@ -318,6 +318,160 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
 CACHE_IMAGES = IMAGE_BASE + "hideout-cache-locations/"
 
 
+def pack_label(t):
+    """'Fallen Deputy Pack Loot Legendaries Hard' -> 'Legendary Items'"""
+    t = re.sub(r"^Fallen Deputy Pack Loot ", "", t)
+    t = re.sub(r" (Easy|Medium|Hard|Marked)(?= \(|$)", "", t)
+    for a, b in (("Unique Items Hideouts", "Unique Items"), ("Unique Items Existing", "Unique Items"),
+                 ("Legendaries", "Legendary Items"), ("Mod Recipes", "Weapon Mod Plans"),
+                 ("Common Recipes", "Common Plans"), ("Food Prepared Rare", "Rare Cooked Food")):
+        t = t.replace(a, b)
+    return t
+
+
+def pack_loot_list(alch_edid):
+    """The list a Fallen Deputy's Pack rolls when opened: pack (ALCH) -> its magic
+    effect -> FestiveLeveledList on the effect's script. Followed through the files,
+    not guessed from the EDID: Bethesda renamed the lists (BloodyRewardPackLoot ->
+    FallenDeputyPackLoot) and the packs came out empty until 27 Dec 2026."""
+    for r in rows("MGEF_Export_*.tsv", exclude=("Explosions",)):
+        blob = "\t".join(v for v in r.values() if isinstance(v, str))
+        if f":{alch_edid}:ALCH" in blob:
+            m = re.search(r"FestiveLeveledList=([0-9A-F]{8}):", blob)
+            if m:
+                return m.group(1)
+    return None
+
+
+def rewards_checklist(E, names):
+    """/df/hideouts/hideout-drifter-rewards-checklist/ (27 Dec 2026).
+    challenges  every live Hideouts lifetime challenge (HIDE_Challenge_Lifetime_*;
+                zzz_ = cut) with its reward
+    pack        named gear and Hideout plans only a Fallen Deputy's Pack gives
+    drifter     The Drifter's own gear and plans (Loot Bag + Marked quest reward)
+    Rates: rng76 appearance_prob of the whole list the player triggers."""
+    lv = E.d.lvli
+    ed = {v: k for k, v in lv.edid_by_formid.items()}
+    omod = {(r.get("OMOD_EDID") or r.get("EDID") or "").lower(): r
+            for r in rows("OMOD_Export_*.tsv", exclude=("Properties", "Refs", "Keywords", "Prop"))}
+    books = {r["FormID"].upper(): r for r in rows("BOOK_Export_*.tsv", exclude=("Locations",)) if r.get("FormID")}
+    listing = os.path.join(REPO, "data", "server_listing.tsv")
+    up = set()
+    if os.path.exists(listing):
+        with open(listing, encoding="utf-8") as fh:
+            up = {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
+
+    def slug(t):
+        return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
+
+    def pic(name):
+        for folder in ("weapons", "armour", "armor", "body-armour", "power-armour", "workshop"):
+            rel = f"guide-images/plan-checklist/{folder}/{slug(re.sub('^(Plan|Recipe): ', '', name))}.avif"
+            if rel in up:
+                return "/wp-content/uploads/" + rel
+        return ""
+
+    def walk(list_fid, out, seen):
+        """(list that holds the item, item, stops-once-learnt) for every named reward."""
+        if list_fid in seen:
+            return
+        seen.add(list_fid)
+        for e in lv.entries_by_list.get(list_fid, []):
+            fid, edid, sig = ref_parts(e.get("LVLO_Reference"))
+            if edid.startswith("zzz"):
+                continue
+            learnt = any("HasLearnedRecipe" in (e.get(f"Cond{i}") or "") for i in range(1, 11))
+            if sig == "LVLI":
+                walk(fid, out, seen)
+            elif sig in ("WEAP", "ARMO", "BOOK"):
+                out.append((list_fid, fid, edid, sig, learnt))
+
+    shared = {}             # base item -> the lists here that hold it
+
+    def rate(root, holder, fid):
+        """Chance of this item from one roll of root. When its base item is also in
+        another list of the same root (two Recon chest pieces), read a sibling of the
+        same pick-one parent instead, so the two don't add up."""
+        own = E.R.appearance_prob(root, fid)
+        if not own or len(shared.get(fid.upper(), ())) < 2:
+            return round(own * 100, 4)
+        got = []
+        for parent in lv.parent_map.get(holder.upper(), set()):
+            sibs = [ref_parts(x.get("LVLO_Reference")) for x in lv.entries_by_list.get(parent, [])]
+            weights = {x.get("LVOV_ChanceNoneValue") for x in lv.entries_by_list.get(parent, [])}
+            if len(weights) > 1 or holder.upper() not in {x[0].upper() for x in sibs}:
+                continue
+            for sf, _se, ss in sibs:
+                leaf = sf if ss != "LVLI" else next((ref_parts(x.get("LVLO_Reference"))[0]
+                                                    for x in lv.entries_by_list.get(sf, [])), None)
+                if leaf and len(shared.get(leaf.upper(), ())) < 2:
+                    p = E.R.appearance_prob(root, leaf)
+                    if p > 0:
+                        got.append(p)
+        return round(min([own] + got) * 100, 4)
+
+    def group(roots, sources):
+        found, seen = {}, set()
+        for r0 in roots:
+            out = []
+            walk(r0, out, seen)
+            for holder, fid, edid, sig, learnt in out:
+                shared.setdefault(fid.upper(), set()).add(holder)
+                he = lv.edid_for(holder)
+                key = fid.upper() if sig == "BOOK" else he
+                if key in found:
+                    found[key]["stops"] = found[key]["stops"] or learnt
+                    continue
+                base, tail = E.name(fid, edid), he.rsplit("_", 1)[-1]
+                mod = omod.get("mod_custom_" + tail.lower())
+                it = {"id": key, "base": "", "desc": "", "stops": learnt, "records": [[sig, fid, edid]]}
+                if sig == "BOOK":
+                    b = books.get(fid.upper()) or {}
+                    it.update(name=b.get("FULL") or base, type="Plan",
+                              tradeable="NonPlayerTradable" not in "\t".join(str(v) for v in b.values()))
+                elif mod:
+                    nm = (mod.get("OMOD_FULL") or mod.get("FULL") or "").strip() or re.sub(r"(?<=[a-z])(?=[A-Z])", " ", tail)
+                    it.update(name=nm, base=base, type="Weapon" if sig == "WEAP" else "Armour",
+                              desc=(mod.get("OMOD_DESC") or mod.get("DESC") or "").strip())
+                    it["records"].append(["OMOD", mod.get("OMOD_FormID") or mod.get("FormID") or "", mod.get("OMOD_EDID") or mod.get("EDID") or ""])
+                elif fid.upper() in names:      # the name the Drifter pages already use
+                    it.update(name=names[fid.upper()][0], base=names[fid.upper()][1], type="Armour" if sig == "ARMO" else "Weapon")
+                else:
+                    it.update(name=base + (" (Dead Drop)" if "DeadDrop" in he else ""), type="Weapon" if sig == "WEAP" else "Armour")
+                it["records"].append(["LVLI", holder, he])
+                it["_h"] = (holder, fid)
+                it["image"] = pic(it["name"])
+                found[key] = it
+        for it in found.values():
+            h, f = it.pop("_h")
+            it["sources"] = [dict(route=rt, name=nm, rate=v) for rt, nm, root in sources
+                             for v in [rate(root, h, f)] if v > 0]
+        return sorted((i for i in found.values() if i["sources"]),
+                      key=lambda i: ({"Weapon": 0, "Armour": 1, "Plan": 2}[i["type"]], i["name"].replace("The ", "").lower()))
+
+    chal = []
+    for r in rows("CHAL_Export_*.tsv"):
+        if (r.get("EDID") or "").startswith("HIDE_Challenge_Lifetime_"):
+            chal.append({"id": r["FormID"], "edid": r["EDID"], "name": re.sub(r"^Hideouts - ", "", r.get("FULL") or ""),
+                         "required": int(float(r.get("TNAM") or 1)), "counter": r.get("SNAM") or "", "reward": r.get("MNAM") or ""})
+    chal.sort(key=lambda c: (not c["edid"].endswith("_Intro"), c["name"].lower()))
+
+    packs = [(n, pack_loot_list("HIDE_BloodyRewardPack_" + k)) for k, n in
+             (("Easy", "Basic"), ("Medium", "Challenging"), ("Hard", "Lethal"), ("Marked", "Marked"))]
+    uniq = [ed[x] for x in ("HIDE_LL_UniqueItems_Hideouts", "HIDE_LL_UniqueItems_Existing") if x in ed]
+    pack_rows = group(uniq, [("Events & Activities", f"Fallen Deputy's Pack - {n}", l) for n, l in packs if l])
+    bag, kill, droot = ed.get("HIDE_crLLD_Drifter_Rewards"), ed.get("HIDE_LL_DrifterKill_Marked"), []
+    for x in ("HIDE_crLLS_Drifter_Rewards_UniqueNamedWeapons", "HIDE_crLLS_Drifter_Rewards_UniqueNamedArmor", "HIDE_LL_DrifterUniqueItems"):
+        if x in ed:
+            droot.append(ed[x])
+    dsrc = [("Enemies", "The Drifter (Drifter Loot Bag)", bag), ("Quests", "Beat The Drifter in a Marked Hideout", kill)]
+    shared.clear()
+    drifter = [i for i in group(droot, [x for x in dsrc if x[2]]) if not i["id"].endswith("Grenade_Crackler")]
+    return {"challenges": chal,
+            "pack": pack_rows,
+            "drifter": drifter}
+
+
 def hideout_caches(active):
     """/df/hideouts/hideout-cache-locations/ (27 Dec 2026): one row per cache.
     A Hideout that is built but not on the game's pick list (HIDELocationFormlist)
@@ -391,11 +545,10 @@ def main():
             other = [s for s in stages if s not in STAGE_DIFF]
             pack_stages.setdefault(diff, set()).update(other)
             if not diffs[diff]["pack"]:
-                loot = next((f for f, e in E.d.lvli.edid_by_formid.items()
-                             if e == edid.replace("HIDE_BloodyRewardPack_", "HIDE_BloodyRewardPackLoot_")), None)
+                loot = pack_loot_list(edid)
                 diffs[diff]["pack"] = {"formid": fid, "edid": edid, "name": E.name(fid, edid),
                                        "lootList": E.d.lvli.edid_for(loot) if loot else "",
-                                       "pools": E.pools(loot) if loot else []}
+                                       "pools": [dict(pl, label=pack_label(pl["label"])) for pl in E.pools(loot)] if loot else []}
             xp = xp_curve(g.get("XPCT_XPCurveTable"))
             if xp:
                 diffs[diff]["pack"].setdefault("xpOnStage", {})[",".join(other)] = xp
@@ -526,6 +679,9 @@ def main():
     bonus.sort(key=lambda b: b["index"])
     doc = {
         "hideoutCaches": hideout_caches(active),
+        "rewardsChecklist": rewards_checklist(E, {
+            i["formid"].upper(): (i["name"], i.get("base", "")) for pl in drifter["deathLoot"] for i in pl["items"]
+            if i.get("base")}),
         "_meta": {"generated": datetime.date.today().isoformat(), "channel": CHANNEL,
                   "isPts": CHANNEL == "pts", "engine": "rng76"},
         "difficulties": [diffs[k] for k in DIFF_ORDER],
