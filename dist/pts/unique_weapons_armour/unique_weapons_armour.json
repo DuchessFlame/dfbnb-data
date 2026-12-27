@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated": "2026-12-27T15:45:34Z",
-  "channel": "pts",
-  "count": 138,
+  "generated": "2026-12-27T18:46:47Z",
+  "channel": "live",
+  "count": 139,
   "counts": {
     "weapon": 125,
     "armour": 14,
@@ -21113,7 +21113,7 @@
           "fixed": false
         }
       ],
-      "inherentEffect": "Gain +3% Evade Chance per Kill while on a Kill Streak (Max 10); Up to +30% at 10 Kill Streak",
+      "inherentEffect": "Gain +3% Evade Chance per Kill while on a Kill Streak (Max 10) (the game files say: ab Enable Kill Streak 1)",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -21134,16 +21134,18 @@
           "edid": "mod_Custom_TarnishedClaw",
           "formId": "0094E889",
           "kind": "unique",
-          "desc": "Gain +3% Evade Chance per Kill while on a Kill Streak (Max 10); Up to +30% at 10 Kill Streak",
+          "desc": "Gain +3% Evade Chance per Kill while on a Kill Streak (Max 10) (the game files say: ab Enable Kill Streak 1)",
           "effectCheck": {
-            "status": "confirmed",
+            "status": "mismatch",
             "claimed": [
               "3%",
               "Max 10"
             ],
-            "notFound": [],
+            "notFound": [
+              "3%",
+              "Max 10"
+            ],
             "files": [
-              "Ab Perk Fortify Evade Chance: curve 0 at 0, 3 at 1, 6 at 2, 9 at 3, 12 at 4, 15 at 5, 18 at 6, 21 at 7, 24 at 8, 27 at 9, 30 at 10",
               "ab Enable Kill Streak 1"
             ]
           }
@@ -24270,7 +24272,7 @@
         "minLevel": 25
       },
       "starEffects": [],
-      "inherentEffect": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10); Up to +100% at 10 Kill Streak",
+      "inherentEffect": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10) (the game files say: ab Enable Kill Streak 1)",
       "buffs": [],
       "cosmeticOnly": false,
       "cosmeticNote": "",
@@ -24292,16 +24294,18 @@
           "edid": "mod_Custom_Trencher",
           "formId": "0080218B",
           "kind": "unique",
-          "desc": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10); Up to +100% at 10 Kill Streak",
+          "desc": "+10% Power Attack Damage per Kill while on a Kill Streak (Max 10) (the game files say: ab Enable Kill Streak 1)",
           "effectCheck": {
-            "status": "confirmed",
+            "status": "mismatch",
             "claimed": [
               "10%",
               "Max 10"
             ],
-            "notFound": [],
+            "notFound": [
+              "10%",
+              "Max 10"
+            ],
             "files": [
-              "Ab Fortify Power Attack: curve 0 at 0, 10 at 1, 100 at 10",
               "ab Enable Kill Streak 1"
             ]
           }
