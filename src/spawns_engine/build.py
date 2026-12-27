@@ -156,9 +156,10 @@ def resolve_placements(src, geo, cur, cache, db_ok):
     # One place, one count: a placement inside an instanced "Dungeon" copy of an
     # interior (Morgantown High School / MorgantownHighSchoolDungeon) is the same
     # spawn as the one in the main cell — see spawns_engine.instances.
-    from spawns_engine.instances import twin_map, duplicate_instances
-    dupes = duplicate_instances(((i, sp, k) for i, (sp, k) in where.items()),
-                                twin_map(getattr(geo, "spaces", {})))
+    from spawns_engine.instances import twin_map, duplicate_instances, space_names
+    names = space_names(geo)
+    twins = twin_map(names)
+    dupes = duplicate_instances(((i, sp, k) for i, (sp, k) in where.items()), twins)
     for inst in dupes:
         seen.pop(inst, None)
         # Leave the twin out of the saved coordinates too: the DB-free (CI) rebuild
@@ -169,6 +170,14 @@ def resolve_placements(src, geo, cur, cache, db_ok):
     if dupes:
         print(f"  [instances] {len(dupes)} placement(s) in instanced Dungeon copies "
               f"counted once with their main cell")
+
+    # A few things exist only in the copy, so they stay. If the copy has its own name
+    # (Watoga Raider Arena) they go under the main building's name: one place, one name.
+    for inst, t in list(seen.items()):
+        sp = where[inst][0]
+        main = names[twins[sp]][1] if sp in twins else ""
+        if main and t[3] == names[sp][1] != main:
+            seen[inst] = t[:3] + (main,) + t[4:]
 
     # Region fixes Duchess has confirmed in-game. Applied last, on the DB path AND
     # the cache path, so it always wins over the polygon / interior rules.

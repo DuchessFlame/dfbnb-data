@@ -1,68 +1,8 @@
 {
  "generated": "2026-12-27",
  "channel": "live",
- "count": 9,
+ "count": 6,
  "teams": [
-  {
-   "type": 5,
-   "name": "Building",
-   "slug": "building",
-   "what": "Raises your Intelligence for as long as you're on the team.",
-   "best": "Building, crafting and earning XP.",
-   "short": "Intelligence",
-   "link": [
-    "Intelligence Guide",
-    "/bnb/specials-stats/intelligence/intelligence-guide/"
-   ],
-   "working": true,
-   "counts": [],
-   "notCounts": [],
-   "added": "",
-   "kind": "stat",
-   "stat": "Intelligence",
-   "columns": [
-    "Intelligence",
-    "Extra XP on everything"
-   ],
-   "steps": [
-    [
-     0,
-     "+1",
-     "+3%"
-    ],
-    [
-     1,
-     "+2",
-     "+6%"
-    ],
-    [
-     2,
-     "+3",
-     "+9%"
-    ],
-    [
-     3,
-     "+4",
-     "+12%"
-    ]
-   ],
-   "statNote": "Intelligence also gets you more materials when you scrap items.",
-   "technical": [
-    [
-     "Bonus spell",
-     "PT_BuildingTeamBonus",
-     "005B7586"
-    ],
-    [
-     "Effect",
-     "AbFortifyIntelligence",
-     "0004C938"
-    ]
-   ],
-   "sameAs": [
-    "Casual"
-   ]
-  },
   {
    "type": 6,
    "name": "Casual",
@@ -119,9 +59,7 @@
      "0004C938"
     ]
    ],
-   "sameAs": [
-    "Building"
-   ]
+   "sameAs": []
   },
   {
    "type": 12,
@@ -386,68 +324,6 @@
    "sameAs": []
   },
   {
-   "type": 1,
-   "name": "Hunting",
-   "slug": "hunting",
-   "what": "You earn more XP for killing legendary enemies (the ones with stars next to their name).",
-   "best": "Farming legendary enemies.",
-   "short": "XP from legendary kills",
-   "link": null,
-   "working": true,
-   "counts": [
-    "Legendary enemies of any star rating"
-   ],
-   "notCounts": [
-    "Normal enemies: they give their usual XP."
-   ],
-   "added": "",
-   "kind": "xp",
-   "columns": [
-    "Bonus XP",
-    "1,000 XP becomes"
-   ],
-   "steps": [
-    [
-     0,
-     "+25%",
-     "1,250"
-    ],
-    [
-     1,
-     "+50%",
-     "1,500"
-    ],
-    [
-     2,
-     "+75%",
-     "1,750"
-    ],
-    [
-     3,
-     "+100%",
-     "2,000"
-    ]
-   ],
-   "technical": [
-    [
-     "Bonus spell",
-     "PT_HuntingTeamBonus",
-     "005C492B"
-    ],
-    [
-     "Effect",
-     "PT_HuntingTeamBonusBuff",
-     "005C4929"
-    ],
-    [
-     "Perk it applies",
-     "PT_HuntingTeamBonusPerk",
-     "005C492A"
-    ]
-   ],
-   "sameAs": []
-  },
-  {
    "type": 14,
    "name": "Raids",
    "slug": "raids",
@@ -504,18 +380,146 @@
     ]
    ],
    "sameAs": []
+  }
+ ],
+ "cut": [
+  {
+   "type": 5,
+   "name": "Building",
+   "slug": "building",
+   "what": "It raised your Intelligence for as long as you were on the team.",
+   "best": "",
+   "short": "Intelligence",
+   "link": null,
+   "working": true,
+   "counts": [],
+   "notCounts": [],
+   "added": "",
+   "kind": "stat",
+   "stat": "Intelligence",
+   "columns": [
+    "Intelligence",
+    "Extra XP on everything"
+   ],
+   "steps": [
+    [
+     0,
+     "+1",
+     "+3%"
+    ],
+    [
+     1,
+     "+2",
+     "+6%"
+    ],
+    [
+     2,
+     "+3",
+     "+9%"
+    ],
+    [
+     3,
+     "+4",
+     "+12%"
+    ]
+   ],
+   "statNote": "Intelligence also gets you more materials when you scrap items.",
+   "cut": {
+    "added": "June 2020 (Update 20), when public teams first came out",
+    "cut": "September 2020 (Update 22)",
+    "replaced": "Casual",
+    "story": "This one was renamed, not lost. Building became the Casual team and kept its Intelligence bonus. The first Casual team gave Luck, and that bonus was dropped."
+   },
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_BuildingTeamBonus",
+     "005B7586"
+    ],
+    [
+     "Effect",
+     "AbFortifyIntelligence",
+     "0004C938"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 1,
+   "name": "Hunting",
+   "slug": "hunting",
+   "what": "You earned more XP for killing legendary enemies (the ones with stars next to their name).",
+   "best": "",
+   "short": "XP from legendary kills",
+   "link": null,
+   "working": true,
+   "counts": [
+    "Legendary enemies of any star rating"
+   ],
+   "notCounts": [
+    "Normal enemies: they gave their usual XP."
+   ],
+   "added": "",
+   "kind": "xp",
+   "columns": [
+    "Bonus XP",
+    "1,000 XP becomes"
+   ],
+   "steps": [
+    [
+     0,
+     "+25%",
+     "1,250"
+    ],
+    [
+     1,
+     "+50%",
+     "1,500"
+    ],
+    [
+     2,
+     "+75%",
+     "1,750"
+    ],
+    [
+     3,
+     "+100%",
+     "2,000"
+    ]
+   ],
+   "cut": {
+    "added": "June 2020 (Update 20), when public teams first came out",
+    "cut": "September 2022 (The Pitt)",
+    "replaced": "Expeditions",
+    "story": "Its spot in the team list went to the Expeditions team. Bethesda's patch notes announced Expeditions but didn't mention Hunting going."
+   },
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_HuntingTeamBonus",
+     "005C492B"
+    ],
+    [
+     "Effect",
+     "PT_HuntingTeamBonusBuff",
+     "005C4929"
+    ],
+    [
+     "Perk it applies",
+     "PT_HuntingTeamBonusPerk",
+     "005C492A"
+    ]
+   ],
+   "sameAs": []
   },
   {
    "type": 2,
    "name": "Roleplay",
    "slug": "roleplay",
-   "what": "The game says this team raises your Charisma, but that bonus isn't switched on for players in the game files, so you shouldn't get it. The numbers below are what it's set up to give.",
-   "best": "Finding other roleplayers. For a bonus, pick another team.",
+   "what": "It raised your Charisma for as long as you were on the team.",
+   "best": "",
    "short": "Charisma",
-   "link": [
-    "Charisma Guide",
-    "/bnb/specials-stats/charisma/charisma-guide/"
-   ],
+   "link": null,
    "working": false,
    "counts": [],
    "notCounts": [],
@@ -544,6 +548,12 @@
     ]
    ],
    "statNote": "Charisma gets you better prices from vendors. It doesn't help with sharing perk cards, because only your own Charisma points count for that.",
+   "cut": {
+    "added": "June 2020 (Update 20), when public teams first came out",
+    "cut": "December 2024 (Gleaming Depths)",
+    "replaced": "Raids",
+    "story": "Its spot in the team list went to the Raids team. Bethesda's patch notes announced the Raids team but didn't mention Roleplay going."
+   },
    "technical": [
     [
      "Bonus spell",

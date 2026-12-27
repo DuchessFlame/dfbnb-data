@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T06:11:38+00:00",
+ "generated": "2026-12-27T09:16:45+00:00",
  "channel": "pts",
  "isPts": true,
  "sources": {
@@ -113,8 +113,49 @@
    "effectsArmour": [
     "Mutant Slayer's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 1873,
+     "hpMax": 111003,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 0.9,
+     "hpMin": 7023,
+     "hpMax": 416260,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 30.0,
+     "mult": 1.0,
+     "hpMin": 2809,
+     "hpMax": 166504,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 3277,
+     "hpMax": 194255,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "SuperMutantBodyPartData"
   },
   {
@@ -187,7 +228,60 @@
     "Troubleshooter's"
    ],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 1873,
+     "hpMax": 111003,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 7491,
+     "hpMax": 444011,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 3277,
+     "hpMax": 194255,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 3746,
+     "hpMax": 222006,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 936,
+     "hpMax": 55501,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -259,8 +353,51 @@
    "effectsArmour": [
     "Ghoul Slayer's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1873,
+     "hpMax": 111003,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 7023,
+     "hpMax": 416260,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 2341,
+     "hpMax": 138754,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 3277,
+     "hpMax": 194255,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -332,8 +469,51 @@
    "effectsArmour": [
     "Assassin's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1873,
+     "hpMax": 111003,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 7023,
+     "hpMax": 416260,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 2341,
+     "hpMax": 138754,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 3277,
+     "hpMax": 194255,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -405,8 +585,51 @@
    "effectsArmour": [
     "Assassin's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1873,
+     "hpMax": 111003,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 7023,
+     "hpMax": 416260,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 2341,
+     "hpMax": 138754,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 3277,
+     "hpMax": 194255,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -470,8 +693,51 @@
    "effectsArmour": [
     "Ghoul Slayer's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 40.0,
+     "mult": 1.5,
+     "hpMin": 2011,
+     "hpMax": 77010,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 1.0,
+     "hpMin": 4022,
+     "hpMax": 154020,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 10.0,
+     "mult": 1.0,
+     "hpMin": 503,
+     "hpMax": 19252,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1760,
+     "hpMax": 67384,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "FeralGhoulGlowingOneBodyPartData"
   },
   {
@@ -544,7 +810,60 @@
     "Troubleshooter's"
    ],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 714,
+     "hpMax": 29595,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 2855,
+     "hpMax": 118378,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1249,
+     "hpMax": 51791,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 1428,
+     "hpMax": 59189,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 357,
+     "hpMax": 14797,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -608,8 +927,61 @@
    "effectsArmour": [
     "Troubleshooter's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.1× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 50.0,
+     "mult": 1.1,
+     "hpMin": 1504,
+     "hpMax": 64934,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 100.0,
+     "mult": 0.9,
+     "hpMin": 3007,
+     "hpMax": 129867,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 752,
+     "hpMax": 32467,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 752,
+     "hpMax": 32467,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 15.0,
+     "mult": 0.25,
+     "hpMin": 451,
+     "hpMax": 19480,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "ProtectronBodyPartData"
   },
   {
@@ -681,8 +1053,79 @@
    "effectsArmour": [
     "Troubleshooter's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Left Leg — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 15.0,
+     "mult": 1.25,
+     "hpMin": 635,
+     "hpMax": 25309,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.9,
+     "hpMin": 3389,
+     "hpMax": 134980,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 847,
+     "hpMax": 33745,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Left Leg",
+     "pct": 50.0,
+     "mult": 1.5,
+     "hpMin": 2118,
+     "hpMax": 84362,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.5,
+     "hpMin": 424,
+     "hpMax": 16872,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Eyes (each)",
+     "pct": 15.0,
+     "mult": 1.25,
+     "hpMin": 635,
+     "hpMax": 25309,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Mid Arm",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 847,
+     "hpMax": 33745,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "MrHandyBodyPartData"
   },
   {
@@ -746,8 +1189,61 @@
    "effectsArmour": [
     "Troubleshooter's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.15× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 50.0,
+     "mult": 1.15,
+     "hpMin": 2118,
+     "hpMax": 84362,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 1.0,
+     "hpMin": 3389,
+     "hpMax": 134980,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1059,
+     "hpMax": 42181,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 0.9,
+     "hpMin": 1483,
+     "hpMax": 59054,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.65,
+     "hpMin": 424,
+     "hpMax": 16872,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "RoboBrainBodyPartData"
   },
   {
@@ -812,8 +1308,62 @@
    "effectsArmour": [
     "Exterminator's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 25.0,
+     "mult": 1.25,
+     "hpMin": 1257,
+     "hpMax": 48131,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.9,
+     "hpMin": 4022,
+     "hpMax": 154020,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 0.33,
+     "hpMin": 1760,
+     "hpMax": 67384,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 1006,
+     "hpMax": 38505,
+     "severable": true,
+     "alsoHitVia": [
+      "Left Legs",
+      "Right Legs"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Shell",
+     "pct": 50.0,
+     "mult": 0.5,
+     "hpMin": 2514,
+     "hpMax": 96262,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "mirelurkHunterBodyPartData"
   },
   {
@@ -879,7 +1429,60 @@
     "Troubleshooter's"
    ],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 893,
+     "hpMax": 17695,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 3574,
+     "hpMax": 70781,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1563,
+     "hpMax": 30967,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 1787,
+     "hpMax": 35390,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 447,
+     "hpMax": 8848,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -951,8 +1554,71 @@
    "effectsArmour": [
     "Exterminator's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Spouts — takes 1.1× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 847,
+     "hpMax": 33745,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.5,
+     "hpMin": 3389,
+     "hpMax": 134980,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 0.75,
+     "hpMin": 1483,
+     "hpMax": 59054,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 65.0,
+     "mult": 0.8,
+     "hpMin": 2753,
+     "hpMax": 109671,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Shell",
+     "pct": 90.0,
+     "mult": 0.25,
+     "hpMin": 3812,
+     "hpMax": 151852,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Spouts",
+     "pct": 20.0,
+     "mult": 1.1,
+     "hpMin": 847,
+     "hpMax": 33745,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    }
+   ],
    "bodyPartData": "MirelurkQueenBodyPartData"
   },
   {
@@ -1024,8 +1690,91 @@
    "effectsArmour": [
     "Troubleshooter's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Fusion Cores — takes 4× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 50.0,
+     "mult": 0.9,
+     "hpMin": 2118,
+     "hpMax": 84362,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.9,
+     "hpMin": 3389,
+     "hpMax": 134980,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 30.0,
+     "mult": 1.0,
+     "hpMin": 1271,
+     "hpMax": 50618,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1059,
+     "hpMax": 42181,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Back Leg",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1059,
+     "hpMax": 42181,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Fusion Cores",
+     "pct": 50.0,
+     "mult": 4.0,
+     "hpMin": 2118,
+     "hpMax": 84362,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Shoulder Left",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 847,
+     "hpMax": 33745,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Shoulder Right",
+     "pct": 20.0,
+     "mult": 1.0,
+     "hpMin": 847,
+     "hpMax": 33745,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "SentryBotBodyPartData"
   }
  ],

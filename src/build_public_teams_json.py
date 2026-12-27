@@ -165,8 +165,10 @@ def build():
     spells = [r["Ability_EDID"] for r in rows("PERKEP_Export_*.tsv") if r["PERK_EDID"] == TEAM_PERK and r["Ability_EDID"]]
     if not spells:
         raise SystemExit("ERROR: %s has no team spells - not writing an empty page" % TEAM_PERK)
-    # A team spell that no player gets (Roleplay, Dec 2026: PT_RoleplayTeamBonus is on no
-    # perk, NPC_ or anything else, live and PTS) is still listed, but marked as not working.
+    # Bethesda leaves the spells of removed teams in the files (Hunting and Building are even
+    # still on the perk), so a spell alone doesn't mean the team exists: "cut" in
+    # data/public_teams.json moves those to Cut Public Teams at the bottom of the page. A spell for any other team that no player gets
+    # is still listed, but marked as not working.
     effects, attached = {}, set(spells)
     for r in rows("SPEL_Export_*_EFFECTS.tsv"):
         if r["SPEL_EDID"] in attached or re.match(r"PT_\w+TeamBonus$", r["SPEL_EDID"]):
@@ -191,14 +193,15 @@ def build():
         "Charisma": [],
     }
 
-    teams = []
+    teams, cut = [], []
     for sp in spells:
         fx = effects.get(sp)
         if not fx:
             warnings.append("%s has no effects" % sp)
             continue
         ttype = cond_value(fx[0]["Conditions"], "GetTeamType")
-        w = cfg["teams"].get(str(ttype))
+        gone = cfg["cut"].get(str(ttype))
+        w = gone or cfg["teams"].get(str(ttype))
         if not w:
             name = re.sub(r"\s*Team Bonus$", "", fx[0]["SPEL_FULL"])
             warnings.append("team type %s (%s) has no words in data/public_teams.json" % (ttype, name))
@@ -267,18 +270,23 @@ def build():
             t.update(kind="unknown", columns=[], steps=[])
         elif len(t["steps"]) != 4:
             warnings.append("%s has %d steps, not 4" % (sp, len(t["steps"])))
-        if not t["working"]:
+        if gone:
+            t["cut"] = {k: gone[k] for k in ("added", "cut", "replaced", "story")}
+        elif not t["working"]:
             t["what"], t["best"] = w.get("off", "This team's bonus isn't switched on in the game files, so you don't get it."), w.get("bestOff", "")
             warnings.append("%s is not on the player: shown as not working" % sp)
         t["technical"] = tech
-        teams.append(t)
+        (cut if gone else teams).append(t)
 
+    for t in cut:
+        t["sameAs"], t["added"] = [], ""
     # teams that give exactly the same thing
     for t in teams:
         t["sameAs"] = [o["name"] for o in teams if o is not t and t["steps"] and
                        (o["working"], o["kind"], o.get("stat"), o["steps"], o["counts"]) == (t["working"], t["kind"], t.get("stat"), t["steps"], t["counts"])]
     teams.sort(key=lambda t: t["name"].lower())
-    return {"generated": datetime.date.today().isoformat(), "channel": CHANNEL, "count": len(teams), "teams": teams}
+    cut.sort(key=lambda t: t["name"].lower())
+    return {"generated": datetime.date.today().isoformat(), "channel": CHANNEL, "count": len(teams), "teams": teams, "cut": cut}
 
 
 def flst_items(formid):
@@ -297,6 +305,7 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print("%s: %d teams (%s)" % (os.path.relpath(OUT, ROOT), data["count"], ", ".join(t["name"] for t in data["teams"])))
+    print("  cut: %s" % ", ".join(t["name"] for t in data["cut"]))
     for w in dict.fromkeys(warnings):
         print("  WARNING:", w)
 

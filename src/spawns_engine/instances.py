@@ -36,6 +36,24 @@ import re
 from collections import defaultdict
 
 
+def space_names(geo):
+    """{spaceFormID: (editorID, displayName)} for twin_map().
+
+    The builds on GitHub have no Mappalachia DB and most drivers pass geo=None there,
+    so the names have to come from the committed snapshot. Without this no twin was
+    ever found on GitHub and every automatic build put Watoga Raider Arena (and the
+    other copies) back on the pages (27 Dec 2026)."""
+    spaces = getattr(geo, "spaces", None)
+    if spaces:
+        return spaces
+    from crossref_mappalachia_markers import geo_snapshot_spaces
+    spaces = geo_snapshot_spaces()
+    if not spaces:
+        print("[instances] WARNING: no place names (no DB, no data/mappalachia_geo.json) — "
+              "instanced Dungeon copies will be counted twice")
+    return spaces
+
+
 def twin_map(spaces):
     """{twin spaceFormID: main spaceFormID} from {spaceFormID: (editorID, displayName)}."""
     by_name = defaultdict(list)

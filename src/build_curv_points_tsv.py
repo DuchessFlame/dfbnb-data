@@ -304,6 +304,19 @@ def main(argv=None) -> int:
     fname_index = _build_filename_index(json_root)
     print(f"[curv-points]   {len(fname_index)} unique .json filenames")
 
+    # json_root always holds the LIVE numbers. For a PTS export, the curves the PTS
+    # adds or changes sit in pts_json next to it (tools/extract_curvetables.py --pts)
+    # and win over the live ones.
+    pts_root = json_root.parent / "pts_json"
+    pts_files, pts_index, n_pts = {}, {}, 0
+    if re.search(r"_PTS_", records.name, re.IGNORECASE):
+        if pts_root.is_dir():
+            pts_files = {p.relative_to(pts_root).as_posix().lower(): p for p in pts_root.rglob("*.json")}
+            pts_index = _build_filename_index(pts_root)
+            print(f"[curv-points]   {len(pts_files)} PTS curves on top, from {pts_root}")
+        else:
+            print(f"[curv-points] WARN no {pts_root}: PTS points will have live numbers")
+
     # ---- Walk records TSV + convert --------------------------------------
     rows_out = []
     n_processed = 0
@@ -327,6 +340,13 @@ def main(argv=None) -> int:
             fpath, rel_used = _resolve_json(
                 json_root, jasf, jfn, edid, fname_index,
             )
+            used_root = json_root
+            if pts_files:
+                over = (pts_files.get(fpath.relative_to(json_root).as_posix().lower()) if fpath
+                        else _resolve_json(pts_root, jasf, jfn, edid, pts_index)[0])
+                if over:
+                    fpath, used_root = over, pts_root
+                    n_pts += 1
             if fpath is None:
                 n_skipped_no_json += 1
                 if len(unresolved_samples) < 5:
@@ -363,7 +383,7 @@ def main(argv=None) -> int:
             # matches the JASF convention the downstream consumers already
             # handle.
             try:
-                rel_posix = fpath.relative_to(json_root).as_posix()
+                rel_posix = fpath.relative_to(used_root).as_posix()
             except ValueError:
                 rel_posix = fpath.as_posix()
             reported_path = rel_posix.replace("/", "\\")
@@ -388,6 +408,8 @@ def main(argv=None) -> int:
     print(f"[curv-points] Skipped (no JSON match): {n_skipped_no_json}")
     print(f"[curv-points] Skipped (empty JSON)   : {n_skipped_no_points}")
     print(f"[curv-points] Total point rows       : {n_points}")
+    if pts_files:
+        print(f"[curv-points] Records using PTS curves : {n_pts}")
     if unresolved_samples:
         print(f"[curv-points] Sample unresolved EDIDs  : {', '.join(unresolved_samples)}")
     print(f"[curv-points] Wrote {out}")

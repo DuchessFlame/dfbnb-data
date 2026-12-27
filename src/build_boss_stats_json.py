@@ -62,6 +62,7 @@ from pathlib import Path
 
 import tsv_source
 import boss_mechanics
+import drifter_fight
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
@@ -421,8 +422,12 @@ class Game:
             return None
         groups: dict[str, dict] = {}
         for r in rows:
-            av = (r.get("ActorValue_EDID") or "").strip()
             pct = fnum(r.get("HealthPercent"))
+            av = (r.get("ActorValue_EDID") or "").strip()
+            # A hard-coded actor value has no record, so no EDID. Only matters for a part
+            # that does something when it breaks (The Drifter's NOMAD System).
+            if not av and "On Cripple" in (r.get("Flags") or ""):
+                av = (r.get("BPTN_PartName") or "").strip()
             if not av or pct <= 0:
                 continue
             av_full = (r.get("ActorValue_FULL") or "").strip()
@@ -713,16 +718,17 @@ INTRO = {
     "drifter": {
         "title": "Hideouts - Drifter Boss Stats",
         "blurb": ("The Drifter is the roaming boss of Hideouts: he can turn up on Lethal runs and always "
-                  "appears on Marked runs. This page lists his health, resistances and weapons, the "
-                  "abilities he fights with, and his other spawn variants. All numbers "
-                  "update with every patch."),
-        "profiles": "The Drifter's own record. He spawns at the level range shown, with the weapons below.",
-        "mutations": "The Drifter carries his own abilities instead of a mutation. The words describing his abilities are ours.",
-        "mechanics": "How and where The Drifter appears.",
-        "health": "Health is read from the curve table assigned to The Drifter, across the levels he spawns between.",
-        "damage": "Damage per hit from his hardest-hitting weapon, at the bottom and top of his level range.",
+                  "appears on Marked runs. He is not the same fight on both. This page lists the health, "
+                  "resistances, weapons and abilities of each version. All numbers update with every patch."),
+        "profiles": "He has two versions. The lead you use decides which one you get.",
+        "mutations": "The Drifter carries his own abilities instead of a mutation. The numbers come from the game files; the wording is ours.",
+        "mechanics": "When he appears, how long you get, and what does not work on him.",
+        "health": "The full health of each version, and how much of it the NOMAD System can take before it breaks.",
+        "damage": ("Damage per hit before your armour. Cauldron and Crackler Grenade numbers are the explosion. "
+                   "Marked damage goes up from here with the second phase and his kill streak."),
         "support": "The Drifter fights alone — no support creatures are attached to him.",
-        "npcs": "Other Drifter versions: the levelled ones that Hideouts actually spawn.",
+        "npcs": ("The game files also hold a random encounter version. He stands and watches you, then vanishes when a player gets "
+                 "too close. He is not a boss fight and does not use the Hideout versions' health."),
     },
     "head_hunts": {
         "title": "Bounty Hunting - Burning Springs Head Hunt Boss Stats",
@@ -1273,62 +1279,94 @@ def build_hideouts(game: Game):
 # The Drifter (Hideouts roaming boss) — own page, Oct 2026
 # ─────────────────────────────────────────────────────────────────────────────
 
-DRIFTER_ABILITY_ROWS = [
-    ("Absorbing", r"^HIDE_AbDrifter_Absorbing(Ballistic|Energy|Fire|Melee)Spell$",
-     "Switches on an absorbing effect against one damage type at a time: Ballistic, Energy, Fire or Melee. Change damage type while it is up."),
-    ("Air tank weak point", None, "The air tank on his back is a weak spot. Blowing it up staggers him and can frenzy whoever the blast hits."),
-    ("Chameleon", r"^HIDE_AbDrifter_ChameleonSpell$", "Can turn invisible."),
-    ("Fortify Speed", r"^HIDE_AbDrifter_FortifySpeedSpell$", "Moves faster than normal."),
-    ("Enraged", None, "Goes into an enraged state."),
-    ("Teleport", None, "Teleports around the arena; how often depends on which of his six combat styles is active."),
-]
-
-
 def build_drifter(game: Game):
-    tpl = "HIDE_EncDrifter_Template"
-    if tpl not in game.npc:
+    F = drifter_fight
+    if F.VARIANTS["Marked"] not in game.npc:
         return {"bosses": []}
-    b = game.npc_stats(tpl)
-    b["name"] = "The Drifter"
-    b["faction"] = "Drifter"
-    b["role"] = "Roaming boss"
-    weps = [game.weapon(w, b["levelMin"], b["levelMax"]) for w in sorted(game.weap) if w.startswith("HIDE_crDrifter")]
-    b["weapons"] = [w for w in weps if w]
-    abilities = []
-    for name, pat, text in DRIFTER_ABILITY_ROWS:
-        if pat and not any(re.match(pat, k) for k in game.spel):
+    fx = F.facts(lambda pat: read_rows(pick("Drifter " + pat.split("_Export")[0] + pat.rsplit("*", 1)[-1], pat, required=False)), game.glob)
+    label = {"Hard": "Lethal", "Marked": "Marked"}
+    bosses = []
+    for key, edid in F.VARIANTS.items():
+        if edid not in game.npc:
             continue
-        abilities.append({"edid": "", "name": name, "summary": text, "detail": ""})
+        b = game.npc_stats(edid)
+        b.update({"name": f"The Drifter ({label[key]})", "faction": "Drifter", "role": "Roaming boss", "imageSlug": "the-drifter",
+                  "loadout": label[key], "difficulty": label[key]})
+        weps = [game.weapon(w, b["levelMin"], b["levelMax"]) for w in sorted(game.weap) if w.startswith("HIDE_crDrifter")]
+        for w in [w for w in weps if w]:
+            if w["edid"] in fx["blastWeapons"] and b.get("levelMin") is not None:
+                w["directHit"] = w["damageMax"]
+                w["damageMin"] = round(game.curve_at(fx["blastCurve"], b["levelMin"]))
+                w["damageMax"] = round(game.curve_at(fx["blastCurve"], b["levelMax"]))
+                w["damageCurve"] = fx["blastCurve"]
+        b["weapons"] = sorted([w for w in weps if w], key=lambda w: -(w["damageMax"] or 0))
+        b["note"] = ("Two phases and the kill streak are both on for this version." if fx["phase2"][key]
+                     else "One phase only: the second phase and the kill streak are both off for this version.")
+        bosses.append(b)
     npcs = []
-    for edid in sorted(game.npc):
-        if edid.startswith("HIDE_LvlDrifter_"):
-            n = game.npc_stats(edid)
-            n["name"] = "The Drifter"
-            n["faction"] = "Drifter"
-            n["role"] = "mob"
-            n["loadout"] = edid.replace("HIDE_LvlDrifter_", "")
-            npcs.append(n)
-    rows = [["Level range", f"{b['levelMin']} – {b['levelMax']}" if b.get("levelMin") is not None else "—"],
-            ["Where", "Inside Hideouts — each Hideout has its own Drifter spawn points"],
-            ["Lethal runs", f"{game.glob.get('HIDEDrifterChanceHardGlobal', 0):g}% chance to appear" if game.glob.get("HIDEDrifterChanceHardGlobal") is not None else "Can appear"],
-            ["Marked runs", f"{game.glob.get('HIDEDrifterChanceMarkedGlobal', 0):g}% chance to appear" if game.glob.get("HIDEDrifterChanceMarkedGlobal") is not None else "Always appears"],
-            ["Stagger", "Cannot be staggered by normal hits; blowing his air tank staggers him"],
-            ["Crippled limbs", "His limbs cannot be crippled"]]
-    if b.get("epicRank") is not None:
-        rows.append(["Epic rank", f"{b['epicRank']:g}"])
-    _hide_enemy_types(game, [b] + npcs)
+    if F.WATCHER in game.npc:
+        n = game.npc_stats(F.WATCHER)
+        n.update({"name": "The Drifter", "faction": "Drifter", "role": "mob", "loadout": "Watching you (random encounter)"})
+        npcs.append(n)
+    on = lambda d: " and ".join(label[k] for k in d if d[k]) or "neither version"
+    en, kb, nomad = fx["enrage"], fx.get("killBonus"), fx.get("nomad")
+    burn = [round(game.curve_at(fx["burnCurve"], b["levelMax"])) for b in bosses]
+    each = lambda vals: " / ".join(f"{v:,}" for v in vals)
+    abilities = []
+    add = lambda name, text: abilities.append({"edid": "", "name": name, "summary": text, "detail": ""})
+    if nomad:
+        add("NOMAD System", f"The tank on his back, and the name you see when you aim at it. It breaks after damage worth {nomad['pct']:g}% of his "
+            "health. Breaking it sets off a blast that is set to stagger him.")
+    add("Teleport", "Vanishes in a flash and comes back somewhere else during the fight.")
+    if any(fx["phase2"].values()):
+        add(f"Second phase: Omega Protocol ({on(fx['phase2'])} only)",
+            f"When you put him down the first time he gets back up, sets off a {fx['enrageBlast']:,}-damage energy blast and gains "
+            f"+{en.get('damage', 0)}% damage, +{en.get('move', 0)}% move speed, +{en.get('melee', 0)}% melee speed and +{en.get('reload', 0)}% reload speed.")
+    if any(fx["killStreak"].values()) and kb:
+        add(f"Kill streak ({on(fx['killStreak'])} only)",
+            f"+{kb}% weapon damage for every kill he gets, up to {fx['killMax']} kills (+{kb * fx['killMax']}%). He loses one kill every {fx['killDecay']:g} seconds.")
+    if any(fx["lastLaugh"].values()):
+        add(f"Last Laugh ({on(fx['lastLaugh'])} only)", "Drops a grenade when he goes down, the same as the player perk card.")
+    add("Crackler blasts", f"His Crackler Grenade and the Cauldron's shells both leave you with -{fx['accuracyLoss']}% accuracy and "
+        f"-{fx['drLoss']} Damage Resistance for {fx['debuffSeconds']} seconds, plus {each(burn)} fire damage (Lethal / Marked) for "
+        f"{fx['burnSeconds']} seconds. A gas mask, or anything else that stops airborne disease, blocks the burn.")
+    add("Weapon swaps", f"Changes between the Foxfire and the Cauldron every {fx['weaponSwap'][0]} to {fx['weaponSwap'][1]} seconds.")
+    g = game.glob.get
+    chance = lambda k, d: f"{g(k):g}% chance to appear" if g(k) is not None else d
+    rows = [["Lethal runs", chance("HIDEDrifterChanceHardGlobal", "Can appear")],
+            ["Marked runs", chance("HIDEDrifterChanceMarkedGlobal", "Always appears")],
+            ["Basic and Challenging runs", "Never appears"],
+            ["Warning before he arrives", f"{fx['introSeconds']} seconds"]]
+    if fx.get("fightSeconds"):
+        rows.append(["Time to beat him", f"{fx['fightSeconds'] // 60} minutes, then he leaves"])
+    if fx["immune"]:
+        rows.append(["Immune to", " and ".join(fx["immune"]).capitalize() + " damage, whatever the resistance table says"])
+    if fx["noStagger"]:
+        rows.append(["Stagger", "Normal hits can't stagger him"])
+    rows.append(["Crippling limbs", "The files hold a perk that stops it, but it is switched off, so his arms and legs should cripple like anyone else's"])
+    if nomad:
+        rows.append(["Hitting the NOMAD System in V.A.T.S.", f"Hard: its hit value is {nomad['vats']:g}, against {nomad['torsoVats']:g} for his torso"])
+    _hide_enemy_types(game, bosses + npcs)
+    health = {"intro": INTRO["drifter"]["health"], "ranges": True, "levels": [f"{b['difficulty']} (Lv {b['levelMax']})" for b in bosses],
+              "rows": [{"label": "The Drifter", "values": [[b["hpMin"], b["hpMax"]] for b in bosses]}]}
+    if nomad:
+        health["rows"].append({"label": "NOMAD System (breaks at)",
+                               "values": [[round(b["hpMin"] * nomad["pct"] / 100), round(b["hpMax"] * nomad["pct"] / 100)] for b in bosses]})
+    dmg = [{"boss": b["name"], "weapon": w["name"], "levelMin": b["levelMin"], "levelMax": b["levelMax"],
+            "damageMin": w["damageMin"], "damageMax": w["damageMax"]} for b in bosses for w in b["weapons"]]
     return {
         "page": "drifter",
-        "labels": {"mutations": "Boss Abilities", "mutationCol": "Ability"},
+        "labels": {"mutations": "Boss Abilities", "mutationCol": "Ability", "weaponCol": "Weapon", "npcs": "Outside Hideouts"},
         "intro": INTRO["drifter"],
-        "bosses": [b],
+        "bosses": bosses,
         "mutations": {"intro": INTRO["drifter"]["mutations"], "list": abilities},
         "mechanics": {"intro": INTRO["drifter"]["mechanics"], "rows": rows,
-                      "resist": [{"name": b["name"], **(b.get("resist") or {})}]},
-        "health": build_health_section(game, [b], 10, INTRO["drifter"]["health"]),
-        "damage": build_damage_section([b], INTRO["drifter"]["damage"]),
+                      "resist": [{"name": b["name"], **(b.get("resist") or {})} for b in bosses]},
+        "health": health,
+        "damage": {"intro": INTRO["drifter"]["damage"], "rows": dmg},
         "support": {"intro": INTRO["drifter"]["support"], "rows": []},
         "npcs": {"intro": INTRO["drifter"]["npcs"], "rows": npcs},
+        "fight": fx,
     }
 
 

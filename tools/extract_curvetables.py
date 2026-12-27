@@ -39,6 +39,10 @@ USAGE
         --json-root ../dfbnb-data/data/curvetables/json \
         --json-root ../fo76-tools/misc/curvetables/json
 
+    # PTS: save only the curves that differ from live, in data/curvetables/pts_json.
+    # build_curv_points_tsv.py puts them on top of the live ones for PTS exports.
+    python tools/extract_curvetables.py --pts --ba2 "<Playtest>/Data/SeventySix - Startup.ba2"
+
     # See what would change without writing anything:
     python tools/extract_curvetables.py --dry-run
 
@@ -46,6 +50,7 @@ No external dependencies -- standard library only (PowerShell not required).
 """
 
 import argparse
+import json
 import os
 import struct
 import sys
@@ -129,6 +134,54 @@ def read_member(ba2_path, offset, packed, unpacked):
     return data
 
 
+PTS_ROOT = "data/curvetables/pts_json"
+
+
+def pts_overlay(repo_root, ba2_path, dry_run):
+    """Curves the PTS adds or changes, compared with the live tree in this repo."""
+    live_root, out = repo_root / DEFAULT_JSON_ROOTS[0], repo_root / PTS_ROOT
+    if not live_root.is_dir():
+        sys.exit(f"ERROR: live curve folder not found: {live_root}")
+    live = {p.relative_to(live_root).as_posix().lower(): p for p in live_root.rglob("*.json")}
+
+    def points(data):
+        try:
+            return json.loads(data.decode("utf-8-sig"))
+        except ValueError:
+            return data
+
+    added, changed = {}, {}
+    members = [m for m in read_ba2_index(ba2_path) if m[0].lower().startswith(ARCHIVE_PREFIX) and m[0].lower().endswith(".json")]
+    if not members:
+        sys.exit(f"ERROR: no '{ARCHIVE_PREFIX}*' entries in {ba2_path.name}.")
+    for name, off, packed, unpacked in members:
+        rel = name[len(ARCHIVE_PREFIX):].lower()
+        data = read_member(ba2_path, off, packed, unpacked)
+        if rel not in live:
+            added[rel] = data
+        elif points(live[rel].read_bytes()) != points(data):
+            changed[rel] = data
+    fresh = {**added, **changed}
+    stale = [p for p in out.rglob("*.json") if p.relative_to(out).as_posix().lower() not in fresh] if out.exists() else []
+    print(f"Archive : {ba2_path}\nPTS     : {len(members)} curves, {len(added)} new, {len(changed)} changed from live, {len(stale)} old ones no longer different")
+    for rel in sorted(fresh):
+        print(f"  {'new    ' if rel in added else 'changed'} {rel}")
+    if not dry_run:
+        for rel, data in fresh.items():
+            (out / rel).parent.mkdir(parents=True, exist_ok=True)
+            (out / rel).write_bytes(data)
+        for p in stale:
+            try:
+                p.unlink()
+            except OSError:   # deleting can be switched off: give it the live numbers instead, so it changes nothing
+                src = live.get(p.relative_to(out).as_posix().lower())
+                if src:
+                    p.write_bytes(src.read_bytes())
+                else:
+                    print(f"  WARN delete this by hand, it is no longer on the PTS: {p}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Refresh curve-table JSONs from Startup.ba2")
     ap.add_argument("--ba2", default=None, help="Path to SeventySix - Startup.ba2")
@@ -142,9 +195,15 @@ def main(argv=None):
                     help="Overwrite/add only; leave other existing json files in place.")
     ap.add_argument("--dry-run", action="store_true",
                     help="Report what would change; write nothing.")
+    ap.add_argument("--pts", action="store_true",
+                    help="Save only the curves the PTS adds or changes, in data/curvetables/pts_json. Needs --ba2.")
     args = ap.parse_args(argv)
 
     repo_root = Path(__file__).resolve().parents[1]
+    if args.pts:
+        if not args.ba2:
+            sys.exit("ERROR: --pts needs --ba2 with the Playtest Startup.ba2.")
+        return pts_overlay(repo_root, find_ba2(args.ba2), args.dry_run)
     ba2_path = find_ba2(args.ba2)
 
     roots = args.json_root or DEFAULT_JSON_ROOTS

@@ -379,7 +379,12 @@ def main():
     for x in spel_fx("P62_Legendary_Armor_CrusadersSPECIALSpell"):
         if x["mgef"] == "AbPerkFortifyStrength":
             m = re.search(r">= ([0-9.]+)", x["cond"]); crus = {"v": x["v"], "pieces": int(float(m.group(1))) if m else 5}
+    # every power armour frame gives Strength: ENCH EnchPowerArmor_Abilities -> PowerArmorStrengthEffect (Kat 27 Dec 2026)
+    cells = [(v or "").strip() for v in ench.get("EnchPowerArmor_Abilities", {}).values() if isinstance(v, str) or v is None]
+    pa_str = fnum(cells[cells.index("PowerArmorStrengthEffect") + 1]) if "PowerArmorStrengthEffect" in cells else None
+    if not pa_str: warn("ENCH EnchPowerArmor_Abilities PowerArmorStrengthEffect missing")
     strength = {
+        "paStrength": pa_str,
         "meleePer": r2((gm.get("fAVDMeleeDamageMult") or 0) * 100), "unarmedPer": r2((gm.get("fDamageStrengthMult") or 0) * 100),
         "legendaryPerk": lgn,
         "armourLegendary": omod_av("mod_Legendary_Armor2_StatStrength", "Actor Values", "Strength"),

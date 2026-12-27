@@ -1063,8 +1063,8 @@ def _drop_instance_twins(seen, cache, geo):
     """One place, one count — see spawns_engine.instances. Per page, a placement
     inside an instanced "Dungeon" copy of an interior only counts beyond the main
     cell's placements of the same object."""
-    from spawns_engine.instances import twin_map, duplicate_instances
-    twins = twin_map(getattr(geo, "spaces", {}))
+    from spawns_engine.instances import twin_map, duplicate_instances, space_names
+    twins = twin_map(space_names(geo))
     if not twins:
         return seen
     for slug, pts in seen.items():

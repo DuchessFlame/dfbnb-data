@@ -1,31 +1,31 @@
 {
- "generated": "2026-12-27T06:11:38+00:00",
+ "generated": "2026-12-27T09:16:45+00:00",
  "channel": "pts",
  "isPts": true,
  "sources": {
-  "BPTD": "tsv/BPTD_Export_December_2026.tsv",
-  "CURV_POINTS": "tsv/CURV_Export_December_2026_POINTS.tsv",
-  "ENCH": "tsv/ENCH_Export_December_2026.tsv",
-  "FLST_Entries": "tsv/FLST_Export_December_2026_Entries.tsv",
-  "GLOB": "tsv/GLOB_Export_December_2026.tsv",
-  "KYWD": "tsv/KYWD_Export_December_2026.tsv",
-  "LVLI_Entries": "tsv/LVLI_Export_December_2026_LVLI_Entries.tsv",
-  "MGEF": "tsv/MGEF_Export_December_2026.tsv",
-  "NPC": "tsv/NPC_Export_December_2026.tsv",
-  "NPCSP_Abilities": "tsv/NPCSP_Export_December_2026_Abilities.tsv",
-  "NPCSP_Messages": "tsv/NPCSP_Export_December_2026_Messages.tsv",
-  "NPCSP_Objects": "tsv/NPCSP_Export_December_2026_Objects.tsv",
-  "NPCSP_PerkEntries": "tsv/NPCSP_Export_December_2026_PerkEntries.tsv",
-  "NPCSP_Perks": "tsv/NPCSP_Export_December_2026_Perks.tsv",
-  "NPCSP_ScriptDefaults": "tsv/NPCSP_Export_December_2026_ScriptDefaults.tsv",
-  "NPCSP_ScriptProps": "tsv/NPCSP_Export_December_2026_ScriptProps.tsv",
-  "NPCSP_Spells": "tsv/NPCSP_Export_December_2026_Spells.tsv",
-  "NPCSP_Weapons": "tsv/NPCSP_Export_December_2026_Weapons.tsv",
-  "NPC_PRPS": "tsv/NPC_Export_December_2026_PRPS.tsv",
-  "NPC_Refs": "tsv/NPC_Export_December_2026_Refs.tsv",
-  "SPEL_HEADER": "tsv/SPEL_Export_December_2026_HEADER.tsv",
-  "WEAP_DNAM": "tsv/WEAP_Export_December_2026_DNAM.tsv",
-  "head_hunt_bosses": "dist/bounty-hunting/head_hunt_bosses.json"
+  "BPTD": "tsv/pts/BPTD_Export_PTS_2026-12-18_0534.tsv",
+  "CURV_POINTS": "tsv/pts/CURV_Export_PTS_2026-11-14_0949_POINTS.tsv",
+  "ENCH": "tsv/pts/ENCH_Export_PTS_2026-12-18_0540.tsv",
+  "FLST_Entries": "tsv/pts/FLST_Export_PTS_2026-12-18_0540_Entries.tsv",
+  "GLOB": "tsv/pts/GLOB_Export_PTS_2026-12-18_0534.tsv",
+  "KYWD": "tsv/pts/KYWD_Export_PTS_2026-12-18_0534.tsv",
+  "LVLI_Entries": "tsv/pts/LVLI_Export_PTS_2026-12-18_0537_LVLI_Entries.tsv",
+  "MGEF": "tsv/pts/MGEF_Export_PTS_2026-12-18_0541.tsv",
+  "NPC": "tsv/pts/NPC_Export_PTS_2026-12-18_0535.tsv",
+  "NPCSP_Abilities": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Abilities.tsv",
+  "NPCSP_Messages": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Messages.tsv",
+  "NPCSP_Objects": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Objects.tsv",
+  "NPCSP_PerkEntries": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_PerkEntries.tsv",
+  "NPCSP_Perks": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Perks.tsv",
+  "NPCSP_ScriptDefaults": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_ScriptDefaults.tsv",
+  "NPCSP_ScriptProps": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_ScriptProps.tsv",
+  "NPCSP_Spells": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Spells.tsv",
+  "NPCSP_Weapons": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Weapons.tsv",
+  "NPC_PRPS": "tsv/pts/NPC_Export_PTS_2026-12-18_0535_PRPS.tsv",
+  "NPC_Refs": "tsv/pts/NPC_Export_PTS_2026-12-18_0535_Refs.tsv",
+  "SPEL_HEADER": "tsv/pts/SPEL_Export_PTS_2026-12-18_0534_HEADER.tsv",
+  "WEAP_DNAM": "tsv/pts/WEAP_Export_PTS_2026-12-18_0542_DNAM.tsv",
+  "head_hunt_bosses": "dist/pts/bounty-hunting/head_hunt_bosses.json"
  },
  "page": "daily_ops",
  "intro": {
@@ -118,8 +118,49 @@
      "damageCurve": ""
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 2453,
+     "hpMax": 6463,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 0.9,
+     "hpMin": 9200,
+     "hpMax": 24236,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 30.0,
+     "mult": 1.0,
+     "hpMin": 3680,
+     "hpMax": 9694,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 4293,
+     "hpMax": 11310,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "SuperMutantBodyPartData"
   },
   {
@@ -158,8 +199,49 @@
      "damageCurve": ""
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 13640,
+     "hpMax": 34969,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 0.9,
+     "hpMin": 51149,
+     "hpMax": 131135,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 30.0,
+     "mult": 1.0,
+     "hpMin": 20460,
+     "hpMax": 52454,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 23870,
+     "hpMax": 61196,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "SuperMutantBodyPartData"
   },
   {
@@ -198,8 +280,49 @@
      "damageCurve": "CT_Weapon_HuntingRifle_BaseDMG"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 13640,
+     "hpMax": 34969,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 0.9,
+     "hpMin": 51149,
+     "hpMax": 131135,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 30.0,
+     "mult": 1.0,
+     "hpMin": 20460,
+     "hpMax": 52454,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 23870,
+     "hpMax": 61196,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "SuperMutantBodyPartData"
   },
   {
@@ -238,8 +361,49 @@
      "damageCurve": "CT_Weapon_MiniGunDMG_BaseDMG"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 13640,
+     "hpMax": 34969,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 0.9,
+     "hpMin": 51149,
+     "hpMax": 131135,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 30.0,
+     "mult": 1.0,
+     "hpMin": 20460,
+     "hpMax": 52454,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 23870,
+     "hpMax": 61196,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "SuperMutantBodyPartData"
   },
   {
@@ -278,8 +442,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier31"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1042,
+     "hpMax": 2790,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 3908,
+     "hpMax": 10463,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1302,
+     "hpMax": 3488,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1824,
+     "hpMax": 4883,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -318,8 +525,51 @@
      "damageCurve": "CT_Weapon_CultistBladeDMG"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 13640,
+     "hpMax": 34969,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 51149,
+     "hpMax": 131135,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 17050,
+     "hpMax": 43712,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 23870,
+     "hpMax": 61196,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -358,8 +608,51 @@
      "damageCurve": "CT_Weapon_CombatShotgun_BaseDMG"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 13640,
+     "hpMax": 34969,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 51149,
+     "hpMax": 131135,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 17050,
+     "hpMax": 43712,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 23870,
+     "hpMax": 61196,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -398,8 +691,51 @@
      "damageCurve": "CT_Weapon_DLC04_RevolverDMG"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 13640,
+     "hpMax": 34969,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 51149,
+     "hpMax": 131135,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 17050,
+     "hpMax": 43712,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 23870,
+     "hpMax": 61196,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -449,7 +785,60 @@
     }
    ],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 1467,
+     "hpMax": 3903,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 5870,
+     "hpMax": 15611,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 2568,
+     "hpMax": 6830,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 2935,
+     "hpMax": 7806,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 734,
+     "hpMax": 1951,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -478,7 +867,60 @@
    "records": 1,
    "weapons": [],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 624,
+     "hpMax": 1689,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 2496,
+     "hpMax": 6755,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1092,
+     "hpMax": 2955,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 1248,
+     "hpMax": 3378,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 312,
+     "hpMax": 844,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -507,7 +949,60 @@
    "records": 1,
    "weapons": [],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 624,
+     "hpMax": 1689,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 2496,
+     "hpMax": 6755,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1092,
+     "hpMax": 2955,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 1248,
+     "hpMax": 3378,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 312,
+     "hpMax": 844,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -536,7 +1031,60 @@
    "records": 1,
    "weapons": [],
    "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 0.5,
+     "hpMin": 624,
+     "hpMax": 1689,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.85,
+     "hpMin": 2496,
+     "hpMax": 6755,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1092,
+     "hpMax": 2955,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 40.0,
+     "mult": 1.0,
+     "hpMin": 1248,
+     "hpMax": 3378,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "Combat Inhibitor",
+     "pct": 10.0,
+     "mult": 0.25,
+     "hpMin": 312,
+     "hpMax": 844,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "AssaultronBodyPartData"
   },
   {
@@ -575,8 +1123,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier20"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1236,
+     "hpMax": 3300,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 4636,
+     "hpMax": 12374,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1546,
+     "hpMax": 4124,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 2164,
+     "hpMax": 5774,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "ScorchedBodyPartData"
   },
   {
@@ -615,8 +1206,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier30"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 25.0,
+     "mult": 1.5,
+     "hpMin": 3066,
+     "hpMax": 8078,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 9200,
+     "hpMax": 24236,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 3066,
+     "hpMax": 8078,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 4293,
+     "hpMax": 11310,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "MoleMinerBodyPartData"
   },
   {
@@ -655,8 +1289,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier38"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1236,
+     "hpMax": 3300,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 4636,
+     "hpMax": 12374,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1546,
+     "hpMax": 4124,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 2164,
+     "hpMax": 5774,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -695,8 +1372,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier30"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 1042,
+     "hpMax": 2790,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 3908,
+     "hpMax": 10463,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 1302,
+     "hpMax": 3488,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1824,
+     "hpMax": 4883,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -724,8 +1444,39 @@
    "variant": false,
    "records": 1,
    "weapons": [],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 35.0,
+     "mult": 1.25,
+     "hpMin": 1824,
+     "hpMax": 4883,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 0.9,
+     "hpMin": 4168,
+     "hpMax": 11161,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 1824,
+     "hpMax": 4883,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "FlatwoodsMonsterBodyPartData"
   },
   {
@@ -764,8 +1515,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier25"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.5,
+     "hpMin": 116,
+     "hpMax": 2360,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 436,
+     "hpMax": 8849,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 25.0,
+     "mult": 1.0,
+     "hpMin": 146,
+     "hpMax": 2950,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 204,
+     "hpMax": 4130,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HumanBodyPartData"
   },
   {
@@ -804,8 +1598,51 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier25"
     }
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.5× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 35.0,
+     "mult": 1.5,
+     "hpMin": 398,
+     "hpMax": 4883,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 75.0,
+     "mult": 1.0,
+     "hpMin": 853,
+     "hpMax": 10463,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 398,
+     "hpMax": 4883,
+     "severable": true,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 35.0,
+     "mult": 1.0,
+     "hpMin": 398,
+     "hpMax": 4883,
+     "severable": true,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "OvergrownBodyPartData"
   }
  ],

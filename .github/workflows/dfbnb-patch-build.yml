@@ -1715,6 +1715,11 @@ jobs:
       - name: Build Crippling guide JSON
         run: python src/build_crippling_json.py
 
+      # --- PAIN TRAIN BUILD (Kat 27 Dec 2026) -> builds/pain_train.json ---
+      # Reads the melee, food buff and AP / HP calculators, builds_data.json and the Legendary Mod Index built above.
+      - name: Build Pain Train build JSON
+        run: python src/build_pain_train_json.py
+
       - name: Sanity check dist outputs
         run: |
           ls -la dist || true

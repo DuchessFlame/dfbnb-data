@@ -1,11 +1,17 @@
 {
- "generated": "2026-12-27T06:11:38+00:00",
+ "generated": "2026-12-27T09:16:46+00:00",
  "channel": "pts",
  "isPts": true,
  "sources": {
   "BOOK": "tsv/pts/BOOK_Export_PTS_2026-12-18_0534.tsv",
   "BPTD": "tsv/pts/BPTD_Export_PTS_2026-12-18_0534.tsv",
   "CURV_POINTS": "tsv/pts/CURV_Export_PTS_2026-11-14_0949_POINTS.tsv",
+  "Drifter BPTD.tsv": "tsv/pts/BPTD_Export_PTS_2026-12-18_0534.tsv",
+  "Drifter NPCSP_Perks.tsv": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_Perks.tsv",
+  "Drifter NPCSP_ScriptDefaults.tsv": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_ScriptDefaults.tsv",
+  "Drifter NPCSP_ScriptProps.tsv": "tsv/pts/NPCSP_Export_PTS_2026-12-18_0535_ScriptProps.tsv",
+  "Drifter PERK.tsv": "tsv/pts/PERK_Export_PTS_2026-12-18_0542.tsv",
+  "Drifter SPEL_EFFECTS.tsv": "tsv/pts/SPEL_Export_PTS_2026-12-18_0534_EFFECTS.tsv",
   "ENCH": "tsv/pts/ENCH_Export_PTS_2026-12-18_0540.tsv",
   "FLST_Entries": "tsv/pts/FLST_Export_PTS_2026-12-18_0540_Entries.tsv",
   "GLOB": "tsv/pts/GLOB_Export_PTS_2026-12-18_0534.tsv",
@@ -32,53 +38,70 @@
  "page": "drifter",
  "labels": {
   "mutations": "Boss Abilities",
-  "mutationCol": "Ability"
+  "mutationCol": "Ability",
+  "weaponCol": "Weapon",
+  "npcs": "Outside Hideouts"
  },
  "intro": {
   "title": "Hideouts - Drifter Boss Stats",
-  "blurb": "The Drifter is the roaming boss of Hideouts: he can turn up on Lethal runs and always appears on Marked runs. This page lists his health, resistances and weapons, the abilities he fights with, and his other spawn variants. All numbers update with every patch.",
-  "profiles": "The Drifter's own record. He spawns at the level range shown, with the weapons below.",
-  "mutations": "The Drifter carries his own abilities instead of a mutation. The words describing his abilities are ours.",
-  "mechanics": "How and where The Drifter appears.",
-  "health": "Health is read from the curve table assigned to The Drifter, across the levels he spawns between.",
-  "damage": "Damage per hit from his hardest-hitting weapon, at the bottom and top of his level range.",
+  "blurb": "The Drifter is the roaming boss of Hideouts: he can turn up on Lethal runs and always appears on Marked runs. He is not the same fight on both. This page lists the health, resistances, weapons and abilities of each version. All numbers update with every patch.",
+  "profiles": "He has two versions. The lead you use decides which one you get.",
+  "mutations": "The Drifter carries his own abilities instead of a mutation. The numbers come from the game files; the wording is ours.",
+  "mechanics": "When he appears, how long you get, and what does not work on him.",
+  "health": "The full health of each version, and how much of it the NOMAD System can take before it breaks.",
+  "damage": "Damage per hit before your armour. Cauldron and Crackler Grenade numbers are the explosion. Marked damage goes up from here with the second phase and his kill streak.",
   "support": "The Drifter fights alone — no support creatures are attached to him.",
-  "npcs": "Other Drifter versions: the levelled ones that Hideouts actually spawn."
+  "npcs": "The game files also hold a random encounter version. He stands and watches you, then vanishes when a player gets too close. He is not a boss fight and does not use the Hideout versions' health."
  },
  "bosses": [
   {
-   "edid": "HIDE_EncDrifter_Template",
-   "formId": "0080225F",
-   "name": "The Drifter",
+   "edid": "HIDE_LvlDrifter_Combatant_Hard",
+   "formId": "0097BDF4",
+   "name": "The Drifter (Lethal)",
    "race": "HIDE_Drifter",
    "levelMin": 150,
    "levelMax": 150,
-   "hpMin": 155006,
-   "hpMax": 155006,
-   "healthCurve": "CT_Creatures_Health_Universal_Tier46",
+   "hpMin": 581089,
+   "hpMax": 581089,
+   "healthCurve": "CT_Creatures_Health_Universal_Tier54",
    "statsFrom": "",
    "resist": {
-    "DR": 354,
+    "DR": 383,
     "ER": 259,
     "Fire": 98,
     "Cryo": 98,
     "Poison": 98,
     "Rad": 178
    },
-   "speedMult": 100.0,
+   "speedMult": 120.0,
    "epicRank": 4.0,
    "faction": "Drifter",
    "role": "Roaming boss",
+   "imageSlug": "the-drifter",
+   "loadout": "Lethal",
+   "difficulty": "Lethal",
    "weapons": [
     {
-     "edid": "HIDE_crDrifter10mmSMG",
-     "name": "Foxfire",
-     "ammo": "10mm Round",
-     "range": 1250,
+     "edid": "HIDE_crDrifterGrenade_Crackler",
+     "name": "Crackler Grenade",
+     "ammo": "",
+     "range": 2500,
+     "type": "Grenade",
+     "damageMin": 733,
+     "damageMax": 733,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier45",
+     "directHit": null
+    },
+    {
+     "edid": "HIDE_crDrifterM79",
+     "name": "Cauldron",
+     "ammo": "40mm Grenade Round",
+     "range": 3437,
      "type": "Gun",
-     "damageMin": 74,
-     "damageMax": 74,
-     "damageCurve": "CT_Creatures_Damage_Universal_Tier20"
+     "damageMin": 733,
+     "damageMax": 733,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier45",
+     "directHit": 12
     },
     {
      "edid": "HIDE_crDrifterAssaultronBlade",
@@ -91,14 +114,116 @@
      "damageCurve": "CT_Creatures_Damage_Universal_Tier40"
     },
     {
+     "edid": "HIDE_crDrifter10mmSMG",
+     "name": "Foxfire",
+     "ammo": "10mm Round",
+     "range": 1250,
+     "type": "Gun",
+     "damageMin": 74,
+     "damageMax": 74,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier20"
+    }
+   ],
+   "note": "One phase only: the second phase and the kill streak are both off for this version.",
+   "enemyType": "Human",
+   "effectsWeapon": [],
+   "effectsArmour": [
+    "Assassin's"
+   ],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 116218,
+     "hpMax": 116218,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 1.0,
+     "hpMin": 464871,
+     "hpMax": 464871,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 100.0,
+     "mult": 1.0,
+     "hpMin": 581089,
+     "hpMax": 581089,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 100.0,
+     "mult": 1.0,
+     "hpMin": 581089,
+     "hpMax": 581089,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "NOMAD System",
+     "pct": 15.0,
+     "mult": 1.0,
+     "hpMin": 87163,
+     "hpMax": 87163,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
+   "bodyPartData": "HIDE_Drifter_BodyPartData"
+  },
+  {
+   "edid": "HIDE_LvlDrifter_Combatant_Marked",
+   "formId": "008CE231",
+   "name": "The Drifter (Marked)",
+   "race": "HIDE_Drifter",
+   "levelMin": 190,
+   "levelMax": 190,
+   "hpMin": 732335,
+   "hpMax": 732335,
+   "healthCurve": "CT_Creatures_Health_Universal_Tier53",
+   "statsFrom": "",
+   "resist": {
+    "DR": 476,
+    "ER": 476,
+    "Fire": 137,
+    "Cryo": 137,
+    "Poison": 137,
+    "Rad": 1579
+   },
+   "speedMult": 100.0,
+   "epicRank": 4.0,
+   "faction": "Drifter",
+   "role": "Roaming boss",
+   "imageSlug": "the-drifter",
+   "loadout": "Marked",
+   "difficulty": "Marked",
+   "weapons": [
+    {
      "edid": "HIDE_crDrifterGrenade_Crackler",
      "name": "Crackler Grenade",
      "ammo": "",
      "range": 2500,
      "type": "Grenade",
-     "damageMin": null,
-     "damageMax": null,
-     "damageCurve": ""
+     "damageMin": 1092,
+     "damageMax": 1092,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier45",
+     "directHit": null
     },
     {
      "edid": "HIDE_crDrifterM79",
@@ -106,67 +231,146 @@
      "ammo": "40mm Grenade Round",
      "range": 3437,
      "type": "Gun",
-     "damageMin": 12,
-     "damageMax": 12,
-     "damageCurve": "CT_Creatures_Damage_Universal_Tier01"
+     "damageMin": 1092,
+     "damageMax": 1092,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier45",
+     "directHit": 21
+    },
+    {
+     "edid": "HIDE_crDrifterAssaultronBlade",
+     "name": "Trencher",
+     "ammo": "",
+     "range": 256,
+     "type": "OneHandSword",
+     "damageMin": 697,
+     "damageMax": 697,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier40"
+    },
+    {
+     "edid": "HIDE_crDrifter10mmSMG",
+     "name": "Foxfire",
+     "ammo": "10mm Round",
+     "range": 1250,
+     "type": "Gun",
+     "damageMin": 122,
+     "damageMax": 122,
+     "damageCurve": "CT_Creatures_Damage_Universal_Tier20"
     }
    ],
+   "note": "Two phases and the kill streak are both on for this version.",
    "enemyType": "Human",
    "effectsWeapon": [],
    "effectsArmour": [
     "Assassin's"
    ],
-   "weakSpot": "None — no body part takes bonus damage",
-   "limbs": [],
+   "weakSpot": "Head — takes 1.25× damage",
+   "limbs": [
+    {
+     "name": "Head",
+     "pct": 20.0,
+     "mult": 1.25,
+     "hpMin": 146467,
+     "hpMax": 146467,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": true
+    },
+    {
+     "name": "Torso",
+     "pct": 80.0,
+     "mult": 1.0,
+     "hpMin": 585868,
+     "hpMax": 585868,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Arms (each)",
+     "pct": 100.0,
+     "mult": 1.0,
+     "hpMin": 732335,
+     "hpMax": 732335,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    },
+    {
+     "name": "Legs (each)",
+     "pct": 100.0,
+     "mult": 1.0,
+     "hpMin": 732335,
+     "hpMax": 732335,
+     "severable": false,
+     "alsoHitVia": [
+      "Feet"
+     ],
+     "weakSpot": false
+    },
+    {
+     "name": "NOMAD System",
+     "pct": 15.0,
+     "mult": 1.0,
+     "hpMin": 109850,
+     "hpMax": 109850,
+     "severable": false,
+     "alsoHitVia": [],
+     "weakSpot": false
+    }
+   ],
    "bodyPartData": "HIDE_Drifter_BodyPartData"
   }
  ],
  "mutations": {
-  "intro": "The Drifter carries his own abilities instead of a mutation. The words describing his abilities are ours.",
+  "intro": "The Drifter carries his own abilities instead of a mutation. The numbers come from the game files; the wording is ours.",
   "list": [
    {
     "edid": "",
-    "name": "Absorbing",
-    "summary": "Switches on an absorbing effect against one damage type at a time: Ballistic, Energy, Fire or Melee. Change damage type while it is up.",
-    "detail": ""
-   },
-   {
-    "edid": "",
-    "name": "Air tank weak point",
-    "summary": "The air tank on his back is a weak spot. Blowing it up staggers him and can frenzy whoever the blast hits.",
-    "detail": ""
-   },
-   {
-    "edid": "",
-    "name": "Chameleon",
-    "summary": "Can turn invisible.",
-    "detail": ""
-   },
-   {
-    "edid": "",
-    "name": "Enraged",
-    "summary": "Goes into an enraged state.",
+    "name": "NOMAD System",
+    "summary": "The tank on his back, and the name you see when you aim at it. It breaks after damage worth 15% of his health. Breaking it sets off a blast that is set to stagger him.",
     "detail": ""
    },
    {
     "edid": "",
     "name": "Teleport",
-    "summary": "Teleports around the arena; how often depends on which of his six combat styles is active.",
+    "summary": "Vanishes in a flash and comes back somewhere else during the fight.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Second phase: Omega Protocol (Marked only)",
+    "summary": "When you put him down the first time he gets back up, sets off a 500-damage energy blast and gains +25% damage, +25% move speed, +25% melee speed and +25% reload speed.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Kill streak (Marked only)",
+    "summary": "+30% weapon damage for every kill he gets, up to 10 kills (+300%). He loses one kill every 30 seconds.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Last Laugh (Marked only)",
+    "summary": "Drops a grenade when he goes down, the same as the player perk card.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Crackler blasts",
+    "summary": "His Crackler Grenade and the Cauldron's shells both leave you with -50% accuracy and -400 Damage Resistance for 15 seconds, plus 74 / 122 fire damage (Lethal / Marked) for 10 seconds. A gas mask, or anything else that stops airborne disease, blocks the burn.",
+    "detail": ""
+   },
+   {
+    "edid": "",
+    "name": "Weapon swaps",
+    "summary": "Changes between the Foxfire and the Cauldron every 25 to 40 seconds.",
     "detail": ""
    }
   ]
  },
  "mechanics": {
-  "intro": "How and where The Drifter appears.",
+  "intro": "When he appears, how long you get, and what does not work on him.",
   "rows": [
-   [
-    "Level range",
-    "150 – 150"
-   ],
-   [
-    "Where",
-    "Inside Hideouts — each Hideout has its own Drifter spawn points"
-   ],
    [
     "Lethal runs",
     "30% chance to appear"
@@ -176,58 +380,157 @@
     "100% chance to appear"
    ],
    [
+    "Basic and Challenging runs",
+    "Never appears"
+   ],
+   [
+    "Warning before he arrives",
+    "30 seconds"
+   ],
+   [
+    "Time to beat him",
+    "5 minutes, then he leaves"
+   ],
+   [
+    "Immune to",
+    "Poison and radiation damage, whatever the resistance table says"
+   ],
+   [
     "Stagger",
-    "Cannot be staggered by normal hits; blowing his air tank staggers him"
+    "Normal hits can't stagger him"
    ],
    [
-    "Crippled limbs",
-    "His limbs cannot be crippled"
+    "Crippling limbs",
+    "The files hold a perk that stops it, but it is switched off, so his arms and legs should cripple like anyone else's"
    ],
    [
-    "Epic rank",
-    "4"
+    "Hitting the NOMAD System in V.A.T.S.",
+    "Hard: its hit value is 5, against 60 for his torso"
    ]
   ],
   "resist": [
    {
-    "name": "The Drifter",
-    "DR": 354,
+    "name": "The Drifter (Lethal)",
+    "DR": 383,
     "ER": 259,
     "Fire": 98,
     "Cryo": 98,
     "Poison": 98,
     "Rad": 178
+   },
+   {
+    "name": "The Drifter (Marked)",
+    "DR": 476,
+    "ER": 476,
+    "Fire": 137,
+    "Cryo": 137,
+    "Poison": 137,
+    "Rad": 1579
    }
   ]
  },
  "health": {
-  "intro": "Health is read from the curve table assigned to The Drifter, across the levels he spawns between.",
+  "intro": "The full health of each version, and how much of it the NOMAD System can take before it breaks.",
+  "ranges": true,
   "levels": [
-   150
+   "Lethal (Lv 150)",
+   "Marked (Lv 190)"
   ],
   "rows": [
    {
     "label": "The Drifter",
-    "bosses": [
-     "The Drifter"
-    ],
-    "curve": "CT_Creatures_Health_Universal_Tier46",
     "values": [
-     155006
+     [
+      581089,
+      581089
+     ],
+     [
+      732335,
+      732335
+     ]
+    ]
+   },
+   {
+    "label": "NOMAD System (breaks at)",
+    "values": [
+     [
+      87163,
+      87163
+     ],
+     [
+      109850,
+      109850
+     ]
     ]
    }
   ]
  },
  "damage": {
-  "intro": "Damage per hit from his hardest-hitting weapon, at the bottom and top of his level range.",
+  "intro": "Damage per hit before your armour. Cauldron and Crackler Grenade numbers are the explosion. Marked damage goes up from here with the second phase and his kill streak.",
   "rows": [
    {
-    "boss": "The Drifter",
+    "boss": "The Drifter (Lethal)",
+    "weapon": "Crackler Grenade",
+    "levelMin": 150,
+    "levelMax": 150,
+    "damageMin": 733,
+    "damageMax": 733
+   },
+   {
+    "boss": "The Drifter (Lethal)",
+    "weapon": "Cauldron",
+    "levelMin": 150,
+    "levelMax": 150,
+    "damageMin": 733,
+    "damageMax": 733
+   },
+   {
+    "boss": "The Drifter (Lethal)",
     "weapon": "Trencher",
     "levelMin": 150,
     "levelMax": 150,
     "damageMin": 459,
     "damageMax": 459
+   },
+   {
+    "boss": "The Drifter (Lethal)",
+    "weapon": "Foxfire",
+    "levelMin": 150,
+    "levelMax": 150,
+    "damageMin": 74,
+    "damageMax": 74
+   },
+   {
+    "boss": "The Drifter (Marked)",
+    "weapon": "Crackler Grenade",
+    "levelMin": 190,
+    "levelMax": 190,
+    "damageMin": 1092,
+    "damageMax": 1092
+   },
+   {
+    "boss": "The Drifter (Marked)",
+    "weapon": "Cauldron",
+    "levelMin": 190,
+    "levelMax": 190,
+    "damageMin": 1092,
+    "damageMax": 1092
+   },
+   {
+    "boss": "The Drifter (Marked)",
+    "weapon": "Trencher",
+    "levelMin": 190,
+    "levelMax": 190,
+    "damageMin": 697,
+    "damageMax": 697
+   },
+   {
+    "boss": "The Drifter (Marked)",
+    "weapon": "Foxfire",
+    "levelMin": 190,
+    "levelMax": 190,
+    "damageMin": 122,
+    "damageMax": 122
    }
   ]
  },
@@ -236,68 +539,8 @@
   "rows": []
  },
  "npcs": {
-  "intro": "Other Drifter versions: the levelled ones that Hideouts actually spawn.",
+  "intro": "The game files also hold a random encounter version. He stands and watches you, then vanishes when a player gets too close. He is not a boss fight and does not use the Hideout versions' health.",
   "rows": [
-   {
-    "edid": "HIDE_LvlDrifter_Combatant_Hard",
-    "formId": "0097BDF4",
-    "name": "The Drifter",
-    "race": "HIDE_Drifter",
-    "levelMin": 150,
-    "levelMax": 150,
-    "hpMin": 581089,
-    "hpMax": 581089,
-    "healthCurve": "CT_Creatures_Health_Universal_Tier54",
-    "statsFrom": "",
-    "resist": {
-     "DR": 383,
-     "ER": 259,
-     "Fire": 98,
-     "Cryo": 98,
-     "Poison": 98,
-     "Rad": 178
-    },
-    "speedMult": 120.0,
-    "epicRank": 4.0,
-    "faction": "Drifter",
-    "role": "mob",
-    "loadout": "Combatant_Hard",
-    "enemyType": "Human",
-    "effectsWeapon": [],
-    "effectsArmour": [
-     "Assassin's"
-    ]
-   },
-   {
-    "edid": "HIDE_LvlDrifter_Combatant_Marked",
-    "formId": "008CE231",
-    "name": "The Drifter",
-    "race": "HIDE_Drifter",
-    "levelMin": 190,
-    "levelMax": 190,
-    "hpMin": 732335,
-    "hpMax": 732335,
-    "healthCurve": "CT_Creatures_Health_Universal_Tier53",
-    "statsFrom": "",
-    "resist": {
-     "DR": 476,
-     "ER": 476,
-     "Fire": 137,
-     "Cryo": 137,
-     "Poison": 137,
-     "Rad": 1579
-    },
-    "speedMult": 100.0,
-    "epicRank": 4.0,
-    "faction": "Drifter",
-    "role": "mob",
-    "loadout": "Combatant_Marked",
-    "enemyType": "Human",
-    "effectsWeapon": [],
-    "effectsArmour": [
-     "Assassin's"
-    ]
-   },
    {
     "edid": "HIDE_LvlDrifter_Watcher",
     "formId": "008CE232",
@@ -321,7 +564,7 @@
     "epicRank": 4.0,
     "faction": "Drifter",
     "role": "mob",
-    "loadout": "Watcher",
+    "loadout": "Watching you (random encounter)",
     "enemyType": "Human",
     "effectsWeapon": [],
     "effectsArmour": [
@@ -329,5 +572,56 @@
     ]
    }
   ]
+ },
+ "fight": {
+  "killMax": 10,
+  "weaponSwap": [
+   25,
+   40
+  ],
+  "introSeconds": 30,
+  "blastCurve": "CT_Creatures_Damage_Universal_Tier45",
+  "blastWeapons": [
+   "HIDE_crDrifterM79",
+   "HIDE_crDrifterGrenade_Crackler"
+  ],
+  "burnCurve": "CT_Creatures_Damage_Universal_Tier20",
+  "burnSeconds": 10,
+  "drLoss": 400,
+  "accuracyLoss": 50,
+  "debuffSeconds": 15,
+  "phase2": {
+   "Hard": false,
+   "Marked": true
+  },
+  "killStreak": {
+   "Hard": false,
+   "Marked": true
+  },
+  "killDecay": 30.0,
+  "lastLaugh": {
+   "Hard": false,
+   "Marked": true
+  },
+  "immune": [
+   "poison",
+   "radiation"
+  ],
+  "noStagger": true,
+  "killBonus": 30,
+  "enrage": {
+   "move": 25,
+   "melee": 25,
+   "reload": 25,
+   "damage": 25
+  },
+  "enrageBlast": 500,
+  "fightSeconds": 300,
+  "nomad": {
+   "pct": 15.0,
+   "vats": 5.0,
+   "torsoVats": 60.0
+  },
+  "headMult": 1.25
  }
 }

@@ -53,6 +53,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import drifter_fight
 import tsv_source
 import build_cobj_recipes_json as cobj_recipes   # shared FVPA + curve-table reader
 from rng76 import Rng76Data, prettify_lvli_label, parse_randompercent_multiplier
@@ -88,11 +89,72 @@ def ref_parts(s):
 
 
 def item_label(name, edid):
+    if name == "Utility Repair Kit Improved":      # EDID fallback; this is its in-game name
+        return "Improved Repair Kit"
     m = _LEG.search(edid or "")
     if m:   # drop-rate-engine §16: star before "Legendary"
         kind = _KIND.get(m.group(1), re.sub(r"(?<!^)(?=[A-Z])", " ", m.group(1).replace("_", " ")))
         return f"{m.group(2)}★ Legendary {kind}"
     return name or edid
+
+
+# The lists that hand leads out, in reader words: list -> (order, name, how, page).
+# Lock numbers are the game's own: Novice / Advanced / Expert / Master = Level 0 / 1 / 2 / 3
+# (GMST sWorkshopLockEasy..VeryHard + sLockLevelNameEasy..VeryHard). A list that is not
+# here keeps its cleaned EDID and "Loot", and is printed in the build log.
+LEAD_FROM = {
+    "LL_GlobalRewards_DailyQuest": (1, "Daily quests", "Quest reward", "/df/quests/when-will-i-get-this-daily/"),
+    "BountyHunt_GruntHunt_LL_QuestRewards": (2, "Grunt Hunts", "Quest reward", "/df/bounty-hunting/grunt-hunts/"),
+    "RA_LL_Rewards_Activities": (3, "Activities", "Event reward", "/df/activities/"),
+    "LLC_Safe_Prewar_Unlocked": (5, "Safe - unlocked", "Search the container", ""),
+    "LLE_Safe_Prewar_Novice": (6, "Safe - Novice (Level 0)", "Search the container", ""),
+    "LLE_Safe_Prewar_Advanced": (7, "Safe - Advanced (Level 1)", "Search the container", ""),
+    "LLE_Safe_Prewar_Expert": (8, "Safe - Expert (Level 2)", "Search the container", ""),
+    "LLE_Safe_Prewar_Master": (9, "Safe - Master (Level 3)", "Search the container", ""),
+    "Container_Loot_Office_Prewar_ChanceEmpty": (10, "Filing cabinets and desks", "Search the container", ""),
+    "BountyHunt_HeadHunt_LL_QuestRewards": (1, "Head Hunts", "Quest reward", "/df/bounty-hunting/head-hunts/"),
+    "RA_LL_Rewards_PublicEvents": (2, "Public Events", "Event reward", "/df/public-events/"),
+}
+
+
+def lead_chance(E, parent, lead_list):
+    """% chance one roll of `parent` gives the lead in `lead_list`.
+
+    Worked out here, not with appearance_prob (27 Dec 2026): rng76 skips a
+    GetRandomPercent on a single-entry list (Head Hunts) and a list's own ChanceNone
+    (filing cabinets). Its other lead problem, reading the minimum level
+    HIDE_Lead_MinLevel (20) as 20% nothing, was fixed in rng76 the same day. Chance = list gate x entry gate x lead entry gate; the
+    entries of the lead list exclude each other (seasonal / not seasonal), so the best one
+    is the chance."""
+    def gate(entry):
+        g = E.R.extract_grp_chance(E.R._entry_conditions(entry))
+        return 1.0 if g is None else g
+    def list_gate(fid):
+        ref = ((E.d.lvli.list_by_formid.get(fid) or {}).get("LVLG_ChanceNoneGlobal") or "").split(":")[0].strip()
+        return 1.0 - (E.d.globs.value(ref) or 0) / 100.0 if ref else 1.0
+    inner = max((gate(x) for x in E.d.lvli.entries_by_list.get(lead_list, [])), default=0)
+    outer = max((gate(x) for x in E.d.lvli.entries_by_list.get(parent, [])
+                 if ref_parts(x.get("LVLO_Reference"))[0].upper() == lead_list.upper()), default=0)
+    return list_gate(parent) * outer * list_gate(lead_list) * inner * 100
+
+
+def lead_extras(E, leads):
+    """Vendor stock of leads, and what the first Hideout quest pays in leads."""
+    shop, first = [], []
+    for fid, edid in E.d.lvli.edid_by_formid.items():
+        if edid == "Vendor_HIDE_MarshalCantonVendor":
+            for x in E.d.lvli.entries_by_list.get(fid, []):
+                t = ref_parts(x.get("LVLO_Reference"))[0].upper()
+                if t in leads:
+                    shop.append({"lead": leads[t], "vendor": "Marshal Canton", "place": "The Trading Post, Skyline Valley",
+                                 "needs": "Chasing A Lead" if "HIDE_Intro_CantonBreadcrumb" in str(x) else ""})
+    for g in rows("GMRW_Export_*.tsv"):
+        if g.get("EDID") == "HIDE_QuestReward_Intro_CantonBreadcrumb_GMRW":
+            t = ref_parts(g.get("RewardedItem"))[0].upper()
+            if t in leads:
+                q = list(g.values())[list(g.keys()).index("RewardedItem") + 1]   # the amount column follows the item
+                first.append({"lead": leads[t], "qty": int(float(q or 1))})
+    return shop, first
 
 
 def clean_label(edid):
@@ -179,9 +241,33 @@ class Engine:
             items.sort(key=lambda i: (-i["dropRate"], i["name"]))
             names = {i["name"] for i in items}
             label = next(iter(names)) if len(names) == 1 else clean_label(edid)
+            label = {"Chems Rare": "Rare Chems", "Contextual Ammo Type": "Ammo"}.get(label, label)
             out.append({"label": label + (f" (\u00d7{refs[fid]})" if refs[fid] > 1 else ""),
-                        "edid": edid, "rolls": refs[fid], "items": items})
+                        "edid": edid, "rolls": refs[fid], "items": items,
+                        "chance": self.pool_chance(list_fid, fid, sig, items)})
         return out
+
+    def pool_chance(self, list_fid, fid, sig, items):
+        """% chance this reward list gives anything at all (the number on its header)."""
+        if not items:
+            return 0
+        best = max(i["dropRate"] for i in items)
+        if len(items) == 1:
+            return best
+        miss = 1.0
+        for e in self.d.lvli.entries_by_list.get(list_fid, []):
+            if ref_parts(e.get("LVLO_Reference"))[0] != fid:
+                continue
+            gate = self.R.extract_grp_chance(self.R._entry_conditions(e))
+            if gate is None:
+                m = self.d.lvli.math_by_entry.get((list_fid, e.get("EntryIndex")))
+                gate = 1.0
+                if m:
+                    pw, cn = self.R._entry_pick_and_cn(m, e, list_fid)
+                    gate = pw * cn
+            any_ = self.R.appearance_prob(fid, [i["formid"] for i in items]) if sig == "LVLI" else 1.0
+            miss *= 1.0 - min(1.0, gate * any_)
+        return max(best, fmt(1.0 - miss))
 
 
 def glob_val(globs, ref):
@@ -193,29 +279,7 @@ def glob_val(globs, ref):
 # ─────────────────────────────────────────────────────────────────────────────
 # The Drifter — his own pages (Drifter Guide / Drifter All Rewards, Oct 2026)
 # ─────────────────────────────────────────────────────────────────────────────
-# Words only. Every ability below is listed ONLY when its record is in this
-# build's exports (presence is data-driven); the sentence is ours, written from
-# the record names / descriptions. "game" quotes the record's own text.
-DRIFTER_ABILITIES = [
-    ("Absorbing", ("HIDE_AbDrifter_AbsorbingBallisticSpell", "HIDE_AbDrifter_AbsorbingEnergySpell",
-                   "HIDE_AbDrifter_AbsorbingFireSpell", "HIDE_AbDrifter_AbsorbingMeleeSpell"),
-     "Switches on an absorbing effect against one damage type at a time: Ballistic, Energy, Fire or Melee. "
-     "Change to a different damage type while it is up."),
-    ("Air tank weak point", ("HIDE_AbDrifter_WeakPointDamageEffect",),
-     "The air tank on his back is a weak spot and can be blown up."),
-    ("Air tank stagger", ("HIDE_AbDrifter_WeakPointStaggerEffect",),
-     "Blowing the air tank staggers him, the one time he can be staggered."),
-    ("Air tank frenzy", ("HIDE_AbDrifter_WeakPointFrenzyEffect",),
-     "The air tank blast can frenzy its target for a short time."),
-    ("Enraged", ("HIDE_AbDrifter_EnragedEffect",), "Goes into an enraged state."),
-    ("Chameleon", ("HIDE_AbDrifter_ChameleonSpell", "HIDE_AbDrifter_ChamleonEffect"), "Can turn invisible."),
-    ("Fortify Speed", ("HIDE_AbDrifter_FortifySpeedSpell",), "Moves faster than normal."),
-    ("No stagger", ("HIDE_AbDrifter_NoStaggerPerk",), "Cannot be staggered by normal hits."),
-    ("No crippled limbs", ("HIDE_AbDrifter_NoLimbCripplePerk",), "His limbs cannot be crippled."),
-]
-# Teleporting lives in combat-style (CSTY) and explosion records, which are not
-# exported; confirmed by reading the PTS ESM directly (17 Oct 2026).
-DRIFTER_ESM_ONLY = [("Teleport", "Teleports around the arena. How often depends on which of his six combat styles is active.")]
+# How he fights comes from src/drifter_fight.py, shared with Drifter Boss Stats.
 _POOL_LABEL_FIX = {"XPDThe Pitt": "The Pitt Rewards", "Unique Named Armor": "Unique Named Armour"}
 
 
@@ -237,8 +301,9 @@ def _decode_cond(c):
 
 def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
     gv = globs.get
-    lo, hi = gv("HIDE_Renorm_MinLVL_Drifter_Boss"), gv("HIDE_Renorm_MaxLVL_Drifter_Boss")
-    drifter["levels"] = {"min": int(lo), "max": int(hi)} if lo and hi else None
+    hi = gv("HIDE_Renorm_MaxLVL_Drifter_Boss")
+    mk = gv("HIDE_Renorm_MaxLVL_Drifter_Marked_Boss")
+    drifter["levels"] = {k: int(v) for k, v in (("Hard", hi), ("Marked", mk or hi)) if v} or None
     drifter["spawnChance"] = {k: round(gv(g), 2) for k, g in (("Hard", "HIDEDrifterChanceHardGlobal"),
                                                               ("Marked", "HIDEDrifterChanceMarkedGlobal")) if gv(g) is not None}
     drifter["randomEncounter"] = (gv("HIDE_LCP_Drifter_RE_Toggle") or 0) >= 1
@@ -259,20 +324,7 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
         next(x for x in spawn if x["name"] == nm)["points"] += 1
     drifter["spawnHideouts"] = spawn
 
-    present = set()
-    for pat, col in (("MGEF_Export_*.tsv", "EDID"), ("PERK_Export_*.tsv", "PERK_EDID"),
-                     ("SPEL_Export_*_HEADER.tsv", "SPEL_EDID")):
-        present.update((r.get(col) or "") for r in rows(pat))
-    drifter["abilities"] = [{"name": n, "text": t, "records": [e for e in eds if e in present]}
-                            for n, eds, t in DRIFTER_ABILITIES if any(e in present for e in eds)]
-    drifter["abilities"] += [{"name": n, "text": t, "records": [], "esmOnly": True} for n, t in DRIFTER_ESM_ONLY]
-    if gv("HIDE_Drifter_EnragedMagnitude") is not None:
-        for a in drifter["abilities"]:
-            if a["name"] == "Enraged":
-                a["game"] = f"Damage <mag> HP (magnitude {int(gv('HIDE_Drifter_EnragedMagnitude'))})"
-    for a in drifter["abilities"]:
-        if a["name"] == "Air tank frenzy":
-            a["game"] = "Frenzies Target For <DUR> Seconds."
+    drifter["fight"] = drifter_fight.facts(rows, globs)
 
     drifter["weapons"] = [{"name": r.get("WEAP_FULL"), "edid": r.get("WEAP_EDID"), "formid": r.get("WEAP_FormID")}
                           for r in rows("WEAP_Export_*_Base.tsv") if (r.get("WEAP_EDID") or "").startswith("HIDE_crDrifter")]
@@ -280,7 +332,9 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
 
     chals = []
     for r in rows("CHAL_Export_*.tsv"):
-        if not (r.get("EDID") or "").startswith("HIDE_Challenge_Lifetime_Complete_Drifter_"):
+        # Dec 2026: the four kill-count tiers were switched off (zzz_) and replaced
+        # by one challenge, HIDE_Challenge_Lifetime_Hideouts_KillDrifter.
+        if not re.match(r"^HIDE_Challenge_Lifetime_(Complete_Drifter_|Hideouts_KillDrifter)", r.get("EDID") or ""):
             continue
         conds = [_decode_cond(r.get(f"Cond{i}")) for i in range(1, 30)]
         chals.append({"formId": r["FormID"], "edid": r["EDID"], "name": r.get("FULL") or "",
@@ -321,7 +375,8 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
     bag["sameAsDeathLoot"] = bool(bag.get("pools")) and bag.get("pools") == drifter.get("deathLoot")
     drifter["setBonus"] = ({"name": "Secret Settler Armor Set Bonus",
                             "text": "Wearing the full Secret Settler set reflects ballistic damage back at whoever shot you."}
-                           if "HIDE_SetBonus_SecretService_Drifter_ReflectivePerk" in present else None)
+                           if any(r.get("PERK_EDID") == "HIDE_SetBonus_SecretService_Drifter_ReflectivePerk"
+           for r in rows("PERK_Export_*.tsv")) else None)
 
 
 
@@ -333,6 +388,13 @@ def uploaded():
         return set()
     with open(listing, encoding="utf-8") as fh:
         return {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
+
+
+def loose_mods(pl):
+    """The completion lists give the mod itself, not its plan: don't call them plans."""
+    if pl["label"].startswith("Weapon Mod Plans") and not any(i["name"].startswith("Plan:") for i in pl["items"]):
+        pl["label"] = pl["label"].replace("Weapon Mod Plans", "Weapon Mods")
+    return pl
 
 
 def reward_label(t):
@@ -464,7 +526,7 @@ def rewards_checklist(E, names):
                 elif fid.upper() in names:      # the name the Drifter pages already use
                     it.update(name=names[fid.upper()][0], base=names[fid.upper()][1], type="Armour" if sig == "ARMO" else "Weapon")
                 else:
-                    it.update(name=base + (" (Dead Drop)" if "DeadDrop" in he else ""), type="Weapon" if sig == "WEAP" else "Armour")
+                    it.update(name=("Dead Drop " if "DeadDrop" in he else "") + base, type="Weapon" if sig == "WEAP" else "Armour")
                 it["records"].append(["LVLI", holder, he])
                 it["_h"] = (holder, fid)
                 it["image"] = pic(it["name"])
@@ -700,7 +762,7 @@ def main():
             slot = "timedBonus" if any(s not in STAGE_DIFF for s in stages) else "completion"
             diffs[diff][slot] = {"lvli": edid, "caps": glob_val(globs, g.get("NAM8_CapsGlobal")),
                                          "xp": xp_curve(g.get("XPCT_XPCurveTable")),
-                                 "pools": [dict(pl, label=reward_label(pl["label"])) for pl in E.pools(fid)]}
+                                 "pools": [loose_mods(dict(pl, label=reward_label(pl["label"]))) for pl in E.pools(fid)]}
         elif sig == "ALCH":
             other = [s for s in stages if s not in STAGE_DIFF]
             pack_stages.setdefault(diff, set()).update(other)
@@ -708,7 +770,7 @@ def main():
                 loot = pack_loot_list(edid)
                 diffs[diff]["pack"] = {"formid": fid, "edid": edid, "name": E.name(fid, edid),
                                        "lootList": E.d.lvli.edid_for(loot) if loot else "",
-                                       "pools": [dict(pl, label=pack_label(pl["label"])) for pl in E.pools(loot)] if loot else []}
+                                       "pools": [loose_mods(dict(pl, label=pack_label(pl["label"]))) for pl in E.pools(loot)] if loot else []}
             xp = xp_curve(g.get("XPCT_XPCurveTable"))
             if xp:
                 diffs[diff]["pack"].setdefault("xpOnStage", {})[",".join(other)] = xp
@@ -762,8 +824,11 @@ def main():
             pe = E.d.lvli.edid_for(p)
             if pe.startswith("HIDE_"):
                 continue
-            rate = max((E.R.appearance_prob(p, t) for t in targets), default=0)
-            parents.append({"edid": pe, "label": clean_label(pe), "rate": fmt(rate), "via": "loot list"})
+            order, name, how, url = LEAD_FROM.get(pe, (99, clean_label(pe), "Loot", ""))
+            if pe not in LEAD_FROM:
+                print("  [leads] no reader name for", pe)
+            parents.append({"edid": pe, "label": name, "how": how, "url": url, "order": order,
+                            "rate": round(lead_chance(E, p, fid), 4), "via": "loot list"})
         # quest rewards (GMRW) that pay this lead list out directly
         for g in gm_all:
             gf, ge, gs = ref_parts(g.get("RewardedItem"))
@@ -775,6 +840,7 @@ def main():
                             "gmrwChance": round(parse_randompercent_multiplier(conds) * 100, 2), "via": "quest reward"})
         lead_sources.append({"list": edid, "label": clean_label(edid),
                              "gives": [E.name(t) for t in targets], "parents": parents})
+    lead_shop, lead_first = lead_extras(E, {v["formid"].upper(): v["FULL"] if "FULL" in v else v["name"] for v in lead_by_diff.values()})
     misc = {r.get("EDID"): r.get("FULL") for r in rows("MISC_Export_*.tsv", exclude=("Refs",)) if r.get("FULL")}
     recipes = []
     curves = cobj_recipes.load_curve_tables(os.path.join(REPO, "data", "curvetables", "json"))
@@ -853,7 +919,7 @@ def main():
         "bonusObjectives": bonus,
         "drifter": drifter,
         "leads": {"items": [lead_by_diff[k] for k in DIFF_ORDER if k in lead_by_diff],
-                  "sources": lead_sources, "recipes": recipes,
+                  "sources": lead_sources, "recipes": recipes, "shop": lead_shop, "firstQuest": lead_first,
                   "drifterIntel": misc.get("HIDE_DrifterIntel") or E.name("00948FB6", "HIDE_DrifterIntel")},
         "introQuest": {"name": intro_q, "caps": glob_val(globs, intro.get("NAM8_CapsGlobal")) if intro else None,
                        "xp": xp_curve(intro.get("XPCT_XPCurveTable")) if intro else None},

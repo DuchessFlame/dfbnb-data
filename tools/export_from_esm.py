@@ -803,13 +803,16 @@ def exp_bptd(esm):
             d = p.get("BPND")
             vals = [""] * 11
             if d and len(d) >= 74:
-                fl, pt, hp = d[64], d[65], d[66]
-                av = _lk(esm, struct.unpack_from("<I", d, 67)[0])
+                # Flags grew from 1 byte to 4 in the Dec 2026 PTS (BPND 113 -> 116
+                # bytes), so everything after them sits 3 bytes later there.
+                o = 3 if len(d) >= 116 else 0
+                fl, pt, hp = d[64], d[65 + o], d[66 + o]
+                av = _lk(esm, struct.unpack_from("<I", d, 67 + o)[0])
                 vals = [C.fmt_float(struct.unpack_from("<f", d, 0)[0]),
                         BPTD_PART_TYPES[pt] if pt < len(BPTD_PART_TYPES) else "<Unknown: %d>" % pt,
                         str(hp), _hex(av), _strip_tsv(esm.edid_of(av)) if av else "",
                         _strip_tsv(esm.full_of(av)) if av else "",
-                        str(d[71]), str(d[72]), str(d[73]),
+                        str(d[71 + o]), str(d[72 + o]), str(d[73 + o]),
                         ", ".join(BPTD_FLAGS[b] for b in range(8) if fl >> b & 1),
                         C.fmt_float(struct.unpack_from("<f", d, 60)[0])]
             out.append("\t".join(head + [str(i), _strip_tsv(esm.lstring(p.get("BPTN"))),

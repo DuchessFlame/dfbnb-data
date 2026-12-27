@@ -43,30 +43,43 @@
     "AmmoFusionCore": "Fusion Core",
     "AmmoPlasmaCore": "Plasma Core"
   },
-  "teams": {
+  "cut": {
+    "_readme": "Teams that are gone from the game, shown under Cut Public Teams at the bottom of the page. Their bonus spells are still in the files, so without this list they would show up as normal teams. The game's own create-a-team menu (PublicTeamsModal in interface/overlay.swf, live and PTS, checked 27 Dec 2026) has none of them. If Bethesda brings one back, move it to teams.",
     "1": {
       "name": "Hunting",
       "slug": "hunting",
-      "what": "You earn more XP for killing legendary enemies (the ones with stars next to their name).",
-      "best": "Farming legendary enemies.",
+      "short": "XP from legendary kills",
+      "what": "You earned more XP for killing legendary enemies (the ones with stars next to their name).",
+      "added": "June 2020 (Update 20), when public teams first came out",
+      "cut": "September 2022 (The Pitt)",
+      "replaced": "Expeditions",
+      "story": "Its spot in the team list went to the Expeditions team. Bethesda's patch notes announced Expeditions but didn't mention Hunting going.",
       "not": [
-        "Normal enemies: they give their usual XP."
-      ],
-      "short": "XP from legendary kills"
+        "Normal enemies: they gave their usual XP."
+      ]
     },
     "2": {
       "name": "Roleplay",
       "slug": "roleplay",
-      "what": "Raises your Charisma for as long as you're on the team.",
-      "best": "Buying and selling with vendors, or roleplaying with other players.",
-      "off": "The game says this team raises your Charisma, but that bonus isn't switched on for players in the game files, so you shouldn't get it. The numbers below are what it's set up to give.",
-      "bestOff": "Finding other roleplayers. For a bonus, pick another team.",
       "short": "Charisma",
-      "link": [
-        "Charisma Guide",
-        "/bnb/specials-stats/charisma/charisma-guide/"
-      ]
+      "what": "It raised your Charisma for as long as you were on the team.",
+      "added": "June 2020 (Update 20), when public teams first came out",
+      "cut": "December 2024 (Gleaming Depths)",
+      "replaced": "Raids",
+      "story": "Its spot in the team list went to the Raids team. Bethesda's patch notes announced the Raids team but didn't mention Roleplay going."
     },
+    "5": {
+      "name": "Building",
+      "slug": "building",
+      "short": "Intelligence",
+      "what": "It raised your Intelligence for as long as you were on the team.",
+      "added": "June 2020 (Update 20), when public teams first came out",
+      "cut": "September 2020 (Update 22)",
+      "replaced": "Casual",
+      "story": "This one was renamed, not lost. Building became the Casual team and kept its Intelligence bonus. The first Casual team gave Luck, and that bonus was dropped."
+    }
+  },
+  "teams": {
     "3": {
       "name": "Events",
       "slug": "events",
@@ -88,17 +101,6 @@
       "link": [
         "Endurance Guide",
         "/bnb/specials-stats/endurance/endurance-guide/"
-      ]
-    },
-    "5": {
-      "name": "Building",
-      "slug": "building",
-      "what": "Raises your Intelligence for as long as you're on the team.",
-      "best": "Building, crafting and earning XP.",
-      "short": "Intelligence",
-      "link": [
-        "Intelligence Guide",
-        "/bnb/specials-stats/intelligence/intelligence-guide/"
       ]
     },
     "6": {

@@ -65,6 +65,23 @@ Weighted pick lists, LVLF bit 9 (31 Oct 2026) -- CHANGED WITH DUCHESS'S PERMISSI
   list's resolve_simple() before vs after; only bit-9 lists and the lists
   above them moved). See _entry_pick_and_cn() and parse_lvlf_flags().
   Backup of the file before this change: 1 site-data/Claude outputs/rng76-bit9-backup-20261031/rng76.py.before-bit9
+
+Minimum-level GLOBs spelled "MinLevel" (27 Dec 2026) -- CHANGED WITH DUCHESS'S PERMISSION:
+  Duchess approved this ONE spelling fix on 27 Dec 2026. Ask her before any other
+  change to this file.
+  Why: the engine already ignores a minimum-player-level GLOB sitting in an entry's
+  ChanceNone slot, but only knew the spelling "MinLvl". The Hideouts update spells it
+  HIDE_Lead_MinLevel (00968E32, value 20), so level 20 was read as "20% chance of
+  nothing" and every Hideout Lead came out x0.8 (Level 1 safe 44%, should be 55%). The
+  game's own message HIDELeadMinLevelMessage says "[Level 20 Required]".
+  Rule: "MinLevel" is treated exactly like "MinLvl". See is_min_level_glob().
+  Checked before vs after on _entry_pick_and_cn() for every entry: live December 2026,
+  0 of 53,195 changed; PTS 18 Dec 2026, 9 of 54,320 changed, all Hideout Leads.
+  NOT changed (known, not approved): appearance_prob() skips a GetRandomPercent on an
+  entry of a list that is not Use All (Head Hunt leads) and a Use All list's own
+  ChanceNone when the entry has a GetRandomPercent (filing cabinet leads).
+  build_hideouts_json.lead_chance() works round both.
+  Backup of the file before this change: 1 site-data/Claude outputs/rng76-minlevel-backup-20261227/rng76.py.before-minlevel
 """
 
 from __future__ import annotations
@@ -187,6 +204,15 @@ def safe_int(s, default: int = 0) -> int:
         return int(str(s).strip())
     except Exception:
         return default
+
+
+def is_min_level_glob(ref: str) -> bool:
+    """True when a ChanceNone GLOB reference is really a minimum player level.
+
+    Bethesda spells these "MinLvl" (MinLvl_10mm_Auto_ECON) or "MinLevel"
+    (HIDE_Lead_MinLevel). Either way the value is a level, not a chance of nothing.
+    """
+    return "MinLvl" in (ref or "") or "MinLevel" in (ref or "")
 
 
 # ============================================================
@@ -1009,7 +1035,7 @@ class Rng76Resolver:
             return (weight, 1.0 - list_cn / 100.0)
 
         _ecn_glob = (math.get("EntryChanceNoneGlobal") or "")
-        _is_minlvl = "MinLvl" in _ecn_glob
+        _is_minlvl = is_min_level_glob(_ecn_glob)
 
         apriori = (
             1.0 if _is_minlvl
@@ -1736,7 +1762,7 @@ class Rng76Resolver:
         # ChanceNone percentage, producing wildly wrong (even negative)
         # drop rates.
         entry_cn_glob = (math.get("EntryChanceNoneGlobal") or "")
-        is_minlvl = "MinLvl" in entry_cn_glob
+        is_minlvl = is_min_level_glob(entry_cn_glob)
 
         list_none  = float(math.get("ListChanceNoneResolved") or 0)
         cond_rand  = float(math.get("EntryCondChance_RandomPercent") or 1)
@@ -1775,7 +1801,7 @@ class Rng76Resolver:
         """
         # If a MinLvl GLOB contaminated EntryChanceNoneResolved, ignore it
         entry_cn_glob = (math.get("EntryChanceNoneGlobal") or "")
-        is_minlvl = "MinLvl" in entry_cn_glob
+        is_minlvl = is_min_level_glob(entry_cn_glob)
 
         entry_none = float(math.get("EntryChanceNoneResolved") or 0)
         if not is_minlvl and (entry_none > 0 or entry is None):
@@ -1870,7 +1896,7 @@ class Rng76Resolver:
         # otherwise be treated as a tiny ChanceNone, producing wrong rates.
         # When a MinLvl GLOB is present, both the GLOB FLTV and xEdit's
         # pre-computed Resolved value are contaminated — return 0.0 (100% drop).
-        _is_minlvl = "MinLvl" in glob_ref
+        _is_minlvl = is_min_level_glob(glob_ref)
 
         # Resolve GLOB FLTV
         glob_fltv = None
