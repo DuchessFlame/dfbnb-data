@@ -30,9 +30,13 @@ Usage (on the PC, from dfbnb-data):
   python src\render_hideout_cache_maps.py --live
   --data <Data folder>   --out <folder>
 Default --out: Guides and Stuff\.Hideouts\Hideout Cache Maps
-Upload to /wp-content/uploads/guide-images/hideouts/hideouts-guide/
+Upload to /wp-content/uploads/guide-images/hideouts/hideout-cache-locations/
+
+Also written (27 Dec 2026, for /df/hideouts/hideout-cache-locations/):
+  <hideout>-cache-<n>-map.jpg          close-up of the floor plan for each cache
+  data/hideouts/caches_<channel>.tsv   one row per cache, read by build_hideouts_json.py
 """
-import argparse, math, os, struct, sys
+import argparse, csv, math, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, "tools"))
 from PIL import Image, ImageDraw
@@ -74,7 +78,7 @@ def main():
         if cell is None:
             continue
         x, y, z = struct.unpack_from("<3f", rec.first("DATA"), 0)
-        spots.setdefault(cell, []).append((x, y, z))
+        spots.setdefault(cell, []).append((x, y, z, "%08X" % f))
     # Hideout name = the cell's FULL. The quest's pack-in storage cell and test
     # cells (all-caps placeholder names) are skipped.
     cells = {}
@@ -104,6 +108,7 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     rsm.DOT_D = DOT_D
+    listing = []
     for c, (name, pts) in sorted(cells.items(), key=lambda kv: kv[1][0]):
         cs = sorted(pts, key=lambda p: (p[2], p[0]))
         floors = []
@@ -115,6 +120,14 @@ def main():
                 floors.append({"z": p[2], "c": [(i, p)]})
         for fi, fl in enumerate(floors, 1):
             draw_floor(name, geo[c], fl, fi, len(floors), a.out)
+            for i, q in fl["c"]:
+                listing.append([name, slug(name), i, fi, len(floors), q[3], "%08X" % c] + ["%.1f" % v for v in q[:3]])
+    tsv = os.path.join(REPO, "data", "hideouts", "caches_%s.tsv" % ("live" if a.live else "pts"))
+    with open(tsv, "w", encoding="utf-8", newline="\n") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["hideout", "slug", "n", "level", "levels", "ref", "cell", "X", "Y", "Z"])
+        w.writerows(sorted(listing, key=lambda r: (r[0], r[2])))
+    print(f"[cache-maps] {tsv}  {len(listing)} caches")
     return 0
 
 
@@ -152,6 +165,7 @@ def draw_floor(name, objs, fl, fi, nfl, out):
         else:
             d.polygon(P, fill=(214, 218, 224, 255))
     img.paste(lay, (0, 0), lay)
+    plan = img.copy()          # floor plan only, for the per-cache close-ups
     dd = ImageDraw.Draw(img)
     rows = [{"n": i, "px": tp(p[0], p[1])[0], "py": tp(p[0], p[1])[1]} for i, p in fl["c"]]
     for r in rows:
@@ -166,6 +180,22 @@ def draw_floor(name, objs, fl, fi, nfl, out):
     fn = f"{slug(name)}-caches" + ("" if nfl == 1 else f"-level-{fi}") + ".jpg"
     img.convert("RGB").save(os.path.join(out, fn), "JPEG", quality=88, optimize=True)
     print(f"[cache-maps] {fn}  {img.size}  caches {[i for i, _ in fl['c']]}")
+    # Close-up per cache: the full width of the floor, 16:10, around that cache.
+    ch = min(int(W * 0.625), H - LEGEND_BAND)
+    for r in rows:
+        y0 = int(min(max(r["py"] - ch / 2, LEGEND_BAND), H - ch))
+        cu = Image.new("RGB", (W, LEGEND_BAND + ch), (22, 24, 27))
+        cu.paste(plan.crop((0, y0, W, y0 + ch)), (0, LEGEND_BAND))
+        cd = ImageDraw.Draw(cu)
+        one = [{"n": r["n"], "px": r["px"], "py": r["py"] - y0 + LEGEND_BAND}]
+        rsm.draw_dot(cd, one[0]["px"], one[0]["py"])
+        rsm.place_labels(cd, one, f, gap=rsm.DOT_D * 0.6 + 8)
+        rsm.draw_outlined_text(cd, one[0]["label_xy"], str(r["n"]), f, w=4)
+        rsm.draw_legend(cu, f"{name}{lvl}", [(f"Hideout Cache {r['n']}", None)])
+        cu = map_watermark.apply(cu, corner="bottom-left")
+        cf = f"{slug(name)}-cache-{r['n']}-map.jpg"
+        cu.convert("RGB").save(os.path.join(out, cf), "JPEG", quality=88, optimize=True)
+        print(f"[cache-maps] {cf}  {cu.size}")
 
 
 if __name__ == "__main__":

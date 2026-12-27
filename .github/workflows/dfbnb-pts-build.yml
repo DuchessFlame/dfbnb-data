@@ -1108,6 +1108,10 @@ jobs:
       - name: Build SPECIALs & Stats JSON
         run: python src/build_specials_stats_json.py
 
+      # --- PUBLIC TEAMS (Data Mining > Public Teams) ---
+      - name: Build Public Teams JSON
+        run: python src/build_public_teams_json.py
+
       # --- AWARENESS BAR CALCULATOR ---
       - name: Build Awareness Bar JSON
         run: python src/build_awareness_bar_json.py

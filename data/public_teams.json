@@ -1,0 +1,183 @@
+{
+  "_readme": "Words for Data Mining > Public Teams. NO game numbers here: src/build_public_teams_json.py reads every bonus, drop and amount from the exports. A team Bethesda adds shows up by itself under the name in its bonus spell; add it here (by team type number, the GetTeamType value) to give it its proper menu name and text.",
+  "stats": {
+    "Intelligence": "Intelligence also gets you more materials when you scrap items.",
+    "Endurance": "Endurance also lowers your chance of catching a disease.",
+    "Charisma": "Charisma gets you better prices from vendors. It doesn't help with sharing perk cards, because only your own Charisma points count for that."
+  },
+  "event_types": {
+    "_readme": "What the game's IsQuestFormEvent check counts as an event (quest types 6, 8, 12 and 14, read from the code in Fallout76.exe, live and PTS, 27 Dec 2026). xEdit wrongly prints that check as GetVATSValue.",
+    "Public Event": "Public Events, including seasonal events and Head Hunts",
+    "Event": "The smaller events and activities on the map",
+    "Caravan": "Caravans",
+    "14": "Infestations"
+  },
+  "loot_groups": {
+    "HIDE_GangBoss_ContextualAmmoReward_Count": {
+      "order": 1,
+      "label": "Gang leader",
+      "names": true
+    },
+    "HIDE_GangLieutenant_ContextualAmmoReward_Count": {
+      "order": 2,
+      "label": "Lieutenants, minibosses and wildcards",
+      "names": true
+    },
+    "HIDE_GangGeneral_ContextualAmmoReward_Count": {
+      "order": 3,
+      "label": "Regular gang fighters",
+      "names": false
+    }
+  },
+  "ammo_names": {
+    "Ammo50CaliberBall": ".50 Cal Ball",
+    "AmmoCannonBall": "Cannonball",
+    "AmmoHarpoon": "Harpoon",
+    "Ammo_Arrow_Broadhead": "Arrow",
+    "AmmoCrossbowBolt": "Crossbow Bolt",
+    "AmmoRRSpike": "Railway Spike",
+    "AmmoAlienBlaster": "Alien Blaster Round",
+    "AmmoGrenadeLauncher": "40mm Grenade",
+    "AmmoFatManMiniNuke": "Mini Nuke",
+    "AmmoMissile": "Missile",
+    "AmmoFusionCore": "Fusion Core",
+    "AmmoPlasmaCore": "Plasma Core"
+  },
+  "teams": {
+    "1": {
+      "name": "Hunting",
+      "slug": "hunting",
+      "what": "You earn more XP for killing legendary enemies (the ones with stars next to their name).",
+      "best": "Farming legendary enemies.",
+      "not": [
+        "Normal enemies: they give their usual XP."
+      ],
+      "short": "XP from legendary kills"
+    },
+    "2": {
+      "name": "Roleplay",
+      "slug": "roleplay",
+      "what": "Raises your Charisma for as long as you're on the team.",
+      "best": "Buying and selling with vendors, or roleplaying with other players.",
+      "off": "The game says this team raises your Charisma, but that bonus isn't switched on for players in the game files, so you shouldn't get it. The numbers below are what it's set up to give.",
+      "bestOff": "Finding other roleplayers. For a bonus, pick another team.",
+      "short": "Charisma",
+      "link": [
+        "Charisma Guide",
+        "/bnb/specials-stats/charisma/charisma-guide/"
+      ]
+    },
+    "3": {
+      "name": "Events",
+      "slug": "events",
+      "what": "You earn more XP when you finish an event.",
+      "best": "Hopping from event to event.",
+      "not": [
+        "XP from kills during the event. Only the XP for finishing it goes up.",
+        "Daily Ops, Expeditions, Raids and daily quests.",
+        "Caps and item rewards."
+      ],
+      "short": "XP for finishing events"
+    },
+    "4": {
+      "name": "Exploration",
+      "slug": "exploration",
+      "what": "Raises your Endurance for as long as you're on the team.",
+      "best": "Exploring, or when you want a bit more health.",
+      "short": "Endurance",
+      "link": [
+        "Endurance Guide",
+        "/bnb/specials-stats/endurance/endurance-guide/"
+      ]
+    },
+    "5": {
+      "name": "Building",
+      "slug": "building",
+      "what": "Raises your Intelligence for as long as you're on the team.",
+      "best": "Building, crafting and earning XP.",
+      "short": "Intelligence",
+      "link": [
+        "Intelligence Guide",
+        "/bnb/specials-stats/intelligence/intelligence-guide/"
+      ]
+    },
+    "6": {
+      "name": "Casual",
+      "slug": "casual",
+      "what": "Raises your Intelligence for as long as you're on the team.",
+      "best": "Everyday play. The extra XP works on everything you do.",
+      "short": "Intelligence",
+      "link": [
+        "Intelligence Guide",
+        "/bnb/specials-stats/intelligence/intelligence-guide/"
+      ]
+    },
+    "12": {
+      "name": "Daily Ops",
+      "slug": "daily-ops",
+      "what": "You earn more XP when you finish a Daily Op.",
+      "best": "Running Daily Ops.",
+      "not": [
+        "XP from kills during the Daily Op. Only the XP for finishing it goes up.",
+        "Caps and item rewards."
+      ],
+      "short": "XP for finishing Daily Ops"
+    },
+    "13": {
+      "name": "Expeditions",
+      "slug": "expeditions",
+      "what": "You earn more XP when you finish an Expedition.",
+      "best": "Running Expeditions.",
+      "not": [
+        "XP from kills during the Expedition. Only the XP for finishing it goes up.",
+        "Stamps, caps and item rewards."
+      ],
+      "short": "XP for finishing Expeditions"
+    },
+    "14": {
+      "name": "Raids",
+      "slug": "raids",
+      "what": "Your weapons wear out more slowly inside the raid.",
+      "best": "Running the raid without having to stop and repair.",
+      "not": [
+        "Armour and Power Armour: they wear out as normal.",
+        "Anywhere outside the raid."
+      ],
+      "short": "Less weapon wear in raids"
+    },
+    "15": {
+      "name": "Hideouts",
+      "slug": "hideouts",
+      "what": "Hideout enemies have a chance to drop a second lot of ammo for the gun you're using.",
+      "best": "Running Hideouts.",
+      "not": [
+        "Anything outside a Hideout."
+      ],
+      "short": "Extra ammo in Hideouts",
+      "link": [
+        "Hideouts Guide",
+        "/df/hideouts/hideouts-guide/"
+      ],
+      "works": [
+        "Gang leaders, lieutenants, regular gang fighters and most minibosses, in every Hideout from Basic to Marked"
+      ]
+    },
+    "16": {
+      "name": "Hideouts (Marked)",
+      "slug": "hideouts-marked",
+      "what": "Hideout enemies have a chance to drop a second lot of ammo for the gun you're using.",
+      "best": "Letting people know you're running Marked Hideouts, the hardest ones.",
+      "not": [
+        "Anything outside a Hideout."
+      ],
+      "short": "Extra ammo in Hideouts",
+      "link": [
+        "Hideouts Guide",
+        "/df/hideouts/hideouts-guide/"
+      ],
+      "works": [
+        "Gang leaders, lieutenants, regular gang fighters and most minibosses, in every Hideout from Basic to Marked"
+      ]
+    }
+  }
+}

@@ -21,6 +21,7 @@ name: Refresh Images
 #   7    Unique Weapons & Armour (live + PTS).
 #   8    The Slasher Unique Rewards checklist.
 #   9    Brain in a Jar location pages (PTS): the Maps expand lists only maps on the list.
+#   9c   Hideout Cache Locations (PTS): maps and photos once they are on the list.
 # Not here on purpose: add_weapon_groups.py on its own clears the plan rows'
 # pictures (it is meant to run before plan_images inside the full build).
 
@@ -113,6 +114,12 @@ jobs:
 
       - name: "[9b] Brain in a Jar location pages (live) - Maps expand"
         run: python src/build_brain_in_a_jar_json.py
+
+      - name: "[9c] Hideout Cache Locations (PTS) - maps + photos once on the server"
+        env:
+          DFBNB_CHANNEL: pts
+          OUT_DIR: dist/pts
+        run: python src/build_hideouts_json.py
 
       - name: "[10] Ranger Stash Locations (Unmarked Quests) - photos + maps once on the server"
         run: python src/build_collectable_spawns_json.py --ranger-only

@@ -28,6 +28,9 @@ Inputs - all from exports, nothing typed per item:
   data/hideouts/containers_<channel>.tsv  CONT -> inventory LVLI (Hideout Cache,
                    Drifter Loot Bag) - the CONT export has no inventory column, so
                    this is read once from the ESM (esm notes in that file's header).
+  data/hideouts/caches_<channel>.tsv      every Hideout Cache spot, numbered (written by
+                   render_hideout_cache_maps.py from the ESM); feeds hideoutCaches
+  data/server_listing.tsv                 cache maps / photos show only once uploaded
   data/hideouts/locations_<channel>.tsv   map markers (esm_scan_placements.py --names)
 
 Channel: DFBNB_CHANNEL=pts reads tsv/pts and the *_pts data files. Writes
@@ -312,6 +315,41 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
                            if "HIDE_SetBonus_SecretService_Drifter_ReflectivePerk" in present else None)
 
 
+CACHE_IMAGES = IMAGE_BASE + "hideout-cache-locations/"
+
+
+def hideout_caches(active):
+    """/df/hideouts/hideout-cache-locations/ (27 Dec 2026): one row per cache.
+    A Hideout that is built but not on the game's pick list (HIDELocationFormlist)
+    comes through as active: false, so the page shows it without counting it."""
+    path = os.path.join(DATA, f"caches_{CHANNEL}.tsv")
+    if not os.path.exists(path):
+        return []
+    listing = os.path.join(REPO, "data", "server_listing.tsv")
+    up = set()
+    if os.path.exists(listing):
+        with open(listing, encoding="utf-8") as fh:
+            up = {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
+    def pic(fn):
+        url = CACHE_IMAGES + fn
+        return url if url.replace("/wp-content/uploads/", "", 1) in up else ""
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            h = out.setdefault(r["hideout"], {"name": r["hideout"], "slug": r["slug"],
+                                              "active": r["hideout"].lower() in active,
+                                              "caches": [], "maps": []})
+            lv, lvs, n = int(r["level"]), int(r["levels"]), int(r["n"])
+            h["caches"].append({"id": r["ref"], "n": n, "level": lv, "levels": lvs,
+                                "map": pic(f"{r['slug']}-cache-{n}-map.jpg"),
+                                "photo": pic(f"{r['slug']}-cache-{n}-location.avif"),
+                                "closeup": pic(f"{r['slug']}-cache-{n}-close-up.avif")})
+            u = pic(f"{r['slug']}-caches" + ("" if lvs == 1 else f"-level-{lv}") + ".jpg")
+            if u and all(m["url"] != u for m in h["maps"]):
+                h["maps"].append({"name": r["hideout"], "desc": "Every cache" if lvs == 1 else f"Level {lv} of {lvs}", "url": u})
+    return sorted(out.values(), key=lambda h: (not h["active"], h["name"].lower()))
+
+
 def main():
     gm_all = rows("GMRW_Export_*.tsv")
     gm = [g for g in gm_all if g.get("EDID", "").startswith("HIDE")]
@@ -453,6 +491,7 @@ def main():
                              "map": IMAGE_BASE + re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-") + "-map.jpg"})
                 have.add(r["name"].lower())
     in_files = []
+    active = set()          # Hideouts the quest can pick right now
     flp = tsv_source.newest("FLST_Export_*_Entries.tsv", channel=CHANNEL, required=False)
     if flp:
         with open(flp, encoding="utf-8", errors="replace") as fh:
@@ -461,6 +500,7 @@ def main():
                     full = (r.get("Entry_FULL") or "").strip()
                     if full and not full.isupper():
                         in_files.append(full)
+                        active.add(full.lower())
     def _words(t):
         return {w for w in re.findall(r"[a-z]+", t.lower()) if len(w) >= 5}
     # A Hideout counts as mapped when it shares a real word with a marker name
@@ -485,6 +525,7 @@ def main():
             bonus.append({"index": int(q.get("Index") or 0), "text": t[:1].upper() + t[1:]})
     bonus.sort(key=lambda b: b["index"])
     doc = {
+        "hideoutCaches": hideout_caches(active),
         "_meta": {"generated": datetime.date.today().isoformat(), "channel": CHANNEL,
                   "isPts": CHANNEL == "pts", "engine": "rng76"},
         "difficulties": [diffs[k] for k in DIFF_ORDER],

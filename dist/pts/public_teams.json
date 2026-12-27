@@ -1,0 +1,1106 @@
+{
+ "generated": "2026-12-27",
+ "channel": "pts",
+ "count": 11,
+ "teams": [
+  {
+   "type": 5,
+   "name": "Building",
+   "slug": "building",
+   "what": "Raises your Intelligence for as long as you're on the team.",
+   "best": "Building, crafting and earning XP.",
+   "short": "Intelligence",
+   "link": [
+    "Intelligence Guide",
+    "/bnb/specials-stats/intelligence/intelligence-guide/"
+   ],
+   "working": true,
+   "counts": [],
+   "notCounts": [],
+   "added": "",
+   "kind": "stat",
+   "stat": "Intelligence",
+   "columns": [
+    "Intelligence",
+    "Extra XP on everything"
+   ],
+   "steps": [
+    [
+     0,
+     "+1",
+     "+3%"
+    ],
+    [
+     1,
+     "+2",
+     "+6%"
+    ],
+    [
+     2,
+     "+3",
+     "+9%"
+    ],
+    [
+     3,
+     "+4",
+     "+12%"
+    ]
+   ],
+   "statNote": "Intelligence also gets you more materials when you scrap items.",
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_BuildingTeamBonus",
+     "005B7586"
+    ],
+    [
+     "Effect",
+     "AbFortifyIntelligence",
+     "0004C938"
+    ]
+   ],
+   "sameAs": [
+    "Casual"
+   ]
+  },
+  {
+   "type": 6,
+   "name": "Casual",
+   "slug": "casual",
+   "what": "Raises your Intelligence for as long as you're on the team.",
+   "best": "Everyday play. The extra XP works on everything you do.",
+   "short": "Intelligence",
+   "link": [
+    "Intelligence Guide",
+    "/bnb/specials-stats/intelligence/intelligence-guide/"
+   ],
+   "working": true,
+   "counts": [],
+   "notCounts": [],
+   "added": "",
+   "kind": "stat",
+   "stat": "Intelligence",
+   "columns": [
+    "Intelligence",
+    "Extra XP on everything"
+   ],
+   "steps": [
+    [
+     0,
+     "+1",
+     "+3%"
+    ],
+    [
+     1,
+     "+2",
+     "+6%"
+    ],
+    [
+     2,
+     "+3",
+     "+9%"
+    ],
+    [
+     3,
+     "+4",
+     "+12%"
+    ]
+   ],
+   "statNote": "Intelligence also gets you more materials when you scrap items.",
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_CasualTeamBonus",
+     "005B7585"
+    ],
+    [
+     "Effect",
+     "AbFortifyIntelligence",
+     "0004C938"
+    ]
+   ],
+   "sameAs": [
+    "Building"
+   ]
+  },
+  {
+   "type": 12,
+   "name": "Daily Ops",
+   "slug": "daily-ops",
+   "what": "You earn more XP when you finish a Daily Op.",
+   "best": "Running Daily Ops.",
+   "short": "XP for finishing Daily Ops",
+   "link": null,
+   "working": true,
+   "counts": [
+    "Decryption",
+    "Uplink"
+   ],
+   "notCounts": [
+    "XP from kills during the Daily Op. Only the XP for finishing it goes up.",
+    "Caps and item rewards."
+   ],
+   "added": "",
+   "kind": "xp",
+   "columns": [
+    "Bonus XP",
+    "1,000 XP becomes"
+   ],
+   "steps": [
+    [
+     0,
+     "+25%",
+     "1,250"
+    ],
+    [
+     1,
+     "+50%",
+     "1,500"
+    ],
+    [
+     2,
+     "+75%",
+     "1,750"
+    ],
+    [
+     3,
+     "+100%",
+     "2,000"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_DailyOpsTeamBonus",
+     "005D0CD8"
+    ],
+    [
+     "Effect",
+     "PT_DailyOpsTeamBonusBuff",
+     "005D0CD6"
+    ],
+    [
+     "Perk it applies",
+     "PT_DailyOpsTeamBonusPerk",
+     "005D0CD7"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 3,
+   "name": "Events",
+   "slug": "events",
+   "what": "You earn more XP when you finish an event.",
+   "best": "Hopping from event to event.",
+   "short": "XP for finishing events",
+   "link": null,
+   "working": true,
+   "counts": [
+    "Public Events, including seasonal events and Head Hunts",
+    "The smaller events and activities on the map",
+    "Caravans",
+    "Infestations"
+   ],
+   "notCounts": [
+    "XP from kills during the event. Only the XP for finishing it goes up.",
+    "Daily Ops, Expeditions, Raids and daily quests.",
+    "Caps and item rewards."
+   ],
+   "added": "",
+   "kind": "xp",
+   "columns": [
+    "Bonus XP",
+    "1,000 XP becomes"
+   ],
+   "steps": [
+    [
+     0,
+     "+25%",
+     "1,250"
+    ],
+    [
+     1,
+     "+50%",
+     "1,500"
+    ],
+    [
+     2,
+     "+75%",
+     "1,750"
+    ],
+    [
+     3,
+     "+100%",
+     "2,000"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_EventTeamBonus",
+     "005C6162"
+    ],
+    [
+     "Effect",
+     "PT_EventTeamBonusBuff",
+     "005C6160"
+    ],
+    [
+     "Perk it applies",
+     "PT_EventTeamBonusPerk",
+     "005C6161"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 13,
+   "name": "Expeditions",
+   "slug": "expeditions",
+   "what": "You earn more XP when you finish an Expedition.",
+   "best": "Running Expeditions.",
+   "short": "XP for finishing Expeditions",
+   "link": null,
+   "working": true,
+   "counts": [
+    "Atlantic City: Tax Evasion",
+    "Atlantic City: The Human Condition",
+    "Atlantic City: The Most Sensational Game",
+    "The Pitt: From Ashes to Fire",
+    "The Pitt: Poke the Beehive",
+    "The Pitt: Union Dues"
+   ],
+   "notCounts": [
+    "XP from kills during the Expedition. Only the XP for finishing it goes up.",
+    "Stamps, caps and item rewards."
+   ],
+   "added": "",
+   "kind": "xp",
+   "columns": [
+    "Bonus XP",
+    "1,000 XP becomes"
+   ],
+   "steps": [
+    [
+     0,
+     "+25%",
+     "1,250"
+    ],
+    [
+     1,
+     "+50%",
+     "1,500"
+    ],
+    [
+     2,
+     "+75%",
+     "1,750"
+    ],
+    [
+     3,
+     "+100%",
+     "2,000"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_ExpeditionTeamBonus",
+     "00645472"
+    ],
+    [
+     "Effect",
+     "PT_ExpeditionTeamBonusBuff",
+     "00645470"
+    ],
+    [
+     "Perk it applies",
+     "PT_Expediton_TeamBonusPerk",
+     "00645471"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 4,
+   "name": "Exploration",
+   "slug": "exploration",
+   "what": "Raises your Endurance for as long as you're on the team.",
+   "best": "Exploring, or when you want a bit more health.",
+   "short": "Endurance",
+   "link": [
+    "Endurance Guide",
+    "/bnb/specials-stats/endurance/endurance-guide/"
+   ],
+   "working": true,
+   "counts": [],
+   "notCounts": [],
+   "added": "",
+   "kind": "stat",
+   "stat": "Endurance",
+   "columns": [
+    "Endurance",
+    "Extra max HP",
+    "AP used when sprinting"
+   ],
+   "steps": [
+    [
+     0,
+     "+1",
+     "+5",
+     "-2%"
+    ],
+    [
+     1,
+     "+2",
+     "+10",
+     "-4%"
+    ],
+    [
+     2,
+     "+3",
+     "+15",
+     "-6%"
+    ],
+    [
+     3,
+     "+4",
+     "+20",
+     "-8%"
+    ]
+   ],
+   "statNote": "Endurance also lowers your chance of catching a disease.",
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_ExplorationTeamBonus",
+     "005B7587"
+    ],
+    [
+     "Effect",
+     "AbFortifyEndurance",
+     "00169559"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 15,
+   "name": "Hideouts",
+   "slug": "hideouts",
+   "what": "Hideout enemies have a chance to drop a second lot of ammo for the gun you're using.",
+   "best": "Running Hideouts.",
+   "short": "Extra ammo in Hideouts",
+   "link": [
+    "Hideouts Guide",
+    "/df/hideouts/hideouts-guide/"
+   ],
+   "working": true,
+   "counts": [
+    "Gang leaders, lieutenants, regular gang fighters and most minibosses, in every Hideout from Basic to Marked"
+   ],
+   "notCounts": [
+    "Anything outside a Hideout."
+   ],
+   "added": "",
+   "kind": "loot",
+   "loot": {
+    "chance": {
+     "25": 25,
+     "50": 50,
+     "75": 75,
+     "100": 100
+    },
+    "enemies": [
+     {
+      "label": "Gang leader",
+      "order": 1,
+      "rolls": 10,
+      "names": [
+       "Alien Commander",
+       "Cultist Grand Revelator",
+       "Lost Voltaic Commander",
+       "Master Tactical Unit",
+       "Rust Guard Warmaster",
+       "Super Mutant Conquerer"
+      ],
+      "count": 6,
+      "lists": [
+       "HIDE_LLD_GangBoss"
+      ]
+     },
+     {
+      "label": "Lieutenants, minibosses and wildcards",
+      "order": 2,
+      "rolls": 8,
+      "names": [
+       "Aberrant Mutant Hound",
+       "Alien Controller",
+       "Bloated Monstrosity",
+       "Brood Lurker",
+       "COB-E Prototype",
+       "Cranial Expert",
+       "Cultist Lieutenant",
+       "Cultist Whisper",
+       "Facility Administrator",
+       "Filtration Efficiency Unit",
+       "Grandmother",
+       "Great Grizzled Yao Guai",
+       "Imposter Sheepsquatch",
+       "Lieutenant Tactical Unit",
+       "Lost Stormwalker",
+       "Lost Tempest",
+       "Lost Voltaic Lieutenant",
+       "Organics Disposal Unit",
+       "Pacification Unit",
+       "Rust Guard Lieutenant",
+       "Rust Raider Reaver",
+       "Rust Raider Savage",
+       "Sinister Mothman",
+       "Super Mutant Firestarter",
+       "Super Mutant Lieutenant",
+       "Yao Guai"
+      ],
+      "count": 26,
+      "lists": [
+       "HIDE_LLD_GangLieutenant",
+       "HIDE_LLD_WL_Miniboss",
+       "HIDE_LLD_Wildcard_Cultist_Common",
+       "HIDE_LLD_Wildcard_Cultist_Rare",
+       "HIDE_LLD_Wildcard_FEV_Common",
+       "HIDE_LLD_Wildcard_FEV_Rare",
+       "HIDE_LLD_Wildcard_Lost_Common",
+       "HIDE_LLD_Wildcard_Lost_Rare",
+       "HIDE_LLD_Wildcard_Robot_Common",
+       "HIDE_LLD_Wildcard_Robot_Rare",
+       "HIDE_LLD_Wildcard_RustRaider_Common",
+       "HIDE_LLD_Wildcard_RustRaider_Rare"
+      ]
+     },
+     {
+      "label": "Regular gang fighters",
+      "order": 3,
+      "rolls": 2,
+      "names": [],
+      "count": 35,
+      "lists": [
+       "HIDE_LLD_GangGeneral"
+      ]
+     }
+    ],
+    "ammo": [
+     {
+      "names": [
+       "5mm Round"
+      ],
+      "min": 9,
+      "max": 20,
+      "chance": 100
+     },
+     {
+      "names": [
+       ".50 Round"
+      ],
+      "min": 6,
+      "max": 12,
+      "chance": 100
+     },
+     {
+      "names": [
+       "Cryo Cell",
+       "Fuel"
+      ],
+      "min": 6,
+      "max": 9,
+      "chance": 100
+     },
+     {
+      "names": [
+       "2mm Electromagnetic Cartridge",
+       "Plasma Cartridge"
+      ],
+      "min": 4,
+      "max": 8,
+      "chance": 100
+     },
+     {
+      "names": [
+       ".38 Round",
+       "10mm Round",
+       "5.56 Round",
+       "Fusion Cell",
+       "Shotgun Shell"
+      ],
+      "min": 2,
+      "max": 5,
+      "chance": 100
+     },
+     {
+      "names": [
+       ".308 Round",
+       ".44 Round",
+       ".45 Round",
+       ".50 Cal Ball",
+       "Alien Blaster Round",
+       "Arrow",
+       "Cannonball",
+       "Crossbow Bolt",
+       "Gamma Round",
+       "Harpoon",
+       "Railway Spike",
+       "Ultracite .38 Round",
+       "Ultracite 2mm Electromagnetic Cartridge"
+      ],
+      "min": 2,
+      "max": 4,
+      "chance": 100
+     },
+     {
+      "names": [
+       "40mm Grenade"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 45
+     },
+     {
+      "names": [
+       "Missile"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 20
+     },
+     {
+      "names": [
+       "Mini Nuke"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 5
+     },
+     {
+      "names": [
+       "Fusion Core",
+       "Plasma Core"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 2
+     }
+    ],
+    "ammoList": {
+     "edid": "LLS_DailyOps_Contextual_AmmoType_All",
+     "formid": "005DC32F"
+    }
+   },
+   "columns": [
+    "Chance of a second ammo drop"
+   ],
+   "steps": [
+    [
+     0,
+     "25%"
+    ],
+    [
+     1,
+     "50%"
+    ],
+    [
+     2,
+     "75%"
+    ],
+    [
+     3,
+     "100%"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_HideoutTeamBonus",
+     "0097D56C"
+    ],
+    [
+     "Effect",
+     "PT_HideoutTeamBonusBuff",
+     "0097D56B"
+    ],
+    [
+     "Value the drop lists check",
+     "HideoutTeamBonus_AV",
+     ""
+    ],
+    [
+     "Ammo list",
+     "LLS_DailyOps_Contextual_AmmoType_All",
+     "005DC32F"
+    ],
+    [
+     "Drop lists, gang leader",
+     "HIDE_LLD_GangBoss",
+     ""
+    ],
+    [
+     "Drop lists, lieutenants, minibosses and wildcards",
+     "HIDE_LLD_GangLieutenant, HIDE_LLD_WL_Miniboss, HIDE_LLD_Wildcard_Cultist_Common, HIDE_LLD_Wildcard_Cultist_Rare, HIDE_LLD_Wildcard_FEV_Common, HIDE_LLD_Wildcard_FEV_Rare, HIDE_LLD_Wildcard_Lost_Common, HIDE_LLD_Wildcard_Lost_Rare, HIDE_LLD_Wildcard_Robot_Common, HIDE_LLD_Wildcard_Robot_Rare, HIDE_LLD_Wildcard_RustRaider_Common, HIDE_LLD_Wildcard_RustRaider_Rare",
+     ""
+    ],
+    [
+     "Drop lists, regular gang fighters",
+     "HIDE_LLD_GangGeneral",
+     ""
+    ]
+   ],
+   "sameAs": [
+    "Hideouts (Marked)"
+   ]
+  },
+  {
+   "type": 16,
+   "name": "Hideouts (Marked)",
+   "slug": "hideouts-marked",
+   "what": "Hideout enemies have a chance to drop a second lot of ammo for the gun you're using.",
+   "best": "Letting people know you're running Marked Hideouts, the hardest ones.",
+   "short": "Extra ammo in Hideouts",
+   "link": [
+    "Hideouts Guide",
+    "/df/hideouts/hideouts-guide/"
+   ],
+   "working": true,
+   "counts": [
+    "Gang leaders, lieutenants, regular gang fighters and most minibosses, in every Hideout from Basic to Marked"
+   ],
+   "notCounts": [
+    "Anything outside a Hideout."
+   ],
+   "added": "",
+   "kind": "loot",
+   "loot": {
+    "chance": {
+     "25": 25,
+     "50": 50,
+     "75": 75,
+     "100": 100
+    },
+    "enemies": [
+     {
+      "label": "Gang leader",
+      "order": 1,
+      "rolls": 10,
+      "names": [
+       "Alien Commander",
+       "Cultist Grand Revelator",
+       "Lost Voltaic Commander",
+       "Master Tactical Unit",
+       "Rust Guard Warmaster",
+       "Super Mutant Conquerer"
+      ],
+      "count": 6,
+      "lists": [
+       "HIDE_LLD_GangBoss"
+      ]
+     },
+     {
+      "label": "Lieutenants, minibosses and wildcards",
+      "order": 2,
+      "rolls": 8,
+      "names": [
+       "Aberrant Mutant Hound",
+       "Alien Controller",
+       "Bloated Monstrosity",
+       "Brood Lurker",
+       "COB-E Prototype",
+       "Cranial Expert",
+       "Cultist Lieutenant",
+       "Cultist Whisper",
+       "Facility Administrator",
+       "Filtration Efficiency Unit",
+       "Grandmother",
+       "Great Grizzled Yao Guai",
+       "Imposter Sheepsquatch",
+       "Lieutenant Tactical Unit",
+       "Lost Stormwalker",
+       "Lost Tempest",
+       "Lost Voltaic Lieutenant",
+       "Organics Disposal Unit",
+       "Pacification Unit",
+       "Rust Guard Lieutenant",
+       "Rust Raider Reaver",
+       "Rust Raider Savage",
+       "Sinister Mothman",
+       "Super Mutant Firestarter",
+       "Super Mutant Lieutenant",
+       "Yao Guai"
+      ],
+      "count": 26,
+      "lists": [
+       "HIDE_LLD_GangLieutenant",
+       "HIDE_LLD_WL_Miniboss",
+       "HIDE_LLD_Wildcard_Cultist_Common",
+       "HIDE_LLD_Wildcard_Cultist_Rare",
+       "HIDE_LLD_Wildcard_FEV_Common",
+       "HIDE_LLD_Wildcard_FEV_Rare",
+       "HIDE_LLD_Wildcard_Lost_Common",
+       "HIDE_LLD_Wildcard_Lost_Rare",
+       "HIDE_LLD_Wildcard_Robot_Common",
+       "HIDE_LLD_Wildcard_Robot_Rare",
+       "HIDE_LLD_Wildcard_RustRaider_Common",
+       "HIDE_LLD_Wildcard_RustRaider_Rare"
+      ]
+     },
+     {
+      "label": "Regular gang fighters",
+      "order": 3,
+      "rolls": 2,
+      "names": [],
+      "count": 35,
+      "lists": [
+       "HIDE_LLD_GangGeneral"
+      ]
+     }
+    ],
+    "ammo": [
+     {
+      "names": [
+       "5mm Round"
+      ],
+      "min": 9,
+      "max": 20,
+      "chance": 100
+     },
+     {
+      "names": [
+       ".50 Round"
+      ],
+      "min": 6,
+      "max": 12,
+      "chance": 100
+     },
+     {
+      "names": [
+       "Cryo Cell",
+       "Fuel"
+      ],
+      "min": 6,
+      "max": 9,
+      "chance": 100
+     },
+     {
+      "names": [
+       "2mm Electromagnetic Cartridge",
+       "Plasma Cartridge"
+      ],
+      "min": 4,
+      "max": 8,
+      "chance": 100
+     },
+     {
+      "names": [
+       ".38 Round",
+       "10mm Round",
+       "5.56 Round",
+       "Fusion Cell",
+       "Shotgun Shell"
+      ],
+      "min": 2,
+      "max": 5,
+      "chance": 100
+     },
+     {
+      "names": [
+       ".308 Round",
+       ".44 Round",
+       ".45 Round",
+       ".50 Cal Ball",
+       "Alien Blaster Round",
+       "Arrow",
+       "Cannonball",
+       "Crossbow Bolt",
+       "Gamma Round",
+       "Harpoon",
+       "Railway Spike",
+       "Ultracite .38 Round",
+       "Ultracite 2mm Electromagnetic Cartridge"
+      ],
+      "min": 2,
+      "max": 4,
+      "chance": 100
+     },
+     {
+      "names": [
+       "40mm Grenade"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 45
+     },
+     {
+      "names": [
+       "Missile"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 20
+     },
+     {
+      "names": [
+       "Mini Nuke"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 5
+     },
+     {
+      "names": [
+       "Fusion Core",
+       "Plasma Core"
+      ],
+      "min": 1,
+      "max": 1,
+      "chance": 2
+     }
+    ],
+    "ammoList": {
+     "edid": "LLS_DailyOps_Contextual_AmmoType_All",
+     "formid": "005DC32F"
+    }
+   },
+   "columns": [
+    "Chance of a second ammo drop"
+   ],
+   "steps": [
+    [
+     0,
+     "25%"
+    ],
+    [
+     1,
+     "50%"
+    ],
+    [
+     2,
+     "75%"
+    ],
+    [
+     3,
+     "100%"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_MarkedHideoutTeamBonus",
+     "0097D56D"
+    ],
+    [
+     "Effect",
+     "PT_HideoutTeamBonusBuff",
+     "0097D56B"
+    ],
+    [
+     "Value the drop lists check",
+     "HideoutTeamBonus_AV",
+     ""
+    ],
+    [
+     "Ammo list",
+     "LLS_DailyOps_Contextual_AmmoType_All",
+     "005DC32F"
+    ],
+    [
+     "Drop lists, gang leader",
+     "HIDE_LLD_GangBoss",
+     ""
+    ],
+    [
+     "Drop lists, lieutenants, minibosses and wildcards",
+     "HIDE_LLD_GangLieutenant, HIDE_LLD_WL_Miniboss, HIDE_LLD_Wildcard_Cultist_Common, HIDE_LLD_Wildcard_Cultist_Rare, HIDE_LLD_Wildcard_FEV_Common, HIDE_LLD_Wildcard_FEV_Rare, HIDE_LLD_Wildcard_Lost_Common, HIDE_LLD_Wildcard_Lost_Rare, HIDE_LLD_Wildcard_Robot_Common, HIDE_LLD_Wildcard_Robot_Rare, HIDE_LLD_Wildcard_RustRaider_Common, HIDE_LLD_Wildcard_RustRaider_Rare",
+     ""
+    ],
+    [
+     "Drop lists, regular gang fighters",
+     "HIDE_LLD_GangGeneral",
+     ""
+    ]
+   ],
+   "sameAs": [
+    "Hideouts"
+   ]
+  },
+  {
+   "type": 1,
+   "name": "Hunting",
+   "slug": "hunting",
+   "what": "You earn more XP for killing legendary enemies (the ones with stars next to their name).",
+   "best": "Farming legendary enemies.",
+   "short": "XP from legendary kills",
+   "link": null,
+   "working": true,
+   "counts": [
+    "Legendary enemies of any star rating"
+   ],
+   "notCounts": [
+    "Normal enemies: they give their usual XP."
+   ],
+   "added": "",
+   "kind": "xp",
+   "columns": [
+    "Bonus XP",
+    "1,000 XP becomes"
+   ],
+   "steps": [
+    [
+     0,
+     "+25%",
+     "1,250"
+    ],
+    [
+     1,
+     "+50%",
+     "1,500"
+    ],
+    [
+     2,
+     "+75%",
+     "1,750"
+    ],
+    [
+     3,
+     "+100%",
+     "2,000"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_HuntingTeamBonus",
+     "005C492B"
+    ],
+    [
+     "Effect",
+     "PT_HuntingTeamBonusBuff",
+     "005C4929"
+    ],
+    [
+     "Perk it applies",
+     "PT_HuntingTeamBonusPerk",
+     "005C492A"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 14,
+   "name": "Raids",
+   "slug": "raids",
+   "what": "Your weapons wear out more slowly inside the raid.",
+   "best": "Running the raid without having to stop and repair.",
+   "short": "Less weapon wear in raids",
+   "link": null,
+   "working": true,
+   "counts": [
+    "Any weapon you use in Gleaming Depths"
+   ],
+   "notCounts": [
+    "Armour and Power Armour: they wear out as normal.",
+    "Anywhere outside the raid."
+   ],
+   "added": "",
+   "kind": "durability",
+   "columns": [
+    "Weapon wear"
+   ],
+   "steps": [
+    [
+     0,
+     "25% less"
+    ],
+    [
+     1,
+     "50% less"
+    ],
+    [
+     2,
+     "75% less"
+    ],
+    [
+     3,
+     "No wear at all"
+    ]
+   ],
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_RaidTeamBonus",
+     "007A2BAA"
+    ],
+    [
+     "Effect",
+     "PT_RaidTeamBonusBuff",
+     "007A2F8C"
+    ],
+    [
+     "Perk it applies",
+     "PT_RaidTeamBonusPerk",
+     "007A2F8D"
+    ]
+   ],
+   "sameAs": []
+  },
+  {
+   "type": 2,
+   "name": "Roleplay",
+   "slug": "roleplay",
+   "what": "The game says this team raises your Charisma, but that bonus isn't switched on for players in the game files, so you shouldn't get it. The numbers below are what it's set up to give.",
+   "best": "Finding other roleplayers. For a bonus, pick another team.",
+   "short": "Charisma",
+   "link": [
+    "Charisma Guide",
+    "/bnb/specials-stats/charisma/charisma-guide/"
+   ],
+   "working": false,
+   "counts": [],
+   "notCounts": [],
+   "added": "",
+   "kind": "stat",
+   "stat": "Charisma",
+   "columns": [
+    "Charisma"
+   ],
+   "steps": [
+    [
+     0,
+     "+1"
+    ],
+    [
+     1,
+     "+2"
+    ],
+    [
+     2,
+     "+3"
+    ],
+    [
+     3,
+     "+4"
+    ]
+   ],
+   "statNote": "Charisma gets you better prices from vendors. It doesn't help with sharing perk cards, because only your own Charisma points count for that.",
+   "technical": [
+    [
+     "Bonus spell",
+     "PT_RoleplayTeamBonus",
+     "005B7617"
+    ],
+    [
+     "Effect",
+     "AbFortifyCharisma",
+     "0004B268"
+    ]
+   ],
+   "sameAs": []
+  }
+ ]
+}
