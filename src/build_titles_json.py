@@ -171,6 +171,20 @@ EVENT_ROUTES_SUPERSEDED: List[str] = []
 
 
 HIDDEN_UNLOCKS: Dict[str, Dict[str, Any]] = {}
+# Titles on a named enemy's death list (title_enemy_drops.py, 27 Dec 2026).
+ENEMY_DROPS: Dict[str, str] = {}
+UNKNOWN_OBTAIN = "Complete the Event/Activity: (unknown)"
+
+
+def fill_unknown(how: str, conds: List[str], extra: Dict[str, Any]) -> Tuple[str, bool]:
+    """(how, cut) for a title no reward or challenge explained: the enemy that drops
+    it, or cut when the only challenge that unlocks it is itself cut (zzz_)."""
+    if how != UNKNOWN_OBTAIN:
+        return how, False
+    drop = ENEMY_DROPS.get((cobj_token_from_condition(conds) or "").upper())
+    if drop:
+        return drop, False
+    return how, (extra.get("cobjGNAM_EDID") or "").lower().startswith("zzz")
 
 
 def now_iso() -> str:
@@ -1757,6 +1771,8 @@ def title_source(how: str, unlock_type: str, cut: bool, is_ltb: bool = False) ->
         return "Mini Season"
     if "scoreboard" in h or "unlocked if you have claimed" in h or ut == "season_score":
         return "Scoreboard"
+    if h.startswith("drops from enemies:"):
+        return "Enemy"
     if "daily ops" in h:
         return "Ops"
     if "infestation" in h:
@@ -3257,6 +3273,15 @@ def main() -> int:
         print(f"[titles] WARNING: hidden unlocks unavailable ({exc})")
         HIDDEN_UNLOCKS = {}
 
+    global ENEMY_DROPS
+    try:
+        import title_enemy_drops
+        ENEMY_DROPS = title_enemy_drops.load(args.tsv_root or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tsv"))
+        print(f"[titles] titles dropped by a named enemy: {len(ENEMY_DROPS)}")
+    except Exception as exc:
+        print(f"[titles] WARNING: enemy drops unavailable ({exc})")
+        ENEMY_DROPS = {}
+
     args.cmpt = _autofill_paths(args.tsv_root, args.cmpt, ["**/*CMPT*.tsv"])
     args.plyt = _autofill_paths(args.tsv_root, args.plyt, ["**/*PLYT*.tsv", "**/*Player*Title*.tsv", "**/*PlayerTitles*.tsv"])
     args.book = _autofill_paths(args.tsv_root, args.book, ["**/*BOOK*.tsv"])
@@ -3546,6 +3571,9 @@ def main() -> int:
             if _edid_lower in DROP_RATE_OVERRIDES:
                 dr = DROP_RATE_OVERRIDES[_edid_lower]
 
+        how, _cut_unlock = fill_unknown(how, conds, extra)
+        is_cut = starts_cut(edid) or _cut_unlock
+
         tradeable = False  # camp default
         k_edid = _norm_key(edid)
         k_title = _norm_key(title)
@@ -3612,8 +3640,8 @@ def main() -> int:
             ),
             "conditions": conds,
             "condCount": len(conds),
-            "howToObtain": tidy_how_to_obtain(cut_obtain(how, starts_cut(edid))),
-            "source": title_source(tidy_how_to_obtain(cut_obtain(how, starts_cut(edid))), unlock_type, starts_cut(edid),
+            "howToObtain": tidy_how_to_obtain(cut_obtain(how, is_cut)),
+            "source": title_source(tidy_how_to_obtain(cut_obtain(how, is_cut)), unlock_type, is_cut,
                                    any((e or "").lower() in ltb_title_dates for e in (extra.get("entitlementEdids") or []))),
             "images": [image_url] if image_url else [],
             "dropRate": dr,
@@ -3625,7 +3653,7 @@ def main() -> int:
             "stopsDropping": title_stops_dropping(stops_by_book, conds, extra),
             "unlockType": unlock_type,
             "seasonNumber": sn,
-            "cutContent": starts_cut(edid),
+            "cutContent": is_cut,
             "debug": extra,
         })
 
@@ -3708,6 +3736,9 @@ def main() -> int:
             if _edid_lower in DROP_RATE_OVERRIDES:
                 dr = DROP_RATE_OVERRIDES[_edid_lower]
 
+        how, _cut_unlock = fill_unknown(how, conds, extra)
+        is_cut = starts_cut(edid) or _cut_unlock
+
         tradeable = False  # player default
         k_edid = _norm_key(edid)
         k_title = _norm_key(title_display)
@@ -3770,8 +3801,8 @@ def main() -> int:
             ),
             "conditions": conds,
             "condCount": len(conds),
-            "howToObtain": tidy_how_to_obtain(cut_obtain(how, starts_cut(edid))),
-            "source": title_source(tidy_how_to_obtain(cut_obtain(how, starts_cut(edid))), unlock_type, starts_cut(edid),
+            "howToObtain": tidy_how_to_obtain(cut_obtain(how, is_cut)),
+            "source": title_source(tidy_how_to_obtain(cut_obtain(how, is_cut)), unlock_type, is_cut,
                                    any((e or "").lower() in ltb_title_dates for e in (extra.get("entitlementEdids") or []))),
             "images": [image_url] if image_url else [],
             "dropRate": dr,
@@ -3783,7 +3814,7 @@ def main() -> int:
             "stopsDropping": title_stops_dropping(stops_by_book, conds, extra),
             "unlockType": unlock_type,
             "seasonNumber": sn,
-            "cutContent": starts_cut(edid),
+            "cutContent": is_cut,
             "debug": extra,
         })
 

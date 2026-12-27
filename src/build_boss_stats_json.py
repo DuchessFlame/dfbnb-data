@@ -9,7 +9,7 @@ Builds the data behind three flat written-guide pages on buffsnbrew.com:
   /df/bounty-hunting/head-hunts/head-hunt-groups/    -> dist/boss_stats/head_hunts.json
   /df/bounty-hunting/head-hunts/skyline-valley-head-hunt-boss-stats/
                                                       -> dist/boss_stats/head_hunts_skyline.json
-  /df/hideouts/hideout-boss-stats/                   -> dist/boss_stats/hideouts.json (PTS only for now)
+  /df/hideouts/<hideout>/boss-stats/                -> dist/boss_stats/hideouts.json (PTS only for now)
                                                         (page title: Head Hunt Boss Stats)
 
 Every page has the same layout, rendered by df-bnb-boss-stats.js:
@@ -1098,6 +1098,34 @@ def _hide_scaling_section(game: Game, sc, actors):
     return {"intro": INTRO["hideouts"]["scaling"], "difficulties": [d["name"] for d in sc["diffs"]], "rows": rows}
 
 
+def _hide_enemy_types(game: Game, actors):
+    """What each enemy is and which legendary effects work on it, from
+    data/hideouts/enemy_types_<channel>.tsv (src/read_hideout_enemies_lore.py)."""
+    path = os.path.join(ROOT, "data", "hideouts", f"enemy_types_{'pts' if (PTS or PTS_LABEL) else 'live'}.tsv")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        by = {r["NPC_EDID"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    sp = lambda v: [x for x in (v or "").split("|") if x]
+    for a in actors:
+        r = by.get(a.get("edid", ""))
+        if r:
+            a["enemyType"] = r["type"] + (f" ({r['kind']})" if r["kind"] else "")
+            a["effectsWeapon"], a["effectsArmour"] = sp(r["weapon_effects"]), sp(r["armour_effects"])
+
+
+def _hide_places():
+    """(EDID -> Hideout names) for the wildlife and placed minibosses of each Hideout."""
+    path = os.path.join(ROOT, "data", "hideouts", f"wildlife_{'pts' if (PTS or PTS_LABEL) else 'live'}.tsv")
+    out = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if r["hideout"] not in out.setdefault(r["NPC_EDID"], []):
+                    out[r["NPC_EDID"]].append(r["hideout"])
+    return out
+
+
 def _hide_health_section(bosses, sc, intro):
     """Health per difficulty; bosses on the same health curve + scaling share a row."""
     groups = {}
@@ -1176,6 +1204,14 @@ def build_hideouts(game: Game):
                 continue
             mini_seen.add((edid, b["faction"]))
             bosses.append(b)
+    # Minibosses placed in a Hideout but only woken by a button or the bell.
+    where = _hide_places()
+    for edid, names_ in sorted(where.items()):
+        if "_Miniboss_" in edid and edid in game.npc and not any(b["edid"] == edid for b in bosses):
+            for nm in names_:
+                b = game.npc_stats(edid)
+                b.update(faction=f"{nm} miniboss", role="Hidden miniboss", weapons=[])
+                bosses.append(b)
     # Remaining Hideout wildlife (HIDE_WL_*, not a miniboss).
     for edid in sorted(game.npc):
         if edid.startswith("HIDE_WL_") and "_Miniboss_" not in edid:
@@ -1185,6 +1221,7 @@ def build_hideouts(game: Game):
             n["faction"] = "Hideout wildlife"
             n["role"] = "mob"
             n["loadout"] = "Wildlife"
+            n["hideouts"] = where.get(edid, [])
             npcs.append(n)
 
     mutations = mutation_list(game, "HIDELieutenantSpellFormList")
@@ -1196,6 +1233,7 @@ def build_hideouts(game: Game):
                        "summary": " ".join(x["detail"] or x["summary"] for x in parts).strip()})
     for n in bosses + support + npcs:
         _hide_apply_scaling(game, n, sc)
+    _hide_enemy_types(game, bosses + support + npcs)
     scaling = _hide_scaling_section(game, sc, bosses + support + npcs)
     mech_rows = []
     if scaling:
@@ -1278,6 +1316,7 @@ def build_drifter(game: Game):
             ["Crippled limbs", "His limbs cannot be crippled"]]
     if b.get("epicRank") is not None:
         rows.append(["Epic rank", f"{b['epicRank']:g}"])
+    _hide_enemy_types(game, [b] + npcs)
     return {
         "page": "drifter",
         "labels": {"mutations": "Boss Abilities", "mutationCol": "Ability"},

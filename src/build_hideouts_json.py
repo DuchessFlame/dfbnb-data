@@ -7,6 +7,9 @@ Feeds df-bnb-hideouts.js on four pages:
   /df/hideouts/hideouts-guide/       how runs work, difficulties, bonus objectives
   /df/hideouts/hideout-leads/        where each lead drops + Tinker's Workbench recipes
   /df/hideouts/hideout-locations/    every Hideout with a map marker
+  /df/hideouts/<hideout>/{guide,cache-locations,button-locations,wildcard-spawn,lore}/
+                                     one set of pages per Hideout (27 Dec 2026); its
+                                     boss-stats page reads boss_stats/hideouts.json
   /df/hideouts/hideout-all-rewards/  completion rewards, Fallen Deputy's Packs,
                                      Hideout Caches, The Drifter
 (Boss stats are their own page: build_boss_stats_json.py -> boss_stats/hideouts.json.)
@@ -29,8 +32,14 @@ Inputs - all from exports, nothing typed per item:
                    Drifter Loot Bag) - the CONT export has no inventory column, so
                    this is read once from the ESM (esm notes in that file's header).
   data/hideouts/caches_<channel>.tsv      every Hideout Cache spot, numbered (written by
-                   render_hideout_cache_maps.py from the ESM); feeds hideoutCaches
+                   render_hideout_cache_maps.py from the ESM); feeds places[].caches
   data/server_listing.tsv                 cache maps / photos show only once uploaded
+  data/hideouts/points_<channel>.tsv      hidden buttons + wildcard spawns, and
+  data/hideouts/settings_<channel>.tsv    recommended levels + quest script numbers (both
+                   written by render_hideout_point_maps.py from the ESM)
+  data/hideouts/enemy_types_ / wildlife_<channel>.tsv, lore_<channel>.json
+                   what each enemy is + which legendary effects work on it, each Hideout's
+                   wildlife, its notes / holotapes / terminals (read_hideout_enemies_lore.py)
   data/hideouts/locations_<channel>.tsv   map markers (esm_scan_placements.py --names)
 
 Channel: DFBNB_CHANNEL=pts reads tsv/pts and the *_pts data files. Writes
@@ -315,7 +324,25 @@ def drifter_extras(drifter, globs, recipes, misc, locs, in_files):
                            if "HIDE_SetBonus_SecretService_Drifter_ReflectivePerk" in present else None)
 
 
-CACHE_IMAGES = IMAGE_BASE + "hideout-cache-locations/"
+
+
+def uploaded():
+    """Paths under wp-content/uploads that are on the server."""
+    listing = os.path.join(REPO, "data", "server_listing.tsv")
+    if not os.path.exists(listing):
+        return set()
+    with open(listing, encoding="utf-8") as fh:
+        return {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
+
+
+def reward_label(t):
+    """'Quest Rewards Easy Weapon Mods' / 'Hard Weapon Mods Recipes (x2)' -> 'Weapon Mod Plans (x2)'"""
+    t = re.sub(r"^Quest Rewards ", "", t)
+    t = re.sub(r"^(Easy|Medium|Hard|Marked) ", "", t)
+    for a, b in (("Weapon Mods Recipes", "Weapon Mod Plans"), ("Weapon Mods", "Weapon Mod Plans"),
+                 ("Legendaries", "Legendary Items"), ("Misc", "Supplies")):
+        t = t.replace(a, b)
+    return t
 
 
 def pack_label(t):
@@ -469,38 +496,165 @@ def rewards_checklist(E, names):
     drifter = [i for i in group(droot, [x for x in dsrc if x[2]]) if not i["id"].endswith("Grenade_Crackler")]
     return {"challenges": chal,
             "pack": pack_rows,
+            "titles": wildcards(E, enemy_types()),
             "drifter": drifter}
 
 
-def hideout_caches(active):
-    """/df/hideouts/hideout-cache-locations/ (27 Dec 2026): one row per cache.
-    A Hideout that is built but not on the game's pick list (HIDELocationFormlist)
-    comes through as active: false, so the page shows it without counting it."""
-    path = os.path.join(DATA, f"caches_{CHANNEL}.tsv")
+def data_tsv(name):
+    path = os.path.join(DATA, f"{name}_{CHANNEL}.tsv")
     if not os.path.exists(path):
         return []
-    listing = os.path.join(REPO, "data", "server_listing.tsv")
-    up = set()
-    if os.path.exists(listing):
-        with open(listing, encoding="utf-8") as fh:
-            up = {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
-    def pic(fn):
-        url = CACHE_IMAGES + fn
-        return url if url.replace("/wp-content/uploads/", "", 1) in up else ""
-    out = {}
     with open(path, encoding="utf-8") as fh:
-        for r in csv.DictReader(fh, delimiter="\t"):
-            h = out.setdefault(r["hideout"], {"name": r["hideout"], "slug": r["slug"],
-                                              "active": r["hideout"].lower() in active,
-                                              "caches": [], "maps": []})
-            lv, lvs, n = int(r["level"]), int(r["levels"]), int(r["n"])
-            h["caches"].append({"id": r["ref"], "n": n, "level": lv, "levels": lvs,
-                                "map": pic(f"{r['slug']}-cache-{n}-map.jpg"),
-                                "photo": pic(f"{r['slug']}-cache-{n}-location.avif"),
-                                "closeup": pic(f"{r['slug']}-cache-{n}-close-up.avif")})
-            u = pic(f"{r['slug']}-caches" + ("" if lvs == 1 else f"-level-{lv}") + ".jpg")
-            if u and all(m["url"] != u for m in h["maps"]):
-                h["maps"].append({"name": r["hideout"], "desc": "Every cache" if lvs == 1 else f"Level {lv} of {lvs}", "url": u})
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+GANGS = {"Lost": "The Lost", "FEV": "Super Mutants", "Robot": "Robots",
+         "Cultist": "Mothman Cultists", "RustRaider": "Rust Raiders"}
+
+
+def wildcards(E, types):
+    """The enemies that can drop a player title (27 Dec 2026): each gang's common and
+    rare wildcard (HIDE_<gang>Wildcard_Common / _Rare). The title is on the enemy's own
+    death list (INAM), stops once learnt; rate = rng76 on that list."""
+    ed = {v: k for k, v in E.d.lvli.edid_by_formid.items()}
+    books = {r["FormID"].upper(): r for r in rows("BOOK_Export_*.tsv", exclude=("Locations",)) if r.get("FormID")}
+    out = []
+    for r in rows("NPC_Export_*.tsv", exclude=("PRPS", "Refs")):
+        m = re.match(r"^HIDE_(\w+?)Wildcard_(Common|Rare)$", r.get("EDID") or "")
+        inam = (r.get("INAM_EDID") or "").strip()
+        if not m or inam not in ed:
+            continue
+        for e in E.d.lvli.entries_by_list.get(ed[inam], []):
+            fid, edid, sig = ref_parts(e.get("LVLO_Reference"))
+            if sig != "BOOK" or "PlayerTitle" not in edid:
+                continue
+            b = books.get(fid.upper()) or {}
+            out.append({"id": fid.upper(), "name": b.get("FULL") or E.name(fid, edid), "type": "Player Title", "base": "", "desc": "",
+                        "affix": " or ".join(x for x in ("Prefix", "Suffix") if f"_{x}_" in edid),
+                        "enemy": (r.get("FULL") or "").strip(), "gang": GANGS.get(m.group(1), m.group(1)), "rare": m.group(2) == "Rare", "enemyType": types.get(r["EDID"]),
+                        "tradeable": "NonPlayerTradable" not in "\t".join(str(v) for v in b.values()),
+                        "stops": any("HasLearnedRecipe" in (e.get(f"Cond{i}") or "") for i in range(1, 11)),
+                        "image": "",
+                        "sources": [{"route": "Enemies", "name": (r.get("FULL") or "").strip(), "rate": round(E.R.appearance_prob(ed[inam], fid) * 100, 4)}],
+                        "records": [["BOOK", fid, edid], ["NPC_", r["FormID"], r["EDID"]], ["LVLI", ed[inam], inam]]})
+    return sorted(out, key=lambda i: (i["gang"].replace("The ", ""), i["rare"], i["name"]))
+
+
+def run_rules(globs, sett, hideouts):
+    """Chances and timers the Hideout quest rolls (GLOB export + settings tsv)."""
+    g = globs.get
+    fl = rows("FLST_Export_*_Entries.tsv")
+    haz = {}
+    for r in fl:
+        m = re.match(r"^HIDE0\d(\w+?)HazardKeywordFormList$", r.get("FLST_EDID") or "")
+        full = (r.get("Entry_FULL") or "").strip()
+        if m and full and full != "None" and not re.match(r"^Hazard \d+$", full):
+            haz.setdefault(re.sub(r" Hazards$", "", r.get("FLST_FULL") or ""), []).append(full)
+    # The lists use working names ("Immortality Center"); show the name players see.
+    words = lambda t: {w for w in re.findall(r"[a-z]+", t.lower()) if len(w) >= 5}
+    haz = [{"hideout": next((h["name"] for h in hideouts if words(h["name"]) & words(k)), k),
+            "active": any(h["active"] for h in hideouts if words(h["name"]) & words(k)), "hazards": v} for k, v in haz.items()]
+    mut = [(r.get("Entry_FULL") or "").strip() for r in fl if r.get("FLST_EDID") == "HIDEMutationConfigList"]
+    return {"hazardChance": {k: g(f"HIDEHazardChance{k}Global") for k in DIFF_ORDER},
+            "drifterChance": {k: g(f"HIDEDrifterChance{k}Global") for k in DIFF_ORDER},
+            "minibossChanceLethal": sett.get("iMinibossChanceHard"),
+            "gangMutated": sett.get("fPercentOfGangMutated"), "backfillMutated": sett.get("fPercentOfBackfillMutated"),
+            "bossTimer": g("HIDEBonusObjectiveSecondsGlobal"), "drifterWarning": g("HIDE_Drifter_StageTimer"),
+            "drifterTimer": g("HIDE_Drifter_EncounterTimer"),
+            "wildcardRare": g("HIDE_WildcardWeight_Rare"), "hazards": haz, "mutations": [m for m in mut if m]}
+
+
+def enemy_types():
+    """NPC EDID -> {type, kind, weapon[], armour[]} (read_hideout_enemies_lore.py)."""
+    sp = lambda v: [x for x in (v or "").split("|") if x]
+    return {r["NPC_EDID"]: {"type": r["type"], "kind": r["kind"], "weapon": sp(r["weapon_effects"]), "armour": sp(r["armour_effects"])}
+            for r in data_tsv("enemy_types")}
+
+
+def npc_names():
+    """HIDE_ enemy EDID -> in-game name. Placeholder names ("enc01") come back as ""."""
+    bad = re.compile(r"^(enc\d+|Default.*|Material Swap.*)$", re.I)
+    out = {}
+    for r in rows("NPC_Export_*.tsv", exclude=("PRPS", "Refs")):
+        if (r.get("EDID") or "").startswith("HIDE_"):
+            f = (r.get("FULL") or "").strip()
+            out[r["EDID"]] = "" if bad.match(f) else f
+    return out
+
+
+def gang_types(types, names):
+    """Per gang: every kind of enemy in it and the legendary effects that work."""
+    role = r"(Boss|Lieutenant|CloseRange|MediumRange|LongRange|Support|Interference|Popcorn|Wildcard_Common|Wildcard_Rare)"
+    out = []
+    for tok, label in GANGS.items():
+        seen = {}
+        for e, t in types.items():
+            if re.match(rf"^HIDE_{tok}{role}$", e):
+                k = (t["type"], tuple(t["weapon"]), tuple(t["armour"]))
+                seen.setdefault(k, {"type": t["type"], "weapon": t["weapon"], "armour": t["armour"], "kinds": set(), "enemies": []})
+                seen[k]["kinds"].add(t["kind"]); seen[k]["enemies"].append(names.get(e) or "")
+        for v in seen.values():
+            v["kinds"] = sorted(x for x in v["kinds"] if x); v["enemies"] = sorted({x for x in v["enemies"] if x}); v["count"] = len(v["enemies"])
+        out.append({"gang": label, "groups": sorted(seen.values(), key=lambda v: -v["count"])})
+    return sorted(out, key=lambda g: g["gang"].replace("The ", ""))
+
+
+def places(active, locs, types, names):
+    """One block per Hideout for its own pages: caches, buttons, wildcard spawn, boss
+    spots, minibosses, wildlife, lore and maps. active = the quest can pick it now
+    (HIDELocationFormlist). Maps and photos link only once they are on the server."""
+    up = uploaded()
+
+    def pic(slug, fn):
+        url = f"{IMAGE_BASE}{slug}/{fn}"
+        return url if fn and url.replace("/wp-content/uploads/", "", 1) in up else ""
+    lore = {}
+    lp = os.path.join(DATA, f"lore_{CHANNEL}.json")
+    if os.path.exists(lp):
+        with open(lp, encoding="utf-8") as fh:
+            lore = json.load(fh)
+    words = lambda t: {w for w in re.findall(r"[a-z]+", t.lower()) if len(w) >= 5}
+    out = {}
+    for r in data_tsv("caches"):
+        s = r["slug"]
+        h = out.setdefault(s, {"name": r["hideout"], "slug": s, "active": r["hideout"].lower() in active, "caches": [], "points": [],
+                               "bossSpots": 0, "minibossSpots": 0, "minibosses": [], "wildlife": [], "lore": lore.get(s, [])})
+        n = int(r["n"])
+        h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]),
+                            "map": pic(s, f"{s}-cache-{n}-map.jpg"), "photo": pic(s, f"{s}-cache-{n}-location.avif"),
+                            "closeup": pic(s, f"{s}-cache-{n}-close-up.avif")})
+    for r in data_tsv("points"):
+        h = out[r["slug"]]
+        if r["kind"] in ("boss", "miniboss"):
+            h[r["kind"] + "Spots"] += 1
+        elif r["kind"] in ("trap", "sentry", "decon", "bell", "wildcard"):
+            base = f"{r['slug']}-wildcard-spawn" if r["kind"] == "wildcard" else f"{r['slug']}-button-{r['n']}"
+            h["points"].append({"id": r["ref"], "kind": r["kind"], "n": int(r["n"]), "target": r["target"],
+                                "sameFloorCaches": [int(x) for x in r["same_floor_caches"].split(",") if x],
+                                "metresToBossSpot": int(r["metres_to_boss_spot"]),
+                                "map": pic(r["slug"], r["map"]), "photo": pic(r["slug"], base + "-location.avif")})
+    enemy = lambda e, **kw: dict({"edid": e, "name": names.get(e) or {"PestControlBot": "Forever Farmworker", "Miniboss_FiltrationEfficiency": "Filtration Efficiency Unit",
+                                                                       }.get(e.replace("HIDE_WL_", "").replace("_Walker", ""), e)}, **types.get(e, {}), **kw)
+    for r in rows("FLST_Export_*_Entries.tsv"):
+        m = re.match(r"^HIDE0\d(\w+?)MinibossActorFormList$", r.get("FLST_EDID") or "")
+        if m:
+            tok = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1))
+            h = next((x for x in out.values() if words(x["name"]) & words(tok)), None)
+            if h and r.get("Entry_EDID") in types:
+                h["minibosses"].append(enemy(r["Entry_EDID"]))
+    for r in data_tsv("wildlife"):
+        h = out.get(r["slug"])
+        e = enemy(r["NPC_EDID"])
+        dest = h["minibosses"] if "_Miniboss_" in r["NPC_EDID"] else h["wildlife"]
+        if "_Miniboss_" in r["NPC_EDID"]:
+            e["hidden"] = True                 # only woken by a button / the bell
+        if all(x["name"] != e["name"] for x in dest):
+            dest.append(e)
+    KIND = (("cache-locations", "Hideout Caches"), ("button-locations", "Buttons"), ("wildcard-spawn", "Wildcard enemy spawn"), ("boss-spots", "Boss spots"))
+    for h in out.values():
+        h["fullMaps"] = {k: {"name": h["name"], "desc": d, "file": f"{h['slug']}-{k}-map.jpg", "url": pic(h["slug"], f"{h['slug']}-{k}-map.jpg")} for k, d in KIND}
+        loc = next((x for x in locs if x["name"].lower() == h["name"].lower()), None)
+        h["where"] = {"region": loc["region"], "near": loc["nearMarker"], "map": loc["map"]} if loc else None
     return sorted(out.values(), key=lambda h: (not h["active"], h["name"].lower()))
 
 
@@ -526,9 +680,11 @@ def main():
         pts = {L: E.d.curvs.interpolate(fid, L) for L in (50, 100, 200)}
         return {"curve": edid, "atLevel": {str(k): int(round(v)) for k, v in pts.items() if v is not None}}
 
+    sett = {r["setting"]: float(r["value"]) for r in data_tsv("settings")}
     # Completion + bonus objective rows from HIDE_QuestReward_GMRW.
     diffs = {k: {"key": k, "name": (lead_by_diff.get(k) or {}).get("difficulty", k),
-                 "lead": lead_by_diff.get(k), "completion": None, "pack": None} for k in DIFF_ORDER}
+                 "lead": lead_by_diff.get(k), "completion": None, "timedBonus": None, "pack": None,
+                 "recommendedLevel": int(sett["recommended_" + k]) if "recommended_" + k in sett else None} for k in DIFF_ORDER}
     pack_stages = {}
     for g in gm:
         if g["EDID"] != "HIDE_QuestReward_GMRW":
@@ -539,8 +695,12 @@ def main():
             continue
         fid, edid, sig = ref_parts(g.get("RewardedItem"))
         if sig == "LVLI":
-            diffs[diff]["completion"] = {"lvli": edid, "caps": glob_val(globs, g.get("NAM8_CapsGlobal")),
-                                         "xp": xp_curve(g.get("XPCT_XPCurveTable")), "pools": E.pools(fid)}
+            # A second stage = the boss was killed inside the time limit (stage 3000).
+            # Until 27 Dec 2026 that row overwrote the real completion reward.
+            slot = "timedBonus" if any(s not in STAGE_DIFF for s in stages) else "completion"
+            diffs[diff][slot] = {"lvli": edid, "caps": glob_val(globs, g.get("NAM8_CapsGlobal")),
+                                         "xp": xp_curve(g.get("XPCT_XPCurveTable")),
+                                 "pools": [dict(pl, label=reward_label(pl["label"])) for pl in E.pools(fid)]}
         elif sig == "ALCH":
             other = [s for s in stages if s not in STAGE_DIFF]
             pack_stages.setdefault(diff, set()).update(other)
@@ -677,8 +837,13 @@ def main():
             t = re.sub(r"<Alias=([^>]+)>", _alias_words, t[len("(bonus)"):]).strip()
             bonus.append({"index": int(q.get("Index") or 0), "text": t[:1].upper() + t[1:]})
     bonus.sort(key=lambda b: b["index"])
+    types, names_ = enemy_types(), npc_names()
+    plc = places(active, locs, types, names_)
     doc = {
-        "hideoutCaches": hideout_caches(active),
+        "places": plc,
+        "gangTypes": gang_types(types, names_),
+        "drifterType": types.get("HIDE_LvlDrifter_Combatant_Marked"),
+        "runRules": run_rules(globs, sett, plc),
         "rewardsChecklist": rewards_checklist(E, {
             i["formid"].upper(): (i["name"], i.get("base", "")) for pl in drifter["deathLoot"] for i in pl["items"]
             if i.get("base")}),
