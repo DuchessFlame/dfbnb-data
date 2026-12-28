@@ -16715,6 +16715,7 @@
           "key": "SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum",
           "label": "SCORE_S11_ENTM_CAMP_Utility_Collectron_NukaQuantum",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -16722,6 +16723,7 @@
           "key": "SCORE_S14_ENTM_CAMP_Utility_Collectron_AutoMiner",
           "label": "SCORE_S14_ENTM_CAMP_Utility_Collectron_AutoMiner",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -16729,6 +16731,7 @@
           "key": "SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster",
           "label": "SCORE_S17_ENTM_CAMP_Utility_Collectron_Scoutmaster",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -16736,6 +16739,7 @@
           "key": "SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler",
           "label": "SCORE_S22_ENTM_CAMP_Utility_Collectron_RoboButler",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -16743,6 +16747,7 @@
           "key": "SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot",
           "label": "SCORE_S23_ENTM_CAMP_Utility_Collectron_Cornbot",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -16750,13 +16755,22 @@
           "key": "SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand",
           "label": "SCORE_S25_ENTM_CAMP_Utility_Collectron_MrFarmhand",
           "fields": [
+            "howToObtain",
             "releaseDate"
+          ]
+        },
+        {
+          "key": "SCORE_S3_ENTM_CAMP_Utility_Collectron_GoldBot",
+          "label": "SCORE_S3_ENTM_CAMP_Utility_Collectron_GoldBot",
+          "fields": [
+            "howToObtain"
           ]
         },
         {
           "key": "SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola",
           "label": "SCORE_S4_ENTM_CAMP_Utility_Collectron_NukaCola",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -16778,6 +16792,7 @@
           "key": "SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver",
           "label": "SCORE_S8_ENTM_CAMP_Utility_Collectron_Silver",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         }
@@ -17237,9 +17252,6 @@
     "farming_spawns/chems-x-cell_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/cotton-candy-bites_spawns.json": {
-      "structural_change": true
-    },
     "farming_spawns/cram_spawns.json": {
       "structural_change": true
     },
@@ -17258,9 +17270,6 @@
       "removed": [],
       "changed": []
     },
-    "farming_spawns/funnel-cake_spawns.json": {
-      "structural_change": true
-    },
     "farming_spawns/gum-drops_spawns.json": {
       "structural_change": true
     },
@@ -17268,6 +17277,9 @@
       "structural_change": true
     },
     "farming_spawns/honeycomb_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/hotdog_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/imitation-seafood_spawns.json": {
@@ -17282,13 +17294,16 @@
     "farming_spawns/junk-beer-bottle_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/junk-pre-war-money_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/mirelurk-egg_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/noodle-cup_spawns.json": {
+    "farming_spawns/nuka-cherry_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/nuka-cherry_spawns.json": {
+    "farming_spawns/nuka-cranberry_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/nuka-dark_spawns.json": {
@@ -17312,7 +17327,13 @@
     "farming_spawns/nuka-quantum_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/nuka-twist_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/nuka-wild_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/pemmican_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/perfect-bubblegum_spawns.json": {
@@ -17321,7 +17342,7 @@
     "farming_spawns/pork-n-beans_spawns.json": {
       "structural_change": true
     },
-    "farming_spawns/potato-crisps_spawns.json": {
+    "farming_spawns/pre_war_food_pages.json": {
       "structural_change": true
     },
     "farming_spawns/purified-water_spawns.json": {
@@ -33681,8 +33702,7 @@
           "label": "Plan: Medium Supply Crate",
           "fields": [
             "changes",
-            "merged_plans",
-            "obtain_routes"
+            "merged_plans"
           ]
         },
         {
@@ -34231,8 +34251,7 @@
           "key": "PLAN_006369BF",
           "label": "Plan: Ring of Fire Pit",
           "fields": [
-            "changes",
-            "obtain_routes"
+            "changes"
           ]
         },
         {
@@ -34281,16 +34300,14 @@
           "key": "PLAN_006369C6",
           "label": "Plan: Wasteland Loveseat",
           "fields": [
-            "changes",
-            "obtain_routes"
+            "changes"
           ]
         },
         {
           "key": "PLAN_006369C7",
           "label": "Plan: Antler Chandelier",
           "fields": [
-            "changes",
-            "obtain_routes"
+            "changes"
           ]
         },
         {
@@ -42382,7 +42399,8 @@
           "key": "PLAN_008E069B",
           "label": "Plan: Pint-Sized Slasher Hat - Orange",
           "fields": [
-            "changes"
+            "changes",
+            "obtain_routes"
           ]
         },
         {
@@ -45154,6 +45172,7 @@
           "key": "ATX_ENTM_CAMP_Collector_PumpkinPie",
           "label": "ATX_ENTM_CAMP_Collector_PumpkinPie",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45543,6 +45562,7 @@
           "key": "SCORE_S17_ENTM_CAMP_Collector_Pemmican",
           "label": "SCORE_S17_ENTM_CAMP_Collector_Pemmican",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45585,6 +45605,7 @@
           "key": "SCORE_S23_ENTM_CAMP_Collector_CrashedCargoBot",
           "label": "SCORE_S23_ENTM_CAMP_Collector_CrashedCargoBot",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45599,6 +45620,7 @@
           "key": "SCORE_S24_ENTM_CAMP_Collector_SurvivalCache",
           "label": "SCORE_S24_ENTM_CAMP_Collector_SurvivalCache",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45606,6 +45628,7 @@
           "key": "SCORE_S26_ENTM_CAMP_Collector_SkullCollector",
           "label": "SCORE_S26_ENTM_CAMP_Collector_SkullCollector",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45627,6 +45650,7 @@
           "key": "SSE_Resource_CarnalWeeper",
           "label": "SSE_Resource_CarnalWeeper",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45634,6 +45658,7 @@
           "key": "SSE_Resource_CrystalCup",
           "label": "SSE_Resource_CrystalCup",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -45641,6 +45666,7 @@
           "key": "SSE_Resource_Radlily",
           "label": "SSE_Resource_Radlily",
           "fields": [
+            "howToObtain",
             "releaseDate"
           ]
         },
@@ -46611,7 +46637,6 @@
           "key": "005D0F04",
           "label": "Plan: The Gutter",
           "fields": [
-            "images",
             "tradeable"
           ]
         },
@@ -46619,7 +46644,6 @@
           "key": "005D0F06",
           "label": "Plan: Whistle in the Dark",
           "fields": [
-            "images",
             "tradeable"
           ]
         },
@@ -46769,7 +46793,6 @@
           "key": "005FD186",
           "label": "Plan: Unstoppable Monster",
           "fields": [
-            "images",
             "tradeable"
           ]
         },
@@ -46778,13 +46801,6 @@
           "label": "Plan: .44 Medical Malpractice",
           "fields": [
             "tradeable"
-          ]
-        },
-        {
-          "key": "0060A29A",
-          "label": "Plan: Face Breaker",
-          "fields": [
-            "images"
           ]
         },
         {
@@ -48628,13 +48644,6 @@
         {
           "key": "00501925",
           "label": "Plan: T-60 Headlamp Vault Boy",
-          "fields": [
-            "images"
-          ]
-        },
-        {
-          "key": "005D0F04",
-          "label": "Plan: The Gutter",
           "fields": [
             "images"
           ]
