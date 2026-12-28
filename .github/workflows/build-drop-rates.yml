@@ -7,8 +7,11 @@ on:
 permissions:
   contents: write
 
+# When another workflow calls this one, github.workflow is the CALLER's name. The callers
+# (Public Events, Seasonal Events, Expos, Events Rewards) already hold "dist-main", so asking for
+# it again here made the run wait on itself and GitHub failed it every time (28 Dec 2026).
 concurrency:
-  group: dist-main
+  group: ${{ github.workflow == 'Build Drop Rates JSON' && 'dist-main' || format('drop-rates-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -56,6 +59,4 @@ jobs:
 
           git commit -m "Build dist/drop_rates.json"
 
-          git fetch origin main
-          git pull --rebase origin main
-          git push origin main
+          bash tools/ci_push.sh

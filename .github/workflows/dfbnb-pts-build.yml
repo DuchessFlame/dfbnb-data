@@ -141,6 +141,9 @@ jobs:
           git show HEAD:dist/atom_shop.json > dist/atom_shop.json || echo "::warning::no dist/atom_shop.json in HEAD"
           git show HEAD:dist/bundles.json > dist/bundles.json || echo "::warning::no dist/bundles.json in HEAD"
           git checkout HEAD -- dist/season_images || echo "::warning::no dist/season_images in HEAD"
+          # The shared picture library too (28 Dec 2026). Without it every picture counts as "on the server",
+          # so each PTS build pointed 40 fishing items at files that don't exist and Check Pictures went red.
+          git show HEAD:dist/image_index.json > dist/image_index.json || echo "::warning::no dist/image_index.json in HEAD"
 
       # ===== DROP RATES (must run before titles, events) =====
       - name: Build Drop Rates JSON
@@ -1981,8 +1984,8 @@ jobs:
           python src/build_quest_unique_rewards_json.py
           rm -f dist/guide-index.json
 
-      - name: Drop the seeded season_images index before relocating
-        run: rm -rf dist/season_images
+      - name: Drop the seeded picture indexes before relocating
+        run: rm -rf dist/season_images dist/image_index.json
 
       # A file a --pts builder already wrote into dist/pts in this run wins. The old shell loop copied the
       # restored live V.A.T.S. file over the PTS one.

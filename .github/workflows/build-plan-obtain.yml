@@ -181,14 +181,7 @@ jobs:
             git add dist/plan_master.json dist/plan_master_unresolved.json dist/new_plans.json src/plan-system/plan_master.json data/plan_snapshot.json
             git diff --cached --quiet && echo "No changes staged." && exit 0
             git commit -m "Build plan_master.json (plan checklists How-to-Obtain)"
-            git fetch origin main
-            # The build also rewrites files this step doesn't commit (other
-            # dist outputs), and a plain rebase refuses to run with those
-            # unstaged changes — every run failed here from 12 Oct 2026.
-            # --autostash parks them for the rebase; the runner is thrown away
-            # afterwards, so they are never committed.
-            git pull --rebase --autostash origin main
-            git push origin main
+            bash tools/ci_push.sh
           else
             echo "No changes."
           fi

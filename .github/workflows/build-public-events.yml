@@ -69,6 +69,4 @@ jobs:
 
           git commit -m "Build Public Events data"
 
-          git fetch origin main
-          git pull --rebase origin main
-          git push origin main
+          bash tools/ci_push.sh
