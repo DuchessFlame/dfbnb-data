@@ -18,11 +18,10 @@ Everything is read from the game exports:
 A mod is only listed when a player can have it: it has an in-game name, is not cut,
 and either a live recipe crafts it or a player weapon comes with it. Paints stay out.
 
-Unique weapons (Red Terror, Slasher Axe) get theirs from a built-in effect instead of
-a mod you fit. Those come back separately, named by dist/unique_weapons_armour/
-unique_weapons_armour.json, matched on the effect's FormID.
+Unique weapons come back separately, by name: every weapon in dist/unique_weapons_armour/
+unique_weapons_armour.json, with its base weapon's keywords (Holy Fire is a Flamer) plus
+what its built-in effect adds (Red Terror, Slasher Axe). See _unique_keywords().
 """
-import json
 import os
 import re
 import sys
@@ -40,37 +39,45 @@ _OMOD = re.compile(r"\[OMOD:([0-9A-Fa-f]{8})\]")
 _NOT_A_MOD = re.compile(r"^(modcol|_PARENT|crmod|test_)|_PARENT_|TEMPLATE", re.I)
 _NOT_A_NAME = re.compile(r"TEMPLATE|Custom (Name|Mod)", re.I)
 _SKIP_SLOT = re.compile(r"customName|Appearance|Legendary", re.I)
-ROOT = os.path.dirname(HERE)
 
 
 def _path(pattern, pts):
     return tsv_source.newest(pattern, channel="pts" if pts else "live", required=False)
 
 
-def _unique_names(pts):
-    """{unique effect OMOD FormID: {unique weapon name}} from the Unique Weapons page data."""
-    for sub in ((["pts"], []) if pts else ([],)):
-        path = os.path.join(ROOT, "dist", *sub, "unique_weapons_armour", "unique_weapons_armour.json")
-        try:
-            items = json.load(open(path, encoding="utf-8")).get("items") or []
-        except (OSError, ValueError):
-            continue
-        out = defaultdict(set)
-        for it in items:
-            if it.get("kind") != "Weapon" or it.get("isCut"):
-                continue
-            for m in it.get("uniqueMods") or []:
-                if m.get("formId"):
-                    out[m["formId"].upper()].add(it["name"])
-        return out
-    print("  [WARN] unique_weapons_armour.json missing -- unique weapons omitted", file=sys.stderr)
-    return {}
+def _unique_keywords(weapons, expand, removes):
+    """{keyword EDID: {unique weapon name}} for every unique on the Unique Weapons page.
+
+    A unique is its base weapon plus the mods it comes with, so it carries the base weapon's
+    keywords, plus what those mods add, minus what they remove. Read from the page's own data
+    on every build, so a new unique lands in the lists by itself (Duchess, 28 Dec 2026).
+    A unique the files give no base weapon for (not finished yet) only gets its mods' keywords."""
+    path = spin.find_newest_tsv("WEAP_Export_*_Base.tsv")
+    by_fid = {(r.get("WEAP_FormID") or "").strip().upper():
+              {m for m in _KW.findall(r.get("Keywords") or "")} for r in spin.read_tsv(path)}
+    by_name, listed = defaultdict(set), {}
+    for _, name, kws in weapons:
+        by_name[name] |= kws
+        listed.setdefault(spin.name_key(name), name)      # "Love Tap" -> "Love-Tap", as listed
+    out = defaultdict(set)
+    for it in spin.unique_weapons():
+        fid = (it.get("formId") or "").upper()
+        kws = set(by_fid.get(fid) or by_name.get(it.get("base") or "") or ())
+        mods = [(m.get("formId") or "").upper() for m in it.get("uniqueMods") or []]
+        for m in mods:
+            kws -= removes.get(m, set())
+        for m in mods:
+            kws |= expand(m, frozenset())
+        name = listed.get(spin.name_key(it["name"]), it["name"])
+        for kw in kws:
+            out[kw].add(name)
+    return out
 
 
 def load(weapons, pts=False):
     """weapons: iterable of (WEAP FormID, display name, {keyword EDIDs}) - the page's own
     player-weapon list. Returns ({WeaponType keyword: {(mod name, weapon name)}},
-    {WeaponType keyword: {unique weapon name}}, sources).
+    {keyword: {unique weapon name}}, sources).
     Pairs where that weapon already carries the keyword are left out."""
     omod_props = _path("OMOD_Export_*_Properties.tsv", pts)
     omod_main = omod_props.replace("_Properties.tsv", ".tsv") if omod_props else None
@@ -80,12 +87,16 @@ def load(weapons, pts=False):
         print("  [WARN] OMOD / COBJ export missing -- weapon mods omitted", file=sys.stderr)
         return {}, {}, {}
 
-    adds = defaultdict(set)
+    adds, removes = defaultdict(set), defaultdict(set)
     for r in spin.read_tsv(omod_props):
         if r.get("PropertyName") == "Keywords" and r.get("FunctionType") == "ADD":
             m = re.match(r"(WeaponType\w+)\b", r.get("Value1") or "")
             if m:
                 adds[r["OMOD_FormID"].upper()].add(m.group(1))
+        elif r.get("PropertyName") == "Keywords" and r.get("FunctionType") == "REM":
+            m = re.match(r"(\w+)", r.get("Value1") or "")
+            if m:
+                removes[r["OMOD_FormID"].upper()].add(m.group(1))
 
     omods = {r["OMOD_FormID"].upper(): r for r in spin.read_tsv(omod_main)}
 
@@ -117,14 +128,10 @@ def load(weapons, pts=False):
             out |= expand(inc.upper(), seen)
         return out
 
-    uniques = defaultdict(set)
-    unique_names = _unique_names(pts)
+    uniques = _unique_keywords(weapons, expand, removes)
     out = defaultdict(set)
     for fid, o in omods.items():
         edid, name = (o.get("OMOD_EDID") or "").strip(), (o.get("FULL") or "").strip()
-        if fid in unique_names and not spin.is_cut(edid):
-            for kw in expand(fid, frozenset()):
-                uniques[kw] |= unique_names[fid]
         if not name or spin.is_cut(edid) or _NOT_A_MOD.search(edid) or _NOT_A_NAME.search(name):
             continue
         if _SKIP_SLOT.search(o.get("AttachPoint_EDID") or ""):

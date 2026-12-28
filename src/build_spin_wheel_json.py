@@ -7,6 +7,8 @@ Builds the weapon + enemy lists for the Weapon Spin Wheel challenge generator.
 Reads from:
   - WEAP_Export_*_Base.tsv   (every weapon in the game)
   - NPC_Export_*.tsv          (every NPC -- filtered to hostile enemies only)
+  - WEAP DNAM, COBJ, LVLI, GMRW, QUST2 exports + unique_weapons_armour.json
+                              (to tell NPC-only weapons apart -- see is_enemy_weapon)
 
 Outputs:
   - dist/spin_wheel/spin_wheel.json
@@ -111,28 +113,91 @@ _WEAPON_TYPE_RULES = [
     ("WeaponTypeMeleeGeneral",  "Melee"),
 ]
 
-# Enemy copies of weapons and creature attacks: the game marks them "cr" anywhere in the
-# EDID (crMinigun, HIDE_crWeapBloatfly_Toxic = "Larva Spit", Bounty_crLaserGun = "Laser").
-# Taken off the wheel and the Weapon Keyword Index 23 Dec 2026 (Duchess). The three
-# Drifter weapons stay: Tempest, Splinter and Chaos Engine are uniques players get from
-# Hideouts, and these records are the only ones that carry their names. cr_alienprobe
-# (The Invader, a player unique) is lower case after "cr_", so it is not matched.
-#
-# Some weapons only an NPC ever holds have no "cr" in the EDID, so they are named here
-# (Duchess, 28 Dec 2026). Checked in the December 2026 export: no recipe, loot list or
-# reward gives any of them to a player, and they use the creature damage curves.
-#   XPD_AC02_Juchi* / Jullian*  the Batsuuri twins: Juchi's Flamer, Julian's Rifle
-#   JoeyBello_*                 the ally Joey Bello's own Bada-Boom (the player's
-#                               Bada-Boom is a Super Sledge skin, not this weapon)
-#   RD01_Enc01_PlatformGun      the mounted guns in the Guardian raid fight
-#   Creature_Holiday_*          holiday creatures' weapons: Slay Bells
-_WEAP_ENEMY_EDID = re.compile(
-    r"(?:^|_)cr(?!Drifter(?:10mmSMG|M79|AssaultronBlade)$)[A-Z]"
-    r"|^cr_E01C_|_BotWeap"
-    r"|^XPD_AC02_(?:Juchi|Jullian)|^JoeyBello_|^RD01_Enc01_PlatformGun$|^Creature_Holiday_")
+# Enemy copies of weapons and creature attacks. Nothing here names a weapon: it is all read
+# from the exports on every build, so new NPC weapons drop out by themselves (Duchess, 28 Dec 2026).
+#   1. The game marks most of them "cr" in the EDID (crMinigun, HIDE_crWeapBloatfly_Toxic
+#      = "Larva Spit", Bounty_crLaserGun = "Laser").
+#   2. The rest (Juchi's Flamer, Julian's Rifle, Joey Bello's Bada-Boom, Slay Bells ...) do
+#      creature damage AND nothing gives them to a player - see npc_only_weapons().
+#   Kept either way: a record carrying the name of a unique on the Unique Weapons page
+#   (Tempest, Splinter, Chaos Engine, The Invader), because players do get those.
+# Use is_enemy_weapon(); the pattern on its own is only step 1.
+_WEAP_ENEMY_EDID = re.compile(r"(?:^|_)cr[A-Z]|^cr_E01C_|_BotWeap")
+
+# Bare fists: creature damage and no source, but the player always has them.
+_WEAP_BARE_FISTS = {"UnarmedHuman", "UnarmedPowerArmor"}
+
+_ENEMY_LIST_EDID = re.compile(r"(?:^|_)cr[A-Z]|NON_?PLAYABLE", re.I)
+_FID = re.compile(r"\b[0-9A-Fa-f]{8}\b")
+_enemy_cache = {}
+
+
+def name_key(name):
+    """"Love-Tap" and "Love Tap" are the same weapon."""
+    return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
+
+
+def unique_weapons():
+    """Unique weapons players can get: the Unique Weapons & Armour page's own data."""
+    if "uniques" not in _enemy_cache:
+        items = []
+        for sub in ((["pts"], []) if PTS else ([],)):
+            path = os.path.join(ROOT, "dist", *sub, "unique_weapons_armour", "unique_weapons_armour.json")
+            try:
+                with open(path, encoding="utf-8") as f:
+                    items = json.load(f).get("items") or []
+                break
+            except (OSError, ValueError):
+                continue
+        else:
+            print("  [WARN] unique_weapons_armour.json missing -- unique weapons omitted", file=sys.stderr)
+        _enemy_cache["uniques"] = [i for i in items if i.get("kind") == "Weapon" and not i.get("isCut")]
+    return _enemy_cache["uniques"]
+
+
+def npc_only_weapons():
+    """FormIDs of weapons that do creature damage and that no recipe, loot list or reward
+    gives to a player. Loot lists that only arm enemies (cr..., NONPLAYABLE) don't count."""
+    if "npc_only" in _enemy_cache:
+        return _enemy_cache["npc_only"]
+    creature = {(r.get("WEAP_FormID") or "").strip().upper()
+                for r in read_tsv(find_newest_tsv("WEAP_Export_*_DNAM.tsv"))
+                if "CT_Creatures" in (r.get("CVT0_DamageCurve") or "") + (r.get("DAMA_DamageTypes") or "")}
+    recipes = read_tsv(find_newest_tsv("COBJ_Export_*.tsv"))
+    lists = read_tsv(find_newest_tsv("LVLI_Export_*_LVLI_Entries.tsv"))
+    if not creature or not recipes or not lists:
+        # Without all three we can't prove a weapon is NPC-only, so drop nothing.
+        print("  [WARN] WEAP DNAM / COBJ / LVLI export missing -- NPC-only weapons not checked", file=sys.stderr)
+        _enemy_cache["npc_only"] = set()
+        return _enemy_cache["npc_only"]
+    given = {(r.get("CNAM_FormID") or "").strip().upper() for r in recipes if not is_cut(r.get("COBJ_EDID"))}
+    for r in lists:
+        edid = r.get("LVLI_EDID") or ""
+        if not is_cut(edid) and not _ENEMY_LIST_EDID.search(edid):
+            given.add((r.get("LVLO_Reference") or "")[:8].upper())
+    for pattern in ("GMRW_Export_*.tsv", "QUST2_Export_*_ItemAliases.tsv"):   # rewards, quest items
+        for r in read_tsv(find_newest_tsv(pattern)):
+            for v in r.values():
+                if isinstance(v, str):
+                    given.update(f.upper() for f in _FID.findall(v))
+    _enemy_cache["npc_only"] = creature - given
+    return _enemy_cache["npc_only"]
+
+
+def is_enemy_weapon(edid, form_id, name):
+    """True when only enemies / NPCs use this weapon record."""
+    edid = (edid or "").strip()
+    if edid in _WEAP_BARE_FISTS:
+        return False
+    if not (_WEAP_ENEMY_EDID.search(edid) or (form_id or "").strip().upper() in npc_only_weapons()):
+        return False
+    if "names" not in _enemy_cache:
+        _enemy_cache["names"] = {name_key(i.get("name")) for i in unique_weapons()}
+    return name_key(name) not in _enemy_cache["names"]
+
 
 _WEAP_SKIP_EDID = [
-    _WEAP_ENEMY_EDID, re.compile(r"NONPLAYABLE", re.I),
+    re.compile(r"NONPLAYABLE", re.I),
     # Turrets are NPC/CAMP objects, never player-held. Match anywhere in the
     # EDID -- anchoring to ^ missed DLC04_TurretMountedLaserGunSpaceBlue, which
     # leaked "Turret Laser Gun" into the wheel.
@@ -221,6 +286,8 @@ def build_weapons():
         if is_cut(edid):
             continue
         if any(p.search(edid) for p in _WEAP_SKIP_EDID):
+            continue
+        if is_enemy_weapon(edid, row.get("WEAP_FormID"), full_name):
             continue
         if full_name.lower() in _WEAP_SKIP_NAMES:
             continue

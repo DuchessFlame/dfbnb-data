@@ -634,7 +634,7 @@ GROUPS = OrderedDict([
 
 MISSED = {"on": False}             # this challenge has a condition the page could not name
 MOD_LINES = {}                    # WeaponType keyword -> {"Combat Rifle: Automatic Receiver, ..."}
-UNIQUE_WEAPS = {}                 # WeaponType keyword -> {unique weapons whose effect adds it}
+UNIQUE_WEAPS = {}                 # keyword -> {unique weapons that carry it: base weapon's + own effect}
 
 
 def load_weapon_mods():
@@ -773,7 +773,7 @@ def keyword_names(kw_edid, sigs):
         if HARVEST["on"] and not kw_edid.startswith("PlantTypeFlux") and (_COOKED.search(edid) or _COOKED_NAME.search(name)):
             continue
         if sig in sigs:
-            if sig == "WEAP" and (spin._WEAP_ENEMY_EDID.search(edid) or "turret" in edid.lower()):
+            if sig == "WEAP" and ("turret" in edid.lower() or spin.is_enemy_weapon(edid, fid, name)):
                 continue                    # enemy copy / creature attack / turret gun
             if sig == "WEAP" and name.strip().lower() in spin._WEAP_SKIP_NAMES - {"unarmed human", "unarmed power armor"}:
                 continue                    # "Assets", "Mortar" ... not weapons you can hold; bare fists do count

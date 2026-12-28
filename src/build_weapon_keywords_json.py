@@ -207,6 +207,8 @@ def collect_weapons():
             continue
         if any(p.search(edid) for p in spin._WEAP_SKIP_EDID):
             continue
+        if spin.is_enemy_weapon(edid, row.get("WEAP_FormID"), name):
+            continue
         if name.lower() in spin._WEAP_SKIP_NAMES:
             continue
         if re.match(r"^\d+\s*(DMG|DR|ER|Rad)", name):
@@ -392,7 +394,8 @@ def main():
     weapons, display, source, records = collect_weapons()
     by_keyword, chal_source = collect_challenges()
     mods, uniques, mod_sources = weapon_keyword_mods.load(records, pts=PTS)
-    # Unique weapons whose built-in effect adds the keyword (Red Terror -> Fire).
+    # Unique weapons, by name: their base weapon's keywords (Holy Fire is a Flamer) plus
+    # what their own effect adds (Red Terror -> Fire).
     merged = {name: set(kws) for name, kws in weapons}
     for kw, names in uniques.items():
         for n in names:
