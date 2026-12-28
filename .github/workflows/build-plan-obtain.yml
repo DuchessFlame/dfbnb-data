@@ -181,7 +181,7 @@ jobs:
             git add dist/plan_master.json dist/plan_master_unresolved.json dist/new_plans.json src/plan-system/plan_master.json data/plan_snapshot.json
             git diff --cached --quiet && echo "No changes staged." && exit 0
             git commit -m "Build plan_master.json (plan checklists How-to-Obtain)"
-            bash tools/ci_push.sh
+            bash .github/scripts/push_build.sh
           else
             echo "No changes."
           fi

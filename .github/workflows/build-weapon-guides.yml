@@ -65,5 +65,5 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Build Weapon Guides data"
-            bash tools/ci_push.sh
+            bash .github/scripts/push_build.sh
           fi
