@@ -177,6 +177,24 @@ async function exists(uploadsPath, listing, cache) {
   return ok;
 }
 
+/* Which missing pictures are new, compared with the last report. A picture that was missing last
+   time but couldn't be checked this time (site busy, or its page didn't render) is carried over in
+   "notRechecked". Without that it fell off the list, and the next run called it new and went red
+   for nothing (28 Dec 2026). */
+function compare(report, last, rendered) {
+  const known = [...(last.missing || []), ...(last.notRechecked || [])];
+  const knownFiles = new Set(known.map(m => m.file));
+  const missingNow = new Set(report.missing.map(m => m.file));
+  const unknownNow = new Set(report.unknown.map(m => m.file));
+  const carried = new Map();
+  for (const m of known) {
+    if (!missingNow.has(m.file) && (unknownNow.has(m.file) || !rendered.has(m.page))) carried.set(m.file, m);
+  }
+  report.notRechecked = [...carried.values()];
+  report.newMissing = report.missing.filter(m => !knownFiles.has(m.file));
+  report.fixedSinceLast = [...knownFiles].filter(f => !missingNow.has(f) && !carried.has(f));
+}
+
 (async () => {
   const seasons = fs.readdirSync(DIST)
     .map(f => (f.match(/^season_tickets_s(\d+)\.json$/) || [])[1]).filter(Boolean)
@@ -190,6 +208,7 @@ async function exists(uploadsPath, listing, cache) {
   // A page script that breaks late is reported like any other page error, so the
   // rest of the seasons still get checked and the report is still written.
   let current = "";
+  const rendered = new Set();
   process.on("unhandledRejection", e => report.errors.push(`${current}: ${(e && e.message) || e}`));
 
   for (const page of PAGES) {
@@ -204,6 +223,7 @@ async function exists(uploadsPath, listing, cache) {
       try { w = await render(script, page, season); }
       catch (e) { report.errors.push(`${where}: ${e.message || e}`); continue; }
       report.pagesChecked++;
+      rendered.add(where);
       process.stdout.write(`  ${where}\n`);
       const seen = new Set();
       for (const { src, name } of imagesOf(w)) {
@@ -230,13 +250,12 @@ async function exists(uploadsPath, listing, cache) {
 
   // Pictures already missing last time are still listed (warnings), but only
   // NEW ones fail the run - a check that is red every day gets ignored.
-  let known = new Set();
+  let last = {};
   if (BASELINE && fs.existsSync(BASELINE)) {
-    try { known = new Set((JSON.parse(fs.readFileSync(BASELINE, "utf8")).missing || []).map(m => m.file)); }
+    try { last = JSON.parse(fs.readFileSync(BASELINE, "utf8")); }
     catch (e) { /* unreadable baseline: treat everything as new */ }
   }
-  report.newMissing = BASELINE ? report.missing.filter(m => !known.has(m.file)) : report.missing;
-  report.fixedSinceLast = [...known].filter(f => !report.missing.some(m => m.file === f));
+  compare(report, last, rendered);
 
   const out = OUT;
   fs.mkdirSync(path.dirname(out), { recursive: true });
