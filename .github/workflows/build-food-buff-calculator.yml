@@ -59,8 +59,4 @@ jobs:
             exit 0
           fi
           git commit -m "Build Recommended Food Buff Calculator data"
-          for i in 1 2 3; do
-            git pull --rebase origin main && git push origin main && exit 0
-            sleep 5
-          done
-          exit 1
+          bash .github/scripts/push_build.sh

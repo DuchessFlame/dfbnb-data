@@ -34,6 +34,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow (draws the maps)
+        run: pip install pillow
+
       - name: Build live page(s)
         run: python src/build_plant_combo_guides.py
 
