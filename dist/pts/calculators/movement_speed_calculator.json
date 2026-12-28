@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-27",
- "source": "SPEEDX_Export_PTS_2026-11-14_0959.tsv",
+ "generated": "2026-12-28",
+ "source": "SPEEDX_Export_PTS_2026-12-28_0842.tsv",
  "base": 100,
  "cap": 150,
  "perks": {
@@ -49,25 +49,6 @@
     "edid": "AbPerkPortablePower"
    },
    "needs": "powerArmour"
-  },
-  "deadManSprinting": {
-   "name": "Dead Man Sprinting",
-   "special": "Agility",
-   "ranks": [
-    10,
-    20
-   ],
-   "when": "sprint",
-   "group": null,
-   "src": {
-    "type": "SPEL",
-    "edid": "AbPerkDeadManSprinting"
-   },
-   "needs": "lowHp",
-   "hpBelow": [
-    40,
-    50
-   ]
   },
   "jaguarSpeed": {
    "name": "Jaguar Speed",
@@ -186,6 +167,7 @@
   }
  },
  "warnings": [
-  "DeadManSprintingCard: 1 ranks on the card, 2 speed effects"
+  "SPEEDX: AbPerkDeadManSprinting not found",
+  "perk DeadManSprintingCard / AbPerkDeadManSprinting missing"
  ]
 }

@@ -1,16 +1,16 @@
 {
   "meta": {
-    "buildTimeUTC": "2026-12-27T18:28:15.505Z",
+    "buildTimeUTC": "2026-12-28T05:58:24.226Z",
     "input": "CURV_Export_December_2026_POINTS.tsv",
-    "curves": 2358,
-    "points": 35854,
+    "curves": 2360,
+    "points": 35868,
     "chunkMaxCurves": 200
   },
   "categories": [
     {
       "id": "other",
       "title": "Other",
-      "count": 2358
+      "count": 2360
     }
   ],
   "chunks": {
@@ -115,11 +115,15 @@
       "points": 5,
       "xMin": 1,
       "xMax": 100,
-      "yMin": 18,
-      "yMax": 175,
+      "yMin": 0.8,
+      "yMax": 1,
       "desc": "Barbarian curve table value, scaling by input.",
       "xLabel": "Player Level",
-      "yLabel": "Output Value"
+      "yLabel": "Multiplier",
+      "softCap": {
+        "x": 60,
+        "y": 0.81
+      }
     },
     {
       "id": "0084339D",
@@ -159,6 +163,32 @@
       "desc": "Bonus_Quick Fix curve table value, scaling by input.",
       "xLabel": "Player Level",
       "yLabel": "Multiplier"
+    },
+    {
+      "id": "00973765",
+      "edid": "Bonus_TarnishedClaw",
+      "category": "other",
+      "points": 11,
+      "xMin": 0,
+      "xMax": 10,
+      "yMin": 0,
+      "yMax": 30,
+      "desc": "Bonus_Tarnished Claw curve table value, scaling by input.",
+      "xLabel": "Player Level",
+      "yLabel": "Bonus Value"
+    },
+    {
+      "id": "00973766",
+      "edid": "Bonus_Trencher",
+      "category": "other",
+      "points": 3,
+      "xMin": 0,
+      "xMax": 10,
+      "yMin": 0,
+      "yMax": 100,
+      "desc": "Bonus curve table value, scaling by input.",
+      "xLabel": "Player Level",
+      "yLabel": "Bonus Value"
     },
     {
       "id": "00919AD7",

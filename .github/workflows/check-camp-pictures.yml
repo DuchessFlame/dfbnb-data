@@ -97,9 +97,7 @@ jobs:
             exit 0
           fi
           git commit -m "Pictures check"
-          git fetch origin main
-          git pull --rebase origin main
-          git push origin main
+          bash .github/scripts/push_build.sh
 
       - name: Fail if something new broke
         if: steps.check.outcome == 'failure' || steps.seasons.outcome == 'failure'
