@@ -63,6 +63,20 @@ ENEMIES = [
     ("Boss: Ultracite Titan", "EncUltraciteAbomination"),
     ("Boss: Wendigo Colossus", "EncWendigoColossus01Template"),
 ]
+# Every OTHER enemy type with limbs is found by itself (28 Dec 2026): one row per race,
+# from the race's own Enc template, named from the game. ENEMIES above only picks the record
+# and name for the races Kat set up by hand. These words tidy game names that read oddly
+# (a size or rank, not the creature) - wording only, a new enemy still gets a row without one.
+AUTO_NAMES = {"Small Forager Ant": "Rad Ant", "Radstag Yearling": "Radstag", "Bloodbug Hatchling": "Bloodbug",
+              "Radrat Pup": "Radrat", "Liberator Mk I": "Liberator", "Machinegun Turret Mk I": "Machine Gun Turret",
+              "Gulper Devourer": "Gulper", "Vicious Wolf": "Wolf", "Wild Mongrel": "Mongrel", "Lost Dweller": "Lost", "Lost Welder": "Lost",
+              "Communist Soldier": "Ghoul Soldier", "EN06 Guardian": "Boss: EN06 Guardian",
+              "Ultracite Terror": "Boss: Ultracite Terror", "Overgrown Elderwood": "Boss: Overgrown Elderwood",
+              "Drifter": "Boss: The Drifter", "The Drifter": "Boss: The Drifter"}
+# not enemies you fight: critters, CAMP pets, cut / test records
+NOT_ENEMY = re.compile(r"^(CUT_|ZZZ_|zzz|POST_|DEL_|E\d\d[A-Z]_)|Critter|Pet\d|_NoActorCap|Test", re.I)
+NOT_ENEMY_RACE = re.compile(r"Pet|Critter|Cat|Chicken|Brahmin|Rabbit|Squirrel|Fox|Frog|Owl|Opossum|Beaver|Pheasant|"
+                            r"Firefly|Test|ZZZ|Human", re.I)
 # limb cards: page id -> (SPEL, PERK stem, PCRD, weapons it works with)
 LIMB_CARDS = [
     ("enforcer", "Perk_Enforcer_LimbDamageSpell", "EnforcerCard", ["gun"]),
@@ -128,6 +142,51 @@ def main():
                  if l["pct"] < 100 and l["name"] not in ("Torso", "Body", "Belly", "Chest")]
         enemies.append({"n": name, "race": bp["race"], "curve": curve, "limbs": limbs,
                         "hp": [[L, round(G.curve_at(curve, L))] for L in LEVELS]})
+
+    # ---- every other enemy type with limbs, found from the game files ----
+    covered = {G.race_of(ed) for _n, ed in ENEMIES} | set(RACES)
+    key = lambda n: re.sub(r"[^a-z]", "", n.lower())
+    have = {key(e["n"]) for e in enemies}
+    no_cripple = {ed for ed, p in G.prps.items() if num((p.get("IgnoreCrippledLimbs") or {}).get("Value")) >= 1}
+    for r in read("PERK", "PERK_Export_*.tsv"):
+        if r["PERK_EDID"] == "NoCripplePerk":
+            no_cripple |= set(re.findall(r"[0-9A-F]{8}:(\w+?):NPC_", r["Refs_Flat"]))
+    no_cripple_names = {key(G.npc[e].get("FULL") or "") for e in no_cripple if e in G.npc} - {""}
+    size = defaultdict(int)
+    for ed in G.npc:
+        size[G.race_of(ed)] += 1
+    best = {}
+    for ed in G.npc:
+        race = G.race_of(ed)
+        if (not race or race in covered or race not in G.bptd or NOT_ENEMY.search(ed)
+                or NOT_ENEMY_RACE.search(race) or not re.match(r"^([A-Z0-9]+_)?Enc", ed)):
+            continue
+        src = G.stats_source(ed)
+        if ed in no_cripple or src in no_cripple:
+            continue                     # can't be crippled: it shows in that list instead
+        curve = ((G.prps.get(src) or {}).get("Health") or {}).get("CurveTable_EDID", "")
+        if not curve or curve not in G.curves:
+            continue
+        rank = ("Template" not in ed, len(ed), ed)
+        if race not in best or rank < best[race][0]:
+            best[race] = (rank, ed, curve)
+    # the biggest family first, so it keeps the name when two races share one (turrets)
+    for race, (_r, ed, curve) in sorted(best.items(), key=lambda x: (-size[x[0]], x[0])):
+        bp = G.body_parts(ed, 100, 100)
+        limbs = [{"n": l["name"], "pct": tidy(l["pct"])} for l in (bp or {}).get("limbs", [])
+                 if l["pct"] < 100 and l["name"] not in ("Torso", "Body", "Belly", "Chest")]
+        if not limbs:
+            continue
+        game = G.display_name(ed)
+        name = AUTO_NAMES.get(game, game)
+        if key(name) in have or key(name) in no_cripple_names or FRIENDLY.search(name):
+            continue
+        have.add(key(name))
+        enemies.append({"n": name, "race": bp["race"], "curve": curve, "limbs": limbs,
+                        "hp": [[L, round(G.curve_at(curve, L))] for L in LEVELS]})
+        if game not in AUTO_NAMES:
+            print(f"  [crippling] found by itself: {name} ({ed})")
+    enemies.sort(key=lambda e: (e["n"].startswith("Boss: "), e["n"].lower()))
 
     bad = [e["n"] for e in enemies if not e["limbs"]]
     if bad:

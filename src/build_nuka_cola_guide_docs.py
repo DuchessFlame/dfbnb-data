@@ -71,10 +71,33 @@ CHANCE_LISTS = [
 ]
 
 # CAMP machines you pay to use: root list -> name. Rates: machine_rate().
-CAMP_MACHINES = [
-    ("ATX_LL_NukaColaMysteryMachine", "Nuka-Cola Mystery Machine"),
-    ("SCORE_S22_LL_SarsaparillaMachine_drinks", "Sunset Sarsaparilla Vending Machine"),
-]
+def camp_machines(ctx):
+    """[(list EDID, machine name)] for every CAMP machine you pay to use: an Atom Shop or
+    Scoreboard leveled list (ATX_ / SCORE_) that a CAMP activator hands out. Read from the
+    game files on every build, so a new machine shows up by itself (28 Dec 2026).
+    Only the ones that can give this page's drink end up on it (machine_rate > 0)."""
+    if "camp_machines" not in ctx:
+        names = {}
+        path = B._newest_export(ctx["tsv"], "ACTI_Export_*_ACTI.tsv") or \
+            B._newest_export(os.path.join(REPO, "tsv"), "ACTI_Export_*_ACTI.tsv")
+        if path:
+            with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+                for r in csv.DictReader(fh, delimiter="\t"):
+                    if r.get("ACTI_FULL"):
+                        names[(r.get("ACTI_FormID") or "").upper()] = r["ACTI_FULL"].strip()
+        found = {}
+        for lid, refs in ctx["tables"]["lvli_refs"].items():
+            edid = ctx["tables"]["parent_edid"].get(lid, "")
+            if not re.match(r"(ATX|SCORE)_", edid):
+                continue
+            acti = [names.get((r[0] or "").upper()) for r in refs if r[2] == "ACTI"]
+            acti = [a for a in acti if a]
+            if acti:
+                found[edid] = acti[0]
+        if not found:
+            print("  [camp machines] none found - is the ACTI export missing?")
+        ctx["camp_machines"] = sorted(found.items())
+    return ctx["camp_machines"]
 
 # Vending machines with no NPC behind them, so they are not in vendors.json.
 NWOT_LIST = "NWOT_Vendor_VendingMachine_NukaCola"
@@ -121,23 +144,27 @@ def machine_rate(ctx, root, target):
         rows.append((1.0 if chance is None else chance,
                      res.appearance_prob(sub, {target}) if (e.get("LVLO_Reference") or "").endswith(":LVLI")
                      else float(sub == target)))
+    # Same sum as going through every set of entries that pass, but quick for long lists
+    # (28 Dec 2026): entry i is picked with chance c_i x E[1 / (1 + how many OTHERS pass)].
     total = 0.0
-    for mask in range(1, 1 << len(rows)):
-        p, hit, n = 1.0, 0.0, 0
-        for i, (c, a) in enumerate(rows):
-            if mask >> i & 1:
-                p *= c
-                hit += a
-                n += 1
-            else:
-                p *= 1 - c
-        total += p * hit / n
+    for i, (c, a) in enumerate(rows):
+        if not a or not c:
+            continue
+        dist = [1.0]                       # chance that k of the other entries pass
+        for j, (cj, _aj) in enumerate(rows):
+            if j != i:
+                nxt = [0.0] * (len(dist) + 1)
+                for k, pk in enumerate(dist):
+                    nxt[k] += pk * (1 - cj)
+                    nxt[k + 1] += pk * cj
+                dist = nxt
+        total += a * c * sum(pk / (k + 1) for k, pk in enumerate(dist))
     return total
 
 
 def camp_machine_cards(ctx, fid, name):
     out = []
-    for edid, label in CAMP_MACHINES:
+    for edid, label in camp_machines(ctx):
         lid = list_ids(ctx).get(edid)
         p = machine_rate(ctx, lid, fid) if lid else 0
         if p > 0:
@@ -240,7 +267,7 @@ def loot_sections(ctx, doc, fid):
 def clean_events(ctx, rows):
     """Plain names, and nothing that belongs in another section."""
     out, seen = [], set()
-    machines = {e for e, _n in CAMP_MACHINES}
+    machines = {e for e, _n in camp_machines(ctx)}
     for r in rows:
         if r.get("edid") in machines:
             continue

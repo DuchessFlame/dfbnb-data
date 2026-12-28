@@ -55,15 +55,24 @@ CUT = re.compile(r"^(zzz|del_|debug)|_TEMPLATE_|^P62_", re.I)   # P62 = the Drif
 GROUPS = ["Public Events", "Mutated Events", "Seasonal Events", "Bounty Hunting", "Hideouts", "Daily Ops", "Expeditions", "Raids", "Bosses"]
 GROUP_BY_URL = [("/df/public-events/", "Public Events"), ("/df/seasonal-events/", "Seasonal Events"), ("/df/hideouts/", "Hideouts"),
                 ("/df/daily-ops/", "Daily Ops"), ("/df/activities/", "Activities")]
-BOUNTY = {  # quest EDID part -> (name, page)
-    "BurningSprings_GruntHunt": ("Burning Springs Grunt Hunt", "/df/bounty-hunting/grunt-hunts/grunt-hunt-rewards/"),
-    "SkylineValley_GruntHunt": ("Skyline Valley Grunt Hunt", "/df/bounty-hunting/grunt-hunts/skyline-valley-grunt-hunt-rewards/"),
-    "BurningSprings_Headhunt": ("Burning Springs Head Hunt", "/df/bounty-hunting/head-hunts/head-hunt-rewards/"),
-    "SkylineValley_Headhunt": ("Skyline Valley Head Hunt", "/df/bounty-hunting/head-hunts/skyline-valley-head-hunt-rewards/"),
+# Bounty hunts are found from the quest's own EDID (BountyHunt_<Region>_GruntHunt / _Headhunt),
+# so a new region's hunt shows up by itself (28 Dec 2026). The links below are wording only:
+# a hunt with no page yet links to the Bounty Hunting hub.
+BOUNTY_RE = re.compile(r"BountyHunt_([A-Za-z]+?)_(GruntHunt|Headhunt)\b", re.I)
+BOUNTY_KIND = {"grunthunt": ("GruntHunt", "Grunt Hunt"), "headhunt": ("Headhunt", "Head Hunt")}
+BOUNTY_PAGES = {
+    "BurningSprings_GruntHunt": "/df/bounty-hunting/grunt-hunts/grunt-hunt-rewards/",
+    "SkylineValley_GruntHunt": "/df/bounty-hunting/grunt-hunts/skyline-valley-grunt-hunt-rewards/",
+    "BurningSprings_Headhunt": "/df/bounty-hunting/head-hunts/head-hunt-rewards/",
+    "SkylineValley_Headhunt": "/df/bounty-hunting/head-hunts/skyline-valley-head-hunt-rewards/",
 }
+BOUNTY_HUB = "/df/bounty-hunting/"
 EXPO = {"Atlantic City": "/df/expos/atlantic-city/atlantic-city-expos-all-rewards/", "The Pitt": "/df/expos/the-pitt/pitt-expos-all-rewards/"}
 RAID = {"RD01": ("Gleaming Depths", "/df/raids/gleaming-depths/gleaming-depths-all-rewards/")}
-BOSSES = {  # the boss's own loot list -> (name, page, what to do)
+# Bosses: every loot list a creature drops when it dies (crLLD in its EDID) that is not
+# inside another list and can give a Legendary Module. Found on every build (28 Dec 2026).
+# Wording for the known ones: (name, page, what to do). A new one gets a plain name.
+BOSS_WORDS = {
     "HTO_crLLD_Boss": ("Infestation Boss", "/df/infestations/infestations-guide/", "Kill the infestation boss and loot it"),
     "HIDE_crLLD_Drifter_Rewards": ("The Drifter", "/df/hideouts/drifter-guide/", "Kill the Drifter and open the loot bag"),
 }
@@ -439,13 +448,18 @@ def collect(g, dist):
         rd = re.match(r"(RD\d+)_QuestReward_Enc(\d+)$", rws[0][4])
         ex = next((k for k in EXPO if full.startswith(k + ":")), None)
         edid = edid.replace("Burn_BountyHunt_", "BountyHunt_BurningSprings_")   # their names before Dec 2026
-        bh = next((k for k in BOUNTY if k.lower() in edid.lower()), None)
+        m = BOUNTY_RE.search(edid)
+        bh = f"{m.group(1)}_{BOUNTY_KIND[m.group(2).lower()][0]}" if m else None
         if rd:
             raids[rd.group(1)][int(rd.group(2))] = ways[0]
         elif ex:
             expos[ex].append((full.split(":", 1)[1].strip(), ways))
         elif bh:
-            events[bh] = {"id": bh, "name": BOUNTY[bh][0], "url": BOUNTY[bh][1], "group": "Bounty Hunting",
+            region = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1))
+            name = f"{region} {BOUNTY_KIND[m.group(2).lower()][1]}"
+            if bh not in BOUNTY_PAGES:
+                warn(f"new bounty hunt {bh}: no page yet, linked to the hub")
+            events[bh] = {"id": bh, "name": name, "url": BOUNTY_PAGES.get(bh, BOUNTY_HUB), "group": "Bounty Hunting",
                           "ways": [dict(w, do="Finish the bounty") for w in ways], "unsure": unsure}
         elif q in page or re.match(r"Event:", full):
             bare = re.sub(r"^Event:\s*", "", full)
@@ -471,9 +485,15 @@ def collect(g, dist):
         ways = [way(f"All {len(v)} stages", tot)]
         ways += [dict(next(iter(v.values())), do="Each stage")] if len(one) == 1 else [dict(w, do=f"Stage {n}") for n, w in sorted(v.items())]
         events[k] = {"id": k, "name": RAID[k][0] if k in RAID else k, "url": RAID[k][1] if k in RAID else "", "group": "Raids", "ways": ways}
-    ids = {v: k for k, v in g.edid.items()}
-    for ed, (name, url, do) in BOSSES.items():
-        s = g.spread(ids[ed], {}) if ed in ids else NONE
+    inside = {fid(e["LVLO_Reference"]) for l in g.closure for e in g.entries.get(l, ())}
+    bosses = sorted(l for l in g.closure if "crLLD" in g.edid.get(l, "") and l not in inside
+                    and not CUT.search(g.edid[l]))
+    for lid in bosses:
+        ed = g.edid[lid]
+        if ed not in BOSS_WORDS:
+            warn(f"new boss loot list {ed}: plain name used")
+        name, url, do = BOSS_WORDS.get(ed) or (re.sub(r"^[A-Z0-9]+_crLLD_|_Rewards?$", "", ed).replace("_", " "), "", "Kill it and loot it")
+        s = g.spread(lid, {})
         if max(s):
             events[ed] = {"id": ed, "name": name, "url": url, "group": "Bosses", "ways": [way(do, s)]}
     have = {e["name"] for e in events.values()}

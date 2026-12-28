@@ -49,7 +49,7 @@ from spawns_engine import build as ebuild
 SLUG = "fossilised-scorched"
 NAME = "Fossilised Scorched"
 LOOT_LIST = "0050B312"                       # LLD_Scorched_Statue
-STATUES = ["0032CDB6", "002B7987", "002B7988", "002B7989", "002B798A"]
+STATUE_KEYWORD = "CHAL_ScorchedStatue"    # every statue carries the game's own challenge tag
 BREAK = {"chance": "0050D7F5", "min": "0050D7F1", "max": "0050D7F3"}   # GLOBs
 LEVEL = 100
 MAPPALACHIA_DB = os.environ.get("MAPPALACHIA_DB", r"D:\Mappalachia\data\mappalachia.db")
@@ -146,8 +146,30 @@ def loot(data):
     return sorted(rows.items(), key=order), sorted(ammo, key=order), stim
 
 
+# ── which statues ───────────────────────────────────────────────────────────
+def statues(pts):
+    """FormIDs of every activator tagged CHAL_ScorchedStatue in the newest ACTI export.
+    Read from the game files so a new statue model shows up by itself (28 Dec 2026)."""
+    import csv
+    import tsv_source
+    ch = "pts" if pts else "live"
+    path = tsv_source.newest("ACTI_Export_*_ACTI.tsv", channel=ch, required=not pts)
+    if path is None:
+        path = tsv_source.newest("ACTI_Export_*_ACTI.tsv", channel="live")
+    found = []
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            kws = [v for k, v in r.items() if k and k.startswith("KW_") and v]
+            if any(v.split(":")[1:2] == [STATUE_KEYWORD] for v in kws):
+                found.append(r["ACTI_FormID"].upper())
+    if not found:
+        sys.exit(f"[{SLUG}] no activator tagged {STATUE_KEYWORD} in {os.path.basename(path)}")
+    print(f"[{SLUG}] {len(found)} statue models from {os.path.basename(path)}")
+    return sorted(set(found))
+
+
 # ── places ──────────────────────────────────────────────────────────────────
-def places():
+def places(pts=False):
     ok = os.path.exists(MAPPALACHIA_DB)
     geo = cur = None
     if ok:
@@ -158,7 +180,7 @@ def places():
         sys.exit(f"[{SLUG}] no Mappalachia DB and no geo cache")
     src = {"lvli_closure": set(), "direct_refrs": {},
            "placed_bases": {f: {"sig": "ACTI", "edid": "", "source_type": "static",
-                                "via": "item-base"} for f in STATUES}}
+                                "via": "item-base"} for f in statues(pts)}}
     seen, _n = ebuild.resolve_placements(src, geo, cur, cache, ok)
     if ok:
         ebuild.save_cache({k: v for k, v in cache.items() if int(k) in seen}, GEO_CACHE)
@@ -194,7 +216,7 @@ def build(pts):
         sys.exit(f"[{SLUG}] loot list {LOOT_LIST} not in the {'PTS' if pts else 'live'} export")
     num = {k: int(data.globs.value(v)) for k, v in BREAK.items()}
     rows, ammo, stim = loot(data)
-    regions, total = places()
+    regions, total = places(pts)
     fmt = CI.pct
 
     table = [("Ammo for the weapon you have equipped", ammo[0][1])] + rows

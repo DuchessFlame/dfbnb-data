@@ -38,8 +38,10 @@ NAME = "Gleaming Depths Reward Cache"
 CACHE = "0085A887"                    # RD01_LL_Raids_Rewards_WeeklyLegendaryReward
 RECIPE = "0095F7C9"                   # co_RD01_cache
 STAGES = {f"007965E{n}": n for n in range(1, 6)}
-FIXED = {"00843ED7": "4★ Legendary Armour", "00843ED8": "4★ Legendary Power Armour",
-         "00843ED9": "4★ Legendary Melee Weapon", "00843EDA": "4★ Legendary Ranged Weapon"}
+# Words for the legendary item types in the cache's own LGDI entries (wording only:
+# the items themselves are read from the cache list on every build, 28 Dec 2026).
+LGDI_WORDS = [("PowerArmor", "Power Armour"), ("Armor", "Armour"),
+              ("Weapons_Melee", "Melee Weapon"), ("Weapons_Ranged", "Ranged Weapon")]
 
 
 def ref(e):
@@ -71,6 +73,21 @@ class Cache:
         n = self.d.names.resolve(fid, edid)
         m = re.match(r"^(¬+)\s*(.*)$", n)
         return f"{len(m.group(1))}★ {m.group(2)}" if m else n
+
+    def fixed(self):
+        """{fid: name} of the legendary items the cache always lists itself (its LGDI entries)."""
+        out = {}
+        for e in self.entries(CACHE):
+            fid, edid, sig = ref(e)
+            if sig != "LGDI" or fid in out:
+                continue
+            m = re.search(r"_Rank(\d)$", edid)
+            kind = next((w for k, w in LGDI_WORDS if f"_{k}_Rank" in edid), None)
+            if not kind:
+                kind = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", re.sub(r"^.*Reward_|_Rank\d$", "", edid)).replace("_", " ")
+                print(f"[{SLUG}] new legendary item type in the cache: {edid} -> {kind}")
+            out[fid] = (f"{m.group(1)}★ " if m else "") + f"Legendary {kind}"
+        return out
 
     def pools(self):
         """[(stage, mod list, [chance of each roll])] in stage order."""
@@ -169,7 +186,7 @@ def build(pts):
     assert first == {1.0} and len(later) == 1, items
     later = later.pop()
 
-    rows = [(n, prob(f)) for f, n in FIXED.items()]
+    rows = [(n, prob(f)) for f, n in c.fixed().items()]
     rows += [(f"Caps ({lo:,} to {hi:,})", 1.0),
              ("Legendary item (any type)", prob(bonus)),
              ("The next raid plan you don't know", plan_rate)]
