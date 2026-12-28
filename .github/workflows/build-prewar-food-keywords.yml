@@ -47,7 +47,7 @@ jobs:
       - name: Build Pre-War Food Keyword Index (PTS)
         # Non-fatal: if tsv/pts/ has no ALCH / CHAL pull yet, the live
         # page must still publish.
-        run: python src/build_prewar_food_keywords_json.py --pts || echo "PTS build skipped"
+        run: python src/pts_channel.py run -- python src/build_prewar_food_keywords_json.py --pts || echo "PTS build skipped"
 
       - name: Commit and push
         shell: bash

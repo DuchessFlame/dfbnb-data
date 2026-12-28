@@ -47,7 +47,7 @@ jobs:
       - name: Build Costume Keyword Index (PTS)
         # Non-fatal: if tsv/pts/ has no KYWD / ARMO / CHAL pull yet, the live
         # page must still publish.
-        run: python src/build_costume_keywords_json.py --pts || echo "PTS build skipped"
+        run: python src/pts_channel.py run -- python src/build_costume_keywords_json.py --pts || echo "PTS build skipped"
 
       - name: Commit and push
         shell: bash

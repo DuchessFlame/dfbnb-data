@@ -47,7 +47,7 @@ jobs:
 
       - name: Build Harvest Boosts (PTS)
         # Non-fatal: the live page must still publish if tsv/pts/ is thin.
-        run: python src/harvest_boosts.py --pts || echo "::warning::PTS harvest boosts skipped"
+        run: python src/pts_channel.py run -- python src/harvest_boosts.py --pts || echo "::warning::PTS harvest boosts skipped"
 
       - name: Commit and push
         shell: bash

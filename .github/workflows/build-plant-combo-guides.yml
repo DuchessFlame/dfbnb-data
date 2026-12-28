@@ -45,12 +45,12 @@ jobs:
       # and never blocks the live commit if a PTS export is missing.
       - name: Build PTS page(s)
         continue-on-error: true
-        run: python src/build_plant_combo_guides.py --pts
+        run: python src/pts_channel.py run -- python src/build_plant_combo_guides.py --pts
 
       - name: Stamp map download links
         run: |
           python src/add_spawn_map_base.py
-          python src/add_spawn_map_base.py --pts || true
+          python src/pts_channel.py run -- python src/add_spawn_map_base.py --pts || true
 
       - name: Commit and push
         run: |

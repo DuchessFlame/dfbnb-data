@@ -233,13 +233,13 @@ jobs:
       - name: Build Infestations (HTO) Rewards JSON
         run: |
           python src/build_hto_rewards_json.py
-          python src/build_hto_rewards_json.py --pts
+          python src/pts_channel.py run -- python src/build_hto_rewards_json.py --pts
 
       # --- INFESTATIONS (HTO) LOCATIONS ---
       - name: Build Infestations (HTO) Locations JSON
         run: |
           python src/build_hto_locations_json.py
-          python src/build_hto_locations_json.py --pts
+          python src/pts_channel.py run -- python src/build_hto_locations_json.py --pts
 
       # --- APPAREL vs ARMOUR (ARMO keyword split) ---
       # Read by every reward renderer to file outfits/hats/masks under
@@ -1507,7 +1507,7 @@ jobs:
       - name: Build Fishing Equipment JSON
         run: |
           python src/build_fishing_equipment_json.py
-          python src/build_fishing_equipment_json.py --pts
+          python src/pts_channel.py run -- python src/build_fishing_equipment_json.py --pts
 
       # --- FISHING CHALLENGES CHECKLIST ---
       # Groups the fishing CHAL rows (already selected + leaf-expanded by
@@ -1519,11 +1519,11 @@ jobs:
       - name: Build Fishing Daily (Big Fish) rewards
         run: |
           python src/build_fishing_daily_rewards_json.py
-          python src/build_fishing_daily_rewards_json.py --pts
+          python src/pts_channel.py run -- python src/build_fishing_daily_rewards_json.py --pts
       - name: Build Fishing Challenges Checklist JSON
         run: |
           python src/build_fishing_challenges_checklist_json.py
-          python src/build_fishing_challenges_checklist_json.py --pts
+          python src/pts_channel.py run -- python src/build_fishing_challenges_checklist_json.py --pts
 
       # --- FISHING ALL REWARDS CHECKLIST (/df/fishing/all-rewards-checklist/) ---
       # Every unique reward from the fishing challenges (COBJ GNAM / GMRW /
@@ -1532,7 +1532,7 @@ jobs:
       - name: Build Fishing All Rewards JSON
         run: |
           python src/build_fishing_all_rewards_json.py
-          python src/build_fishing_all_rewards_json.py --pts
+          python src/pts_channel.py run -- python src/build_fishing_all_rewards_json.py --pts
 
       # --- SEASONAL FISH & LOCAL LEGENDS GUIDE (/df/fishing/seasonal-fish-guide/) ---
       # Merged Seasonal Fish + Local Legends page (30 Nov 2026). Reads the Fish
@@ -1542,7 +1542,7 @@ jobs:
       - name: Build Seasonal Fish & Local Legends JSON
         run: |
           python src/build_seasonal_local_legends_json.py
-          python src/build_seasonal_local_legends_json.py --pts
+          python src/pts_channel.py run -- python src/build_seasonal_local_legends_json.py --pts
           # Fails the build if a fish is missing a challenge the Fishing Challenges list says it counts for.
           python src/verify_seasonal_local_legends_json.py
           python src/verify_seasonal_local_legends_json.py --pts
@@ -1554,7 +1554,7 @@ jobs:
       - name: Build Axolotl Guide JSON
         run: |
           python src/build_axolotl_page_json.py
-          python src/build_axolotl_page_json.py --pts
+          python src/pts_channel.py run -- python src/build_axolotl_page_json.py --pts
 
       # --- SEASONS ---
       # Reads tsv/fallout76_seasons.tsv and emits dist/seasons.json — the

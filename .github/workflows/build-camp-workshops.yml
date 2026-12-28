@@ -36,7 +36,7 @@ jobs:
 
       - name: Build CAMP Workshops JSON (PTS)
         # Non-fatal: the live pages must still publish if tsv/pts/ is thin.
-        run: python src/build_camp_workshops_json.py --channel pts --out-dir dist/pts || echo "PTS build skipped"
+        run: python src/pts_channel.py run -- python src/build_camp_workshops_json.py --channel pts --out-dir dist/pts || echo "PTS build skipped"
 
       - name: Commit and push
         shell: bash

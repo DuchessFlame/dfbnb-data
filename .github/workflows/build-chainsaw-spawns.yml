@@ -49,7 +49,7 @@ jobs:
       - name: Run build script
         run: |
           mkdir -p dist
-          python src/build_chainsaw_spawns_json.py --pts
+          python src/pts_channel.py run -- python src/build_chainsaw_spawns_json.py --pts
 
       # A build that silently wrote nothing is the failure mode worth catching:
       # the site would keep serving whatever dist/ was last given.

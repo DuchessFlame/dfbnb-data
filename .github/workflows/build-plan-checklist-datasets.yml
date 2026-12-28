@@ -67,17 +67,17 @@ jobs:
         run: |
           mkdir -p dist dist/pts
           python src/build_camera_mods_json.py
-          python src/build_camera_mods_json.py --pts
+          python src/pts_channel.py run -- python src/build_camera_mods_json.py --pts
 
       - name: Build scoreboard art (live + PTS)
         run: |
           python src/build_scoreboard_art_json.py
-          python src/build_scoreboard_art_json.py --pts
+          python src/pts_channel.py run -- python src/build_scoreboard_art_json.py --pts
 
       - name: Build beer steins (live + PTS)
         run: |
           python src/build_beer_steins_json.py
-          python src/build_beer_steins_json.py --pts
+          python src/pts_channel.py run -- python src/build_beer_steins_json.py --pts
 
       # A page that ships an empty dataset renders an empty page with no error,
       # which is the failure this whole category has hit repeatedly. Assert

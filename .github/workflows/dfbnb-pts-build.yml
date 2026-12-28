@@ -22,6 +22,8 @@ on:
       - "tsv/pts/**"
       - "src/**"
       - "tools/**"
+      - "data/**"
+      - "!data/server_listing.tsv"
       - ".github/workflows/dfbnb-pts-build.yml"
 
 permissions:
@@ -104,6 +106,14 @@ jobs:
       # build is PURE PTS output (no leftover live files).
       - name: Normalize PTS TSV into tsv/
         run: python src/normalize_pts_tsv.py --src tsv/pts --dst tsv --in-place
+
+      # 28 Dec 2026 (Kat): PTS pages kept showing live data. src/pts_channel.py holds every guard;
+      # the reasons are at the top of that file. This one puts the PTS curve tables over the live ones
+      # (nine builders read data/curvetables/json directly) and drops live exports that would outrank PTS.
+      - name: Put PTS curves and exports in front of the live ones
+        run: |
+          git rev-parse HEAD > /tmp/pts_base_sha
+          python src/pts_channel.py prepare
 
       # Repair rows the xEdit export split in half — a value starting with a
       # double quote used to be re-parsed as a quoted token by
@@ -253,6 +263,10 @@ jobs:
             exit 1
           fi
           echo "PTS points rows: $(( $(wc -l < "$OUT") - 1 ))"
+
+      # Stops here if any builder below would read live data.
+      - name: Check every builder will read PTS data
+        run: python src/pts_channel.py verify
 
       - name: Locate latest CURV points TSV
         shell: bash
@@ -954,6 +968,9 @@ jobs:
         run: python src/build_personal_terminal_json.py
 
       # --- CRYPTIDS ---
+      - name: Build Random Encounters JSON
+        run: python src/build_random_encounters_json.py
+
       - name: Build Cryptids JSON
         run: python src/build_cryptids_json.py
 
@@ -1097,13 +1114,19 @@ jobs:
         run: python src/build_perk_cards_json.py
 
       # --- SPECIALs & STATS ---
-      # builds_data.json is made by build-builds.yml, not here, and "Clear dist for a
-      # clean PTS build" removed it. SPECIALs & Stats needs it (perk card rank text,
-      # legendary effects), so restore the committed copy (no PTS twin exists).
-      - name: Restore builds_data.json for SPECIALs & Stats
+      # SPECIALs & Stats, Awareness Bar and the damage calculators read builds_data.json. Until 28 Dec 2026
+      # the LIVE copy was restored here, so they had live weapons and perk text. It is now built from the
+      # PTS exports. It needs the star pages (final legendary effect text), which need Unique Weapons &
+      # Armour, which is built further down. So the last PTS uniques stand in here, and "Build Builds
+      # Data JSON (final)" does it again once everything is there.
+      - name: Build Builds Data JSON
         run: |
-          mkdir -p dist/builds
-          git show HEAD:dist/builds/builds_data.json > dist/builds/builds_data.json
+          mkdir -p dist/unique_weapons_armour
+          git show HEAD:dist/pts/unique_weapons_armour/unique_weapons_armour.json > dist/unique_weapons_armour/unique_weapons_armour.json
+          git show HEAD:dist/pts/exe_settings.json > dist/exe_settings.json
+          python src/build_legendary_star_pages_json.py
+          python src/build_legendary_mods_json.py
+          python src/build_builds_json.py
 
       - name: Build SPECIALs & Stats JSON
         run: python src/build_specials_stats_json.py
@@ -1207,6 +1230,9 @@ jobs:
       # PTS build; the relocate step moves it to dist/pts/.
       - name: Build Slasher Unique Rewards
         run: python src/build_slasher_uniques.py --dist dist
+
+      - name: Build Slasher Masks Rewards JSON
+        run: python src/build_slasher_masks_rewards_json.py --data-dir tsv --dist dist
 
       # Data Mining > Cut Content (/df/data-mining/cut-content/). Collects the
       # cut rows every builder above marked (plan_master, uniques' cut_uniques,
@@ -1345,6 +1371,9 @@ jobs:
           python src/build_legendary_mods_json.py
           python src/build_cut_content_json.py
 
+      - name: Build Builds Data JSON (final)
+        run: python src/build_builds_json.py
+
       # Legendary Mod Index (BnB > Legendary Mods > Legendary Mod Index, 30 Nov 2026).
       # Reads the star pages + uniques just built, KYWD refs, and the per-build history
       # cache in data/legendary_mod_history/ -> dist/legendary_mod_index.json
@@ -1453,21 +1482,8 @@ jobs:
       # doesn't fail the run. Add a line to the list when a new variant ships.
       - name: Seed Nuka Cola Spawns JSON from committed copies (PTS)
         run: |
-          for f in \
-            nuka_cola_spawns_manifest.json \
-            nuka_cola_spawns_nuka-cola.json \
-            nuka_cola_spawns_nuka-cola-cherry.json \
-            nuka_cola_spawns_nuka-cola-cranberry.json \
-            nuka_cola_spawns_nuka-cola-dark.json \
-            nuka_cola_spawns_nuka-cola-grape.json \
-            nuka_cola_spawns_nuka-cola-orange.json \
-            nuka_cola_spawns_nuka-cola-quantum.json \
-            nuka_cola_spawns_nuka-cola-twist.json \
-            nuka_cola_spawns_nuka-cola-vaccinated.json \
-            nuka_cola_spawns_nuka-cola-wild.json \
-            nuka_cola_spawns_nukashine.json \
-            nuka_cola_spawns_sunset-sarsaparilla.json; do
-            git show "HEAD:dist/$f" > "dist/$f" 2>/dev/null || true
+          for f in $(git ls-tree --name-only HEAD:dist/ | grep '^nuka_cola_spawns_.*\.json$'); do
+            git show "HEAD:dist/$f" > "dist/$f"
           done
 
       - name: Build Nuka Cola Spawns JSON
@@ -1948,32 +1964,30 @@ jobs:
         run: python src/verify_camp_items_json.py --dist dist --allow-missing
 
       # --- RELOCATE TO dist/pts AND COMMIT (PTS channel) ---
+      # --- PAGES THAT ONLY HAD A LIVE STEP (28 Dec 2026) ---
+      - name: Build guide pages that had no PTS copy
+        run: |
+          python src/build_abraxodyne_guide_json.py --data-dir tsv
+          python src/build_slasher_masks_guide_json.py --data-dir tsv
+          python src/build_captain_bees_diary_guide_json.py --data-dir tsv
+          python src/build_secrets_guides_json.py --data-dir tsv
+          python src/build_seasonal_fish_guide_json.py
+          # spawn points come from the committed file (needs the Mappalachia DB, which GitHub doesn't have)
+          mkdir -p dist/magazine_spawns
+          git show HEAD:dist/magazine_spawns/magazines_spawns.json > dist/magazine_spawns/magazines_spawns.json
+          python src/magazine_guide_enrich.py
+          python src/build_magazines_checklist_json.py
+          git show HEAD:dist/guide-index.json > dist/guide-index.json
+          python src/build_quest_unique_rewards_json.py
+          rm -f dist/guide-index.json
+
       - name: Drop the seeded season_images index before relocating
         run: rm -rf dist/season_images
 
+      # A file a --pts builder already wrote into dist/pts in this run wins. The old shell loop copied the
+      # restored live V.A.T.S. file over the PTS one.
       - name: Relocate build output into dist/pts
-        shell: bash
-        run: |
-          shopt -s extglob dotglob
-          mkdir -p dist/pts
-          # 15 Nov 2026: a builder run with --pts writes straight into dist/pts/<folder> (e.g. dist/pts/calculators from the
-          # VATS crit / ammo converter / melee builds), and then `mv dist/calculators dist/pts/` failed with
-          # "cannot overwrite 'dist/pts/calculators': Directory not empty" (runs #715, #744). Merge folders instead of mv.
-          for item in dist/!(pts); do
-            name=$(basename "$item")
-            if [ -d "$item" ] && [ -d "dist/pts/$name" ]; then
-              cp -a "$item/." "dist/pts/$name/" && rm -rf "$item"
-            else
-              rm -rf "dist/pts/$name"
-              mv "$item" dist/pts/
-            fi
-          done
-          # Print a preview without `| head`: Actions bash runs with -o pipefail,
-          # so head closing the pipe early makes ls die with "Broken pipe"
-          # (exit 2) and fails the step once dist/pts has more than 50 entries.
-          # sed reads all of its input, so ls never gets SIGPIPE.
-          echo "dist/pts now contains $(ls -1 dist/pts | wc -l) entries; first 50:"
-          ls -1 dist/pts | sed -n '1,50p'
+        run: python src/pts_channel.py relocate
 
       - name: Generate PTS vs Live changelog
         shell: bash
@@ -2014,6 +2028,10 @@ jobs:
           # lingers in dist/pts); remove it by hand with `git rm dist/pts/<file>` (rare).
           git add --ignore-removal dist/pts
 
+          # Files somebody pushed while this build ran are newer than ours, so leave those alone.
+          git fetch -q origin main
+          python src/pts_channel.py unstage-newer "$(cat /tmp/pts_base_sha)"
+
           if git diff --cached --quiet; then
             echo "No PTS changes to commit."
           else
@@ -2046,3 +2064,8 @@ jobs:
             done
             [ "$pushed" = 1 ] || { echo "ERROR: could not push dist/pts after retries"; exit 1; }
           fi
+
+      # Last on purpose: the PTS data above still goes out, but the run turns red with the name of
+      # any page builder that was added to the live build and forgotten here.
+      - name: Check no page is missing from the PTS build
+        run: python src/pts_channel.py coverage

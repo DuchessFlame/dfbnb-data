@@ -43,7 +43,7 @@ jobs:
       - name: Build Pre-War Food guide (PTS)
         run: |
           if [ -d tsv/pts ]; then
-            python src/build_pre_war_food_guide.py --pts
+            python src/pts_channel.py run -- python src/build_pre_war_food_guide.py --pts
           else
             echo "No tsv/pts — PTS doc left as it is."
           fi

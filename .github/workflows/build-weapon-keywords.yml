@@ -41,7 +41,7 @@ jobs:
 
       - name: Run build script (PTS)
         # Non-fatal: the live page must still publish if tsv/pts/ is incomplete.
-        run: python src/build_weapon_keywords_json.py --pts || echo "PTS build skipped"
+        run: python src/pts_channel.py run -- python src/build_weapon_keywords_json.py --pts || echo "PTS build skipped"
 
       - name: Commit and push
         run: |

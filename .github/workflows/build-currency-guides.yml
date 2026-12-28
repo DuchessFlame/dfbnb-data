@@ -40,7 +40,7 @@ jobs:
       - name: Build PTS currency guides
         run: |
           if ls tsv/pts/NPC2_Vendors_PTS_*_Currencies.tsv >/dev/null 2>&1 || ls tsv/pts/LVLI_Export_PTS_*_LVLI_Entries.tsv >/dev/null 2>&1; then
-            python src/build_currency_guides_json.py --pts
+            python src/pts_channel.py run -- python src/build_currency_guides_json.py --pts
           else
             echo "No PTS exports - skipping."
           fi

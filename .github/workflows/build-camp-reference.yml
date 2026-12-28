@@ -45,7 +45,7 @@ jobs:
 
       - name: Build CAMP Reference (PTS)
         # Non-fatal: the live pages must still publish if tsv/pts/ is thin.
-        run: python src/build_camp_reference_json.py --channel pts || echo "PTS build skipped"
+        run: python src/pts_channel.py run -- python src/build_camp_reference_json.py --channel pts || echo "PTS build skipped"
 
       - name: Commit and push
         shell: bash

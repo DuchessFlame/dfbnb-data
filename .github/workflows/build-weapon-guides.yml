@@ -38,7 +38,7 @@ jobs:
       - name: Run build script
         run: |
           python src/build_weapon_guides_json.py
-          python src/build_weapon_guides_json.py --pts
+          python src/pts_channel.py run -- python src/build_weapon_guides_json.py --pts
 
       - name: Verify output
         run: |

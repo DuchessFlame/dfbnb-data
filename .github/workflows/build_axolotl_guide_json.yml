@@ -39,7 +39,7 @@ jobs:
       - name: Build axolotl_guide_pts.json (PTS preview, if PTS exports present)
         run: |
           if ls tsv/pts/FISH_Export_*.tsv >/dev/null 2>&1; then
-            python src/build_axolotl_guide_json.py --pts
+            python src/pts_channel.py run -- python src/build_axolotl_guide_json.py --pts
           else
             echo "No PTS exports present -- skipping axolotl_guide_pts.json"
           fi

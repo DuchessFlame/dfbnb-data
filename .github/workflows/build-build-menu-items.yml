@@ -62,7 +62,7 @@ jobs:
 
       - name: Build Build Menu Items (PTS)
         # Non-fatal: the live page must still publish if tsv/pts/ is thin.
-        run: python src/build_build_menu_items_json.py --pts || echo "PTS build skipped"
+        run: python src/pts_channel.py run -- python src/build_build_menu_items_json.py --pts || echo "PTS build skipped"
 
       - name: Verify camp-items JSON contract
         run: python src/verify_camp_items_json.py --dist dist --allow-missing

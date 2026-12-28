@@ -57,7 +57,7 @@ jobs:
       - name: Build PTS JSON
         run: |
           if ls tsv/pts/COBJ_Export_*.tsv >/dev/null 2>&1; then
-            python src/build_crafting_materials_calculator_json.py --pts
+            python src/pts_channel.py run -- python src/build_crafting_materials_calculator_json.py --pts
           else
             echo "No PTS COBJ export in tsv/pts/ — skipping PTS build (live is served as the PTS fallback)."
           fi
