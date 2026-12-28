@@ -135,6 +135,10 @@ FIXED_TYPES = ("direct", "static", "machine")
 # once its maps have been redrawn and uploaded.
 MAPS_EXPAND_PAGES = {"blamco-brand-mac-and-cheese", "dandy-boy-apples"}
 
+# Pages where Fixed Spawn = ALWAYS there (100%) and a spot that only sometimes has the food
+# (25%) goes under Chance to Spawn, photos and all (Duchess, 28 Dec 2026). Trial on this page.
+FIXED_100_PAGES = {"blamco-brand-mac-and-cheese"}
+
 # Machine pages only: interiors whose own name would not tell a reader where to go.
 # (Other foods keep the old names, their saved photos are filed under them.)
 MARKER_RENAMES = {
@@ -439,8 +443,13 @@ def load_keep(paths):
         except Exception:
             continue
         found = {}
-        for fi in old.get("fixed_items") or []:
-            found[fi.get("key")] = _keep_regions(fi.get("regions"))
+        for fi in (old.get("fixed_items") or []) + (old.get("chance_items") or []):
+            have = found.setdefault(fi.get("key"), {})
+            for where, slots in _keep_regions(fi.get("regions")).items():
+                if where in have:           # a place with a fixed AND a chance spot
+                    have[where]["spawns"].update(slots["spawns"])
+                else:
+                    have[where] = slots
         if old.get("food_key") and not old.get("fixed_items"):
             found[old["food_key"]] = _keep_regions(old.get("regions"))
         for k, v in found.items():
@@ -653,6 +662,64 @@ def spot_breakdown(item, loc, src, ctx):
     return [{"label": item["name"], "count": n, "rate_key": "static" if p == 1 else "",
              "rate_display": B._fmt_rate(p), "note": ""}
             for p, n in sorted(by.items(), key=lambda kv: (-kv[1], -kv[0]))]
+
+
+def split_by_chance(doc, cache):
+    """FIXED_100_PAGES: move every spot under 100% from doc["fixed_items"] to
+    doc["chance_items"] (same shape). A place with both kinds is listed in both, each
+    with its own spots. Runs last, so photos and grouped spots are already on."""
+    chance_items = []
+    for f in doc["fixed_items"]:
+        halves = {False: [], True: []}
+        for reg in f["regions"]:
+            for low, out in halves.items():
+                locs = []
+                for loc in reg["locations"]:
+                    sps = [s for s in loc["spawns"] if (s.get("chance", 1) < 0.9999) == low]
+                    if len(sps) == len(loc["spawns"]):
+                        locs.append(loc)
+                    elif sps:
+                        locs.append(_part_of(loc, sps, low, f["name"]))
+                out.append({**reg, "locations": locs})
+        ch = collections.OrderedDict(f)
+        ch["regions"] = halves[True]
+        ch["full_map"] = f["full_map"].replace(".jpg", "-chance-map.jpg")
+        ch["chances"] = sorted({b["rate_display"] for r in halves[True] for l in r["locations"]
+                                for b in l["breakdown"]})
+        f["regions"] = halves[False]
+        for x in (f, ch):
+            x["total"] = sum(l["count"] for r in x["regions"] for l in r["locations"])
+            internal.stamp(x, x["regions"], cache)
+        # Chance spots: names and region maps only, no photos (Duchess, 28 Dec 2026). A
+        # written direction stays, and so does an interior map (Atlantic City, The Pitt).
+        for loc in [l for r in ch["regions"] for l in r["locations"]]:
+            for x in [loc] + loc["spawns"]:
+                for k in ("image_bottom", "image_entrance", "images_more"):
+                    x.pop(k, None)
+                if not (x.get("image_top") or "").endswith("-cell-map.jpg"):
+                    x["image_top"] = ""
+        if ch["total"]:
+            chance_items.append(ch)
+    doc["chance_items"] = chance_items
+
+
+def _part_of(loc, sps, low, name):
+    """One place's fixed (or chance) spots only, renumbered from #1."""
+    part = collections.OrderedDict(loc)
+    refs = [s.get("refs") or [s["ref"]] for s in sps]
+    part["refs"] = [r for rs in refs for r in rs]
+    part["count"] = len(part["refs"])
+    part["sources"] = {}
+    part["spawns"], n = [], 0
+    for s, rs in zip(sps, refs):
+        k = s["source_type"]
+        part["sources"][k] = part["sources"].get(k, 0) + len(rs)
+        num = f" #{n + 1}" + (f" to #{n + len(rs)}" if len(rs) > 1 else "")
+        part["spawns"].append({**s, "label": name + (num if part["count"] > 1 else "")})
+        n += len(rs)
+    part["coords"] = sps[0]["coords"]
+    part["breakdown"] = [b for b in loc["breakdown"] if (b["rate_key"] != "static") == low]
+    return part
 
 
 def label_machine_spots(item, loc, machine, src, ctx):
@@ -1159,6 +1226,8 @@ def build(ctx, state_path=None, budget=None, only=None):
             if fi or not doc.get("fixed_items"):
                 _apply_guide_extras({"slug": it["key"], "name": it["name"]},
                                     fi["regions"] if fi else doc["regions"])
+        if slug in FIXED_100_PAGES:
+            split_by_chance(doc, ctx["cache"])
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)
         manifest.append(collections.OrderedDict([

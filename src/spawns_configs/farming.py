@@ -699,6 +699,15 @@ def main(argv=None):
                           if (n.startswith("level-") and n.endswith("-terminals_spawns.json"))
                           or n in ("fossilised-scorched_spawns.json",
                                    "gleaming-depths-reward-cache_spawns.json")]
+        # And the one-page-per-food docs (build_pre_war_food_guide.py). Not being here wiped
+        # the interior map cards on Blamco, Dandy Boy Apples and Pie (27 Dec 2026).
+        if os.path.isdir(os.path.normpath(dist_dir)):
+            meat_docs.append("pre_war_food_pages.json")
+            for n in os.listdir(os.path.normpath(dist_dir)):
+                if n.endswith("_spawns.json") and n not in meat_docs:
+                    with open(os.path.join(dist_dir, n), encoding="utf-8") as fh:
+                        if '"render_pre_war_food_maps.py"' in fh.read():   # its own_map_renderer
+                            meat_docs.append(n)
         prune_outputs(os.path.normpath(dist_dir),
                       [c["slug"] + "_spawns" for c in ALL_SETS],
                       tag="[farming_spawns]", also_keep=tuple(meat_docs))

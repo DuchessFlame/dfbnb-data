@@ -35,6 +35,7 @@ if HERE not in sys.path:
 
 from spawns_engine import sources as esources
 from spawns_engine import build as ebuild
+from spawns_engine import instances
 
 
 # ── the dedication test ──────────────────────────────────────────────────────
@@ -75,15 +76,26 @@ def chance_points(item_records, tbls, ok_refs, geo_cache, all_regions):
             if rsig == "REFR":
                 refs.add(int(rf, 16))
 
+    # One place, one count: this reads the raw geo cache, so instanced "Dungeon" copies
+    # have to be dropped here too. Without it Watoga Raider Arena came straight back on
+    # the chem, junk and drink pages after the engine had taken it off (28 Dec 2026).
+    names = instances.space_names(None)
+    renamed = instances.copy_names(names)
+    dupes = instances.duplicate_instances(
+        ((i, e.get("space"), e.get("base") or e.get("ref"))
+         for i in refs for e in [geo_cache.get(str(i))] if e),
+        instances.twin_map(names))
+
     regions = set(all_regions or ())
     out = defaultdict(dict)
     for inst in refs:
-        if inst in ok_refs:
+        if inst in ok_refs or inst in dupes:
             continue                       # a genuine fixed spawn — belongs above
         e = geo_cache.get(str(inst))
         if not e:
             continue                       # never resolved to a place
         region, marker = e.get("region", ""), e.get("marker", "")
+        marker = renamed.get(marker, marker)
         region = ebuild.MARKER_REGION_FORCE.get(marker, region)   # user-confirmed fixes
         if not region or not marker or (regions and region not in regions):
             continue

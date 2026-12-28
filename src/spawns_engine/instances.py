@@ -54,6 +54,13 @@ def space_names(geo):
     return spaces
 
 
+def copy_names(spaces):
+    """{copy's own name: main building's name}, only where the two differ
+    ("Watoga Raider Arena" -> "Watoga Civic Center"). For pages that list place names."""
+    return {spaces[t][1]: spaces[m][1] for t, m in twin_map(spaces).items()
+            if spaces[t][1] and spaces[m][1] and spaces[t][1] != spaces[m][1]}
+
+
 def twin_map(spaces):
     """{twin spaceFormID: main spaceFormID} from {spaceFormID: (editorID, displayName)}."""
     by_name = defaultdict(list)

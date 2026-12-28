@@ -224,6 +224,11 @@ def load_tables(tsv_root=None):
     }
 
 
+# The 35 treasure map dig mounds. Their reward lists can roll almost any chem, which put
+# all 35 in a page's spots as "quest-reward" on some builds and not others (28 Dec 2026).
+DIG_MOUND_EDID = "TreasureMapMoundActivator"
+
+
 def get_sources(item_records, tables, classify, extra_closure_seeds=None,
                 extra_world_bases=None, placed_sigs=PLACED_SIGS_DEFAULT,
                 place_item_bases=False, dedication_seeds=None):
@@ -283,11 +288,15 @@ def get_sources(item_records, tables, classify, extra_closure_seeds=None,
         if redid and not cur.get("edid"):
             cur["edid"] = redid
 
-    # holders of every list in the closure
-    for lv in closure:
+    # Holders of every list in the closure. Sorted, because `closure` is a set: Python
+    # walks a set in a different order on every run, and a holder reached through two
+    # lists is typed by the first one, so spots changed type from build to build.
+    for lv in sorted(closure):
         for rf, redid, rsig in lvli_refs.get(lv, ()):
             if rsig == "REFR":
                 _mark_direct(rf, redid, lv in ded, parent_edid.get(lv, lv))
+            elif (redid or "").startswith(DIG_MOUND_EDID):
+                continue                    # shown in Treasure Maps, never a spawn spot
             elif rsig in placed_sigs:
                 placed_bases.setdefault(rf, {
                     "sig": rsig, "edid": redid,

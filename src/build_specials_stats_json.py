@@ -1046,7 +1046,13 @@ def build(channel):
         if ht:
             boost.append({"id": "hunger-thirst", "title": "Hunger & Thirst Bars", "kind": "spell", "rows": ht,
                           "link": P.get("hunger", {}).get("path")})
-        teams = [s for s in R.spel_fx if s.startswith("PT_") and s.endswith("TeamBonus")]
+        # Bethesda leaves the bonus spells of cut teams in the files (Roleplay, Hunting,
+        # Building): the "cut" list in data/public_teams.json keeps them off the stat pages.
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "public_teams.json"), encoding="utf-8") as f:
+            cut_teams = {k for k in json.load(f)["cut"] if k.isdigit()}
+        teams = [s for s in R.spel_fx if s.startswith("PT_") and s.endswith("TeamBonus")
+                 and not any(re.search(r"GetTeamType\([^)]*\)\s*=\s*%s(\.0+)?\b" % t, fx.get("Conditions") or "")
+                             for fx in R.spel_fx[s] for t in cut_teams)]
         tm = B.spell_effects(sd, sorted(teams), "Public Team")
         if tm:
             boost.append({"id": "teams", "title": "Public Teams", "kind": "spell", "rows": tm})

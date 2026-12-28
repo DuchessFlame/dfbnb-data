@@ -171,6 +171,8 @@ def places_regions(rows2, rt):
     Interior = the cell's name; outdoors = "near <nearest map marker>". Region:
     outdoors by coordinates (only when worldspace is set - interior coords are
     cell-local), interiors by the cell / marker name. Shared by the Quest Lore pages."""
+    from spawns_engine.instances import copy_names, space_names
+    renamed = copy_names(space_names(None))    # Watoga Raider Arena -> Watoga Civic Center
     places, regs = [], []
     for p in rows2:
         ws = (p.get("worldspace") or "").strip()
@@ -191,6 +193,7 @@ def places_regions(rows2, rt):
                         reg = xref.lctn_region_for(by_name, by_core, display_name=cand) or marker_region(cand)
         if src != "WRLDName" and ln:
             nm = ln
+        nm = renamed.get(nm, nm)
         if nm and nm not in places:
             places.append(nm)
         if reg in REGIONS_AZ:

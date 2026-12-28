@@ -46,6 +46,7 @@ GEO = os.path.join(REPO, "data", "farming_spawns", "geo_cache_pre_war_food.json"
 MAP_FOLDERS = ["01 Full Maps (4096)", "02 Numbered Maps (4096)", "03 Region Tiles",
                "04 Interior Maps"]
 PAGE_FOLDERS = MAP_FOLDERS + ["05 Gallery", "06 Spawn Photos"]
+OWN_CHANCE = "05 Chance Maps"     # pages that split 100% from chance spots (chance_items)
 CHANCE_FOLDER = os.path.join("Pre-War Food", "05 Chance Maps")
 NO_RADS = " (no rads)"
 
@@ -69,7 +70,12 @@ def food_jobs(out_root):
         else:
             regions = doc.get("regions") or []
         jobs.append((pg["name"], pg["name"], pg["slug"], page_dir, regions, page_dir))
+        CHANCE_REGIONS[pg["slug"]] = [r for ci in doc.get("chance_items") or []
+                                      for r in ci.get("regions") or []]
     return jobs
+
+
+CHANCE_REGIONS = {}      # page slug -> its chance_items regions, filled by food_jobs()
 
 
 def food_points(regions, geo, R):
@@ -112,9 +118,31 @@ def route_rows(rows, key):
     return rows
 
 
+def render_own_chance(name, key, root, pts, bg, to_px, boxes, R, conn):
+    """A page that splits its spots: the ones under 100% get their own full, numbered and
+    region maps in 05 Chance Maps, never mixed with the fixed ones (28 Dec 2026)."""
+    out = os.path.join(root, OWN_CHANCE)
+    os.makedirs(out, exist_ok=True)
+    rows = route_rows(R.cluster_by_marker(
+        [p for p in pts if p["space"] == R.APPALACHIA_SPACE], to_px), key)
+    qty = rows + (R.inside_rows(pts, to_px, conn) if conn else [])
+    tiles = R.render_qty_tiles(bg, qty, boxes, to_px, out, name,
+                               lambda r: f"{R._region_slug(r)}-chance-map.jpg",
+                               kind="Chance Spawns")
+    R.render_exterior(bg, rows, name, os.path.join(out, f"{key}-chance-map.jpg"),
+                      os.path.join(out, f"{key}-chance-map_numbered.jpg"))
+    for r in qty:            # quantity numbers on the full map too, not dots
+        r["px"], r["py"] = to_px(r["x"], r["y"])
+    R.render_qty_full(bg, qty, name, os.path.join(out, f"{key}-chance-map.jpg"), kind="Chance Spawns")
+    print(f"  {name:<36} chance: markers={len(rows):3} tiles={len(tiles):2}")
+
+
 def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=False, conn=None):
     R._PAGE["slug"] = key          # per-page legend names (PAGE_TYPE_LABELS)
     pts = food_points(regions, geo, R)
+    low = food_points(CHANCE_REGIONS.get(key) or [], geo, R)
+    for p in low:
+        p["source_type"] = "chance"
     ext = [p for p in pts if p["space"] == R.APPALACHIA_SPACE]
     to_px = R.projector(spaces[R.APPALACHIA_SPACE])
     rows = route_rows(R.cluster_by_marker(ext, to_px), key)
@@ -125,6 +153,8 @@ def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=Fals
     if qty:
         tiles = R.render_qty_tiles(bg, qty, boxes, to_px, os.path.join(root, "03 Region Tiles"),
                                    name, lambda r: f"{R._region_slug(r)}-spawn-map.jpg")
+    if low:
+        render_own_chance(name, key, root, low, bg, to_px, boxes, R, conn)
     if tiles_only:
         print(f"  {name:<36} {len(tiles)} region tiles")
         return
@@ -133,7 +163,11 @@ def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=Fals
             bg, rows, name,
             os.path.join(root, "01 Full Maps (4096)", f"{key}.jpg"),
             os.path.join(root, "02 Numbered Maps (4096)", f"{key}_numbered.jpg"))
-    ints = R.render_interiors(pts, spaces, os.path.join(root, "04 Interior Maps"), key, name)
+    if low and qty:      # split pages: the full map has quantity numbers, not dots
+        for r in qty:
+            r["px"], r["py"] = to_px(r["x"], r["y"])     # real spot, not the spread-out dot
+        R.render_qty_full(bg, qty, name, os.path.join(root, "01 Full Maps (4096)", f"{key}.jpg"))
+    ints = R.render_interiors(pts + low, spaces, os.path.join(root, "04 Interior Maps"), key, name)
     with open(os.path.join(root, f"{key}_exterior_coords.csv"), "w",
               newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)

@@ -165,7 +165,9 @@ KIND_ORDER = ["kind-any", "kind-salt", "kind-pepper", "kind-sugar", "kind-spices
 # readers, Duchess 31 Oct 2026). Anything unlisted is a circle.
 PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}, "honeycomb": {"npc": "diamond"}}
 PAGE_TYPE_COLOURS = {"cranberries": {"direct": (0, 209, 255)},   # cyan
-                     "honeycomb": {"npc": (0, 209, 255)}}
+                     "honeycomb": {"npc": (0, 209, 255)},
+                     # chance spots have their own maps here, so they can be amber
+                     "blamco-brand-mac-and-cheese": {"chance": (255, 193, 7)}}
 TYPE_SHAPES = {
     "nest": "square",
     "ambush": "triangle",
@@ -1114,7 +1116,7 @@ def _qty_boxes(d, rows, font):
     return out
 
 
-def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
+def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn, kind="Fixed Spawns"):
     """THE fixed-spawn region tiles (Duchess, 24 Dec 2026): no dots. Each spot shows HOW
     MANY spawn there, in yellow, on the spot itself, with the title box top-left:
     "<Item>" / "# <Region> Fixed Spawns (N)". N counts this region's outdoor spawns, and
@@ -1130,7 +1132,7 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
     for r in rows:
         r["px"], r["py"] = to_px(r["x"], r["y"])      # real spot, not the spread-out dot
     font = _font(QTY_FONT)
-    plain_types = {"", "static", "direct", "placement"}
+    plain_types = {"", "static", "direct", "placement"} | ({"chance"} if "Chance" in kind else set())
     total = defaultdict(int)
     for r in rows:
         total[r.get("source_type", "")] += r["count"]
@@ -1143,7 +1145,7 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
             c = next((v for v in spare if v not in colour.values()), c)
         colour[t] = c
     colour["inside"] = INSIDE_FILL
-    outside_label = "External Fixed Spawns" if inside else "Fixed Spawns"
+    outside_label = ("External " if inside else "") + kind
     made = []
     for region in sorted({r["region"] for r in rows}):
         mine = [r for r in rows if r["region"] == region]
@@ -1165,7 +1167,7 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
         key = []
         for t, n in sorted(tally.items(), key=lambda kv: (kv[0] == "inside", -kv[1], kv[0])):
             own = t in PAGE_TYPE_LABELS.get(_PAGE["slug"], {})
-            label = ("Internal Fixed Spawns" if t == "inside" else
+            label = ("Internal " + kind if t == "inside" else
                      ("External " if inside else "") + type_label(t)
                      if own or t not in plain_types else outside_label)
             key.append({"text": f"{region} {label} ({n})",
@@ -1207,6 +1209,35 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn):
                              round(r["x"], 1), round(r["y"], 1), " ".join(r["refs"])])
         made.append((region, path))
     return made
+
+
+QTY_FULL_FONT = 92             # number height setting on the 4096 full map
+
+
+def render_qty_full(bg_path, rows, title, out, kind="Fixed Spawns"):
+    """The 4096 full map with quantity numbers in place of dots, like the region tiles:
+    yellow = external, white = internal (at the outside door). Duchess, 28 Dec 2026."""
+    im = Image.open(bg_path).convert("RGB")
+    if im.size != (S, S):
+        im = im.resize((S, S), Image.LANCZOS)
+    im = map_watermark.apply(im)
+    d = ImageDraw.Draw(im)
+    font = _font(QTY_FULL_FONT)
+    rows = [dict(r, tx=r["px"], ty=r["py"]) for r in rows]
+    n = {t: sum(r["count"] for r in rows if (r["source_type"] == "inside") == t) for t in (False, True)}
+    key = []
+    for inside, label, c in ((False, "External ", DOT_FILL), (True, "Internal ", INSIDE_FILL)):
+        if n[inside]:
+            key.append({"text": f"{label}{kind} ({n[inside]})",
+                        "swatch": (lambda c: lambda d, cx, cy, size: d.text(
+                            (cx, cy), "#", font=_font(int(size * 1.7)), fill=c, anchor="mm"))(c)})
+    boxes = _qty_boxes(d, rows, font)
+    for r, p in zip(rows, boxes):
+        d.text((p[0], p[1]), str(r["count"]), font=font, anchor="mm", stroke_width=8,
+               fill=INSIDE_FILL if r["source_type"] == "inside" else DOT_FILL, stroke_fill=(0, 0, 0))
+    map_style.legend(im, title, key, avoid=[(p[0], p[1]) for p in boxes])
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im.save(out, "JPEG", quality=88, optimize=True)
 
 
 def _region_slug(name):
