@@ -35,5 +35,5 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Build Farming - Plants data"
-            git push
+            bash .github/scripts/push_build.sh
           fi

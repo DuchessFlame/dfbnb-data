@@ -112,6 +112,5 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Rebuild fishing_challenges_checklist feed (live + PTS)"
-            git pull --rebase origin main
-            git push origin main
+            bash .github/scripts/push_build.sh
           fi

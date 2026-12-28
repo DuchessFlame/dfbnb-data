@@ -36,5 +36,5 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Build BnB item categories data"
-            git push
+            bash .github/scripts/push_build.sh
           fi

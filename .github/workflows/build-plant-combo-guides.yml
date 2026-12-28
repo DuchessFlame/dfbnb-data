@@ -34,6 +34,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow (draws the maps)
+        run: pip install pillow
+
       - name: Build live page(s)
         run: python src/build_plant_combo_guides.py
 
@@ -61,6 +64,5 @@ jobs:
           else
             git commit -m "Build combined plant guide pages"
             git reset --hard HEAD   # drop the other docs the stamp touched
-            git pull --rebase
-            git push
+            bash .github/scripts/push_build.sh
           fi
