@@ -64,6 +64,5 @@ jobs:
           else
             git commit -m "Build combined plant guide pages"
             git reset --hard HEAD   # drop the other docs the stamp touched
-            git pull --rebase
-            git push
+            bash .github/scripts/push_build.sh
           fi
