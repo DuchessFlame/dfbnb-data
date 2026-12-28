@@ -117,9 +117,19 @@ _WEAPON_TYPE_RULES = [
 # Drifter weapons stay: Tempest, Splinter and Chaos Engine are uniques players get from
 # Hideouts, and these records are the only ones that carry their names. cr_alienprobe
 # (The Invader, a player unique) is lower case after "cr_", so it is not matched.
+#
+# Some weapons only an NPC ever holds have no "cr" in the EDID, so they are named here
+# (Duchess, 28 Dec 2026). Checked in the December 2026 export: no recipe, loot list or
+# reward gives any of them to a player, and they use the creature damage curves.
+#   XPD_AC02_Juchi* / Jullian*  the Batsuuri twins: Juchi's Flamer, Julian's Rifle
+#   JoeyBello_*                 the ally Joey Bello's own Bada-Boom (the player's
+#                               Bada-Boom is a Super Sledge skin, not this weapon)
+#   RD01_Enc01_PlatformGun      the mounted guns in the Guardian raid fight
+#   Creature_Holiday_*          holiday creatures' weapons: Slay Bells
 _WEAP_ENEMY_EDID = re.compile(
     r"(?:^|_)cr(?!Drifter(?:10mmSMG|M79|AssaultronBlade)$)[A-Z]"
-    r"|^cr_E01C_|_BotWeap")
+    r"|^cr_E01C_|_BotWeap"
+    r"|^XPD_AC02_(?:Juchi|Jullian)|^JoeyBello_|^RD01_Enc01_PlatformGun$|^Creature_Holiday_")
 
 _WEAP_SKIP_EDID = [
     _WEAP_ENEMY_EDID, re.compile(r"NONPLAYABLE", re.I),

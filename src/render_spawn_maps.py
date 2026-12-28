@@ -163,11 +163,11 @@ KIND_ORDER = ["kind-any", "kind-salt", "kind-pepper", "kind-sugar", "kind-spices
 
 # Shape per source type, so the key never leans on colour alone (colour-blind
 # readers, Duchess 31 Oct 2026). Anything unlisted is a circle.
-PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}, "honeycomb": {"npc": "diamond"}}
+PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}, "honeycomb": {"npc": "diamond"}, "honey": {"npc": "diamond"},
+                    "perfectly-preserved-pie": {"static": "diamond"}}
 PAGE_TYPE_COLOURS = {"cranberries": {"direct": (0, 209, 255)},   # cyan
-                     "honeycomb": {"npc": (0, 209, 255)},
-                     # chance spots have their own maps here, so they can be amber
-                     "blamco-brand-mac-and-cheese": {"chance": (255, 193, 7)}}
+                     "honeycomb": {"npc": (0, 209, 255)}, "honey": {"npc": (0, 209, 255)},
+                     "perfectly-preserved-pie": {"machine": (255, 193, 7), "static": (0, 209, 255)}}
 TYPE_SHAPES = {
     "nest": "square",
     "ambush": "triangle",
@@ -188,6 +188,7 @@ PAGE_TYPE_LABELS = {
     "nuka-cola-machines": {"machine": "Nuka-Cola Machine"},
     "sugar-bombs": {"direct": "Fixed spawn"},
     "honeycomb": {"direct": "Honeycomb", "npc": "Honey Beasts"},
+    "honey": {"direct": "Honey", "npc": "Honey Beasts"},
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
     "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
     "fossilised-scorched": {"static": "Petrified Corpse"},
@@ -202,11 +203,16 @@ def type_label(stype):
     page = PAGE_TYPE_LABELS.get(_PAGE["slug"], {})
     if stype in page:
         return page[stype]
+    if _PAGE.get("split") and stype in ("direct", "static"):
+        return "Fixed spawn"           # 100% / chance pages: the key says which is which
     return TYPE_LABELS.get(stype, (stype or "Spawn").replace("-", " ").capitalize())
 
 
 def type_colour(stype):
     page = PAGE_TYPE_COLOURS.get(_PAGE["slug"], {})
+    if stype == "chance" and _PAGE.get("split"):
+        # Own maps, so amber like the rest; cyan diamonds in a room that has both kinds.
+        return (0, 209, 255) if _PAGE.get("mixed") else DOT_FILL
     return page.get(stype) or TYPE_COLOURS.get(stype, DOT_FILL)
 
 
@@ -216,6 +222,8 @@ def type_page_title(slug):
 
 def type_shape(stype):
     page = PAGE_TYPE_SHAPES.get(_PAGE["slug"], {})
+    if stype == "chance" and _PAGE.get("split") and _PAGE.get("mixed"):
+        return "diamond"
     return page.get(stype) or TYPE_SHAPES.get(stype, "circle")
 
 LEGEND_PAD = 40
@@ -1224,17 +1232,26 @@ def render_qty_full(bg_path, rows, title, out, kind="Fixed Spawns"):
     d = ImageDraw.Draw(im)
     font = _font(QTY_FULL_FONT)
     rows = [dict(r, tx=r["px"], ty=r["py"]) for r in rows]
-    n = {t: sum(r["count"] for r in rows if (r["source_type"] == "inside") == t) for t in (False, True)}
-    key = []
-    for inside, label, c in ((False, "External ", DOT_FILL), (True, "Internal ", INSIDE_FILL)):
-        if n[inside]:
-            key.append({"text": f"{label}{kind} ({n[inside]})",
+    n = defaultdict(int)
+    for r in rows:
+        n[r["source_type"]] += r["count"]
+    second = PAGE_TYPE_COLOURS.get(_PAGE["slug"], {})      # Honey Beasts, Port-A-Diners ...
+    named = PAGE_TYPE_LABELS.get(_PAGE["slug"], {})
+    fill = {t: INSIDE_FILL if t == "inside" else second.get(t) or DOT_FILL for t in n}
+    key, groups = [], OrderedDict()
+    for t in sorted(n, key=lambda t: (t == "inside", t in second, -n[t], t)):
+        label = (f"Internal {kind}" if t == "inside" else
+                 ("External " if n.get("inside") else "") + type_label(t) if t in named else f"External {kind}")
+        groups[(label, fill[t])] = groups.get((label, fill[t]), 0) + n[t]
+    for (label, c), many in groups.items():
+        if many:
+            key.append({"text": f"{label} ({many})",
                         "swatch": (lambda c: lambda d, cx, cy, size: d.text(
                             (cx, cy), "#", font=_font(int(size * 1.7)), fill=c, anchor="mm"))(c)})
     boxes = _qty_boxes(d, rows, font)
     for r, p in zip(rows, boxes):
         d.text((p[0], p[1]), str(r["count"]), font=font, anchor="mm", stroke_width=8,
-               fill=INSIDE_FILL if r["source_type"] == "inside" else DOT_FILL, stroke_fill=(0, 0, 0))
+               fill=fill[r["source_type"]], stroke_fill=(0, 0, 0))
     map_style.legend(im, title, key, avoid=[(p[0], p[1]) for p in boxes])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     im.save(out, "JPEG", quality=88, optimize=True)
@@ -1304,6 +1321,45 @@ def render_chance(slug, source, out_root, spaces, boxes):
     return tiles
 
 
+def render_own_chance(name, key, root, rows, inside, bg, to_px, boxes):
+    """A page that splits its spots (doc["chance_items"]): the ones under 100% get their own
+    full, numbered and region maps in 05 Chance Maps, never mixed with the fixed ones
+    (28 Dec 2026). `rows` = outdoor markers, `inside` = inside_rows()."""
+    out = os.path.join(root, "05 Chance Maps")
+    os.makedirs(out, exist_ok=True)
+    qty = rows + inside
+    tiles = render_qty_tiles(bg, qty, boxes, to_px, out, name,
+                             lambda r: f"{_region_slug(r)}-chance-map.jpg", kind="Chance Spawns")
+    full = os.path.join(out, f"{key}-chance-map.jpg")
+    if rows:
+        render_exterior(bg, rows, name, full, os.path.join(out, f"{key}-chance-map_numbered.jpg"))
+    full_qty(bg, qty, to_px, name, full, "Chance Spawns")
+    return tiles
+
+
+def full_qty(bg, qty, to_px, name, path, kind="Fixed Spawns"):
+    """Full map with quantity numbers, each at its real spot, not the spread-out dot."""
+    rows = [dict(r) for r in qty]
+    for r in rows:
+        r["px"], r["py"] = to_px(r["x"], r["y"])
+    render_qty_full(bg, rows, name, path, kind)
+
+
+def chance_item_points(slug, source):
+    """(is this page split?, points of its own chance spots)."""
+    dist, geo_p = source_paths(slug, source)
+    data = json.load(open(dist, encoding="utf-8"))
+    geo, pts = load_geo(geo_p), []
+    for reg in [r for c in data.get("chance_items") or [] for r in c["regions"]]:
+        for loc in reg["locations"]:
+            for ref in loc["refs"]:
+                g = geo[str(int(ref, 16))]
+                pts.append({"ref": ref, "space": int(g["space"]), "x": float(g["x"]), "y": float(g["y"]),
+                            "region": reg["region"], "marker": loc["marker"], "label": "",
+                            "source_type": "chance"})
+    return isinstance(data.get("chance_items"), list), pts
+
+
 def render_interiors(pts, spaces, out_dir, slug, item_name):
     interiors = defaultdict(list)
     for p in pts:
@@ -1331,6 +1387,7 @@ def render_interiors(pts, spaces, out_dir, slug, item_name):
                              "no cell image in Mappalachia"])
             continue
 
+        _PAGE["mixed"] = len({p.get("source_type") == "chance" for p in ipts}) == 2
         img = Image.open(bg).convert("RGB")
         if img.size != (S, S):
             img = img.resize((S, S), Image.LANCZOS)
@@ -1431,12 +1488,13 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
             else cluster_by_marker(ext, to_px))
 
     os.makedirs(out_root, exist_ok=True)
-    _PAGE["slug"], _PAGE["title"] = slug, name
+    split, low = chance_item_points(slug, source)
+    _PAGE["slug"], _PAGE["title"], _PAGE["split"] = slug, name, split
     bg = icon_background(to_px)
 
     p_plain = os.path.join(out_root, "01 Full Maps (4096)", f"{slug}.jpg")
     p_num = os.path.join(out_root, "02 Numbered Maps (4096)", f"{slug}_numbered.jpg")
-    plain, numbered = render_exterior(bg, rows, name, p_plain, p_num)
+    plain, numbered = render_exterior(bg, rows, name, p_plain, p_num) if rows or not split else (None, None)
 
     t_dir, t_name = os.path.join(out_root, "03 Region Tiles"), (lambda r: f"{_region_slug(r)}-spawn-map.jpg")
     if qty_tiles_ok(rows):         # yellow "how many" numbers, no dots (24 Dec 2026)
@@ -1444,9 +1502,18 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
                                  t_dir, name, t_name)
     else:
         tiles = render_region_tiles(numbered, rows, boxes, to_px, t_dir, slug, name_fn=t_name)
-    ints = render_interiors(pts, spaces, os.path.join(out_root, "04 Interior Maps"), slug, name)
+    ints = render_interiors(pts + low, spaces, os.path.join(out_root, "04 Interior Maps"), slug, name)
     # Chance to Spawn maps — their own files, never mixed into the fixed-spawn tiles.
-    chance = render_chance(slug, source, out_root, spaces, boxes)
+    if split:
+        # 100% / chance pages: quantity numbers on the full map, and the page's OWN chance
+        # spots in 05. The shared loot pools have no maps there (the page never shows them).
+        if qty_tiles_ok(rows):
+            full_qty(bg, rows + inside_rows(pts, to_px, conn), to_px, name, p_plain)
+        chance = render_own_chance(name, slug, out_root, cluster_by_marker(
+            [p for p in low if p["space"] == APPALACHIA_SPACE], to_px),
+            inside_rows(low, to_px, conn), bg, to_px, boxes) if low else []
+    else:
+        chance = render_chance(slug, source, out_root, spaces, boxes)
 
     with open(os.path.join(out_root, f"{slug}_exterior_coords.csv"), "w",
               newline="", encoding="utf-8") as fh:

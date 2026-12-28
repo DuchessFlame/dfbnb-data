@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "salisbury-steak",
@@ -533,13 +533,13 @@
        "rate_display": "0.3%"
       },
       {
-       "name": "Brotherhood Corpse",
+       "name": "Ash Pile",
        "rate": 0.0011904761904761901,
        "rate_display": "0.119%"
       },
       {
-       "name": "Ash Pile",
-       "rate": 0.0011904761904761862,
+       "name": "Brotherhood Corpse",
+       "rate": 0.0011904761904761901,
        "rate_display": "0.119%"
       },
       {
@@ -1598,9 +1598,9 @@
     {
      "list_id": "0094F83B",
      "edid": "HIDE_LL_QuestRewards_Marked",
-     "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+     "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
      "type": "15",
-     "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+     "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
      "rate_value": 0.081597,
      "rate_display": "8.1597%",
      "rate_lines": [
@@ -1622,9 +1622,9 @@
     {
      "list_id": "0094F83C",
      "edid": "HIDE_LL_QuestRewards_Hard",
-     "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+     "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
      "type": "15",
-     "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+     "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
      "rate_value": 0.041667,
      "rate_display": "4.1667%",
      "rate_lines": [
@@ -2602,6 +2602,11 @@
        "rate_display": "8.1992%"
       },
       {
+       "name": "Safe",
+       "rate": 0.08182851092063037,
+       "rate_display": "8.1829%"
+      },
+      {
        "name": "Vault Trunk",
        "rate": 0.08182851092063037,
        "rate_display": "8.1829%"
@@ -2618,11 +2623,6 @@
       },
       {
        "name": "Pre-War Safe",
-       "rate": 0.08182851092063026,
-       "rate_display": "8.1829%"
-      },
-      {
-       "name": "Safe",
        "rate": 0.08182851092063026,
        "rate_display": "8.1829%"
       },
@@ -2670,11 +2670,6 @@
        "name": "U.S.S.A. Supply Crate",
        "rate": 0.006000000000000005,
        "rate_display": "0.6%"
-      },
-      {
-       "name": "Ash Pile",
-       "rate": 0.0020000000000000018,
-       "rate_display": "0.2%"
       },
       {
        "name": "Brotherhood Corpse",
@@ -2749,6 +2744,11 @@
       {
        "name": "Soldier Corpse",
        "rate": 0.0020000000000000018,
+       "rate_display": "0.2%"
+      },
+      {
+       "name": "Ash Pile",
+       "rate": 0.002,
        "rate_display": "0.2%"
       },
       {
@@ -3662,1730 +3662,40 @@
    "form_ids": [
     "000366BA"
    ],
-   "total": 97,
+   "total": 5,
    "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/",
    "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/salisbury-steak.jpg",
    "regions": [
     {
      "region": "Ash Heap",
-     "locations": [
-      {
-       "marker": "Camden Park",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "355C96"
-       ],
-       "coords": [
-        -178147.4,
-        -82008.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "355C96",
-         "source_type": "direct",
-         "coords": [
-          -178147.4,
-          -82008.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Forest",
-     "locations": [
-      {
-       "marker": "Aaronholt Homestead",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "30BEA2"
-       ],
-       "coords": [
-        -122051.9,
-        180027.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "30BEA2",
-         "source_type": "direct",
-         "coords": [
-          -122051.9,
-          180027.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Anchor Farm",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "59E318"
-       ],
-       "coords": [
-        -121222.9,
-        120015.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "59E318",
-         "source_type": "direct",
-         "coords": [
-          -121222.9,
-          120015.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Arktos Pharma Biome Lab",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3F3F04",
-        "403302"
-       ],
-       "coords": [
-        -2117.5,
-        -2475.4
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "3F3F04",
-         "source_type": "direct",
-         "coords": [
-          -2073.9,
-          -2466.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "403302",
-         "source_type": "direct",
-         "coords": [
-          -2117.5,
-          -2475.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Black Mountain Ordnance Works",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "621BB7"
-       ],
-       "coords": [
-        -154051.8,
-        108146.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "621BB7",
-         "source_type": "direct",
-         "coords": [
-          -154051.8,
-          108146.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Charleston Landfill",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2D2D74",
-        "2D2D75"
-       ],
-       "coords": [
-        -128972.4,
-        -63135.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "2D2D74",
-         "source_type": "direct",
-         "coords": [
-          -128972.4,
-          -63135.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "2D2D75",
-         "source_type": "direct",
-         "coords": [
-          -128973.3,
-          -63124.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Eta Psi House",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "46A59D"
-       ],
-       "coords": [
-        536.3,
-        800.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "46A59D",
-         "source_type": "direct",
-         "coords": [
-          536.3,
-          800.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Hillfolk Hotdogs",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2AD828"
-       ],
-       "coords": [
-        -149610.4,
-        22967.6
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "2AD828",
-         "source_type": "direct",
-         "coords": [
-          -149610.4,
-          22967.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Moonshiner's Shack",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6F6D2A"
-       ],
-       "coords": [
-        -95950.6,
-        82742.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "6F6D2A",
-         "source_type": "direct",
-         "coords": [
-          -95950.6,
-          82742.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Morgantown Airport Terminal",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "41C193"
-       ],
-       "coords": [
-        -644.8,
-        1080.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "41C193",
-         "source_type": "direct",
-         "coords": [
-          -644.8,
-          1080.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Sunshine Meadows Industrial Farm",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "451FE9",
-        "45205D"
-       ],
-       "coords": [
-        -137777.1,
-        28592.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "451FE9",
-         "source_type": "direct",
-         "coords": [
-          -138381.9,
-          28720.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "45205D",
-         "source_type": "direct",
-         "coords": [
-          -137777.1,
-          28592.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Kill Box",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "380178"
-       ],
-       "coords": [
-        -66861.8,
-        -52210.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "380178",
-         "source_type": "direct",
-         "coords": [
-          -66861.8,
-          -52210.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Pigsty",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "307A94"
-       ],
-       "coords": [
-        -37606.3,
-        -41352.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "307A94",
-         "source_type": "direct",
-         "coords": [
-          -37606.3,
-          -41352.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Twin Pine Cabins",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "553C9D"
-       ],
-       "coords": [
-        -73989.1,
-        113583.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "553C9D",
-         "source_type": "direct",
-         "coords": [
-          -73989.1,
-          113583.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Wixon Homestead",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "37B805"
-       ],
-       "coords": [
-        -96339.4,
-        60707.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "37B805",
-         "source_type": "direct",
-         "coords": [
-          -96339.4,
-          60707.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "WV Lumber Co.",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "42CEF6",
-        "42CEF7"
-       ],
-       "coords": [
-        -167236.3,
-        192720.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "42CEF6",
-         "source_type": "direct",
-         "coords": [
-          -167236.3,
-          192720.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "42CEF7",
-         "source_type": "direct",
-         "coords": [
-          -168873.2,
-          194425.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Toxic Valley",
-     "locations": [
-      {
-       "marker": "Black Bear Lodge",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "29BAE2"
-       ],
-       "coords": [
-        2428.2,
-        183542.6
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "29BAE2",
-         "source_type": "direct",
-         "coords": [
-          2428.2,
-          183542.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Clarksburg",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "52B550"
-       ],
-       "coords": [
-        -24399.7,
-        168482.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "52B550",
-         "source_type": "direct",
-         "coords": [
-          -24399.7,
-          168482.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Cobbleton Farm",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2FCFFD"
-       ],
-       "coords": [
-        -91692.9,
-        160756.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "2FCFFD",
-         "source_type": "direct",
-         "coords": [
-          -91692.9,
-          160756.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Savage Divide",
-     "locations": [
-      {
-       "marker": "Bastion Park",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "399B5D"
-       ],
-       "coords": [
-        -21212.4,
-        -109440.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "399B5D",
-         "source_type": "direct",
-         "coords": [
-          -21212.4,
-          -109440.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Dent & Sons Construction",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "397181"
-       ],
-       "coords": [
-        -11092.0,
-        -171187.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "397181",
-         "source_type": "direct",
-         "coords": [
-          -11092.0,
-          -171187.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Hornwright Estate",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "35B3D9"
-       ],
-       "coords": [
-        -56870.7,
-        -148240.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "35B3D9",
-         "source_type": "direct",
-         "coords": [
-          -56870.7,
-          -148240.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Metal Dome",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6431FD"
-       ],
-       "coords": [
-        71685.8,
-        101457.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "6431FD",
-         "source_type": "direct",
-         "coords": [
-          71685.8,
-          101457.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Mezzanine Level",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "431495"
-       ],
-       "coords": [
-        2086.8,
-        1640.6
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "431495",
-         "source_type": "direct",
-         "coords": [
-          2086.8,
-          1640.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "North Cutthroat Camp",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "304E97"
-       ],
-       "coords": [
-        69446.2,
-        24189.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "304E97",
-         "source_type": "direct",
-         "coords": [
-          69446.2,
-          24189.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Palace of the Winding Path",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "36637D",
-        "366380",
-        "36B881"
-       ],
-       "coords": [
-        55581.1,
-        168313.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "36637D",
-         "source_type": "direct",
-         "coords": [
-          55581.1,
-          168313.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "366380",
-         "source_type": "direct",
-         "coords": [
-          55799.5,
-          168838.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #3",
-         "ref": "36B881",
-         "source_type": "direct",
-         "coords": [
-          59315.7,
-          172314.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Red Rocket Mega Stop",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "319821",
-        "32C16A"
-       ],
-       "coords": [
-        138313.0,
-        151780.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "319821",
-         "source_type": "direct",
-         "coords": [
-          138313.0,
-          151780.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "32C16A",
-         "source_type": "direct",
-         "coords": [
-          139727.9,
-          144916.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Site Bravo",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "37F69C"
-       ],
-       "coords": [
-        42904.5,
-        136937.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "37F69C",
-         "source_type": "direct",
-         "coords": [
-          42904.5,
-          136937.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "South Cutthroat Camp",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "304CB9"
-       ],
-       "coords": [
-        42886.3,
-        5832.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "304CB9",
-         "source_type": "direct",
-         "coords": [
-          42886.3,
-          5832.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Sugar Grove",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "203CDD"
-       ],
-       "coords": [
-        125101.5,
-        -29158.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "203CDD",
-         "source_type": "direct",
-         "coords": [
-          125101.5,
-          -29158.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Bounty",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "552784"
-       ],
-       "coords": [
-        64711.9,
-        -145948.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "552784",
-         "source_type": "direct",
-         "coords": [
-          64711.9,
-          -145948.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Sludge Hole",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "30E723"
-       ],
-       "coords": [
-        76638.6,
-        42612.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "30E723",
-         "source_type": "direct",
-         "coords": [
-          76638.6,
-          42612.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Top of the World",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "31E1CA"
-       ],
-       "coords": [
-        42929.7,
-        15367.6
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "31E1CA",
-         "source_type": "direct",
-         "coords": [
-          42929.7,
-          15367.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Uncanny Caverns",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "349C18"
-       ],
-       "coords": [
-        -42956.6,
-        -99084.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "349C18",
-         "source_type": "direct",
-         "coords": [
-          -42956.6,
-          -99084.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Vault 79",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "589CF4",
-        "589CF5",
-        "589CF6"
-       ],
-       "coords": [
-        -1711.5,
-        1501.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "589CF4",
-         "source_type": "direct",
-         "coords": [
-          -1711.5,
-          1501.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "589CF5",
-         "source_type": "direct",
-         "coords": [
-          -1722.6,
-          1490.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #3",
-         "ref": "589CF6",
-         "source_type": "direct",
-         "coords": [
-          -1662.4,
-          1481.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Vault 96",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "7820C1"
-       ],
-       "coords": [
-        24438.5,
-        -164708.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "7820C1",
-         "source_type": "direct",
-         "coords": [
-          24438.5,
-          -164708.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Skyline Valley",
      "locations": [
       {
-       "marker": "Atrium Upper Level",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "762DC6"
-       ],
-       "coords": [
-        5139.9,
-        -9922.4
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "762DC6",
-         "source_type": "direct",
-         "coords": [
-          5139.9,
-          -9922.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "High Knob Lookout",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6D9D20"
-       ],
-       "coords": [
-        -22222.6,
-        -215585.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "6D9D20",
-         "source_type": "direct",
-         "coords": [
-          -22222.6,
-          -215585.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
        "marker": "Naked Creek",
-       "count": 2,
+       "count": 1,
        "sources": {
-        "direct": 1,
         "static": 1
        },
        "image_top": "",
        "directions": "",
        "image_bottom": "",
        "refs": [
-        "7338AA",
-        "74557F"
+        "7338AA"
        ],
        "coords": [
         -27745.9,
@@ -5393,20 +3703,7 @@
        ],
        "spawns": [
         {
-         "label": "Salisbury Steak #1",
-         "ref": "74557F",
-         "source_type": "direct",
-         "coords": [
-          -31935.1,
-          -235337.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
+         "label": "Salisbury Steak",
          "ref": "7338AA",
          "source_type": "static",
          "coords": [
@@ -5424,54 +3721,6 @@
          "count": 1,
          "rate_key": "static",
          "rate_display": "100%",
-         "note": ""
-        },
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Slumber Mill Motel",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "793646"
-       ],
-       "coords": [
-        22660.5,
-        -242836.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "793646",
-         "source_type": "direct",
-         "coords": [
-          22660.5,
-          -242836.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
          "note": ""
         }
        ]
@@ -5520,909 +3769,15 @@
     },
     {
      "region": "Cranberry Bog",
-     "locations": [
-      {
-       "marker": "Abandoned Bog Town",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5273FD"
-       ],
-       "coords": [
-        183730.5,
-        -80104.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "5273FD",
-         "source_type": "direct",
-         "coords": [
-          183730.5,
-          -80104.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Forward Station Delta",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "02CB62"
-       ],
-       "coords": [
-        195660.2,
-        -178123.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "02CB62",
-         "source_type": "direct",
-         "coords": [
-          195660.2,
-          -178123.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Superior Sunset Farm",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "4DE603",
-        "4DE604"
-       ],
-       "coords": [
-        123092.4,
-        -105001.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "4DE603",
-         "source_type": "direct",
-         "coords": [
-          123092.4,
-          -105001.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "4DE604",
-         "source_type": "direct",
-         "coords": [
-          123083.0,
-          -104982.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The General's Steakhouse",
-       "count": 6,
-       "sources": {
-        "direct": 6
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "286044",
-        "450355",
-        "5273E1",
-        "5273E5",
-        "5273E7",
-        "5273E8"
-       ],
-       "coords": [
-        180649.3,
-        -60928.6
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "286044",
-         "source_type": "direct",
-         "coords": [
-          180649.3,
-          -60928.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "450355",
-         "source_type": "direct",
-         "coords": [
-          183420.6,
-          -60433.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #3",
-         "ref": "5273E1",
-         "source_type": "direct",
-         "coords": [
-          182002.0,
-          -60722.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #4",
-         "ref": "5273E5",
-         "source_type": "direct",
-         "coords": [
-          182130.2,
-          -60652.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #5",
-         "ref": "5273E7",
-         "source_type": "direct",
-         "coords": [
-          180374.8,
-          -60320.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #6",
-         "ref": "5273E8",
-         "source_type": "direct",
-         "coords": [
-          181967.2,
-          -60561.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 6,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Valley Galleria",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "31BD2C",
-        "382AE7"
-       ],
-       "coords": [
-        -811.7,
-        3380.4
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "31BD2C",
-         "source_type": "direct",
-         "coords": [
-          -811.7,
-          3380.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "382AE7",
-         "source_type": "direct",
-         "coords": [
-          4680.9,
-          1436.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Watoga Civic Center",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "38256D"
-       ],
-       "coords": [
-        1960.8,
-        2190.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "38256D",
-         "source_type": "direct",
-         "coords": [
-          1960.8,
-          2190.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Watoga Emergency Services",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "529AF0"
-       ],
-       "coords": [
-        140857.0,
-        -139577.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "529AF0",
-         "source_type": "direct",
-         "coords": [
-          140857.0,
-          -139577.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Watoga High School",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "529AF1"
-       ],
-       "coords": [
-        148961.9,
-        -144843.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "529AF1",
-         "source_type": "direct",
-         "coords": [
-          148961.9,
-          -144843.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "The Mire",
-     "locations": [
-      {
-       "marker": "Blakes Offering",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5555EF"
-       ],
-       "coords": [
-        201802.5,
-        -37436.5
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "5555EF",
-         "source_type": "direct",
-         "coords": [
-          201802.5,
-          -37436.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Mosstown",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "09DB5C",
-        "10FE6C",
-        "10FE6F"
-       ],
-       "coords": [
-        137971.8,
-        70912.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "09DB5C",
-         "source_type": "direct",
-         "coords": [
-          137971.8,
-          70912.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "10FE6C",
-         "source_type": "direct",
-         "coords": [
-          133626.2,
-          71906.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #3",
-         "ref": "10FE6F",
-         "source_type": "direct",
-         "coords": [
-          133625.9,
-          71906.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Moth-Home",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "37A7DC"
-       ],
-       "coords": [
-        137038.0,
-        -19626.7
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "37A7DC",
-         "source_type": "direct",
-         "coords": [
-          137038.0,
-          -19626.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Sunday Brothers' Cabin",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "0ECE81"
-       ],
-       "coords": [
-        137718.4,
-        2370.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "0ECE81",
-         "source_type": "direct",
-         "coords": [
-          137718.4,
-          2370.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Burrows",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3F033F"
-       ],
-       "coords": [
-        -1458.9,
-        1833.1
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "3F033F",
-         "source_type": "direct",
-         "coords": [
-          -1458.9,
-          1833.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Retreat",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5092FC"
-       ],
-       "coords": [
-        163140.1,
-        44212.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "5092FC",
-         "source_type": "direct",
-         "coords": [
-          163140.1,
-          44212.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Burning Springs",
      "locations": [
-      {
-       "marker": "Executive's Apartment",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "850D14",
-        "850D23"
-       ],
-       "coords": [
-        423.8,
-        1829.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "850D14",
-         "source_type": "direct",
-         "coords": [
-          423.8,
-          1829.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "850D23",
-         "source_type": "direct",
-         "coords": [
-          607.6,
-          1931.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Highway Town",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "83EFC5",
-        "83EFC6"
-       ],
-       "coords": [
-        -234809.9,
-        99810.4
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "83EFC5",
-         "source_type": "direct",
-         "coords": [
-          -234809.9,
-          99810.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "83EFC6",
-         "source_type": "direct",
-         "coords": [
-          -234810.5,
-          99809.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Hocking Hills Train Station",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "82E5C8"
-       ],
-       "coords": [
-        -250295.3,
-        67985.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "82E5C8",
-         "source_type": "direct",
-         "coords": [
-          -250295.3,
-          67985.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Railroad Service Yard",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "851482"
-       ],
-       "coords": [
-        -236358.1,
-        14903.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "851482",
-         "source_type": "direct",
-         "coords": [
-          -236358.1,
-          14903.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
       {
        "marker": "Starlight Drive-in",
        "count": 2,
@@ -6477,75 +3832,6 @@
        ]
       },
       {
-       "marker": "Super Duper Mart",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "8109E5",
-        "82DF49",
-        "82DF4A"
-       ],
-       "coords": [
-        -227609.7,
-        125902.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "8109E5",
-         "source_type": "direct",
-         "coords": [
-          -231174.9,
-          141310.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "82DF49",
-         "source_type": "direct",
-         "coords": [
-          -227609.7,
-          125902.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #3",
-         "ref": "82DF4A",
-         "source_type": "direct",
-         "coords": [
-          -227602.7,
-          125915.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
        "marker": "The Chop Shop",
        "count": 1,
        "sources": {
@@ -6584,364 +3870,19 @@
          "note": ""
         }
        ]
-      },
-      {
-       "marker": "Train Carriage",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "84C993"
-       ],
-       "coords": [
-        2142.6,
-        1421.7
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "84C993",
-         "source_type": "direct",
-         "coords": [
-          2142.6,
-          1421.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
       }
      ]
     },
     {
      "region": "Atlantic City",
-     "locations": [
-      {
-       "marker": "Casino Quarter",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6F8377",
-        "6F837A"
-       ],
-       "coords": [
-        -4081.2,
-        -2701.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "6F8377",
-         "source_type": "direct",
-         "coords": [
-          -4081.2,
-          -2701.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "6F837A",
-         "source_type": "direct",
-         "coords": [
-          -4238.0,
-          -2763.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Flooded City Center",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6C9DEF"
-       ],
-       "coords": [
-        6721.4,
-        -4411.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "6C9DEF",
-         "source_type": "direct",
-         "coords": [
-          6721.4,
-          -4411.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Quentino's Night Club",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6E2B84"
-       ],
-       "coords": [
-        1269.7,
-        823.7
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "6E2B84",
-         "source_type": "direct",
-         "coords": [
-          1269.7,
-          823.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Boardwalk",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "75F0E3",
-        "75F0E4"
-       ],
-       "coords": [
-        -2888.8,
-        -3434.0
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "75F0E3",
-         "source_type": "direct",
-         "coords": [
-          -2888.8,
-          -3434.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "75F0E4",
-         "source_type": "direct",
-         "coords": [
-          -2888.8,
-          -3409.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "The Pitt",
-     "locations": [
-      {
-       "marker": "The Pitt - Industrial",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "65EB48",
-        "66278C",
-        "66278D"
-       ],
-       "coords": [
-        -1503.6,
-        -1908.7
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak #1",
-         "ref": "65EB48",
-         "source_type": "direct",
-         "coords": [
-          -1503.6,
-          -1908.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #2",
-         "ref": "66278C",
-         "source_type": "direct",
-         "coords": [
-          -3940.7,
-          -1427.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "Salisbury Steak #3",
-         "ref": "66278D",
-         "source_type": "direct",
-         "coords": [
-          -3601.5,
-          -1217.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Pitt - Trench",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "662ADE"
-       ],
-       "coords": [
-        -10894.4,
-        2365.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak",
-         "ref": "662ADE",
-         "source_type": "direct",
-         "coords": [
-          -10894.4,
-          2365.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     }
    ],
-   "internal_total": 26
+   "internal_total": 0
   },
   {
    "name": "Salisbury Steak (no rads)",
@@ -6949,7 +3890,7 @@
    "form_ids": [
     "000E3780"
    ],
-   "total": 6,
+   "total": 0,
    "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/",
    "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/salisbury-steak.jpg",
    "regions": [
@@ -6959,49 +3900,7 @@
     },
     {
      "region": "Forest",
-     "locations": [
-      {
-       "marker": "RobCo Auto-Cache #001",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "416CBE"
-       ],
-       "coords": [
-        -4137.2,
-        2152.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "ref": "416CBE",
-         "source_type": "direct",
-         "coords": [
-          -4137.2,
-          2152.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Toxic Valley",
@@ -7009,49 +3908,7 @@
     },
     {
      "region": "Savage Divide",
-     "locations": [
-      {
-       "marker": "Safe 'n Clean Disposal",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3CC3CF"
-       ],
-       "coords": [
-        9604.7,
-        -41177.3
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "ref": "3CC3CF",
-         "source_type": "direct",
-         "coords": [
-          9604.7,
-          -41177.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Skyline Valley",
@@ -7067,184 +3924,18 @@
     },
     {
      "region": "Burning Springs",
-     "locations": [
-      {
-       "marker": "Executive's Apartment",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "850D1E"
-       ],
-       "coords": [
-        606.3,
-        1931.9
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "ref": "850D1E",
-         "source_type": "direct",
-         "coords": [
-          606.3,
-          1931.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Railroad Service Yard",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "85D35B"
-       ],
-       "coords": [
-        -236103.0,
-        14937.8
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "ref": "85D35B",
-         "source_type": "direct",
-         "coords": [
-          -236103.0,
-          14937.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Train Carriage",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "83A27F"
-       ],
-       "coords": [
-        2131.2,
-        2060.7
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "ref": "83A27F",
-         "source_type": "direct",
-         "coords": [
-          2131.2,
-          2060.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Atlantic City",
-     "locations": [
-      {
-       "marker": "Casino Quarter",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6FACBE"
-       ],
-       "coords": [
-        -761.6,
-        -3988.2
-       ],
-       "spawns": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "ref": "6FACBE",
-         "source_type": "direct",
-         "coords": [
-          -761.6,
-          -3988.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Salisbury Steak (no rads)",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "The Pitt",
      "locations": []
     }
    ],
-   "internal_total": 4
+   "internal_total": 0
   }
  ],
  "regions": [
@@ -10969,5 +7660,3372 @@
   "show_maps": true,
   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/pre-war-food/",
   "lead": "These 329 locations have mixed pre-war food spots. Each spot gives one pre-war food, or nothing. The table shows the chance per spot that it is Salisbury Steak or Salisbury Steak (no rads). The locations are listed by name only — open a region map to see where they are."
- }
+ },
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Arktos Pharma Biome Lab",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "2 spawns inside (Forest)"
+  },
+  {
+   "name": "Casino Quarter",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-casino-quarter-cell-map.jpg",
+   "desc": "3 spawns inside (Atlantic City)"
+  },
+  {
+   "name": "Dark Hollow Manor (Vault 63 > Atrium Upper Level)",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/skyline-valley-dark-hollow-manor-vault-63-atrium-upper-level-cell-map.jpg",
+   "desc": "1 spawn inside (Skyline Valley)"
+  },
+  {
+   "name": "Eta Psi House",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-eta-psi-house-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Executive's Apartment",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/burning-springs-executive-s-apartment-cell-map.jpg",
+   "desc": "3 spawns inside (Burning Springs)"
+  },
+  {
+   "name": "Flooded City Center",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-flooded-city-center-cell-map.jpg",
+   "desc": "1 spawn inside (Atlantic City)"
+  },
+  {
+   "name": "Morgantown Airport Terminal",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-morgantown-airport-terminal-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Quentino's Night Club",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-quentino-s-night-club-cell-map.jpg",
+   "desc": "1 spawn inside (Atlantic City)"
+  },
+  {
+   "name": "RobCo Auto-Cache #001",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-robco-auto-cache-001-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "The Boardwalk",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-the-boardwalk-cell-map.jpg",
+   "desc": "2 spawns inside (Atlantic City)"
+  },
+  {
+   "name": "The Burrows",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/the-mire-the-burrows-cell-map.jpg",
+   "desc": "1 spawn inside (The Mire)"
+  },
+  {
+   "name": "The Pitt - Industrial",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/the-pitt-the-pitt-industrial-cell-map.jpg",
+   "desc": "3 spawns inside (The Pitt)"
+  },
+  {
+   "name": "The Pitt - Trench",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/the-pitt-the-pitt-trench-cell-map.jpg",
+   "desc": "1 spawn inside (The Pitt)"
+  },
+  {
+   "name": "Top of the World (Mezzanine Level)",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/savage-divide-mezzanine-level-cell-map.jpg",
+   "desc": "1 spawn inside (Savage Divide)"
+  },
+  {
+   "name": "Train Carriage",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/burning-springs-train-carriage-cell-map.jpg",
+   "desc": "2 spawns inside (Burning Springs)"
+  },
+  {
+   "name": "Valley Galleria",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/cranberry-bog-valley-galleria-cell-map.jpg",
+   "desc": "2 spawns inside (Cranberry Bog)"
+  },
+  {
+   "name": "Vault 79",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/savage-divide-vault-79-cell-map.jpg",
+   "desc": "3 spawns inside (Savage Divide)"
+  },
+  {
+   "name": "Watoga Civic Center",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/cranberry-bog-watoga-civic-center-cell-map.jpg",
+   "desc": "1 spawn inside (Cranberry Bog)"
+  }
+ ],
+ "chance_items": [
+  {
+   "name": "Salisbury Steak",
+   "key": "salisbury-steak",
+   "form_ids": [
+    "000366BA"
+   ],
+   "total": 92,
+   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/",
+   "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/salisbury-steak-chance-map.jpg",
+   "regions": [
+    {
+     "region": "Ash Heap",
+     "locations": [
+      {
+       "marker": "Camden Park",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "355C96"
+       ],
+       "coords": [
+        -178147.4,
+        -82008.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "355C96",
+         "source_type": "direct",
+         "coords": [
+          -178147.4,
+          -82008.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Forest",
+     "locations": [
+      {
+       "marker": "Aaronholt Homestead",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "30BEA2"
+       ],
+       "coords": [
+        -122051.9,
+        180027.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "30BEA2",
+         "source_type": "direct",
+         "coords": [
+          -122051.9,
+          180027.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Anchor Farm",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "59E318"
+       ],
+       "coords": [
+        -121222.9,
+        120015.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "59E318",
+         "source_type": "direct",
+         "coords": [
+          -121222.9,
+          120015.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Arktos Pharma Biome Lab",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-arktos-pharma-biome-lab-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "3F3F04",
+        "403302"
+       ],
+       "coords": [
+        -2117.5,
+        -2475.4
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "3F3F04",
+         "source_type": "direct",
+         "coords": [
+          -2073.9,
+          -2466.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "403302",
+         "source_type": "direct",
+         "coords": [
+          -2117.5,
+          -2475.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Black Mountain Ordnance Works",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "621BB7"
+       ],
+       "coords": [
+        -154051.8,
+        108146.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "621BB7",
+         "source_type": "direct",
+         "coords": [
+          -154051.8,
+          108146.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Charleston Landfill",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "2D2D74",
+        "2D2D75"
+       ],
+       "coords": [
+        -128972.4,
+        -63135.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "2D2D74",
+         "source_type": "direct",
+         "coords": [
+          -128972.4,
+          -63135.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "2D2D75",
+         "source_type": "direct",
+         "coords": [
+          -128973.3,
+          -63124.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Eta Psi House",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-eta-psi-house-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "46A59D"
+       ],
+       "coords": [
+        536.3,
+        800.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "46A59D",
+         "source_type": "direct",
+         "coords": [
+          536.3,
+          800.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Hillfolk Hotdogs",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "2AD828"
+       ],
+       "coords": [
+        -149610.4,
+        22967.6
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "2AD828",
+         "source_type": "direct",
+         "coords": [
+          -149610.4,
+          22967.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Moonshiner's Shack",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "6F6D2A"
+       ],
+       "coords": [
+        -95950.6,
+        82742.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "6F6D2A",
+         "source_type": "direct",
+         "coords": [
+          -95950.6,
+          82742.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Morgantown Airport Terminal",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-morgantown-airport-terminal-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "41C193"
+       ],
+       "coords": [
+        -644.8,
+        1080.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "41C193",
+         "source_type": "direct",
+         "coords": [
+          -644.8,
+          1080.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Sunshine Meadows Industrial Farm",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "451FE9",
+        "45205D"
+       ],
+       "coords": [
+        -137777.1,
+        28592.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "451FE9",
+         "source_type": "direct",
+         "coords": [
+          -138381.9,
+          28720.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "45205D",
+         "source_type": "direct",
+         "coords": [
+          -137777.1,
+          28592.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Kill Box",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "380178"
+       ],
+       "coords": [
+        -66861.8,
+        -52210.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "380178",
+         "source_type": "direct",
+         "coords": [
+          -66861.8,
+          -52210.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Pigsty",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "307A94"
+       ],
+       "coords": [
+        -37606.3,
+        -41352.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "307A94",
+         "source_type": "direct",
+         "coords": [
+          -37606.3,
+          -41352.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Twin Pine Cabins",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "553C9D"
+       ],
+       "coords": [
+        -73989.1,
+        113583.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "553C9D",
+         "source_type": "direct",
+         "coords": [
+          -73989.1,
+          113583.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Wixon Homestead",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "37B805"
+       ],
+       "coords": [
+        -96339.4,
+        60707.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "37B805",
+         "source_type": "direct",
+         "coords": [
+          -96339.4,
+          60707.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "WV Lumber Co.",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "42CEF6",
+        "42CEF7"
+       ],
+       "coords": [
+        -167236.3,
+        192720.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "42CEF6",
+         "source_type": "direct",
+         "coords": [
+          -167236.3,
+          192720.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "42CEF7",
+         "source_type": "direct",
+         "coords": [
+          -168873.2,
+          194425.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Toxic Valley",
+     "locations": [
+      {
+       "marker": "Black Bear Lodge",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "29BAE2"
+       ],
+       "coords": [
+        2428.2,
+        183542.6
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "29BAE2",
+         "source_type": "direct",
+         "coords": [
+          2428.2,
+          183542.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Clarksburg",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "52B550"
+       ],
+       "coords": [
+        -24399.7,
+        168482.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "52B550",
+         "source_type": "direct",
+         "coords": [
+          -24399.7,
+          168482.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Cobbleton Farm",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "2FCFFD"
+       ],
+       "coords": [
+        -91692.9,
+        160756.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "2FCFFD",
+         "source_type": "direct",
+         "coords": [
+          -91692.9,
+          160756.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Savage Divide",
+     "locations": [
+      {
+       "marker": "Bastion Park",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "399B5D"
+       ],
+       "coords": [
+        -21212.4,
+        -109440.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "399B5D",
+         "source_type": "direct",
+         "coords": [
+          -21212.4,
+          -109440.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Dent & Sons Construction",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "397181"
+       ],
+       "coords": [
+        -11092.0,
+        -171187.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "397181",
+         "source_type": "direct",
+         "coords": [
+          -11092.0,
+          -171187.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Hornwright Estate",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "35B3D9"
+       ],
+       "coords": [
+        -56870.7,
+        -148240.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "35B3D9",
+         "source_type": "direct",
+         "coords": [
+          -56870.7,
+          -148240.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Metal Dome",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "6431FD"
+       ],
+       "coords": [
+        71685.8,
+        101457.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "6431FD",
+         "source_type": "direct",
+         "coords": [
+          71685.8,
+          101457.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Mezzanine Level",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/savage-divide-mezzanine-level-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "431495"
+       ],
+       "coords": [
+        2086.8,
+        1640.6
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "431495",
+         "source_type": "direct",
+         "coords": [
+          2086.8,
+          1640.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "North Cutthroat Camp",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "304E97"
+       ],
+       "coords": [
+        69446.2,
+        24189.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "304E97",
+         "source_type": "direct",
+         "coords": [
+          69446.2,
+          24189.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Palace of the Winding Path",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "36637D",
+        "366380",
+        "36B881"
+       ],
+       "coords": [
+        55581.1,
+        168313.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "36637D",
+         "source_type": "direct",
+         "coords": [
+          55581.1,
+          168313.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "366380",
+         "source_type": "direct",
+         "coords": [
+          55799.5,
+          168838.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #3",
+         "ref": "36B881",
+         "source_type": "direct",
+         "coords": [
+          59315.7,
+          172314.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Red Rocket Mega Stop",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "319821",
+        "32C16A"
+       ],
+       "coords": [
+        138313.0,
+        151780.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "319821",
+         "source_type": "direct",
+         "coords": [
+          138313.0,
+          151780.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "32C16A",
+         "source_type": "direct",
+         "coords": [
+          139727.9,
+          144916.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Site Bravo",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "37F69C"
+       ],
+       "coords": [
+        42904.5,
+        136937.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "37F69C",
+         "source_type": "direct",
+         "coords": [
+          42904.5,
+          136937.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "South Cutthroat Camp",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "304CB9"
+       ],
+       "coords": [
+        42886.3,
+        5832.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "304CB9",
+         "source_type": "direct",
+         "coords": [
+          42886.3,
+          5832.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Sugar Grove",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "203CDD"
+       ],
+       "coords": [
+        125101.5,
+        -29158.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "203CDD",
+         "source_type": "direct",
+         "coords": [
+          125101.5,
+          -29158.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Bounty",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "552784"
+       ],
+       "coords": [
+        64711.9,
+        -145948.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "552784",
+         "source_type": "direct",
+         "coords": [
+          64711.9,
+          -145948.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Sludge Hole",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "30E723"
+       ],
+       "coords": [
+        76638.6,
+        42612.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "30E723",
+         "source_type": "direct",
+         "coords": [
+          76638.6,
+          42612.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Top of the World",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "31E1CA"
+       ],
+       "coords": [
+        42929.7,
+        15367.6
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "31E1CA",
+         "source_type": "direct",
+         "coords": [
+          42929.7,
+          15367.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Uncanny Caverns",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "349C18"
+       ],
+       "coords": [
+        -42956.6,
+        -99084.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "349C18",
+         "source_type": "direct",
+         "coords": [
+          -42956.6,
+          -99084.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Vault 79",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/savage-divide-vault-79-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "589CF4",
+        "589CF5",
+        "589CF6"
+       ],
+       "coords": [
+        -1711.5,
+        1501.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "589CF4",
+         "source_type": "direct",
+         "coords": [
+          -1711.5,
+          1501.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "589CF5",
+         "source_type": "direct",
+         "coords": [
+          -1722.6,
+          1490.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #3",
+         "ref": "589CF6",
+         "source_type": "direct",
+         "coords": [
+          -1662.4,
+          1481.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Vault 96",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "7820C1"
+       ],
+       "coords": [
+        24438.5,
+        -164708.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "7820C1",
+         "source_type": "direct",
+         "coords": [
+          24438.5,
+          -164708.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Skyline Valley",
+     "locations": [
+      {
+       "marker": "Atrium Upper Level",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/skyline-valley-dark-hollow-manor-vault-63-atrium-upper-level-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "762DC6"
+       ],
+       "coords": [
+        5139.9,
+        -9922.4
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "762DC6",
+         "source_type": "direct",
+         "coords": [
+          5139.9,
+          -9922.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "High Knob Lookout",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "6D9D20"
+       ],
+       "coords": [
+        -22222.6,
+        -215585.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "6D9D20",
+         "source_type": "direct",
+         "coords": [
+          -22222.6,
+          -215585.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Naked Creek",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "74557F"
+       ],
+       "coords": [
+        -31935.1,
+        -235337.6
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "74557F",
+         "source_type": "direct",
+         "coords": [
+          -31935.1,
+          -235337.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Slumber Mill Motel",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "793646"
+       ],
+       "coords": [
+        22660.5,
+        -242836.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "793646",
+         "source_type": "direct",
+         "coords": [
+          22660.5,
+          -242836.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Cranberry Bog",
+     "locations": [
+      {
+       "marker": "Abandoned Bog Town",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "5273FD"
+       ],
+       "coords": [
+        183730.5,
+        -80104.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "5273FD",
+         "source_type": "direct",
+         "coords": [
+          183730.5,
+          -80104.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Forward Station Delta",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "02CB62"
+       ],
+       "coords": [
+        195660.2,
+        -178123.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "02CB62",
+         "source_type": "direct",
+         "coords": [
+          195660.2,
+          -178123.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Superior Sunset Farm",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "4DE603",
+        "4DE604"
+       ],
+       "coords": [
+        123092.4,
+        -105001.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "4DE603",
+         "source_type": "direct",
+         "coords": [
+          123092.4,
+          -105001.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "4DE604",
+         "source_type": "direct",
+         "coords": [
+          123083.0,
+          -104982.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The General's Steakhouse",
+       "count": 6,
+       "sources": {
+        "direct": 6
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "286044",
+        "450355",
+        "5273E1",
+        "5273E5",
+        "5273E7",
+        "5273E8"
+       ],
+       "coords": [
+        180649.3,
+        -60928.6
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "286044",
+         "source_type": "direct",
+         "coords": [
+          180649.3,
+          -60928.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "450355",
+         "source_type": "direct",
+         "coords": [
+          183420.6,
+          -60433.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #3",
+         "ref": "5273E1",
+         "source_type": "direct",
+         "coords": [
+          182002.0,
+          -60722.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #4",
+         "ref": "5273E5",
+         "source_type": "direct",
+         "coords": [
+          182130.2,
+          -60652.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #5",
+         "ref": "5273E7",
+         "source_type": "direct",
+         "coords": [
+          180374.8,
+          -60320.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #6",
+         "ref": "5273E8",
+         "source_type": "direct",
+         "coords": [
+          181967.2,
+          -60561.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 6,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Valley Galleria",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/cranberry-bog-valley-galleria-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "31BD2C",
+        "382AE7"
+       ],
+       "coords": [
+        -811.7,
+        3380.4
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "31BD2C",
+         "source_type": "direct",
+         "coords": [
+          -811.7,
+          3380.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "382AE7",
+         "source_type": "direct",
+         "coords": [
+          4680.9,
+          1436.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Watoga Civic Center",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/cranberry-bog-watoga-civic-center-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "38256D"
+       ],
+       "coords": [
+        1960.8,
+        2190.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "38256D",
+         "source_type": "direct",
+         "coords": [
+          1960.8,
+          2190.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Watoga Emergency Services",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "529AF0"
+       ],
+       "coords": [
+        140857.0,
+        -139577.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "529AF0",
+         "source_type": "direct",
+         "coords": [
+          140857.0,
+          -139577.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Watoga High School",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "529AF1"
+       ],
+       "coords": [
+        148961.9,
+        -144843.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "529AF1",
+         "source_type": "direct",
+         "coords": [
+          148961.9,
+          -144843.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "The Mire",
+     "locations": [
+      {
+       "marker": "Blakes Offering",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "5555EF"
+       ],
+       "coords": [
+        201802.5,
+        -37436.5
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "5555EF",
+         "source_type": "direct",
+         "coords": [
+          201802.5,
+          -37436.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Mosstown",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "09DB5C",
+        "10FE6C",
+        "10FE6F"
+       ],
+       "coords": [
+        137971.8,
+        70912.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "09DB5C",
+         "source_type": "direct",
+         "coords": [
+          137971.8,
+          70912.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "10FE6C",
+         "source_type": "direct",
+         "coords": [
+          133626.2,
+          71906.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #3",
+         "ref": "10FE6F",
+         "source_type": "direct",
+         "coords": [
+          133625.9,
+          71906.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Moth-Home",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "37A7DC"
+       ],
+       "coords": [
+        137038.0,
+        -19626.7
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "37A7DC",
+         "source_type": "direct",
+         "coords": [
+          137038.0,
+          -19626.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Sunday Brothers' Cabin",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "0ECE81"
+       ],
+       "coords": [
+        137718.4,
+        2370.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "0ECE81",
+         "source_type": "direct",
+         "coords": [
+          137718.4,
+          2370.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Burrows",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/the-mire-the-burrows-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "3F033F"
+       ],
+       "coords": [
+        -1458.9,
+        1833.1
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "3F033F",
+         "source_type": "direct",
+         "coords": [
+          -1458.9,
+          1833.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Retreat",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "5092FC"
+       ],
+       "coords": [
+        163140.1,
+        44212.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "5092FC",
+         "source_type": "direct",
+         "coords": [
+          163140.1,
+          44212.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Burning Springs",
+     "locations": [
+      {
+       "marker": "Executive's Apartment",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/burning-springs-executive-s-apartment-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "850D14",
+        "850D23"
+       ],
+       "coords": [
+        423.8,
+        1829.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "850D14",
+         "source_type": "direct",
+         "coords": [
+          423.8,
+          1829.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "850D23",
+         "source_type": "direct",
+         "coords": [
+          607.6,
+          1931.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Highway Town",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "83EFC5",
+        "83EFC6"
+       ],
+       "coords": [
+        -234809.9,
+        99810.4
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "83EFC5",
+         "source_type": "direct",
+         "coords": [
+          -234809.9,
+          99810.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "83EFC6",
+         "source_type": "direct",
+         "coords": [
+          -234810.5,
+          99809.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Hocking Hills Train Station",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "82E5C8"
+       ],
+       "coords": [
+        -250295.3,
+        67985.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "82E5C8",
+         "source_type": "direct",
+         "coords": [
+          -250295.3,
+          67985.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Railroad Service Yard",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "851482"
+       ],
+       "coords": [
+        -236358.1,
+        14903.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "851482",
+         "source_type": "direct",
+         "coords": [
+          -236358.1,
+          14903.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Super Duper Mart",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "8109E5",
+        "82DF49",
+        "82DF4A"
+       ],
+       "coords": [
+        -227609.7,
+        125902.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "8109E5",
+         "source_type": "direct",
+         "coords": [
+          -231174.9,
+          141310.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "82DF49",
+         "source_type": "direct",
+         "coords": [
+          -227609.7,
+          125902.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #3",
+         "ref": "82DF4A",
+         "source_type": "direct",
+         "coords": [
+          -227602.7,
+          125915.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Train Carriage",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/burning-springs-train-carriage-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "84C993"
+       ],
+       "coords": [
+        2142.6,
+        1421.7
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "84C993",
+         "source_type": "direct",
+         "coords": [
+          2142.6,
+          1421.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Atlantic City",
+     "locations": [
+      {
+       "marker": "Casino Quarter",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-casino-quarter-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "6F8377",
+        "6F837A"
+       ],
+       "coords": [
+        -4081.2,
+        -2701.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "6F8377",
+         "source_type": "direct",
+         "coords": [
+          -4081.2,
+          -2701.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "6F837A",
+         "source_type": "direct",
+         "coords": [
+          -4238.0,
+          -2763.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Flooded City Center",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-flooded-city-center-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "6C9DEF"
+       ],
+       "coords": [
+        6721.4,
+        -4411.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "6C9DEF",
+         "source_type": "direct",
+         "coords": [
+          6721.4,
+          -4411.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Quentino's Night Club",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-quentino-s-night-club-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "6E2B84"
+       ],
+       "coords": [
+        1269.7,
+        823.7
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "6E2B84",
+         "source_type": "direct",
+         "coords": [
+          1269.7,
+          823.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Boardwalk",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-the-boardwalk-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "75F0E3",
+        "75F0E4"
+       ],
+       "coords": [
+        -2888.8,
+        -3434.0
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "75F0E3",
+         "source_type": "direct",
+         "coords": [
+          -2888.8,
+          -3434.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "75F0E4",
+         "source_type": "direct",
+         "coords": [
+          -2888.8,
+          -3409.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "The Pitt",
+     "locations": [
+      {
+       "marker": "The Pitt - Industrial",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/the-pitt-the-pitt-industrial-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "65EB48",
+        "66278C",
+        "66278D"
+       ],
+       "coords": [
+        -1503.6,
+        -1908.7
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak #1",
+         "ref": "65EB48",
+         "source_type": "direct",
+         "coords": [
+          -1503.6,
+          -1908.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #2",
+         "ref": "66278C",
+         "source_type": "direct",
+         "coords": [
+          -3940.7,
+          -1427.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "Salisbury Steak #3",
+         "ref": "66278D",
+         "source_type": "direct",
+         "coords": [
+          -3601.5,
+          -1217.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Pitt - Trench",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/the-pitt-the-pitt-trench-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "662ADE"
+       ],
+       "coords": [
+        -10894.4,
+        2365.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak",
+         "ref": "662ADE",
+         "source_type": "direct",
+         "coords": [
+          -10894.4,
+          2365.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "internal_total": 26,
+   "chances": [
+    "25%"
+   ]
+  },
+  {
+   "name": "Salisbury Steak (no rads)",
+   "key": "salisbury-steak-no-rads",
+   "form_ids": [
+    "000E3780"
+   ],
+   "total": 6,
+   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/",
+   "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/salisbury-steak-chance-map.jpg",
+   "regions": [
+    {
+     "region": "Ash Heap",
+     "locations": []
+    },
+    {
+     "region": "Forest",
+     "locations": [
+      {
+       "marker": "RobCo Auto-Cache #001",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/forest-robco-auto-cache-001-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "416CBE"
+       ],
+       "coords": [
+        -4137.2,
+        2152.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "ref": "416CBE",
+         "source_type": "direct",
+         "coords": [
+          -4137.2,
+          2152.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Toxic Valley",
+     "locations": []
+    },
+    {
+     "region": "Savage Divide",
+     "locations": [
+      {
+       "marker": "Safe 'n Clean Disposal",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "3CC3CF"
+       ],
+       "coords": [
+        9604.7,
+        -41177.3
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "ref": "3CC3CF",
+         "source_type": "direct",
+         "coords": [
+          9604.7,
+          -41177.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Skyline Valley",
+     "locations": []
+    },
+    {
+     "region": "Cranberry Bog",
+     "locations": []
+    },
+    {
+     "region": "The Mire",
+     "locations": []
+    },
+    {
+     "region": "Burning Springs",
+     "locations": [
+      {
+       "marker": "Executive's Apartment",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/burning-springs-executive-s-apartment-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "850D1E"
+       ],
+       "coords": [
+        606.3,
+        1931.9
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "ref": "850D1E",
+         "source_type": "direct",
+         "coords": [
+          606.3,
+          1931.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Railroad Service Yard",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "85D35B"
+       ],
+       "coords": [
+        -236103.0,
+        14937.8
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "ref": "85D35B",
+         "source_type": "direct",
+         "coords": [
+          -236103.0,
+          14937.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Train Carriage",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/burning-springs-train-carriage-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "83A27F"
+       ],
+       "coords": [
+        2131.2,
+        2060.7
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "ref": "83A27F",
+         "source_type": "direct",
+         "coords": [
+          2131.2,
+          2060.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Atlantic City",
+     "locations": [
+      {
+       "marker": "Casino Quarter",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/salisbury-steak/atlantic-city-casino-quarter-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "6FACBE"
+       ],
+       "coords": [
+        -761.6,
+        -3988.2
+       ],
+       "spawns": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "ref": "6FACBE",
+         "source_type": "direct",
+         "coords": [
+          -761.6,
+          -3988.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Salisbury Steak (no rads)",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "The Pitt",
+     "locations": []
+    }
+   ],
+   "internal_total": 4,
+   "chances": [
+    "25%"
+   ]
+  }
+ ]
 }

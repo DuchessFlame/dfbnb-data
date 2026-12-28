@@ -358,7 +358,7 @@ def _apply_guide_extras(cfg, regions_out):
     Marker names are the ones the page shows. The file always wins, so a page can be
     rebuilt from scratch. A group is several spots in one photo: they become one block,
     "Cream #1 to #4". A spawn can also have "entrance": file (the way in, shown before the
-    item) and "more": [[file, caption], ...] (close-ups, shown after it).
+    item), "way": [[file, caption], ...] (more photos of the way there, after the entrance) and "more": [[file, caption], ...] (close-ups, shown after it).
     Returns the slug's entry."""
     try:
         with open(GUIDE_EXTRAS, encoding="utf-8") as fh:
@@ -393,6 +393,7 @@ def _apply_guide_extras(cfg, regions_out):
                 for k, v in (("directions", s.get("directions")), ("image_top", img(s.get("map"))),
                              ("image_bottom", img(s.get("item"))),
                              ("image_entrance", img(s.get("entrance"))),
+                             ("images_way", [{"url": img(f), "caption": c} for f, c in s.get("way") or []]),
                              ("images_more", [{"url": img(f), "caption": c} for f, c in s.get("more") or []])):
                     if v:
                         sp[k] = v

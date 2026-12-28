@@ -249,7 +249,8 @@ def main():
             # page hides the link until the file is uploaded, so it is stamped on
             # every page; an existing value is never replaced.
             job = render_job(family, slug)
-            if job and not doc.get("full_map"):
+            # chance_items + no fixed spawns: there is no fixed map (split_fixed_100.py)
+            if job and not doc.get("full_map") and not (doc.get("chance_items") and not doc.get("total")):
                 fbase = doc.get("map_base") or base
                 doc["full_map"] = fbase + job[1] + ".jpg"
                 fm = local_full_map(family, slug, doc)

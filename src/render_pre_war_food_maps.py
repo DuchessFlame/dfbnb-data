@@ -46,7 +46,6 @@ GEO = os.path.join(REPO, "data", "farming_spawns", "geo_cache_pre_war_food.json"
 MAP_FOLDERS = ["01 Full Maps (4096)", "02 Numbered Maps (4096)", "03 Region Tiles",
                "04 Interior Maps"]
 PAGE_FOLDERS = MAP_FOLDERS + ["05 Gallery", "06 Spawn Photos"]
-OWN_CHANCE = "05 Chance Maps"     # pages that split 100% from chance spots (chance_items)
 CHANCE_FOLDER = os.path.join("Pre-War Food", "05 Chance Maps")
 NO_RADS = " (no rads)"
 
@@ -118,27 +117,9 @@ def route_rows(rows, key):
     return rows
 
 
-def render_own_chance(name, key, root, pts, bg, to_px, boxes, R, conn):
-    """A page that splits its spots: the ones under 100% get their own full, numbered and
-    region maps in 05 Chance Maps, never mixed with the fixed ones (28 Dec 2026)."""
-    out = os.path.join(root, OWN_CHANCE)
-    os.makedirs(out, exist_ok=True)
-    rows = route_rows(R.cluster_by_marker(
-        [p for p in pts if p["space"] == R.APPALACHIA_SPACE], to_px), key)
-    qty = rows + (R.inside_rows(pts, to_px, conn) if conn else [])
-    tiles = R.render_qty_tiles(bg, qty, boxes, to_px, out, name,
-                               lambda r: f"{R._region_slug(r)}-chance-map.jpg",
-                               kind="Chance Spawns")
-    R.render_exterior(bg, rows, name, os.path.join(out, f"{key}-chance-map.jpg"),
-                      os.path.join(out, f"{key}-chance-map_numbered.jpg"))
-    for r in qty:            # quantity numbers on the full map too, not dots
-        r["px"], r["py"] = to_px(r["x"], r["y"])
-    R.render_qty_full(bg, qty, name, os.path.join(out, f"{key}-chance-map.jpg"), kind="Chance Spawns")
-    print(f"  {name:<36} chance: markers={len(rows):3} tiles={len(tiles):2}")
-
-
 def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=False, conn=None):
     R._PAGE["slug"] = key          # per-page legend names (PAGE_TYPE_LABELS)
+    R._PAGE["split"] = True        # every food page: fixed = 100%, the rest are chance spots
     pts = food_points(regions, geo, R)
     low = food_points(CHANCE_REGIONS.get(key) or [], geo, R)
     for p in low:
@@ -154,7 +135,11 @@ def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=Fals
         tiles = R.render_qty_tiles(bg, qty, boxes, to_px, os.path.join(root, "03 Region Tiles"),
                                    name, lambda r: f"{R._region_slug(r)}-spawn-map.jpg")
     if low:
-        render_own_chance(name, key, root, low, bg, to_px, boxes, R, conn)
+        crows = route_rows(R.cluster_by_marker(
+            [p for p in low if p["space"] == R.APPALACHIA_SPACE], to_px), key)
+        made = R.render_own_chance(name, key, root, crows, R.inside_rows(low, to_px, conn) if conn else [],
+                                   bg, to_px, boxes)
+        print(f"  {name:<36} chance: markers={len(crows):3} tiles={len(made):2}")
     if tiles_only:
         print(f"  {name:<36} {len(tiles)} region tiles")
         return
@@ -163,10 +148,8 @@ def render_food(name, key, root, regions, geo, spaces, boxes, R, tiles_only=Fals
             bg, rows, name,
             os.path.join(root, "01 Full Maps (4096)", f"{key}.jpg"),
             os.path.join(root, "02 Numbered Maps (4096)", f"{key}_numbered.jpg"))
-    if low and qty:      # split pages: the full map has quantity numbers, not dots
-        for r in qty:
-            r["px"], r["py"] = to_px(r["x"], r["y"])     # real spot, not the spread-out dot
-        R.render_qty_full(bg, qty, name, os.path.join(root, "01 Full Maps (4096)", f"{key}.jpg"))
+    if qty:              # the full map has quantity numbers, not dots
+        R.full_qty(bg, qty, to_px, name, os.path.join(root, "01 Full Maps (4096)", f"{key}.jpg"))
     ints = R.render_interiors(pts + low, spaces, os.path.join(root, "04 Interior Maps"), key, name)
     with open(os.path.join(root, f"{key}_exterior_coords.csv"), "w",
               newline="", encoding="utf-8") as fh:
@@ -248,8 +231,9 @@ def main():
     for _pn, name, key, folder, regions, _pd in jobs:
         if args.only and key != args.only:
             continue
-        if not regions or not any(l.get("spawns") for r in regions for l in r.get("locations") or []):
-            continue                      # no fixed spawns — nothing to draw
+        if not any(l.get("spawns") for r in regions + (CHANCE_REGIONS.get(key) or [])
+                   for l in r.get("locations") or []):
+            continue                      # no spawns of its own — nothing to draw
         # the coords CSV is written last for every food, even one whose spawns are
         # all inside interiors (so it has no full map) — use it as the "done" mark
         done = os.path.join(folder, f"{key}_exterior_coords.csv")

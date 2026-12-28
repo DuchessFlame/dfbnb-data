@@ -2748,6 +2748,12 @@ def main(argv=None):
     except Exception as e:  # pragma: no cover - split is best-effort
         print(f"  [warn] split_chance_spawns skipped ({e})")
 
+    # Non-perishable foods: a spot under 100% is a chance spot, not a fixed one
+    # (Duchess, 28 Dec 2026). Not best-effort: a page half split would be wrong.
+    if args.all:
+        import split_fixed_100
+        split_fixed_100.run(args.dist_dir, args.data_dir)
+
 
 if __name__ == "__main__":
     main()

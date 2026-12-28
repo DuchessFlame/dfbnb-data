@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "instamash",
@@ -2598,11 +2598,6 @@
        "rate_display": "0.6%"
       },
       {
-       "name": "Ash Pile",
-       "rate": 0.0020000000000000018,
-       "rate_display": "0.2%"
-      },
-      {
        "name": "Brotherhood Corpse",
        "rate": 0.0020000000000000018,
        "rate_display": "0.2%"
@@ -2675,6 +2670,11 @@
       {
        "name": "Soldier Corpse",
        "rate": 0.0020000000000000018,
+       "rate_display": "0.2%"
+      },
+      {
+       "name": "Ash Pile",
+       "rate": 0.002,
        "rate_display": "0.2%"
       },
       {
@@ -3588,7 +3588,7 @@
    "form_ids": [
     "000366B9"
    ],
-   "total": 101,
+   "total": 6,
    "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/",
    "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/instamash.jpg",
    "regions": [
@@ -3597,16 +3597,14 @@
      "locations": [
       {
        "marker": "Camden Park",
-       "count": 3,
+       "count": 2,
        "sources": {
-        "direct": 1,
         "static": 2
        },
        "image_top": "",
        "directions": "",
        "image_bottom": "",
        "refs": [
-        "355C97",
         "3EA142",
         "3EA143"
        ],
@@ -3617,19 +3615,6 @@
        "spawns": [
         {
          "label": "InstaMash #1",
-         "ref": "355C97",
-         "source_type": "direct",
-         "coords": [
-          -178407.4,
-          -81812.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
          "ref": "3EA142",
          "source_type": "static",
          "coords": [
@@ -3641,7 +3626,7 @@
          "image_bottom": ""
         },
         {
-         "label": "InstaMash #3",
+         "label": "InstaMash #2",
          "ref": "3EA143",
          "source_type": "static",
          "coords": [
@@ -3660,177 +3645,6 @@
          "rate_key": "static",
          "rate_display": "100%",
          "note": ""
-        },
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Hornwright Testing Site #04",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "4F78CD"
-       ],
-       "coords": [
-        -146544.9,
-        -95261.9
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "4F78CD",
-         "source_type": "direct",
-         "coords": [
-          -146544.9,
-          -95261.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Pylon Ambush Site",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "312071"
-       ],
-       "coords": [
-        -83560.0,
-        -93373.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "312071",
-         "source_type": "direct",
-         "coords": [
-          -83560.0,
-          -93373.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Rollins Labor Camp",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "58B489"
-       ],
-       "coords": [
-        -98587.7,
-        -115761.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "58B489",
-         "source_type": "direct",
-         "coords": [
-          -98587.7,
-          -115761.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Welch",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "30EA51"
-       ],
-       "coords": [
-        -153645.3,
-        -134093.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "30EA51",
-         "source_type": "direct",
-         "coords": [
-          -153645.3,
-          -134093.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
         }
        ]
       }
@@ -3840,396 +3654,12 @@
      "region": "Forest",
      "locations": [
       {
-       "marker": "Aaronholt Homestead",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "30BEA7"
-       ],
-       "coords": [
-        -122243.4,
-        177965.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "30BEA7",
-         "source_type": "direct",
-         "coords": [
-          -122243.4,
-          177965.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Arktos Pharma Biome Lab",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3F4B37",
-        "3FCA65",
-        "403301"
-       ],
-       "coords": [
-        -2113.8,
-        -2491.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "3F4B37",
-         "source_type": "direct",
-         "coords": [
-          -4232.5,
-          -675.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "3FCA65",
-         "source_type": "direct",
-         "coords": [
-          -901.4,
-          -1513.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "403301",
-         "source_type": "direct",
-         "coords": [
-          -2113.8,
-          -2491.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Big Al's Tattoo Parlor",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3C0E8F"
-       ],
-       "coords": [
-        -3946.4,
-        72231.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "3C0E8F",
-         "source_type": "direct",
-         "coords": [
-          -3946.4,
-          72231.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Gauley Mine",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "56E6C0"
-       ],
-       "coords": [
-        5325.7,
-        2026.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "56E6C0",
-         "source_type": "direct",
-         "coords": [
-          5325.7,
-          2026.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Greg's Mine Supply",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "32AD2E"
-       ],
-       "coords": [
-        -23229.0,
-        50348.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "32AD2E",
-         "source_type": "direct",
-         "coords": [
-          -23229.0,
-          50348.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Morgantown",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "32B385"
-       ],
-       "coords": [
-        -4229.7,
-        93446.6
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "32B385",
-         "source_type": "direct",
-         "coords": [
-          -4229.7,
-          93446.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Morgantown High School",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2C3DA2",
-        "2C3DA3",
-        "30B115"
-       ],
-       "coords": [
-        -1568.4,
-        100845.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "2C3DA2",
-         "source_type": "direct",
-         "coords": [
-          3058.2,
-          -982.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "2C3DA3",
-         "source_type": "direct",
-         "coords": [
-          3361.4,
-          -908.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "30B115",
-         "source_type": "direct",
-         "coords": [
-          -1568.4,
-          100845.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Overlook Cabin",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "59A3B7"
-       ],
-       "coords": [
-        -44150.7,
-        -44540.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "59A3B7",
-         "source_type": "direct",
-         "coords": [
-          -44150.7,
-          -44540.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
        "marker": "Shelters Claim Center",
        "count": 1,
        "sources": {
         "static": 1
        },
-       "image_top": "",
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-shelters-claim-center-cell-map.jpg",
        "directions": "",
        "image_bottom": "",
        "refs": [
@@ -4262,1583 +3692,31 @@
          "note": ""
         }
        ]
-      },
-      {
-       "marker": "The Coop",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2E878A"
-       ],
-       "coords": [
-        -147580.3,
-        111382.0
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "2E878A",
-         "source_type": "direct",
-         "coords": [
-          -147580.3,
-          111382.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Giant Teapot",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "35D09E",
-        "35DB58"
-       ],
-       "coords": [
-        -129796.4,
-        -31638.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "35D09E",
-         "source_type": "direct",
-         "coords": [
-          -132445.6,
-          -29827.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "35DB58",
-         "source_type": "direct",
-         "coords": [
-          -129796.4,
-          -31638.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Twin Pine Cabins",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "553CFC"
-       ],
-       "coords": [
-        -75432.1,
-        114252.8
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "553CFC",
-         "source_type": "direct",
-         "coords": [
-          -75432.1,
-          114252.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "WV Lumber Co. Office",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "53B73C"
-       ],
-       "coords": [
-        3728.1,
-        -2499.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "53B73C",
-         "source_type": "direct",
-         "coords": [
-          3728.1,
-          -2499.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
       }
      ]
     },
     {
      "region": "Toxic Valley",
-     "locations": [
-      {
-       "marker": "Black Bear Lodge",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "29BADE",
-        "3A796A"
-       ],
-       "coords": [
-        15258.3,
-        185511.1
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "29BADE",
-         "source_type": "direct",
-         "coords": [
-          2232.3,
-          183693.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "3A796A",
-         "source_type": "direct",
-         "coords": [
-          15258.3,
-          185511.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Clarksburg",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "52B568"
-       ],
-       "coords": [
-        -24023.8,
-        167544.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "52B568",
-         "source_type": "direct",
-         "coords": [
-          -24023.8,
-          167544.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Grafton",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2AF4A5"
-       ],
-       "coords": [
-        -49841.9,
-        157683.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "2AF4A5",
-         "source_type": "direct",
-         "coords": [
-          -49841.9,
-          157683.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Savage Divide",
-     "locations": [
-      {
-       "marker": "Big Fred's BBQ Shack",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "361DE5"
-       ],
-       "coords": [
-        60323.7,
-        -18111.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "361DE5",
-         "source_type": "direct",
-         "coords": [
-          60323.7,
-          -18111.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Blue Ridge Office",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5A7B72"
-       ],
-       "coords": [
-        207.0,
-        319.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "5A7B72",
-         "source_type": "direct",
-         "coords": [
-          207.0,
-          319.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Devil's Backbone",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "52E780"
-       ],
-       "coords": [
-        89339.6,
-        -81028.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "52E780",
-         "source_type": "direct",
-         "coords": [
-          89339.6,
-          -81028.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Foundation Outpost",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6528F4"
-       ],
-       "coords": [
-        68609.2,
-        -106465.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "6528F4",
-         "source_type": "direct",
-         "coords": [
-          68609.2,
-          -106465.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Hornwright Estate",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "35B3D3"
-       ],
-       "coords": [
-        -56223.6,
-        -147813.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "35B3D3",
-         "source_type": "direct",
-         "coords": [
-          -56223.6,
-          -147813.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Metal Dome",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "52DA34",
-        "6431FC"
-       ],
-       "coords": [
-        79214.3,
-        112154.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "52DA34",
-         "source_type": "direct",
-         "coords": [
-          79214.3,
-          112154.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "6431FC",
-         "source_type": "direct",
-         "coords": [
-          71587.3,
-          101296.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Pumpkin House",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "342E7C",
-        "3AA02F"
-       ],
-       "coords": [
-        121865.0,
-        127809.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "342E7C",
-         "source_type": "direct",
-         "coords": [
-          126705.2,
-          133322.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "3AA02F",
-         "source_type": "direct",
-         "coords": [
-          121865.0,
-          127809.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Seneca Rocks Visitor Center",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "339C22"
-       ],
-       "coords": [
-        52607.2,
-        53574.8
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "339C22",
-         "source_type": "direct",
-         "coords": [
-          52607.2,
-          53574.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Sugar Grove",
-       "count": 4,
-       "sources": {
-        "direct": 4
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "203CDB",
-        "203CDC",
-        "34FDB7",
-        "35001F"
-       ],
-       "coords": [
-        -651.8,
-        5444.0
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "203CDB",
-         "source_type": "direct",
-         "coords": [
-          125083.4,
-          -29161.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "203CDC",
-         "source_type": "direct",
-         "coords": [
-          125085.1,
-          -29163.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "34FDB7",
-         "source_type": "direct",
-         "coords": [
-          2510.5,
-          5165.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #4",
-         "ref": "35001F",
-         "source_type": "direct",
-         "coords": [
-          -651.8,
-          5444.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 4,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Bounty",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "552781"
-       ],
-       "coords": [
-        64692.9,
-        -145973.1
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "552781",
-         "source_type": "direct",
-         "coords": [
-          64692.9,
-          -145973.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Sludge Hole",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "30E724"
-       ],
-       "coords": [
-        77020.3,
-        42518.1
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "30E724",
-         "source_type": "direct",
-         "coords": [
-          77020.3,
-          42518.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Vault 79",
-       "count": 6,
-       "sources": {
-        "direct": 6
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5404AF",
-        "5404B0",
-        "589CA9",
-        "589CC2",
-        "589CC3",
-        "589CC6"
-       ],
-       "coords": [
-        -577.7,
-        1175.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "5404AF",
-         "source_type": "direct",
-         "coords": [
-          -6337.1,
-          4130.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "5404B0",
-         "source_type": "direct",
-         "coords": [
-          -6350.8,
-          4133.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "589CA9",
-         "source_type": "direct",
-         "coords": [
-          -577.7,
-          1175.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #4",
-         "ref": "589CC2",
-         "source_type": "direct",
-         "coords": [
-          -1555.6,
-          1436.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #5",
-         "ref": "589CC3",
-         "source_type": "direct",
-         "coords": [
-          -1540.6,
-          1444.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #6",
-         "ref": "589CC6",
-         "source_type": "direct",
-         "coords": [
-          -1526.8,
-          1414.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 6,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Skyline Valley",
-     "locations": [
-      {
-       "marker": "Atrium Upper Level",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "762DBC"
-       ],
-       "coords": [
-        5154.3,
-        -9904.6
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "762DBC",
-         "source_type": "direct",
-         "coords": [
-          5154.3,
-          -9904.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "High Knob Lookout",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "734C0C"
-       ],
-       "coords": [
-        -20987.0,
-        -215983.8
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "734C0C",
-         "source_type": "direct",
-         "coords": [
-          -20987.0,
-          -215983.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Mary's Rock Tunnel",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "76FF46"
-       ],
-       "coords": [
-        71377.9,
-        -196410.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "76FF46",
-         "source_type": "direct",
-         "coords": [
-          71377.9,
-          -196410.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Moorman's Run Outpost",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "8B0F2D"
-       ],
-       "coords": [
-        79439.3,
-        -259676.1
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "8B0F2D",
-         "source_type": "direct",
-         "coords": [
-          79439.3,
-          -259676.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Naked Creek",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "745582"
-       ],
-       "coords": [
-        -31572.9,
-        -235290.9
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "745582",
-         "source_type": "direct",
-         "coords": [
-          -31572.9,
-          -235290.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Old Rag Lookout",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "735790"
-       ],
-       "coords": [
-        20644.1,
-        -230803.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "735790",
-         "source_type": "direct",
-         "coords": [
-          20644.1,
-          -230803.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Slumber Mill Motel",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "6F9B76"
-       ],
-       "coords": [
-        22103.9,
-        -242824.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "6F9B76",
-         "source_type": "direct",
-         "coords": [
-          22103.9,
-          -242824.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Cranberry Bog",
      "locations": [
-      {
-       "marker": "Crimson Prospect",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "42C136",
-        "53771F"
-       ],
-       "coords": [
-        142901.6,
-        -100483.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "42C136",
-         "source_type": "direct",
-         "coords": [
-          142028.6,
-          -102216.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "53771F",
-         "source_type": "direct",
-         "coords": [
-          142901.6,
-          -100483.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Fort Defiance",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "2847A2",
-        "2847A3"
-       ],
-       "coords": [
-        -4272.6,
-        773.0
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "2847A2",
-         "source_type": "direct",
-         "coords": [
-          -4272.6,
-          773.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "2847A3",
-         "source_type": "direct",
-         "coords": [
-          -4181.1,
-          1159.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Forward Station Delta",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3710F1"
-       ],
-       "coords": [
-        202409.9,
-        -169764.0
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "3710F1",
-         "source_type": "direct",
-         "coords": [
-          202409.9,
-          -169764.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Pylon V-13",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "3C43BB"
-       ],
-       "coords": [
-        194395.7,
-        -86592.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "3C43BB",
-         "source_type": "direct",
-         "coords": [
-          194395.7,
-          -86592.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Sunrise Field",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "42C25E"
-       ],
-       "coords": [
-        140856.8,
-        -160372.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "42C25E",
-         "source_type": "direct",
-         "coords": [
-          140856.8,
-          -160372.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The General's Steakhouse",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "286035"
-       ],
-       "coords": [
-        181749.6,
-        -60584.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "286035",
-         "source_type": "direct",
-         "coords": [
-          181749.6,
-          -60584.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Valley Galleria",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "31AED7"
-       ],
-       "coords": [
-        1362.0,
-        4372.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "31AED7",
-         "source_type": "direct",
-         "coords": [
-          1362.0,
-          4372.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
       {
        "marker": "Watoga Underground",
        "count": 1,
        "sources": {
         "static": 1
        },
-       "image_top": "",
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/cranberry-bog-watoga-underground-cell-map.jpg",
        "directions": "",
        "image_bottom": "",
        "refs": [
@@ -5916,684 +3794,12 @@
          "note": ""
         }
        ]
-      },
-      {
-       "marker": "Bloody Frank's",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "55FEC8"
-       ],
-       "coords": [
-        129961.5,
-        35402.0
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "55FEC8",
-         "source_type": "direct",
-         "coords": [
-          129961.5,
-          35402.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Dagger's Den",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5C2CBE",
-        "5C2DE3",
-        "5C6208"
-       ],
-       "coords": [
-        119913.9,
-        6317.9
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "5C2CBE",
-         "source_type": "direct",
-         "coords": [
-          6183.4,
-          757.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "5C2DE3",
-         "source_type": "direct",
-         "coords": [
-          117512.5,
-          6040.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "5C6208",
-         "source_type": "direct",
-         "coords": [
-          119913.9,
-          6317.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Fisherman's Rest",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "7AE40E"
-       ],
-       "coords": [
-        215157.6,
-        -16459.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "7AE40E",
-         "source_type": "direct",
-         "coords": [
-          215157.6,
-          -16459.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Mosstown",
-       "count": 5,
-       "sources": {
-        "direct": 5
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "11209B",
-        "1120D3",
-        "125B53",
-        "125B54",
-        "16F000"
-       ],
-       "coords": [
-        132968.7,
-        71619.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "11209B",
-         "source_type": "direct",
-         "coords": [
-          133654.8,
-          72050.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "1120D3",
-         "source_type": "direct",
-         "coords": [
-          133692.4,
-          71987.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "125B53",
-         "source_type": "direct",
-         "coords": [
-          133678.5,
-          71991.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #4",
-         "ref": "125B54",
-         "source_type": "direct",
-         "coords": [
-          133674.3,
-          71975.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #5",
-         "ref": "16F000",
-         "source_type": "direct",
-         "coords": [
-          132968.7,
-          71619.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 5,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Sunday Brothers' Cabin",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "0E57E2"
-       ],
-       "coords": [
-        137745.8,
-        2520.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "0E57E2",
-         "source_type": "direct",
-         "coords": [
-          137745.8,
-          2520.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Burrows",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "40F9B4"
-       ],
-       "coords": [
-        852.7,
-        487.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "40F9B4",
-         "source_type": "direct",
-         "coords": [
-          852.7,
-          487.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Vault 94",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "5C0146"
-       ],
-       "coords": [
-        -12587.1,
-        -619.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "5C0146",
-         "source_type": "direct",
-         "coords": [
-          -12587.1,
-          -619.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
       }
      ]
     },
     {
      "region": "Burning Springs",
      "locations": [
-      {
-       "marker": "Diner Basement",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "82DCC7"
-       ],
-       "coords": [
-        -918.7,
-        1359.6
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "82DCC7",
-         "source_type": "direct",
-         "coords": [
-          -918.7,
-          1359.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Executive's Apartment",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "825A12",
-        "850D12"
-       ],
-       "coords": [
-        608.0,
-        1896.1
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "825A12",
-         "source_type": "direct",
-         "coords": [
-          608.0,
-          1896.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "850D12",
-         "source_type": "direct",
-         "coords": [
-          410.9,
-          1876.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Fort Steuben",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "81C5CB"
-       ],
-       "coords": [
-        -219031.4,
-        34208.7
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "81C5CB",
-         "source_type": "direct",
-         "coords": [
-          -219031.4,
-          34208.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Highway Town",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "847411"
-       ],
-       "coords": [
-        -235337.8,
-        100081.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "847411",
-         "source_type": "direct",
-         "coords": [
-          -235337.8,
-          100081.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Maintenance Closet",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "82192A"
-       ],
-       "coords": [
-        1356.4,
-        2589.3
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "82192A",
-         "source_type": "direct",
-         "coords": [
-          1356.4,
-          2589.3
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Moose's House",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "82178E"
-       ],
-       "coords": [
-        1397.9,
-        2499.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "82178E",
-         "source_type": "direct",
-         "coords": [
-          1397.9,
-          2499.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Railroad Service Yard",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "858E17"
-       ],
-       "coords": [
-        -230244.3,
-        28658.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "858E17",
-         "source_type": "direct",
-         "coords": [
-          -230244.3,
-          28658.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
       {
        "marker": "Starlight Drive-in",
        "count": 1,
@@ -6633,143 +3839,6 @@
          "note": ""
         }
        ]
-      },
-      {
-       "marker": "Super Duper Mart",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "82DF57",
-        "82DF58"
-       ],
-       "coords": [
-        -227272.2,
-        125231.6
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "82DF57",
-         "source_type": "direct",
-         "coords": [
-          -227272.2,
-          125231.6
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "82DF58",
-         "source_type": "direct",
-         "coords": [
-          -227280.8,
-          125250.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Train Carriage",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "838F06"
-       ],
-       "coords": [
-        2153.0,
-        2375.2
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "838F06",
-         "source_type": "direct",
-         "coords": [
-          2153.0,
-          2375.2
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Tycoon Lake",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "83AEC2"
-       ],
-       "coords": [
-        -195639.7,
-        7791.9
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "83AEC2",
-         "source_type": "direct",
-         "coords": [
-          -195639.7,
-          7791.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
       }
      ]
     },
@@ -6779,176 +3848,10 @@
     },
     {
      "region": "The Pitt",
-     "locations": [
-      {
-       "marker": "The Foundry",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "655CBF"
-       ],
-       "coords": [
-        3631.0,
-        4124.5
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash",
-         "ref": "655CBF",
-         "source_type": "direct",
-         "coords": [
-          3631.0,
-          4124.5
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Pitt - Industrial",
-       "count": 3,
-       "sources": {
-        "direct": 3
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "65EB45",
-        "66278B",
-        "66540F"
-       ],
-       "coords": [
-        -3725.9,
-        -1645.4
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "65EB45",
-         "source_type": "direct",
-         "coords": [
-          -1499.3,
-          -1939.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "66278B",
-         "source_type": "direct",
-         "coords": [
-          -3936.2,
-          -1400.7
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #3",
-         "ref": "66540F",
-         "source_type": "direct",
-         "coords": [
-          -3725.9,
-          -1645.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 3,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "The Pitt - Trench",
-       "count": 2,
-       "sources": {
-        "direct": 2
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "662AE8",
-        "664FE0"
-       ],
-       "coords": [
-        -16282.7,
-        -10435.8
-       ],
-       "spawns": [
-        {
-         "label": "InstaMash #1",
-         "ref": "662AE8",
-         "source_type": "direct",
-         "coords": [
-          -12049.1,
-          1359.9
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        },
-        {
-         "label": "InstaMash #2",
-         "ref": "664FE0",
-         "source_type": "direct",
-         "coords": [
-          -16282.7,
-          -10435.8
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "InstaMash",
-         "count": 2,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     }
    ],
-   "internal_total": 37
+   "internal_total": 2
   },
   {
    "name": "Preserved InstaMash",
@@ -6956,7 +3859,7 @@
    "form_ids": [
     "000E377A"
    ],
-   "total": 5,
+   "total": 0,
    "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/",
    "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/instamash.jpg",
    "regions": [
@@ -6966,90 +3869,7 @@
     },
     {
      "region": "Forest",
-     "locations": [
-      {
-       "marker": "RobCo Auto-Cache #001",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "416CBB"
-       ],
-       "coords": [
-        -4152.4,
-        2156.1
-       ],
-       "spawns": [
-        {
-         "label": "Preserved InstaMash",
-         "ref": "416CBB",
-         "source_type": "direct",
-         "coords": [
-          -4152.4,
-          2156.1
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Preserved InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Vault 51",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "60AECB"
-       ],
-       "coords": [
-        2286.9,
-        191.4
-       ],
-       "spawns": [
-        {
-         "label": "Preserved InstaMash",
-         "ref": "60AECB",
-         "source_type": "direct",
-         "coords": [
-          2286.9,
-          191.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Preserved InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Toxic Valley",
@@ -7073,131 +3893,7 @@
     },
     {
      "region": "Burning Springs",
-     "locations": [
-      {
-       "marker": "Executive's Apartment",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "850D1D"
-       ],
-       "coords": [
-        603.4,
-        1914.0
-       ],
-       "spawns": [
-        {
-         "label": "Preserved InstaMash",
-         "ref": "850D1D",
-         "source_type": "direct",
-         "coords": [
-          603.4,
-          1914.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Preserved InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Loan Shark's Office",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "83EE7D"
-       ],
-       "coords": [
-        833.8,
-        2174.0
-       ],
-       "spawns": [
-        {
-         "label": "Preserved InstaMash",
-         "ref": "83EE7D",
-         "source_type": "direct",
-         "coords": [
-          833.8,
-          2174.0
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Preserved InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      },
-      {
-       "marker": "Moose's House",
-       "count": 1,
-       "sources": {
-        "direct": 1
-       },
-       "image_top": "",
-       "directions": "",
-       "image_bottom": "",
-       "refs": [
-        "84A801"
-       ],
-       "coords": [
-        1518.5,
-        2388.4
-       ],
-       "spawns": [
-        {
-         "label": "Preserved InstaMash",
-         "ref": "84A801",
-         "source_type": "direct",
-         "coords": [
-          1518.5,
-          2388.4
-         ],
-         "image_top": "",
-         "directions": "",
-         "image_bottom": "",
-         "chance": 0.25
-        }
-       ],
-       "breakdown": [
-        {
-         "label": "Preserved InstaMash",
-         "count": 1,
-         "rate_key": "",
-         "rate_display": "25%",
-         "note": ""
-        }
-       ]
-      }
-     ]
+     "locations": []
     },
     {
      "region": "Atlantic City",
@@ -7208,7 +3904,7 @@
      "locations": []
     }
    ],
-   "internal_total": 5
+   "internal_total": 0
   }
  ],
  "regions": [
@@ -10933,5 +7629,3409 @@
   "show_maps": true,
   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/pre-war-food/",
   "lead": "These 329 locations have mixed pre-war food spots. Each spot gives one pre-war food, or nothing. The table shows the chance per spot that it is InstaMash or Preserved InstaMash. The locations are listed by name only — open a region map to see where they are."
- }
+ },
+ "maps_expand": true,
+ "interior_maps": [
+  {
+   "name": "Arktos Pharma Biome Lab",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-arktos-pharma-biome-lab-cell-map.jpg",
+   "desc": "3 spawns inside (Forest)"
+  },
+  {
+   "name": "Blue Ridge Office",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/savage-divide-blue-ridge-office-cell-map.jpg",
+   "desc": "1 spawn inside (Savage Divide)"
+  },
+  {
+   "name": "Dagger's Den",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-mire-dagger-s-den-cell-map.jpg",
+   "desc": "1 spawn inside (The Mire)"
+  },
+  {
+   "name": "Dark Hollow Manor (Vault 63 > Atrium Upper Level)",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/skyline-valley-dark-hollow-manor-vault-63-atrium-upper-level-cell-map.jpg",
+   "desc": "1 spawn inside (Skyline Valley)"
+  },
+  {
+   "name": "Diner Basement",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-diner-basement-cell-map.jpg",
+   "desc": "1 spawn inside (Burning Springs)"
+  },
+  {
+   "name": "Executive's Apartment",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-executive-s-apartment-cell-map.jpg",
+   "desc": "3 spawns inside (Burning Springs)"
+  },
+  {
+   "name": "Fort Defiance",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/cranberry-bog-fort-defiance-cell-map.jpg",
+   "desc": "2 spawns inside (Cranberry Bog)"
+  },
+  {
+   "name": "Gauley Mine",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-gauley-mine-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Loan Shark's Office",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-loan-shark-s-office-cell-map.jpg",
+   "desc": "1 spawn inside (Burning Springs)"
+  },
+  {
+   "name": "Maintenance Closet",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-maintenance-closet-cell-map.jpg",
+   "desc": "1 spawn inside (Burning Springs)"
+  },
+  {
+   "name": "Moose's House",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-moose-s-house-cell-map.jpg",
+   "desc": "2 spawns inside (Burning Springs)"
+  },
+  {
+   "name": "Morgantown High School",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-morgantown-high-school-cell-map.jpg",
+   "desc": "2 spawns inside (Forest)"
+  },
+  {
+   "name": "RobCo Auto-Cache #001",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-robco-auto-cache-001-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Shelters Claim Center",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-shelters-claim-center-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Sugar Grove",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/savage-divide-sugar-grove-cell-map.jpg",
+   "desc": "2 spawns inside (Savage Divide)"
+  },
+  {
+   "name": "The Burrows",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-mire-the-burrows-cell-map.jpg",
+   "desc": "1 spawn inside (The Mire)"
+  },
+  {
+   "name": "The Foundry",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-pitt-the-foundry-cell-map.jpg",
+   "desc": "1 spawn inside (The Pitt)"
+  },
+  {
+   "name": "The Pitt - Industrial",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-pitt-the-pitt-industrial-cell-map.jpg",
+   "desc": "3 spawns inside (The Pitt)"
+  },
+  {
+   "name": "The Pitt - Trench",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-pitt-the-pitt-trench-cell-map.jpg",
+   "desc": "2 spawns inside (The Pitt)"
+  },
+  {
+   "name": "Train Carriage",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-train-carriage-cell-map.jpg",
+   "desc": "1 spawn inside (Burning Springs)"
+  },
+  {
+   "name": "Valley Galleria",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/cranberry-bog-valley-galleria-cell-map.jpg",
+   "desc": "1 spawn inside (Cranberry Bog)"
+  },
+  {
+   "name": "Vault 51",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-vault-51-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  },
+  {
+   "name": "Vault 79",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/savage-divide-vault-79-cell-map.jpg",
+   "desc": "6 spawns inside (Savage Divide)"
+  },
+  {
+   "name": "Vault 94",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-mire-vault-94-cell-map.jpg",
+   "desc": "1 spawn inside (The Mire)"
+  },
+  {
+   "name": "Watoga Underground",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/cranberry-bog-watoga-underground-cell-map.jpg",
+   "desc": "1 spawn inside (Cranberry Bog)"
+  },
+  {
+   "name": "WV Lumber Co. Office",
+   "url": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-wv-lumber-co-office-cell-map.jpg",
+   "desc": "1 spawn inside (Forest)"
+  }
+ ],
+ "chance_items": [
+  {
+   "name": "InstaMash",
+   "key": "instamash",
+   "form_ids": [
+    "000366B9"
+   ],
+   "total": 95,
+   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/",
+   "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/instamash-chance-map.jpg",
+   "regions": [
+    {
+     "region": "Ash Heap",
+     "locations": [
+      {
+       "marker": "Camden Park",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "355C97"
+       ],
+       "coords": [
+        -178407.4,
+        -81812.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "355C97",
+         "source_type": "direct",
+         "coords": [
+          -178407.4,
+          -81812.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Hornwright Testing Site #04",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "4F78CD"
+       ],
+       "coords": [
+        -146544.9,
+        -95261.9
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "4F78CD",
+         "source_type": "direct",
+         "coords": [
+          -146544.9,
+          -95261.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Pylon Ambush Site",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "312071"
+       ],
+       "coords": [
+        -83560.0,
+        -93373.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "312071",
+         "source_type": "direct",
+         "coords": [
+          -83560.0,
+          -93373.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Rollins Labor Camp",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "58B489"
+       ],
+       "coords": [
+        -98587.7,
+        -115761.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "58B489",
+         "source_type": "direct",
+         "coords": [
+          -98587.7,
+          -115761.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Welch",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "30EA51"
+       ],
+       "coords": [
+        -153645.3,
+        -134093.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "30EA51",
+         "source_type": "direct",
+         "coords": [
+          -153645.3,
+          -134093.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Forest",
+     "locations": [
+      {
+       "marker": "Aaronholt Homestead",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "30BEA7"
+       ],
+       "coords": [
+        -122243.4,
+        177965.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "30BEA7",
+         "source_type": "direct",
+         "coords": [
+          -122243.4,
+          177965.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Arktos Pharma Biome Lab",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-arktos-pharma-biome-lab-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "3F4B37",
+        "3FCA65",
+        "403301"
+       ],
+       "coords": [
+        -2113.8,
+        -2491.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "3F4B37",
+         "source_type": "direct",
+         "coords": [
+          -4232.5,
+          -675.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "3FCA65",
+         "source_type": "direct",
+         "coords": [
+          -901.4,
+          -1513.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "403301",
+         "source_type": "direct",
+         "coords": [
+          -2113.8,
+          -2491.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Big Al's Tattoo Parlor",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "3C0E8F"
+       ],
+       "coords": [
+        -3946.4,
+        72231.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "3C0E8F",
+         "source_type": "direct",
+         "coords": [
+          -3946.4,
+          72231.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Gauley Mine",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-gauley-mine-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "56E6C0"
+       ],
+       "coords": [
+        5325.7,
+        2026.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "56E6C0",
+         "source_type": "direct",
+         "coords": [
+          5325.7,
+          2026.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Greg's Mine Supply",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "32AD2E"
+       ],
+       "coords": [
+        -23229.0,
+        50348.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "32AD2E",
+         "source_type": "direct",
+         "coords": [
+          -23229.0,
+          50348.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Morgantown",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "32B385"
+       ],
+       "coords": [
+        -4229.7,
+        93446.6
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "32B385",
+         "source_type": "direct",
+         "coords": [
+          -4229.7,
+          93446.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Morgantown High School",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-morgantown-high-school-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "2C3DA2",
+        "2C3DA3",
+        "30B115"
+       ],
+       "coords": [
+        -1568.4,
+        100845.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "2C3DA2",
+         "source_type": "direct",
+         "coords": [
+          3058.2,
+          -982.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "2C3DA3",
+         "source_type": "direct",
+         "coords": [
+          3361.4,
+          -908.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "30B115",
+         "source_type": "direct",
+         "coords": [
+          -1568.4,
+          100845.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Overlook Cabin",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "59A3B7"
+       ],
+       "coords": [
+        -44150.7,
+        -44540.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "59A3B7",
+         "source_type": "direct",
+         "coords": [
+          -44150.7,
+          -44540.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Coop",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "2E878A"
+       ],
+       "coords": [
+        -147580.3,
+        111382.0
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "2E878A",
+         "source_type": "direct",
+         "coords": [
+          -147580.3,
+          111382.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Giant Teapot",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "35D09E",
+        "35DB58"
+       ],
+       "coords": [
+        -129796.4,
+        -31638.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "35D09E",
+         "source_type": "direct",
+         "coords": [
+          -132445.6,
+          -29827.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "35DB58",
+         "source_type": "direct",
+         "coords": [
+          -129796.4,
+          -31638.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Twin Pine Cabins",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "553CFC"
+       ],
+       "coords": [
+        -75432.1,
+        114252.8
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "553CFC",
+         "source_type": "direct",
+         "coords": [
+          -75432.1,
+          114252.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "WV Lumber Co. Office",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-wv-lumber-co-office-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "53B73C"
+       ],
+       "coords": [
+        3728.1,
+        -2499.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "53B73C",
+         "source_type": "direct",
+         "coords": [
+          3728.1,
+          -2499.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Toxic Valley",
+     "locations": [
+      {
+       "marker": "Black Bear Lodge",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "29BADE",
+        "3A796A"
+       ],
+       "coords": [
+        15258.3,
+        185511.1
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "29BADE",
+         "source_type": "direct",
+         "coords": [
+          2232.3,
+          183693.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "3A796A",
+         "source_type": "direct",
+         "coords": [
+          15258.3,
+          185511.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Clarksburg",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "52B568"
+       ],
+       "coords": [
+        -24023.8,
+        167544.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "52B568",
+         "source_type": "direct",
+         "coords": [
+          -24023.8,
+          167544.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Grafton",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "2AF4A5"
+       ],
+       "coords": [
+        -49841.9,
+        157683.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "2AF4A5",
+         "source_type": "direct",
+         "coords": [
+          -49841.9,
+          157683.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Savage Divide",
+     "locations": [
+      {
+       "marker": "Big Fred's BBQ Shack",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "361DE5"
+       ],
+       "coords": [
+        60323.7,
+        -18111.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "361DE5",
+         "source_type": "direct",
+         "coords": [
+          60323.7,
+          -18111.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Blue Ridge Office",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/savage-divide-blue-ridge-office-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "5A7B72"
+       ],
+       "coords": [
+        207.0,
+        319.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "5A7B72",
+         "source_type": "direct",
+         "coords": [
+          207.0,
+          319.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Devil's Backbone",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "52E780"
+       ],
+       "coords": [
+        89339.6,
+        -81028.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "52E780",
+         "source_type": "direct",
+         "coords": [
+          89339.6,
+          -81028.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Foundation Outpost",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "6528F4"
+       ],
+       "coords": [
+        68609.2,
+        -106465.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "6528F4",
+         "source_type": "direct",
+         "coords": [
+          68609.2,
+          -106465.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Hornwright Estate",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "35B3D3"
+       ],
+       "coords": [
+        -56223.6,
+        -147813.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "35B3D3",
+         "source_type": "direct",
+         "coords": [
+          -56223.6,
+          -147813.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Metal Dome",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "52DA34",
+        "6431FC"
+       ],
+       "coords": [
+        79214.3,
+        112154.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "52DA34",
+         "source_type": "direct",
+         "coords": [
+          79214.3,
+          112154.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "6431FC",
+         "source_type": "direct",
+         "coords": [
+          71587.3,
+          101296.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Pumpkin House",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "342E7C",
+        "3AA02F"
+       ],
+       "coords": [
+        121865.0,
+        127809.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "342E7C",
+         "source_type": "direct",
+         "coords": [
+          126705.2,
+          133322.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "3AA02F",
+         "source_type": "direct",
+         "coords": [
+          121865.0,
+          127809.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Seneca Rocks Visitor Center",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "339C22"
+       ],
+       "coords": [
+        52607.2,
+        53574.8
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "339C22",
+         "source_type": "direct",
+         "coords": [
+          52607.2,
+          53574.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Sugar Grove",
+       "count": 4,
+       "sources": {
+        "direct": 4
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/savage-divide-sugar-grove-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "203CDB",
+        "203CDC",
+        "34FDB7",
+        "35001F"
+       ],
+       "coords": [
+        -651.8,
+        5444.0
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "203CDB",
+         "source_type": "direct",
+         "coords": [
+          125083.4,
+          -29161.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "203CDC",
+         "source_type": "direct",
+         "coords": [
+          125085.1,
+          -29163.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "34FDB7",
+         "source_type": "direct",
+         "coords": [
+          2510.5,
+          5165.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #4",
+         "ref": "35001F",
+         "source_type": "direct",
+         "coords": [
+          -651.8,
+          5444.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 4,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Bounty",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "552781"
+       ],
+       "coords": [
+        64692.9,
+        -145973.1
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "552781",
+         "source_type": "direct",
+         "coords": [
+          64692.9,
+          -145973.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Sludge Hole",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "30E724"
+       ],
+       "coords": [
+        77020.3,
+        42518.1
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "30E724",
+         "source_type": "direct",
+         "coords": [
+          77020.3,
+          42518.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Vault 79",
+       "count": 6,
+       "sources": {
+        "direct": 6
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/savage-divide-vault-79-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "5404AF",
+        "5404B0",
+        "589CA9",
+        "589CC2",
+        "589CC3",
+        "589CC6"
+       ],
+       "coords": [
+        -577.7,
+        1175.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "5404AF",
+         "source_type": "direct",
+         "coords": [
+          -6337.1,
+          4130.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "5404B0",
+         "source_type": "direct",
+         "coords": [
+          -6350.8,
+          4133.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "589CA9",
+         "source_type": "direct",
+         "coords": [
+          -577.7,
+          1175.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #4",
+         "ref": "589CC2",
+         "source_type": "direct",
+         "coords": [
+          -1555.6,
+          1436.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #5",
+         "ref": "589CC3",
+         "source_type": "direct",
+         "coords": [
+          -1540.6,
+          1444.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #6",
+         "ref": "589CC6",
+         "source_type": "direct",
+         "coords": [
+          -1526.8,
+          1414.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 6,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Skyline Valley",
+     "locations": [
+      {
+       "marker": "Atrium Upper Level",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/skyline-valley-dark-hollow-manor-vault-63-atrium-upper-level-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "762DBC"
+       ],
+       "coords": [
+        5154.3,
+        -9904.6
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "762DBC",
+         "source_type": "direct",
+         "coords": [
+          5154.3,
+          -9904.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "High Knob Lookout",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "734C0C"
+       ],
+       "coords": [
+        -20987.0,
+        -215983.8
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "734C0C",
+         "source_type": "direct",
+         "coords": [
+          -20987.0,
+          -215983.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Mary's Rock Tunnel",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "76FF46"
+       ],
+       "coords": [
+        71377.9,
+        -196410.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "76FF46",
+         "source_type": "direct",
+         "coords": [
+          71377.9,
+          -196410.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Moorman's Run Outpost",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "8B0F2D"
+       ],
+       "coords": [
+        79439.3,
+        -259676.1
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "8B0F2D",
+         "source_type": "direct",
+         "coords": [
+          79439.3,
+          -259676.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Naked Creek",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "745582"
+       ],
+       "coords": [
+        -31572.9,
+        -235290.9
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "745582",
+         "source_type": "direct",
+         "coords": [
+          -31572.9,
+          -235290.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Old Rag Lookout",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "735790"
+       ],
+       "coords": [
+        20644.1,
+        -230803.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "735790",
+         "source_type": "direct",
+         "coords": [
+          20644.1,
+          -230803.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Slumber Mill Motel",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "6F9B76"
+       ],
+       "coords": [
+        22103.9,
+        -242824.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "6F9B76",
+         "source_type": "direct",
+         "coords": [
+          22103.9,
+          -242824.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Cranberry Bog",
+     "locations": [
+      {
+       "marker": "Crimson Prospect",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "42C136",
+        "53771F"
+       ],
+       "coords": [
+        142901.6,
+        -100483.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "42C136",
+         "source_type": "direct",
+         "coords": [
+          142028.6,
+          -102216.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "53771F",
+         "source_type": "direct",
+         "coords": [
+          142901.6,
+          -100483.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Fort Defiance",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/cranberry-bog-fort-defiance-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "2847A2",
+        "2847A3"
+       ],
+       "coords": [
+        -4272.6,
+        773.0
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "2847A2",
+         "source_type": "direct",
+         "coords": [
+          -4272.6,
+          773.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "2847A3",
+         "source_type": "direct",
+         "coords": [
+          -4181.1,
+          1159.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Forward Station Delta",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "3710F1"
+       ],
+       "coords": [
+        202409.9,
+        -169764.0
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "3710F1",
+         "source_type": "direct",
+         "coords": [
+          202409.9,
+          -169764.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Pylon V-13",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "3C43BB"
+       ],
+       "coords": [
+        194395.7,
+        -86592.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "3C43BB",
+         "source_type": "direct",
+         "coords": [
+          194395.7,
+          -86592.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Sunrise Field",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "42C25E"
+       ],
+       "coords": [
+        140856.8,
+        -160372.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "42C25E",
+         "source_type": "direct",
+         "coords": [
+          140856.8,
+          -160372.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The General's Steakhouse",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "286035"
+       ],
+       "coords": [
+        181749.6,
+        -60584.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "286035",
+         "source_type": "direct",
+         "coords": [
+          181749.6,
+          -60584.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Valley Galleria",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/cranberry-bog-valley-galleria-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "31AED7"
+       ],
+       "coords": [
+        1362.0,
+        4372.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "31AED7",
+         "source_type": "direct",
+         "coords": [
+          1362.0,
+          4372.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "The Mire",
+     "locations": [
+      {
+       "marker": "Bloody Frank's",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "55FEC8"
+       ],
+       "coords": [
+        129961.5,
+        35402.0
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "55FEC8",
+         "source_type": "direct",
+         "coords": [
+          129961.5,
+          35402.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Dagger's Den",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-mire-dagger-s-den-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "5C2CBE",
+        "5C2DE3",
+        "5C6208"
+       ],
+       "coords": [
+        119913.9,
+        6317.9
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "5C2CBE",
+         "source_type": "direct",
+         "coords": [
+          6183.4,
+          757.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "5C2DE3",
+         "source_type": "direct",
+         "coords": [
+          117512.5,
+          6040.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "5C6208",
+         "source_type": "direct",
+         "coords": [
+          119913.9,
+          6317.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Fisherman's Rest",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "7AE40E"
+       ],
+       "coords": [
+        215157.6,
+        -16459.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "7AE40E",
+         "source_type": "direct",
+         "coords": [
+          215157.6,
+          -16459.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Mosstown",
+       "count": 5,
+       "sources": {
+        "direct": 5
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "11209B",
+        "1120D3",
+        "125B53",
+        "125B54",
+        "16F000"
+       ],
+       "coords": [
+        132968.7,
+        71619.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "11209B",
+         "source_type": "direct",
+         "coords": [
+          133654.8,
+          72050.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "1120D3",
+         "source_type": "direct",
+         "coords": [
+          133692.4,
+          71987.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "125B53",
+         "source_type": "direct",
+         "coords": [
+          133678.5,
+          71991.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #4",
+         "ref": "125B54",
+         "source_type": "direct",
+         "coords": [
+          133674.3,
+          71975.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #5",
+         "ref": "16F000",
+         "source_type": "direct",
+         "coords": [
+          132968.7,
+          71619.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 5,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Sunday Brothers' Cabin",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "0E57E2"
+       ],
+       "coords": [
+        137745.8,
+        2520.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "0E57E2",
+         "source_type": "direct",
+         "coords": [
+          137745.8,
+          2520.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Burrows",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-mire-the-burrows-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "40F9B4"
+       ],
+       "coords": [
+        852.7,
+        487.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "40F9B4",
+         "source_type": "direct",
+         "coords": [
+          852.7,
+          487.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Vault 94",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-mire-vault-94-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "5C0146"
+       ],
+       "coords": [
+        -12587.1,
+        -619.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "5C0146",
+         "source_type": "direct",
+         "coords": [
+          -12587.1,
+          -619.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Burning Springs",
+     "locations": [
+      {
+       "marker": "Diner Basement",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-diner-basement-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "82DCC7"
+       ],
+       "coords": [
+        -918.7,
+        1359.6
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "82DCC7",
+         "source_type": "direct",
+         "coords": [
+          -918.7,
+          1359.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Executive's Apartment",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-executive-s-apartment-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "825A12",
+        "850D12"
+       ],
+       "coords": [
+        608.0,
+        1896.1
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "825A12",
+         "source_type": "direct",
+         "coords": [
+          608.0,
+          1896.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "850D12",
+         "source_type": "direct",
+         "coords": [
+          410.9,
+          1876.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Fort Steuben",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "81C5CB"
+       ],
+       "coords": [
+        -219031.4,
+        34208.7
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "81C5CB",
+         "source_type": "direct",
+         "coords": [
+          -219031.4,
+          34208.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Highway Town",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "847411"
+       ],
+       "coords": [
+        -235337.8,
+        100081.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "847411",
+         "source_type": "direct",
+         "coords": [
+          -235337.8,
+          100081.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Maintenance Closet",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-maintenance-closet-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "82192A"
+       ],
+       "coords": [
+        1356.4,
+        2589.3
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "82192A",
+         "source_type": "direct",
+         "coords": [
+          1356.4,
+          2589.3
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Moose's House",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-moose-s-house-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "82178E"
+       ],
+       "coords": [
+        1397.9,
+        2499.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "82178E",
+         "source_type": "direct",
+         "coords": [
+          1397.9,
+          2499.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Railroad Service Yard",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "858E17"
+       ],
+       "coords": [
+        -230244.3,
+        28658.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "858E17",
+         "source_type": "direct",
+         "coords": [
+          -230244.3,
+          28658.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Super Duper Mart",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "82DF57",
+        "82DF58"
+       ],
+       "coords": [
+        -227272.2,
+        125231.6
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "82DF57",
+         "source_type": "direct",
+         "coords": [
+          -227272.2,
+          125231.6
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "82DF58",
+         "source_type": "direct",
+         "coords": [
+          -227280.8,
+          125250.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Train Carriage",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-train-carriage-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "838F06"
+       ],
+       "coords": [
+        2153.0,
+        2375.2
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "838F06",
+         "source_type": "direct",
+         "coords": [
+          2153.0,
+          2375.2
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Tycoon Lake",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "",
+       "directions": "",
+       "refs": [
+        "83AEC2"
+       ],
+       "coords": [
+        -195639.7,
+        7791.9
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "83AEC2",
+         "source_type": "direct",
+         "coords": [
+          -195639.7,
+          7791.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Atlantic City",
+     "locations": []
+    },
+    {
+     "region": "The Pitt",
+     "locations": [
+      {
+       "marker": "The Foundry",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-pitt-the-foundry-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "655CBF"
+       ],
+       "coords": [
+        3631.0,
+        4124.5
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash",
+         "ref": "655CBF",
+         "source_type": "direct",
+         "coords": [
+          3631.0,
+          4124.5
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Pitt - Industrial",
+       "count": 3,
+       "sources": {
+        "direct": 3
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-pitt-the-pitt-industrial-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "65EB45",
+        "66278B",
+        "66540F"
+       ],
+       "coords": [
+        -3725.9,
+        -1645.4
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "65EB45",
+         "source_type": "direct",
+         "coords": [
+          -1499.3,
+          -1939.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "66278B",
+         "source_type": "direct",
+         "coords": [
+          -3936.2,
+          -1400.7
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #3",
+         "ref": "66540F",
+         "source_type": "direct",
+         "coords": [
+          -3725.9,
+          -1645.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 3,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "The Pitt - Trench",
+       "count": 2,
+       "sources": {
+        "direct": 2
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/the-pitt-the-pitt-trench-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "662AE8",
+        "664FE0"
+       ],
+       "coords": [
+        -16282.7,
+        -10435.8
+       ],
+       "spawns": [
+        {
+         "label": "InstaMash #1",
+         "ref": "662AE8",
+         "source_type": "direct",
+         "coords": [
+          -12049.1,
+          1359.9
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        },
+        {
+         "label": "InstaMash #2",
+         "ref": "664FE0",
+         "source_type": "direct",
+         "coords": [
+          -16282.7,
+          -10435.8
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "InstaMash",
+         "count": 2,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "internal_total": 35,
+   "chances": [
+    "25%"
+   ]
+  },
+  {
+   "name": "Preserved InstaMash",
+   "key": "preserved-instamash",
+   "form_ids": [
+    "000E377A"
+   ],
+   "total": 5,
+   "map_base": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/",
+   "full_map": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/instamash-chance-map.jpg",
+   "regions": [
+    {
+     "region": "Ash Heap",
+     "locations": []
+    },
+    {
+     "region": "Forest",
+     "locations": [
+      {
+       "marker": "RobCo Auto-Cache #001",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-robco-auto-cache-001-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "416CBB"
+       ],
+       "coords": [
+        -4152.4,
+        2156.1
+       ],
+       "spawns": [
+        {
+         "label": "Preserved InstaMash",
+         "ref": "416CBB",
+         "source_type": "direct",
+         "coords": [
+          -4152.4,
+          2156.1
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Preserved InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Vault 51",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-vault-51-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "60AECB"
+       ],
+       "coords": [
+        2286.9,
+        191.4
+       ],
+       "spawns": [
+        {
+         "label": "Preserved InstaMash",
+         "ref": "60AECB",
+         "source_type": "direct",
+         "coords": [
+          2286.9,
+          191.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Preserved InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Toxic Valley",
+     "locations": []
+    },
+    {
+     "region": "Savage Divide",
+     "locations": []
+    },
+    {
+     "region": "Skyline Valley",
+     "locations": []
+    },
+    {
+     "region": "Cranberry Bog",
+     "locations": []
+    },
+    {
+     "region": "The Mire",
+     "locations": []
+    },
+    {
+     "region": "Burning Springs",
+     "locations": [
+      {
+       "marker": "Executive's Apartment",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-executive-s-apartment-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "850D1D"
+       ],
+       "coords": [
+        603.4,
+        1914.0
+       ],
+       "spawns": [
+        {
+         "label": "Preserved InstaMash",
+         "ref": "850D1D",
+         "source_type": "direct",
+         "coords": [
+          603.4,
+          1914.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Preserved InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Loan Shark's Office",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-loan-shark-s-office-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "83EE7D"
+       ],
+       "coords": [
+        833.8,
+        2174.0
+       ],
+       "spawns": [
+        {
+         "label": "Preserved InstaMash",
+         "ref": "83EE7D",
+         "source_type": "direct",
+         "coords": [
+          833.8,
+          2174.0
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Preserved InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      },
+      {
+       "marker": "Moose's House",
+       "count": 1,
+       "sources": {
+        "direct": 1
+       },
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/burning-springs-moose-s-house-cell-map.jpg",
+       "directions": "",
+       "refs": [
+        "84A801"
+       ],
+       "coords": [
+        1518.5,
+        2388.4
+       ],
+       "spawns": [
+        {
+         "label": "Preserved InstaMash",
+         "ref": "84A801",
+         "source_type": "direct",
+         "coords": [
+          1518.5,
+          2388.4
+         ],
+         "image_top": "",
+         "directions": "",
+         "chance": 0.25
+        }
+       ],
+       "breakdown": [
+        {
+         "label": "Preserved InstaMash",
+         "count": 1,
+         "rate_key": "",
+         "rate_display": "25%",
+         "note": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "region": "Atlantic City",
+     "locations": []
+    },
+    {
+     "region": "The Pitt",
+     "locations": []
+    }
+   ],
+   "internal_total": 5,
+   "chances": [
+    "25%"
+   ]
+  }
+ ]
 }
