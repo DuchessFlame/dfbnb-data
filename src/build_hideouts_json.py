@@ -677,9 +677,13 @@ def places(active, locs, types, names):
     pic = lambda slug, fn: up.get(fn, "") if fn else ""
     # Duchess's own directions, one row per step, with the photo that goes under it.
     # Add as many steps as a cache needs. No photo name = no photo slot on that step.
-    steps = {}
-    for r in data_tsv("cache_directions"):
-        steps.setdefault((r["slug"], int(r["cache"])), []).append((int(r["step"]), r["text"], r["photo"]))
+    def directions(kind):
+        steps = {}
+        for r in data_tsv(f"{kind}_directions"):
+            steps.setdefault((r["slug"], int(r[kind])), []).append((int(r["step"]), r["text"], r["photo"]))
+        return lambda slug, n: [dict({"text": t}, **({"photo": pic(slug, p), "hasPhoto": True} if p else {}))
+                                for _, t, p in sorted(steps.get((slug, n), []))]
+    cache_steps, button_steps = directions("cache"), directions("button")
     lore = {}
     lp = os.path.join(DATA, f"lore_{CHANNEL}.json")
     if os.path.exists(lp):
@@ -695,8 +699,7 @@ def places(active, locs, types, names):
         h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]),
                             "map": pic(s, f"{s}-cache-{n}-map.jpg"), "photo": pic(s, f"{s}-cache-{n}-location.avif"),
                             "closeup": pic(s, f"{s}-cache-{n}-close-up.avif"),
-                            "steps": [dict({"text": t}, **({"photo": pic(s, p), "hasPhoto": True} if p else {}))
-                                      for _, t, p in sorted(steps.get((s, n), []))]})
+                            "steps": cache_steps(s, n)})
     for r in data_tsv("points"):
         h = out[r["slug"]]
         if r["kind"] in ("boss", "miniboss"):
@@ -706,7 +709,8 @@ def places(active, locs, types, names):
             h["points"].append({"id": r["ref"], "kind": r["kind"], "n": int(r["n"]), "target": r["target"],
                                 "sameFloorCaches": [int(x) for x in r["same_floor_caches"].split(",") if x],
                                 "metresToBossSpot": int(r["metres_to_boss_spot"]),
-                                "map": pic(r["slug"], r["map"]), "photo": pic(r["slug"], base + "-location.avif")})
+                                "map": pic(r["slug"], r["map"]), "photo": pic(r["slug"], base + "-location.avif"),
+                                "steps": button_steps(r["slug"], int(r["n"])) if r["kind"] != "wildcard" else []})
     enemy = lambda e, **kw: dict({"edid": e, "name": names.get(e) or {"PestControlBot": "Forever Farmworker", "Miniboss_FiltrationEfficiency": "Filtration Efficiency Unit",
                                                                        }.get(e.replace("HIDE_WL_", "").replace("_Walker", ""), e)}, **types.get(e, {}), **kw)
     for r in rows("FLST_Export_*_Entries.tsv"):
