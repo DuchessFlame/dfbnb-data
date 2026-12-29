@@ -55,6 +55,7 @@ import creature_inventory as CI
 import farming_spawns_sources as sources
 from spawns_configs import cryptids as C
 import rng76
+import strange_encounters as SE
 
 DIST = os.path.join(REPO, "dist")
 TSV = os.path.join(REPO, "tsv")
@@ -258,6 +259,32 @@ def _owning_quest(edid):
     return cands[0] if len(cands) == 1 else None
 
 
+def move_cultist_spots(doc, refs):
+    """The Mothman's cultist spots are a night-time chance, not a fixed spawn (Duchess, 29 Dec
+    2026): take them off the fixed list and name them under Chance to Spawn."""
+    refs = {int(r, 16) for r in refs}
+    chance = {r["region"]: r for r in doc["chance_spawns"]["regions"]}
+    for reg in doc["regions"]:
+        keep = []
+        for loc in reg["locations"]:
+            gone = [r for r in loc.get("refs") or [] if int(r, 16) in refs]
+            if not gone:
+                keep.append(loc)
+                continue
+            c = chance.setdefault(reg["region"], {"region": reg["region"], "markers": [], "placements": 0})
+            c["markers"].append({"name": f"{loc['marker']} (cultist spot)", "placements": len(gone), "refs": gone})
+            c["placements"] += len(gone)
+            left = [sp for sp in loc["spawns"] if int(sp["ref"], 16) not in refs]
+            if left:
+                raise SystemExit(f"{loc['marker']}: cultist and fixed spawns together, not handled")
+        reg["locations"] = keep
+    regs = [chance[k] for k in sorted(chance)]
+    for r in regs:
+        r["markers"].sort(key=lambda m: (m["name"] or "").lower())
+    doc["chance_spawns"].update(regions=regs, total_markers=sum(len(r["markers"]) for r in regs),
+                                total=sum(r["placements"] for r in regs))
+
+
 def build_one(src_path, ctx, out_dir):
     md = json.load(open(src_path, encoding="utf-8"))
     slug = md.get("slug") or os.path.basename(src_path)[:-5]
@@ -367,6 +394,15 @@ def build_one(src_path, ctx, out_dir):
     from spawns_engine import route_order
     doc["regions"] = convert_regions(md, keep, keep_markers, creature,
                                      route_order.load("cryptid-" + slug))
+    doc["chance_spawns"] = M.convert_chance(md)
+    strange = SE.for_creature(slug, data=ctx["strange"]) if slug in SE.WHO and ctx["strange"] else None
+    if strange:
+        doc["strange"] = strange
+        doc["extra_maps"] = [
+            {"url": f"{doc['map_base']}{slug}-strange-encounter-all-spawns-map.jpg", "name": "All possible spawns", "desc": "Every spot on one map"},
+            {"url": f"{doc['map_base']}{slug}-strange-encounter-fast-travel-map.jpg", "name": "Spawns near fast travel", "desc": "Spots within 100 m of where you land"}]
+        move_cultist_spots(doc, [x["ref"] for x in ctx["strange"]["spots"] if x["kind"] == "cultist"]
+                           if len(strange["kinds"]) > 1 else [])
     doc["fixed_counts"] = M._fixed_counts(doc["regions"], creature, COUNT_LABELS)
     if ex.get("fixed_note"):
         doc["fixed_note"] = ex["fixed_note"]
@@ -376,7 +412,6 @@ def build_one(src_path, ctx, out_dir):
     doc["interior_maps"] = interior_maps(slug, creature, doc["map_base"],
                                          prev_doc.get("interior_maps"))
 
-    doc["chance_spawns"] = M.convert_chance(md)
     # Chance maps (opt-in, extras "chance_maps": true): the night strange-encounter
     # spots Mothman and Flatwoods share. convert_chance drops refs (meat has none),
     # so put them back for render_spawn_maps and let the page show the maps.
@@ -387,6 +422,8 @@ def build_one(src_path, ctx, out_dir):
                 loc.get("refs") or [])
         for reg in doc["chance_spawns"]["regions"]:
             for m in reg["markers"]:
+                if m.get("refs"):       # a cultist spot, already has its own
+                    continue
                 m["refs"] = sorted(set(refs.get((reg["region"], m["name"]), [])))
         if any(m["refs"] for r in doc["chance_spawns"]["regions"] for m in r["markers"]):
             doc["chance_spawns"].pop("no_maps", None)
@@ -398,7 +435,11 @@ def build_one(src_path, ctx, out_dir):
             f"spawn pool with other creatures, so {'they are' if _plural(creature) else 'it is'} "
             f"not guaranteed there."
             + ("" if doc["chance_spawns"].get("show_maps") else " They are listed by name only."))
-    note = (md.get("chance_spawns") or {}).get("note")
+    if strange:
+        doc["chance_spawns"]["lead"] = (
+            f"{the[:1].upper() + the[1:]}{creature} can spawn at {n} locations. The chance at each one is low "
+            "and depends on the time. See Spawn Times and Chances at the top of the page.")
+    note = "" if strange else (md.get("chance_spawns") or {}).get("note")
     doc["info_notes"] = [{"title": "Spawn Notes", "body": note}] if note else []
 
     B._patch_treasure_maps(doc, ctx["rates"], own, DIST)
@@ -418,7 +459,7 @@ def build_one(src_path, ctx, out_dir):
     return out_path
 
 
-def load_ctx():
+def load_ctx(pts=False):
     data = rng76.Rng76Data.from_tsv_root(TSV)
     raw = json.load(open(GEO_CACHE, encoding="utf-8")) if os.path.exists(GEO_CACHE) else {}
     # The cache is keyed "<page>:<ref>" (older copies used the bare ref); index both.
@@ -439,6 +480,7 @@ def load_ctx():
         "inv": CI.Ctx(data),
         "geo": geo,
         "extras": extras,
+        "strange": SE.load("pts" if pts else "live"),
     }
 
 
@@ -451,7 +493,7 @@ def main(argv=None):
     paths = sorted(glob.glob(os.path.join(src_dir, "*.json")))
     if want:
         paths = [p for p in paths if os.path.basename(p)[:-5] in want]
-    ctx = load_ctx()
+    ctx = load_ctx(pts)
     print(f"[cryptid-guides] {len(paths)} page(s) -> {os.path.relpath(out_dir, REPO)}")
     for p in paths:
         build_one(p, ctx, os.path.normpath(out_dir))

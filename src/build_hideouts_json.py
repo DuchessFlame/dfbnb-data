@@ -54,6 +54,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import drifter_fight
+import strange_encounters
 import tsv_source
 import build_cobj_recipes_json as cobj_recipes   # shared FVPA + curve-table reader
 from rng76 import Rng76Data, prettify_lvli_label, parse_randompercent_multiplier
@@ -890,6 +891,27 @@ def main():
 
     intro = next((g for g in gm if g["EDID"] == "HIDE_QuestReward_Intro_CantonBreadcrumb_GMRW"), None)
     intro_q = next((q.get("FULL - Name") for q in rows("QUEST_Export_*.tsv") if q.get("EDID") == "HIDE_Intro_CantonBreadcrumb"), "")
+    steps = [{"kind": q["RowKind"].lower(), "index": int(q.get("Index") or 0), "text": q.get("Text") or ""}
+             for q in rows("QUST2_Export_*_RewardQuests.tsv")
+             if q.get("QuestEDID") == "HIDE_Intro_CantonBreadcrumb" and q.get("RowKind") in ("Log", "Objective")]
+    msg = {m.get("MESG_EDID"): m.get("DESC") or "" for m in rows("MESGTXT_Export_*.tsv")}
+    # Marshal Canton's dialogue choices, one list per turn. A choice that starts the same
+    # scene again only brings the choices back; one that starts nothing ends the talk.
+    lines = [x for x in rows("NPCDLG_Export_*_Lines.tsv") if x.get("QuestEDID") == "HIDE_Intro_CantonBreadcrumb"]
+    talk, turns = [], {}
+    for x in rows("NPCDLG_Export_*_Scenes.tsv"):
+        if x.get("QuestEDID") == "HIDE_Intro_CantonBreadcrumb" and x.get("TopicRole") == "ESCS":
+            ln = next((l for l in lines if l.get("TopicFormID") == x.get("TopicFormID") and l.get("PlayerPrompt")), None)
+            if ln:
+                to = ln.get("StartsScenes") or ""
+                turns.setdefault(x["SceneEDID"], []).append({"text": ln["PlayerPrompt"].strip(),
+                    "does": "end" if not to else "next"})
+    for name, ch in turns.items():
+        ends = any(c["does"] == "end" for c in ch)
+        talk.append([dict(c, does="back" if ends and c["does"] == "next" else c["does"]) for c in ch])
+    strange = strange_encounters.for_creature("drifter", CHANNEL)
+    if strange:
+        drifter["strange"] = strange
     # Bonus objectives, as the quest shows them ("(Bonus) Kill both Lieutenants").
     # Read every build so the guide follows the files (PTS Dec 2026 changed them).
     def _alias_words(m):
@@ -922,7 +944,9 @@ def main():
                   "sources": lead_sources, "recipes": recipes, "shop": lead_shop, "firstQuest": lead_first,
                   "drifterIntel": misc.get("HIDE_DrifterIntel") or E.name("00948FB6", "HIDE_DrifterIntel")},
         "introQuest": {"name": intro_q, "caps": glob_val(globs, intro.get("NAM8_CapsGlobal")) if intro else None,
-                       "xp": xp_curve(intro.get("XPCT_XPCurveTable")) if intro else None},
+                       "xp": xp_curve(intro.get("XPCT_XPCurveTable")) if intro else None,
+                       "steps": steps, "talk": talk, "minLevel": glob_val(globs, "GLOB:HIDELeadMinLevel"),
+                       "codedMessage": msg.get("HIDELeadIntroMessage", ""), "tooLow": msg.get("HIDELeadMinLevelMessage", "")},
         "locations": locs, "locationsWithoutMarker": unmapped,
         "fullMap": IMAGE_BASE + "hideout_locations.jpg",
     }
