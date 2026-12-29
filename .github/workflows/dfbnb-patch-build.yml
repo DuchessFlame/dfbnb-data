@@ -1729,6 +1729,11 @@ jobs:
       - name: Build Pain Train build JSON
         run: python src/build_pain_train_json.py
 
+      # --- TANK MEDIC BUILD (Kat 29 Dec 2026) -> builds/tank_medic.json ---
+      # Reads the food buff, healing and HP calculators, exe_settings.json and the Legendary Mod Index built above.
+      - name: Build Tank Medic build JSON
+        run: python src/build_tank_medic_json.py
+
       - name: Sanity check dist outputs
         run: |
           ls -la dist || true

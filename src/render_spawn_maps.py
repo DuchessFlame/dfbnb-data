@@ -186,7 +186,7 @@ PAGE_TYPE_LABELS = {
                     "queen": "Scorchbeast Queen (Fissure Site Prime)",
                     "corpse": "Scorchbeast Corpse"},
     "nuka-cola-machines": {"machine": "Nuka-Cola Machine"},
-    "sugar-bombs": {"direct": "Fixed spawn"},
+    "sugar-bombs": {"direct": "Fixed Spawns"},
     "honeycomb": {"direct": "Honeycomb", "npc": "Honey Beasts"},
     "honey": {"direct": "Honey", "npc": "Honey Beasts"},
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
@@ -194,7 +194,7 @@ PAGE_TYPE_LABELS = {
     "fossilised-scorched": {"static": "Petrified Corpse"},
     "cranberries": {"static": "Cranberry plant", "direct": "Loose Cranberries (50% chance)"},
     "perfectly-preserved-pie": {"machine": "Port-A-Diner",
-                                "static": "Perfectly Preserved Pie to pick up"},
+                                "static": "Pie to pick up"},
 }
 _PAGE = {"slug": ""}   # set by render_set so the legend can use PAGE_TYPE_LABELS
 
@@ -1503,6 +1503,11 @@ def render_set(slug, source, out_root, conn, spaces, boxes, verbose=True):
     else:
         tiles = render_region_tiles(numbered, rows, boxes, to_px, t_dir, slug, name_fn=t_name)
     ints = render_interiors(pts + low, spaces, os.path.join(out_root, "04 Interior Maps"), slug, name)
+    # Sugar Bombs keeps every spot as fixed (Duchess), so it has no chance_items, but its
+    # full map gets the same yellow / white counts as the other foods (29 Dec 2026).
+    # The tiles and the numbered map keep her route stop numbers.
+    if slug == "sugar-bombs" and not split:
+        full_qty(bg, cluster_by_marker(ext, to_px) + inside_rows(pts, to_px, conn), to_px, name, p_plain)
     # Chance to Spawn maps — their own files, never mixed into the fixed-spawn tiles.
     if split:
         # 100% / chance pages: quantity numbers on the full map, and the page's OWN chance

@@ -186,6 +186,10 @@ def resolve_base(doc, slug, category, overrides=None):
     return base
 
 
+# Foods that are never placed in the world: no full map, so no link to an empty one.
+NO_WORLD_SPAWNS = {"canned-meat-stew", "perfect-bubblegum"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pts", action="store_true")
@@ -249,6 +253,10 @@ def main():
             # page hides the link until the file is uploaded, so it is stamped on
             # every page; an existing value is never replaced.
             job = render_job(family, slug)
+            if slug in NO_WORLD_SPAWNS:
+                job = None                       # nothing to put on a map (29 Dec 2026)
+                if doc.pop("full_map", None):
+                    dirty = True
             # chance_items + no fixed spawns: there is no fixed map (split_fixed_100.py)
             if job and not doc.get("full_map") and not (doc.get("chance_items") and not doc.get("total")):
                 fbase = doc.get("map_base") or base

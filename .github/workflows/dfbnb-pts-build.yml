@@ -55,6 +55,7 @@ jobs:
       - name: Checkout (full history)
         uses: actions/checkout@v5
         with:
+          ref: main   # start from the newest version, even if this run waited in the queue
           fetch-depth: 0
 
       - name: Setup Python
@@ -1859,6 +1860,11 @@ jobs:
       # Reads the melee, food buff and AP / HP calculators, builds_data.json and the Legendary Mod Index built above.
       - name: Build Pain Train build JSON
         run: python src/build_pain_train_json.py --pts
+
+      # --- TANK MEDIC BUILD (Kat 29 Dec 2026) -> builds/tank_medic.json ---
+      # Reads the food buff, healing and HP calculators, exe_settings.json and the Legendary Mod Index built above.
+      - name: Build Tank Medic build JSON
+        run: python src/build_tank_medic_json.py --pts
 
       - name: Sanity check dist outputs
         run: |

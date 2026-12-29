@@ -122,6 +122,8 @@ NOTES = os.path.join(REPO, "data", "pre_war_food_notes.json")
 MAPPALACHIA_DB = os.environ.get("MAPPALACHIA_DB", r"D:\Mappalachia\data\mappalachia.db")
 GEO_CACHE = os.path.join(REPO, "data", "farming_spawns", "geo_cache_pre_war_food.json")
 UPLOADS = "/wp-content/uploads/guide-images/farming-non-perishable/"
+# Server folders that are not named after the page slug (Duchess made it, 29 Dec 2026).
+SERVER_FOLDERS = {"cajun-rice-beans": "cajun-rice-and-beans"}
 # Each page's fixed-spawn maps: UPLOADS<page-slug>/ — one combined map with
 # every food on the page. The mixed-list chance maps are the same for every
 # page, so there is ONE set, in the old pre-war-food folder.
@@ -668,6 +670,11 @@ def spot_breakdown(item, loc, src, ctx):
             for p, n in sorted(by.items(), key=lambda kv: (-kv[1], -kv[0]))]
 
 
+# Duchess, 29 Dec 2026: every spot listed as fixed, like Hotdog (ALL_FIXED in
+# split_fixed_100.py). The count line gives the real chance.
+ALL_FIXED = ("funnel-cake", "noodle-cup")
+
+
 def split_by_chance(doc, cache):
     """Move every spot under 100% to doc["chance_items"] (spawns_engine/chance_split.py).
     Runs last, so photos and grouped spots are already on."""
@@ -675,6 +682,14 @@ def split_by_chance(doc, cache):
     if doc.get("fixed_counts"):
         # Pie: the one loose pie (50%) stays with the Port-A-Diners (Duchess, 28 Dec 2026).
         doc["chance_items"] = []
+        return
+    if doc["slug"] in ALL_FIXED:
+        import split_fixed_100
+        by = collections.Counter(s.get("chance", 1) for r in doc["regions"]
+                                 for l in r["locations"] for s in l["spawns"]
+                                 for _ in (s.get("refs") or [1]))
+        doc["chance_items"] = []
+        doc["fixed_rates_note"] = split_fixed_100.rates_note(by, B._fmt_rate)
         return
     if doc.get("fixed_items"):
         for f in doc["fixed_items"]:
@@ -1105,7 +1120,7 @@ def build(ctx, state_path=None, budget=None, only=None):
                       "Position (cached for CI) — src/build_pre_war_food_guide.py"}
     manifest = []
     for slug, name, foods in pages:
-        base = UPLOADS + slug + "/"
+        base = UPLOADS + SERVER_FOLDERS.get(slug, slug) + "/"
         doc = collections.OrderedDict()
         doc["_meta"] = meta
         doc["set"] = slug
