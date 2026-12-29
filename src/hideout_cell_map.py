@@ -101,7 +101,7 @@ class CellMap:
         if self.lay.get("look"):
             p, label, key, shape = self.lay["look"]
             fl = floor_name(self.cell, p[2]); key = key.replace("{floor}", fl[:1].lower() + fl[1:] if fl.startswith("Below") else fl)
-            out.append(({"p": p, "label": label, "colour": WHITE, "shape": shape}, (key, None, WHITE, shape)))
+            out.append(({"p": p, "label": label, "colour": LIME, "shape": shape}, (key, None, LIME, shape)))
         if at is not None:
             x0, y0 = self._corner(at)
             out = [o for o in out for q in [self.px(o[0]["p"])] if x0 + 40 < q[0] < x0 + CLOSE_W - 40 and y0 + 40 < q[1] < y0 + CLOSE_H - 40]
