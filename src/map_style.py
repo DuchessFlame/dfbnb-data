@@ -86,12 +86,22 @@ def background(size=4096) -> Image.Image:
     return bg
 
 
+def church_cross(d, cx, cy, r, fill, outline=OUTLINE, ow=2):
+    """An upright church cross, r = half its height."""
+    t, arm, bar = r * 0.2, r * 0.66, cy - r * 0.34
+    d.polygon([(cx - t, cy - r), (cx + t, cy - r), (cx + t, bar - t), (cx + arm, bar - t), (cx + arm, bar + t),
+               (cx + t, bar + t), (cx + t, cy + r), (cx - t, cy + r), (cx - t, bar + t), (cx - arm, bar + t),
+               (cx - arm, bar - t), (cx - t, bar - t)], fill=fill, outline=outline, width=max(1, int(ow)))
+
+
 def swatch(d, cx, cy, size, fill, shape="circle", outline=OUTLINE, ow=2):
     r = size / 2.0
     if shape == "square":
         r *= 0.9
         d.rectangle([cx - r, cy - r, cx + r, cy + r], fill=fill, outline=outline, width=ow)
         return
+    if shape == "cross":
+        church_cross(d, cx, cy, size * 0.62, fill, outline, ow); return
     if shape in ("triangle", "diamond", "star"):
         if shape == "triangle":
             r *= 1.2

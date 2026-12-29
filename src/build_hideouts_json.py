@@ -54,6 +54,7 @@ REPO = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import drifter_fight
+import strange_encounters
 import tsv_source
 import build_cobj_recipes_json as cobj_recipes   # shared FVPA + curve-table reader
 from rng76 import Rng76Data, prettify_lvli_label, parse_randompercent_multiplier
@@ -390,6 +391,13 @@ def uploaded():
         return {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
 
 
+def hideout_files():
+    """{file name: url} for everything under hideouts/ on the server. Found by file name,
+    because the folder there isn't always the slug (Vault 63's is vault-63/)."""
+    base = IMAGE_BASE.replace("/wp-content/uploads/", "", 1)
+    return {p.rsplit("/", 1)[-1]: "/wp-content/uploads/" + p for p in uploaded() if p.startswith(base)}
+
+
 def loose_mods(pl):
     """The completion lists give the mod itself, not its plan: don't call them plans."""
     if pl["label"].startswith("Weapon Mod Plans") and not any(i["name"].startswith("Plan:") for i in pl["items"]):
@@ -665,11 +673,17 @@ def places(active, locs, types, names):
     """One block per Hideout for its own pages: caches, buttons, wildcard spawn, boss
     spots, minibosses, wildlife, lore and maps. active = the quest can pick it now
     (HIDELocationFormlist). Maps and photos link only once they are on the server."""
-    up = uploaded()
-
-    def pic(slug, fn):
-        url = f"{IMAGE_BASE}{slug}/{fn}"
-        return url if fn and url.replace("/wp-content/uploads/", "", 1) in up else ""
+    up = hideout_files()
+    pic = lambda slug, fn: up.get(fn, "") if fn else ""
+    # Duchess's own directions, one row per step, with the photo that goes under it.
+    # Add as many steps as a cache needs. No photo name = no photo slot on that step.
+    def directions(kind):
+        steps = {}
+        for r in data_tsv(f"{kind}_directions"):
+            steps.setdefault((r["slug"], int(r[kind])), []).append((int(r["step"]), r["text"], r["photo"]))
+        return lambda slug, n: [dict({"text": t}, **({"photo": pic(slug, p), "hasPhoto": True} if p else {}))
+                                for _, t, p in sorted(steps.get((slug, n), []))]
+    cache_steps, button_steps = directions("cache"), directions("button")
     lore = {}
     lp = os.path.join(DATA, f"lore_{CHANNEL}.json")
     if os.path.exists(lp):
@@ -684,7 +698,8 @@ def places(active, locs, types, names):
         n = int(r["n"])
         h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]),
                             "map": pic(s, f"{s}-cache-{n}-map.jpg"), "photo": pic(s, f"{s}-cache-{n}-location.avif"),
-                            "closeup": pic(s, f"{s}-cache-{n}-close-up.avif")})
+                            "closeup": pic(s, f"{s}-cache-{n}-close-up.avif"),
+                            "steps": cache_steps(s, n)})
     for r in data_tsv("points"):
         h = out[r["slug"]]
         if r["kind"] in ("boss", "miniboss"):
@@ -694,7 +709,8 @@ def places(active, locs, types, names):
             h["points"].append({"id": r["ref"], "kind": r["kind"], "n": int(r["n"]), "target": r["target"],
                                 "sameFloorCaches": [int(x) for x in r["same_floor_caches"].split(",") if x],
                                 "metresToBossSpot": int(r["metres_to_boss_spot"]),
-                                "map": pic(r["slug"], r["map"]), "photo": pic(r["slug"], base + "-location.avif")})
+                                "map": pic(r["slug"], r["map"]), "photo": pic(r["slug"], base + "-location.avif"),
+                                "steps": button_steps(r["slug"], int(r["n"])) if r["kind"] != "wildcard" else []})
     enemy = lambda e, **kw: dict({"edid": e, "name": names.get(e) or {"PestControlBot": "Forever Farmworker", "Miniboss_FiltrationEfficiency": "Filtration Efficiency Unit",
                                                                        }.get(e.replace("HIDE_WL_", "").replace("_Walker", ""), e)}, **types.get(e, {}), **kw)
     for r in rows("FLST_Export_*_Entries.tsv"):
@@ -858,6 +874,7 @@ def main():
 
     # Locations.
     locs, have = [], set()
+    on_server = hideout_files()
     lp = os.path.join(DATA, f"locations_{CHANNEL}.tsv")
     if os.path.exists(lp):
         with open(lp, encoding="utf-8") as fh:
@@ -867,7 +884,7 @@ def main():
                 locs.append({"name": r["name"], "region": r["region"], "nearMarker": r["marker"],
                              "coords": [round(float(r["X"]), 1), round(float(r["Y"]), 1)],
                              # drawn by render_hideout_maps.py, uploaded under these names
-                             "map": IMAGE_BASE + re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-") + "-map.jpg"})
+                             "map": on_server.get(re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-") + "-map.jpg", "")})
                 have.add(r["name"].lower())
     in_files = []
     active = set()          # Hideouts the quest can pick right now
@@ -890,6 +907,27 @@ def main():
 
     intro = next((g for g in gm if g["EDID"] == "HIDE_QuestReward_Intro_CantonBreadcrumb_GMRW"), None)
     intro_q = next((q.get("FULL - Name") for q in rows("QUEST_Export_*.tsv") if q.get("EDID") == "HIDE_Intro_CantonBreadcrumb"), "")
+    steps = [{"kind": q["RowKind"].lower(), "index": int(q.get("Index") or 0), "text": q.get("Text") or ""}
+             for q in rows("QUST2_Export_*_RewardQuests.tsv")
+             if q.get("QuestEDID") == "HIDE_Intro_CantonBreadcrumb" and q.get("RowKind") in ("Log", "Objective")]
+    msg = {m.get("MESG_EDID"): m.get("DESC") or "" for m in rows("MESGTXT_Export_*.tsv")}
+    # Marshal Canton's dialogue choices, one list per turn. A choice that starts the same
+    # scene again only brings the choices back; one that starts nothing ends the talk.
+    lines = [x for x in rows("NPCDLG_Export_*_Lines.tsv") if x.get("QuestEDID") == "HIDE_Intro_CantonBreadcrumb"]
+    talk, turns = [], {}
+    for x in rows("NPCDLG_Export_*_Scenes.tsv"):
+        if x.get("QuestEDID") == "HIDE_Intro_CantonBreadcrumb" and x.get("TopicRole") == "ESCS":
+            ln = next((l for l in lines if l.get("TopicFormID") == x.get("TopicFormID") and l.get("PlayerPrompt")), None)
+            if ln:
+                to = ln.get("StartsScenes") or ""
+                turns.setdefault(x["SceneEDID"], []).append({"text": ln["PlayerPrompt"].strip(),
+                    "does": "end" if not to else "next"})
+    for name, ch in turns.items():
+        ends = any(c["does"] == "end" for c in ch)
+        talk.append([dict(c, does="back" if ends and c["does"] == "next" else c["does"]) for c in ch])
+    strange = strange_encounters.for_creature("drifter", CHANNEL)
+    if strange:
+        drifter["strange"] = strange
     # Bonus objectives, as the quest shows them ("(Bonus) Kill both Lieutenants").
     # Read every build so the guide follows the files (PTS Dec 2026 changed them).
     def _alias_words(m):
@@ -922,7 +960,9 @@ def main():
                   "sources": lead_sources, "recipes": recipes, "shop": lead_shop, "firstQuest": lead_first,
                   "drifterIntel": misc.get("HIDE_DrifterIntel") or E.name("00948FB6", "HIDE_DrifterIntel")},
         "introQuest": {"name": intro_q, "caps": glob_val(globs, intro.get("NAM8_CapsGlobal")) if intro else None,
-                       "xp": xp_curve(intro.get("XPCT_XPCurveTable")) if intro else None},
+                       "xp": xp_curve(intro.get("XPCT_XPCurveTable")) if intro else None,
+                       "steps": steps, "talk": talk, "minLevel": glob_val(globs, "GLOB:HIDELeadMinLevel"),
+                       "codedMessage": msg.get("HIDELeadIntroMessage", ""), "tooLow": msg.get("HIDELeadMinLevelMessage", "")},
         "locations": locs, "locationsWithoutMarker": unmapped,
         "fullMap": IMAGE_BASE + "hideout_locations.jpg",
     }

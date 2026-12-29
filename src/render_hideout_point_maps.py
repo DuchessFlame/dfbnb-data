@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--data", default=None)
     ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--only", default="", help="slugs to draw, comma separated (the TSV always has them all)")
     a = ap.parse_args()
     ch = "live" if a.live else "pts"
     cp = os.path.join(REPO, "data", "hideouts", f"caches_{ch}.tsv")
@@ -112,6 +113,8 @@ def main():
     order = {"decon": 1}          # red buttons / the bell first, lowest first, west to east
     for c, h in sorted(cells.items(), key=lambda kv: kv[1]["name"]):
         m, sl = hm.CellMap(c), h["slug"]
+        if a.only and sl not in a.only.split(","):          # listed in the TSV, not redrawn
+            m.full = m.close = lambda *_a, **_k: None
         big, tiles = hm.folders(a.out, h["name"])
         btn = sorted((q for q in pts[c] if q["kind"] in ("sentry", "trap", "bell", "decon")),
                      key=lambda q: (order.get(q["kind"], 0), round(q["p"][2] / 200), q["p"][0]))
@@ -122,35 +125,37 @@ def main():
             for i, q in enumerate(lst, 1):
                 q["n"] = i
         # buttons: one full map (+ the doors and the trap they control), one close-up each
-        marks = [{"p": q["p"], "label": str(q["n"]), "colour": hm.AMBER} for q in btn]
+        marks = [m.mark(q["p"], hm.AMBER, text=str(q["n"])) for q in btn]
         legend = []
         for k in dict.fromkeys(q["kind"] for q in btn):
             ns = [str(q["n"]) for q in btn if q["kind"] == k]
             legend.append((f"{', '.join(ns)} = {LABEL[k]}{'s' if len(ns) > 1 else ''}", None))
         extra_l = []
         for q in doors:
-            marks.append({"p": q["p"], "label": "", "colour": hm.RED, "shape": "square"})
+            marks.append(m.mark(q["p"], hm.RED, "square"))
         if doors:
             extra_l.append((LABEL["door"] + ("s" if len(doors) > 1 else ""), None, hm.RED, "square"))
         for p in extra[c]["arc"].values():
-            marks.append({"p": p, "label": "", "colour": hm.CYAN, "shape": "diamond"})
+            marks.append(m.mark(p, hm.CYAN, "diamond"))
             extra_l.append(("Electric trap", None, hm.CYAN, "diamond"))
         if btn:
             m.full(f"{h['name']} - Buttons", legend + extra_l, marks, os.path.join(big, f"{sl}-button-locations-map.jpg"))
         for q in btn:
             q["map"] = f"{sl}-button-{q['n']}-map.jpg"
             m.close(f"{h['name']} - Button {q['n']}", [(LABEL[q["kind"]], None)], q["p"], marks, os.path.join(tiles, q["map"]))
-        boss = [{"p": q["p"], "label": "", "colour": hm.RED, "shape": "diamond"} for q in spots if q["kind"] == "boss"]
+        boss = [m.mark(q["p"], hm.RED, "diamond") for q in spots if q["kind"] == "boss"]
         for q in wild:
-            wm = [{"p": q["p"], "label": "", "colour": hm.AMBER}] + boss
-            wl = [(LABEL["wildcard"], None), ("Boss spots", None, hm.RED, "diamond")]
+            wm = [m.mark(q["p"], hm.AMBER)] + boss
+            wl = [(LABEL["wildcard"], None), (f"Boss (spawns at 1 of these {len(boss)})", None, hm.RED, "diamond")]
             m.full(f"{h['name']} - Wildcard Enemy", wl, wm, os.path.join(big, f"{sl}-wildcard-spawn-map.jpg"))
             q["map"] = f"{sl}-wildcard-close-up-map.jpg"
-            m.close(f"{h['name']} - Wildcard Enemy", wl, q["p"], wm, os.path.join(tiles, q["map"]))
-        if spots:
-            col = {"boss": (hm.RED, "diamond", "Gang boss"), "miniboss": (hm.AMBER, "circle", "Miniboss"), "drifter": (hm.PURPLE, "square", "The Drifter")}
-            m.full(f"{h['name']} - Boss Spots", [(f"{col[k][2]} (one of these)", None, col[k][0], col[k][1]) for k in col if any(q["kind"] == k for q in spots)],
-                   [{"p": q["p"], "label": "", "colour": col[q["kind"]][0], "shape": col[q["kind"]][1]} for q in spots],
+            m.close(f"{h['name']} - Wildcard Enemy", [wl[0], ("Boss spot", None, hm.RED, "diamond")], q["p"], wm, os.path.join(tiles, q["map"]))
+        shown = [q for q in spots if m.inside(q["p"])]      # one Vault 63 miniboss marker sits 130 m outside the building
+        if shown:
+            col = {"boss": (hm.RED, "diamond", "Boss"), "miniboss": (hm.AMBER, "circle", "Miniboss"), "drifter": (hm.PURPLE, "square", "The Drifter")}
+            m.full(f"{h['name']} - Boss Spots", [(f"{col[k][2]} (spawns at 1 of these {n})", None, col[k][0], col[k][1])
+                    for k in col for n in [sum(q["kind"] == k for q in shown)] if n],
+                   [m.mark(q["p"], *col[q["kind"]][:2]) for q in shown],
                    os.path.join(big, f"{sl}-boss-spots-map.jpg"))
         for q in btn + doors + wild + spots:
             near = [n for n, p in h["caches"] if abs(p[2] - q["p"][2]) < 160]

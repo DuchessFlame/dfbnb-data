@@ -141,6 +141,7 @@ import os
 import struct
 import sys
 import time
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import esm_reader as R  # noqa: E402
@@ -6403,6 +6404,104 @@ def _camp_cols(esm, r, avdef):
             "; ".join(place), " | ".join(k for k in kws if k in CAMP_PLACEMENT_KW), " | ".join(slots)]
 
 
+_APPALACHIA = 0x0025DA15   # the Appalachia worldspace
+
+
+def exp_strange(esm):
+    """Strange-encounter spots (29 Dec 2026): the placed points that can be the Mothman, the
+    Flatwoods Monster or The Drifter, with the lists behind them and where a player lands at
+    each fast travel point. Read by src/strange_encounters.py.
+      LIST  one entry of a list: Parent = the list, EDID = what the entry gives, Value = its
+            chance of nothing, Conditions = Function|parameter|comparison|value|value now
+      SPOT  a placed point: Parent = the NPC placed there, X Y Z
+      LAND  a map marker: EDID = its name in the game file, X Y Z, X2 Y2 = where you land"""
+    from xedit_functions import FUNCTIONS as _F
+    bases = {r.fid: r.edid for r in esm.records["NPC_"]
+             if r.edid in ("LvlStrangeEncounterPOI", "LvlCultistMothmanEncounterPOI")}
+    lists = {r.fid: r for r in esm.records["LVLN"]}
+    npcs = {r.fid: r for r in esm.records["NPC_"]}
+    globs = {r.fid: r for r in esm.records["GLOB"]}
+    u32 = lambda b, o=0: struct.unpack_from("<I", b, o)[0]
+    f32 = lambda b, o=0: struct.unpack_from("<f", b, o)[0]
+    num = lambda v: ("%.6f" % v).rstrip("0").rstrip(".")
+    gval = lambda f: num(f32(globs[f].first("FLTV"))) if f in globs else ""
+    out = ["Kind\tFormID\tEDID\tParent\tX\tY\tZ\tX2\tY2\tValue\tConditions"]
+
+    def cond(v):
+        fn, p1 = struct.unpack_from("<H", v, 8)[0], u32(v, 12)
+        name = _F.get(fn, ("Function%d" % fn,))[0]
+        if v[0] & 4:   # compared with a global, not a number
+            val, now = esm.edid_of(u32(v, 4)) or "", gval(u32(v, 4))
+        else:
+            val, now = num(f32(v, 4)), gval(p1)
+        return "|".join([name, (esm.edid_of(p1) or "") if p1 else "", ["=", "<>", ">", ">=", "<", "<="][v[0] >> 5], val, now])
+
+    todo, seen = [], set()
+    for f in sorted(bases):
+        t = npcs[f].first("TPLT")
+        if t:
+            out.append("\t".join(["LIST", "%08X" % u32(t), cc(esm.edid_of(u32(t)) or ""), bases[f], "", "", "", "", "", "0", ""]))
+            todo.append(u32(t))
+    while todo:
+        f = todo.pop(0)
+        if f in seen or f not in lists:
+            continue
+        seen.add(f)
+        entries = []
+        for k, v in lists[f].subs:
+            if k == "LVLO":
+                entries.append([u32(v), 0.0, []])
+            elif entries and k == "LVOV":
+                entries[-1][1] = f32(v)
+            elif entries and k == "CTDA":
+                entries[-1][2].append(cond(v))
+        gated = any(e[1] or e[2] for e in entries)
+        for ref, none, conds in entries:
+            out.append("\t".join(["LIST", "%08X" % ref, cc(esm.edid_of(ref) or ""), lists[f].edid, "", "", "", "", "", num(none), " & ".join(conds)]))
+            if not gated:          # past the first chance / condition it is only which variant
+                todo.append(ref)
+
+    esm.world_record(0)            # maps every placed record once
+    pats = {b"NAME\x04\x00" + struct.pack("<I", f): f for f in bases}
+    marker = b"NAME\x04\x00\x10\x00\x00\x00"
+    spots, marks = [], []
+    with open(esm.esm_path, "rb") as fh:
+        for off, sig, fid, wrld in sorted((o, s, f, w) for f, (s, o, c, w) in esm._world.items() if s in ("ACHR", "REFR") and w):
+            fh.seek(off)
+            hdr = fh.read(24)
+            data = fh.read(u32(hdr, 4))
+            if u32(hdr, 8) & 0x40000:
+                data = zlib.decompress(data[4:])
+            if sig == "ACHR":
+                spots += [(fid, pats[p]) for p in pats if p in data]
+            elif marker in data:
+                marks.append(fid)
+    esm.prefetch_world([f for f, _ in spots] + marks)
+    for fid, base in sorted(spots):
+        _s, r, _c, w = esm.world_record(fid)
+        if w != _APPALACHIA:         # Appalachia
+            continue
+        x, y, z = struct.unpack_from("<3f", r.first("DATA"))
+        out.append("\t".join(["SPOT", "%08X" % fid, "", bases[base], num(x), num(y), num(z), "", "", "", ""]))
+    travel = {}
+    for fid in marks:
+        r = esm.world_record(fid)[1]
+        if esm.world_record(fid)[3] != _APPALACHIA:
+            continue
+        link = next((u32(v, 4) for v in r.all("XLKR") if len(v) >= 8 and not u32(v)), None)
+        name = esm.lstring(r.first("FULL")) if r.first("FULL") else ""
+        if link and name:
+            travel[fid] = (r, link, name)
+    esm.prefetch_world([t[1] for t in travel.values()])
+    for fid, (r, link, name) in sorted(travel.items()):
+        land = esm.world_record(link)
+        if not land or land[3] != _APPALACHIA:
+            continue
+        a, b = struct.unpack_from("<3f", r.first("DATA")), struct.unpack_from("<2f", land[1].first("DATA"))
+        out.append("\t".join(["LAND", "%08X" % fid, cc(name), ""] + [num(v) for v in a] + [num(v) for v in b] + ["", ""]))
+    return out
+
+
 def exp_statnames(esm):
     """Names of the world objects build-menu recipes place (walls, clutter, signs,
     doors, lights...). The CAMP build menu's workshop_LL_* lists point at these;
@@ -6490,6 +6589,7 @@ EXPORTS = {
     "CMPO": (["CMPO"], "CMPO_Export", exp_cmpo),
     "STATNAMES": (STATNAMES_SIGS + ["AVIF"], "STATNAMES_Export", exp_statnames),
     "SNAPS": (["STMP", "STND"], "SNAPS_Export", exp_snaps),
+    "STRANGE": (["LVLN", "NPC_", "GLOB"], "STRANGE_Export", exp_strange),
     "RESO": (["RESO"], "RESO_Export", exp_reso),
     "BPTD": (["BPTD"], "BPTD_Export", exp_bptd),
     "ECAT": (["ECAT"], "ECAT_Export", exp_ecat),
