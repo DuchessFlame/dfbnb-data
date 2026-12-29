@@ -391,6 +391,13 @@ def uploaded():
         return {ln.split("\t", 1)[0].strip() for ln in fh if not ln.startswith("#")}
 
 
+def hideout_files():
+    """{file name: url} for everything under hideouts/ on the server. Found by file name,
+    because the folder there isn't always the slug (Vault 63's is vault-63/)."""
+    base = IMAGE_BASE.replace("/wp-content/uploads/", "", 1)
+    return {p.rsplit("/", 1)[-1]: "/wp-content/uploads/" + p for p in uploaded() if p.startswith(base)}
+
+
 def loose_mods(pl):
     """The completion lists give the mod itself, not its plan: don't call them plans."""
     if pl["label"].startswith("Weapon Mod Plans") and not any(i["name"].startswith("Plan:") for i in pl["items"]):
@@ -666,11 +673,13 @@ def places(active, locs, types, names):
     """One block per Hideout for its own pages: caches, buttons, wildcard spawn, boss
     spots, minibosses, wildlife, lore and maps. active = the quest can pick it now
     (HIDELocationFormlist). Maps and photos link only once they are on the server."""
-    up = uploaded()
-
-    def pic(slug, fn):
-        url = f"{IMAGE_BASE}{slug}/{fn}"
-        return url if fn and url.replace("/wp-content/uploads/", "", 1) in up else ""
+    up = hideout_files()
+    pic = lambda slug, fn: up.get(fn, "") if fn else ""
+    # Duchess's own directions, one row per step, with the photo that goes under it.
+    # Add as many steps as a cache needs. No photo name = no photo slot on that step.
+    steps = {}
+    for r in data_tsv("cache_directions"):
+        steps.setdefault((r["slug"], int(r["cache"])), []).append((int(r["step"]), r["text"], r["photo"]))
     lore = {}
     lp = os.path.join(DATA, f"lore_{CHANNEL}.json")
     if os.path.exists(lp):
@@ -685,7 +694,9 @@ def places(active, locs, types, names):
         n = int(r["n"])
         h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]),
                             "map": pic(s, f"{s}-cache-{n}-map.jpg"), "photo": pic(s, f"{s}-cache-{n}-location.avif"),
-                            "closeup": pic(s, f"{s}-cache-{n}-close-up.avif")})
+                            "closeup": pic(s, f"{s}-cache-{n}-close-up.avif"),
+                            "steps": [dict({"text": t}, **({"photo": pic(s, p), "hasPhoto": True} if p else {}))
+                                      for _, t, p in sorted(steps.get((s, n), []))]})
     for r in data_tsv("points"):
         h = out[r["slug"]]
         if r["kind"] in ("boss", "miniboss"):
@@ -859,6 +870,7 @@ def main():
 
     # Locations.
     locs, have = [], set()
+    on_server = hideout_files()
     lp = os.path.join(DATA, f"locations_{CHANNEL}.tsv")
     if os.path.exists(lp):
         with open(lp, encoding="utf-8") as fh:
@@ -868,7 +880,7 @@ def main():
                 locs.append({"name": r["name"], "region": r["region"], "nearMarker": r["marker"],
                              "coords": [round(float(r["X"]), 1), round(float(r["Y"]), 1)],
                              # drawn by render_hideout_maps.py, uploaded under these names
-                             "map": IMAGE_BASE + re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-") + "-map.jpg"})
+                             "map": on_server.get(re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-") + "-map.jpg", "")})
                 have.add(r["name"].lower())
     in_files = []
     active = set()          # Hideouts the quest can pick right now
