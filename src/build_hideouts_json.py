@@ -683,12 +683,24 @@ def places(active, locs, types, names):
             steps.setdefault((r["slug"], int(r[kind])), []).append((int(r["step"]), r["text"], r["photo"]))
         return lambda slug, n: [dict({"text": t}, **({"photo": pic(slug, p), "hasPhoto": True} if p else {}))
                                 for _, t, p in sorted(steps.get((slug, n), []))]
-    cache_steps, button_steps = directions("cache"), directions("button")
+    cache_steps, button_steps, lore_steps = directions("cache"), directions("button"), directions("lore")
     lore = {}
     lp = os.path.join(DATA, f"lore_{CHANNEL}.json")
     if os.path.exists(lp):
         with open(lp, encoding="utf-8") as fh:
             lore = json.load(fh)
+    # Lore checklist (29 Dec 2026): lore_order = the number each item has on the map and the
+    # page (Duchess's route, a floor at a time) and its place in the story; lore_places = its
+    # floor, written by render_hideout_lore_map.py. Not in lore_order = listed last.
+    order = {r["ref"]: r for r in data_tsv("lore_order")}
+    floors = {r["ref"]: r for r in data_tsv("lore_places")}
+    for s, items in lore.items():
+        items.sort(key=lambda i: int((order.get(i["ref"]) or {"lore": 999})["lore"]))
+        for n, i in enumerate(items, 1):
+            o, f = order.get(i["ref"]) or {}, floors.get(i["ref"]) or {}
+            i.update({"n": n, "story": int(o["story"]) if o.get("story") else None, "written": o.get("written", ""),
+                      "floor": int(f["floor"]) if f.get("floor") else None, "map": pic(s, f"{s}-lore-{n}-map.jpg"),
+                      "photo": pic(s, f"{s}-lore-{n}-location.avif"), "steps": lore_steps(s, n)})
     words = lambda t: {w for w in re.findall(r"[a-z]+", t.lower()) if len(w) >= 5}
     out = {}
     for r in data_tsv("caches"):
@@ -728,7 +740,7 @@ def places(active, locs, types, names):
             e["hidden"] = True                 # only woken by a button / the bell
         if all(x["name"] != e["name"] for x in dest):
             dest.append(e)
-    KIND = (("cache-locations", "Hideout Caches"), ("button-locations", "Buttons"), ("wildcard-spawn", "Wildcard enemy spawn"), ("boss-spots", "Boss spots"))
+    KIND = (("cache-locations", "Hideout Caches"), ("button-locations", "Buttons"), ("wildcard-spawn", "Wildcard enemy spawn"), ("boss-spots", "Boss spots"), ("lore-locations", "Notes, holotapes and terminals"))
     for h in out.values():
         h["fullMaps"] = {k: {"name": h["name"], "desc": d, "file": f"{h['slug']}-{k}-map.jpg", "url": pic(h["slug"], f"{h['slug']}-{k}-map.jpg")} for k, d in KIND}
         loc = next((x for x in locs if x["name"].lower() == h["name"].lower()), None)
