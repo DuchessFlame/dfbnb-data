@@ -52,7 +52,16 @@ PAGES = {   # slug -> (PC photo folder under .Quests\<classification>, region fo
     # 29 Nov 2026: location-layout page (build_collectable_spawns_json.py builds its data). One
     # close-up only (Duchess): titled Skyline Valley, it also takes in the 2 Vault 96 stashes (Savage Divide).
     "ranger-stash-locations": (os.path.join("Unmarked Quests", "Ranger Stash Locations"), "Skyline Valley", "Ranger Stash Locations"),
+    "how-to-unlock-the-motherlode": (os.path.join("Unmarked Quests", "Motherlode"), "The Deep", "The Motherlode"),
 }
+# Several close-ups instead of one: slug -> [(file suffix, map title, spot numbers)] (29 Dec 2026).
+CLOSEUPS = {"how-to-unlock-the-motherlode": [
+    ("the-deep", "The Motherlode - ways into The Deep", {"1", "2"}),
+    ("the-mire", "The Motherlode - The Mire", {"3"}),
+    ("savage-divide", "The Motherlode - Savage Divide", {"4", "5", "6"})]}
+# Interior map from data/secrets/<slug>/interior_points.tsv: slug -> (cell EDID, title, legend words).
+INTERIORS = {"how-to-unlock-the-motherlode": ("UCB01", "Inside The Deep",
+    {"place": "Where the manhole brings you in", "key": "Communist Commander with the key (top floor)", "prize": "The Motherlode (basement)"})}
 # Close-up only shows these types (the domes' chains cross the whole map; the close-up is the dome).
 CLOSEUP_ONLY = {s: {"prize"} for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")}
 TYPES = {   # type -> (legend label, colour, shape)
@@ -75,13 +84,14 @@ LEGEND = {  # per-page legend wording
     "watoga-population-signs": {"prize": "Population signs"},
     "survivor-stories-holotapes": {"note": "Survivor Stories holotapes"},
     "ranger-stash-locations": {"prize": "Ranger Stash"},
+    "how-to-unlock-the-motherlode": {"key": "Ways into The Deep", "prize": "Where she drops you off"},
     **{s: {"key": "Key and code steps", "place": "Places to go", "prize": "The dome"}
        for s in ("tnt-dome-2-key", "tnt-dome-3-key", "tnt-dome-7-key", "tnt-dome-8-key")},
 }
 
 
-def load(slug):
-    with open(os.path.join(REPO, "data", "secrets", slug, "map_points.tsv"), encoding="utf-8") as fh:
+def load(slug, name="map_points.tsv"):
+    with open(os.path.join(REPO, "data", "secrets", slug, name), encoding="utf-8") as fh:
         rd = csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t")
         return [{"n": r["n"], "type": r["type"], "label": r["label"],
                  "x": float(r["x"]), "y": float(r["y"])} for r in rd]
@@ -126,12 +136,41 @@ def close_up(bg, rows, title, slug=""):
     return map_watermark.apply(crop, corner="bottom-left")
 
 
+def interior_map(slug, spaces, path):
+    """The cell picture with the interior spots marked and labelled, cropped to them."""
+    edid, title, words = INTERIORS[slug]
+    sp = next(s for s in spaces.values() if s["edid"] == edid)
+    img = Image.open(os.path.join(rsm.MAPPALACHIA, "img", "cell", edid + ".jpg")).convert("RGB")
+    if img.size != (rsm.S, rsm.S):
+        img = img.resize((rsm.S, rsm.S), Image.LANCZOS)
+    to_px = rsm.projector(sp)
+    rows = load(slug, "interior_points.tsv")
+    for r in rows:
+        r["px"], r["py"] = to_px(r["x"], r["y"])
+        r.update(count=1, refs=[], source_type="sx-" + r["type"])
+    d = ImageDraw.Draw(img)
+    for r in rows:
+        rsm.draw_dot(d, r["px"], r["py"], fill=rsm.type_colour(r["source_type"]), shape=rsm.type_shape(r["source_type"]))
+    f = rsm._font(96)
+    rsm.place_labels(d, rows, f, gap=rsm.DOT_D * 0.9)
+    for r in rows:
+        rsm.draw_outlined_text(d, r["label_xy"], str(r["n"]), f, w=5)
+    keep = dict(rsm.PAGE_TYPE_LABELS[slug])
+    for t, w in words.items():
+        rsm.PAGE_TYPE_LABELS[slug]["sx-" + t] = w
+    rsm.draw_legend(img, title, rsm.legend_rows(rows))
+    rsm.PAGE_TYPE_LABELS[slug] = keep
+    img = img.resize((rsm.INTERIOR_SIZE, rsm.INTERIOR_SIZE), Image.LANCZOS)
+    map_watermark.apply(img, badge=False).save(path, "JPEG", quality=rsm.INTERIOR_QUALITY, optimize=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slugs", nargs="+", choices=sorted(PAGES))
     a = ap.parse_args()
     conn = rsm._db()
-    to_px = rsm.projector(rsm.load_spaces(conn)[rsm.APPALACHIA_SPACE])
+    spaces = rsm.load_spaces(conn)
+    to_px = rsm.projector(spaces[rsm.APPALACHIA_SPACE])
     plain_bg = map_style.BACKGROUND
     if not brain._MARKS:
         for mx, my, lbl, im in esw.channel_marker_icons("live", size=brain.TILE_ICON_PX * 2):
@@ -155,6 +194,16 @@ def main():
             r.update(count=1, refs=[], source_type="sx-" + r["type"])
         rsm.render_exterior(bg_path, [dict(r) for r in rows], title,
                             os.path.join(d_full, f"{slug}-map.jpg"), os.path.join(d_num, f"{slug}-map_numbered.jpg"))
+        if slug in INTERIORS:
+            d_page = os.path.join(out, "04 Page Maps")
+            os.makedirs(d_page, exist_ok=True)
+            interior_map(slug, spaces, os.path.join(d_page, f"{slug}-interior-map.jpg"))
+        if slug in CLOSEUPS:
+            for suffix, ttl, nums in CLOSEUPS[slug]:
+                close_up(bg, [r for r in rows if r["n"] in nums], ttl, slug).save(
+                    os.path.join(d_reg, f"{slug}-{suffix}-map.jpg"), "JPEG", quality=88, optimize=True)
+            print(slug, len(rows), "spots ->", out)
+            continue
         reg = region.lower().replace(" ", "-")
         only = CLOSEUP_ONLY.get(slug)
         close_up(bg, [r for r in rows if not only or r["type"] in only], f"{title} - {region}", slug).save(os.path.join(d_reg, f"{slug}-{reg}-map.jpg"), "JPEG", quality=88, optimize=True)
