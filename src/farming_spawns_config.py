@@ -2039,6 +2039,8 @@ CANNED_COFFEE = {
     "name": "Canned Coffee",
     "page_title": "Canned Coffee Spawn Locations",
     "blurb": "Every known world spawn for Canned Coffee, grouped by region. Directions and photos are added by hand.",
+    # Only these count as fixed spawns, so photos and "#1 to #2" labels ignore containers.
+    "fixed_sources": ["direct", "static"],
     "items": [
         {
             "formid": "0037E0C4",
