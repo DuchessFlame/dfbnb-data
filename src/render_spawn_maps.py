@@ -370,6 +370,8 @@ def draw_dot(d, px, py, fill=DOT_FILL, shape="circle"):
         pts = [(px, py - r), (px + r * 0.8, py), (px, py + r), (px - r * 0.8, py)]
         d.polygon(pts, fill=fill, outline=DOT_OUTLINE)
         d.line(pts + [pts[0]], fill=DOT_OUTLINE, width=DOT_OUTLINE_W, joint="curve")
+    elif shape == "cross":                  # church cross (Vault 63 Hideout, 29 Dec 2026)
+        map_style.church_cross(d, px, py, r * 1.55, fill, DOT_OUTLINE, DOT_OUTLINE_W)
     elif shape == "star":
         r *= 1.5
         pts = []

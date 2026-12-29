@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--data", default=None)
     ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--only", default="", help="slugs to draw, comma separated (the TSV always has them all)")
     a = ap.parse_args()
     esm = R.Esm(a.data or DATA["live" if a.live else "pts"], BASE_SIGS)
     cache_base = next((f for f in esm.index if esm.edid_of(f) == CACHE_EDID), None)
@@ -82,12 +83,19 @@ def main():
                     fl["c"].append((i, p)); break
             else:
                 floors.append({"z": p[2], "c": [(i, p)]})
+        top = hm.LAYOUT.get(c, {}).get("floors") or max((hm.floor_no(c, p[2]) or 0) for p in cs)
         for fi, fl in enumerate(floors, 1):
             for i, q in fl["c"]:
+                n = hm.floor_no(c, q[2])            # real floors where they are known
+                if n is not None:
+                    listing.append([name, slug(name), i, n, top, q[3], "%08X" % c] + ["%.1f" % v for v in q[:3]])
+                    continue
                 listing.append([name, slug(name), i, fi, len(floors), q[3], "%08X" % c] + ["%.1f" % v for v in q[:3]])
+        if a.only and slug(name) not in a.only.split(","):
+            continue
         m, sl = hm.CellMap(c), slug(name)
         big, tiles = hm.folders(a.out, name)
-        marks = [{"p": p, "label": str(i), "colour": hm.AMBER} for i, p in enumerate(cs, 1)]
+        marks = [m.mark(p[:3], hm.AMBER, text=str(i)) for i, p in enumerate(cs, 1)]
         m.full(f"{name} - Hideout Caches", [("Hideout Cache", len(cs))], marks, os.path.join(big, f"{sl}-cache-locations-map.jpg"))
         for i, p in enumerate(cs, 1):
             m.close(f"{name} - Cache {i}", [("Hideout Cache", None)], p, marks, os.path.join(tiles, f"{sl}-cache-{i}-map.jpg"))
