@@ -571,6 +571,7 @@ def rewards_checklist(E, names):
     drifter = [i for i in group(droot, [x for x in dsrc if x[2]]) if not i["id"].endswith("Grenade_Crackler")]
     return {"challenges": chal,
             "pack": pack_rows,
+            "wildcardLoot": wildcard_loot(E),
             "titles": wildcards(E, enemy_types()),
             "drifter": drifter}
 
@@ -615,6 +616,68 @@ def wildcards(E, types):
     return sorted(out, key=lambda i: (i["gang"].replace("The ", ""), i["rare"], i["name"]))
 
 
+def wildcard_loot(E):
+    """What every wildcard drops besides its title (30 Dec 2026), from their death lists
+    (HIDE_LLD_Wildcard_*). Entries on all of them = shared; one enemy's own = extras (COB-E's
+    corn). The legendary list is first-match, so each difficulty has one star count; ammo rows
+    that check HideoutTeamBonus_AV are the Hideout public team bonus; HasPerk = card equipped."""
+    ed = {v: k for k, v in E.d.lvli.edid_by_formid.items()}
+    lists = {}
+    for r in rows("NPC_Export_*.tsv", exclude=("PRPS", "Refs")):
+        inam = (r.get("INAM_EDID") or "").strip()
+        if re.match(r"^HIDE_\w+?Wildcard_(Common|Rare)$", r.get("EDID") or "") and inam in ed:
+            lists[(r.get("FULL") or "").strip()] = E.d.lvli.entries_by_list.get(ed[inam], [])
+    if not lists:
+        return None
+    conds = lambda x: [x.get(f"Cond{i}") or "" for i in range(1, 11) if x.get(f"Cond{i}")]
+    key = lambda x: (x.get("LVLO_Reference"), x.get("LVOV_ChanceNoneValue"), x.get("LVIV_Quantity"), "|".join(conds(x)))
+    seen = Counter(k for v in lists.values() for k in {key(x) for x in v})
+    out = {"legendary": [], "ammo": None, "teamAmmo": [], "items": [], "extras": []}
+    for enemy, entries in lists.items():
+        for x in entries:
+            fid, edid, sig = ref_parts(x.get("LVLO_Reference"))
+            if seen[key(x)] < len(lists) and sig != "BOOK":
+                out["extras"].append({"enemy": enemy, "name": E.name(fid, edid), "qty": int(float(x.get("LVIV_Quantity") or 1)),
+                                      "rate": 100 - float(x.get("LVOV_ChanceNoneValue") or 0)})
+    for x in next(iter(lists.values())):
+        if seen[key(x)] < len(lists):
+            continue
+        fid, edid, _ = ref_parts(x.get("LVLO_Reference"))
+        rate, cs, kids = 100 - float(x.get("LVOV_ChanceNoneValue") or 0), conds(x), E.d.lvli.entries_by_list.get(fid.upper(), [])
+        bonus = next((re.search(r"([\d.]+)\s*$", c) for c in cs if "HideoutTeamBonus_AV" in c), None)
+        if "LegendaryItems" in edid:
+            for i, diff in enumerate(DIFF_ORDER):
+                for k in kids:
+                    m = re.search(r"HIDE_SelectedDifficulty.*\)\s+(\d+)\s+([\d.]+)", " ".join(conds(k)))
+                    if not m or (i >= float(m.group(2)) if m.group(1).startswith("11") else i == float(m.group(2))):
+                        out["legendary"].append({"difficulty": diff, "stars": int(re.search(r"Rank(\d)", k["LVLO_Reference"]).group(1))})
+                        break
+        elif bonus:
+            out["teamAmmo"].append({"bonus": float(bonus.group(1)), "rate": rate})
+        elif "AmmoType" in edid:
+            # One list per ammo type, picked by the weapon you hold. _LowChance = not every time.
+            refs = [ref_parts(k.get("LVLO_Reference"))[1] for k in kids]
+            back = [ref_parts(k.get("LVLO_Reference"))[1] for r in kids if "Fallback" in str(r.get("LVLO_Reference"))
+                    for k in E.d.lvli.entries_by_list.get(ref_parts(r["LVLO_Reference"])[0].upper(), [])]
+            out["ammo"] = {"lowChance": [re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1)) for m in (re.match(r"^LLS_Contextual_Ammo_([A-Za-z]+)_LowChance$", e) for e in refs) if m],
+                           "meleeStimpak": any("Melee_StimpakDiluted" in e for e in back)
+                                           and next((float(g["FLTV"]) for g in rows("GLOB_Export_*.tsv") if g.get("EDID") == "ContextualAmmo_AllowStimpakDilutedMeleeFallback"), 0) == 1}
+        else:
+            leaf = {}
+            for k in kids:
+                f, e, s = ref_parts(k.get("LVLO_Reference"))
+                if s != "LVLI":
+                    leaf[f.upper()] = E.name(f, e)
+            if leaf:                                    # some lists can come up empty
+                rate *= min(1, sum(E.R.appearance_prob(fid.upper(), f) for f in leaf))
+            qty = int(float(x.get("LVIV_Quantity") or 1))
+            if qty > 1 and E.d.lvli.flags_for(fid.upper())["for_each"]:      # rolled once per item in the count
+                rate = (1 - (1 - rate / 100) ** qty) * 100
+            out["items"].append({"name": " or ".join(sorted(set(leaf.values()), key=len)) if leaf else re.sub(r"^.*LLS?_", "", edid),
+                                 "rate": round(rate, 4), "perks": [p for c in cs for p in re.findall(r'HasPerk\(.*?"([^"]+)"', c)]})
+    return out
+
+
 def run_rules(globs, sett, hideouts):
     """Chances and timers the Hideout quest rolls (GLOB export + settings tsv)."""
     g = globs.get
@@ -657,8 +720,17 @@ def npc_names():
     return out
 
 
+def enemy_photo(up, name):
+    """An enemy's picture on the server, found by its name: any file under hideouts/ that ends
+    -<name>.avif (hideout-super-mutant-lieutenant.avif, vault-63-miniboss-cranial-expert.avif)."""
+    end = "-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".avif"
+    hits = [u for f, u in sorted(up.items()) if f.endswith(end)]
+    return next((u for u in hits if "/enemies/" in u), hits[0] if hits else "")   # the cut-outs in enemies/ win
+
+
 def gang_types(types, names):
     """Per gang: every kind of enemy in it and the legendary effects that work."""
+    up = hideout_files()
     role = r"(Boss|Lieutenant|CloseRange|MediumRange|LongRange|Support|Interference|Popcorn|Wildcard_Common|Wildcard_Rare)"
     out = []
     for tok, label in GANGS.items():
@@ -670,7 +742,10 @@ def gang_types(types, names):
                 seen[k]["kinds"].add(t["kind"]); seen[k]["enemies"].append(names.get(e) or "")
         for v in seen.values():
             v["kinds"] = sorted(x for x in v["kinds"] if x); v["enemies"] = sorted({x for x in v["enemies"] if x}); v["count"] = len(v["enemies"])
-        out.append({"gang": label, "groups": sorted(seen.values(), key=lambda v: -v["count"])})
+        # The gang's own people, for the "By Gang" section on each Hideout guide (30 Dec 2026)
+        who = lambda role: next(({"name": names[e], "photo": enemy_photo(up, names[e])} for e in [f"HIDE_{tok}{role}"] if names.get(e)), None)
+        out.append({"gang": label, "groups": sorted(seen.values(), key=lambda v: -v["count"]), "boss": who("Boss"), "lieutenant": who("Lieutenant"),
+                    "wildcards": [dict(w, rare=r == "Rare") for r in ("Common", "Rare") for w in [who(f"Wildcard_{r}")] if w]})
     return sorted(out, key=lambda g: g["gang"].replace("The ", ""))
 
 
@@ -715,7 +790,7 @@ def places(active, locs, types, names):
     for r in data_tsv("caches"):
         s = r["slug"]
         h = out.setdefault(s, {"name": r["hideout"], "slug": s, "active": r["hideout"].lower() in active, "caches": [], "points": [],
-                               "bossSpots": 0, "minibossSpots": 0, "minibosses": [], "wildlife": [], "lore": lore.get(s, [])})
+                               "bossSpots": 0, "minibossSpots": 0, "minibosses": [], "wildlife": [], "spots": [], "lore": lore.get(s, [])})
         n = int(r["n"])
         h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]), "floorName": named.get((s, int(r["level"])), ""),
                             "map": pic(s, f"{s}-cache-{n}-map.jpg"), "photo": pic(s, f"{s}-cache-{n}-location.avif"),
@@ -723,8 +798,10 @@ def places(active, locs, types, names):
                             "steps": cache_steps(s, n)})
     for r in data_tsv("points"):
         h = out[r["slug"]]
+        if r["kind"] in ("boss", "lieutenant", "miniboss", "wildcard") and r["on_map"] == "1":   # one Vault 63 miniboss marker is outside the building
+            h["spots"].append({"kind": r["kind"], "n": int(r["n"]), "floor": r["floor"]})
         if r["kind"] in ("boss", "miniboss"):
-            h[r["kind"] + "Spots"] += 1
+            h[r["kind"] + "Spots"] += int(r["on_map"])
         elif r["kind"] in ("trap", "sentry", "decon", "bell", "wildcard"):
             base = f"{r['slug']}-wildcard-spawn" if r["kind"] == "wildcard" else f"{r['slug']}-button-{r['n']}"
             h["points"].append({"id": r["ref"], "kind": r["kind"], "n": int(r["n"]), "target": r["target"],
@@ -740,7 +817,8 @@ def places(active, locs, types, names):
             tok = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", m.group(1))
             h = next((x for x in out.values() if words(x["name"]) & words(tok)), None)
             if h and r.get("Entry_EDID") in types:
-                h["minibosses"].append(enemy(r["Entry_EDID"]))
+                e = enemy(r["Entry_EDID"])
+                h["minibosses"].append(dict(e, photo=enemy_photo(up, e["name"])))
     for r in data_tsv("wildlife"):
         h = out.get(r["slug"])
         e = enemy(r["NPC_EDID"])
