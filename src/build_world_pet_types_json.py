@@ -1740,6 +1740,12 @@ data = {
     "species": build_species(),
 }
 
+# "Fallout 1st members only" on 1st-only Scoreboard skins (scoreboard_first.py).
+import scoreboard_first  # noqa: E402
+for _sp in data["species"]:
+    for _n in scoreboard_first.note(_sp["skins"], "pts" if PTS_MODE else "live"):
+        print(f"  [1st-only] {_n}")
+
 out_path = OUT_DIR / ("world_pet_types_pts.json" if PTS_MODE else "world_pet_types.json")
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(data, f, indent=2, ensure_ascii=False)

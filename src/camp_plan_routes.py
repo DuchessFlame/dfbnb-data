@@ -326,6 +326,17 @@ def enrich(items, dist_dir=None, page=""):
         camp_first_seen.stamp(items, dist_dir)
     except ImportError:
         pass
+    # "Fallout 1st members only" on 1st-only Scoreboard rewards
+    # (scoreboard_first.py). Printed, not returned: verify_camp_items_json.py
+    # fails on returned changes, and a corrected season_rewards.tsv flag must
+    # not block a build of some other page.
+    try:
+        import scoreboard_first
+        ch = "pts" if Path(dist_dir or _DIST).name == "pts" else "live"
+        for n in scoreboard_first.note(items, ch):
+            print(f"  [1st-only] {page}: {n}")
+    except ImportError:
+        pass
     for it in items or []:
         routes = it.get("obtainRoutes")
         if not isinstance(routes, list) or not routes:
