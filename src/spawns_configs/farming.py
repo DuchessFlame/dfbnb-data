@@ -366,7 +366,7 @@ def _apply_guide_extras(cfg, regions_out):
     except FileNotFoundError:
         return {}
     base = cfg.get("map_base") or ex.get("img") or ""
-    img = lambda f: base + f if f else ""
+    img = lambda f: f if not f or f.startswith("/") else base + f  # "/..." = a photo another page already hosts
     left = set(ex.get("spots") or {})
     for reg in regions_out:
         for loc in reg["locations"]:

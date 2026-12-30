@@ -8,7 +8,8 @@ because Mappalachia didn't have the Hideouts yet.
 
 Cache spots = every placed ref of HIDE_BonusContainer_Easy (the Challenging /
 Lethal / Marked copies sit on the same spots), found with esm_refs. Caches are
-numbered 1-4 per Hideout, lowest first, then west to east. Caches within 200 units
+numbered 1-4 per Hideout: her walking order in data/hideouts/cache_order_pts.tsv,
+or lowest first, then west to east. Caches within 200 units
 of height count as the same floor (level / levels in the TSV). Cells with an
 all-caps placeholder name are skipped. Nothing is typed per Hideout.
 
@@ -35,6 +36,12 @@ DATA = {"pts": r"D:\steamlibrary\steamapps\common\Fallout 76 Playtest\Data",
         "live": r"D:\steamlibrary\steamapps\common\Fallout76\Data"}
 DEFAULT_OUT = os.path.join(os.path.expanduser("~"), "OneDrive", "Guides and Stuff", ".Hideouts")
 CACHE_EDID = "HIDE_BonusContainer_Easy"
+# Duchess's walking order where she has set one (30 Dec 2026): slug, cache ref, number
+ORDER = {}
+_op = os.path.join(REPO, "data", "hideouts", "cache_order_pts.tsv")
+if os.path.exists(_op):
+    with open(_op, encoding="utf-8") as _fh:
+        ORDER = {r["ref"].upper(): int(r["n"]) for r in csv.DictReader(_fh, delimiter="\t")}
 BASE_SIGS = ["STAT", "SCOL", "MSTT", "FURN", "CONT", "DOOR", "ACTI", "TACT"]
 
 
@@ -75,7 +82,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     listing = []
     for c, (name, pts) in sorted(cells.items(), key=lambda kv: kv[1][0]):
-        cs = sorted(pts, key=lambda p: (p[2], p[0]))
+        cs = sorted(pts, key=lambda p: (ORDER.get(p[3], 99), p[2], p[0]))
         floors = []
         for i, p in enumerate(cs, 1):
             for fl in floors:

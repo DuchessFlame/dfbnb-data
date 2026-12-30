@@ -724,7 +724,8 @@ def enemy_photo(up, name):
     """An enemy's picture on the server, found by its name: any file under hideouts/ that ends
     -<name>.avif (hideout-super-mutant-lieutenant.avif, vault-63-miniboss-cranial-expert.avif)."""
     end = "-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".avif"
-    return next((u for f, u in sorted(up.items()) if f.endswith(end)), "")
+    hits = [u for f, u in sorted(up.items()) if f.endswith(end)]
+    return next((u for u in hits if "/enemies/" in u), hits[0] if hits else "")   # the cut-outs in enemies/ win
 
 
 def gang_types(types, names):
@@ -801,7 +802,7 @@ def places(active, locs, types, names):
             h["spots"].append({"kind": r["kind"], "n": int(r["n"]), "floor": r["floor"]})
         if r["kind"] in ("boss", "miniboss"):
             h[r["kind"] + "Spots"] += int(r["on_map"])
-        elif r["kind"] in ("trap", "sentry", "decon", "bell", "wildcard"):
+        elif r["kind"] in ("trap", "sentry", "bell", "wildcard"):
             base = f"{r['slug']}-wildcard-spawn" if r["kind"] == "wildcard" else f"{r['slug']}-button-{r['n']}"
             h["points"].append({"id": r["ref"], "kind": r["kind"], "n": int(r["n"]), "target": r["target"],
                                 "sameFloorCaches": [int(x) for x in r["same_floor_caches"].split(",") if x],
@@ -829,6 +830,8 @@ def places(active, locs, types, names):
     KIND = (("cache-locations", "Hideout Caches"), ("button-locations", "Buttons"), ("wildcard-spawn", "Wildcard enemy spawn"), ("boss-spots", "Boss spots"), ("lore-locations", "Notes, holotapes and terminals"))
     for h in out.values():
         h["fullMaps"] = {k: {"name": h["name"], "desc": d, "file": f"{h['slug']}-{k}-map.jpg", "url": pic(h["slug"], f"{h['slug']}-{k}-map.jpg")} for k, d in KIND}
+        if not any(p["kind"] != "wildcard" for p in h["points"]):
+            h["fullMaps"].pop("button-locations")          # no buttons here, so no button map or page
         loc = next((x for x in locs if x["name"].lower() == h["name"].lower()), None)
         h["where"] = {"region": loc["region"], "near": loc["nearMarker"], "map": loc["map"]} if loc else None
     return sorted(out.values(), key=lambda h: (not h["active"], h["name"].lower()))

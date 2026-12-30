@@ -2008,6 +2008,8 @@ HONEY = {
     "items": [
         {"formid": "004E7229", "edid": "Honey", "full": "Honey", "sig": "ALCH"},
     ],
+    # The Freak Show: a dead Honey Beast with nothing on it (Duchess checked in game, 30 Dec 2026).
+    "exclude_refs": ["38E524"],
     "farming_tips": {
         "spoils": False, "spoil_duration_hours": None, "base_weight": 0.25,
         "object_type": "Food", "yield_perk": None, "weight_perk": "thru_hiker",

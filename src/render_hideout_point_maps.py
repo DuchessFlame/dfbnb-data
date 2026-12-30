@@ -8,7 +8,6 @@ from its wiring in SeventySix.esm.
   trap     RedR_ButtonBox that a TrapCyclicElectricalArc listens to
   sentry   RedR_ButtonBox that HIDE03HazardSentryManagerActivator listens to
            (+ door: the sealed doors its ambush activators open)
-  decon    ToggleButton_StartsOn that a DeconArch01 listens to
   bell     Bell_Free with DefaultActivateLinkedRefOnHit -> its linked enemy
   wildcard HIDEGangRoleWildcardSpawnMarker
 Also mapped, from the links on each Hideout's trigger: the three spots the gang boss
@@ -35,7 +34,7 @@ import render_hideout_cache_maps as cm
 
 DEFAULT_OUT = os.path.join(os.path.expanduser("~"), "OneDrive", "Guides and Stuff", ".Hideouts")
 LABEL = {"trap": "Electric trap button", "sentry": "Sentry Bot button", "door": "Sentry Bot door",
-         "decon": "Decontamination button", "bell": "Bell", "wildcard": "Wildcard enemy spawn"}
+         "bell": "Bell", "wildcard": "Wildcard enemy spawn"}
 GAME_UNITS_PER_M = 70.0
 
 
@@ -88,8 +87,6 @@ def main():
             if kind == "trap":
                 arcs = [refs[w]["p"] for w in listeners[f] if refs[w]["e"].startswith("TrapCyclic")]
                 extra[x["c"]]["arc"][f] = tuple(sum(q[i] for q in arcs) / len(arcs) for i in range(3))
-        elif x["e"] == "ToggleButton_StartsOn" and any(w.startswith("DeconArch") for w in wired):
-            kind = "decon"
         elif x["e"] == "HIDE03HazardSentryAmbushActivator":
             for _k, t in linked(f):
                 if t in refs and esm.sig_of(refs[t]["b"]) == "DOOR":
@@ -114,14 +111,14 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     out = []
-    order = {"decon": 1}          # red buttons / the bell first, lowest first, west to east
+    # buttons: lowest first, west to east. Decontamination arch buttons are left out (Duchess, 30 Dec 2026)
     for c, h in sorted(cells.items(), key=lambda kv: kv[1]["name"]):
         m, sl = hm.CellMap(c), h["slug"]
         if a.only and sl not in a.only.split(","):          # listed in the TSV, not redrawn
             m.full = m.close = lambda *_a, **_k: None
         big, tiles = hm.folders(a.out, h["name"])
-        btn = sorted((q for q in pts[c] if q["kind"] in ("sentry", "trap", "bell", "decon")),
-                     key=lambda q: (order.get(q["kind"], 0), round(q["p"][2] / 200), q["p"][0]))
+        btn = sorted((q for q in pts[c] if q["kind"] in ("sentry", "trap", "bell")),
+                     key=lambda q: (round(q["p"][2] / 200), q["p"][0]))
         doors = sorted((q for q in pts[c] if q["kind"] == "door"), key=lambda q: (q["p"][2], q["p"][0]))
         wild = [q for q in pts[c] if q["kind"] == "wildcard"]
         spots = [q for q in pts[c] if q["kind"] in ("boss", "lieutenant", "miniboss", "wildcard", "drifter")]
