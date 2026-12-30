@@ -4,6 +4,7 @@ build_locations_json.py — Data Mining - Fallout 76 List of All Locations
 
 Every map marker in Appalachia, grouped by region, with the challenges and
 quests that start at or visit each one. Feeds df-bnb-locations.js.
+Also writes whats_there.json (food, apparel, workbenches ... placed there: location_contents.py).
 
     python src/build_locations_json.py           # live  -> dist/locations/all_locations.json
     python src/build_locations_json.py --pts     # PTS   -> dist/pts/locations/all_locations.json
@@ -67,6 +68,7 @@ PTS = "--pts" in sys.argv
 CHANNEL = "pts" if PTS else "live"
 DIST = os.path.join(REPO, "dist", "pts") if PTS else os.path.join(REPO, "dist")
 OUT = os.path.join(DIST, "locations", "all_locations.json")
+WHATS_THERE = os.path.join(DIST, "locations", "whats_there.json")
 
 MAPPALACHIA_DB = os.environ.get("MAPPALACHIA_DB", r"D:\Mappalachia\data\mappalachia.db")
 MARKER_CACHE = os.path.join(REPO, "data", "locations", "mappalachia_markers.json")
@@ -1180,6 +1182,7 @@ def main():
         if m.get("cut"):
             log_event(led, "cut", stamp)
         emitted.add(lid)
+        m["_lid"] = lid
         notes, added = history_for(lid, led, hist_over)
         on_live = CHANNEL == "live" or bool(led.get("live"))
         regions[region].append({
@@ -1283,6 +1286,19 @@ def main():
                      "form_id": c, "reason": chal_reason(c)}
                     for c in loc_chals if c in chals and chals[c]["ok"] and c not in linked_c),
                    key=lambda c: (c["reason"], c["type"], c["name"].lower()))
+    # "What's There" (Duchess, 30 Dec 2026): what is physically placed at each location.
+    # Its own file, so a problem with it can never take the locations list down.
+    try:
+        import location_contents
+        here, report = location_contents.build(markers, CHANNEL, VENDOR_MARKER_ALIASES)
+        here = {markers[i]["_lid"]: v for i, v in here.items() if markers[i].get("_lid") and not markers[i].get("cut")}
+        if len(here) < 400:
+            raise RuntimeError(f"only {len(here)} places have anything ({report})")
+        location_contents.write(WHATS_THERE, here, CHANNEL, report)
+        print(f"[locations] what's there: {report}")
+    except Exception as exc:
+        print(f"   WARNING What's There not rebuilt, the last good file stays ({exc!r})")
+
     total = sum(r["count"] for r in out_regions)
     ncut = sum(1 for r in out_regions for l in r["locations"] if l["cut"])
     doc = {

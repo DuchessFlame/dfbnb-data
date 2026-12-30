@@ -30,6 +30,24 @@ Hand-made, editable (tsv/):
                                       leave display blank to drop it.
   - challenge_guide_map.tsv           add / remove guide links per challenge.
 
+"Does not count" (30 Dec 2026, Duchess) - worked out from the game files, nothing typed in:
+  1. Which check the challenge uses. The game has two for a weapon keyword:
+       WornHasKeyword                     the weapon you are holding, mods included.
+       CHAL_DoesTargetWeaponHaveKeyword   the weapon that did the damage or kill. It reads
+                                          the weapon's own keywords, not ones a mod adds.
+     On the second, a mod (or a unique that only has the keyword from a mod) that adds the
+     keyword goes under "Does not count". If Bethesda changes a challenge's check, or
+     builds the keyword into the weapon, the lists move by themselves on the next build.
+     The exe keeps the code of that check encrypted, so rule 1 is read from its results:
+     every "automatic weapon" challenge, which only mods can satisfy, uses WornHasKeyword,
+     and flame mods do not move the Fire Damage challenges, which use the other one.
+  2. On a challenge named after a damage type or Explosives, the weapons and
+     mods in that group that don't meet its condition: load_damage() in
+     weapon_keyword_mods.py.
+  3. Build challenges that still check the OLD build menu tabs (WorkshopCategory*): only
+     recipes still carrying the old tab count. The menu now runs on Workshop2_* tabs.
+  4. "Complete a ... Daily Challenge" that asks for dailies cut from the game.
+
 Guides: a link is only written if the guide row in tsv/guide_index.tsv is
 visibility=public AND status=published (the same rule build_challenges_json_v3.py
 and functions.php use). The renderer also hides any URL the WordPress
@@ -461,6 +479,9 @@ def load_exports():
             COBJ_CNAM[(r.get("COBJ_FormID") or "").strip().upper()] = (
                 (r.get("CNAM_FormID") or "").strip().upper(),
                 (r.get("CNAM_EDID") or "").strip(), (r.get("CNAM_FULL") or "").strip())
+            if not cut_reason(r.get("COBJ_EDID") or "", r.get("COBJ_FormID") or "", "COBJ"):
+                for t in re.findall(r"WorkshopCategory\w+", r.get("FNAM_Keywords") or ""):
+                    OLD_TABS[t].add((r.get("COBJ_FormID") or "").strip().upper())
             # Cooking-bench recipes -> the ingredients a "Cook <dish>" challenge uses.
             if "Cooking" in (r.get("BNAM_EDID") or "") and not cut_content.is_cut(r.get("COBJ_EDID") or ""):
                 parts = []
@@ -630,10 +651,21 @@ GROUPS = OrderedDict([
     ("during", "When it counts"),
     ("where", "Where it counts"),
     ("also", "Also needs"),
+    ("not", "Does not count"),
 ])
 
 MISSED = {"on": False}             # this challenge has a condition the page could not name
 MOD_LINES = {}                    # WeaponType keyword -> {"Combat Rifle: Automatic Receiver, ..."}
+BUILT_IN_ONLY = {"CHAL_DoesTargetWeaponHaveKeyword"}   # checks that don't see a mod's keywords
+MOD_PAIRS = {}                    # WeaponType keyword -> {(mod, weapon)}
+NOT_MODS, NOT_WEAPS = set(), set()   # this challenge: (mod, weapon) / uniques its check misses
+NOT_LINES = set()                 # this challenge: dailies that are cut
+NOT_TABS = set()                  # this challenge: old build tabs it checks ...
+NEW_TAB = {"on": False}           # ... which doesn't matter when it checks the current tabs too
+DAMAGE = {}                       # "Fire" -> what deals it: weapons / mods / legendary
+_DAMAGE_NAME = re.compile(r"\b(?:(%s) Damage|(Explosive)s)\b"
+                          % "|".join(weapon_keyword_mods.DAMAGE_TYPES), re.I)
+OLD_TABS = defaultdict(set)       # old build tab keyword (WorkshopCategory*) -> live recipes still in it
 UNIQUE_WEAPS = {}                 # keyword -> {unique weapons that carry it: base weapon's + own effect}
 
 
@@ -647,6 +679,39 @@ def load_weapon_mods():
         MOD_LINES[kw] = {f"{w}: " + ", ".join(sorted(m, key=str.lower)) for w, m in by_weapon.items() if w}
     UNIQUE_WEAPS.update(uniques)
     SOURCES.update(src)
+    MOD_PAIRS.update(mods)
+    DAMAGE.update(weapon_keyword_mods.load_damage(records, pts=PTS))
+    for word, want in weapon_keyword_mods.GROUP_KEYWORDS.items():
+        if word in DAMAGE:                # named the same way as "Weapons that count"
+            DAMAGE[word]["weapons"] |= set().union(*(keyword_names(k, {"WEAP"}) for k in want))
+
+
+def not_counted(name, groups):
+    """Related weapons and mods that don't meet the challenge's condition: what its check
+    misses, plus (damage challenges) what deals that damage without the right keyword."""
+    counts = groups.get("weapon") or set()
+    other = {l for l in NOT_LINES if l.replace(" (removed from the game)", "") not in (groups.get("target") or ())}
+    if not NEW_TAB["on"]:
+        other |= NOT_TABS
+    if not counts:
+        return other
+    weaps, pairs, legendary = set(NOT_WEAPS), set(NOT_MODS), set()
+    m = _DAMAGE_NAME.search(name)
+    d = DAMAGE.get(next(g for g in m.groups() if g).capitalize()) if m else None
+    if d:
+        weaps |= d["weapons"]
+        pairs |= d["mods"]
+        legendary = d["legendary"]
+    ok_mods = {(w, x.strip()) for line in groups.get("mod") or () if ": " in line
+               for w, rest in [line.split(": ", 1)] for x in rest.split(",")}
+    out = {w for w in (NAME_OVERRIDE.get(n.lower(), n) for n in weaps) if w and w not in counts}
+    by_weapon = defaultdict(set)
+    for mod, weapon in pairs:
+        weapon = NAME_OVERRIDE.get(weapon.lower(), weapon)
+        if weapon and weapon not in counts and weapon not in out and (weapon, mod) not in ok_mods:
+            by_weapon[weapon].add(mod)
+    out |= {f"{w}: " + ", ".join(sorted(x, key=str.lower)) for w, x in by_weapon.items()}
+    return other | out | {f"{n} ({s}-star legendary mod)" for n, s in legendary}
 
 
 UNRESOLVED = defaultdict(set)     # (function, param) -> {challenge labels}
@@ -906,6 +971,8 @@ def resolve(c, label, used_keywords):
     edid, name, rec, fid = ref
     if cut_reason(edid, fid, rec):
         CUT_REMOVED[cut_reason(edid, fid, rec)].add(name or edid)
+        if rec == "CHAL" and name:            # "Complete an X Daily" that wants a cut daily
+            NOT_LINES.add(f"{name} (removed from the game)")
         return None
 
     if func in ("GetIsID", "GetIsForm"):
@@ -949,9 +1016,15 @@ def resolve(c, label, used_keywords):
         weap = keyword_names(edid, {"WEAP"})
         # Weapons that only count with the right mod on ("Combat Rifle: Automatic
         # Receiver, ..."), read from what each mod ADDS - weapon_keyword_mods.py.
-        if MOD_LINES.get(edid):
-            EXTRA["mod"] |= MOD_LINES[edid]
-        weap = weap | UNIQUE_WEAPS.get(edid, set())
+        if func in BUILT_IN_ONLY:             # only weapons built with the keyword move it
+            built_in = weap | weapon_keyword_mods.UNIQUE_BUILT_IN.get(edid, set())
+            NOT_WEAPS.update(UNIQUE_WEAPS.get(edid, set()) - built_in)
+            NOT_MODS.update(MOD_PAIRS.get(edid, ()))
+            weap = built_in
+        else:
+            if MOD_LINES.get(edid):
+                EXTRA["mod"] |= MOD_LINES[edid]
+            weap = weap | UNIQUE_WEAPS.get(edid, set())
         if weap:
             return ("weapon", weap)
         armo = keyword_names(edid, {"ARMO"})
@@ -962,8 +1035,13 @@ def resolve(c, label, used_keywords):
     if func in ("CHAL_IsTargetWorkshopRecipeInCategory", "IsTargetWorkshopRecipeInCategory"):
         n = clean_name(name)                # the build-menu category ("Wall Decor")
         if edid in MENU:                    # Workshop2 tab -> everything built from it
+            NEW_TAB["on"] = True
             names = menu_names(edid)          # Duchess 18 Nov 2026: always list, never "anything from the tab"
             return ("target", names) if names else (miss() or None)
+        if edid.startswith("WorkshopCategory"):   # a tab of the OLD build menu
+            names = set().union(*(recipe_names(f) for f in OLD_TABS.get(edid, ())))
+            NOT_TABS.add(f"Everything {'else ' if names else ''}in the {n or edid} tab")
+            return ("target", names) if names else None
         return ("target", {n}) if n else (miss() or None)
 
     if func == "CHAL_IsTargetWorkshopRecipe":
@@ -1139,6 +1217,11 @@ def challenge_rows(items, ctype, stats):
         COOKING["on"] = bool(re.match(r"(Epic - )?Cook\b", full, re.I))
         ING.clear()
         EXTRA.clear()
+        NOT_MODS.clear()
+        NOT_WEAPS.clear()
+        NOT_LINES.clear()
+        NOT_TABS.clear()
+        NEW_TAB["on"] = False
         MISSED["on"] = False
         for c in leaf_conditions(it.get("conditions") or []):
             r = resolve(c, f"{ctype}: {label}", used_kw)
@@ -1177,7 +1260,7 @@ def challenge_rows(items, ctype, stats):
             groups["target"] |= narrow
         elif races and not kws and not groups.get("target"):
             groups["target"] |= {n for _, n in races}
-        if str(it.get("snam") or "").strip() == "Workshop Objects Crafted" and not groups.get("target") \
+        if str(it.get("snam") or "").strip() == "Workshop Objects Crafted" and not groups.get("target") and not NOT_TABS \
                 and not it.get("is_meta"):
             # Counted by the build stat with no condition on WHAT is built.
             groups["target"].add("Anything you build from the build menu counts")
@@ -1197,6 +1280,8 @@ def challenge_rows(items, ctype, stats):
             for kw in COUNTER.get(str(it.get("snam") or "").strip().lower(), []):
                 used_kw.add(kw)
                 groups["target"] |= actor_names(kw)
+
+        groups["not"] |= not_counted(name, groups)
 
         row = rows.get(label)
         if not row:

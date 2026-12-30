@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "source": "CHAL 'Pre-war Food' keyword -> ALCH; LVLI + Mappalachia Position (cached for CI) — src/build_pre_war_food_guide.py"
  },
  "set": "instamash",
@@ -547,13 +547,13 @@
        "rate_display": "0.3%"
       },
       {
-       "name": "Brotherhood Corpse",
+       "name": "Ash Pile",
        "rate": 0.0011904761904761901,
        "rate_display": "0.119%"
       },
       {
-       "name": "Ash Pile",
-       "rate": 0.0011904761904761862,
+       "name": "Brotherhood Corpse",
+       "rate": 0.0011904761904761901,
        "rate_display": "0.119%"
       },
       {
@@ -1576,9 +1576,9 @@
     {
      "list_id": "0094F83B",
      "edid": "HIDE_LL_QuestRewards_Marked",
-     "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+     "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
      "type": "15",
-     "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+     "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
      "rate_value": 0.081597,
      "rate_display": "8.1597%",
      "rate_lines": [
@@ -1600,9 +1600,9 @@
     {
      "list_id": "0094F83C",
      "edid": "HIDE_LL_QuestRewards_Hard",
-     "name": "<Alias=TextReplacement_Difficulty> Hideout : <Alias=Location>",
+     "name": "Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location>",
      "type": "15",
-     "note": "Chance the item is in the <Alias=TextReplacement_Difficulty> Hideout : <Alias=Location> reward pool per event/activity payout.",
+     "note": "Chance the item is in the Hideout: <Alias=TextReplacement_Difficulty>: <Alias=Location> reward pool per event/activity payout.",
      "rate_value": 0.041667,
      "rate_display": "4.1667%",
      "rate_lines": [
@@ -2634,11 +2634,6 @@
        "rate_display": "0.6%"
       },
       {
-       "name": "Ash Pile",
-       "rate": 0.0020000000000000018,
-       "rate_display": "0.2%"
-      },
-      {
        "name": "Brotherhood Corpse",
        "rate": 0.0020000000000000018,
        "rate_display": "0.2%"
@@ -2711,6 +2706,11 @@
       {
        "name": "Soldier Corpse",
        "rate": 0.0020000000000000018,
+       "rate_display": "0.2%"
+      },
+      {
+       "name": "Ash Pile",
+       "rate": 0.002,
        "rate_display": "0.2%"
       },
       {
@@ -3695,7 +3695,7 @@
        "sources": {
         "static": 1
        },
-       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-shelters-claim-center-cell-map.jpg",
+       "image_top": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-shelters-claim-center-instamash-map.avif",
        "directions": "",
        "image_bottom": "",
        "refs": [
@@ -3716,7 +3716,7 @@
          ],
          "image_top": "",
          "directions": "",
-         "image_bottom": ""
+         "image_bottom": "/wp-content/uploads/guide-images/farming-non-perishable/instamash/forest-shelters-claim-center-instamash.avif"
         }
        ],
        "breakdown": [

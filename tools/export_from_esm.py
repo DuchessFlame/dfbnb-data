@@ -57,6 +57,9 @@ straight from the game files, so these no longer need xEdit:
             _Math carries EntryChanceNoneCurveTable, the per-entry LVOT rng76 reads)
     QUSTEV  QUST2_Export_<Month>_<Year>_EventRules.tsv  (event timers, objective
             countdowns, designer stage notes, start conditions - event guides)
+    LOCITEMS LOCITEMS_Export_<Month>_<Year>_Placements / _Doors / _Cells.tsv  (food, apparel, books,
+            plants, workbenches, storage boxes placed in each cell - All Locations "What's There";
+            Python only, esm_location_contents.py)
     LVLOCNT LVLOCNT_Export_<Month>_<Year>.tsv  (counts of old-format leveled list entries)
     QUST2   QUST2_Export_<Month>_<Year>_Quests/_Stages/_Objectives/_Aliases/_ItemAliases
             (the other five files of ExportQUST2ToTSV.pas)
@@ -6569,6 +6572,15 @@ def exp_snaps(esm):
     return {"_Templates": tmpl, "_Nodes": nodes}
 
 
+LOCITEMS_SIGS = ["ALCH", "ARMO", "BOOK", "FLOR", "LVLI", "WEAP", "FURN", "CONT", "DOOR", "LCTN"]
+
+
+def exp_locitems(esm):
+    """What is placed where (All Locations page, "What's There"). See esm_location_contents.py."""
+    import esm_location_contents
+    return esm_location_contents.export(esm)
+
+
 EXPORTS = {
     # key: (record types to load, file prefix, function)
     "GMST": (["GMST"], "GMST_Export", exp_gmst),
@@ -6647,6 +6659,7 @@ EXPORTS = {
     "WTHR": (["WTHR"], "WTHR_Export", exp_wthr),
     "REFR": (["ACTI", "LCTN"], "REFR_Placements", exp_refr_placements),
     "LORE": (["NOTE", "BOOK"], "ALLYDLG_Export", exp_lore),
+    "LOCITEMS": (LOCITEMS_SIGS, "LOCITEMS_Export", exp_locitems),
 }
 
 # exports whose files have different prefixes: {export: {result key: file prefix}}
