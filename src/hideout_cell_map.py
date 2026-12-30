@@ -10,7 +10,7 @@ Same placing as render_spawn_maps' interior maps:
 Centre and range come from Mappalachia.db (Space). House style: render_spawn_maps
 dots / labels / legend + map_watermark.
 """
-import os, sqlite3
+import csv, os, sqlite3
 from PIL import Image, ImageDraw
 import map_style
 import map_watermark
@@ -22,14 +22,19 @@ Image.MAX_IMAGE_PIXELS = None
 #   turn   the picture is turned so START is at the bottom and you run up the map
 #   look   a landmark for anyone who gets lost: (place, label, key line, shape)
 #   base   height of Floor 1; every floor is FLOOR_H higher. Steps or a landing part-way
-#          up count as the floor below ("You load in here (Floor 1)" in Vault 63).
+#          up count as the floor below. Vault 63's Floor 1 is the sunken garden with the
+#          church (Duchess, 30 Dec 2026), so you load in on Floor 2.
 # A Hideout that isn't listed is drawn the old way: north up, no floors, no START.
 LAYOUT = {
-    0x008AF3FE: {"start": (1792.0, -2688.0, 2304.0), "turn": 180, "base": 2048,
+    0x008AF3FE: {"start": (1792.0, -2688.0, 2304.0), "turn": 180, "base": 1536,
                  "look": ((128.0, -6912.0, 1792.0), "Church", "Church ({floor}): look for it if you get lost", "cross")},    # Vault 63 Immortality Sector
     0x0079B89D: {"start": (-2688.0, 14208.0, 3840.0), "turn": 180, "base": 2816},   # Forever Farm
 }
 FLOOR_H, FLOOR_SLACK = 512, 40
+# What each floor is called where the lowest isn't Floor 1 (Duchess, 30 Dec 2026: Forever
+# Farm is Basement, Floor 1, 2, 3). build_hideouts_json.py reads the same file, so maps and pages agree.
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "hideouts", "floor_names.tsv"), encoding="utf-8") as _fh:
+    FLOOR_NAMES = {(int(r["cell"], 16), int(r["floor"])): r["name"] for r in csv.DictReader(_fh, delimiter="\t")}
 LIME, WHITE = (166, 226, 46), (255, 255, 255)
 AMBER, BLUE, RED, CYAN, PURPLE = rsm.DOT_FILL, (120, 200, 255), (230, 80, 70), (90, 235, 255), (200, 130, 255)
 CLOSE_W, CLOSE_H, CLOSE_OUT = 1040, 650, 1600      # close-up: source pixels, output width
@@ -50,7 +55,7 @@ def floor_no(cell, z):
 
 def floor_name(cell, z):
     n = floor_no(cell, z)
-    return "" if n is None else f"Floor {n}" if n else "Below Floor 1"
+    return "" if n is None else FLOOR_NAMES.get((cell, n)) or (f"Floor {n}" if n else "Below Floor 1")
 
 
 class CellMap:
@@ -111,30 +116,43 @@ class CellMap:
         cx, cy = self.px(at)
         return int(min(max(cx - CLOSE_W / 2, 0), self.S - CLOSE_W)), int(min(max(cy - CLOSE_H / 2, 0), self.S - CLOSE_H))
 
-    def _finish(self, im, title, legend, marks, dot, path):
+    def _finish(self, im, title, legend, marks, dot, path, tint=False):
+        """A mark's "num" is written inside it. tint = each label in its mark's colour, for
+        crowded maps (Boss Spots)."""
         """marks: [{px, py, label, colour, shape}] in im's own pixels."""
         band = map_style.legend_size(im.width, title, legend)[1] + 2 * map_style.margin(im.width)
         out = Image.new("RGB", (im.width, im.height + band), (0, 0, 0)); out.paste(im, (0, band))
         d = ImageDraw.Draw(out)
         was, rsm.DOT_D = rsm.DOT_D, dot
-        f = rsm._font(int(dot * 1.25))
+        f = rsm._font(int(dot * (1.05 if tint else 1.25)))
+        if tint:                                            # overlapping marks: just enough apart to see both
+            for _ in range(30):
+                for i, a in enumerate(marks):
+                    for b in marks[i + 1:]:
+                        dx, dy = b["px"] - a["px"], b["py"] - a["py"]; gap = (dx * dx + dy * dy) ** 0.5 or 1.0
+                        if gap < dot * 1.15:
+                            k = (dot * 1.15 - gap) / 2 / gap
+                            a["px"] -= dx * k; a["py"] -= dy * k; b["px"] += dx * k; b["py"] += dy * k
+            marks = sorted(marks, key=lambda m: bool(m.get("num")))       # numbered ones on top
         for m in marks:
             m["py"] += band; m["n"] = m["label"]
             rsm.draw_dot(d, m["px"], m["py"], fill=m["colour"], shape=m.get("shape", "circle"))
+            if m.get("num"):
+                d.text((m["px"], m["py"]), str(m["num"]), font=rsm._font(int(dot * 0.85)), fill=(15, 15, 15), anchor="mm")
         rsm.place_labels(d, marks, f, gap=dot * 0.6 + 8)
         for m in marks:
             if m["label"]:
                 x, y = m["label_xy"]; w = d.textlength(m["label"], font=f)
                 if x + w > out.width - 12:
                     x = m["px"] - dot * 0.6 - 8 - w
-                rsm.draw_outlined_text(d, (x, y), m["label"], f, w=5)
+                rsm.draw_outlined_text(d, (x, y), m["label"], f, w=5, **({"fill": m["colour"]} if tint else {}))
         rsm.draw_legend(out, title, legend)
         rsm.DOT_D = was
         out = map_watermark.apply(out, corner="bottom-left")
         out.convert("RGB").save(path, "JPEG", quality=88, optimize=True)
         print(f"[hideout-map] {os.path.basename(path)}  {out.size}")
 
-    def full(self, title, legend, marks, path):
+    def full(self, title, legend, marks, path, crowded=False):
         """The whole Hideout. marks: [{p, label, colour, shape}]"""
         st = self._always()
         marks, legend = list(marks) + [o[0] for o in st], list(legend) + [o[1] for o in st]
@@ -143,7 +161,8 @@ class CellMap:
         x0 = max(0, min([self.box[0]] + [p[0] for p in pts]) - pad); y0 = max(0, min([self.box[1]] + [p[1] for p in pts]) - pad)
         x1 = min(self.S, max([self.box[2]] + [p[0] for p in pts]) + pad); y1 = min(self.S, max([self.box[3]] + [p[1] for p in pts]) + pad)
         im = self.img.crop(tuple(int(v) for v in (x0, y0, x1, y1)))
-        self._finish(im, title, legend, [dict(m, px=p[0] - int(x0), py=p[1] - int(y0)) for m, p in zip(marks, pts)], 92, path)
+        self._finish(im, title, legend, [dict(m, px=p[0] - int(x0), py=p[1] - int(y0)) for m, p in zip(marks, pts)],
+                     max(66, int(im.width * 0.0205)) if crowded else 92, path, tint=crowded)
 
     def close(self, title, legend, at, marks, path):
         """Close-up around one spot (about 55 m across); marks outside it are left off."""

@@ -1271,6 +1271,12 @@ jobs:
       - name: Build Displays JSON
         run: python src/build_displays_json.py --tsv-root tsv --outdir dist
 
+      # --- CAMP DISPLAYS (/df/camp/displays/, Storage > Displays) ---
+      # What each display case holds. After Displays JSON (pictures), Plan Master
+      # (sources) and Unique Weapons Armour (named uniques in the lists).
+      - name: Build CAMP Displays JSON
+        run: python src/build_camp_displays_json.py
+
       # --- BEER STEINS (Beer Stein Checklist page) ---
       # Outputs dist/beer_steins.json for df-bnb-plan-checklists.js. In this
       # workflow tsv/ is already PTS-normalized, so this IS PTS data, and the

@@ -373,6 +373,10 @@ def enrich(items, dist_dir=None, page=""):
                 "not released" in str(ln).lower()
                 for r in routes if r.get("populated") for ln in (r.get("lines") or [])):
             continue
+        # A display everyone can build from the start: a plan with its name teaches
+        # something else ("Plan: Magazine Rack" is a container). Displays page.
+        if it.get("knownFromStart"):
+            continue
         plan = idx.plan_for(it)
         if not plan:
             continue

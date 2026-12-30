@@ -53,7 +53,7 @@ CAMP = "guide-images/camp-items/"
 REPORT = "reports/camp_pictures_check.json"
 PAGES = ("pets", "pet-furniture", "pet-apparel", "fridges", "cryos", "collectrons",
          "allies", "weather_stations", "repair-bots", "resource_producers",
-         "dispensers", "buff-stations", "build_menu_items")
+         "dispensers", "buff-stations", "build_menu_items", "camp_displays")
 
 
 # FileZilla folder under guide-images/camp-items/ -> Guides and Stuff folder.
@@ -65,6 +65,7 @@ LOCAL = {
     "camp-pets/pets": r".Pets\CAMP Pets\Pets",
     "collectrons": r".CAMP Items\Collectrons",
     "dispensers": r".CAMP Items\Dispensers",
+    "displays": r".CAMP Items\Displays",
     "food": r".CAMP Items\Food",
     "generators": r".CAMP Items\Generators",
     "fridges-and-cryos": r".CAMP Items\Fridges and Cryos",

@@ -8,7 +8,7 @@ Companion to render_game_model.py (one model at a time). Two kinds of creature:
   bodies  body, head (FaceGenData/<formid>.nif) and clothes posed on the creature's skeleton.
 Human gang members can't be done well: their faces are made by the server.
 
-  python src/render_game_creature.py --data "D:\\...\\Fallout 76 Playtest\\Data" --out <folder> [HANDY BRAIN SENTRY LIEUT FEV]
+  python src/render_game_creature.py --data "D:\\...\\Fallout 76 Playtest\\Data" --out <folder> [HANDY BRAIN SENTRY LIEUT FEV FEVBOSS ROBOSS]
 Needs numpy, pillow, numba."""
 import argparse, os, re, struct, sys
 import numpy as np
@@ -129,6 +129,9 @@ LIEUT=(BRAIN[0],BRAIN[1][:5]+[(D+'torsobacksatchelarmorrobobrain_10.nif','RoboBr
 HANDY=('actors/robot/characterassets/skeleton.nif',[(R+'torsohandy.nif','BotCore',0),(R+'legshandythruster.nif','BotLegs',0)]+[(R+'armstypea1.nif','ArmsTypeA1|%d'%k,k) for k in(0,1,2)]+[(R+'modtorsofloattype1ar1a.nif','ModSlotA',0)]+[(R+'modtorsohandyeye.nif','ModSlotB|%d'%k,k) for k in (0,1,2)]+[(R+'legshandythrusterar1a.nif','ModLegsSlotA',0),(R+'legshandythrusterar1b.nif','ModLegsSlotB',0),(R+'handyfrontarmor.nif','ArmorSlot1',0),(R+'handyreararmor.nif','ArmorSlot2',0)])
 
 H=(HANDY[0],HANDY[1]+[(R+'sawhand.nif','ModHands#1',0),(R+'sawhand.nif','ModHands#2',0)])
+A='actors/dlc01/robot/parts/assaultron/'
+# Master Tactical Unit (HIDE_RobotBoss): Sentry Bot torso on Assaultron legs, arms and head (its OBTS list)
+ROBOSS=(SENTRY[0],[(R+'torsosentrybot.nif','BotCore',0),(R+'legsassaultron.nif','BotLegs',0),(R+'armleftassaultron.nif','ArmLeft',0),(R+'armrightassaultron.nif','ArmRight',0),(R+'headassaultron.nif','Head',0),(A+'assaultronwastelandheadarmor01.nif','HeadArmorAssaultron',0),(R+'sentrytoparmor.nif','SentryTopArmor',0),(R+'armleftassaultronarmor.nif','ModArmLeftAssaultronArmor',0),(R+'armrightassaultronarmor.nif','ModArmRightAssaultronArmor',0),(R+'handrightassaultronblade.nif','HandRight',0),(R+'handleftmachinegun.nif','HandLeft',0),(A+'legleftarmorassaultronupper.nif','ModLegLeftAssaultronArmorUpper',0),(A+'legrightarmorassaultronupper.nif','ModLegRightAssaultronArmorUpper',0)])
 S='actors/supermutant/characterassets/'
 def body(skel,files):
     sk=Nif(b.read(skel)); W,N,_=worlds(sk); G={n:W[i] for n,i in N.items()}; low={n.lower():m for n,m in G.items()}; out=[]
@@ -150,6 +153,10 @@ JOBS = {   # key: (file name, how, yaw, gain)
     "FEV": ("hideout-super-mutant-lieutenant", lambda: body(S + "skeleton.nif", [S + "supermutantbody.nif",
             "actors/character/facegendata/facegeom/seventysix.esm/008f4ee5.nif", S + "smrags1_lower.nif",
             S + "smrags1_torso.nif", S + "smrags2_arms.nif"]), 200, 1.45),
+    "FEVBOSS": ("hideout-super-mutant-conquerer", lambda: body(S + "skeleton.nif", [S + "supermutantbody.nif",
+            "actors/character/facegendata/facegeom/seventysix.esm/008f4ec2.nif", S + "smarmor2_arms.nif", S + "hide_fevboss_hat.nif",
+            S + "smrags1_legl.nif", S + "smrags1_legr.nif", S + "smarmor2_lower.nif", S + "smarmor1_torso.nif"]), 200, 1.45),
+    "ROBOSS": ("hideout-master-tactical-unit", lambda: assemble(*ROBOSS), 205, 1.9),
 }
 
 

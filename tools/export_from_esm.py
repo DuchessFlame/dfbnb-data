@@ -100,6 +100,8 @@ straight from the game files, so these no longer need xEdit:
     QUEST   QUEST_Export_<Month>_<Year>.tsv         (!!!Wordpress - ExportQUESTToCSV.pas: quests, rewards, party crashers)
     CELL    SurvivalTentInteriors_Export_<Month>_<Year>.tsv  (!!!Wordpress - ExportSurvivalTentInteriorsToTSV.pas)
     WTHR    WTHR_Export_<Month>_<Year>_WTHR / _Refs.tsv  (!!!Wordpress - ExportWTHRToTSV.pas: weathers)
+    DISPLAYS DISPLAYS_Export_<Month>_<Year>_Slots / _Items.tsv  (what each CAMP display case accepts,
+            and every item a player can get with its keywords; read by build_camp_displays_json.py)
     PMFT    PMFT_Export_<Month>_<Year>.tsv          (photo mode frames: in-game name, picture, unlock; Python only)
     CONTPL  CONT_Placements_<Month>_<Year>.tsv  (where each container stands, counted per
             cell + Location; read by plan_container_places.py. Own prefix so nothing
@@ -3311,6 +3313,116 @@ def exp_cell(esm):
     return out
 
 
+# ----------------------------------------------------------- DISPLAYS ------
+DISPLAY_CASE_KW = "PlayerDisplayCaseKeyword"
+MANNEQUIN_KW = "WorkshopArmorRackKeyword"
+DISPLAY_ITEM_SIGS = ["WEAP", "ARMO", "ALCH", "MISC", "BOOK", "NOTE", "AMMO", "KEYM", "UTIL"]
+DISPLAYS_SIGS = ["ACTI", "LVLN", "NPC_", "COBJ", "LVLI"] + DISPLAY_ITEM_SIGS
+# records that hand a player an item (a leveled list counts once one of these uses it)
+_DISPLAY_GIVERS = {"CONT", "GMRW", "QUST", "FLOR", "FISH", "MGEF", "UTIL", "COEN", "MISC", "INFO", "TERM", "REFR"}
+
+
+def displays_ref_targets(esm):
+    return {r.fid for s in DISPLAY_ITEM_SIGS + ["LVLI"] for r in esm.records[s]}
+
+
+def exp_displays(esm):
+    """What every CAMP display case holds (30 Dec 2026, Duchess: Storage > Displays page).
+    _Slots: one row per spot. ACTI VEND = 16 bytes a spot: allowed form list, excluded
+      form list, spot number, how many. An item fits when it carries a keyword from (or is
+      in) the allowed list and none from the excluded one; an empty allowed list means
+      anything. Mannequins are NPC_ records in a leveled character list and have no spot
+      data: one row each, with the list and the entitlement that unlocks it.
+    _Items: every named weapon / apparel / aid / misc / note / ammo / key with its keywords
+      and Sources = how a player can get it (empty = nothing in the game gives it)."""
+    sys.path.insert(0, os.path.join(R.REPO, "src"))
+    from cut_content import is_cut
+    kw = lambda r: [esm.edid_of(x) for x in struct.unpack("<%dI" % (len(r.first("KWDA") or b"") // 4),
+                                                           r.first("KWDA") or b"")]
+    ref = lambda f: ["%08X" % f if f else "", _ccell(esm.edid_of(f)) if f else "", _ccell(esm.full_of(f)) if f else ""]
+    slots = ["\t".join(["FormID", "Sig", "EDID", "FULL", "List_FormID", "ENTM_FormID", "Slot", "Allow_FormID",
+                        "Allow_EDID", "Allow_FULL", "Exclude_FormID", "Exclude_EDID", "Exclude_FULL", "Quantity"])]
+    for r in R.xedit_order(esm, "ACTI"):
+        v = r.first("VEND") or b""
+        if not v or DISPLAY_CASE_KW not in kw(r):
+            continue
+        for i in range(0, len(v) - 15, 16):
+            a, b, n, q = struct.unpack_from("<4I", v, i)
+            slots.append("\t".join(["%08X" % r.fid, "ACTI", _ccell(r.edid), _ccell(esm.lstring(r.full)), "", "", str(n)]
+                                   + ref(a) + ref(b) + [str(q)]))
+    npc = {r.fid: r for r in esm.records["NPC_"]}
+
+    def is_rack(r, depth=0):
+        if r is None or depth > 4:
+            return False
+        return MANNEQUIN_KW in kw(r) or is_rack(npc.get(_u32(r.first("TPLT")) or 0), depth + 1)
+    for l in R.xedit_order(esm, "LVLN"):
+        cur = None
+        for k, v in l.subs:
+            if k == "LVLO" and len(v) >= 4:
+                cur = [struct.unpack_from("<I", v, 0 if len(v) == 4 else 4)[0], ""]
+                if is_rack(npc.get(cur[0])):
+                    slots.append(cur)
+            elif k == "CTDA" and cur and len(v) >= 16:
+                e = struct.unpack_from("<I", v, 12)[0]
+                if esm.sig_of(e) == "ENTM":
+                    cur[1] = "%08X" % e
+        slots = [x if isinstance(x, str) else "\t".join(
+            ["%08X" % x[0], "NPC_", _ccell(esm.edid_of(x[0])), _ccell(esm.full_of(x[0])), "%08X" % l.fid, x[1]]
+            + [""] * 8) for x in slots]
+
+    made = {}
+    for r in esm.records["COBJ"]:
+        c = _u32(r.first("CNAM"))
+        if c and not is_cut(r.edid):
+            made[c] = True
+    who = lambda h: esm.refinfo[h][:2]
+    memo = {}
+
+    def list_given(f, path=()):
+        if f in memo:
+            return memo[f]
+        if f in path or len(path) > 30:
+            return False
+        ok = made.get(f, False)
+        if is_cut(esm.edid_of(f)):
+            ok = False
+        elif not ok:
+            for h in esm.refby.get(f, ()):
+                sg, ed = who(h)
+                if is_cut(ed or ""):
+                    continue
+                if (sg == "LVLI" and list_given(h, path + (f,))) or sg in _DISPLAY_GIVERS \
+                        or sg in ("NPC_", "ACTI", "FURN", "RESO", "SPEL", "ALCH", "PERK", "CHAL"):
+                    ok = True
+                    break
+        memo[f] = ok
+        return ok
+    items = ["\t".join(["FormID", "Sig", "EDID", "FULL", "NonPlayable", "Sources", "Keywords"])]
+    for sig in DISPLAY_ITEM_SIGS:
+        for r in R.xedit_order(esm, sig):
+            full = _ccell(esm.lstring(r.full))
+            if not full:
+                continue
+            src = {"COBJ"} if made.get(r.fid) else set()
+            for h in esm.refby.get(r.fid, ()):
+                sg, ed = who(h)
+                if is_cut(ed or ""):
+                    continue
+                if sg == "LVLI":
+                    if list_given(h):
+                        src.add("LVLI")
+                elif sg in _DISPLAY_GIVERS or sg in ("NPC_", "OMOD"):
+                    src.add(sg)
+            if src == {"REFR"}:      # only stands in the world: not if that is a test cell
+                n = _placed_location(esm, r.fid)[0]
+                if n and _is_test_cell(n):
+                    src = set()
+            items.append("\t".join(["%08X" % r.fid, sig, _ccell(r.edid), full, "Y" if r.flags & 4 else "",
+                                    "|".join(sorted(src)), "|".join(sorted(kw(r)))]))
+    return {"_Slots": slots, "_Items": items}
+
+
 # --------------------------------------------------------------- PKIN ------
 PKIN_PIECE_SIGS = STATNAMES_SIGS_PKIN = ["STAT", "MSTT", "DOOR", "SCOL", "LIGH", "MOVS", "ACTI", "FURN",
                                          "CONT", "TERM", "FLOR", "NPC_", "MISC", "IDLM", "PKIN"]
@@ -6367,9 +6479,9 @@ def _lore_notes(esm):
     return out + [x for _, x in rows]
 
 
-NEEDS_REFS = {"OMOD", "PERK", "ARMO2", "AVTR", "BOOK", "BOOK2", "COBJ", "CONT", "ENCH", "ENTM", "FISH", "FLST", "FURN", "GMRW", "KEYM", "LGDI", "LCTN", "MGEF", "NOTE", "PCRD", "QUEST", "WTHR", "ALCH", "QUST2", "LVLI", "GLOB", "AVIF", "KYWD", "CURV", "CMPO", "RESO", "BPTD", "ECAT", "CNDF", "LSCR", "MISC", "NPC", "NPC2", "MISC2", "ACTI", "ACTI2", "NOTE2", "TERM2"}
+NEEDS_REFS = {"DISPLAYS", "OMOD", "PERK", "ARMO2", "AVTR", "BOOK", "BOOK2", "COBJ", "CONT", "ENCH", "ENTM", "FISH", "FLST", "FURN", "GMRW", "KEYM", "LGDI", "LCTN", "MGEF", "NOTE", "PCRD", "QUEST", "WTHR", "ALCH", "QUST2", "LVLI", "GLOB", "AVIF", "KYWD", "CURV", "CMPO", "RESO", "BPTD", "ECAT", "CNDF", "LSCR", "MISC", "NPC", "NPC2", "MISC2", "ACTI", "ACTI2", "NOTE2", "TERM2"}
 # exports that need Referenced By for more than their own records
-REF_TARGETS = {"ARMO2": armo2_ref_targets, "BOOK2": book2_ref_targets, "NPC2": npc2_ref_targets, "MISC2": misc2_ref_targets, "ACTI2": acti2_ref_targets, "NOTE2": note2_ref_targets, "TERM2": term2_ref_targets}
+REF_TARGETS = {"DISPLAYS": displays_ref_targets, "ARMO2": armo2_ref_targets, "BOOK2": book2_ref_targets, "NPC2": npc2_ref_targets, "MISC2": misc2_ref_targets, "ACTI2": acti2_ref_targets, "NOTE2": note2_ref_targets, "TERM2": term2_ref_targets}
 
 STATNAMES_SIGS = ["STAT", "MSTT", "DOOR", "SCOL", "LIGH", "MOVS",
                   # 14 Dec 2026 (Duchess): the rest of what Build Menu recipes place, for the CAMP Build Planner
@@ -6656,6 +6768,7 @@ EXPORTS = {
     "QUEST": (["QUST"], "QUEST_Export", exp_quest),
     "CELL": (["PKIN", "ENTM"], "SurvivalTentInteriors_Export", exp_cell),
     "PKIN": (STATNAMES_SIGS_PKIN + ["AVIF"], "PKIN_Export", exp_pkin),
+    "DISPLAYS": (DISPLAYS_SIGS, "DISPLAYS_Export", exp_displays),
     "WTHR": (["WTHR"], "WTHR_Export", exp_wthr),
     "REFR": (["ACTI", "LCTN"], "REFR_Placements", exp_refr_placements),
     "LORE": (["NOTE", "BOOK"], "ALLYDLG_Export", exp_lore),

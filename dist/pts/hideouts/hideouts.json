@@ -10,12 +10,13 @@
      "n": 1,
      "level": 1,
      "levels": 4,
+     "floorName": "Basement",
      "map": "/wp-content/uploads/guide-images/hideouts/forever-farm/forever-farm-cache-1-map.jpg",
      "photo": "",
      "closeup": "",
      "steps": [
       {
-       "text": "Look for the rows of corn and the stairs going down to Floor 1.",
+       "text": "Look for the rows of corn and the stairs going down to the basement.",
        "photo": "",
        "hasPhoto": true
       },
@@ -42,12 +43,13 @@
      "n": 2,
      "level": 1,
      "levels": 4,
+     "floorName": "Basement",
      "map": "/wp-content/uploads/guide-images/hideouts/forever-farm/forever-farm-cache-2-map.jpg",
      "photo": "",
      "closeup": "",
      "steps": [
       {
-       "text": "Look for the rows of corn and the stairs going down to Floor 1.",
+       "text": "Look for the rows of corn and the stairs going down to the basement.",
        "photo": "",
        "hasPhoto": true
       },
@@ -82,12 +84,13 @@
      "n": 3,
      "level": 3,
      "levels": 4,
+     "floorName": "Floor 2",
      "map": "/wp-content/uploads/guide-images/hideouts/forever-farm/forever-farm-cache-3-map.jpg",
      "photo": "",
      "closeup": "",
      "steps": [
       {
-       "text": "Work out how to get back upstairs to Floor 2 and find the stairs in the corn field again."
+       "text": "Work out how to get back upstairs to Floor 1 and find the stairs in the corn field again."
       },
       {
        "text": "Stand at the top of the stairs and face South. Follow the path around and take the stairs up on your right.",
@@ -116,6 +119,7 @@
      "n": 4,
      "level": 4,
      "levels": 4,
+     "floorName": "Floor 3",
      "map": "/wp-content/uploads/guide-images/hideouts/forever-farm/forever-farm-cache-4-map.jpg",
      "photo": "",
      "closeup": "",
@@ -161,7 +165,7 @@
      "photo": "",
      "steps": [
       {
-       "text": "Look for the rows of corn and the stairs going down to Floor 1.",
+       "text": "Look for the rows of corn and the stairs going down to the basement.",
        "photo": "",
        "hasPhoto": true
       },
@@ -194,7 +198,7 @@
      "photo": "",
      "steps": [
       {
-       "text": "Look for the rows of corn and the stairs going down to Floor 1.",
+       "text": "Look for the rows of corn and the stairs going down to the basement.",
        "photo": "",
        "hasPhoto": true
       },
@@ -288,7 +292,8 @@
      ],
      "armour": [
       "Ghoul Slayer's"
-     ]
+     ],
+     "photo": ""
     },
     {
      "edid": "HIDE_WL_Miniboss_FacilityAdmin",
@@ -300,7 +305,8 @@
      ],
      "armour": [
       "Troubleshooter's"
-     ]
+     ],
+     "photo": ""
     },
     {
      "edid": "HIDE_WL_Miniboss_FiltrationEfficiency",
@@ -312,7 +318,8 @@
      ],
      "armour": [
       "Troubleshooter's"
-     ]
+     ],
+     "photo": ""
     }
    ],
    "wildlife": [
@@ -353,6 +360,73 @@
      ]
     }
    ],
+   "spots": [
+    {
+     "kind": "wildcard",
+     "n": 1,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "boss",
+     "n": 1,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 1,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 1,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "boss",
+     "n": 2,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 2,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 2,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "boss",
+     "n": 3,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 3,
+     "floor": "Floor 1"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 3,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "miniboss",
+     "n": 1,
+     "floor": "Basement"
+    },
+    {
+     "kind": "miniboss",
+     "n": 2,
+     "floor": "Basement"
+    },
+    {
+     "kind": "miniboss",
+     "n": 3,
+     "floor": "Floor 2"
+    }
+   ],
    "lore": [
     {
      "id": "008B2515",
@@ -383,6 +457,7 @@
      "story": 3,
      "written": "Security Terminal logs, 23 Oct to 15 Dec 2077",
      "floor": 3,
+     "floorName": "Floor 2",
      "map": "",
      "photo": "",
      "steps": []
@@ -408,6 +483,7 @@
      "story": 5,
      "written": "No date. Veronica looks back on the day the doors sealed",
      "floor": 3,
+     "floorName": "Floor 2",
      "map": "",
      "photo": "",
      "steps": []
@@ -433,6 +509,7 @@
      "story": 9,
      "written": "6 months into the lockdown",
      "floor": 3,
+     "floorName": "Floor 2",
      "map": "",
      "photo": "",
      "steps": []
@@ -458,6 +535,7 @@
      "story": 7,
      "written": "3 months into the lockdown",
      "floor": 2,
+     "floorName": "Floor 1",
      "map": "",
      "photo": "",
      "steps": []
@@ -519,6 +597,7 @@
      "story": 4,
      "written": "Manager Terminal logs, 23 Oct 2077 to 8 Feb 2078, then the lockdown lifting on 23 Oct 2097",
      "floor": 1,
+     "floorName": "Basement",
      "map": "",
      "photo": "",
      "steps": []
@@ -544,6 +623,7 @@
      "story": 2,
      "written": "Before the lockdown",
      "floor": 1,
+     "floorName": "Basement",
      "map": "",
      "photo": "",
      "steps": []
@@ -569,6 +649,7 @@
      "story": 1,
      "written": "Before the lockdown",
      "floor": 1,
+     "floorName": "Basement",
      "map": "",
      "photo": "",
      "steps": []
@@ -594,6 +675,7 @@
      "story": 6,
      "written": "No date. After Veronica was asked to check the reports in Dec 2077",
      "floor": 1,
+     "floorName": "Basement",
      "map": "",
      "photo": "",
      "steps": []
@@ -619,6 +701,7 @@
      "story": 8,
      "written": "No date. After Miles ate the corn in Feb 2078",
      "floor": 1,
+     "floorName": "Basement",
      "map": "",
      "photo": "",
      "steps": []
@@ -644,6 +727,7 @@
      "story": 10,
      "written": "No date. Veronica has given up on getting out",
      "floor": 1,
+     "floorName": "Basement",
      "map": "",
      "photo": "",
      "steps": []
@@ -695,8 +779,9 @@
     {
      "id": "008F8580",
      "n": 1,
-     "level": 1,
-     "levels": 3,
+     "level": 2,
+     "levels": 4,
+     "floorName": "",
      "map": "/wp-content/uploads/guide-images/hideouts/vault-63/vault-63-immortality-sector-cache-1-map.jpg",
      "photo": "",
      "closeup": "",
@@ -705,8 +790,9 @@
     {
      "id": "008F8588",
      "n": 2,
-     "level": 1,
-     "levels": 3,
+     "level": 2,
+     "levels": 4,
+     "floorName": "",
      "map": "/wp-content/uploads/guide-images/hideouts/vault-63/vault-63-immortality-sector-cache-2-map.jpg",
      "photo": "",
      "closeup": "",
@@ -715,8 +801,9 @@
     {
      "id": "008F857F",
      "n": 3,
-     "level": 2,
-     "levels": 3,
+     "level": 3,
+     "levels": 4,
+     "floorName": "",
      "map": "/wp-content/uploads/guide-images/hideouts/vault-63/vault-63-immortality-sector-cache-3-map.jpg",
      "photo": "",
      "closeup": "",
@@ -725,8 +812,9 @@
     {
      "id": "008F8587",
      "n": 4,
-     "level": 3,
-     "levels": 3,
+     "level": 4,
+     "levels": 4,
+     "floorName": "",
      "map": "/wp-content/uploads/guide-images/hideouts/vault-63/vault-63-immortality-sector-cache-4-map.jpg",
      "photo": "",
      "closeup": "",
@@ -802,7 +890,7 @@
     }
    ],
    "bossSpots": 3,
-   "minibossSpots": 3,
+   "minibossSpots": 2,
    "minibosses": [
     {
      "edid": "HIDE_WL_Miniboss_MrHandy_Saw",
@@ -814,7 +902,8 @@
      ],
      "armour": [
       "Troubleshooter's"
-     ]
+     ],
+     "photo": ""
     },
     {
      "edid": "HIDE_WL_Miniboss_Robobrain",
@@ -826,7 +915,8 @@
      ],
      "armour": [
       "Troubleshooter's"
-     ]
+     ],
+     "photo": ""
     },
     {
      "edid": "HIDE_WL_Miniboss_SentryBot",
@@ -866,6 +956,68 @@
      "armour": [
       "Troubleshooter's"
      ]
+    }
+   ],
+   "spots": [
+    {
+     "kind": "wildcard",
+     "n": 1,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "boss",
+     "n": 1,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 1,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 1,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "miniboss",
+     "n": 1,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "miniboss",
+     "n": 2,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "boss",
+     "n": 2,
+     "floor": "Floor 4"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 2,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 2,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "boss",
+     "n": 3,
+     "floor": "Floor 2"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 3,
+     "floor": "Floor 3"
+    },
+    {
+     "kind": "lieutenant",
+     "n": 3,
+     "floor": "Floor 1"
     }
    ],
    "lore": [],
@@ -917,6 +1069,7 @@
      "n": 1,
      "level": 1,
      "levels": 2,
+     "floorName": "",
      "map": "",
      "photo": "",
      "closeup": "",
@@ -927,6 +1080,7 @@
      "n": 2,
      "level": 1,
      "levels": 2,
+     "floorName": "",
      "map": "",
      "photo": "",
      "closeup": "",
@@ -937,6 +1091,7 @@
      "n": 3,
      "level": 2,
      "levels": 2,
+     "floorName": "",
      "map": "",
      "photo": "",
      "closeup": "",
@@ -947,6 +1102,7 @@
      "n": 4,
      "level": 2,
      "levels": 2,
+     "floorName": "",
      "map": "",
      "photo": "",
      "closeup": "",
@@ -994,7 +1150,8 @@
      ],
      "armour": [
       "Exterminator's"
-     ]
+     ],
+     "photo": ""
     },
     {
      "edid": "HIDE_WL_Miniboss_ImposterSheepsquatch",
@@ -1006,7 +1163,8 @@
      ],
      "armour": [
       "Troubleshooter's"
-     ]
+     ],
+     "photo": ""
     },
     {
      "edid": "HIDE_WL_Miniboss_MirelurkQueen",
@@ -1048,6 +1206,73 @@
      ]
     }
    ],
+   "spots": [
+    {
+     "kind": "wildcard",
+     "n": 1,
+     "floor": ""
+    },
+    {
+     "kind": "boss",
+     "n": 1,
+     "floor": ""
+    },
+    {
+     "kind": "lieutenant",
+     "n": 1,
+     "floor": ""
+    },
+    {
+     "kind": "lieutenant",
+     "n": 1,
+     "floor": ""
+    },
+    {
+     "kind": "miniboss",
+     "n": 1,
+     "floor": ""
+    },
+    {
+     "kind": "miniboss",
+     "n": 2,
+     "floor": ""
+    },
+    {
+     "kind": "miniboss",
+     "n": 3,
+     "floor": ""
+    },
+    {
+     "kind": "boss",
+     "n": 2,
+     "floor": ""
+    },
+    {
+     "kind": "lieutenant",
+     "n": 2,
+     "floor": ""
+    },
+    {
+     "kind": "lieutenant",
+     "n": 2,
+     "floor": ""
+    },
+    {
+     "kind": "boss",
+     "n": 3,
+     "floor": ""
+    },
+    {
+     "kind": "lieutenant",
+     "n": 3,
+     "floor": ""
+    },
+    {
+     "kind": "lieutenant",
+     "n": 3,
+     "floor": ""
+    }
+   ],
    "lore": [
     {
      "id": "008F2B27",
@@ -1070,6 +1295,7 @@
      "story": null,
      "written": "",
      "floor": null,
+     "floorName": "",
      "map": "",
      "photo": "",
      "steps": []
@@ -1095,6 +1321,7 @@
      "story": null,
      "written": "",
      "floor": null,
+     "floorName": "",
      "map": "",
      "photo": "",
      "steps": []
@@ -1120,6 +1347,7 @@
      "story": null,
      "written": "",
      "floor": null,
+     "floorName": "",
      "map": "",
      "photo": "",
      "steps": []
@@ -1145,6 +1373,7 @@
      "story": null,
      "written": "",
      "floor": null,
+     "floorName": "",
      "map": "",
      "photo": "",
      "steps": []
@@ -1170,6 +1399,7 @@
      "story": null,
      "written": "",
      "floor": null,
+     "floorName": "",
      "map": "",
      "photo": "",
      "steps": []
@@ -1239,6 +1469,26 @@
      ],
      "count": 10
     }
+   ],
+   "boss": {
+    "name": "Lost Voltaic Commander",
+    "photo": ""
+   },
+   "lieutenant": {
+    "name": "Lost Voltaic Lieutenant",
+    "photo": ""
+   },
+   "wildcards": [
+    {
+     "name": "Lost Tempest",
+     "photo": "",
+     "rare": false
+    },
+    {
+     "name": "Lost Stormwalker",
+     "photo": "",
+     "rare": true
+    }
    ]
   },
   {
@@ -1282,6 +1532,26 @@
      ],
      "count": 1
     }
+   ],
+   "boss": {
+    "name": "Cultist Grand Revelator",
+    "photo": ""
+   },
+   "lieutenant": {
+    "name": "Cultist Lieutenant",
+    "photo": ""
+   },
+   "wildcards": [
+    {
+     "name": "Cultist Whisper",
+     "photo": "",
+     "rare": false
+    },
+    {
+     "name": "Sinister Mothman",
+     "photo": "",
+     "rare": true
+    }
    ]
   },
   {
@@ -1316,6 +1586,26 @@
       "Protectron Oppressor"
      ],
      "count": 10
+    }
+   ],
+   "boss": {
+    "name": "Master Tactical Unit",
+    "photo": ""
+   },
+   "lieutenant": {
+    "name": "Lieutenant Tactical Unit",
+    "photo": ""
+   },
+   "wildcards": [
+    {
+     "name": "Organics Disposal Unit",
+     "photo": "",
+     "rare": false
+    },
+    {
+     "name": "COB-E Prototype",
+     "photo": "",
+     "rare": true
     }
    ]
   },
@@ -1355,6 +1645,26 @@
       "Radhog"
      ],
      "count": 1
+    }
+   ],
+   "boss": {
+    "name": "Rust Guard Warmaster",
+    "photo": ""
+   },
+   "lieutenant": {
+    "name": "Rust Guard Lieutenant",
+    "photo": ""
+   },
+   "wildcards": [
+    {
+     "name": "Rust Raider Reaver",
+     "photo": "",
+     "rare": false
+    },
+    {
+     "name": "Rust Raider Savage",
+     "photo": "",
+     "rare": true
     }
    ]
   },
@@ -1409,6 +1719,26 @@
       "Mutant Hound Whelp"
      ],
      "count": 2
+    }
+   ],
+   "boss": {
+    "name": "Super Mutant Conquerer",
+    "photo": ""
+   },
+   "lieutenant": {
+    "name": "Super Mutant Lieutenant",
+    "photo": ""
+   },
+   "wildcards": [
+    {
+     "name": "Super Mutant Firestarter",
+     "photo": "",
+     "rare": false
+    },
+    {
+     "name": "Aberrant Mutant Hound",
+     "photo": "",
+     "rare": true
     }
    ]
   }
@@ -2575,6 +2905,81 @@
     ]
    }
   ],
+  "wildcardLoot": {
+   "legendary": [
+    {
+     "difficulty": "Easy",
+     "stars": 1
+    },
+    {
+     "difficulty": "Medium",
+     "stars": 2
+    },
+    {
+     "difficulty": "Hard",
+     "stars": 3
+    },
+    {
+     "difficulty": "Marked",
+     "stars": 3
+    }
+   ],
+   "ammo": {
+    "lowChance": [
+     "Mini Nuke",
+     "Missile",
+     "Fusion Core",
+     "Plasma Core"
+    ],
+    "meleeStimpak": true
+   },
+   "teamAmmo": [
+    {
+     "bonus": 25.0,
+     "rate": 25.0
+    },
+    {
+     "bonus": 50.0,
+     "rate": 50.0
+    },
+    {
+     "bonus": 75.0,
+     "rate": 75.0
+    },
+    {
+     "bonus": 100.0,
+     "rate": 100.0
+    }
+   ],
+   "items": [
+    {
+     "name": "Caps",
+     "rate": 20.8547,
+     "perks": []
+    },
+    {
+     "name": "Stimpak or Stimpak: Super or Stimpak: Diluted",
+     "rate": 25.0,
+     "perks": []
+    },
+    {
+     "name": "Grenades",
+     "rate": 5.0,
+     "perks": [
+      "Grenadier",
+      "Strong Arm"
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "enemy": "COB-E Prototype",
+     "name": "Corn",
+     "qty": 10,
+     "rate": 100.0
+    }
+   ]
+  },
   "titles": [
    {
     "id": "0097BE01",
@@ -28353,7 +28758,9 @@
     "lead": "Hideout Lead: Basic",
     "vendor": "Marshal Canton",
     "place": "The Trading Post, Skyline Valley",
-    "needs": "Chasing A Lead"
+    "needs": "Chasing A Lead",
+    "perDay": 9,
+    "minLevel": 20
    }
   ],
   "firstQuest": [

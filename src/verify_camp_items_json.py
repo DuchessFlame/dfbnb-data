@@ -75,6 +75,11 @@ CONTRACT = {
         "required": ["formId", "displayName", "obtainRoutes", "buildInfo", "bucket", "pages"],
         "coverage": {"imageUrl": 0.75, "craftingRequirements": 0.50},
     },
+    # Storage > Displays, with what each one holds - build_camp_displays_json.py.
+    "camp_displays.json": {
+        "required": ["formId", "displayName", "obtainRoutes", "buildInfo", "displays", "pages"],
+        "coverage": {"imageUrl": 0.90, "craftingRequirements": 0.80},
+    },
     "repair-bots.json": {
         "required": ["formId", "displayName", "obtainRoutes", "buildInfo"],
         "coverage": {"imageUrl": 0.90, "craftingRequirements": 0.90},

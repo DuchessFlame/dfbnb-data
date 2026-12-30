@@ -12,7 +12,7 @@ from its wiring in SeventySix.esm.
   bell     Bell_Free with DefaultActivateLinkedRefOnHit -> its linked enemy
   wildcard HIDEGangRoleWildcardSpawnMarker
 Also mapped, from the links on each Hideout's trigger: the three spots the gang boss
-can be in, the three miniboss spots and the three spots The Drifter can appear.
+can be in, the two lieutenant spots linked to each of those (30 Dec 2026), the three miniboss spots and the three spots The Drifter can appear.
 
 Run render_hideout_cache_maps.py FIRST: this reads data/hideouts/caches_<channel>.tsv.
 Usage (from dfbnb-data):
@@ -107,6 +107,10 @@ def main():
             if m and t in refs:
                 grp = {"hidelinkbossconfig": "boss", "hideminibossspawn": "miniboss", "hide_drifter_spawn": "drifter"}[m.group(1).lower()]
                 pts[x["c"]].append({"kind": grp, "f": t, "p": refs[t]["p"], "target": "", "n": int(m.group(2))})
+                if grp == "boss":            # each boss spot links to its own two lieutenant spots
+                    for k2, t2 in linked(t):
+                        if re.match(r"^HIDELinkLieutenant[A-Z]Keyword$", k2) and t2 in refs:
+                            pts[x["c"]].append({"kind": "lieutenant", "f": t2, "p": refs[t2]["p"], "target": "", "n": int(m.group(2))})
 
     os.makedirs(a.out, exist_ok=True)
     out = []
@@ -120,7 +124,7 @@ def main():
                      key=lambda q: (order.get(q["kind"], 0), round(q["p"][2] / 200), q["p"][0]))
         doors = sorted((q for q in pts[c] if q["kind"] == "door"), key=lambda q: (q["p"][2], q["p"][0]))
         wild = [q for q in pts[c] if q["kind"] == "wildcard"]
-        spots = [q for q in pts[c] if q["kind"] in ("boss", "miniboss", "drifter")]
+        spots = [q for q in pts[c] if q["kind"] in ("boss", "lieutenant", "miniboss", "wildcard", "drifter")]
         for lst in (btn, doors, wild):
             for i, q in enumerate(lst, 1):
                 q["n"] = i
@@ -152,21 +156,22 @@ def main():
             m.close(f"{h['name']} - Wildcard Enemy", [wl[0], ("Boss spot", None, hm.RED, "diamond")], q["p"], wm, os.path.join(tiles, q["map"]))
         shown = [q for q in spots if m.inside(q["p"])]      # one Vault 63 miniboss marker sits 130 m outside the building
         if shown:
-            col = {"boss": (hm.RED, "diamond", "Boss"), "miniboss": (hm.AMBER, "circle", "Miniboss"), "drifter": (hm.PURPLE, "square", "The Drifter")}
-            m.full(f"{h['name']} - Boss Spots", [(f"{col[k][2]} (spawns at 1 of these {n})", None, col[k][0], col[k][1])
+            lt = any(q["kind"] == "lieutenant" for q in shown)      # then boss and lieutenants share a number
+            col = {"boss": (hm.RED, "diamond", "Boss"), "lieutenant": (hm.BLUE, "circle", "Lieutenants"), "miniboss": (hm.AMBER, "circle", "Miniboss"), "wildcard": (hm.WHITE, "star", "Wildcard enemy"), "drifter": (hm.PURPLE, "square", "The Drifter")}
+            m.full(f"{h['name']} - Boss Spots", [("Lieutenants (same number as their boss)" if k == "lieutenant" else col[k][2] if n == 1 else f"{col[k][2]} (spawns at 1 of these {n})", None, col[k][0], col[k][1])
                     for k in col for n in [sum(q["kind"] == k for q in shown)] if n],
-                   [m.mark(q["p"], *col[q["kind"]][:2]) for q in shown],
-                   os.path.join(big, f"{sl}-boss-spots-map.jpg"))
-        for q in btn + doors + wild + spots:
+                   [dict(m.mark(q["p"], *col[q["kind"]][:2]), num=q["n"] if lt and q["kind"] in ("boss", "lieutenant") else None) for q in shown],
+                   os.path.join(big, f"{sl}-boss-spots-map.jpg"), crowded=True)
+        for q in btn + doors + wild + [q for q in spots if q["kind"] != "wildcard"]:
             near = [n for n, p in h["caches"] if abs(p[2] - q["p"][2]) < 160]
             bs = [b["p"] for b in spots if b["kind"] == "boss"]
             bs = [b for b in bs if abs(b[2] - q["p"][2]) < 160] or bs      # one on the same floor if there is one
             out.append([h["name"], sl, q["kind"], q["n"], q["target"], q.get("map", ""), ",".join(map(str, near)),
-                        round(min((math.dist(q["p"], b) for b in bs), default=0) / GAME_UNITS_PER_M), "%08X" % q["f"]] + ["%.1f" % v for v in q["p"]])
+                        round(min((math.dist(q["p"], b) for b in bs), default=0) / GAME_UNITS_PER_M), "%08X" % q["f"]] + ["%.1f" % v for v in q["p"]] + [hm.floor_name(c, q["p"][2]), int(m.inside(q["p"]))])
     tsv = os.path.join(REPO, "data", "hideouts", f"points_{ch}.tsv")
     with open(tsv, "w", encoding="utf-8", newline="\n") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(["hideout", "slug", "kind", "n", "target", "map", "same_floor_caches", "metres_to_boss_spot", "ref", "X", "Y", "Z"])
+        w.writerow(["hideout", "slug", "kind", "n", "target", "map", "same_floor_caches", "metres_to_boss_spot", "ref", "X", "Y", "Z", "floor", "on_map"])
         w.writerows(out)
     print(f"[point-maps] {tsv}  {len(out)} points")
     write_settings(esm, os.path.join(REPO, "data", "hideouts", f"settings_{ch}.tsv"))

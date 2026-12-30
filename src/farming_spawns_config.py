@@ -1765,6 +1765,9 @@ ROYAL_JELLY = {
     "name": "Royal Jelly",
     "page_title": "Royal Jelly Spawn Locations",
     "blurb": "Every known world spawn for Royal Jelly, grouped by region. Directions and photos are added by hand.",
+    # Honey Beasts drop the food one since the December 2026 patch: list who drops it,
+    # with the per-kill chance (build_farming_used_for._patch_creatures).
+    "creatures_per_type": True,
     "items": [
         {
             "formid": "00329C9E",
