@@ -10,7 +10,7 @@ Same placing as render_spawn_maps' interior maps:
 Centre and range come from Mappalachia.db (Space). House style: render_spawn_maps
 dots / labels / legend + map_watermark.
 """
-import os, sqlite3
+import csv, os, sqlite3
 from PIL import Image, ImageDraw
 import map_style
 import map_watermark
@@ -22,14 +22,19 @@ Image.MAX_IMAGE_PIXELS = None
 #   turn   the picture is turned so START is at the bottom and you run up the map
 #   look   a landmark for anyone who gets lost: (place, label, key line, shape)
 #   base   height of Floor 1; every floor is FLOOR_H higher. Steps or a landing part-way
-#          up count as the floor below ("You load in here (Floor 1)" in Vault 63).
+#          up count as the floor below. Vault 63's Floor 1 is the sunken garden with the
+#          church (Duchess, 30 Dec 2026), so you load in on Floor 2.
 # A Hideout that isn't listed is drawn the old way: north up, no floors, no START.
 LAYOUT = {
-    0x008AF3FE: {"start": (1792.0, -2688.0, 2304.0), "turn": 180, "base": 2048,
+    0x008AF3FE: {"start": (1792.0, -2688.0, 2304.0), "turn": 180, "base": 1536,
                  "look": ((128.0, -6912.0, 1792.0), "Church", "Church ({floor}): look for it if you get lost", "cross")},    # Vault 63 Immortality Sector
     0x0079B89D: {"start": (-2688.0, 14208.0, 3840.0), "turn": 180, "base": 2816},   # Forever Farm
 }
 FLOOR_H, FLOOR_SLACK = 512, 40
+# What each floor is called where the lowest isn't Floor 1 (Duchess, 30 Dec 2026: Forever
+# Farm is Basement, Floor 1, 2, 3). build_hideouts_json.py reads the same file, so maps and pages agree.
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "hideouts", "floor_names.tsv"), encoding="utf-8") as _fh:
+    FLOOR_NAMES = {(int(r["cell"], 16), int(r["floor"])): r["name"] for r in csv.DictReader(_fh, delimiter="\t")}
 LIME, WHITE = (166, 226, 46), (255, 255, 255)
 AMBER, BLUE, RED, CYAN, PURPLE = rsm.DOT_FILL, (120, 200, 255), (230, 80, 70), (90, 235, 255), (200, 130, 255)
 CLOSE_W, CLOSE_H, CLOSE_OUT = 1040, 650, 1600      # close-up: source pixels, output width
@@ -50,7 +55,7 @@ def floor_no(cell, z):
 
 def floor_name(cell, z):
     n = floor_no(cell, z)
-    return "" if n is None else f"Floor {n}" if n else "Below Floor 1"
+    return "" if n is None else FLOOR_NAMES.get((cell, n)) or (f"Floor {n}" if n else "Below Floor 1")
 
 
 class CellMap:

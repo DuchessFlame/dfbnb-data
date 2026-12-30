@@ -142,13 +142,18 @@ def lead_chance(E, parent, lead_list):
 def lead_extras(E, leads):
     """Vendor stock of leads, and what the first Hideout quest pays in leads."""
     shop, first = [], []
+    # "PerDiem_PurchaseLimit_..." in the shop entry's quantity slot = how many a player can
+    # buy a day; the number is that stat's start value (AVLIM export). 30 Dec 2026.
+    day = {r["EDID"]: r["Default"] for r in rows("AVLIM_Export_*.tsv")}
     for fid, edid in E.d.lvli.edid_by_formid.items():
         if edid == "Vendor_HIDE_MarshalCantonVendor":
             for x in E.d.lvli.entries_by_list.get(fid, []):
                 t = ref_parts(x.get("LVLO_Reference"))[0].upper()
                 if t in leads:
                     shop.append({"lead": leads[t], "vendor": "Marshal Canton", "place": "The Trading Post, Skyline Valley",
-                                 "needs": "Chasing A Lead" if "HIDE_Intro_CantonBreadcrumb" in str(x) else ""})
+                                 "needs": "Chasing A Lead" if "HIDE_Intro_CantonBreadcrumb" in str(x) else "",
+                                 "perDay": int(float(day.get(ref_parts(x.get("LVIG_QuantityGlobal"))[1]) or 0)) or None,
+                                 "minLevel": int(E.d.globs.value(ref_parts(x.get("LVOG_ChanceNoneGlobal"))[0]) or 0) or None})
     for g in rows("GMRW_Export_*.tsv"):
         if g.get("EDID") == "HIDE_QuestReward_Intro_CantonBreadcrumb_GMRW":
             t = ref_parts(g.get("RewardedItem"))[0].upper()
@@ -684,6 +689,9 @@ def places(active, locs, types, names):
         return lambda slug, n: [dict({"text": t}, **({"photo": pic(slug, p), "hasPhoto": True} if p else {}))
                                 for _, t, p in sorted(steps.get((slug, n), []))]
     cache_steps, button_steps, lore_steps = directions("cache"), directions("button"), directions("lore")
+    # floor_names.tsv: what each floor is called where the lowest is a basement (Forever Farm)
+    with open(os.path.join(DATA, "floor_names.tsv"), encoding="utf-8") as fh:
+        named = {(r["slug"], int(r["floor"])): r["name"] for r in csv.DictReader(fh, delimiter="\t")}
     lore = {}
     lp = os.path.join(DATA, f"lore_{CHANNEL}.json")
     if os.path.exists(lp):
@@ -699,7 +707,8 @@ def places(active, locs, types, names):
         for n, i in enumerate(items, 1):
             o, f = order.get(i["ref"]) or {}, floors.get(i["ref"]) or {}
             i.update({"n": n, "story": int(o["story"]) if o.get("story") else None, "written": o.get("written", ""),
-                      "floor": int(f["floor"]) if f.get("floor") else None, "map": pic(s, f"{s}-lore-{n}-map.jpg"),
+                      "floor": int(f["floor"]) if f.get("floor") else None,
+                      "floorName": (named.get((s, int(f["floor"]))) or f"Floor {f['floor']}") if f.get("floor") else "", "map": pic(s, f"{s}-lore-{n}-map.jpg"),
                       "photo": pic(s, f"{s}-lore-{n}-location.avif"), "steps": lore_steps(s, n)})
     words = lambda t: {w for w in re.findall(r"[a-z]+", t.lower()) if len(w) >= 5}
     out = {}
@@ -708,7 +717,7 @@ def places(active, locs, types, names):
         h = out.setdefault(s, {"name": r["hideout"], "slug": s, "active": r["hideout"].lower() in active, "caches": [], "points": [],
                                "bossSpots": 0, "minibossSpots": 0, "minibosses": [], "wildlife": [], "lore": lore.get(s, [])})
         n = int(r["n"])
-        h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]),
+        h["caches"].append({"id": r["ref"], "n": n, "level": int(r["level"]), "levels": int(r["levels"]), "floorName": named.get((s, int(r["level"])), ""),
                             "map": pic(s, f"{s}-cache-{n}-map.jpg"), "photo": pic(s, f"{s}-cache-{n}-location.avif"),
                             "closeup": pic(s, f"{s}-cache-{n}-close-up.avif"),
                             "steps": cache_steps(s, n)})
