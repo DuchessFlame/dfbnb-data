@@ -437,7 +437,6 @@
     "score_progression.json",
     "scoreboard_art.json",
     "scouts_banner_spawns/scouts_banner_spawns.json",
-    "scrap-breakdown.json",
     "season_images/coverage.json",
     "season_images/season_10_images.json",
     "season_images/season_11_images.json",
@@ -4143,6 +4142,9 @@
     "builds/pain_train.json": {
       "structural_change": true
     },
+    "builds/storage_mule.json": {
+      "structural_change": true
+    },
     "builds/tank_medic.json": {
       "structural_change": true
     },
@@ -5125,6 +5127,9 @@
         }
       ]
     },
+    "calculators/ammo_converter.json": {
+      "structural_change": true
+    },
     "calculators/ap_calculator.json": {
       "structural_change": true
     },
@@ -5149,6 +5154,9 @@
     "calculators/crafting_materials_calculator.json": {
       "structural_change": true
     },
+    "calculators/daily_rotation.json": {
+      "structural_change": true
+    },
     "calculators/food_buff_calculator.json": {
       "key": "edid",
       "added": [
@@ -5158,7 +5166,13 @@
       "removed": [],
       "changed": []
     },
+    "calculators/healing_calculator.json": {
+      "structural_change": true
+    },
     "calculators/hp_calculator.json": {
+      "structural_change": true
+    },
+    "calculators/hud_colour.json": {
       "structural_change": true
     },
     "calculators/legendary_mod_farming.json": {
@@ -5290,6 +5304,12 @@
         "ATX_ENTM_CAMP_Utility_WeatherStation_CherryBlossom",
         "SCORE_S28_ENTM_CAMP_CAMPPets_Deathclaw_AlbinoDC"
       ],
+      "removed": [],
+      "changed": []
+    },
+    "camp_displays.json": {
+      "key": "edid",
+      "added": [],
       "removed": [],
       "changed": []
     },
@@ -5559,6 +5579,12 @@
       "structural_change": true
     },
     "collectable_spawns_pint-sized-phantom-graves.json": {
+      "structural_change": true
+    },
+    "collectable_spawns_pint-sized-slasher-masks.json": {
+      "structural_change": true
+    },
+    "collectable_spawns_ranger-stash-locations.json": {
       "structural_change": true
     },
     "collectable_spawns_terminals.json": {
@@ -16815,7 +16841,40 @@
     "cryptids/aliens.json": {
       "structural_change": true
     },
+    "cryptids/angler.json": {
+      "structural_change": true
+    },
+    "cryptids/bigfoot.json": {
+      "structural_change": true
+    },
+    "cryptids/blue-devil.json": {
+      "structural_change": true
+    },
+    "cryptids/flatwoods-monster.json": {
+      "structural_change": true
+    },
+    "cryptids/grafton-monster.json": {
+      "structural_change": true
+    },
+    "cryptids/jersey-lesser-devils.json": {
+      "structural_change": true
+    },
+    "cryptids/megasloth.json": {
+      "structural_change": true
+    },
     "cryptids/mothman.json": {
+      "structural_change": true
+    },
+    "cryptids/ogua.json": {
+      "structural_change": true
+    },
+    "cryptids/sheepsquatch.json": {
+      "structural_change": true
+    },
+    "cryptids/snallygaster.json": {
+      "structural_change": true
+    },
+    "cryptids/wendigo.json": {
       "structural_change": true
     },
     "currency.json": {
@@ -16843,6 +16902,9 @@
       "structural_change": true
     },
     "currency_guides/guide-tadpole-badges.json": {
+      "structural_change": true
+    },
+    "currency_guides/guide-technical-data.json": {
       "structural_change": true
     },
     "currency_guides/guide-treasury-notes.json": {
@@ -17145,6 +17207,12 @@
     "farming_spawns/chems-addictol_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/chems-adrenal-reaction-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-antibiotics_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/chems-berry-mentats_spawns.json": {
       "structural_change": true
     },
@@ -17152,6 +17220,9 @@
       "structural_change": true
     },
     "farming_spawns/chems-blood-pack_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-blood-sac_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-buffout_spawns.json": {
@@ -17163,13 +17234,31 @@
     "farming_spawns/chems-calmex_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/chems-carnivore-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-chameleon-serum_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/chems-daddy-o_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-day-tripper_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/chems-disease-cure_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/chems-eagle-eyes-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-egg-head-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-electrically-charged-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-empath-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-fury_spawns.json": {
@@ -17178,13 +17267,31 @@
     "farming_spawns/chems-glowing-blood-pack_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/chems-glowing-blood_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/chems-grape-mentats_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-grounded-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-healing-factor-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-healing-salve_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-herbivore-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-herd-mentality-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-high-radiation-fluids_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-insect-repellent_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-marsupial-serum_spawns.json": {
@@ -17200,6 +17307,9 @@
       "structural_change": true
     },
     "farming_spawns/chems-overdrive_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-plague-walker-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-psycho_spawns.json": {
@@ -17223,7 +17333,16 @@
     "farming_spawns/chems-radaway_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/chems-scaly-skin-serum_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/chems-speed-demon-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-stealth-boy-mark-iii_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-stealth-boy_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-stimpak-diluted_spawns.json": {
@@ -17233,6 +17352,18 @@
       "structural_change": true
     },
     "farming_spawns/chems-stimpak_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-talons-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-tick-blood_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-twisted-muscles-serum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/chems-unstable-isotope-serum_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/chems-x-cell_spawns.json": {
@@ -17259,16 +17390,25 @@
       "removed": [],
       "changed": []
     },
+    "farming_spawns/frog-egg_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/funnel-cake_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/gum-drops_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/halloween-candy_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/honey_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/honeycomb_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/hotdog_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/imitation-seafood_spawns.json": {
@@ -17283,13 +17423,37 @@
     "farming_spawns/junk-beer-bottle_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/junk-garden-gnome_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/junk-pre-war-money_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/junk-teapot_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/mirelurk-egg_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/mothman-egg_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/mystery-candy_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/noodle-cup_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/nuka-cherry_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/nuka-cola-candy_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/nuka-cola-quantum-candy_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/nuka-cranberry_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/nuka-dark_spawns.json": {
@@ -17313,10 +17477,34 @@
     "farming_spawns/nuka-quantum_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/nuka-sunset-sarsaparilla_spawns.json": {
+      "key": "form_id",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "farming_spawns/nuka-twist_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/nuka-vaccinated_spawns.json": {
+      "key": "form_id",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "farming_spawns/nuka-victory-candy_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/nuka-wild_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/perfect-bubblegum_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/perfectly-preserved-pie_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/popcorn_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/pork-n-beans_spawns.json": {
@@ -17325,13 +17513,22 @@
     "farming_spawns/potato-crisps_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/pre_war_food_pages.json": {
+      "structural_change": true
+    },
     "farming_spawns/purified-water_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/radscorpion-egg_spawns.json": {
       "structural_change": true
     },
+    "farming_spawns/radtoad-egg_spawns.json": {
+      "structural_change": true
+    },
     "farming_spawns/royal-jelly_spawns.json": {
+      "structural_change": true
+    },
+    "farming_spawns/rudys-canned-pozole_spawns.json": {
       "structural_change": true
     },
     "farming_spawns/salisbury-steak_spawns.json": {
@@ -17377,6 +17574,12 @@
     "harvest_boosts.json": {
       "structural_change": true
     },
+    "help_menu.json": {
+      "key": "edid",
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
     "home-events.json": {
       "structural_change": true
     },
@@ -17393,6 +17596,9 @@
         "co_LegendaryShard_MoveSpeedSights"
       ],
       "changed": []
+    },
+    "legendary_mod_drop_chances.json": {
+      "structural_change": true
     },
     "legendary_mod_index.json": {
       "structural_change": true
@@ -18270,7 +18476,13 @@
     "letters_numbers.json": {
       "structural_change": true
     },
+    "load_screens.json": {
+      "structural_change": true
+    },
     "locations/all_locations.json": {
+      "structural_change": true
+    },
+    "magazine_location_pages.json": {
       "structural_change": true
     },
     "magazine_spawns/magazines_spawns.json": {
@@ -20267,13 +20479,73 @@
     "meat.json": {
       "structural_change": true
     },
+    "meat/angler.json": {
+      "structural_change": true
+    },
+    "meat/brahmin.json": {
+      "structural_change": true
+    },
+    "meat/cat.json": {
+      "structural_change": true
+    },
+    "meat/chicken.json": {
+      "structural_change": true
+    },
     "meat/deathclaw.json": {
+      "structural_change": true
+    },
+    "meat/fox.json": {
+      "structural_change": true
+    },
+    "meat/frog.json": {
+      "structural_change": true
+    },
+    "meat/glowing-meat.json": {
+      "structural_change": true
+    },
+    "meat/gulper.json": {
+      "structural_change": true
+    },
+    "meat/hermit-crab.json": {
+      "structural_change": true
+    },
+    "meat/iguana.json": {
+      "structural_change": true
+    },
+    "meat/megasloth.json": {
+      "structural_change": true
+    },
+    "meat/mirelurk-queen.json": {
+      "structural_change": true
+    },
+    "meat/mirelurk.json": {
+      "structural_change": true
+    },
+    "meat/mole-rat.json": {
+      "structural_change": true
+    },
+    "meat/mongrel-dog.json": {
       "structural_change": true
     },
     "meat/mutant-hound.json": {
       "structural_change": true
     },
+    "meat/opossum.json": {
+      "structural_change": true
+    },
+    "meat/owlet.json": {
+      "structural_change": true
+    },
+    "meat/pheasant.json": {
+      "structural_change": true
+    },
+    "meat/rabbit.json": {
+      "structural_change": true
+    },
     "meat/radhog.json": {
+      "structural_change": true
+    },
+    "meat/radrat.json": {
       "structural_change": true
     },
     "meat/radstag.json": {
@@ -20283,6 +20555,21 @@
       "structural_change": true
     },
     "meat/radturkey.json": {
+      "structural_change": true
+    },
+    "meat/scorchbeast.json": {
+      "structural_change": true
+    },
+    "meat/sheepsquatch.json": {
+      "structural_change": true
+    },
+    "meat/squirrel.json": {
+      "structural_change": true
+    },
+    "meat/wolf.json": {
+      "structural_change": true
+    },
+    "meat/yao-guai.json": {
       "structural_change": true
     },
     "menu-items.json": {
@@ -20309,7 +20596,13 @@
     "no_plan_apparel_unresolved.json": {
       "structural_change": true
     },
+    "npc_spawns.json": {
+      "structural_change": true
+    },
     "nuka_cola_spawns_cherry.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_cranberry.json": {
       "structural_change": true
     },
     "nuka_cola_spawns_dark.json": {
@@ -20328,6 +20621,15 @@
       "structural_change": true
     },
     "nuka_cola_spawns_quantum.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_sunset-sarsaparilla.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_twist.json": {
+      "structural_change": true
+    },
+    "nuka_cola_spawns_vaccinated.json": {
       "structural_change": true
     },
     "nuka_cola_spawns_wild.json": {
@@ -42378,7 +42680,8 @@
           "key": "PLAN_008E069B",
           "label": "Plan: Pint-Sized Slasher Hat - Orange",
           "fields": [
-            "changes"
+            "changes",
+            "obtain_routes"
           ]
         },
         {
@@ -45845,13 +46148,6 @@
           ]
         },
         {
-          "key": "PlayerTitles_Suffix_Researcher",
-          "label": "PlayerTitles_Suffix_Researcher",
-          "fields": [
-            "debug"
-          ]
-        },
-        {
           "key": "SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw",
           "label": "SCORE_MiniSeason_2025_AppalachianOutlaws_PlayerTitles_Suffix_Outlaw",
           "fields": [
@@ -45985,13 +46281,6 @@
           "fields": [
             "imageUrl",
             "images"
-          ]
-        },
-        {
-          "key": "SFS09_PlayerTitles_Suffix_Manager",
-          "label": "SFS09_PlayerTitles_Suffix_Manager",
-          "fields": [
-            "debug"
           ]
         }
       ]
@@ -49524,9 +49813,160 @@
       "key": "edid",
       "added": [],
       "removed": [],
-      "changed": []
+      "changed": [
+        {
+          "key": "AmmoResource10mm",
+          "label": "AmmoResource10mm",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource308caliber",
+          "label": "AmmoResource308caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource38caliber",
+          "label": "AmmoResource38caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource44caliber",
+          "label": "AmmoResource44caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource45caliber",
+          "label": "AmmoResource45caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource50caliber",
+          "label": "AmmoResource50caliber",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource556",
+          "label": "AmmoResource556",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResource5mm",
+          "label": "AmmoResource5mm",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourceFusionCell",
+          "label": "AmmoResourceFusionCell",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourceGammaCell",
+          "label": "AmmoResourceGammaCell",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourcePlasmaCartridge",
+          "label": "AmmoResourcePlasmaCartridge",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "AmmoResourceShotgunShell",
+          "label": "AmmoResourceShotgunShell",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FertilizerBrahminResource",
+          "label": "FertilizerBrahminResource",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource00",
+          "label": "FoodPackagedResource00",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource01",
+          "label": "FoodPackagedResource01",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource02",
+          "label": "FoodPackagedResource02",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource03",
+          "label": "FoodPackagedResource03",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodPackagedResource04",
+          "label": "FoodPackagedResource04",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FoodResource",
+          "label": "FoodResource",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "FusionCoreResource",
+          "label": "FusionCoreResource",
+          "fields": [
+            "releaseDate"
+          ]
+        },
+        {
+          "key": "OreMountBlairResource",
+          "label": "OreMountBlairResource",
+          "fields": [
+            "releaseDate"
+          ]
+        }
+      ]
     },
     "world_pet_challenges.json": {
+      "structural_change": true
+    },
+    "world_pet_rewards.json": {
       "structural_change": true
     },
     "world_pet_types.json": {
