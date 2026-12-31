@@ -771,7 +771,8 @@ def main():
         d = jload(os.path.join(CURVE_ROOT, curve_file.get(edid, "-")))
         return [(p["x"], p["y"]) for p in d["curve"]] if d else None
 
-    gamedata = legendary_mod_values.game(avlim, newest(tsv_dir, "SPEL_Export_*_EFFECTS.tsv", live_tsv), curve_points)
+    gamedata = legendary_mod_values.game(avlim, newest(tsv_dir, "SPEL_Export_*_EFFECTS.tsv", live_tsv), curve_points,
+                                        newest(tsv_dir, "GLOB_Export_*.tsv", live_tsv))
     codes = wording.get("codes", {})
     descs = wording.get("desc", {})
     notes = wording.get("creatureNotes", {})

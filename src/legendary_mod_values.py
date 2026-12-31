@@ -12,6 +12,7 @@ tables(item, written, labels) -> [{to, head, rows, cap, smooth}]
     written  the checked "What it does" wording [{to, text}], or None when the game text is shown
 """
 import csv
+import math
 import re
 
 PIECES = "Pieces worn"
@@ -317,7 +318,7 @@ STATS = {
 }
 
 
-def game(avlim_tsv, spel_tsv, curve_points):
+def game(avlim_tsv, spel_tsv, curve_points, glob_tsv=None):
     """What tables() needs beyond the star pages: stat limits, spell effects, curve lookup."""
     lim, spel = {}, []
     if avlim_tsv:
@@ -328,7 +329,32 @@ def game(avlim_tsv, spel_tsv, curve_points):
         with open(spel_tsv, encoding="utf-8-sig", errors="replace", newline="") as f:
             spel = [r for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
                     if (r.get("MAGA_AVIF_EDID") or "").startswith("LGND_") or (r.get("SPEL_EDID") or "").endswith("Cooldown")]
-    return {"lim": lim, "spel": spel, "curve": curve_points}
+    feral = None
+    if glob_tsv:
+        with open(glob_tsv, encoding="utf-8-sig", errors="replace", newline="") as f:
+            for r in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if len(r) > 2 and r[1] == FERAL_MAX:
+                    feral = float(r[2])
+    return {"lim": lim, "spel": spel, "curve": curve_points, "feral": feral}
+
+
+# a ghoul's Feral meter counts up from 0 (not feral) to this
+FERAL_MAX = "GHL_SURV_FeralThreshold_5_Max"
+
+
+def _feral_table(to, outs, g):
+    """Feral's: each kill adds a set amount to the Feral meter, shown as a share of the whole meter."""
+    top = (g or {}).get("feral")
+    for o in outs if top else []:
+        m = re.match(r"\+(\d+(?:\.\d+)?) GHL SURV Feral$", o.get("text") or "")
+        if not m:
+            continue
+        per = float(m.group(1))
+        last = math.ceil(top / per)
+        return [{"to": to, "head": ["Kills", "Closer to feral"],
+                 "rows": [[str(k), n(per * k / top * 100, 0) + "%"] for k in (1, 5, 10, 20, 30) if k < last],
+                 "cap": f"fully feral in {last} kills, starting from a full meter", "smooth": False}]
+    return []
 
 
 def _edid(v):
@@ -440,7 +466,7 @@ def tables(item, written, labels, gd=None):
         label = labels.get(f"{key}|{side}") or labels.get(key)
         text = next((d["text"] for d in written or [] if not d.get("to") or set(d["to"]) & set(to)), "")
         outs = [o for o in g.get("outputs", []) if not o.get("internal")]
-        got = (_stat_table(to, outs, gd) or _cooldown_table(to, outs, gd) or _fullness_tables(to, outs, gd)
+        got = (_feral_table(to, outs, gd) or _stat_table(to, outs, gd) or _cooldown_table(to, outs, gd) or _fullness_tables(to, outs, gd)
                or _curve_tables(to, outs, label, any("eapon" in t for t in item.get("appliesTo") or [])) or _step_tables(to, outs, label) or _streak_value(to, outs, label)
                or _per_piece(to, outs, text, label) or _written_steps(to, text, label))
         out += [t for t in got if t]

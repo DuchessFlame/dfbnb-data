@@ -1399,6 +1399,38 @@ def item_drop_routes(D, P, omods, star):
     return out
 
 
+def item_drop_sources(D, P, omods, star, rows):
+    """One line per source for the Legendary Mod Index: the chance that a legendary item from it
+    comes with this mod, whatever type the item is (players can't pick; Duchess, 31 Dec 2026).
+    A record that can be several item types picks one evenly, and a source with several records
+    is averaged by how often it hands each one out. Rate None = two pools on one star, odds not
+    in the files. `rows` is item_drop_routes() for the same mod: it says which sources to list."""
+    want = {s: w for r in rows for s, w in zip(r["sources"], r["rows"])}
+    got = {s: [0.0, 0.0] for s in want}
+    for r in rows:
+        if r["rate"] is None:
+            for s in r["sources"]:
+                got[s] = None
+    if EVERYDAY in want and got[EVERYDAY]:          # four item types, picked evenly
+        got[EVERYDAY] = [1.0, sum(r["rate"] * len(r["items"]) for r in rows if r["rate"] and EVERYDAY in r["sources"]) / len(ITEM_ACCEPTS)]
+    for items, pools, sources in roll_items(D):
+        use = [s for s in sources if s != EVERYDAY and got.get(s)]
+        if not use or not any(st == star for _k, st in pools):
+            continue
+        tot = 0.0
+        for (kind, st), fids in pools.items():
+            if st == star and len(fids) == 1:
+                tot += sum(next((c for c in (P.chance(fids[0], om, it)[0] for om in omods) if c), 0.0)
+                           for it in POOL_ITEMS[kind] if it in items)
+        for s in use:
+            got[s][0] += sources[s]
+            got[s][1] += sources[s] * tot / len(items)
+    out = [{"source": s, "row": want[s], "rate": None if t is None else round(t[1] / t[0], 6),
+            "rateText": "" if t is None else pct(t[1] / t[0])} for s, t in got.items() if t is None or t[0]]
+    out.sort(key=lambda r: (r["rate"] is None, -(r["rate"] or 0), r["source"]))
+    return out
+
+
 def purveyor_routes(D, P, omods):
     """the Purveyor's stock: LGDIs referenced by her vendor list"""
     vendor_lists = {f for f, ed in D.L.edid_by_formid.items() if ed.startswith("LGV01_LL_Vendor_LegendaryItems")}
@@ -1733,7 +1765,8 @@ def build(src, outdir, channel):
             "noBox": bool(e.get("noBox")),
             # the mod box itself: no NonPlayerTradable keyword = tradeable
             "tradeable": "NonPlayerTradable" not in (misc.get("Keywords") or ""),
-            "obtain": {"learn": learn, "boxDrops": drops, "randomRoll": rolls, "itemDrops": item_drops, "purveyor": purv, "challenges": chals, "fixedOn": fixed},
+            "obtain": {"learn": learn, "boxDrops": drops, "randomRoll": rolls, "itemDrops": item_drops,
+                       "dropSources": item_drop_sources(D, P, omods, e["star"], item_drops), "purveyor": purv, "challenges": chals, "fixedOn": fixed},
             "outputs": blocks,
             "crafting": {"box": craft, "attach": attach},
             "technical": {
