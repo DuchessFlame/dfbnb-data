@@ -2010,6 +2010,22 @@ HONEY = {
     ],
     # The Freak Show: a dead Honey Beast with nothing on it (Duchess checked in game, 30 Dec 2026).
     "exclude_refs": ["38E524"],
+    # Beehives you open for Honey (CONT, list FFZ13_BeehiveHarvest_Loot: always 1, 2 or 3).
+    # All 177 are plain placed objects in SeventySix.esm, always on, no event behind them
+    # (checked 31 Dec 2026). Not here: E01F_Fasnacht_Beehive (477AFA), which is only on during
+    # Fasnacht Day.
+    "extra_world_bases": [
+        {"formid": "004E5EA6", "edid": "FFZ13_Forest_Beehive", "sig": "CONT", "source_type": "hive"},
+    ],
+    # What each spot is called on the page, one and many, in this order.
+    "source_labels": {
+        "direct": ["Honey", "Honey"],
+        "hive": ["Beehive", "Beehives"],
+        "npc": ["Honey Beast", "Honey Beasts"],
+    },
+    "source_notes": {"hive": "each gives 1 to 3 Honey"},
+    # Hives standing together share one photo block (15 metres, 70 units to the metre).
+    "group_within": {"hive": 1050},
     "farming_tips": {
         "spoils": False, "spoil_duration_hours": None, "base_weight": 0.25,
         "object_type": "Food", "yield_perk": None, "weight_perk": "thru_hiker",

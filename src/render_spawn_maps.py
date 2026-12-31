@@ -163,10 +163,10 @@ KIND_ORDER = ["kind-any", "kind-salt", "kind-pepper", "kind-sugar", "kind-spices
 
 # Shape per source type, so the key never leans on colour alone (colour-blind
 # readers, Duchess 31 Oct 2026). Anything unlisted is a circle.
-PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}, "honeycomb": {"npc": "diamond"}, "honey": {"npc": "diamond"},
+PAGE_TYPE_SHAPES = {"cranberries": {"direct": "diamond"}, "honeycomb": {"npc": "diamond"}, "honey": {"npc": "diamond", "hive": "square"},
                     "perfectly-preserved-pie": {"static": "diamond"}}
 PAGE_TYPE_COLOURS = {"cranberries": {"direct": (0, 209, 255)},   # cyan
-                     "honeycomb": {"npc": (0, 209, 255)}, "honey": {"npc": (0, 209, 255)},
+                     "honeycomb": {"npc": (0, 209, 255)}, "honey": {"npc": (0, 209, 255), "direct": (255, 120, 190)},
                      "perfectly-preserved-pie": {"machine": (255, 193, 7), "static": (0, 209, 255)}}
 TYPE_SHAPES = {
     "nest": "square",
@@ -188,7 +188,7 @@ PAGE_TYPE_LABELS = {
     "nuka-cola-machines": {"machine": "Nuka-Cola Machine"},
     "sugar-bombs": {"direct": "Fixed Spawns"},
     "honeycomb": {"direct": "Honeycomb", "npc": "Honey Beasts"},
-    "honey": {"direct": "Honey", "npc": "Honey Beasts"},
+    "honey": {"direct": "Honey", "npc": "Honey Beasts", "hive": "Beehives"},
     "brahmin": {"placement": "Live Brahmin", "corpse": "Dead Brahmin"},
     "rad-ant": {"placement": "Live Rad Ant", "corpse": "Dead Rad Ant"},
     "fossilised-scorched": {"static": "Petrified Corpse"},
@@ -873,6 +873,7 @@ def place_labels(d, rows, font, gap=None):
         return any(not (b[2] <= t[0] or b[0] >= t[2] or b[3] <= t[1] or b[1] >= t[3])
                    for t in taken)
 
+    numbers = gap is None
     for r in rows:
         bb = d.textbbox((0, 0), str(r["n"]), font=font)
         w, h = bb[2] - bb[0], bb[3] - bb[1]
@@ -887,7 +888,7 @@ def place_labels(d, rows, font, gap=None):
                  (px + gap, py - gap - h), (px - gap - w, py - gap - h),
                  (px + gap, py + gap), (px - gap - w, py + gap)]
         choice = spots[0]
-        for step in (1, 2, 3):
+        for step in ((1,) if numbers else (1, 2, 3)):
             found = None
             for sx, sy in spots:
                 # step 2 / 3 push the same spot further out, one label-width at a time
@@ -901,6 +902,16 @@ def place_labels(d, rows, font, gap=None):
             if found:
                 choice = found
                 break
+        else:
+            # Crowded corner: look further out, all the way round, nearest first, so a number
+            # stays beside its own dot.
+            for reach in [1.2 + 0.2 * i for i in range(50)]:
+                ring = [(px - w / 2 + math.cos(a * math.pi / 8) * reach * DOT_D,
+                         py - h / 2 + math.sin(a * math.pi / 8) * reach * DOT_D) for a in range(16)]
+                free = [q for q in ring if not hits((q[0] - 4, q[1] - 4, q[0] + w + 4, q[1] + h + 4))]
+                if free:
+                    choice = free[0]
+                    break
         lx, ly = choice
         r["label_box"] = (lx - 4, ly - 4, lx + w + 4, ly + h + 4)
         taken.append(r["label_box"])
@@ -1126,6 +1137,18 @@ def _qty_boxes(d, rows, font):
     return out
 
 
+def _badge_size():
+    """(right edge, distance from the bottom to the top edge) of the logo box on a tile."""
+    if not _BADGE:
+        im = Image.new("RGB", (TILE_WIDTH, 1600))
+        x0, y0, x1, y1 = map_watermark.apply(im, corner="bottom-left", tile=False).getbbox()
+        _BADGE.append((x1, 1600 - y0))
+    return _BADGE[0]
+
+
+_BADGE = []
+
+
 def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn, kind="Fixed Spawns"):
     """THE fixed-spawn region tiles (Duchess, 24 Dec 2026): no dots. Each spot shows HOW
     MANY spawn there, in yellow, on the spot itself, with the title box top-left:
@@ -1199,6 +1222,14 @@ def render_qty_tiles(bg_path, rows, boxes, to_px, out_dir, title, name_fn, kind=
             if not under or y0 <= 0:
                 break
             y0 = max(0, y0 - int(math.ceil((m + lh + 20 - min(p[1] - p[3] for p in under)) / k)))
+
+        # And more map below when the logo box would sit on one (Honey, Skyline Valley, 31 Dec 2026).
+        bw, bh = _badge_size()
+        low = [p[1] + p[3] for _r, p in whole
+               if p[0] - p[2] < bw + 10 and p[1] + p[3] > h - bh - 10]
+        if low and y1 < S:
+            y1 = min(S, y1 + int(math.ceil((max(low) - (h - bh - 20)) / k)))
+            h = int((y1 - y0) * k)
 
         im = base.crop((x0, y0, x1, y1)).resize((TILE_WIDTH, h), Image.LANCZOS)
         im = map_watermark.apply(im, corner="bottom-left")

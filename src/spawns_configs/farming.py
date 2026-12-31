@@ -411,6 +411,56 @@ def _apply_guide_extras(cfg, regions_out):
     return ex
 
 
+def _attach_source_labels(cfg, regions_out):
+    """cfg["source_labels"] {source_type: [one, many]}: names every spot after what is there
+    ("Beehive #3"), writes each place's `breakdown`, and returns the page's own counts.
+
+    cfg["group_within"] {source_type: units}: spots of that type closer together than this
+    share one photo block, "Beehive #1 to #7", with every spot in its `refs`. A spot with
+    its own photo or directions stays on its own. Runs after _apply_guide_extras, so photo
+    groups made by hand are kept."""
+    names, page = cfg["source_labels"], {}
+    many = lambda k, n: names[k][0 if n == 1 else 1]
+    for loc in [l for r in regions_out for l in r["locations"]]:
+        blocks = {}
+        for s in loc["spawns"]:
+            blocks.setdefault(s["source_type"], []).append(s)
+        unknown = set(blocks) - set(names)
+        if unknown:
+            raise SystemExit(f"{cfg['slug']}: {loc['marker']}: no source_labels entry for {sorted(unknown)}")
+        out, rows = [], []
+        for k in [k for k in names if k in blocks]:
+            sps, limit = blocks[k], (cfg.get("group_within") or {}).get(k)
+            if limit:
+                groups = []
+                for s in sps:
+                    own = any(s.get(f) for f in ("image_top", "image_bottom", "directions", "refs"))
+                    near = [] if own else [g for g in groups if not g[0] and any(
+                        ((s["coords"][0] - o["coords"][0]) ** 2
+                         + (s["coords"][1] - o["coords"][1]) ** 2) ** 0.5 <= limit for o in g[1])]
+                    groups = [g for g in groups if g not in near] + [
+                        (own, [o for g in near for o in g[1]] + [s])]
+                sps = []
+                for _own, g in sorted(groups, key=lambda g: min(o["ref"] for o in g[1])):
+                    g.sort(key=lambda o: o["ref"])
+                    if len(g) > 1:
+                        g[0]["refs"] = [o["ref"] for o in g]
+                    sps.append(g[0])
+            total, n = sum(len(s.get("refs") or [1]) for s in sps), 0
+            for s in sps:
+                size = len(s.get("refs") or [1])
+                s["label"] = names[k][0] + ("" if total == 1 else f" #{n + 1}" if size == 1
+                                            else f" #{n + 1} to #{n + size}")
+                if (cfg.get("source_notes") or {}).get(k):
+                    s["note"] = cfg["source_notes"][k]
+                n += size
+            out += sps
+            page[k] = page.get(k, 0) + total
+            rows.append({"label": many(k, total), "count": total, "rate_key": "static", "note": ""})
+        loc["spawns"], loc["breakdown"] = out, rows
+    return [{"count": page[k], "label": many(k, page[k])} for k in names if page.get(k)]
+
+
 def _counts_by_item(cfg, tbls, seen):
     """[{count, label}] per item of a multi-item set, fixed spawns only."""
     _world, static_item = _origin_maps(cfg, tbls)
@@ -539,6 +589,7 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
                 reg["locations"].sort(key=lambda l: l["marker"].lower())
 
     extras = _apply_guide_extras(cfg, regions_out)
+    source_counts = _attach_source_labels(cfg, regions_out) if cfg.get("source_labels") else None
 
     # Events & Activities — event/activity reward ROOTS in the closure (§9k):
     # keyword pass + QUEST reward registry, with nested loot-bag sub-lists
@@ -588,6 +639,8 @@ def build_one(cfg, tbls, geo, cur, cache, db_ok, generated, dist_dir, channel="l
         internal.stamp(doc, regions_out, cache)
     if cfg.get("count_by_item"):
         doc["fixed_counts"] = _counts_by_item(cfg, tbls, seen)
+    if source_counts:
+        doc["fixed_counts"] = source_counts
     if cfg.get("spawn_kinds"):
         doc["fixed_counts"] = _attach_kinds(cfg, tbls, regions_out, cache)
         doc["spawn_kinds_note"] = cfg.get("spawn_kinds_note")
