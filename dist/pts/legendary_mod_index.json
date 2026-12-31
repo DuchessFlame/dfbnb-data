@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-31T06:53:01Z",
+ "generated": "2026-12-31T11:17:43Z",
  "channel": "pts",
  "count": 149,
  "builds": [
@@ -5461,11 +5461,45 @@
    "desc": [
     {
      "to": [],
-     "text": "Ghouls only: kills with this weapon fill your Feral meter faster."
+     "text": "Ghouls only: each kill with this weapon makes you go feral faster."
     }
    ],
    "descSource": "written",
-   "values": [],
+   "values": [
+    {
+     "to": [
+      "Melee weapons"
+     ],
+     "head": [
+      "Kills",
+      "Closer to feral"
+     ],
+     "rows": [
+      [
+       "1",
+       "3%"
+      ],
+      [
+       "5",
+       "15%"
+      ],
+      [
+       "10",
+       "30%"
+      ],
+      [
+       "20",
+       "61%"
+      ],
+      [
+       "30",
+       "91%"
+      ]
+     ],
+     "cap": "fully feral in 34 kills, starting from a full meter",
+     "smooth": false
+    }
+   ],
    "abbr": {
     "codes": [],
     "note": ""
