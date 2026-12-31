@@ -11,7 +11,7 @@ built from them:
 
   dist/legendary_star_pages/{1..4}-star.json   (build_legendary_star_pages_json.py)
       every legendary mod, what it does, which items it fits, the scrap-to-learn
-      chance (COBJ2 co_LegendaryShard_* -> GLOB Learn_Scrap_Chance_LegendaryShard_N),
+      chance (GMST fLegendaryModShardChance, scrapping an item),
       where the mod box drops (rng76 rates), the Purveyor (LGDI pools + ScripCost)
   dist/unique_weapons_armour/unique_weapons_armour.json
       (build_unique_weapons_armour_json.py)

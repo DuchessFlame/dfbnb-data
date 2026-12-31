@@ -1560,6 +1560,16 @@ def learn_info(D, cobj_fid):
     return method, chance, (gf.group(2) if gf else "")
 
 
+ITEM_LEARN_GMST = "fLegendaryModShardChance"
+
+
+def item_learn_chance(D):
+    """percent chance to learn a mod plan when a legendary ITEM is scrapped: flat, the same
+    for every star. The recipe's own learn chance (learn_info) is for scrapping the MOD BOX."""
+    v = fnum(D.gmst.get(ITEM_LEARN_GMST))
+    return round(v * 100, 4) if v else None
+
+
 # ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
@@ -1676,8 +1686,13 @@ def build(src, outdir, channel):
             if cr:
                 cfid = q(cr["COBJ_FormID"]).upper()
                 method, chance, glob_ed = learn_info(D, cfid)
-                learn = {"method": method, "chance": chance, "chanceText": (fmt(chance) + "%") if chance is not None else "",
-                         "glob": glob_ed}
+                # chance = scrapping an item with the mod on it; boxChance = scrapping its mod box
+                item_ch = item_learn_chance(D) if re.search(r"scrap", method, re.I) else None
+                ch = item_ch if item_ch is not None else chance
+                learn = {"method": method, "chance": ch, "chanceText": (fmt(ch) + "%") if ch is not None else "",
+                         "glob": ITEM_LEARN_GMST if item_ch is not None else glob_ed,
+                         "boxChance": chance, "boxChanceText": (fmt(chance) + "%") if chance is not None else "",
+                         "boxGlob": glob_ed}
                 craft = {"workbench": WORKBENCH.get(q(cr.get("BNAM_EDID")), BG.camel(q(cr.get("BNAM_EDID")))),
                          "components": components(D, cr.get("FVPA")),
                          "recipe": q(cr["COBJ_EDID"]) + " [COBJ:" + cfid + "]",
@@ -1745,7 +1760,8 @@ def build(src, outdir, channel):
         return D.glob_by_edid.get(ed)
     shard_chance = {s: g(f"LegendaryShards_DropChance_{s}Star") for s in range(1, 5)}
     shared = {
-        "learnChance": {s: g(f"Learn_Scrap_Chance_LegendaryShard_{s}") for s in range(1, 5)},
+        "learnChance": {s: item_learn_chance(D) or g(f"Learn_Scrap_Chance_LegendaryShard_{s}") for s in range(1, 5)},
+        "boxLearnChance": {s: g(f"Learn_Scrap_Chance_LegendaryShard_{s}") for s in range(1, 5)},
         "boxStarChance": shard_chance,
         "gmst": {"fLegendaryModShardChance": fnum(D.gmst.get("fLegendaryModShardChance")),
                  "uLegendaryRarity": fnum(D.gmst.get("uLegendaryRarity"))},
