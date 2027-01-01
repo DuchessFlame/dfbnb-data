@@ -9,6 +9,9 @@ esm_location_contents.py - what is physically placed where, for the All Location
     LOCITEMS_Export_<...>_Placements.tsv  one row per cell + base record: how many are placed
     LOCITEMS_Export_<...>_Doors.tsv       every load door: which cell it is in, which cell it opens
     LOCITEMS_Export_<...>_Cells.tsv       which exterior cells each Location (LCTN) owns
+    LOCITEMS_Export_<...>_Others.tsv      named things you can use or pick up that are placed in the
+                                          world but NOT kept above: one row per record. Only for
+                                          src/whats_there_new_kinds.py, which flags new ones.
 
 One pass over the CELL and WRLD groups of SeventySix.esm (~15 s). Kept: food / drink / chems,
 apparel, armour, weapons, books, harvestable plants and ore, leveled lists, workbenches, power armour frames,
@@ -69,6 +72,14 @@ def wanted_bases(esm):
         if any(e in vmad for e in eggs):
             out[r.fid] = "ACTI"
     return out
+
+
+WATCH = ("ACTI", "CONT", "FURN", "TERM", "MISC", "KEYM", "NOTE", "AMMO")
+
+
+def watched_bases(esm, kept):
+    return {r.fid: sig for sig in WATCH for r in esm.records[sig]
+            if r.fid not in kept and esm.lstring(r.full)}
 
 
 def _subs(d):
@@ -157,8 +168,11 @@ def export(esm):
     """{file suffix: lines} for export_from_esm.py."""
     clean = lambda s: re.sub(r"[\t\r\n]+", " ", s or "").strip()
     bases = wanted_bases(esm)
+    watch = watched_bases(esm, bases)
     doors = {r.fid for r in esm.records["DOOR"]}
-    refs, cells, door_at, door_to, seen = scan(esm.esm_path, bases, doors)
+    refs, cells, door_at, door_to, seen = scan(esm.esm_path, {**watch, **bases}, doors)
+    others, refs = [r for r in refs if r[1] in watch], [r for r in refs if r[1] not in watch]
+    seen -= len(others)
     print("  LOCITEMS: %d placed, %d left out (switched off when the world loads)"
           % (seen, seen - len(refs)))
 
@@ -198,4 +212,14 @@ def export(esm):
             w = struct.unpack_from("<I", raw)[0]
             got |= {(w, x, y) for y, x in struct.iter_unpack("<hh", raw[4:4 + (len(raw) - 4) // 4 * 4])}
         owned += ["%08X\t%08X\t%d\t%d" % ((r.fid,) + g) for g in sorted(got)]
-    return {"_Placements": place, "_Doors": links, "_Cells": owned}
+    names = {r.fid: r.full for sig in WATCH for r in esm.records[sig] if r.fid in watch}
+    count, where = defaultdict(int), {}
+    for _fid, base, world, cell, _x, _y, _n in others:
+        count[base] += 1
+        name = cells.get(cell, (0, "", None, 0))
+        where.setdefault(base, clean(esm.lstring(name[2])) if name[2] else name[1])
+    rest = ["BaseFormID\tSig\tBaseEDID\tName\tCount\tFirstCell"]
+    for b in sorted(count):
+        rest.append("\t".join(["%08X" % b, watch[b], clean(esm.edid_of(b)), clean(esm.lstring(names[b])),
+                               str(count[b]), clean(where[b])]))
+    return {"_Placements": place, "_Doors": links, "_Cells": owned, "_Others": rest}

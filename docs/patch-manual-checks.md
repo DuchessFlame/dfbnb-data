@@ -117,3 +117,23 @@ Numbers are never reused. If a check becomes automatic, move it to "Retired" wit
 
 ## Retired
 (none yet)
+
+## List of All Locations (/df/data-mining/fallout-76-list-of-all-locations/)
+
+### 11. A new kind of thing that What's There would miss
+- Page:       the What's There box under every location
+- When:       after exports
+- Channel:    both
+- Now:        nothing waiting (1 Jan 2027). Everything placed in the world that the page doesn't show is listed in data/locations/whats_there_seen.tsv.
+- Check:      `python3 src/whats_there_new_kinds.py` (add `--pts` for PTS; about 30 s). It lists only things that were not there last time. Quest props, test rooms, CAMP and survival tent items need nothing. Look for anything a player can loot, pick, craft at or store things in.
+- If changed: tell Duchess what it is and where, and add a rule for it in src/location_contents.py (and tools/esm_location_contents.py when the export doesn't keep that type). Once every line has been looked at, run it again with `--seen` so it isn't listed again.
+- Last checked: 1 Jan 2027, both. 9 new on PTS, none belong on the page (prison bus tent, Agri-Bot collectron, a test vendor box, the Vault 63 Brain Extractor)
+
+### 12. New map locations need their map picture
+- Page:       the Map Marker Location box, and the region maps
+- When:       after push
+- Channel:    both
+- Now:        new places list themselves (from the REFR export, no Mappalachia needed) with their region and What's There. Only the map picture is made on the PC. No new places waiting on 1 Jan 2027.
+- Check:      in the build's "Build All Locations JSON" step, or by running src/build_locations_json.py, read the line `[locations] map markers from ...: N new (names)`. Compare the names with the pictures in the "01 Location Maps" folder.
+- If changed: tell Duchess the new, renamed and cut places. Draw the missing maps with src/render_all_locations_maps.py and give her the upload list.
+- Last checked: 1 Jan 2027, both, test run only (three places hidden from Mappalachia's list came back by themselves)

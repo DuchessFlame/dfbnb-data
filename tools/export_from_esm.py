@@ -6684,7 +6684,8 @@ def exp_snaps(esm):
     return {"_Templates": tmpl, "_Nodes": nodes}
 
 
-LOCITEMS_SIGS = ["ALCH", "ARMO", "BOOK", "FLOR", "LVLI", "WEAP", "FURN", "CONT", "ACTI", "DOOR", "LCTN"]
+LOCITEMS_SIGS = ["ALCH", "ARMO", "BOOK", "FLOR", "LVLI", "WEAP", "FURN", "CONT", "ACTI", "DOOR", "LCTN",
+                 "TERM", "MISC", "KEYM", "NOTE", "AMMO"]
 
 
 def exp_locitems(esm):
