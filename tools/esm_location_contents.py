@@ -12,7 +12,8 @@ esm_location_contents.py - what is physically placed where, for the All Location
 
 One pass over the CELL and WRLD groups of SeventySix.esm (~15 s). Kept: food / drink / chems,
 apparel, armour, weapons, books, harvestable plants and ore, leveled lists, workbenches, power armour frames,
-stash / scrap / ammo / aid storage boxes, and ammo box / first aid loot containers.
+stash / scrap / ammo / aid storage boxes, ammo box / first aid loot containers, nests and
+egg clutches.
 Not kept: anything switched off when the world loads (the reference's own Initially Disabled
 flag, or an enable parent that is off) - those only appear during a quest or event.
 Count = placed objects, times the stack count (XCNT) of an item placed as itself. A leveled
@@ -32,6 +33,7 @@ DISABLED, COMPRESSED = 0x800, 0x40000
 # storage boxes + power armour + benches: read off the record's own keywords
 KEEP_KW = re.compile(r"^(Workbench_General|FurnitureTypePowerArmor|StashBoxKeyword|LimitedTypeStorageKeyword_)")
 LOOT_BOX = re.compile(r"medkit|firstaid|ammobox", re.I)
+NEST = re.compile(r"nest|egg", re.I)            # location_contents.py keeps the ones that give an egg
 
 
 def _keywords(esm, rec):
@@ -58,8 +60,14 @@ def wanted_bases(esm):
         named[name][1] += 1
     for r, name, kept in conts:
         # a few boxes (the Burning Springs car boots) carry the name but not the keyword
-        if kept or (name and named[name][0] * 2 > named[name][1]) or LOOT_BOX.search(r.edid):
+        if kept or (name and named[name][0] * 2 > named[name][1]) or LOOT_BOX.search(r.edid) or NEST.search(r.edid):
             out[r.fid] = "CONT"
+    # Mirelurk eggs are activators whose script hands over the egg
+    eggs = [struct.pack("<I", r.fid) for r in esm.records["ALCH"] if "IngredientTypeEgg" in _keywords(esm, r)]
+    for r in esm.records["ACTI"]:
+        vmad = r.first("VMAD") or b""
+        if any(e in vmad for e in eggs):
+            out[r.fid] = "ACTI"
     return out
 
 

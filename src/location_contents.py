@@ -3,7 +3,7 @@ r"""
 location_contents.py - "What's There" on the All Locations page.
 
 What is physically placed at each location: pre-war food that is always there, other
-guaranteed food / drink / chems, apparel, power armour pieces and frames, weapons, magazine and bobblehead spots, plans, plants,
+guaranteed food / drink / chems, eggs, apparel, power armour pieces and frames, weapons, magazine and bobblehead spots, plans, plants,
 ore, workbenches, stash and storage boxes, ammo and first aid boxes.
 Called by build_locations_json.py. Nothing here is typed per location or per item.
 
@@ -23,6 +23,11 @@ Which place an interior belongs to
 What a spot gives
             rng76 on the leveled list placed there. Chance shown whenever it is under 100%.
             Food, drink and chems: ONLY spots that always have it (Duchess, 30 Dec 2026).
+Plants      sorted by what you pick, not by the plant's name (Duchess, 1 Jan 2027). A crop is anything
+            a C.A.M.P. food recipe grows from itself + fertilizer, so Corn (farms and planters)
+            and Wild Corn are both plantable, on their own lines. A Wild Tato Blossom gives a flower, so it is not Tato.
+Eggs        raw eggs (the game's IngredientTypeEgg keyword, minus cooked and pre-war food), lying
+            about, in a nest or as a clutch. These DO show under 100%, like plants.
 Weapons     many spots are tiered by level: a pipe gun at level 1, the Minigun from 35. The page
             names the top one and the level it starts at. Trap guns are left out.
 Magazines / bobbleheads
@@ -48,9 +53,10 @@ CELL = 4096.0
 APPALACHIA = "0025DA15"
 SURE = 0.99995
 
+CROPS, PLANTS = "Plantable Crops", "Other Plants (Not Plantable)"
 GROUPS = ["Pre-War Food", "Other Food, Drinks & Chems", "Apparel", "Magazines", "Bobbleheads",
           "Power Armour", "Power Armour Frames", "Weapons",
-          "Plans & Recipes", "Crops & Plants", "Ore, Wood & Resources", "Workbenches",
+          "Plans & Recipes", CROPS, PLANTS, "Eggs", "Ore, Wood & Resources", "Workbenches",
           "Stash & Storage Boxes", "Ammo & First Aid Boxes"]
 # test and holding rooms no player can reach
 DEV_CELL = re.compile(r"^(z*cut|zzz|debug|warehouse|packin|test|qa|76qa|76holding|76ds|76test|76quest)|debug|testcell", re.I)
@@ -152,6 +158,28 @@ class Records:
         self.no_cn -= {(r.get("LVLI_FormID") or "").upper() for r in _rows(new("LVLI_Export_*_LVLI_Entries.tsv"))
                        if not all(blank(r.get(c)) for c in ("LVOV_ChanceNoneValue", "LVOG_ChanceNoneGlobal",
                                                             "LVOC_ChanceNoneCurve"))}
+        # crops: workshop recipes made of fertilizer + one thing a plant gives
+        by_edid = {self.edid[f]: f for f, s in self.sig.items() if s == "ALCH"}
+        self.crops = set()
+        for r in _rows(new("COBJ_Export_*.tsv")):
+            need = [x.split(":")[0] for x in (r.get("FVPA") or "").split("|") if x]
+            if "Workshop" in (r.get("BNAM_EDID") or "") and len(need) == 2 and "c_Fertilizer" in need \
+                    and not plan_sources.is_cut_content(r.get("COBJ_EDID") or ""):
+                self.crops |= {by_edid[x] for x in need if x in by_edid}
+        cooked = {(r.get("CNAM_FormID") or "").upper() for r in _rows(new("COBJ_Export_*.tsv"))}
+        self.eggs = {f for f, s in self.sig.items() if s == "ALCH" and "IngredientTypeEgg" in self.kw[f]
+                     and f not in cooked and not self.kw[f] & self.prewar_kw}
+        # activators whose script gives an egg, and nests / clusters whose loot list does
+        self.egg_from = {}
+        for r in _rows(new("ACTI_Export_*_ACTI.tsv")):
+            got = set(re.findall(r"=([0-9A-F]{8}):\w+:ALCH", r.get("VMAD_Scripts") or "")) & self.eggs
+            if got:
+                self.egg_from[r["ACTI_FormID"].upper()] = [(e, 1.0, "") for e in sorted(got)]
+        for r in _rows(new("LVLI_Export_*_LVLI_Refs.tsv")):
+            lst = (next(iter(r.values())) or "").upper()
+            for c in re.findall(r"([0-9A-F]{8}):\w*(?:nest|egg)\w*:CONT", "|".join(v for v in r.values() if isinstance(v, str)), re.I):
+                got = self.leaves(lst) & self.eggs
+                self.egg_from[c] = [(e, self.rng.appearance_prob(lst, {e}), self.name.get(c, "")) for e in sorted(got)]
         self.where_memo = {}
         self.loc_kw, self.loc_parent = {}, {}
         for r in _rows(new("LCTN_Export_*_LCTN.tsv")):
@@ -278,8 +306,15 @@ class Classifier:
 
     def _one(self, f, sig, p=1.0):
         r, name, edid = self.r, self.r.name.get(f, ""), self.r.edid.get(f, "")
+        if f in r.egg_from:
+            for e, chance, box in r.egg_from[f]:
+                nest = "" if not box else " (in a %s)" % box
+                return ("Eggs", r.name[e] + nest, _chance(chance), [])
+            return None
         if not name or plan_sources.is_cut_content(edid):
             return None
+        if sig == "ALCH" and f in r.eggs:
+            return ("Eggs", name, _chance(p), [])
         if sig == "ALCH":
             return (self._food([f]), name, _chance(p), []) if p >= SURE else None
         if sig == "ARMO":
@@ -301,7 +336,7 @@ class Classifier:
             if "Workbench_General" in kws and "BlockPlayerActivation" not in kws:
                 return ("Workbenches", name, "", [])
         if sig == "CONT":
-            if re.search(r"empty", edid, re.I):
+            if re.search(r"empty|nest|egg", edid, re.I):         # a nest with an egg in it is handled above
                 return None
             if "Workbench_General" in r.kw[f]:
                 return ("Workbenches", name, "", [])
@@ -356,11 +391,16 @@ class Classifier:
         got = {g for g in got if g in r.sig}
         if not got:                                     # picked-clean model, scenery
             return None
+        if got <= r.eggs:
+            return ("Eggs", r.name[f], _chance(p), [])
         plant = re.search(r"flora|plant", r.edid[f], re.I) or all(r.sig[g] == "ALCH" for g in got)
-        name = r.name[f]
+        if got <= r.crops:
+            wild = "Wild " if r.name[f].startswith("Wild ") else ""
+            return (CROPS, wild + re.sub(r"^Wild ", "", r.name[min(got)]), _chance(p), [])
+        name = re.sub(r"^Wild ", "", r.name[f]) if plant else r.name[f]
         if re.search(r"[a-z][A-Z]", name):              # "BloodLeaf" -> "Bloodleaf"
             name = name.capitalize()
-        return ("Crops & Plants" if plant else "Ore, Wood & Resources", name, _chance(p), [])
+        return (PLANTS if plant else "Ore, Wood & Resources", name, _chance(p), [])
 
     def _list(self, f, at):
         r = self.r
@@ -384,6 +424,8 @@ class Classifier:
             return None
         here = r.leaves(f, at) or leaves
         p = r.appearance(f, at)
+        if sigs == {"ALCH"} and leaves <= r.eggs:
+            return self._pool("Eggs", here, p, "egg")
         if sigs == {"ALCH"}:
             if p < SURE:
                 return None
