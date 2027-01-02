@@ -26,7 +26,7 @@ from spawns_engine import chance_split as cs
 from spawns_engine import internal
 from split_chance_spawns import farming_geo
 
-PAGES = ("canned-coffee", "cream", "honey", "honeycomb", "hotdog", "purified-water", "royal-jelly")
+PAGES = ("canned-coffee", "cooking-oil", "cream", "honey", "honeycomb", "hotdog", "purified-water", "royal-jelly")
 # Only things lying in the world are fixed spawns. Honey keeps its Honey Beasts: they
 # always drop it.
 FIXED_SOURCES = {"purified-water": ["direct", "static"]}
