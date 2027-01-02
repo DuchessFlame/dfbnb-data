@@ -72,6 +72,7 @@ if HERE not in sys.path:
 import tsv_source                         # noqa: E402
 import camp_build_menu                    # noqa: E402
 import camp_budget                        # noqa: E402
+import buff_effects                       # noqa: E402
 import build_camp_items_json as C         # noqa: E402  shared CAMP helpers
 
 csv.field_size_limit(10 ** 9)
@@ -364,6 +365,12 @@ def output_for(D, o, name):
             durs = [C.safe_float(r.get("EFIT_Duration") or "") or 0 for r in D.spel.get(cd[0], [])]
             if durs and max(durs) > 0:
                 out_rows.append(f"Cooldown: {_fmt_secs(max(durs))}")
+                if isinstance(props.get("CooldownKeyword"), tuple):
+                    # the cooldown sits on the player, shared by every machine using this spell
+                    note = buff_effects.player_cooldown_note(
+                        C.clean_str(D.spel[cd[0]][0].get("SPEL_FULL") or ""), max(durs))
+                    if note:
+                        notes.append(note)
         info = "Pay to dispense one random item from the list below."
     # collectors / purifiers: RESO whose actor value is one of the CONT's
     # properties (Water, DirtyWater, ResourceAV_*). The property value is how

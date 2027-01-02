@@ -34,6 +34,25 @@ def _n(v):
     return str(int(v)) if v == int(v) else str(v)
 
 
+def player_cooldown_note(spell_name, seconds):
+    """Note for a machine whose script puts its cooldown SPEL on the player and
+    checks the player for the CooldownKeyword (Duchess, 2 Jan 2027). Every
+    machine that casts the same spell shares the timer, so the group is named
+    from the spell: "Sunset Sarsaparilla Vending Machine Cooldown"."""
+    group = re.sub(r"\s*Cooldown$", "", (spell_name or "").strip())
+    group = re.sub(r"\bVending Machine$", "machine", group)
+    if not group or not seconds or seconds <= 0:
+        return ""
+    for size, unit in ((3600, "hour"), (60, "minute"), (1, "second")):
+        if seconds % size == 0:
+            length = f"{int(seconds // size)}-{unit}"
+            break
+    else:
+        return ""
+    return ("The cooldown is on the player, not the machine. "
+            f"Each player has one {length} timer that covers every {group}.")
+
+
 class Effects:
     def __init__(self, tsv_rows, furn_path, acti_path, fmt_duration, read_rows, links=None):
         self.fmt_duration = fmt_duration
@@ -73,6 +92,18 @@ class Effects:
         for prop, sfid in re.findall(r"::(\w+)=([0-9A-F]{8}):[^:#]*:SPEL", self.vmad.get(fid, "")):
             (cool if "cooldown" in prop.lower() else buff).append(sfid)
         return buff, cool
+
+    def add_cooldown_note(self, it):
+        """Adds player_cooldown_note when the item's script has both a
+        CooldownSpell and a CooldownKeyword (the cooldown sits on the player)."""
+        scripts = self.vmad.get(it["formId"], "")
+        m = re.search(r"::CooldownSpell=([0-9A-F]{8}):", scripts)
+        if not m or not re.search(r"::CooldownKeyword=[0-9A-F]{8}:", scripts):
+            return
+        secs = max([self._dur(e) for e in self.spel.get(m.group(1), [])] or [0])
+        note = player_cooldown_note(self.spel_full.get(m.group(1), ""), secs)
+        if note and note not in (it.get("outputNotes") or []):
+            it["outputNotes"] = (it.get("outputNotes") or []) + [note]
 
     def name_spells(self, name):
         """Spell whose in-game name starts with the item's name (Sympto-matic ->

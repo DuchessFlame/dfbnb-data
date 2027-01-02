@@ -1659,6 +1659,7 @@ for _it in items_out:
     _rested = bool(BED_KEY_BY_FID.get(_it["formId"])) or "wellrested" in (_it.get("buffTypes") or [])
     if not _FX.apply(_it, OUTPUT_FIXED, keep_info=_rested):
         _fx_none.append(_it["displayName"])
+    _FX.add_cooldown_note(_it)   # cooldown on the player, not the machine
 if _fx_none:
     print("  [WARN] no spell found for Output & Effects:", ", ".join(_fx_none))
 
